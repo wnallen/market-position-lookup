@@ -7,8 +7,10 @@ figures that moved. The canonical current version is the one named in `SKILL.md`
   format. `query_market.py --json` payloads (every command, gated or not) carry a
   `disclaimer` field; `brief --md` ends with it in italics; `--md` on any other command, which
   prints text, no longer drops the text line. `annotate_playbook.py apply` writes a
-  `disclaimer` key into each `market:` block and into `market-writeback-report.json`, so the
-  caveat reaches redliner Word comments with the figure. A test holds every format to it.
+  `disclaimer` key (the engine's line) into each `market:` block and into
+  `market-writeback-report.json`, and the write-back guide tells the redliners to state it
+  once in any deliverable that cites a block; the redliner skills live outside this repository
+  and carry it only once they follow that rule. A test holds every format to it.
   No figure moved.
 - **Unreleased** (2026-12-09) — the public repository is `wnallen/market-position-lookup`, and
   the project takes the skill's name throughout: the README, `LICENSE`, `NOTICE`, the file

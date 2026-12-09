@@ -336,9 +336,34 @@ class Disclaimer(unittest.TestCase):
 
     def test_playbook_market_blocks_carry_it(self):
         import annotate_playbook as ap
+        import yaml
         block, err = ap.build_block(IX, "nda-18", "all")
         self.assertIsNone(err)
-        self.assertEqual(block["disclaimer"], ap.DISCLAIMER)
+        self.assertEqual(block["disclaimer"], qm.DISCLAIMER)
+        # the same through `apply`: the written playbook and the report, for an ok and a gated block
+        with tempfile.TemporaryDirectory() as tmp:
+            suite, out = os.path.join(tmp, "suite"), os.path.join(tmp, "out")
+            os.mkdir(suite)
+            pb = os.path.join(suite, "pb.yaml")
+            with open(pb, "w") as fh:
+                fh.write("positions:\n  - id: a\n    preferred: x\n  - id: b\n    preferred: y\n")
+            mp = os.path.join(tmp, "mapping.yaml")
+            with open(mp, "w") as fh:
+                yaml.safe_dump({"mappings": [
+                    {"playbook_file": pb, "yaml_path": "positions[0]", "market_position": "nda-18"},
+                    {"playbook_file": pb, "yaml_path": "positions[1]",
+                     "market_position": "vendor-sla-credits-sole-remedy", "stratum": "segment-prosumer"}]}, fh)
+            r = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "annotate_playbook.py"), "apply",
+                                "--suite", suite, "--index", qm.DEFAULT_INDEX, "--mapping", mp, "--out-dir", out],
+                               capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            with open(os.path.join(out, "pb.yaml")) as fh:
+                written = yaml.safe_load(fh)["positions"]
+            self.assertEqual([p["market"]["status"] for p in written], ["ok", "insufficient"])
+            for p in written:
+                self.assertEqual(p["market"]["disclaimer"], qm.DISCLAIMER)
+            with open(os.path.join(out, "market-writeback-report.json")) as fh:
+                self.assertEqual(json.load(fh)["disclaimer"], qm.DISCLAIMER)
 
 
 class Workbench(unittest.TestCase):

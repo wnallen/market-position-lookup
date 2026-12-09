@@ -45,6 +45,7 @@ market:
   # distribution kinds instead carry: unit, p25, p50, p75, coverage
   status: ok                         # ok | caution | insufficient
   note: "..."                        # present when status != ok, and for vendor-corpus blocks
+  disclaimer: "NOT LEGAL ADVICE ..." # in every block, whatever its status: the query engine's line
 ```
 
 ## Consumption rules (for the redliner skills)
@@ -62,6 +63,9 @@ market:
   of the citation.
 - `measurement` travels with the figure: a `model-extracted` block must never be cited as if
   it were expert prevalence, and figures of different measurement kinds are never compared.
+- `disclaimer` travels with the figure: a deliverable that cites any block states it once (a
+  closing comment or the cover summary is enough; not on every comment). A block without the
+  key predates it: re-run `apply`, or state the README's disclaimer instead.
 - A `market:` block is context, not a position: the playbook's ladder still governs what to ask
   for. The block only arms the ask with evidence.
 

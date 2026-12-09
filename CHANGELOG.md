@@ -1,498 +1,507 @@
 # Changelog
 
 Every release of market-position-lookup (the repository and the skill share the name): what changed, and the
-figures that moved. The canonical current version is the one named in `SKILL.md`.
+figures that moved. The canonical current version is the one named in `SKILL.md`. Older entries
+name two working files, `references/corpus-roadmap.md` and `references/corpus-candidates.md`,
+that were not published; the candidates table in `README.md` carries their conclusions.
 
-- **Unreleased** (2026-12-09) — two audit fixes; no figure moved. (1) `review_contract.py`
-  refused a .docx that declares XML entities by searching its bytes for `<!DOCTYPE`, which a
-  part encoded as UTF-16 passed, entities expanded. The parser now refuses the declaration
-  itself, in any encoding, and a malformed part ends in a plain message; a test holds both
-  encodings to it. (2) The rebuild recipe in `SKILL.md` spliced four EDGAR corpora and expected
-  251 positions across 10 corpora. It now names all six, as `rebuild_check.py` runs them
-  (adding the clause reading and the private deals), and expects 279 across 12.
-- **Unreleased** (2026-12-09) — the not-legal-advice line now travels with every output
-  format. `query_market.py --json` payloads (every command, gated or not) carry a
-  `disclaimer` field; `brief --md` ends with it in italics; `--md` on any other command, which
-  prints text, no longer drops the text line. `annotate_playbook.py apply` writes a
-  `disclaimer` key (the engine's line) into each `market:` block and into
-  `market-writeback-report.json`, and the write-back guide tells the redliners to state it
-  once in any deliverable that cites a block; the redliner skills live outside this repository
-  and carry it only once they follow that rule. A test holds every format to it.
-  No figure moved.
-- **Unreleased** (2026-12-09) — the public repository is `wnallen/market-position-lookup`, and
-  the project takes the skill's name throughout: the README, `LICENSE`, `NOTICE`, the file
-  headers, the workbench footer and the corpus fetcher's user agent no longer say
-  `market-lookup`. The README's clone command and the workbench's source link point to the
-  public repository. No figure moved.
-- **Unreleased** (2026-12-08) — individuals' names removed from the reading files; no figure
-  moved and the index is byte-for-byte the same. Sixteen people named in public filings (as a
-  party in 12 records, inside a quote or note in 3) are now `an individual (name withheld)`;
-  the two quotes that named one were shortened to a verbatim span without the name. The
-  reading, terms and NDA rubrics say to record an individual party that way. The filing's
-  accession number and URL still identify each document.
-- **Unreleased** (2026-12-08) — single-contract review: where, in what words, and what is next.
-  No figure, gate or off-market line moved; still before any real contract was reviewed.
-  (1) A finding says where. Each verified quote and each screened line carries the clause it
-  sits in (the nearest numbered heading above it, with its top-level title), the page of a
-  PDF, and the line of the extracted text. A .docx keeps automatic clause numbers out of its
-  text, so `prepare` rebuilds them from `numbering.xml` and `styles.xml` (decimal, letter and
-  roman formats, style-linked headings, restarts) and writes them into `docs/contract.txt`;
-  the output says how many, and to check a number against the document before citing it.
-  Not handled: `numStyleLink` lists, legal-style overrides, numbers inside text boxes.
-  (2) Plain words. The printed report says "says so / says the opposite / silent" for
-  ContractNLI's labels, spells out the reading's type, names the slice and how the figure was
-  measured, and prints the index's position ids only under `--ids`. `--json` is unchanged
-  apart from the added `clause` and `page` keys. (3) Driving the readings. `prepare` writes one
-  self-contained brief per rubric (`prompts/<key>.md`, absolute paths) to hand to a reader as
-  it stands, and the new `status` command lists what is read, what is stale and the next
-  step. The script still reads nothing itself. `prepare` records the text's SHA-256 and
-  refuses to put another text into a run folder that holds readings; `review` warns of a
-  reading written before the text and of a text changed since `prepare`. 32 tests.
-- **Unreleased** (2026-12-08) — single-contract review, delivery; no figure, gate or off-market
-  line moved. Four changes to `scripts/review_contract.py`, made before any real contract was
-  reviewed. (1) `--md` now carries every caveat the text output carries (the keyword screen of
-  each absence, the "no quote behind it" check, notes, another lens's reading, unread rubrics,
-  dropped numbers, and why each term was not assessed); it printed none of them before. It is
-  lists, not a four-column table. (2) `--brief`, for text and markdown: off-market findings in
-  full, the sections that flag nothing as counts that name any term which would otherwise be
-  flagged, and the not-assessed section whole. (3) The type rubric comes first. `READ.md` and
-  `prepare` say to read the first rubric and run `review` before the rest, so a document
-  outside the lenses is refused (exit 3) on one reading, not five; and `review` now compares
-  nothing (exit 2, `TYPE_NOT_READ`) while that rubric is unread, where before it skipped the
-  lens check silently and read technology-only terms as if the agreement were one. `--force`
-  compares anyway and says so. (4) `--nda-lens` has no fixed default: an NDA in which a
-  verified standstill is found is read against the deal NDAs, any other against ContractNLI,
-  and the LENS line says which and why. The rubric's `deal-nda` type does not decide it: it
-  means any NDA between companies. `SKILL.md` Step 2g says to deliver `--md --brief` first.
-  26 tests in `tests/test_review.py`.
-- **Unreleased** (2026-12-08) — single-contract review; no figure moved, still 279 positions.
-  `scripts/review_contract.py` reads ONE uploaded services or technology agreement, or one
-  confidentiality agreement, against the index. `prepare` turns a .docx, .pdf, .txt or .html
-  into text (a tracked-changes .docx reads as if every change were accepted; a scan is
-  refused) and names the rubrics: the five `ex10-*` rubrics for an agreement, the two `nda-*`
-  rubrics for an NDA, unchanged. `review` puts each reading through the `reading_of` of the
-  builder whose rubric it was read under, so a "present" whose quote is not verbatim in the
-  text is compared with nothing and a number not in its quote is dropped; figures come from
-  `build_query_payload`, so the n<30 gate holds. Off-market means: present and the whole 95%
-  interval under 25%; absent and the whole interval at or above 60%; a number outside p25 to
-  p75; a form under 15% by the whole interval. Terms on which the reader failed its
-  calibration (seven CUAD categories, nine ContractNLI statements) are set beside the
-  expert-annotated figure and never flagged. Liability, indemnity, service-level and data
-  terms are measured on technology agreements only and are context for other services; the
-  deal-NDA figures are context unless `--nda-lens m-and-a`. Each "unusual to lack" carries a
-  keyword screen of the text, because an absence has no quote behind it. A document the
-  reading puts outside the lenses exits 3 with no figure; a run folder under `data/` is
-  refused. Checked end to end on a synthetic agreement and a synthetic NDA read blind by
-  model readers given only the run folder and the rubrics: every quote was found verbatim
-  (`tests/fixtures/review`, 21 tests). No real contract has been reviewed yet, and nothing
-  measures how often a single reading is wrong beyond the calibration rates already published
-  for each rubric. `SKILL.md` gains Step 2g and its description now covers the review.
-- **Unreleased** (2026-12-08) — licence. No figure, gate, stratum or position changed. The
-  original work (code, skill definition, documentation, rubrics, curated maps, selection and
-  arrangement of the data files) is now licensed under the GNU Affero General Public License,
-  version 3 only (`AGPL-3.0-only`), in place of all rights reserved. `LICENSE` carries the
-  grant, the unchanged statement that no rights are claimed in third-party content (which the
-  AGPL does not cover and which stays under its owners' terms), and the full licence text.
-  `NOTICE`, the README's licence section and `CONTRIBUTING.md` say the same; scripts, tests
-  and the workbench page carry an SPDX line; `SKILL.md` gains a `license` field. Outside pull
-  requests are still not merged here.
-- **Unreleased** (2026-12-07) — signed-agreement clauses and residuals: 261 -> 279 positions,
-  nothing else moved. (1) The 275 `edgar-ex10-*` relationships (295 exhibits) were read a third
-  time under `references/ex10-clauses-rubric.md`; 17 positions in a new corpus,
-  `edgar-ex10-clauses-2022`. No expert label exists for any of these terms: 30 exhibits drawn
-  at random (seed 20261207) were read again blind by a reader of a different model, and every
-  field passed the 90% rule (termination for breach and insolvency, assignment on merger and
-  the three insurance types 100%; assignment to affiliate, limitation period, escalation, key
-  personnel 96.7%; mediation 7/7; cure days 24/24). Present in, of 275: termination for breach
-  260 (94.5%, 91.2-96.7%), for insolvency 183 (66.5%), dispute escalation 105 (38.2%), CGL
-  insurance 83 (30.2%), E&O 43 (15.6%), cyber 29 (10.5%), key personnel 30 (10.9%), limitation
-  period 25 (9.1%), residuals 10 (3.6%; technology 9/155). Conditional: assignment to an
-  affiliate 146/256 and on a merger 156/256 of the agreements that restrict assignment;
-  mediation 34/105 of those with an escalation step. Magnitudes: cure period median 30 days
-  (30 in 137 of 196), limitation period median 12 months (IQR 12-24, n=17), CGL limit $1M
-  (n=40), E&O $3M (n=25), cyber $5M (n=16). Only cure days had enough exhibits read twice to
-  test the number (5 or more); the months and the three insurance limits agreed on every pair
-  read twice (2, 4, 3, 2) but are untested, and their caveats say so. Every quote was found
-  verbatim; two limitation-period months were dropped for not appearing in their quote.
-  (2) The 143 deal NDAs were read again for residuals alone (`references/nda-residuals-rubric.md`),
-  which ContractNLI does not label: `edgar-nda-residuals`, permits 6 (4.2%, 1.9-8.9%), excludes
-  1. The second reader agreed on 30 of 30, but both found the term in only one of them, so the
-  agreement is mostly agreed silence; the caveat says so. Known gaps 29 -> 23: termination for
-  cause, limitation period, dispute escalation, insurance type, residuals and assignment
-  exceptions are removed; subcontracting-personnel is narrowed to the terms of subcontracting
-  (flow-down, liability for subcontractors). Three descriptions were worded so that the gap
-  phrases "invoice dispute" and "privacy" still reach their gaps. New aliases for every
-  position; the workbench lists them under termination, disputes, assignment, indemnity,
-  confidentiality and service levels.
-- **Unreleased** (2026-12-07) — private-target deal terms: 10 `edgar-pd-*` positions in a new
-  corpus, `edgar-private-deals-2022`, model-read from a random sample.
-  150 of the 975 equity and asset purchase agreements were drawn at random (the 36 of the
-  pattern-reader check below, then 114 more) and each read whole under
-  `references/private-deal-reading-rubric.md`; 139 are purchase agreements and indexed (82
-  equity, 57 asset). 697 quotes verbatim in the filed text; one is not (a page number breaks
-  it), so that survival answer is not counted. Present in: earn-out 51/139 (37%), any escrow
-  or holdback 65 (47%), indemnity escrow 46 (33%), R&W insurance 50 (36%), working-capital
-  adjustment 81 (58%), seller non-compete 71 (51%), indemnity basket 79 (57%), indemnity cap
-  90 (65%); representations survive closing in 90 of 135 (67%); general survival period
-  median 15 months (n=82; 12 months in 34, 18 in 22, 24 in 14). No expert labels exist for
-  private deals: a second model reader re-read 15 and agreed on 13 to 15 of 15 per question,
-  and on all 9 survival periods both stated. First readings by model: 135 by one, 15 by
-  another after a usage limit stopped the run; each reading records its model and the
-  rubric and quote check did not change. `ma-private-deal-points` is replaced by
-  `ma-private-deal-sizes` (the sizes of earn-outs, escrows, caps and baskets, the RWI
-  retention and fundamental-rep survival stay unmeasured); the `indemnity-cap` gap now
-  points to the seller-indemnity positions. Workbench topic `private-deals`; aliases added.
-- **Unreleased** (2026-12-06) — private-target purchase agreements harvested; two pattern
-  readers tried and neither used. No figure, gate or position changed.
-  *Harvest.* `harvest_edgar.py private` lists `EX-2` exhibits of 8-K filings found by the name
-  of a purchase agreement (stock, share, equity, membership interest, unit, asset) with
-  "Closing Date", 2022-01-01 to 2026-11-30: 1,601 listed, 1,454 unique, of which 539 equity
-  and 436 asset purchase agreements by title (`data/edgar-private-manifest.yaml`). Private
-  targets bought by merger, agreements filed as `EX-10`, and "securities purchase" and
-  "purchase and sale" agreements are outside the frame.
-  *Reader check.* `scripts/private_deal_reader.py` (patterns) was tuned on half of the 975 and
-  checked on 36 drawn at random from the other half, each read in full by a model reader
-  under `references/private-deal-reading-rubric.md` without sight of the patterns (179
-  quotes, all verbatim in the filed text). Agreement: R&W insurance 35/36, earn-out 34/36,
-  indemnity escrow 33/36, working-capital adjustment 31/36, any escrow or holdback 30/36,
-  seller non-compete 27/36, indemnity basket 27/36, indemnity cap 19/36, survival 9/36. Only
-  R&W insurance reaches the 95% rule, on a sample too small to carry it. The pattern reader
-  is kept as a record and feeds nothing; the readings are in
-  `data/private-deal-calibration-readings.yaml`. (`ma-private-deal-points` stayed a known gap
-  until the sample was model-read: see the 2026-12-07 entry.)
-  *Merger fee size.* `scripts/merger_fee_reader.py` is an unchecked draft run once over the
-  612 merger agreements: it finds a target termination fee in 487, a reverse-fee term in 299,
-  go-shop wording in 73, and an equity value (cash price times shares outstanding) in 134.
-  The equity value is wrong often enough (share classes, authorised counts) that no fee share
-  is reported. `ma-fee-size` stays a known gap.
-- **Unreleased** (2026-12-06) — every vendor record now verified against its text. No
-  figure, gate or position changed.
-  Adobe, Cisco and Zuora publish their main terms as PDFs, and their hosts turn away a client
-  that names itself a browser but is not one; the same addresses are served to curl under its
-  own name. The Gemini API terms (`ai.google.dev`, now redirecting to
-  `aistudio.google.com/docs/terms`) answer a browser-named client with an empty application
-  shell and curl with the document. `vendor_second_reading.py texts` now asks again under
-  curl's own name when the first answer has fewer than 400 words. All verify in full: Adobe
-  10/10 quotes, Cisco 13/13, Zuora 12/12, Google (Gemini API) 14/14 (the Additional Terms
-  are still the March 23, 2026 version the record was read from). Supabase's terms and DPA,
-  which came back empty on 2026-12-03, were fetched again and verify too (21/21).
-  `data/vendor-text-manifest.yaml`: 113 of 113 records verified (was 108),
-  1,273 of 1,275 quotes. The `absent` calls on the five have not been
-  keyword-screened.
-  *Not obtained.* xAI's site answers 403 to a plain client; its record remains verified
-  against its pinned archive snapshot, as does Windsurf's (whose `codeium.com` address now
-  redirects to `windsurf.com`; the live page was not compared).
-- **Unreleased** (2026-12-05) — the vendor corpus checked further and read deeper; the rebuild
-  proved in CI. 234 -> 244 positions; no gate changed.
-  *Rebuild from source.* `scripts/rebuild_check.py` runs the whole recipe in a scratch copy and
-  compares every corpus block, position and audit file with what is shipped; it runs in the
-  test workflow on committed inputs. A second workflow (`from-source`, weekly and on any change
-  to the index or a builder) fetches ContractNLI, CUAD and MAUD at the commits and SHA-256
-  pinned in `data/raw-corpora.yaml` and rebuilds those corpora from the raw files. Its first
-  run found one difference: `cuad-non-compete` shipped two exemplars where the builder selects
-  three (one naming a person had been removed by hand without its replacement); the third is
-  now in the index. No figure differed. LEDGAR (1.4 GB) is not fetched in CI and is rebuilt
-  from source only when its file is supplied.
-  *SLA details and the breach deadline, second-read.* Six vendor fields had too few compared
-  calls in the 36-vendor sample to be scored. 33 further vendors carrying them were read a
-  second time, blind, for those fields alone (7 could not be: their pages were not fetchable).
-  All six now pass: uptime 35 of 35 compared calls agreed, maximum credit 27 of 27, sole remedy
-  35 of 35, plan scope 33 of 34, termination right 35 of 35, breach deadline 27 of 27. One
-  record corrected (Vercel's SLA is plan-gated).
-  *Split calls read a third time.* Four of the five calls on which the adjudicators had split
-  were settled two-to-one and the records follow: Weights & Biases gives the customer
-  termination for convenience and does not address training; Confluent may amend unilaterally;
-  Intric trains only on opt-in. They still count as unresolved in the accuracy. xAI's segment
-  is open (its terms could not be fetched again).
-  *DPAs read for their terms.* 69 vendors' published DPAs were read under a fixed rubric
-  (`references/vendor-dpa-terms-rubric.md`) for five terms and two periods; 36, drawn by seed,
-  were read a second time by a different model, and the three calls that differed went to two
-  adjudicators (two corrections; one split). New positions, each conditional on a DPA that was
-  read: advance notice of a new subprocessor 66 of 67 (median 30 days where stated, n=51);
-  right to object 67 of 68; deletion or return at exit 66 of 66; a customer audit right 56 of
-  66; third-party audit reports or certifications made available 52 of 65. The deletion
-  deadline (21 stated) is below the n-gate and its reader check has too few compared calls: it
-  is shipped without a headline figure and marked not checked. The known gaps for
-  subprocessors, data deletion and security audits are narrowed to what is still unread
-  (subprocessor lists and flow-down; export, retrieval and retention; penetration tests and
-  questionnaires). Cure periods and termination for cause in the main terms were read the next day (entry below).
-- **Signed technology agreements read for four data terms (2026-12-06).** The 170 exhibits
-  behind the 155 technology relationships were read a third time against
-  `references/ex10-data-terms-rubric.md` (fixed before reading): consent or notice before
-  subcontracting, return or deletion of data at exit, the customer's security audit right,
-  and third-party audit reports. No expert label exists, so the gate is 30 exhibits read
-  twice by a different model that had not seen the first reading. Passed: subcontracting
-  control 54/150 (36%, agreement 28/30), security audit right 59/147 (40%, 27/30), audit
-  reports 33/148 (22%, 28/30). Withheld: return or deletion at exit (26/30, below the 90%
-  bar) and its deadline; both stay known gaps. Readers: 53 exhibits by claude-fable-5-2 and
-  117 by claude-opus (a usage limit forced the switch mid-run); all 30 second readings by
-  claude-sonnet. Each reading records its model in
-  `data/edgar-ex10-data-terms-readings.yaml`. The subcontracting gap narrows to key
-  personnel and flow-down.
-  *Return or deletion at exit, reread.* The first attempt disagreed on generic
-  confidential-information clauses and on terms sent to a document not in the filing.
-  `references/ex10-data-return-rubric.md` fixes both (the clause must name the customer's
-  data and bite at or after exit), and all 170 exhibits and the same 30 second readings were
-  read again under it, first readings all by claude-opus, second all by claude-sonnet. Passed:
-  return or deletion 53/136 (39%, agreement 29/30); the deadline agreed in 5 of 5 pairs but
-  only 19 agreements state one, so it reports insufficient evidence. The first attempt
-  (26/30) is kept in the audit and not counted. 244 -> 246 positions.
+- **v0.31.0** (2026-12-09) — the first tagged public release: everything since v0.30.0, 234 ->
+  279 positions across 12 corpora. Single-contract review (`review_contract.py`); private-target
+  deal terms (`edgar-private-deals-2022`); signed-agreement clauses, residuals and data terms;
+  every vendor record verified against its text, the oldest re-harvested; the licence
+  (`AGPL-3.0-only`); the repository and skill renamed `market-position-lookup`; the
+  not-legal-advice line in every output. Each change, newest first, as it was recorded:
 
-- **Termination for cause and cure periods in vendors' published terms (2026-12-06).** The main
-  terms of 100 vendors (every v2-assessed record with main terms of at least 400 words on
-  file) were read against `references/vendor-termination-rubric.md`, fixed before reading.
-  36 of them, drawn by seed 20261206, were read again blind by a different model; the readings
-  differed on one compared call, which two adjudicators resolved for the first reading. All
-  five fields pass. Customer may terminate for material breach 69/97 (71%); notice and cure
-  before termination 70/95 (74%), cure period median 30 days (range 7-45, 70 stated); refund
-  of prepaid fees on such termination 38/69 (55%, of vendors with the right); vendor may
-  terminate without cause 50/98 (51%). First readings by claude-opus, second by
-  claude-sonnet, adjudicators claude-sonnet and claude-opus. The known gap narrows to cause
-  rights in signed agreements and causes other than material breach. Thirteen vendors'
-  main terms could not be read (not fetchable or under 400 words). 246 -> 251 positions.
+  - **2026-12-09** — two audit fixes; no figure moved. (1) `review_contract.py`
+    refused a .docx that declares XML entities by searching its bytes for `<!DOCTYPE`, which a
+    part encoded as UTF-16 passed, entities expanded. The parser now refuses the declaration
+    itself, in any encoding, and a malformed part ends in a plain message; a test holds both
+    encodings to it. (2) The rebuild recipe in `SKILL.md` spliced four EDGAR corpora and expected
+    251 positions across 10 corpora. It now names all six, as `rebuild_check.py` runs them
+    (adding the clause reading and the private deals), and expects 279 across 12.
+  - **2026-12-09** — the not-legal-advice line now travels with every output
+    format. `query_market.py --json` payloads (every command, gated or not) carry a
+    `disclaimer` field; `brief --md` ends with it in italics; `--md` on any other command, which
+    prints text, no longer drops the text line. `annotate_playbook.py apply` writes a
+    `disclaimer` key (the engine's line) into each `market:` block and into
+    `market-writeback-report.json`, and the write-back guide tells the redliners to state it
+    once in any deliverable that cites a block; the redliner skills live outside this repository
+    and carry it only once they follow that rule. A test holds every format to it.
+    No figure moved.
+  - **2026-12-09** — the public repository is `wnallen/market-position-lookup`, and
+    the project takes the skill's name throughout: the README, `LICENSE`, `NOTICE`, the file
+    headers, the workbench footer and the corpus fetcher's user agent no longer say
+    `market-lookup`. The README's clone command and the workbench's source link point to the
+    public repository. No figure moved.
+  - **2026-12-08** — individuals' names removed from the reading files; no figure
+    moved and the index is byte-for-byte the same. Sixteen people named in public filings (as a
+    party in 12 records, inside a quote or note in 3) are now `an individual (name withheld)`;
+    the two quotes that named one were shortened to a verbatim span without the name. The
+    reading, terms and NDA rubrics say to record an individual party that way. The filing's
+    accession number and URL still identify each document.
+  - **2026-12-08** — single-contract review: where, in what words, and what is next.
+    No figure, gate or off-market line moved; still before any real contract was reviewed.
+    (1) A finding says where. Each verified quote and each screened line carries the clause it
+    sits in (the nearest numbered heading above it, with its top-level title), the page of a
+    PDF, and the line of the extracted text. A .docx keeps automatic clause numbers out of its
+    text, so `prepare` rebuilds them from `numbering.xml` and `styles.xml` (decimal, letter and
+    roman formats, style-linked headings, restarts) and writes them into `docs/contract.txt`;
+    the output says how many, and to check a number against the document before citing it.
+    Not handled: `numStyleLink` lists, legal-style overrides, numbers inside text boxes.
+    (2) Plain words. The printed report says "says so / says the opposite / silent" for
+    ContractNLI's labels, spells out the reading's type, names the slice and how the figure was
+    measured, and prints the index's position ids only under `--ids`. `--json` is unchanged
+    apart from the added `clause` and `page` keys. (3) Driving the readings. `prepare` writes one
+    self-contained brief per rubric (`prompts/<key>.md`, absolute paths) to hand to a reader as
+    it stands, and the new `status` command lists what is read, what is stale and the next
+    step. The script still reads nothing itself. `prepare` records the text's SHA-256 and
+    refuses to put another text into a run folder that holds readings; `review` warns of a
+    reading written before the text and of a text changed since `prepare`. 32 tests.
+  - **2026-12-08** — single-contract review, delivery; no figure, gate or off-market
+    line moved. Four changes to `scripts/review_contract.py`, made before any real contract was
+    reviewed. (1) `--md` now carries every caveat the text output carries (the keyword screen of
+    each absence, the "no quote behind it" check, notes, another lens's reading, unread rubrics,
+    dropped numbers, and why each term was not assessed); it printed none of them before. It is
+    lists, not a four-column table. (2) `--brief`, for text and markdown: off-market findings in
+    full, the sections that flag nothing as counts that name any term which would otherwise be
+    flagged, and the not-assessed section whole. (3) The type rubric comes first. `READ.md` and
+    `prepare` say to read the first rubric and run `review` before the rest, so a document
+    outside the lenses is refused (exit 3) on one reading, not five; and `review` now compares
+    nothing (exit 2, `TYPE_NOT_READ`) while that rubric is unread, where before it skipped the
+    lens check silently and read technology-only terms as if the agreement were one. `--force`
+    compares anyway and says so. (4) `--nda-lens` has no fixed default: an NDA in which a
+    verified standstill is found is read against the deal NDAs, any other against ContractNLI,
+    and the LENS line says which and why. The rubric's `deal-nda` type does not decide it: it
+    means any NDA between companies. `SKILL.md` Step 2g says to deliver `--md --brief` first.
+    26 tests in `tests/test_review.py`.
+  - **2026-12-08** — single-contract review; no figure moved, still 279 positions.
+    `scripts/review_contract.py` reads ONE uploaded services or technology agreement, or one
+    confidentiality agreement, against the index. `prepare` turns a .docx, .pdf, .txt or .html
+    into text (a tracked-changes .docx reads as if every change were accepted; a scan is
+    refused) and names the rubrics: the five `ex10-*` rubrics for an agreement, the two `nda-*`
+    rubrics for an NDA, unchanged. `review` puts each reading through the `reading_of` of the
+    builder whose rubric it was read under, so a "present" whose quote is not verbatim in the
+    text is compared with nothing and a number not in its quote is dropped; figures come from
+    `build_query_payload`, so the n<30 gate holds. Off-market means: present and the whole 95%
+    interval under 25%; absent and the whole interval at or above 60%; a number outside p25 to
+    p75; a form under 15% by the whole interval. Terms on which the reader failed its
+    calibration (seven CUAD categories, nine ContractNLI statements) are set beside the
+    expert-annotated figure and never flagged. Liability, indemnity, service-level and data
+    terms are measured on technology agreements only and are context for other services; the
+    deal-NDA figures are context unless `--nda-lens m-and-a`. Each "unusual to lack" carries a
+    keyword screen of the text, because an absence has no quote behind it. A document the
+    reading puts outside the lenses exits 3 with no figure; a run folder under `data/` is
+    refused. Checked end to end on a synthetic agreement and a synthetic NDA read blind by
+    model readers given only the run folder and the rubrics: every quote was found verbatim
+    (`tests/fixtures/review`, 21 tests). No real contract has been reviewed yet, and nothing
+    measures how often a single reading is wrong beyond the calibration rates already published
+    for each rubric. `SKILL.md` gains Step 2g and its description now covers the review.
+  - **2026-12-08** — licence. No figure, gate, stratum or position changed. The
+    original work (code, skill definition, documentation, rubrics, curated maps, selection and
+    arrangement of the data files) is now licensed under the GNU Affero General Public License,
+    version 3 only (`AGPL-3.0-only`), in place of all rights reserved. `LICENSE` carries the
+    grant, the unchanged statement that no rights are claimed in third-party content (which the
+    AGPL does not cover and which stays under its owners' terms), and the full licence text.
+    `NOTICE`, the README's licence section and `CONTRIBUTING.md` say the same; scripts, tests
+    and the workbench page carry an SPDX line; `SKILL.md` gains a `license` field. Outside pull
+    requests are still not merged here.
+  - **2026-12-07** — signed-agreement clauses and residuals: 261 -> 279 positions,
+    nothing else moved. (1) The 275 `edgar-ex10-*` relationships (295 exhibits) were read a third
+    time under `references/ex10-clauses-rubric.md`; 17 positions in a new corpus,
+    `edgar-ex10-clauses-2022`. No expert label exists for any of these terms: 30 exhibits drawn
+    at random (seed 20261207) were read again blind by a reader of a different model, and every
+    field passed the 90% rule (termination for breach and insolvency, assignment on merger and
+    the three insurance types 100%; assignment to affiliate, limitation period, escalation, key
+    personnel 96.7%; mediation 7/7; cure days 24/24). Present in, of 275: termination for breach
+    260 (94.5%, 91.2-96.7%), for insolvency 183 (66.5%), dispute escalation 105 (38.2%), CGL
+    insurance 83 (30.2%), E&O 43 (15.6%), cyber 29 (10.5%), key personnel 30 (10.9%), limitation
+    period 25 (9.1%), residuals 10 (3.6%; technology 9/155). Conditional: assignment to an
+    affiliate 146/256 and on a merger 156/256 of the agreements that restrict assignment;
+    mediation 34/105 of those with an escalation step. Magnitudes: cure period median 30 days
+    (30 in 137 of 196), limitation period median 12 months (IQR 12-24, n=17), CGL limit $1M
+    (n=40), E&O $3M (n=25), cyber $5M (n=16). Only cure days had enough exhibits read twice to
+    test the number (5 or more); the months and the three insurance limits agreed on every pair
+    read twice (2, 4, 3, 2) but are untested, and their caveats say so. Every quote was found
+    verbatim; two limitation-period months were dropped for not appearing in their quote.
+    (2) The 143 deal NDAs were read again for residuals alone (`references/nda-residuals-rubric.md`),
+    which ContractNLI does not label: `edgar-nda-residuals`, permits 6 (4.2%, 1.9-8.9%), excludes
+    1. The second reader agreed on 30 of 30, but both found the term in only one of them, so the
+    agreement is mostly agreed silence; the caveat says so. Known gaps 29 -> 23: termination for
+    cause, limitation period, dispute escalation, insurance type, residuals and assignment
+    exceptions are removed; subcontracting-personnel is narrowed to the terms of subcontracting
+    (flow-down, liability for subcontractors). Three descriptions were worded so that the gap
+    phrases "invoice dispute" and "privacy" still reach their gaps. New aliases for every
+    position; the workbench lists them under termination, disputes, assignment, indemnity,
+    confidentiality and service levels.
+  - **2026-12-07** — private-target deal terms: 10 `edgar-pd-*` positions in a new
+    corpus, `edgar-private-deals-2022`, model-read from a random sample.
+    150 of the 975 equity and asset purchase agreements were drawn at random (the 36 of the
+    pattern-reader check below, then 114 more) and each read whole under
+    `references/private-deal-reading-rubric.md`; 139 are purchase agreements and indexed (82
+    equity, 57 asset). 697 quotes verbatim in the filed text; one is not (a page number breaks
+    it), so that survival answer is not counted. Present in: earn-out 51/139 (37%), any escrow
+    or holdback 65 (47%), indemnity escrow 46 (33%), R&W insurance 50 (36%), working-capital
+    adjustment 81 (58%), seller non-compete 71 (51%), indemnity basket 79 (57%), indemnity cap
+    90 (65%); representations survive closing in 90 of 135 (67%); general survival period
+    median 15 months (n=82; 12 months in 34, 18 in 22, 24 in 14). No expert labels exist for
+    private deals: a second model reader re-read 15 and agreed on 13 to 15 of 15 per question,
+    and on all 9 survival periods both stated. First readings by model: 135 by one, 15 by
+    another after a usage limit stopped the run; each reading records its model and the
+    rubric and quote check did not change. `ma-private-deal-points` is replaced by
+    `ma-private-deal-sizes` (the sizes of earn-outs, escrows, caps and baskets, the RWI
+    retention and fundamental-rep survival stay unmeasured); the `indemnity-cap` gap now
+    points to the seller-indemnity positions. Workbench topic `private-deals`; aliases added.
+  - **2026-12-06** — private-target purchase agreements harvested; two pattern
+    readers tried and neither used. No figure, gate or position changed.
+    *Harvest.* `harvest_edgar.py private` lists `EX-2` exhibits of 8-K filings found by the name
+    of a purchase agreement (stock, share, equity, membership interest, unit, asset) with
+    "Closing Date", 2022-01-01 to 2026-11-30: 1,601 listed, 1,454 unique, of which 539 equity
+    and 436 asset purchase agreements by title (`data/edgar-private-manifest.yaml`). Private
+    targets bought by merger, agreements filed as `EX-10`, and "securities purchase" and
+    "purchase and sale" agreements are outside the frame.
+    *Reader check.* `scripts/private_deal_reader.py` (patterns) was tuned on half of the 975 and
+    checked on 36 drawn at random from the other half, each read in full by a model reader
+    under `references/private-deal-reading-rubric.md` without sight of the patterns (179
+    quotes, all verbatim in the filed text). Agreement: R&W insurance 35/36, earn-out 34/36,
+    indemnity escrow 33/36, working-capital adjustment 31/36, any escrow or holdback 30/36,
+    seller non-compete 27/36, indemnity basket 27/36, indemnity cap 19/36, survival 9/36. Only
+    R&W insurance reaches the 95% rule, on a sample too small to carry it. The pattern reader
+    is kept as a record and feeds nothing; the readings are in
+    `data/private-deal-calibration-readings.yaml`. (`ma-private-deal-points` stayed a known gap
+    until the sample was model-read: see the 2026-12-07 entry.)
+    *Merger fee size.* `scripts/merger_fee_reader.py` is an unchecked draft run once over the
+    612 merger agreements: it finds a target termination fee in 487, a reverse-fee term in 299,
+    go-shop wording in 73, and an equity value (cash price times shares outstanding) in 134.
+    The equity value is wrong often enough (share classes, authorised counts) that no fee share
+    is reported. `ma-fee-size` stays a known gap.
+  - **2026-12-06** — every vendor record now verified against its text. No
+    figure, gate or position changed.
+    Adobe, Cisco and Zuora publish their main terms as PDFs, and their hosts turn away a client
+    that names itself a browser but is not one; the same addresses are served to curl under its
+    own name. The Gemini API terms (`ai.google.dev`, now redirecting to
+    `aistudio.google.com/docs/terms`) answer a browser-named client with an empty application
+    shell and curl with the document. `vendor_second_reading.py texts` now asks again under
+    curl's own name when the first answer has fewer than 400 words. All verify in full: Adobe
+    10/10 quotes, Cisco 13/13, Zuora 12/12, Google (Gemini API) 14/14 (the Additional Terms
+    are still the March 23, 2026 version the record was read from). Supabase's terms and DPA,
+    which came back empty on 2026-12-03, were fetched again and verify too (21/21).
+    `data/vendor-text-manifest.yaml`: 113 of 113 records verified (was 108),
+    1,273 of 1,275 quotes. The `absent` calls on the five have not been
+    keyword-screened.
+    *Not obtained.* xAI's site answers 403 to a plain client; its record remains verified
+    against its pinned archive snapshot, as does Windsurf's (whose `codeium.com` address now
+    redirects to `windsurf.com`; the live page was not compared).
+  - **2026-12-05** — the vendor corpus checked further and read deeper; the rebuild
+    proved in CI. 234 -> 244 positions; no gate changed.
+    *Rebuild from source.* `scripts/rebuild_check.py` runs the whole recipe in a scratch copy and
+    compares every corpus block, position and audit file with what is shipped; it runs in the
+    test workflow on committed inputs. A second workflow (`from-source`, weekly and on any change
+    to the index or a builder) fetches ContractNLI, CUAD and MAUD at the commits and SHA-256
+    pinned in `data/raw-corpora.yaml` and rebuilds those corpora from the raw files. Its first
+    run found one difference: `cuad-non-compete` shipped two exemplars where the builder selects
+    three (one naming a person had been removed by hand without its replacement); the third is
+    now in the index. No figure differed. LEDGAR (1.4 GB) is not fetched in CI and is rebuilt
+    from source only when its file is supplied.
+    *SLA details and the breach deadline, second-read.* Six vendor fields had too few compared
+    calls in the 36-vendor sample to be scored. 33 further vendors carrying them were read a
+    second time, blind, for those fields alone (7 could not be: their pages were not fetchable).
+    All six now pass: uptime 35 of 35 compared calls agreed, maximum credit 27 of 27, sole remedy
+    35 of 35, plan scope 33 of 34, termination right 35 of 35, breach deadline 27 of 27. One
+    record corrected (Vercel's SLA is plan-gated).
+    *Split calls read a third time.* Four of the five calls on which the adjudicators had split
+    were settled two-to-one and the records follow: Weights & Biases gives the customer
+    termination for convenience and does not address training; Confluent may amend unilaterally;
+    Intric trains only on opt-in. They still count as unresolved in the accuracy. xAI's segment
+    is open (its terms could not be fetched again).
+    *DPAs read for their terms.* 69 vendors' published DPAs were read under a fixed rubric
+    (`references/vendor-dpa-terms-rubric.md`) for five terms and two periods; 36, drawn by seed,
+    were read a second time by a different model, and the three calls that differed went to two
+    adjudicators (two corrections; one split). New positions, each conditional on a DPA that was
+    read: advance notice of a new subprocessor 66 of 67 (median 30 days where stated, n=51);
+    right to object 67 of 68; deletion or return at exit 66 of 66; a customer audit right 56 of
+    66; third-party audit reports or certifications made available 52 of 65. The deletion
+    deadline (21 stated) is below the n-gate and its reader check has too few compared calls: it
+    is shipped without a headline figure and marked not checked. The known gaps for
+    subprocessors, data deletion and security audits are narrowed to what is still unread
+    (subprocessor lists and flow-down; export, retrieval and retention; penetration tests and
+    questionnaires). Cure periods and termination for cause in the main terms were read the next day (entry below).
+  - **Signed technology agreements read for four data terms (2026-12-06).** The 170 exhibits
+    behind the 155 technology relationships were read a third time against
+    `references/ex10-data-terms-rubric.md` (fixed before reading): consent or notice before
+    subcontracting, return or deletion of data at exit, the customer's security audit right,
+    and third-party audit reports. No expert label exists, so the gate is 30 exhibits read
+    twice by a different model that had not seen the first reading. Passed: subcontracting
+    control 54/150 (36%, agreement 28/30), security audit right 59/147 (40%, 27/30), audit
+    reports 33/148 (22%, 28/30). Withheld: return or deletion at exit (26/30, below the 90%
+    bar) and its deadline; both stay known gaps. Readers: 53 exhibits by claude-fable-5-2 and
+    117 by claude-opus (a usage limit forced the switch mid-run); all 30 second readings by
+    claude-sonnet. Each reading records its model in
+    `data/edgar-ex10-data-terms-readings.yaml`. The subcontracting gap narrows to key
+    personnel and flow-down.
+    *Return or deletion at exit, reread.* The first attempt disagreed on generic
+    confidential-information clauses and on terms sent to a document not in the filing.
+    `references/ex10-data-return-rubric.md` fixes both (the clause must name the customer's
+    data and bite at or after exit), and all 170 exhibits and the same 30 second readings were
+    read again under it, first readings all by claude-opus, second all by claude-sonnet. Passed:
+    return or deletion 53/136 (39%, agreement 29/30); the deadline agreed in 5 of 5 pairs but
+    only 19 agreements state one, so it reports insufficient evidence. The first attempt
+    (26/30) is kept in the audit and not counted. 244 -> 246 positions.
 
-- **Seven vendors re-read from the documents they publish now (2026-12-06).** The live terms of
-  37signals, Fireworks AI, Meta (Llama API), Mistral AI, Sana and Scribe no longer held the
-  quotes their records cite, and Microsoft's DPA and termination fields had been read from a
-  navigation page (recorded `unclear`). Each vendor's current documents were read in full
-  twice, blind, by different models (`scripts/vendor_reharvest.py`, rules fixed before
-  reading; protocol step 7). Of 225 compared calls the readings agreed on 222; two
-  adjudicators resolved the other three (two for the first reading, one for the second), none
-  unresolved. Every call that moved is listed on its record under `refreshed`. Microsoft's
-  base record verified against the real agreement (12 of 12 quotes) and was confirmed, not
-  re-read; Sana's DPA and termination fields were kept because those texts are unchanged.
-  Notable moves: Mistral now publishes separate commercial terms (segment prosumer ->
-  self-serve; cap basis fees-lookback); 37signals no longer publishes an SLA and does not
-  auto-renew; Fireworks now has a DPA and commits not to train on customer data; Meta's
-  training position is opt-out; Scribe permits training. Five more vendors' main terms were
-  read for termination, so: customer may terminate for material breach 71/103 (69%); notice
-  and cure 72/101 (71%), median 30 days (range 7-45, 72 stated); refund 39/71 (55%); vendor
-  may terminate without cause 54/104 (52%). The seeded second-reading draws are frozen and
-  the per-field accuracy figures are unchanged; the seven are reported apart as a census.
-  First readings and adjudicator a by claude-opus, second readings and adjudicator b by
-  claude-sonnet. 251 positions, none added. Still unread: Windsurf, Google (Gemini API) main
-  terms, xAI, Adobe, Cisco main terms, Zuora (redirects to unallowed hosts or refused by the
-  site).
+  - **Termination for cause and cure periods in vendors' published terms (2026-12-06).** The main
+    terms of 100 vendors (every v2-assessed record with main terms of at least 400 words on
+    file) were read against `references/vendor-termination-rubric.md`, fixed before reading.
+    36 of them, drawn by seed 20261206, were read again blind by a different model; the readings
+    differed on one compared call, which two adjudicators resolved for the first reading. All
+    five fields pass. Customer may terminate for material breach 69/97 (71%); notice and cure
+    before termination 70/95 (74%), cure period median 30 days (range 7-45, 70 stated); refund
+    of prepaid fees on such termination 38/69 (55%, of vendors with the right); vendor may
+    terminate without cause 50/98 (51%). First readings by claude-opus, second by
+    claude-sonnet, adjudicators claude-sonnet and claude-opus. The known gap narrows to cause
+    rights in signed agreements and causes other than material breach. Thirteen vendors'
+    main terms could not be read (not fetchable or under 400 words). 246 -> 251 positions.
 
-- **Glean, Cursor and Splunk taken through the same re-harvest (2026-12-06, batch 2).** Two
-  blind readings each; 98 of 99 compared calls agreed and both adjudicators resolved the
-  other for the first reading. Glean's five documents are byte-identical to the texts on
-  file, so its base record is confirmed; its DPA and termination fields, never read before,
-  are now recorded. Cursor's terms changed and were re-read: arbitration is gone and the
-  governing law is Texas. Splunk's base is confirmed and nothing moved; its DPA still
-  cannot be fetched (HTTP 403), so its breach-notification call keeps its own read date and
-  its DPA terms stay `unclear` (protocol step 6). Termination figures now rest on 107
-  vendors' main terms: customer may terminate for material breach 72/105 (69%); notice and
-  cure 73/103 (71%), median 30 days (range 7-45, 73 stated); refund 40/72 (56%); vendor may
-  terminate without cause 55/106 (52%). Across both batches: 10 vendors, 324 compared calls,
-  320 agreed, none unresolved. Per-field accuracy of the seeded audits unchanged. Readers as
-  in batch 1. 251 positions.
+  - **Seven vendors re-read from the documents they publish now (2026-12-06).** The live terms of
+    37signals, Fireworks AI, Meta (Llama API), Mistral AI, Sana and Scribe no longer held the
+    quotes their records cite, and Microsoft's DPA and termination fields had been read from a
+    navigation page (recorded `unclear`). Each vendor's current documents were read in full
+    twice, blind, by different models (`scripts/vendor_reharvest.py`, rules fixed before
+    reading; protocol step 7). Of 225 compared calls the readings agreed on 222; two
+    adjudicators resolved the other three (two for the first reading, one for the second), none
+    unresolved. Every call that moved is listed on its record under `refreshed`. Microsoft's
+    base record verified against the real agreement (12 of 12 quotes) and was confirmed, not
+    re-read; Sana's DPA and termination fields were kept because those texts are unchanged.
+    Notable moves: Mistral now publishes separate commercial terms (segment prosumer ->
+    self-serve; cap basis fees-lookback); 37signals no longer publishes an SLA and does not
+    auto-renew; Fireworks now has a DPA and commits not to train on customer data; Meta's
+    training position is opt-out; Scribe permits training. Five more vendors' main terms were
+    read for termination, so: customer may terminate for material breach 71/103 (69%); notice
+    and cure 72/101 (71%), median 30 days (range 7-45, 72 stated); refund 39/71 (55%); vendor
+    may terminate without cause 54/104 (52%). The seeded second-reading draws are frozen and
+    the per-field accuracy figures are unchanged; the seven are reported apart as a census.
+    First readings and adjudicator a by claude-opus, second readings and adjudicator b by
+    claude-sonnet. 251 positions, none added. Still unread: Windsurf, Google (Gemini API) main
+    terms, xAI, Adobe, Cisco main terms, Zuora (redirects to unallowed hosts or refused by the
+    site).
 
-- **Splunk's DPA read (2026-12-06, batch 3).** The owner supplied the address of the DPA
-  Splunk publishes now ("Splunk Data Protection Agreement", in place of the US-based Dec 2024
-  addendum, which returns 403). Under a rule added before it was read, Splunk re-entered the
-  re-harvest for the calls batch 2 had kept for want of that document, and nothing else: two
-  blind readings of all four documents, 37 of 38 compared calls agreed. Written: breach
-  notification now quoted from the new DPA with a 48-hour deadline; subprocessor notice
-  (30 days) and objection, deletion at exit and audit reports present; no customer audit
-  right. One call outside what this pass may write is left as it was and listed: the record
-  says training is opt-in, the second reading said permitted, and both adjudicators found for
-  permitted (a Specific Terms clause lets Splunk train on data derived from Enterprise
-  Security submissions with no opt-out; the opt-in covers AI Offering data). DPA terms now
-  rest on 74 vendors' DPAs: subprocessor notice 72/73, objection 73/74, deletion at exit
-  72/72, customer audit right 59/72, audit reports 57/71. Across the three batches: 362
-  compared calls, 357 agreed, 5 adjudicated, none unresolved. 251 positions. The owner decided the same day to keep
-  the training call at opt-in (the field describes content sent to the AI Offerings); the
-  Enterprise Security clause is recorded in the record's notes as the exception.
+  - **Glean, Cursor and Splunk taken through the same re-harvest (2026-12-06, batch 2).** Two
+    blind readings each; 98 of 99 compared calls agreed and both adjudicators resolved the
+    other for the first reading. Glean's five documents are byte-identical to the texts on
+    file, so its base record is confirmed; its DPA and termination fields, never read before,
+    are now recorded. Cursor's terms changed and were re-read: arbitration is gone and the
+    governing law is Texas. Splunk's base is confirmed and nothing moved; its DPA still
+    cannot be fetched (HTTP 403), so its breach-notification call keeps its own read date and
+    its DPA terms stay `unclear` (protocol step 6). Termination figures now rest on 107
+    vendors' main terms: customer may terminate for material breach 72/105 (69%); notice and
+    cure 73/103 (71%), median 30 days (range 7-45, 73 stated); refund 40/72 (56%); vendor may
+    terminate without cause 55/106 (52%). Across both batches: 10 vendors, 324 compared calls,
+    320 agreed, none unresolved. Per-field accuracy of the seeded audits unchanged. Readers as
+    in batch 1. 251 positions.
 
-- **Unreleased** (2026-12-04) — corrections after a data audit. 234 positions, none added or
-  removed; no gate changed.
-  *Merger agreements counted once per deal.* Five agreements were in the corpus twice, as
-  signed and again as amended and restated by the same parties (Hill International, Aditxt,
-  Squarespace, Asset Entities, Twin Vee PowerCats). The restated agreement now counts and the
-  one it replaces does not: 617 -> 612 agreements, by year 114 / 127 / 124 / 130 / 117. The
-  rule is in `scripts/harvest_edgar.py` (an exhibit that opens "Amended and Restated Agreement
-  and Plan of Merger" and shares its form with an earlier exhibit of the same filer `restates`
-  it) and the manifest records each pair. All fifteen `edgar-ma-*` positions were rebuilt from
-  the committed readings; no present-share moved by more than 0.15 points (GAAP carve-out
-  97.40% -> 97.54%, announcement 98.70% -> 98.85%). The reader and its MAUD check are unchanged.
-  *Vendor notes.* 29 statements in `notes` that a field was unclear, written before the DPA or
-  SLA was read, now say "unclear at first reading" and give the field's present value. No field
-  changed.
-  *Documentation.* README and SKILL.md gave the vendor segments as 41 self-serve and 23
-  prosumer (39 and 25 since the second reading's corrections), fourteen vendors with an SLA
-  (40; the four SLA detail positions report on `all`), twenty-six SEC-filed signed agreements
-  (35), and listed conduct carve-outs from the cap as a known gap (measured since v0.30.0).
+  - **Splunk's DPA read (2026-12-06, batch 3).** The owner supplied the address of the DPA
+    Splunk publishes now ("Splunk Data Protection Agreement", in place of the US-based Dec 2024
+    addendum, which returns 403). Under a rule added before it was read, Splunk re-entered the
+    re-harvest for the calls batch 2 had kept for want of that document, and nothing else: two
+    blind readings of all four documents, 37 of 38 compared calls agreed. Written: breach
+    notification now quoted from the new DPA with a 48-hour deadline; subprocessor notice
+    (30 days) and objection, deletion at exit and audit reports present; no customer audit
+    right. One call outside what this pass may write is left as it was and listed: the record
+    says training is opt-in, the second reading said permitted, and both adjudicators found for
+    permitted (a Specific Terms clause lets Splunk train on data derived from Enterprise
+    Security submissions with no opt-out; the opt-in covers AI Offering data). DPA terms now
+    rest on 74 vendors' DPAs: subprocessor notice 72/73, objection 73/74, deletion at exit
+    72/72, customer audit right 59/72, audit reports 57/71. Across the three batches: 362
+    compared calls, 357 agreed, 5 adjudicated, none unresolved. 251 positions. The owner decided the same day to keep
+    the training call at opt-in (the field describes content sent to the AI Offerings); the
+    Enterprise Security clause is recorded in the record's notes as the exception.
 
-  *Workbench navigation.* No figure, gate or address changed; every existing link still opens
-  the same page. On a phone the landing page hid the overview, so topics, vendors and signed
-  agreements could be reached only by search: the overview now sits above the map there, with
-  the reading rules and corpus notes folded. Choosing a lens while a page is open on a phone
-  now shows the map (Back returns to the page), and returning to the map restores the place it
-  was left at. Topics, Vendors and Signed agreements are in the tab strip on every page, and
-  topics have an index page (`#topics`). The lens tabs follow deal context
-  (`LENS_ORDER` in `build_workbench.py`) and LEDGAR's lens is labelled "Mixed material
-  contracts" (still its own lens: its figures are declared floors). A lens with several
-  corpora has "Jump to" chips (`corpus_short` in `data/workbench.yaml`), and the corpus
-  heading stays in view while its rows scroll on a phone. A filtered map follows the open
-  position into its lens. The page's name clears lens, filter and search. Fixed: the top bar
-  was measured before its tabs were drawn, so pinned headings sat 35px too high.
-  The deal sheet's Print button is gone (it does nothing inside a hosted viewer; the browser's
-  own print still uses the print layout). Right-edge clipping at desktop widths: the tab strip
-  drops its counts below 1240px and fades where it still scrolls, cells in the side-by-side
-  comparison and the agreement pages wrap instead of running under the edge, and the
-  signed-agreements table says when columns are off to the right.
-  Fixed: where a host draws its toolbar over the top of the page (the Claude app on an iPad or
-  iPhone), the bar moved down to clear it but the content did not, so the top of every page
-  sat under the bar. The page now starts below the top inset.
+  - **2026-12-04** — corrections after a data audit. 234 positions, none added or
+    removed; no gate changed.
+    *Merger agreements counted once per deal.* Five agreements were in the corpus twice, as
+    signed and again as amended and restated by the same parties (Hill International, Aditxt,
+    Squarespace, Asset Entities, Twin Vee PowerCats). The restated agreement now counts and the
+    one it replaces does not: 617 -> 612 agreements, by year 114 / 127 / 124 / 130 / 117. The
+    rule is in `scripts/harvest_edgar.py` (an exhibit that opens "Amended and Restated Agreement
+    and Plan of Merger" and shares its form with an earlier exhibit of the same filer `restates`
+    it) and the manifest records each pair. All fifteen `edgar-ma-*` positions were rebuilt from
+    the committed readings; no present-share moved by more than 0.15 points (GAAP carve-out
+    97.40% -> 97.54%, announcement 98.70% -> 98.85%). The reader and its MAUD check are unchanged.
+    *Vendor notes.* 29 statements in `notes` that a field was unclear, written before the DPA or
+    SLA was read, now say "unclear at first reading" and give the field's present value. No field
+    changed.
+    *Documentation.* README and SKILL.md gave the vendor segments as 41 self-serve and 23
+    prosumer (39 and 25 since the second reading's corrections), fourteen vendors with an SLA
+    (40; the four SLA detail positions report on `all`), twenty-six SEC-filed signed agreements
+    (35), and listed conduct carve-outs from the cap as a known gap (measured since v0.30.0).
 
-  *Nine stale vendor records re-harvested.* Sourcegraph, Cloudflare, Google Cloud Platform,
-  Miro, Linear, Better Stack, Tresorit, Hugging Face and HackerOne were fetched again from the
-  vendors' own pages on 2026-12-04 and read again blind under the harvest protocol; 204 of 214
-  calls agreed with the record, and each of the ten differences was settled against the text.
-  Three calls changed. Sourcegraph `customer_data_training` no-training -> opt-in: its terms
-  were rewritten (last modified July 22, 2026) and the no-training sentence is gone. HackerOne
-  `customer_tfc` absent -> present (account cancellable at any time, no refund). Google Cloud
-  Platform `beta_carveout` unclear -> present, read from the Compute Engine SLA. Seven
-  re-read differences were left as first read, with the reason in each record's notes.
-  Tresorit's terms are a new version (29/10/2026) with every call and quote unchanged; Google's
-  main agreement is the November 18, 2026 version. Customer termination for convenience
-  55/107 -> 56/107; beta carve-out 70/105 -> 71/106; training no-training 23 -> 22, opt-in
-  9 -> 10. The sixteen records then still STALE were re-harvested in the entry above.
-- **Unreleased** — preparation for publication. No figure, gate, stratum or position changed.
-  `LICENSE` (all rights reserved; no rights claimed in third-party content), `NOTICE`
-  (sources, licences, changes; the LEDGAR MIT text), `SECURITY.md` and `CONTRIBUTING.md`
-  added. A not-legal-advice line in `SKILL.md` and at the end of the engine's text output.
-  The changelog moved here from the README, which gains install steps. The counterparty
-  view flags a vendor record read more than 90 days ago as STALE (`age_days_at_build` and
-  `stale_at_build` in `--json`). Two exemplars that named an individual were dropped
-  (`cuad-non-compete`, `ledgar-confidentiality`: three exemplars to two each), signature
-  blocks were cut from thirteen exhibit titles, and `scripts/personal_data.py` keeps both
-  out of future builds. `SKILL.md` no longer assumes the neighbouring skills are installed
-  and describes the estate index format itself. Three internal planning documents were
-  removed from `references/`. The repository is now `market-lookup`; the skill keeps its
-  name, `market-position-lookup`, and so does the tag on playbook blocks it writes.
-  Hardening after an audit, again with no figure moved: the engine loads YAML with libyaml's
-  safe loader where PyYAML has it (the bundled index in about 0.15 s, from 1.3 s), falling
-  back to the pure-Python safe loader; `screen_absent_calls.py` passes each pin through
-  `ota_sync.safe_ref` before it reaches git; `edgar_client.py` follows a redirect only to a
-  path it would fetch directly and caps a response at 200 MB, compressed or not; the
-  standalone workbench carries a content security policy that forbids every network request
-  (a `--fragment` build carries none); CI actions are pinned to commits and the job times out
-  at 20 minutes; `SKILL.md` Step 0 falls back to the working directory and
-  `~/.claude/skills` when the skill is not under `/mnt/skills`; `query_market.py --help`
-  describes each command and exit code.
+    *Workbench navigation.* No figure, gate or address changed; every existing link still opens
+    the same page. On a phone the landing page hid the overview, so topics, vendors and signed
+    agreements could be reached only by search: the overview now sits above the map there, with
+    the reading rules and corpus notes folded. Choosing a lens while a page is open on a phone
+    now shows the map (Back returns to the page), and returning to the map restores the place it
+    was left at. Topics, Vendors and Signed agreements are in the tab strip on every page, and
+    topics have an index page (`#topics`). The lens tabs follow deal context
+    (`LENS_ORDER` in `build_workbench.py`) and LEDGAR's lens is labelled "Mixed material
+    contracts" (still its own lens: its figures are declared floors). A lens with several
+    corpora has "Jump to" chips (`corpus_short` in `data/workbench.yaml`), and the corpus
+    heading stays in view while its rows scroll on a phone. A filtered map follows the open
+    position into its lens. The page's name clears lens, filter and search. Fixed: the top bar
+    was measured before its tabs were drawn, so pinned headings sat 35px too high.
+    The deal sheet's Print button is gone (it does nothing inside a hosted viewer; the browser's
+    own print still uses the print layout). Right-edge clipping at desktop widths: the tab strip
+    drops its counts below 1240px and fades where it still scrolls, cells in the side-by-side
+    comparison and the agreement pages wrap instead of running under the edge, and the
+    signed-agreements table says when columns are off to the right.
+    Fixed: where a host draws its toolbar over the top of the page (the Claude app on an iPad or
+    iPhone), the bar moved down to clear it but the content did not, so the top of every page
+    sat under the bar. The page now starts below the top inset.
 
-- **Unreleased** (2026-12-04) — the oldest vendor records re-harvested from the vendors' own
-  pages. 234 positions, none added or removed; no gate or stratum definition changed; still
-  113 vendors (49 enterprise, 39 self-serve, 25 prosumer; 44 AI). Sixteen records read on
-  2026-07-26 or 2026-08-25, mostly from archive snapshots, were queued and all sixteen refreshed.
-  *Unchanged documents, confirmed* (live text compared word for word with the snapshot first
-  read, or read again in full and blind): Bitwarden, Sinch Email, Vimeo, WeTransfer, sourcehut,
-  Overleaf, SurveyMonkey, Superhuman, Zoom (its page moved to www.zoom.com; the live text also
-  matches the archive version of 2026-12-03). Sinch Email's DPA moved to sinch.com and was read
-  there: same breach commitment.
-  *Documents that changed, or were never fully read*: GitLab (the July harvest was truncated
-  and all but one field unclear; the agreement, DPA and SLA page are now read, and the record
-  joins field set v2), Brevo (was a May 2024 archive snapshot, not v2-assessed; now the
-  October 2025 terms with DPA and SLA appendices), WP Engine (terms rewritten January 2026:
-  customer termination for convenience gone, arbitration replaced by Texas courts; SLA read,
-  99.95%), IPinfo (terms rewritten November 2026: a DPA now forms part of them and commits to
-  breach notice), Hygraph (new AI section: a no-training commitment), Automattic (November 2026
-  terms add a beta carve-out), Superhuman (DPA now reachable: breach notification unclear ->
-  present). Every moved call is listed on its record under `refreshed` with what it was.
-  OVHcloud (was a 2021 archive snapshot; now the January 2025 General Terms, the DPA and the
-  Public Cloud conditions as PDFs: warranty disclaimer and beta carve-out absent -> present,
-  SLA read at 99.99% for general purpose instances, a no-training line in the AI Endpoints
-  appendix; customer termination for convenience unclear -> absent on the General Terms).
-  Automattic's DPA is accepted from account settings and not published, so its breach
-  notification stays unclear.
-  *The nine other records older than 90 days* were re-harvested the same day in separate work
-  (the audit entry below: Sourcegraph, HackerOne and Google Cloud Platform each move a call);
-  those records stand as that work left them. No record is now dated before 2026-11-28. The
-  figures below are against the index before either refresh and include both.
-  *Figures that moved* (all-vendors stratum, present/assessed):
-  `vendor-liability-cap` 106/112 -> 107/113; `vendor-auto-renewal` 64/101 -> 65/102;
-  `vendor-customer-tfc` 55/107 -> 54/109; `vendor-unilateral-amendment` 97/111 -> 97/112;
-  `vendor-arbitration` 44/111 -> 43/112; `vendor-class-action-waiver` 41/111 -> 41/112;
-  `vendor-vendor-ip-indemnity` 74/112 -> 75/113; `vendor-warranty-disclaimer` 111/112 ->
-  113/113; `vendor-dpa-available` 89/112 -> 90/112; `vendor-publicity-rights` 56/112 -> 58/113;
-  `vendor-liability-supercap` 14/111 -> 14/113; `vendor-sla-commitment` 40/104 -> 43/108;
-  `vendor-sla-credits-sole-remedy` 35/42 -> 36/43; `vendor-breach-notification` 77/97 ->
-  81/100; `vendor-suspension-right` 105/111 -> 107/113; `vendor-renewal-price-increase-cap`
-  6/106 -> 6/108; `vendor-beta-carveout` 70/105 -> 74/108; `vendor-sla-termination-right` 6/40
-  -> 6/43; cap basis, training, governing law, SLA scope and the magnitudes each gain the new
-  records. Field set v2 now covers all 113 records (was 111).
-  *Checks*: every quote on the sixteen records is found in the text fetched
-  (`data/vendor-text-manifest.yaml`: 106 of 113 records verified, was 104; 1,142 of 1,207
-  quotes). Pins re-resolved for the sixteen only: 44 verified (was 47); GitLab, Brevo and
-  OVHcloud no-match, WP Engine and Sinch Email partial, because the archive's last version predates the page read. The
-  104 `absent` calls on the first fifteen were keyword-screened against the new text: five new hits,
-  each read, all the word in another sense (`data/vendor-absent-screen.yaml` is unchanged and
-  still describes the earlier run). The second-reading audit is unchanged: it scores sampled
-  vendors on the call that was audited (`refreshed.was`), not the refreshed one. The new
-  readings are single model readings checked by quote and, where a call moved, against the
-  text; they have not had a second blind reading.
+    *Nine stale vendor records re-harvested.* Sourcegraph, Cloudflare, Google Cloud Platform,
+    Miro, Linear, Better Stack, Tresorit, Hugging Face and HackerOne were fetched again from the
+    vendors' own pages on 2026-12-04 and read again blind under the harvest protocol; 204 of 214
+    calls agreed with the record, and each of the ten differences was settled against the text.
+    Three calls changed. Sourcegraph `customer_data_training` no-training -> opt-in: its terms
+    were rewritten (last modified July 22, 2026) and the no-training sentence is gone. HackerOne
+    `customer_tfc` absent -> present (account cancellable at any time, no refund). Google Cloud
+    Platform `beta_carveout` unclear -> present, read from the Compute Engine SLA. Seven
+    re-read differences were left as first read, with the reason in each record's notes.
+    Tresorit's terms are a new version (29/10/2026) with every call and quote unchanged; Google's
+    main agreement is the November 18, 2026 version. Customer termination for convenience
+    55/107 -> 56/107; beta carve-out 70/105 -> 71/106; training no-training 23 -> 22, opt-in
+    9 -> 10. The sixteen records then still STALE were re-harvested in the entry above.
+  - **Before publication** — preparation for publication. No figure, gate, stratum or position changed.
+    `LICENSE` (all rights reserved; no rights claimed in third-party content), `NOTICE`
+    (sources, licences, changes; the LEDGAR MIT text), `SECURITY.md` and `CONTRIBUTING.md`
+    added. A not-legal-advice line in `SKILL.md` and at the end of the engine's text output.
+    The changelog moved here from the README, which gains install steps. The counterparty
+    view flags a vendor record read more than 90 days ago as STALE (`age_days_at_build` and
+    `stale_at_build` in `--json`). Two exemplars that named an individual were dropped
+    (`cuad-non-compete`, `ledgar-confidentiality`: three exemplars to two each), signature
+    blocks were cut from thirteen exhibit titles, and `scripts/personal_data.py` keeps both
+    out of future builds. `SKILL.md` no longer assumes the neighbouring skills are installed
+    and describes the estate index format itself. Three internal planning documents were
+    removed from `references/`. The repository is now `market-lookup`; the skill keeps its
+    name, `market-position-lookup`, and so does the tag on playbook blocks it writes.
+    Hardening after an audit, again with no figure moved: the engine loads YAML with libyaml's
+    safe loader where PyYAML has it (the bundled index in about 0.15 s, from 1.3 s), falling
+    back to the pure-Python safe loader; `screen_absent_calls.py` passes each pin through
+    `ota_sync.safe_ref` before it reaches git; `edgar_client.py` follows a redirect only to a
+    path it would fetch directly and caps a response at 200 MB, compressed or not; the
+    standalone workbench carries a content security policy that forbids every network request
+    (a `--fragment` build carries none); CI actions are pinned to commits and the job times out
+    at 20 minutes; `SKILL.md` Step 0 falls back to the working directory and
+    `~/.claude/skills` when the skill is not under `/mnt/skills`; `query_market.py --help`
+    describes each command and exit code.
 
-- **Unreleased** (2026-12-04) — two checks on the model-read figures. 234 positions, none
-  added or removed; no gate or stratum changed.
-  *Vendor corpus, read twice* (`scripts/vendor_second_reading.py`,
-  `references/vendor-second-reading-rubric.md`; rules fixed before the sample was drawn). The
-  text behind each record was fetched and every quote checked against it: 104 of 113 records
-  verified, 1,107 of 1,183 quotes found (`data/vendor-text-manifest.yaml`: source, date,
-  SHA-256; the text itself is not committed). Nine records could not be verified (37signals,
-  Adobe, Brevo, Cisco, GitLab, Google (Gemini API), Microsoft, Supabase, Zuora). A second
-  reader read 36 sampled vendors blind (18 AI, 18 not); the 14 calls on which the readings
-  differed were each adjudicated twice against the text. 25 terms pass at 90% first-reading
-  accuracy (lowest: `segment` 92%, `customer_data_training` 93%, `renewal_notice_days` 93%);
-  six SLA-detail and breach-hours terms had fewer than 15 compared calls and are marked NOT
-  CHECKED; none failed. Governing law was not part of the second reading. Every vendor
-  position now carries a `caveat` and, where checked, a `reader_check`. The second reader and
-  adjudicators are models, not experts, so the accuracy is an upper bound.
-  *Figures that moved* (eight corrections, `corrected` on each record, listed in
-  `data/vendor-adjudication.yaml`): `vendor-unilateral-amendment` 96/111 -> 97/111
-  (LaunchDarkly); `vendor-publicity-rights` 55/112 -> 56/112 (Vimeo); `vendor-suspension-right`
-  106/111 -> 105/111 (Fastly); `vendor-beta-carveout` 69/105 -> 70/105 (Intric);
-  `vendor-cap-basis` fees-lookback 76 -> 75, greater-of 21 -> 22 and
-  `vendor-renewal-notice-magnitude` one 1-day value -> 30 (Overleaf); OpenRouter and Replicate
-  move from the self-serve to the prosumer segment, which moves those two strata on every
-  vendor position. Five differing calls stay unresolved and unchanged. A keyword screen of 693
-  `absent` calls on the verified records gave 23 hits (`data/vendor-absent-screen.yaml`); each
-  was read against the text: 22 stand, one was wrong and is corrected,
-  `vendor-liability-supercap` 13/111 -> 14/111 (Okta: indemnity liability capped at three
-  times twelve months' fees).
-  *EX-10 lens, disagreements adjudicated* (`scripts/adjudicate_readers.py`,
-  `references/adjudication-rubric.md`, `data/reader-adjudication.yaml`). All 183 cells on which
-  the reader and CUAD's experts differ, in 77 calibration contracts, were read again against
-  CUAD's text by two adjudicators working apart, not told who had said what: 158 for the
-  reader, 6 for the experts, 19 split (kept as the experts'). The adjudicators are models of
-  the reader's family, so this is weaker evidence than an expert's. A passed field must now
-  also show sensitivity and specificity of at least 0.80 on the adjudicated reference: none was
-  withheld. Adjudication admits nothing: the seven fields that failed the agreement rule
-  (change of control, exclusivity, most favoured nation, post-termination services, price
-  restrictions, termination for convenience, uncapped liability) would pass on the adjudicated
-  reference and stay withheld. No EX-10 count, prevalence or Wilson interval moved.
-  *New beside each EX-10 presence figure:* `reader_adjusted` (`scripts/reader_error.py`): the
-  Rogan-Gladen correction for the reader's measured misses and false finds with a
-  Lang-Reiczigel interval, published as the envelope of the intervals under the experts'
-  labels and under the adjudicated ones. Printed as READER-ADJUSTED, in `--json` and in the
-  workbench; bands and leverage still read the raw figure. All relationships, raw -> adjusted:
-  minimum commitment 24.0% [19.3-29.4] -> 24.0% [18.9-52.5]; warranty duration 16.0%
-  [12.1-20.8] -> 16.8% [6.8-22.8]; non-compete 15.3% [11.5-20.0] -> 14.3% [8.3-23.1]; audit
-  rights 63.3% [57.4-68.8] -> 64.1% [54.7-72.6]; IP ownership assignment 55.6% [49.7-61.4] ->
-  55.0% [43.3-63.2]; the other seven move by under a point with wider intervals.
-  *NDA lens, the same* (ContractNLI's text from a Hugging Face copy whose labels match the
-  shipped calibration file on all 50 documents). All 108 cells on which the reader and
-  ContractNLI's annotators differ, in 43 documents: 57 for the reader, 18 for the annotators,
-  33 split. The gate is applied to both yes/no questions a three-label reading answers
-  (entailed; addressed either way): none of the eight passed hypotheses was withheld. Five
-  failed hypotheses (nda-1, nda-4, nda-5, nda-7, nda-19) would pass on the adjudicated
-  reference and stay withheld; nda-16 (58% -> 60%, 20 of 21 cells split on whether return on
-  request is return on termination), nda-17 and nda-20 (11 of 16 cells for the annotators)
-  would not. No NDA count, prevalence or Wilson interval moved. New `reader_adjusted_entailed`
-  and `reader_adjusted_addressed` beside each checked figure, e.g. nda-18 57.3% [49.2-65.2]
-  -> 57.3% [48.2-73.7]; nda-11 14.7% [9.8-21.4] -> 14.7% [4.3-25.2]; nda-3 92.3% [86.8-95.7]
-  -> 95.4% [85.8-100].
+  - **2026-12-04** — the oldest vendor records re-harvested from the vendors' own
+    pages. 234 positions, none added or removed; no gate or stratum definition changed; still
+    113 vendors (49 enterprise, 39 self-serve, 25 prosumer; 44 AI). Sixteen records read on
+    2026-07-26 or 2026-08-25, mostly from archive snapshots, were queued and all sixteen refreshed.
+    *Unchanged documents, confirmed* (live text compared word for word with the snapshot first
+    read, or read again in full and blind): Bitwarden, Sinch Email, Vimeo, WeTransfer, sourcehut,
+    Overleaf, SurveyMonkey, Superhuman, Zoom (its page moved to www.zoom.com; the live text also
+    matches the archive version of 2026-12-03). Sinch Email's DPA moved to sinch.com and was read
+    there: same breach commitment.
+    *Documents that changed, or were never fully read*: GitLab (the July harvest was truncated
+    and all but one field unclear; the agreement, DPA and SLA page are now read, and the record
+    joins field set v2), Brevo (was a May 2024 archive snapshot, not v2-assessed; now the
+    October 2025 terms with DPA and SLA appendices), WP Engine (terms rewritten January 2026:
+    customer termination for convenience gone, arbitration replaced by Texas courts; SLA read,
+    99.95%), IPinfo (terms rewritten November 2026: a DPA now forms part of them and commits to
+    breach notice), Hygraph (new AI section: a no-training commitment), Automattic (November 2026
+    terms add a beta carve-out), Superhuman (DPA now reachable: breach notification unclear ->
+    present). Every moved call is listed on its record under `refreshed` with what it was.
+    OVHcloud (was a 2021 archive snapshot; now the January 2025 General Terms, the DPA and the
+    Public Cloud conditions as PDFs: warranty disclaimer and beta carve-out absent -> present,
+    SLA read at 99.99% for general purpose instances, a no-training line in the AI Endpoints
+    appendix; customer termination for convenience unclear -> absent on the General Terms).
+    Automattic's DPA is accepted from account settings and not published, so its breach
+    notification stays unclear.
+    *The nine other records older than 90 days* were re-harvested the same day in separate work
+    (the audit entry below: Sourcegraph, HackerOne and Google Cloud Platform each move a call);
+    those records stand as that work left them. No record is now dated before 2026-11-28. The
+    figures below are against the index before either refresh and include both.
+    *Figures that moved* (all-vendors stratum, present/assessed):
+    `vendor-liability-cap` 106/112 -> 107/113; `vendor-auto-renewal` 64/101 -> 65/102;
+    `vendor-customer-tfc` 55/107 -> 54/109; `vendor-unilateral-amendment` 97/111 -> 97/112;
+    `vendor-arbitration` 44/111 -> 43/112; `vendor-class-action-waiver` 41/111 -> 41/112;
+    `vendor-vendor-ip-indemnity` 74/112 -> 75/113; `vendor-warranty-disclaimer` 111/112 ->
+    113/113; `vendor-dpa-available` 89/112 -> 90/112; `vendor-publicity-rights` 56/112 -> 58/113;
+    `vendor-liability-supercap` 14/111 -> 14/113; `vendor-sla-commitment` 40/104 -> 43/108;
+    `vendor-sla-credits-sole-remedy` 35/42 -> 36/43; `vendor-breach-notification` 77/97 ->
+    81/100; `vendor-suspension-right` 105/111 -> 107/113; `vendor-renewal-price-increase-cap`
+    6/106 -> 6/108; `vendor-beta-carveout` 70/105 -> 74/108; `vendor-sla-termination-right` 6/40
+    -> 6/43; cap basis, training, governing law, SLA scope and the magnitudes each gain the new
+    records. Field set v2 now covers all 113 records (was 111).
+    *Checks*: every quote on the sixteen records is found in the text fetched
+    (`data/vendor-text-manifest.yaml`: 106 of 113 records verified, was 104; 1,142 of 1,207
+    quotes). Pins re-resolved for the sixteen only: 44 verified (was 47); GitLab, Brevo and
+    OVHcloud no-match, WP Engine and Sinch Email partial, because the archive's last version predates the page read. The
+    104 `absent` calls on the first fifteen were keyword-screened against the new text: five new hits,
+    each read, all the word in another sense (`data/vendor-absent-screen.yaml` is unchanged and
+    still describes the earlier run). The second-reading audit is unchanged: it scores sampled
+    vendors on the call that was audited (`refreshed.was`), not the refreshed one. The new
+    readings are single model readings checked by quote and, where a call moved, against the
+    text; they have not had a second blind reading.
+
+  - **2026-12-04** — two checks on the model-read figures. 234 positions, none
+    added or removed; no gate or stratum changed.
+    *Vendor corpus, read twice* (`scripts/vendor_second_reading.py`,
+    `references/vendor-second-reading-rubric.md`; rules fixed before the sample was drawn). The
+    text behind each record was fetched and every quote checked against it: 104 of 113 records
+    verified, 1,107 of 1,183 quotes found (`data/vendor-text-manifest.yaml`: source, date,
+    SHA-256; the text itself is not committed). Nine records could not be verified (37signals,
+    Adobe, Brevo, Cisco, GitLab, Google (Gemini API), Microsoft, Supabase, Zuora). A second
+    reader read 36 sampled vendors blind (18 AI, 18 not); the 14 calls on which the readings
+    differed were each adjudicated twice against the text. 25 terms pass at 90% first-reading
+    accuracy (lowest: `segment` 92%, `customer_data_training` 93%, `renewal_notice_days` 93%);
+    six SLA-detail and breach-hours terms had fewer than 15 compared calls and are marked NOT
+    CHECKED; none failed. Governing law was not part of the second reading. Every vendor
+    position now carries a `caveat` and, where checked, a `reader_check`. The second reader and
+    adjudicators are models, not experts, so the accuracy is an upper bound.
+    *Figures that moved* (eight corrections, `corrected` on each record, listed in
+    `data/vendor-adjudication.yaml`): `vendor-unilateral-amendment` 96/111 -> 97/111
+    (LaunchDarkly); `vendor-publicity-rights` 55/112 -> 56/112 (Vimeo); `vendor-suspension-right`
+    106/111 -> 105/111 (Fastly); `vendor-beta-carveout` 69/105 -> 70/105 (Intric);
+    `vendor-cap-basis` fees-lookback 76 -> 75, greater-of 21 -> 22 and
+    `vendor-renewal-notice-magnitude` one 1-day value -> 30 (Overleaf); OpenRouter and Replicate
+    move from the self-serve to the prosumer segment, which moves those two strata on every
+    vendor position. Five differing calls stay unresolved and unchanged. A keyword screen of 693
+    `absent` calls on the verified records gave 23 hits (`data/vendor-absent-screen.yaml`); each
+    was read against the text: 22 stand, one was wrong and is corrected,
+    `vendor-liability-supercap` 13/111 -> 14/111 (Okta: indemnity liability capped at three
+    times twelve months' fees).
+    *EX-10 lens, disagreements adjudicated* (`scripts/adjudicate_readers.py`,
+    `references/adjudication-rubric.md`, `data/reader-adjudication.yaml`). All 183 cells on which
+    the reader and CUAD's experts differ, in 77 calibration contracts, were read again against
+    CUAD's text by two adjudicators working apart, not told who had said what: 158 for the
+    reader, 6 for the experts, 19 split (kept as the experts'). The adjudicators are models of
+    the reader's family, so this is weaker evidence than an expert's. A passed field must now
+    also show sensitivity and specificity of at least 0.80 on the adjudicated reference: none was
+    withheld. Adjudication admits nothing: the seven fields that failed the agreement rule
+    (change of control, exclusivity, most favoured nation, post-termination services, price
+    restrictions, termination for convenience, uncapped liability) would pass on the adjudicated
+    reference and stay withheld. No EX-10 count, prevalence or Wilson interval moved.
+    *New beside each EX-10 presence figure:* `reader_adjusted` (`scripts/reader_error.py`): the
+    Rogan-Gladen correction for the reader's measured misses and false finds with a
+    Lang-Reiczigel interval, published as the envelope of the intervals under the experts'
+    labels and under the adjudicated ones. Printed as READER-ADJUSTED, in `--json` and in the
+    workbench; bands and leverage still read the raw figure. All relationships, raw -> adjusted:
+    minimum commitment 24.0% [19.3-29.4] -> 24.0% [18.9-52.5]; warranty duration 16.0%
+    [12.1-20.8] -> 16.8% [6.8-22.8]; non-compete 15.3% [11.5-20.0] -> 14.3% [8.3-23.1]; audit
+    rights 63.3% [57.4-68.8] -> 64.1% [54.7-72.6]; IP ownership assignment 55.6% [49.7-61.4] ->
+    55.0% [43.3-63.2]; the other seven move by under a point with wider intervals.
+    *NDA lens, the same* (ContractNLI's text from a Hugging Face copy whose labels match the
+    shipped calibration file on all 50 documents). All 108 cells on which the reader and
+    ContractNLI's annotators differ, in 43 documents: 57 for the reader, 18 for the annotators,
+    33 split. The gate is applied to both yes/no questions a three-label reading answers
+    (entailed; addressed either way): none of the eight passed hypotheses was withheld. Five
+    failed hypotheses (nda-1, nda-4, nda-5, nda-7, nda-19) would pass on the adjudicated
+    reference and stay withheld; nda-16 (58% -> 60%, 20 of 21 cells split on whether return on
+    request is return on termination), nda-17 and nda-20 (11 of 16 cells for the annotators)
+    would not. No NDA count, prevalence or Wilson interval moved. New `reader_adjusted_entailed`
+    and `reader_adjusted_addressed` beside each checked figure, e.g. nda-18 57.3% [49.2-65.2]
+    -> 57.3% [48.2-73.7]; nda-11 14.7% [9.8-21.4] -> 14.7% [4.3-25.2]; nda-3 92.3% [86.8-95.7]
+    -> 95.4% [85.8-100].
 
 - **v0.30.0** (2026-12-03) — the signed technology lens, deepened. 209 -> 234 positions; no
   existing figure, gate or stratum changed. New corpus `edgar-ex10-tech-terms-2022`: the 155
@@ -940,7 +949,7 @@ figures that moved. The canonical current version is the one named in `SKILL.md`
   unread: its repository stopped in February 2025 and its site is outside this session's
   network.
   (9) *Six candidate sources reviewed* — see "Sources reviewed 2026-11-29" in
-  [`references/corpus-roadmap.md`](references/corpus-roadmap.md).
+  `references/corpus-roadmap.md`.
 
 - **Audit of SEC-filed records** (2026-12-01; no version bump — no position or statistic
   changed). Every quote in the 35 SEC-filed records was re-checked against the exhibit as
@@ -1011,7 +1020,7 @@ figures that moved. The canonical current version is the one named in `SKILL.md`
   and convenience termination to `absent`; service levels and beta terms stay `unclear`.
   Limits: these are cases found by searching for particular wording, so they say nothing
   about how common a term is. The EDGAR searches behind them are in
-  [`references/corpus-roadmap.md`](references/corpus-roadmap.md).
+  `references/corpus-roadmap.md`.
 
 - **v0.21.0** (2026-12-01) — five more SEC-filed agreements (25 → 30 cases). No position
   added or changed. Same method: read in full, every quote checked against the filed text,
@@ -1061,13 +1070,13 @@ figures that moved. The canonical current version is the one named in `SKILL.md`
   (4) *Salesforce × Veeva* (2010 agreement, amendments to 2016, refiled 2026): a reseller
   deal; the cap formula is omitted.
   Fiserv's master agreements with banks were found and left out for now; see the second
-  search table in [`references/corpus-roadmap.md`](references/corpus-roadmap.md).
+  search table in `references/corpus-roadmap.md`.
 
 - **v0.18.0** (2026-11-30) — SEC-filed signed agreements. No position added or changed; ten
   cases added to the SIGNED AGREEMENTS layer (4 → 14).
   (1) *EDGAR survey*: run under the SEC's rules for automated access (declared contact, under
   2 requests a second, cached, `robots.txt` paths only) — see "EDGAR survey (2026-11-30)" in
-  [`references/corpus-roadmap.md`](references/corpus-roadmap.md). `scripts/edgar_client.py`
+  `references/corpus-roadmap.md`. `scripts/edgar_client.py`
   carries those rules and reads the contact from `EDGAR_USER_AGENT`.
   (2) *Ten exhibits read in full*, each quote checked mechanically against the filed text:
   Google Cloud × Block.one, Snap, Planet Labs and Workiva; AWS × VTEX (pricing addendum

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-only
-# Copyright (C) 2026 Warren Allen. Part of market-lookup; see LICENSE and NOTICE.
+# Copyright (C) 2026 Warren Allen. Part of market-position-lookup; see LICENSE and NOTICE.
 """Merger agreements filed on EDGAR since 2022, read by pattern and checked against MAUD.
 
 Two steps, both deterministic:

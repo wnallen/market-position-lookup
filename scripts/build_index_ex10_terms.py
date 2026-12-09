@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-only
-# Copyright (C) 2026 Warren Allen. Part of market-lookup; see LICENSE and NOTICE.
+# Copyright (C) 2026 Warren Allen. Part of market-position-lookup; see LICENSE and NOTICE.
 """The terms people fight over, read from the signed technology agreements of the EX-10 lens.
 
 build_index_ex10_edgar.py answers nineteen yes/no questions about each agreement. This second

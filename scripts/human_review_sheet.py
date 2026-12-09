@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-only
-# Copyright (C) 2026 Warren Allen. Part of market-lookup; see LICENSE and NOTICE.
+# Copyright (C) 2026 Warren Allen. Part of market-position-lookup; see LICENSE and NOTICE.
 """A blind sheet for a person to check the model adjudicators on the withheld fields.
 
 Adjudication admits nothing: a field that failed the agreement rule stays withheld even where

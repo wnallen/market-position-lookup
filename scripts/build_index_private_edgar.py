@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-only
-# Copyright (C) 2026 Warren Allen. Part of market-lookup; see LICENSE and NOTICE.
+# Copyright (C) 2026 Warren Allen. Part of market-position-lookup; see LICENSE and NOTICE.
 """Private-target purchase agreements on EDGAR, 2022 onward: a random sample read by model
 readers, and the index positions built from those readings.
 

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-only
-# Copyright (C) 2026 Warren Allen. Part of market-lookup; see LICENSE and NOTICE.
+# Copyright (C) 2026 Warren Allen. Part of market-position-lookup; see LICENSE and NOTICE.
 """scripts/vendor_reharvest.py (rules of 2026-12-06), on small fixtures: no network, no text store.
 
     python3 -m unittest tests.test_reharvest

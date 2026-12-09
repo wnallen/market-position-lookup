@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-only
-# Copyright (C) 2026 Warren Allen. Part of market-lookup; see LICENSE and NOTICE.
+# Copyright (C) 2026 Warren Allen. Part of market-position-lookup; see LICENSE and NOTICE.
 """Build a schema-1.2 market-index fragment from CUAD v1 (Hendrycks et al., NeurIPS 2021).
 
 510 commercial contracts from EDGAR, 41 expert-labeled categories. Presence prevalence is taken

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-only
-# Copyright (C) 2026 Warren Allen. Part of market-lookup; see LICENSE and NOTICE.
+# Copyright (C) 2026 Warren Allen. Part of market-position-lookup; see LICENSE and NOTICE.
 """Fetch the published expert corpora for a from-source rebuild, and hold each to its pin.
 
 data/raw-corpora.yaml names each corpus's repository, file, pinned commit and the SHA-256 the
@@ -31,7 +31,7 @@ import yaml
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 PINS = os.path.join(ROOT, "data", "raw-corpora.yaml")
-UA = "market-lookup-rebuild-check"
+UA = "market-position-lookup-rebuild-check"
 
 
 def get(url, accept=None):

@@ -1,9 +1,9 @@
-# market-lookup
+# market-position-lookup
 
 Empirical "what's market?" engine for contract provisions. Answers prevalence questions from a
 bundled, reproducible index with Wilson 95% confidence intervals, strata, verbatim exemplar
 language, and a hard insufficiency gate — so a market claim quoted in a negotiation traces to a
-dataset run, not to model recall. It ships as a Claude Skill named `market-position-lookup`.
+dataset run, not to model recall. It ships as a Claude Skill of the same name.
 
 > **Disclaimer**
 >
@@ -32,9 +32,8 @@ is set to your own name and contact email.
 To use it as a Claude Skill, keep the folder whole (`SKILL.md` at its root, with `data/`,
 `scripts/` and `references/` beside it) and add it wherever your Claude product loads skills
 from; for Claude Code that is a `market-position-lookup/` folder under `.claude/skills/`. The
-folder should carry the skill's name, `market-position-lookup`, not the repository's: where
-skills are mounted under `/mnt/skills` the skill finds its own scripts by that name, which is
-why the clone above names it so. Elsewhere it falls back to looking for
+folder should keep that name, which is the skill's and the repository's: where skills are
+mounted under `/mnt/skills` the skill finds its own scripts by it. Elsewhere it falls back to looking for
 `scripts/query_market.py` under the working directory and `~/.claude/skills`.
 
 ## Quick start

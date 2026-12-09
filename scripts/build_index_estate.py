@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-only
-# Copyright (C) 2026 Warren Allen. Part of market-lookup; see LICENSE and NOTICE.
+# Copyright (C) 2026 Warren Allen. Part of market-position-lookup; see LICENSE and NOTICE.
 """Build a schema-1.2 market-index fragment from a contract-estate-interrogator
 estate-index.yaml (P3 join). The estate is the user's OWN executed book — a census, not a
 sample — so positions carry census: true and are reported descriptively (exact proportions,

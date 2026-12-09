@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-only
-# Copyright (C) 2026 Warren Allen. Part of market-lookup; see LICENSE and NOTICE.
+# Copyright (C) 2026 Warren Allen. Part of market-position-lookup; see LICENSE and NOTICE.
 """The single-contract review: one synthetic agreement and one synthetic NDA, each read blind
 under the fixed rubrics by a model reader (tests/fixtures/review/*-out), joined to the index.
 

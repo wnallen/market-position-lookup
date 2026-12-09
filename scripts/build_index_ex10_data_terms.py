@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-only
-# Copyright (C) 2026 Warren Allen. Part of market-lookup; see LICENSE and NOTICE.
+# Copyright (C) 2026 Warren Allen. Part of market-position-lookup; see LICENSE and NOTICE.
 """Data terms of the signed technology agreements: a third reading of the EX-10 technology exhibits.
 
 build_index_ex10_terms.py read the technology relationships for the liability cap, indemnities,

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-only
-# Copyright (C) 2026 Warren Allen. Part of market-lookup; see LICENSE and NOTICE.
+# Copyright (C) 2026 Warren Allen. Part of market-position-lookup; see LICENSE and NOTICE.
 """The vendor corpus, checked: the text behind each record, and a second reading of a sample.
 
 The vendor corpus is model-extracted and had no accuracy figure. ContractNLI and CUAD carry no

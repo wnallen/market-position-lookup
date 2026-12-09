@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-only
-# Copyright (C) 2026 Warren Allen. Part of market-lookup; see LICENSE and NOTICE.
+# Copyright (C) 2026 Warren Allen. Part of market-position-lookup; see LICENSE and NOTICE.
 """Pattern reader for the money terms of a public-target merger agreement that MAUD does not
 label: the target's termination fee, a reverse termination fee payable by the buyer, a
 go-shop period, and the equity value the fee can be measured against (cash price per share

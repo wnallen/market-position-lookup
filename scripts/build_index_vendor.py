@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-only
-# Copyright (C) 2026 Warren Allen. Part of market-lookup; see LICENSE and NOTICE.
+# Copyright (C) 2026 Warren Allen. Part of market-position-lookup; see LICENSE and NOTICE.
 """Build a schema-1.2 market-index fragment from vendor-corpus.yaml (P2 vendor public terms).
 
 Presence positions count `present` over (present + absent); `unclear` records are excluded from

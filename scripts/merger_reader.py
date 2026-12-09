@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-only
-# Copyright (C) 2026 Warren Allen. Part of market-lookup; see LICENSE and NOTICE.
+# Copyright (C) 2026 Warren Allen. Part of market-position-lookup; see LICENSE and NOTICE.
 """Pattern reader for merger agreements: locates the target's Material Adverse Effect
 definition and the interim operating covenants, and answers a fixed set of MAUD's questions
 from the wording found there: yes/no questions about the definition and the covenants, and

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-only
-# Copyright (C) 2026 Warren Allen. Part of market-lookup; see LICENSE and NOTICE.
+# Copyright (C) 2026 Warren Allen. Part of market-position-lookup; see LICENSE and NOTICE.
 """Throttled, cached client for SEC EDGAR, written to the SEC's rules for automated access.
 
 Rules followed (https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data,

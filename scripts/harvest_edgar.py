@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-only
-# Copyright (C) 2026 Warren Allen. Part of market-lookup; see LICENSE and NOTICE.
+# Copyright (C) 2026 Warren Allen. Part of market-position-lookup; see LICENSE and NOTICE.
 """Harvest EDGAR exhibit populations into manifests, through scripts/edgar_client.py.
 
 Profiles (all set by the 2026-11-30 survey of EDGAR full-text search):

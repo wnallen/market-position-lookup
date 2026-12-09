@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-only
-# Copyright (C) 2026 Warren Allen. Part of market-lookup; see LICENSE and NOTICE.
+# Copyright (C) 2026 Warren Allen. Part of market-position-lookup; see LICENSE and NOTICE.
 """Pattern reader for private-target acquisition agreements (stock, equity and asset purchase
 agreements): answers a fixed set of yes/no questions about deal structure from the agreement's
 own wording, and reads the general survival period of the representations where one is stated.

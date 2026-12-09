@@ -1,10 +1,13 @@
 # Changelog
 
-Every release of market-lookup (the `market-position-lookup` skill): what changed, and the
+Every release of market-position-lookup (the repository and the skill share the name): what changed, and the
 figures that moved. The canonical current version is the one named in `SKILL.md`.
 
-- **Unreleased** (2026-12-09) — the public repository is `wnallen/market-position-lookup`. The
-  README's clone command and the workbench's source link point there; no figure moved.
+- **Unreleased** (2026-12-09) — the public repository is `wnallen/market-position-lookup`, and
+  the project takes the skill's name throughout: the README, `LICENSE`, `NOTICE`, the file
+  headers, the workbench footer and the corpus fetcher's user agent no longer say
+  `market-lookup`. The README's clone command and the workbench's source link point to the
+  public repository. No figure moved.
 - **Unreleased** (2026-12-08) — individuals' names removed from the reading files; no figure
   moved and the index is byte-for-byte the same. Sixteen people named in public filings (as a
   party in 12 records, inside a quote or note in 3) are now `an individual (name withheld)`;

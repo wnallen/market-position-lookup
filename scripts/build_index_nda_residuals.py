@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-only
-# Copyright (C) 2026 Warren Allen. Part of market-lookup; see LICENSE and NOTICE.
+# Copyright (C) 2026 Warren Allen. Part of market-position-lookup; see LICENSE and NOTICE.
 """Residuals clauses in the tender-offer confidentiality agreements: a second reading of the 143
 deal NDAs for one term ContractNLI does not label (references/nda-residuals-rubric.md).
 

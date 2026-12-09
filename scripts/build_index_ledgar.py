@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-only
-# Copyright (C) 2026 Warren Allen. Part of market-lookup; see LICENSE and NOTICE.
+# Copyright (C) 2026 Warren Allen. Part of market-position-lookup; see LICENSE and NOTICE.
 """Build a schema-1.2 fragment from LEDGAR (Tuggener et al., LREC 2020): DECLARED prevalence.
 
 LEDGAR is every paragraph of an EDGAR EX-10 exhibit (10-K/10-Q/8-K filings, 2016-2019, HTML

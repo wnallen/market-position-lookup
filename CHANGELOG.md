@@ -3,6 +3,13 @@
 Every release of market-position-lookup (the repository and the skill share the name): what changed, and the
 figures that moved. The canonical current version is the one named in `SKILL.md`.
 
+- **Unreleased** (2026-12-09) — the not-legal-advice line now travels with every output
+  format. `query_market.py --json` payloads (every command, gated or not) carry a
+  `disclaimer` field; `brief --md` ends with it in italics; `--md` on any other command, which
+  prints text, no longer drops the text line. `annotate_playbook.py apply` writes a
+  `disclaimer` key into each `market:` block and into `market-writeback-report.json`, so the
+  caveat reaches redliner Word comments with the figure. A test holds every format to it.
+  No figure moved.
 - **Unreleased** (2026-12-09) — the public repository is `wnallen/market-position-lookup`, and
   the project takes the skill's name throughout: the README, `LICENSE`, `NOTICE`, the file
   headers, the workbench footer and the corpus fetcher's user agent no longer say

@@ -28,8 +28,10 @@ in live negotiations; an overstated market claim gets tested by opposing counsel
 corpora: informational, possibly incomplete or out of date, and no substitute for a qualified
 attorney's review before it is relied on or put to a counterparty. Prevalence is not a legal
 standard and does not establish that a provision is reasonable or enforceable. The query
-engine ends its text output with a one-line form of this; keep that line when you relay a
-market read, and say it once in your own words when you answer without quoting the output.
+engine ends its text output with a one-line form of this (a `disclaimer` field in `--json`,
+a closing line in `brief --md`, and a `disclaimer` key in every playbook `market:` block);
+keep it when you relay a market read, and say it once in your own words when you answer
+without quoting the output.
 
 ## Fast-path default
 

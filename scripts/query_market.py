@@ -808,7 +808,7 @@ def cmd_gaps(ix, as_json=False):
              "related": [r for r in (g.get("related") or []) if r in ix["positions"]],
              "related_note": g.get("related_note")} for g in gaps]
     if as_json:
-        print(json.dumps({"command": "gaps", "gaps": rows}, indent=1))
+        emit_json({"command": "gaps", "gaps": rows})
         return 0
     print(f"KNOWN GAPS  {len(rows)} provisions the index does not measure. A query naming one "
           "returns KNOWN GAP and no figure.")
@@ -1286,7 +1286,7 @@ def cmd_query(ix, term, stratum, as_json=False, posture="ask"):
                            "empirical market claim can be made."}
             if gap:
                 out["known_gap"] = gap_payload(gap)
-            print(json.dumps(out, indent=1))
+            emit_json(out)
             return 2
         if gap:
             print_gap(ix, term, gap)
@@ -1301,13 +1301,13 @@ def cmd_query(ix, term, stratum, as_json=False, posture="ask"):
         return 2
     if len(hits) > 1:
         if as_json:
-            print(json.dumps({"command": "query", "term": term, "gate": "AMBIGUOUS",
+            emit_json({"command": "query", "term": term, "gate": "AMBIGUOUS",
                               "matches": [{"position": pid,
                                            "short_description": ix["positions"][pid]["short_description"],
                                            "corpus": ix["corpora"][ix["positions"][pid]["corpus"]]["name"],
                                            "kind": ix["positions"][pid]["kind"],
                                            "summary": _amb_summary(ix, pid)}
-                                          for pid in hits]}, indent=1))
+                                          for pid in hits]})
             return 3
         print(f"AMBIGUOUS: '{term}' matches {len(hits)} positions — disambiguate:")
         for pid in hits:
@@ -1324,14 +1324,14 @@ def cmd_query(ix, term, stratum, as_json=False, posture="ask"):
         return 2
     if stratum not in (p.get("strata") or {}):
         if as_json:
-            print(json.dumps({"command": "query", "position": pid, "gate": "NO_SUCH_STRATUM",
-                              "requested": stratum, "available": list(p["strata"])}, indent=1))
+            emit_json({"command": "query", "position": pid, "gate": "NO_SUCH_STRATUM",
+                              "requested": stratum, "available": list(p["strata"])})
             return 2
         print(f"NO SUCH STRATUM for {pid}: '{stratum}'. Available: {', '.join(p['strata'])}")
         return 2
     if as_json:
         payload, rc = build_query_payload(ix, pid, p, stratum)
-        print(json.dumps(payload, indent=1))
+        emit_json(payload)
         return rc
     s = p["strata"][stratum]
     print_common_header(ix, pid, p, stratum, c)
@@ -1757,7 +1757,7 @@ def build_compare_payload(ix, term, stratum_market, stratum_estate):
 
 def cmd_compare_json(ix, term, stratum_market, stratum_estate):
     payload, rc = build_compare_payload(ix, term, stratum_market, stratum_estate)
-    print(json.dumps(payload, indent=1))
+    emit_json(payload)
     return rc
 
 
@@ -1919,7 +1919,7 @@ def build_check_payload(ix, term, raw_value, stratum):
 def cmd_check(ix, term, raw_value, stratum, as_json=False):
     d, rc = build_check_payload(ix, term, raw_value, stratum)
     if as_json:
-        print(json.dumps(d, indent=1))
+        emit_json(d)
         return rc
     g = d["gate"]
     if g == "NO_MATCH" and d.get("known_gap"):
@@ -2095,7 +2095,7 @@ def _brief_figure(r):
 def cmd_brief(ix, asks, resists, fmt="text"):
     d, rc = build_brief_payload(ix, asks, resists)
     if fmt == "json":
-        print(json.dumps(d, indent=1))
+        emit_json(d)
         return rc
     sm = d["summary"]
     head = (f"{sm['strong']} strong / {sm['contested']} contested / {sm['weak']} weak"
@@ -2492,7 +2492,7 @@ def cmd_vendor(ix, term, as_json=False):
     corpus, signed = resolve_vendor(ix, term)
     if len(corpus) > 1:
         if as_json:
-            print(json.dumps({"command": "vendor", "term": term, "gate": "AMBIGUOUS", "matches": corpus}, indent=1))
+            emit_json({"command": "vendor", "term": term, "gate": "AMBIGUOUS", "matches": corpus})
         else:
             print(f"AMBIGUOUS: '{term}' matches {len(corpus)} vendors — name one: {'; '.join(corpus)}")
         return 3
@@ -2501,7 +2501,7 @@ def cmd_vendor(ix, term, as_json=False):
         if len(keys) == 1:
             payload = build_signed_only_payload(ix, signed[0])
             if as_json:
-                print(json.dumps(payload, indent=1))
+                emit_json(payload)
                 return 0
             print(f"VENDOR  {signed[0]} — not in the vendor corpus")
             print(f"NOTE  {payload['note']}")
@@ -2511,8 +2511,8 @@ def cmd_vendor(ix, term, as_json=False):
         import difflib
         near = difflib.get_close_matches(term, vendor_names(ix), n=5, cutoff=0.6)
         if as_json:
-            print(json.dumps({"command": "vendor", "term": term, "gate": "NO_MATCH",
-                              "did_you_mean": near, "signed_matches": signed}, indent=1))
+            emit_json({"command": "vendor", "term": term, "gate": "NO_MATCH",
+                              "did_you_mean": near, "signed_matches": signed})
             return 2
         print(f"NO MATCH: no vendor named '{term}' among the {len(vendor_names(ix))} in the corpus. "
               "No claim can be made about this vendor's paper from the index.")
@@ -2523,7 +2523,7 @@ def cmd_vendor(ix, term, as_json=False):
         return 2
     payload = build_vendor_payload(ix, corpus[0])
     if as_json:
-        print(json.dumps(payload, indent=1))
+        emit_json(payload)
         return 0
     d = payload["document"]
     print(f"VENDOR  {payload['vendor']}" + (f" — {d['document']}" if d.get("document") else ""))
@@ -2597,7 +2597,7 @@ def build_moves_payload(ix):
 def cmd_moves(ix, as_json=False):
     d = build_moves_payload(ix)
     if as_json:
-        print(json.dumps(d, indent=1))
+        emit_json(d)
         return 0
     print("MOVES  where a signed agreement differs from the same vendor's public opening paper")
     print(f"NOTE  {d['note']}")
@@ -2617,6 +2617,12 @@ def cmd_moves(ix, as_json=False):
 DISCLAIMER = ("NOT LEGAL ADVICE  Statistical summary of public corpora, for information only; it may be "
               "incomplete or out of date. Have a qualified attorney review it before relying on it "
               "or putting it to a counterparty. Prevalence is not a legal standard.")
+
+
+def emit_json(payload):
+    """Print a --json payload with the disclaimer attached, so it travels with the figures
+    when the JSON is piped, stored or relayed (text output ends with the same line)."""
+    print(json.dumps({**payload, "disclaimer": DISCLAIMER}, indent=1))
 
 
 COMMANDS_HELP = """commands:
@@ -2677,8 +2683,10 @@ def main():
         return cmd_validate(ix)
     try:
         rc = _dispatch(ix, args)
-        if not args.json and not args.md and args.command not in ("list", "stats"):
-            print(DISCLAIMER)
+        # --json payloads carry the disclaimer as a field (emit_json); --md is honoured by
+        # brief only, so any other command printed text and still needs the text line.
+        if not args.json and args.command not in ("list", "stats"):
+            print(f"\n*{DISCLAIMER}*" if args.md and args.command == "brief" else DISCLAIMER)
         return rc
     except (KeyError, TypeError, ValueError, AttributeError, IndexError) as e:
         # A hand-edited or user-supplied index can be malformed in ways that only validate

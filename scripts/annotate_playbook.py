@@ -45,6 +45,11 @@ MIN_DIST_N = 30
 CONTRA_CAUTION = 0.15
 MARKET_KEY = "market"
 TOOL_TAG = "market-position-lookup"
+# Rides in every market block (and the write-back report) so the caveat travels with the
+# figure into redliner Word comments, where the query engine's own footer never reaches.
+DISCLAIMER = ("Not legal advice: statistical summary of public corpora, possibly incomplete or "
+              "out of date. Have a qualified attorney review before relying on it or putting it "
+              "to a counterparty. Prevalence is not a legal standard.")
 
 # --- position recognition: mirrors playbook-drift-auditor/scripts/inventory_positions.py ---
 TAG_VALUES = {"preferred", "fallback", "walkaway", "walk-away", "walk_away"}
@@ -248,6 +253,7 @@ def build_block(ix, pid, stratum):
         block["status"] = "caution"
         if p.get("see_also"):
             block["see_also"] = p["see_also"]
+    block["disclaimer"] = DISCLAIMER
     return block, None
 
 
@@ -326,7 +332,7 @@ def cmd_apply(args):
             ryaml.dump(data, fh)
     Path(outdir / "market-writeback-report.json").write_text(json.dumps({
         "as_of": ix.get("built"), "applied": applied, "non_ok": skipped, "errors": errors,
-        "detail": report}, indent=2))
+        "detail": report, "disclaimer": DISCLAIMER}, indent=2))
     print(f"Annotated suite -> {outdir}: {applied} market blocks written "
           f"({skipped} non-ok status), {errors} errors. Report: market-writeback-report.json")
     return 1 if errors else 0

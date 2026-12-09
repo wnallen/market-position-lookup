@@ -315,6 +315,32 @@ class Cli(unittest.TestCase):
         self.assertEqual(run("brief", "--ask", "cuad-anti-assignment")[0], 0)
 
 
+class Disclaimer(unittest.TestCase):
+    """The not-legal-advice line travels with every market read, in every output format."""
+    CALLS = [("query", "nda-18"), ("query", "zzz unindexed widget"), ("query", "non-solicit"),
+             ("check", "cuad-renewal-notice-magnitude", "3 months"), ("gaps",), ("moves",),
+             ("vendor", "Salesforce"), ("brief", "--ask", "cuad-anti-assignment")]
+
+    def test_text_output_ends_with_it(self):
+        for c in self.CALLS:
+            self.assertIn(qm.DISCLAIMER, run(*c)[1], c)
+
+    def test_json_payloads_carry_it(self):
+        for c in self.CALLS:
+            self.assertEqual(json.loads(run(*c, "--json")[1])["disclaimer"], qm.DISCLAIMER, c)
+
+    def test_markdown_carries_it(self):
+        self.assertIn(f"*{qm.DISCLAIMER}*", run("brief", "--ask", "cuad-anti-assignment", "--md")[1])
+        # --md is honoured by brief only: another command prints text, with the text line
+        self.assertIn(qm.DISCLAIMER, run("query", "nda-18", "--md")[1])
+
+    def test_playbook_market_blocks_carry_it(self):
+        import annotate_playbook as ap
+        block, err = ap.build_block(IX, "nda-18", "all")
+        self.assertIsNone(err)
+        self.assertEqual(block["disclaimer"], ap.DISCLAIMER)
+
+
 class Workbench(unittest.TestCase):
     def test_shipped_workbench_matches_index(self):
         r = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "build_workbench.py"),

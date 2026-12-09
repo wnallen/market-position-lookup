@@ -553,20 +553,22 @@ python3 scripts/build_index_ledgar.py --jsonl sec_corpus_2016-2019.jsonl --out /
     --audit data/ledgar-audit.json --cuad-json CUADv1.json     # 1.4 GB raw file, ~2 min
 python3 scripts/merge_indexes.py /tmp/cnli.yaml /tmp/cuad.yaml /tmp/vendor.yaml /tmp/caps.yaml \
     /tmp/maud.yaml /tmp/ledgar.yaml --out data/market-index.yaml
-# the four EDGAR corpora are not fragments: splice them into the merged index, or it ships 65 short
+# the six EDGAR corpora are not fragments: splice them into the merged index, or it ships 98 short
 python3 scripts/build_index_merger_edgar.py build --from-readings --into data/market-index.yaml
 python3 scripts/build_index_ex10_edgar.py build --into data/market-index.yaml
 python3 scripts/build_index_ex10_terms.py build --into data/market-index.yaml   # after the line above: it reads that lens's relationships
+python3 scripts/build_index_ex10_clauses.py build --into data/market-index.yaml
 python3 scripts/build_index_nda_edgar.py build --into data/market-index.yaml
-python3 scripts/query_market.py validate    # expect 251 positions across 10 corpora (113 vendors; 275 EX-10 relationships)
+python3 scripts/build_index_private_edgar.py build --into data/market-index.yaml
+python3 scripts/query_market.py validate    # expect 279 positions across 12 corpora (113 vendors; 275 EX-10 relationships)
 python3 scripts/build_exemplars_acord.py --acord-dir "ACORD Dataset & ReadMe (external)"
 python3 scripts/build_workbench.py          # the shipped workbench must follow the index
 python3 scripts/rebuild_check.py            # the whole recipe in a scratch copy, compared with what is shipped
 python3 -m unittest discover tests          # gates still hold; workbench matches the index
 ```
 
-`merge_indexes.py` writes only the fragments it is given, so the four `build --into` lines are
-part of every re-merge. All four run from committed files with no network: `--from-readings` takes
+`merge_indexes.py` writes only the fragments it is given, so the six `build --into` lines are
+part of every re-merge. All six run from committed files with no network: `--from-readings` takes
 the merger answers from `data/edgar-merger-readings.yaml`; without it the merger build
 re-reads all 612 exhibits (EDGAR cache or network, declared contact required).
 

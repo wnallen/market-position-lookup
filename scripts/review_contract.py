@@ -170,8 +170,18 @@ def _xml(z, name):
     if info.file_size > MAX_UNZIPPED:
         sys.exit("FATAL: the document is too large to read")
     raw = z.read(info)
-    if b"<!DOCTYPE" in raw or b"<!ENTITY" in raw:
+    # Word writes no DOCTYPE, and one can declare entities that expand without limit. The parser
+    # is asked, not the bytes: a search for "<!DOCTYPE" misses a part encoded as UTF-16.
+    from xml.parsers import expat
+
+    def refuse(*_):
         sys.exit("FATAL: the .docx declares XML entities; not read")
+    probe = expat.ParserCreate()
+    probe.StartDoctypeDeclHandler = refuse
+    try:
+        probe.Parse(raw, True)
+    except expat.ExpatError:
+        sys.exit("FATAL: not a readable .docx (malformed XML)")
     return ET.fromstring(raw)
 
 

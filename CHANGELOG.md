@@ -3,6 +3,13 @@
 Every release of market-position-lookup (the repository and the skill share the name): what changed, and the
 figures that moved. The canonical current version is the one named in `SKILL.md`.
 
+- **Unreleased** (2026-12-09) — two audit fixes; no figure moved. (1) `review_contract.py`
+  refused a .docx that declares XML entities by searching its bytes for `<!DOCTYPE`, which a
+  part encoded as UTF-16 passed, entities expanded. The parser now refuses the declaration
+  itself, in any encoding, and a malformed part ends in a plain message; a test holds both
+  encodings to it. (2) The rebuild recipe in `SKILL.md` spliced four EDGAR corpora and expected
+  251 positions across 10 corpora. It now names all six, as `rebuild_check.py` runs them
+  (adding the clause reading and the private deals), and expects 279 across 12.
 - **Unreleased** (2026-12-09) — the not-legal-advice line now travels with every output
   format. `query_market.py --json` payloads (every command, gated or not) carry a
   `disclaimer` field; `brief --md` ends with it in italics; `--md` on any other command, which

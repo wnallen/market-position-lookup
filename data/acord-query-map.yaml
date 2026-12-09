@@ -1,0 +1,42 @@
+# Curated map: index position -> ACORD drafting queries whose attorney-rated clauses are
+# useful precedent for that position. Consumed by scripts/build_exemplars_acord.py.
+# CURATED, never generated: an ACORD query is a specific drafting ask ("cap on liability
+# equals 12 months payment"), and a loose mapping would put the wrong language beside a
+# figure. Query strings must match ACORD's queries.jsonl exactly (the builder hard-fails
+# otherwise). A precedent is drafting language, never evidence of prevalence.
+positions:
+  cuad-cap-on-liability: [cap on liability, mutual liability cap, Cap on liability equals 12 months payment]
+  cuad-cap-structure: [Cap on liability equals 12 months payment, Fix fee liability cap, liability cap is based on purchase price]
+  cuad-uncapped-liability: [liability cap carveouts, indemnification carveout to cap on liability, confidentiality exceptions to liability cap]
+  vendor-liability-cap: [cap on liability, Cap on liability equals 12 months payment, mutual liability cap]
+  vendor-cap-basis: [Cap on liability equals 12 months payment, Fix fee liability cap]
+  vendor-liability-supercap: [two parties having different liability caps and/or carveouts, confidentiality exceptions to liability cap]
+  vendor-warranty-disclaimer: ['"as-is" clause', warranty disclaimer clause that disclaims implied warranties of merchantability and fitness for a particular purpose]
+  vendor-vendor-ip-indemnity: [third party IP infringement indemnity, IP infringement indemnity that covers trademark or copyright, indemnification clause that allows indemnifying party to control defenses]
+  cuad-governing-law: [New York Governing Law, England Governing Law]
+  cuad-most-favored-nation: [Most Favored Nation Clause]
+  cuad-renewal-term: [Renewal clause that requires notice to Renew, Clause that requires notice to terminate auto-renew]
+  cuad-notice-period-to-terminate-renewal: [Clause that requires notice to terminate auto-renew]
+  vendor-auto-renewal: [Clause that requires notice to terminate auto-renew]
+  cuad-termination-for-convenience: [Termination for Convenience]
+  vendor-customer-tfc: [Termination for Convenience]
+  cuad-non-compete: [Non-compete bound by time and territory]
+  cuad-exclusivity: [Exclusivity bound by time and territory]
+  cuad-no-solicit-of-customers: [No-Solicit of Customers]
+  cuad-no-solicit-of-employees: [No-Solicit Of Employees not bound by time or longer than 12 months]
+  cuad-non-disparagement: [Non-Disparagement]
+  cuad-rofr-rofo-rofn: [Rofr/Rofo/Rofn]
+  cuad-change-of-control: [Change Of Control]
+  cuad-anti-assignment: [Anti-Assignment clause that requires notice only for assignment to affiliates]
+  cuad-revenue-profit-sharing: [Revenue/Profit Sharing]
+  cuad-minimum-commitment: [Minimum Commitment]
+  cuad-ip-ownership-assignment: [IP Ownership Assignment or Transfer]
+  cuad-joint-ip-ownership: [Joint IP Ownership]
+  cuad-affiliate-license-licensor: [License clause covering affiliates of licensor and/or licensee]
+  cuad-affiliate-license-licensee: [License clause covering affiliates of licensor and/or licensee]
+  cuad-source-code-escrow: [Source Code Escrow]
+  cuad-audit-rights: [Audit Rights]
+  cuad-liquidated-damages: [Liquidated Damages]
+  cuad-insurance: [Insurance]
+  cuad-covenant-not-to-sue: [Covenant Not To Sue]
+  cuad-third-party-beneficiary: [Third Party Beneficiary]

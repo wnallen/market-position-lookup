@@ -1,0 +1,222 @@
+{
+ "what": "checks on the clause reading of the signed services and technology agreements (references/ex10-clauses-rubric.md)",
+ "rules": "fixed 2026-12-07 before reading; see the docstring of scripts/build_index_ex10_clauses.py",
+ "second_reader": {
+  "exhibits_read_twice": 30,
+  "fields": {
+   "termination_for_breach": {
+    "compared": 30,
+    "agree": 30,
+    "agreement": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ],
+    "passed": true,
+    "both_present": 28
+   },
+   "termination_for_insolvency": {
+    "compared": 30,
+    "agree": 30,
+    "agreement": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ],
+    "passed": true,
+    "both_present": 20
+   },
+   "assignment_affiliate": {
+    "compared": 30,
+    "agree": 29,
+    "agreement": 0.9667,
+    "wilson95": [
+     0.8333,
+     0.9941
+    ],
+    "passed": true,
+    "both_present": 24
+   },
+   "assignment_merger": {
+    "compared": 30,
+    "agree": 30,
+    "agreement": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ],
+    "passed": true,
+    "both_present": 18
+   },
+   "limitation_period": {
+    "compared": 30,
+    "agree": 29,
+    "agreement": 0.9667,
+    "wilson95": [
+     0.8333,
+     0.9941
+    ],
+    "passed": true,
+    "both_present": 2
+   },
+   "dispute_escalation": {
+    "compared": 30,
+    "agree": 29,
+    "agreement": 0.9667,
+    "wilson95": [
+     0.8333,
+     0.9941
+    ],
+    "passed": true,
+    "both_present": 7
+   },
+   "insurance_cgl": {
+    "compared": 30,
+    "agree": 30,
+    "agreement": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ],
+    "passed": true,
+    "both_present": 10
+   },
+   "insurance_eo": {
+    "compared": 30,
+    "agree": 30,
+    "agreement": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ],
+    "passed": true,
+    "both_present": 8
+   },
+   "insurance_cyber": {
+    "compared": 30,
+    "agree": 30,
+    "agreement": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ],
+    "passed": true,
+    "both_present": 3
+   },
+   "key_personnel": {
+    "compared": 30,
+    "agree": 29,
+    "agreement": 0.9667,
+    "wilson95": [
+     0.8333,
+     0.9941
+    ],
+    "passed": true,
+    "both_present": 3
+   },
+   "residuals": {
+    "compared": 30,
+    "agree": 30,
+    "agreement": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ],
+    "passed": true,
+    "both_present": 0
+   },
+   "mediation": {
+    "compared": 7,
+    "agree": 7,
+    "agreement": 1.0,
+    "wilson95": [
+     0.6457,
+     1.0
+    ],
+    "passed": true
+   },
+   "cure_days": {
+    "compared": 24,
+    "agree": 24,
+    "agreement": 1.0,
+    "wilson95": [
+     0.862,
+     1.0
+    ],
+    "passed": true
+   },
+   "months": {
+    "compared": 2,
+    "agree": 2,
+    "agreement": 1.0,
+    "wilson95": [
+     0.3424,
+     1.0
+    ],
+    "passed": null
+   },
+   "cgl_limit_usd": {
+    "compared": 4,
+    "agree": 4,
+    "agreement": 1.0,
+    "wilson95": [
+     0.5101,
+     1.0
+    ],
+    "passed": null
+   },
+   "eo_limit_usd": {
+    "compared": 3,
+    "agree": 3,
+    "agreement": 1.0,
+    "wilson95": [
+     0.4385,
+     1.0
+    ],
+    "passed": null
+   },
+   "cyber_limit_usd": {
+    "compared": 2,
+    "agree": 2,
+    "agreement": 1.0,
+    "wilson95": [
+     0.3424,
+     1.0
+    ],
+    "passed": null
+   }
+  }
+ },
+ "corpus": {
+  "exhibits_read": 295,
+  "relationships": 275,
+  "quotes_not_found": 0,
+  "numbers_dropped": {
+   "limitation_period.months": 2
+  }
+ },
+ "limits": [
+  "Second-reader agreement shows two readers of different models read alike. It cannot show that either is right, and a shared habit of misreading would not appear.",
+  "30 exhibits read twice: each agreement rate carries a wide interval, and for a rare term most agreed calls are agreed absences."
+ ],
+ "indexed": [
+  "edgar-ex10-assignment-on-merger",
+  "edgar-ex10-assignment-to-affiliate",
+  "edgar-ex10-cure-period-magnitude",
+  "edgar-ex10-dispute-escalation",
+  "edgar-ex10-insurance-cgl",
+  "edgar-ex10-insurance-cgl-limit-magnitude",
+  "edgar-ex10-insurance-cyber",
+  "edgar-ex10-insurance-cyber-limit-magnitude",
+  "edgar-ex10-insurance-eo",
+  "edgar-ex10-insurance-eo-limit-magnitude",
+  "edgar-ex10-key-personnel",
+  "edgar-ex10-limitation-period",
+  "edgar-ex10-limitation-period-magnitude",
+  "edgar-ex10-mediation",
+  "edgar-ex10-residuals",
+  "edgar-ex10-termination-for-breach",
+  "edgar-ex10-termination-for-insolvency"
+ ],
+ "withheld": {}
+}

@@ -1,0 +1,165 @@
+what: 'keyword screen of `absent` calls against the main document of each record whose text verified (patterns:
+  scripts/screen_absent_calls.py). A hit is a prompt for a read, not an error: most are the word used in another
+  sense. Each hit was then read against the text; `outcome` says whether the absent stands.'
+screened_on: '2026-12-04'
+records: 104
+absent_calls_screened: 693
+hits:
+- vendor: Zendesk
+  field: sla_commitment
+  context: sed by Customer, Zendesk will provide upgraded support or support that includes service level agreements.
+    1.5 Supplemental Terms. Customer’s use of certain Services is subject to Supplemental Terms. 1.6 Updates. Zendesk
+    may
+  reading: support tiers may include SLAs if purchased; no quantified commitment in the terms
+  outcome: absent stands
+- vendor: OVHcloud
+  field: arbitration
+  context: ny proceedings or other documents in any legal action or, where applicable, any arbitration or other
+    method of dispute resolution. 9.9. Advertising and promotion. Unless otherwise decided by the Client via th
+  reading: the word in a notices clause; no arbitration agreement
+  outcome: absent stands
+- vendor: sourcehut
+  field: auto_renewal
+  context: ed price, which will not change during the payment term. If you authorize us to automatically renew your
+    service at the end of the term, you will be notified at least 1 week in advance of renewal when the price has
+    chan
+  reading: renewal only if the customer authorizes it; not a term that renews absent notice
+  outcome: absent stands
+- vendor: Bolt.new (StackBlitz)
+  field: dpa_available
+  context: tz that governs any Services (including an enterprise agreement, order form, or data processing addendum),
+    that agreement controls to the extent of any conflict, and these Terms apply only to the extent not addressed
+    by that
+  reading: names a DPA as a possible separate agreement; none linked or incorporated
+  outcome: absent stands
+- vendor: Cognition (Windsurf)
+  field: publicity_rights
+  context: al process. **3.4 Marketing:** Subject to your prior consent, Cognition may use your name, logo, and
+    trademarks in publicity, including, but not limited to, displaying your name, logo, or trademark on Cognition's
+    website and marketing materials
+  reading: use of name is subject to prior consent
+  outcome: absent stands
+- vendor: Copy.ai
+  field: beta_carveout
+  context: ng of Generated Content) by following the [OpenAI API Usage Guidelines](https://beta.openai.com/docs/use-case-guidelines/use-case-requirements-library).
+    Copy.AI and OpenAI may request information from you
+  reading: '''beta'' in a third party''s URL'
+  outcome: absent stands
+- vendor: DeepSeek
+  field: arbitration
+  context: and you shall compensate us for any losses incurred, including litigation fees, arbitration fees, attorney
+    fees, notary fees, announcement fees, appraisal fees, travel expenses, investigation and evidence col
+  reading: arbitration fees in a costs list; no arbitration agreement
+  outcome: absent stands
+- vendor: Lovable
+  field: dpa_available
+  context: sitive Data Unless your plan or a separate written agreement with us (such as a data processing addendum
+    or enterprise service agreement) expressly permits it, you agree not to upload, input, or otherwise provide
+    through the
+  reading: names a DPA as a possible separate agreement; none linked or incorporated
+  outcome: absent stands
+- vendor: Meta (Llama API)
+  field: beta_carveout
+  context: ====== _These Terms govern your access to and use of the Services for a limited preview period. Meta
+    may update these Terms or release new terms upon the general public availability of the Meta Model API._Re
+  reading: the whole service is a preview; no carve-out of beta features from the terms
+  outcome: absent stands
+- vendor: Mistral AI
+  field: model_deprecation_notice
+  context: systemic risk has become unacceptable. Mistral AI will give Customer reasonable prior notice before discontinuing
+    the Covered Mistral AI Product, unless a Competent Authority requires expedited action. Mistral AI will use
+    its comm
+  reading: notice is promised only for withdrawal of a systemic-risk model under AI law; arguable, left absent as
+    not a general deprecation commitment
+  outcome: absent stands
+- vendor: Stability AI
+  field: model_deprecation_notice
+  context: ally agree otherwise in a separate agreement, we reserve the right to modify or discontinue our Services
+    in our discretion and without advance notice. We will not be liable for any changes to our Services. **b. Changes
+    to the Terms.** We may update these Terms at our d
+  reading: reserves discontinuation without advance notice
+  outcome: absent stands
+- vendor: Together AI
+  field: publicity_rights
+  context: and termination, and the general provisions below. 3. The Company will not use your name or trademarks
+    in any publicity (e.g., use of Customer name and/or logo in marketing materials, press releases, customer references,
+    and case studies)
+  reading: vendor promises not to use the name without consent
+  outcome: absent stands
+- vendor: Okta
+  field: liability_supercap
+  context: F ITS AFFILIATES TO INDEMNIFY A FINAL JUDGMENT AS SET FORTH IN SECTION 9 EXCEED THREE TIMES THE TOTAL
+    AMOUNT PAID AND PAYABLE BY CUSTOMER TO OKTA OR TO AN OKTA PARTNER HEREUNDER FOR THE USE OF THE SERVICES GIVING
+    RISE TO THE LIA
+  reading: 'WRONG CALL: indemnity liability capped at three times twelve months'' fees, above the general cap; corrected
+    to present'
+  outcome: corrected to present
+- vendor: Salesforce
+  field: arbitration
+  context: 'lowing shall apply: SFDC-MSA, October 15, 2026​ Page 14 of 17 12.16.1 Venue and Arbitration A.​ Subject
+    to the “Arbitration” Section below, the courts located in Bengaluru , India shall have exclusive jurisdi'
+  reading: arbitration only in the India local-law rider; the record follows the main terms
+  outcome: absent stands
+- vendor: Workday
+  field: beta_carveout
+  context: ision support capacity. Production does not include any non-production sandbox, preview, or implementation
+    Instance. “PSA” means the optional, separate, and independent professional services agreement betwee
+  reading: '''preview'' as an instance type in a definition'
+  outcome: absent stands
+- vendor: Confluent
+  field: auto_renewal
+  context: etplace. 13.3 Renewals. Any Orders subject to discounts and Rate Cards will not automatically renew,
+    regardless of whether Customer has checked a “renew” or auto-renewal box on the applicable Marketplace. (v.
+    November 2
+  reading: says marketplace orders do not renew automatically
+  outcome: absent stands
+- vendor: Groq
+  field: arbitration
+  context: of the Kingdom of Saudi Arabia, and referred to and finally resolved by binding arbitration under such
+    laws. The arbitration will be administered by the Saudi Center for Commercial Arbitration in accordance w
+  reading: arbitration only for customers in Saudi Arabia; the record follows the main terms
+  outcome: absent stands
+- vendor: Harvey
+  field: customer_tfc
+  context: ference You as a customer of the Service and to use Your logo for that purpose. You may terminate such
+    right at any time by providing us with notice. Governing Law. These Terms will be governed by the Governing
+    Laws without regard to confli
+  reading: the right terminable at any time is the logo licence
+  outcome: absent stands
+- vendor: Modal
+  field: publicity_rights
+  context: prior written consent, Modal may identify Customer as a Modal customer, and use Customer's name, mark
+    and/or logo on Modal's website and/or in Modal's marketing materials with respect to the same. Entire Agreement.
+    This Agreement is the complete and exclusive statement of the mut
+  reading: use of name is subject to prior written consent
+  outcome: absent stands
+- vendor: Splunk
+  field: publicity_rights
+  context: r the International Sale of Goods will apply to these General Terms. 24. Use of Customer Name Subject
+    to your prior approval, we may add your name to our customer list, identify you as our customer on our websites
+    and publicly use your name in connection with our marketing activities (e.g., press releases). Nothing in these
+    Genera
+  reading: use of name is subject to prior approval
+  outcome: absent stands
+- vendor: Synthesia
+  field: customer_tfc
+  context: Customer or its Users in violation of applicable law. Termination Without Cause Customer may terminate
+    its free subscriptions immediately without cause. We may also terminate Customer’s free subscriptions without
+    cause, but we will provide Customer with thirty (30) days
+  reading: termination without cause covers free subscriptions only; the paid position is recorded
+  outcome: absent stands
+- vendor: Weights & Biases
+  field: output_ip_indemnity
+  context: put will be free from third-party intellectual property and is not obligated to indemnify the Customer
+    against any infringement claims by third parties related to the AI Features or Output. W&B does not warrant
+    that the AI Features or Output will be accurate, complete, reliable, or fit for any particular pu
+  reading: expressly no indemnity for output
+  outcome: absent stands
+- vendor: ZoomInfo
+  field: liability_supercap
+  context: IGATIONS HEREUNDER, LICENSEE’S MAXIMUM LIABILITY TO ZOOMINFO HEREUNDER SHALL BE TWO TIMES (2X) THE AMOUNT
+    OF THE SUBSCRIPTION FEE. 11. DISCLAIMER OF WARRANTIES EXCEPT FOR ANY EXPRESS REPRESENTATIONS AND WARRANTIES
+    STATED HERE
+  reading: the two-times figure caps the customer's liability to the vendor; not an elevated cap for a claim class
+  outcome: absent stands
+read_on: '2026-12-04'

@@ -1,0 +1,414 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Warren Allen. Part of market-lookup; see LICENSE and NOTICE.
+"""Build the Market Workbench: one self-contained, offline HTML file for the whole index.
+
+    python3 scripts/build_workbench.py                          # -> workbench/market-workbench.html
+    python3 scripts/build_workbench.py --index /tmp/joined.yaml --out /tmp/workbench.html
+    python3 scripts/build_workbench.py --check                  # exit 1 if the shipped file is stale
+    python3 scripts/build_workbench.py --fragment --out X.html  # no doctype/html wrapper (for hosts
+                                                                # that supply their own skeleton)
+
+The workbench is a VIEW of the query engine, never a second engine. Every figure it can show
+is produced here by `query_market.build_query_payload` — the same function behind
+`query --json` — so the insufficiency gate, the census rules, and the measurement-kind labels
+are applied before the data leaves Python. A gated stratum reaches the page as a gate and a
+reason with no number attached; nothing in the page's script can un-gate it. The page makes no
+network requests: the deal sheet a user builds in it stays in their browser.
+
+Output is deterministic for a given index + alias/concept files (no clock, no randomness), so
+`--check` can tell whether the committed workbench still matches the committed index. Staleness
+is computed in the page from the embedded dates, at viewing time.
+
+An index joined with an estate fragment (Step 2c) adds a "Your book" lens and book-vs-market
+compares. That build contains the user's private contract labels: write it outside the repo.
+"""
+import argparse
+import hashlib
+import json
+import os
+import re
+import sys
+
+import yaml
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import query_market as qm  # noqa: E402
+
+TEMPLATE = os.path.join(HERE, "workbench_template.html")
+DEFAULT_OUT = os.path.join(HERE, "..", "workbench", "market-workbench.html")
+DATA_SLOT = "/*__MPL_DATA__*/"
+# The standalone page promises to make no network requests. The browser holds it to that: only
+# the page's own inline script and styles run, and nothing may be fetched, framed or posted.
+# A fragment (--fragment) carries no policy: its host page sets its own.
+CSP = ("default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; "
+       "base-uri 'none'; form-action 'none'")
+LAYOUT = os.path.join(HERE, "..", "data", "workbench.yaml")
+SIGNED = os.path.join(HERE, "..", "data", "signed-agreements.yaml")
+CORPORATE = re.compile(r"\b(inc|llc|corp|corporation|ltd|co|lp|plc|as|pty|d/b/a.*)\b\.?", re.I)
+
+# Deal-context lens for each corpus contract_type; unknown types get their own lens.
+LENS_RULES = (("nda", "NDAs"), ("merger", "M&A"), ("purchase agreements", "M&A"), ("saas", "SaaS vendor paper"),
+              ("commercial", "Commercial contracts"),
+              # signed services and technology agreements are commercial paper: they sit with
+              # CUAD, as the deal NDAs sit with ContractNLI and the 2022 mergers with MAUD
+              ("services and technology agreements", "Commercial contracts"),
+              # LEDGAR: every kind of material contract together, read by its own headings
+              ("material-contract exhibits", "Mixed material contracts"))
+# The order of the lens tabs: by deal context, not by the order corpora were added to the
+# index. A lens not named here follows these; the user's own book comes last.
+LENS_ORDER = ("Commercial contracts", "SaaS vendor paper", "NDAs", "M&A",
+              "Mixed material contracts")
+
+
+def lens_of(corpus):
+    if corpus.get("census"):
+        return "Your book"
+    ct = str(corpus.get("contract_type", "")).lower()
+    for needle, label in LENS_RULES:
+        if needle in ct:
+            return label
+    return corpus.get("name", "Other")
+
+
+def lens_order(corpora):
+    seen = list(dict.fromkeys(c["lens"] for c in corpora.values()))
+    rest = [x for x in seen if x not in LENS_ORDER and x != "Your book"]
+    return ([x for x in LENS_ORDER if x in seen] + rest
+            + (["Your book"] if "Your book" in seen else []))
+
+
+def stratum_record(ix, pid, p, stratum):
+    """The page's view of one position x stratum: the --json payload minus what is stored
+    once at corpus/position level. Gated payloads carry no stats, so neither does this."""
+    q, _rc = qm.build_query_payload(ix, pid, p, stratum)
+    rec = {"gate": q["gate"]}
+    if q.get("floor"):
+        rec["floor"] = True
+    for k in ("note", "n", "n_parsed", "named_cases", "stats", "confidence", "divergence", "modal",
+              "missingness_caution", "base_rate", "band_edge", "census_note", "lens_divergence"):
+        if k in q:
+            rec[k] = q[k]
+    if "negotiation_band" in q:
+        rec["band"] = q["negotiation_band"]
+        rec["contra"] = q["contradiction_caution"]
+        rec["postures"] = {k: {"leverage": v["leverage"], "framing_band": v["framing_band"]}
+                           for k, v in q["postures"].items()}
+    return rec
+
+
+def load_yaml(path):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return yaml.safe_load(f) or {}
+    except OSError:
+        return {}
+
+
+def vintage_of(cid, c, layout):
+    """When the corpus's documents date from. Harvested corpora carry their own dates; the
+    others take the label their calibration notes support (data/workbench.yaml)."""
+    if c.get("oldest_record") and c.get("newest_record"):
+        old, new = str(c["oldest_record"]), str(c["newest_record"])
+        return {"label": f"terms harvested {old[:7]} to {new[:7]}", "end": int(new[:4])}
+    v = (layout.get("vintage") or {}).get(cid)
+    return {"label": str(v["label"]), "end": int(v["end"])} if v else None
+
+
+def build_topics(ix, layout):
+    """Reading lists for one issue across lenses. Navigation only: no figure is derived."""
+    out = []
+    for t in layout.get("topics") or []:
+        ids = [p for p in t.get("positions", []) if p in ix["positions"]]
+        for pre in t.get("prefixes", []):
+            ids += [p for p in ix["positions"] if p.startswith(pre) and p not in ids]
+        if ids:
+            out.append({"id": t["id"], "title": t["title"], "also": t.get("also", []),
+                        "positions": ids})
+    return out
+
+
+def party_key(name):
+    return re.sub(r"[^a-z0-9]+", " ", CORPORATE.sub("", str(name or "").lower())).strip()
+
+
+def build_vendors(ix, agreements):
+    """One compact record per vendor in the public-terms corpus, for the vendor pages: the
+    engine's counterparty view (qm.build_vendor_payload), so the gate is applied before the
+    data reaches the page. Presence rows carry no figure of their own — the page reads it
+    from the position's already-gated stratum; quotes are read from the position too."""
+    agr_id = {a["name"]: a["id"] for a in agreements}
+    out, seen = [], set()
+    for name in qm.vendor_names(ix):
+        v = qm.build_vendor_payload(ix, name)
+        slug = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+        while slug in seen:
+            slug += "-2"
+        seen.add(slug)
+
+        def pres(r):
+            return {k: x for k, x in (("p", r["position"]), ("t", r["theirs"]), ("s", r.get("stratum")),
+                                      ("st", r.get("stance")), ("lev", r.get("leverage"))) if x}
+        signed = []
+        for g in v["signed"]:
+            signed.append({k: x for k, x in {
+                "name": g["agreement"], "id": agr_id.get(g["agreement"]), "year": g.get("year"),
+                "moved": [{k2: x2 for k2, x2 in (("p", r["position"]), ("o", r["opening"]), ("g", r["signed"]),
+                                                  ("d", r.get("direction")), ("q", r.get("signed_quote"))) if x2}
+                          for r in g["moved"]],
+                "same": [r["position"] for r in g["same"]]}.items() if x not in (None, [])})
+        rec = {"id": slug, "name": name, "strata": v["strata"], "doc": v["document"],
+               "push": [pres(r) for r in v["push"]], "holds": [pres(r) for r in v["holds"]],
+               "terms": [pres(r) | ({"u": r["unit"]} if r.get("unit") else {})
+                         | {"f": qm._vendor_fig(r).replace("market: ", "", 1)} for r in v["terms"]],
+               "unread": [{"p": r["position"], "t": r["theirs"]} for r in v["unread"]],
+               "signed": signed,
+               "buyer": [{"name": g["agreement"], "id": agr_id.get(g["agreement"])} for g in v["as_buyer"]]}
+        out.append({k: x for k, x in rec.items() if x not in ([], {})})
+    return out
+
+
+def build_agreements(ix, layout):
+    """One record per executed agreement the index cites, for the agreement pages and the
+    comparison grid. These are individual cases: nothing here is counted, and the page shows
+    no tally of them. Only agreements the loaded index names are included."""
+    cited, opening = set(), {}
+    field_pid = dict(layout.get("field_positions") or {})
+    for pid, p in ix["positions"].items():
+        for r in p.get("signed_agreements") or []:
+            cited.add(r["agreement"])
+            if r.get("opening"):
+                opening[(r["agreement"], pid)] = r["opening"]
+    labels = layout.get("field_labels") or {}
+    out, seen = [], set()
+    for a in load_yaml(SIGNED).get("agreements") or []:
+        if a["agreement"] not in cited:
+            continue
+        slug = re.sub(r"[^a-z0-9]+", "-", a["agreement"].lower()).strip("-")[:56].strip("-")
+        while slug in seen:
+            slug += "-2"
+        seen.add(slug)
+        filing = a.get("filing") or {}
+        rec = {"id": slug, "name": a["agreement"], "kind": a["kind"],
+               "buyer": a.get("buyer"), "vendor": a.get("vendor"),
+               "vendor_key": party_key(a.get("corpus_vendor") or a.get("vendor")),
+               "date": str(a.get("document_date") or ""), "law": a.get("governing_law"),
+               "source": "sec" if filing else "procurement", "notes": a.get("notes"),
+               "ai": bool(a.get("ai_product"))}
+        m = re.search(r"(19|20)\d\d", str(filing.get("filed") or a.get("document_date") or ""))
+        if m:
+            rec["year"] = int(m.group(0))
+        if filing:
+            rec["filing"] = {k: str(filing[k]) for k in ("filer", "form", "filed", "exhibit", "url")
+                             if filing.get(k)}
+        else:
+            rec["page"] = a.get("contract_page") or a.get("portfolio_page")
+        if a.get("redaction"):
+            rec["marks"] = a["redaction"].get("marks")
+        fields = {}
+        for f, v in (a.get("fields") or {}).items():
+            pid = field_pid.get(f, "vendor-" + f.replace("_", "-"))
+            cell = ({"s": str(v.get("status", v.get("value", "unclear")))} if isinstance(v, dict)
+                    else {"s": str(v)})
+            if isinstance(v, dict) and v.get("quote"):
+                cell["q"] = v["quote"]
+            if pid in ix["positions"]:
+                cell["pid"] = pid
+                if (a["agreement"], pid) in opening:
+                    cell["opening"] = opening[(a["agreement"], pid)]
+            fields[f] = cell
+        rec["fields"] = fields
+        for src, dst in (("notable_terms", "terms"), ("departures", "departures"),
+                         ("exceptions_in_vendor_favour", "exceptions")):
+            rows = [{k: str(r[k]) for k in ("topic", "appendix_section", "what", "quote") if r.get(k)}
+                    for r in a.get(src) or []]
+            if rows:
+                rec[dst] = rows
+        out.append({k: v for k, v in rec.items() if v is not None})
+    groups = [{"title": g["title"], "fields": [f for f in g["fields"]
+                                                if any(f in a["fields"] for a in out)]}
+              for g in layout.get("field_groups") or []]
+    return out, [g for g in groups if g["fields"]], {f: labels.get(f, f.replace("_", " "))
+                                                      for g in groups for f in g["fields"]}
+
+
+def shared_texts():
+    """Every sentence of negotiation guidance the page can show, taken from the engine's own
+    functions and tables so the two surfaces cannot drift apart."""
+    probe = {"standard-ask": 0.9, "common-not-universal": 0.4, "genuine-ask": 0.1}
+    reads = {"ask": {b: qm.negotiation_read(v) for b, v in probe.items()},
+             "resist": {b: qm.resist_read(v) for b, v in probe.items()}}
+    for (posture, band), text in qm.FLOOR_READS.items():   # declared (floor) corpora
+        reads[posture][band] = text
+    contra = {"ask": qm.negotiation_read(0.9, 0.5)[len(reads["ask"]["standard-ask"]):].strip(),
+              "resist": qm.resist_read(0.9, 0.5)[len(reads["resist"]["standard-ask"]):].strip()}
+    cond = qm.posture_block(0.9, [0.8, 0.95], 0, "ask", True)["framing"]["say"][
+        len(qm.FRAMING[("ask", "standard-ask")]["say"]):].strip()
+    return {
+        "vendor_call_order": list(qm.VENDOR_CALL_ORDER),
+        "vendor_no_quote": list(qm.VENDOR_NO_QUOTE),
+        "reads": reads, "contra": contra, "conditional_say": cond,
+        "framing": {f"{po}|{band}": v for (po, band), v in qm.FRAMING.items()},
+        "band_labels": qm.BAND_LABELS, "place_reads": qm.PLACE_READS,
+        "gap_reads": qm.PRESENCE_GAP_READS,
+        "distribution_read": ("Anchor asks near the median; treat p25 to p75 as the ordinary "
+                              "bargaining range. A number outside it is off-market and needs a "
+                              "deal-specific justification; concessions inside it are cheap to "
+                              "justify and cheap to grant."),
+        "categorical_read": ("Use the modal formulation as the default drafting anchor; "
+                             "minority formulations need a deal-specific reason."),
+    }
+
+
+def build_data(ix, index_bytes):
+    aliases = qm.load_aliases()
+    layout = load_yaml(LAYOUT)
+    corpora = {}
+    for cid, c in ix["corpora"].items():
+        corpora[cid] = {
+            "name": c.get("name", cid), "n": c.get("n_documents"),
+            "type": c.get("contract_type", ""), "measurement": c.get("measurement") or "unstated",
+            "citation": c.get("citation", ""), "license": c.get("license", ""),
+            "census": bool(c.get("census")), "lens": lens_of(c),
+            "strata": c.get("strata_definitions", {}),
+            "notes": c.get("calibration_notes", []),
+        }
+        for k in ("oldest_record", "newest_record"):
+            if c.get(k):
+                corpora[cid][k] = str(c[k])
+        short = (layout.get("corpus_short") or {}).get(cid)
+        if short:
+            corpora[cid]["short"] = str(short)
+        vintage = vintage_of(cid, c, layout)
+        if vintage and not c.get("census"):
+            corpora[cid]["vintage"] = vintage
+    positions = []
+    for pid, p in ix["positions"].items():
+        strata = {name: stratum_record(ix, pid, p, name) for name in p["strata"]}
+        rec = {"id": pid, "corpus": p["corpus"], "kind": p["kind"],
+               "desc": p.get("short_description", pid), "hyp": p.get("hypothesis", ""),
+               "strata": strata}
+        prec = qm.drafting_precedents(pid)
+        if prec and not qm.is_census(ix, p):
+            rec["drafting_precedents"] = prec
+        for k in ("caveat", "see_also", "market_twin", "source_presence_position",
+                  "reference_forms", "signed_agreements"):
+            if p.get(k):
+                rec[k] = p[k]
+        al = aliases.get(pid)
+        if isinstance(al, list):
+            rec["aliases"] = [str(a) for a in al]
+        related = [o for o, op in ix["positions"].items()
+                   if op["kind"] == "distribution" and op.get("source_presence_position") == pid]
+        if related:
+            rec["related"] = related
+        own_m = qm.measurement_of(ix, p)
+        sibs = [qm.sibling_summary(ix, o)
+                | {"same_measurement": qm.measurement_of(ix, ix["positions"][o]) == own_m}
+                for o in qm.concept_siblings(ix, pid)]
+        if sibs:
+            rec["cross"] = [{k: s[k] for k in ("position", "corpus", "measurement", "summary",
+                                               "gate", "same_measurement")} for s in sibs]
+        # exemplars are quotable language, shown only where the position has a citable stratum
+        if p.get("exemplars") and any(s["gate"] == "OK" for s in strata.values()):
+            rec["exemplars"] = [{k: e[k] for k in ("text", "doc_id", "stratum", "document_type",
+                                                   "source_url") if e.get(k) is not None}
+                                for e in p["exemplars"]]
+        # vendor quotes are shown beside a reporting stratum's named vendors only
+        if p.get("vendor_quotes") and any(s["gate"] == "OK" for s in strata.values()):
+            ok_names = {n for name, s in strata.items() if s["gate"] == "OK"
+                        for q in qm.vendor_quotes_of(p, p["strata"][name]) for n in [q["vendor"]]}
+            rec["vendor_quotes"] = {n: q for n, q in p["vendor_quotes"].items() if n in ok_names}
+        if qm.is_census(ix, p) and p.get("market_twin") in ix["positions"]:
+            cmp_payload, _ = qm.build_compare_payload(ix, pid, "all", "all")
+            rec["compare"] = {k: v for k, v in cmp_payload.items()
+                              if k not in ("command", "term", "calibration_note")}
+        positions.append(rec)
+    agreements, field_groups, field_labels = build_agreements(ix, layout)
+    gaps = [{"title": g.get("title") or "", "why": g.get("why") or "",
+             "phrases": sorted({qm._norm(x) for x in (g.get("phrases") or []) if qm._norm(x)}),
+             "related": [r for r in (g.get("related") or []) if r in ix["positions"]],
+             "note": g.get("related_note") or ""}
+            for g in qm.load_gaps() if isinstance(g, dict)]
+    return {
+        "vendors": build_vendors(ix, agreements), "vendor_note": qm.OPENING_CAVEAT,
+        "gaps": gaps,
+        "topics": build_topics(ix, layout), "agreements": agreements,
+        "field_groups": field_groups, "field_labels": field_labels,
+        "built": str(ix.get("built")), "schema": str(ix.get("schema_version")),
+        "index_sha256": hashlib.sha256(index_bytes).hexdigest()[:16],
+        "thresholds": {"min_n": qm.MIN_N, "min_dist_n": qm.MIN_DIST_N,
+                       "low_coverage": qm.LOW_COVERAGE, "stale_days": qm.STALE_DAYS,
+                       "band_lines": list(qm.BAND_LINES)},
+        "texts": shared_texts(), "corpora": corpora, "positions": positions,
+        "lens_order": lens_order(corpora),
+    }
+
+
+def render(data, fragment=False):
+    with open(TEMPLATE, encoding="utf-8") as f:
+        tpl = f.read()
+    if tpl.count(DATA_SLOT) != 1:
+        sys.exit(f"FATAL: template must contain exactly one {DATA_SLOT} slot")
+    # Index content is untrusted text (a user may supply their own index, and an estate join
+    # carries free-text contract labels). It is embedded as JSON inside a non-executing
+    # <script type="application/json"> block with every '<', '>' and '&' escaped, and the page
+    # only ever inserts it with textContent — it cannot close the block or become markup.
+    blob = (json.dumps(data, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+            .replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
+            .replace("\u2028", "\\u2028").replace("\u2029", "\\u2029"))
+    page = tpl.replace(DATA_SLOT, blob)
+    if fragment:
+        return page
+    return ('<!doctype html>\n<html lang="en">\n<meta charset="utf-8">\n'
+            '<meta http-equiv="Content-Security-Policy" content="' + CSP + '">\n'
+            '<meta name="viewport" content="width=device-width, initial-scale=1, '
+            'viewport-fit=cover">\n' + page + "</html>\n")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--index", default=qm.DEFAULT_INDEX)
+    ap.add_argument("--out", default=DEFAULT_OUT)
+    ap.add_argument("--fragment", action="store_true",
+                    help="emit page content without the doctype/html wrapper")
+    ap.add_argument("--check", action="store_true",
+                    help="do not write; exit 1 if --out differs from a fresh build")
+    args = ap.parse_args()
+    ix = qm.load_index(args.index)
+    with open(args.index, "rb") as f:
+        raw = f.read()
+    data = build_data(ix, raw)
+    page = render(data, args.fragment)
+    out = os.path.normpath(args.out)
+    if args.check:
+        try:
+            with open(out, encoding="utf-8") as f:
+                current = f.read()
+        except OSError:
+            current = None
+        if current != page:
+            print(f"STALE: {out} does not match a fresh build — run build_workbench.py")
+            return 1
+        print(f"UP TO DATE: {out}")
+        return 0
+    has_estate = any(c["census"] for c in data["corpora"].values())
+    shipped = os.path.normpath(DEFAULT_OUT)
+    if has_estate and os.path.abspath(out) == os.path.abspath(shipped):
+        sys.exit("FATAL: this index carries an estate (census) corpus — the user's private "
+                 "book. Refusing to write it into the shipped workbench; pass --out to a "
+                 "session-scoped path outside the repo.")
+    os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
+    with open(out, "w", encoding="utf-8") as f:
+        f.write(page)
+    gated = sum(1 for p in data["positions"] for s in p["strata"].values() if s["gate"] != "OK")
+    total = sum(len(p["strata"]) for p in data["positions"])
+    print(f"Wrote {out}: {len(data['positions'])} positions, {total} position-strata "
+          f"({gated} gated, shipped without figures), {len(page) // 1024} KB"
+          + (" — includes YOUR BOOK (private; do not commit or share)" if has_estate else ""))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

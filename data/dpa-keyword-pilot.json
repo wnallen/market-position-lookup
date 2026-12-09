@@ -1,0 +1,173 @@
+{
+ "what": "keyword reader compared with CUAD expert labels, document level, 510 contracts",
+ "pass_rule": "agreement of at least 0.95 on all contracts and on the held-out half (titles whose SHA-1 is odd)",
+ "note": "The expressions were written once and not tuned; this is a floor on what keywords can do, not a ceiling. No category whose answer turns on meaning (who may terminate, what is carved out of a cap) came near the rule.",
+ "passed": [
+  "Governing Law",
+  "Source Code Escrow"
+ ],
+ "categories": {
+  "Cap On Liability": {
+   "agreement": 0.9039,
+   "held_out_agreement": 0.913,
+   "reader_yes_expert_yes": 237,
+   "reader_no_expert_no": 224,
+   "reader_yes_expert_no": 11,
+   "reader_no_expert_yes": 38,
+   "passed": false
+  },
+  "Anti-Assignment": {
+   "agreement": 0.9333,
+   "held_out_agreement": 0.9209,
+   "reader_yes_expert_yes": 344,
+   "reader_no_expert_no": 132,
+   "reader_yes_expert_no": 4,
+   "reader_no_expert_yes": 30,
+   "passed": false
+  },
+  "Audit Rights": {
+   "agreement": 0.9118,
+   "held_out_agreement": 0.9249,
+   "reader_yes_expert_yes": 178,
+   "reader_no_expert_no": 287,
+   "reader_yes_expert_no": 9,
+   "reader_no_expert_yes": 36,
+   "passed": false
+  },
+  "Termination For Convenience": {
+   "agreement": 0.7157,
+   "held_out_agreement": 0.7194,
+   "reader_yes_expert_yes": 123,
+   "reader_no_expert_no": 242,
+   "reader_yes_expert_no": 85,
+   "reader_no_expert_yes": 60,
+   "passed": false
+  },
+  "Insurance": {
+   "agreement": 0.9412,
+   "held_out_agreement": 0.9328,
+   "reader_yes_expert_yes": 153,
+   "reader_no_expert_no": 327,
+   "reader_yes_expert_no": 17,
+   "reader_no_expert_yes": 13,
+   "passed": false
+  },
+  "Source Code Escrow": {
+   "agreement": 0.9882,
+   "held_out_agreement": 0.9881,
+   "reader_yes_expert_yes": 9,
+   "reader_no_expert_no": 495,
+   "reader_yes_expert_no": 2,
+   "reader_no_expert_yes": 4,
+   "passed": true
+  },
+  "Liquidated Damages": {
+   "agreement": 0.9373,
+   "held_out_agreement": 0.9368,
+   "reader_yes_expert_yes": 38,
+   "reader_no_expert_no": 440,
+   "reader_yes_expert_no": 9,
+   "reader_no_expert_yes": 23,
+   "passed": false
+  },
+  "Governing Law": {
+   "agreement": 0.9608,
+   "held_out_agreement": 0.9605,
+   "reader_yes_expert_yes": 427,
+   "reader_no_expert_no": 63,
+   "reader_yes_expert_no": 10,
+   "reader_no_expert_yes": 10,
+   "passed": true
+  },
+  "Renewal Term": {
+   "agreement": 0.8,
+   "held_out_agreement": 0.8063,
+   "reader_yes_expert_yes": 139,
+   "reader_no_expert_no": 269,
+   "reader_yes_expert_no": 65,
+   "reader_no_expert_yes": 37,
+   "passed": false
+  },
+  "Non-Compete": {
+   "agreement": 0.7843,
+   "held_out_agreement": 0.7668,
+   "reader_yes_expert_yes": 80,
+   "reader_no_expert_no": 320,
+   "reader_yes_expert_no": 71,
+   "reader_no_expert_yes": 39,
+   "passed": false
+  },
+  "Exclusivity": {
+   "agreement": 0.5569,
+   "held_out_agreement": 0.5059,
+   "reader_yes_expert_yes": 177,
+   "reader_no_expert_no": 107,
+   "reader_yes_expert_no": 223,
+   "reader_no_expert_yes": 3,
+   "passed": false
+  },
+  "Change Of Control": {
+   "agreement": 0.8255,
+   "held_out_agreement": 0.8261,
+   "reader_yes_expert_yes": 90,
+   "reader_no_expert_no": 331,
+   "reader_yes_expert_no": 58,
+   "reader_no_expert_yes": 31,
+   "passed": false
+  },
+  "Uncapped Liability": {
+   "agreement": 0.7863,
+   "held_out_agreement": 0.7589,
+   "reader_yes_expert_yes": 44,
+   "reader_no_expert_no": 357,
+   "reader_yes_expert_no": 42,
+   "reader_no_expert_yes": 67,
+   "passed": false
+  },
+  "Warranty Duration": {
+   "agreement": 0.8922,
+   "held_out_agreement": 0.8814,
+   "reader_yes_expert_yes": 42,
+   "reader_no_expert_no": 413,
+   "reader_yes_expert_no": 22,
+   "reader_no_expert_yes": 33,
+   "passed": false
+  },
+  "Most Favored Nation": {
+   "agreement": 0.9431,
+   "held_out_agreement": 0.9407,
+   "reader_yes_expert_yes": 12,
+   "reader_no_expert_no": 469,
+   "reader_yes_expert_no": 13,
+   "reader_no_expert_yes": 16,
+   "passed": false
+  },
+  "Post-Termination Services": {
+   "agreement": 0.6843,
+   "held_out_agreement": 0.668,
+   "reader_yes_expert_yes": 36,
+   "reader_no_expert_no": 313,
+   "reader_yes_expert_no": 15,
+   "reader_no_expert_yes": 146,
+   "passed": false
+  },
+  "Ip Ownership Assignment": {
+   "agreement": 0.8706,
+   "held_out_agreement": 0.8735,
+   "reader_yes_expert_yes": 102,
+   "reader_no_expert_no": 342,
+   "reader_yes_expert_no": 44,
+   "reader_no_expert_yes": 22,
+   "passed": false
+  },
+  "Minimum Commitment": {
+   "agreement": 0.8137,
+   "held_out_agreement": 0.8182,
+   "reader_yes_expert_yes": 92,
+   "reader_no_expert_no": 323,
+   "reader_yes_expert_no": 22,
+   "reader_no_expert_yes": 73,
+   "passed": false
+  }
+ }
+}

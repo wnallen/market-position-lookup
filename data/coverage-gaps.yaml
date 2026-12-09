@@ -1,0 +1,232 @@
+# Known coverage gaps for query_market.py — provisions negotiators ask about that NO indexed
+# position measures. A term that names one of these returns KNOWN GAP instead of a bare
+# NO MATCH, so "the index has no figure for this" can be told apart from "the index did not
+# recognise the phrase".
+#
+# Rules:
+#   - A gap never carries a figure, and never changes a statistic, gate or stratum.
+#   - `phrases` are matched as whole words inside the query (hyphens read as spaces). A phrase
+#     must not also resolve to a position: aliases.yaml and the descriptions are consulted
+#     first, and tests/test_engine.py fails if any phrase here reaches a position.
+#   - A gap outranks only the loose word-overlap fallback, which is what used to answer
+#     "termination for cause" with the termination-for-CONVENIENCE figure.
+#   - `related` lists positions that measure something NEAR the provision; `related_note`
+#     must say how they differ. They are pointers for a second query, never an answer.
+#     Ids absent from the loaded index are dropped.
+#   - `why` states what the bundled corpora do and do not label. Keep it checkable.
+#   - Deliberately curated, like the aliases. When a corpus grows to cover a gap, delete the
+#     entry and add the alias in the same change.
+gaps:
+  # --- money ---
+  - id: payment-terms
+    title: Payment terms, late-payment interest and fee disputes
+    phrases: [payment terms, payment term, net 30, net 45, net 60, net 90, late payment,
+      late payment interest, interest on late payments, late fee, late charge, invoicing,
+      invoice dispute, disputed invoice, fee dispute, disputed fees, payment period]
+    why: CUAD has no payment category and the vendor rubric records no payment field, so no
+      lens counts payment periods, late-payment interest or the right to withhold disputed
+      amounts.
+  - id: taxes
+    title: Taxes, withholding and gross-up
+    phrases: [taxes, tax, withholding tax, gross-up, sales tax, vat]
+    why: Not a CUAD category and not a field in the vendor rubric.
+  - id: price-indexation
+    title: Price indexation (CPI and other escalators)
+    phrases: [cpi, cpi increase, indexation, inflation adjustment, cola]
+    why: The vendor rubric records whether renewal price increases are capped at all, not the
+      index or percentage used.
+    related: [vendor-renewal-price-increase-cap]
+    related_note: Counts vendors whose terms cap renewal increases by any formula; it does not
+      isolate CPI-linked caps.
+  - id: usage-commercials
+    title: Usage limits, overages, true-ups and acceptable use
+    phrases: [usage limits, usage limit, overage, overage fees, true-up,
+      acceptable use, acceptable use policy, aup]
+    why: Not labelled by any bundled corpus.
+    related: [cuad-volume-restriction, cuad-minimum-commitment, vendor-suspension-right]
+    related_note: Volume restrictions and minimum commitments are CUAD's nearest labels (filed
+      commercial contracts, not SaaS usage tiers); the suspension right is the usual remedy
+      for an acceptable-use breach, not the policy itself.
+
+  # --- termination and remedies ---
+  - id: step-in
+    title: Step-in rights
+    phrases: [step-in rights, step-in right, step-in]
+    why: Not labelled by any bundled corpus.
+    related: [cuad-post-termination-services]
+    related_note: Transition and wind-down assistance after termination, not a right to take
+      over performance during the term.
+
+  # --- liability and indemnity ---
+  - id: indemnity-cap
+    title: Caps, baskets and deductibles on indemnities
+    phrases: [indemnification cap, indemnity cap, cap on indemnity, cap on indemnification,
+      indemnity basket, indemnification basket, indemnity deductible, capped indemnity,
+      indemnification procedure, defense and settlement, defence and settlement]
+    why: The signed technology lens counts indemnities excepted from the liability cap and
+      super-caps that cover them; no lens records a commercial indemnity's own cap, basket
+      or deductible, or the claims procedure. A seller's indemnity in an acquisition is a
+      different thing and is measured (see the related positions).
+    related: [edgar-tech-cap-carveout-indemnification, edgar-tech-supercap, cuad-uncapped-liability,
+      edgar-pd-cap-on-seller-indemnity, edgar-pd-basket-on-seller-claims]
+    related_note: The first three say whether indemnification is left outside the cap
+      altogether, and whether a higher ceiling exists for named claims; neither is a cap or
+      basket on the indemnity itself. The last two are the cap and basket on a SELLER's
+      indemnity in purchase agreements for private targets, not in commercial contracts.
+  - id: ip-warranty
+    title: IP and performance warranties
+    phrases: [ip warranty, non-infringement warranty, noninfringement warranty,
+      performance warranty, warranty of non-infringement]
+    why: The corpora record warranty disclaimers and stated warranty durations, not which
+      warranties are given.
+    related: [vendor-warranty-disclaimer, cuad-warranty-duration, vendor-vendor-ip-indemnity]
+    related_note: The disclaimer, the duration of a defect warranty, and the IP indemnity
+      (the remedy vendors usually give in place of an IP warranty).
+
+  # --- data, security and privacy ---
+  - id: security-audit
+    title: Security audits, SOC 2 reports and penetration tests
+    phrases: [penetration test, penetration testing, pen test, security assessment,
+      security questionnaire]
+    why: The vendor DPA reading records whether the customer may audit and whether third-party
+      audit reports are provided; no lens reads penetration tests, questionnaires or
+      security assessments, or audit terms outside vendor DPAs.
+    related: [vendor-customer-audit-right, vendor-audit-reports, edgar-tech-security-audit-right, edgar-tech-audit-reports, cuad-audit-rights,
+      edgar-ex10-audit-rights]
+    related_note: The audit right and audit reports in vendors' published DPAs; and a general
+      audit right in signed agreements, which includes security audits where they appear but
+      does not isolate them.
+  - id: security-standards
+    title: Security standards and measures
+    phrases: [security standards, security requirements, security measures,
+      information security, encryption, security schedule]
+    why: Not a field in the vendor rubric and not a CUAD category.
+    related: [vendor-breach-notification, vendor-dpa-available]
+    related_note: Whether the vendor commits to notify a breach, and whether a DPA is offered;
+      neither says what security the vendor promises.
+  - id: subprocessors
+    title: Subprocessor lists, flow-down and liability for subprocessors
+    phrases: [subprocessor list, list of subprocessors, subprocessor liability,
+      subprocessor flow-down]
+    why: The vendor DPA reading records advance notice of a new subprocessor and the right to
+      object, not who the subprocessors are, the terms passed down to them, or liability
+      for them.
+    related: [vendor-subprocessor-notice, vendor-subprocessor-objection, edgar-tech-subprocessor-control]
+    related_note: Advance notice of a new subprocessor and the customer's right to object, in
+      vendors' published DPAs.
+  - id: data-residency
+    title: Data residency and cross-border transfers
+    phrases: [data residency, data localization, data localisation, data location,
+      data sovereignty, cross-border transfer, international transfer,
+      standard contractual clauses, sccs]
+    why: The vendor rubric records whether a DPA is offered, not its terms.
+    related: [vendor-dpa-available]
+    related_note: Whether a DPA is linked or incorporated at all.
+  - id: data-return-deletion
+    title: Return, export and deletion of customer data
+    phrases: [data retention, data portability, data export, data retrieval]
+    why: The vendor DPA reading and the signed technology agreements record a duty to return
+      or delete the customer's data at exit; no lens reads export formats, retrieval windows
+      or retention during the term.
+    related: [vendor-data-deletion-at-exit, vendor-data-deletion-magnitude,
+      edgar-tech-data-return-deletion, edgar-tech-data-deletion-magnitude, nda-16, nda-20,
+      cuad-post-termination-services]
+    related_note: Deletion or return of data at exit in vendors' published DPAs and in signed
+      technology agreements. The
+      NDA positions concern confidential information exchanged under an NDA
+      (return or destroy; retained copies), not customer data in a hosted service;
+      post-termination services is transition assistance generally.
+  - id: data-ownership-usage
+    title: Ownership of customer data; usage, aggregated and anonymised data
+    phrases: [data ownership, ownership of data, usage data, aggregated data,
+      anonymized data, anonymised data, de-identified data, telemetry]
+    why: The vendor rubric records model training on customer content and ownership of AI
+      output, not ownership of customer data or the vendor's rights in usage data.
+    related: [vendor-customer-data-training, vendor-output-ownership]
+    related_note: Training on customer content and ownership of AI output only.
+  - id: privacy-regimes
+    title: Privacy terms under named regimes (HIPAA, personal data generally)
+    phrases: [personal data, personal information, privacy, hipaa, baa,
+      business associate agreement, ccpa]
+    why: The vendor rubric records whether a DPA is offered and whether breaches are
+      notified, not regime-specific terms.
+    related: [vendor-dpa-available, vendor-breach-notification, vendor-breach-notification-magnitude]
+    related_note: DPA availability and breach notification only.
+  - id: business-continuity
+    title: Business continuity and disaster recovery
+    phrases: [business continuity, disaster recovery, bcp, rto, rpo]
+    why: Not labelled by any bundled corpus.
+    related: [vendor-sla-commitment]
+    related_note: A quantified availability commitment, not a recovery commitment.
+
+  # --- delivery ---
+  - id: subcontracting-personnel
+    title: The terms of subcontracting (flow-down, liability for subcontractors)
+    phrases: [subcontractor flow-down, liability for subcontractors]
+    why: Not a CUAD category and not a field in the vendor rubric. Signed technology agreements
+      are read for whether the supplier needs consent or must give notice before it
+      subcontracts, and signed services and technology agreements for key personnel, but not
+      for what is passed down to subcontractors or who answers for them.
+    related: [edgar-tech-subprocessor-control, edgar-ex10-key-personnel, edgar-ex10-anti-assignment]
+    related_note: Consent or notice before subcontracting, named personnel the supplier must
+      keep on the work, and restrictions on assigning the contract.
+  - id: acceptance
+    title: Acceptance testing and deemed acceptance
+    phrases: [acceptance testing, acceptance test, acceptance criteria, deemed acceptance,
+      acceptance period]
+    why: Not labelled by any bundled corpus.
+  - id: change-control
+    title: Change control and change orders
+    phrases: [change control, change order, change request, change control procedure]
+    why: Not labelled by any bundled corpus.
+    related_note: Not change of control (a transfer of ownership); query "change of control"
+      for that.
+  - id: benchmarking
+    title: Benchmarking (price benchmarking; restrictions on publishing benchmarks)
+    phrases: [benchmarking, benchmark, price benchmarking, benchmark testing]
+    why: Not labelled by any bundled corpus, in either sense.
+    related: [cuad-most-favored-nation]
+    related_note: Most-favoured-customer pricing, the nearest price-protection label.
+
+  # --- confidentiality and IP ---
+  - id: feedback-open-source
+    title: Feedback licences, open-source terms, moral rights and trade-mark licences
+    phrases: [feedback, feedback license, feedback licence, open source, copyleft,
+      moral rights, trademark license, trademark licence, trade mark licence]
+    why: Not CUAD categories and not fields in the vendor rubric.
+    related: [cuad-license-grant, cuad-ip-ownership-assignment]
+    related_note: Licence grants and IP assignment generally.
+
+  # --- compliance ---
+  - id: compliance-regimes
+    title: Named compliance undertakings (anti-bribery, export control, sanctions)
+    phrases: [anti-bribery, anti-corruption, fcpa, bribery act, export control, sanctions,
+      modern slavery]
+    why: LEDGAR counts paragraphs headed "compliance with laws"; nothing isolates a named
+      regime.
+    related: [ledgar-compliance-with-laws]
+    related_note: A floor on generic compliance-with-laws headings in 2016-2019 filings.
+
+  # --- M&A ---
+  - id: ma-private-deal-sizes
+    title: "M&A: sizes of earn-outs, escrows, caps and baskets; R&W policy terms"
+    phrases: [escrow size, escrow amount, escrow percentage, earn-out period, earn-out size,
+      cap size, cap as a percentage of purchase price, basket size, rwi retention,
+      r&w policy retention, fundamental representations survival]
+    why: The private-deal sample records whether a purchase agreement has an earn-out, an
+      escrow, R&W insurance, a basket, a cap and a survival period, and how long the general
+      representations survive. It does not record how large any of them is, the basket's
+      kind, the policy's retention, or how long fundamental representations survive.
+    related: [edgar-pd-earn-out, edgar-pd-indemnity-escrow, edgar-pd-cap-on-seller-indemnity,
+      edgar-pd-basket-on-seller-claims, edgar-pd-rw-insurance, edgar-pd-survival-magnitude]
+    related_note: Whether the term is there at all, in a sample of purchase agreements a
+      public company filed; not its size.
+  - id: ma-fee-size
+    title: "M&A: termination-fee size, reverse termination fees and go-shops"
+    phrases: [reverse termination fee, reverse break fee, termination fee size,
+      break fee size, termination fee amount, go-shop]
+    why: MAUD has no label for fee size, so the pattern reader has nothing to be checked
+      against; reverse fees and go-shops are not indexed.
+    related: [maud-tail-period, edgar-ma-tail-period, maud-no-shop-board-trigger]
+    related_note: The tail period after which a termination fee stops being payable, and the
+      fiduciary exception to the no-shop; not the size of any fee.

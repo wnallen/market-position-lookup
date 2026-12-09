@@ -1,0 +1,67 @@
+# Cross-corpus concept map for query_market.py — groups positions that measure the SAME
+# provision concept through different lenses (NDA forms vs EDGAR commercial paper vs vendor
+# opening terms). After a query, the engine prints the sibling lenses' gated one-line
+# summaries so the user sees the whole picture, not just the corpus they happened to hit.
+# Figures across lenses are NOT directly comparable — corpora, strata, and drafting contexts
+# differ — and the query output says so. Census (estate) positions are never listed as a
+# lens: the user's own book is not a market proxy (compare/market_twin covers that join).
+# Deliberately curated: a stretched grouping invites false equivalence, which is worse than
+# a missing link. Entries referencing positions absent from the loaded index are ignored.
+concepts:
+  employee-no-solicit: [nda-18, edgar-nda-18, cuad-no-solicit-of-employees, edgar-ex10-no-solicit-of-employees]
+  liability-cap: [cuad-cap-on-liability, vendor-liability-cap, edgar-ex10-cap-on-liability]
+  cap-structure: [cuad-cap-structure, vendor-cap-basis, edgar-tech-cap-structure, edgar-tech-cap-basis]
+  cap-fee-lookback: [cuad-cap-lookback-magnitude, vendor-cap-lookback-magnitude, edgar-tech-cap-lookback-magnitude]
+  # opening paper beside signed technology agreements (model-read, 2022 onward): the same
+  # term, one side's first offer against what two parties filed
+  cap-carve-outs: [cuad-uncapped-liability, edgar-tech-cap-carveouts]
+  super-cap: [vendor-liability-supercap, edgar-tech-supercap]
+  supplier-ip-indemnity: [vendor-vendor-ip-indemnity, edgar-tech-supplier-ip-indemnity]
+  breach-notification: [vendor-breach-notification, edgar-tech-breach-notification]
+  breach-notification-deadline: [vendor-breach-notification-magnitude, edgar-tech-breach-notification-magnitude]
+  availability-commitment: [vendor-sla-commitment, edgar-tech-sla-availability]
+  uptime-percentage: [vendor-sla-uptime-magnitude, edgar-tech-sla-uptime-magnitude]
+  sla-credits-sole-remedy: [vendor-sla-credits-sole-remedy, edgar-tech-sla-credits-sole-remedy]
+  sla-termination-right: [vendor-sla-termination-right, edgar-tech-sla-termination-right]
+  auto-renewal: [cuad-renewal-term, vendor-auto-renewal, edgar-ex10-renewal-term]
+  renewal-notice-period: [cuad-renewal-notice-magnitude, vendor-renewal-notice-magnitude]
+  termination-for-convenience: [cuad-termination-for-convenience, vendor-customer-tfc]
+  governing-law: [cuad-governing-law, vendor-governing-law]
+  # MAUD's expert labels (2020-2021 deals) beside the pattern-read 2022-onward filings: the
+  # same question, a different measurement kind and a different selection of deals
+  mae-pandemic-carveout: [maud-mae-pandemic-carveout, edgar-ma-mae-pandemic-carveout]
+  mae-covid-reference: [maud-mae-covid-reference, edgar-ma-mae-covid-reference]
+  mae-carveout-political: [maud-mae-carveout-political, edgar-ma-mae-carveout-political]
+  mae-carveout-industry: [maud-mae-carveout-industry, edgar-ma-mae-carveout-industry]
+  mae-carveout-gaap: [maud-mae-carveout-gaap, edgar-ma-mae-carveout-gaap]
+  mae-carveout-change-in-law: [maud-mae-change-in-law-carveout, edgar-ma-mae-change-in-law-carveout]
+  mae-carveout-announcement: [maud-mae-carveout-announcement, edgar-ma-mae-carveout-announcement]
+  mae-carveout-market-price: [maud-mae-carveout-market-price, edgar-ma-mae-carveout-market-price]
+  mae-carveout-projections: [maud-mae-projections-carveout, edgar-ma-mae-projections-carveout]
+  mae-prospects: [maud-mae-prospects, edgar-ma-mae-prospects]
+  mae-forward-looking: [maud-mae-forward-looking, edgar-ma-mae-forward-looking]
+  # CUAD's expert labels (contracts collected by 2021) beside the model-read 2022-onward
+  # services and technology agreements: the same CUAD definition, a different kind and population
+  audit-rights: [cuad-audit-rights, edgar-ex10-audit-rights]
+  anti-assignment: [cuad-anti-assignment, edgar-ex10-anti-assignment]
+  insurance-requirement: [cuad-insurance, edgar-ex10-insurance]
+  ip-ownership-assignment: [cuad-ip-ownership-assignment, edgar-ex10-ip-ownership-assignment]
+  liquidated-damages: [cuad-liquidated-damages, edgar-ex10-liquidated-damages]
+  non-compete: [cuad-non-compete, edgar-ex10-non-compete]
+  source-code-escrow: [cuad-source-code-escrow, edgar-ex10-source-code-escrow]
+  warranty-duration: [cuad-warranty-duration, edgar-ex10-warranty-duration]
+  minimum-commitment: [cuad-minimum-commitment, edgar-ex10-minimum-commitment]
+  mae-taken-as-whole: [maud-mae-taken-as-whole, edgar-ma-mae-taken-as-whole]
+  tail-period: [maud-tail-period, edgar-ma-tail-period]
+  specific-performance: [maud-specific-performance, edgar-ma-specific-performance]
+  knowledge-definition: [maud-knowledge-definition, edgar-ma-knowledge-definition]
+  # ContractNLI's annotated NDAs (collected by 2021, mixed kinds) beside the model-read deal
+  # confidentiality agreements filed in tender offers since 2022: the same hypothesis, a
+  # different measurement kind and a narrower population (public-company M&A)
+  nda-verbal-information: [nda-3, edgar-nda-3]
+  nda-compelled-disclosure-notice: [nda-8, edgar-nda-8]
+  nda-confidentiality-of-agreement: [nda-10, edgar-nda-10]
+  nda-no-reverse-engineering: [nda-11, edgar-nda-11]
+  nda-independent-development: [nda-12, edgar-nda-12]
+  nda-third-party-acquisition: [nda-13, edgar-nda-13]
+  nda-no-licence: [nda-15, edgar-nda-15]

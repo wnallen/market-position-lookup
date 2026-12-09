@@ -1,0 +1,1191 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Warren Allen. Part of market-lookup; see LICENSE and NOTICE.
+"""Data audit: the shipped index must be arithmetically self-consistent and reproducible.
+
+    python3 -m unittest discover tests
+
+The first two classes need no network. `FromSource` rebuilds the expert-annotated corpora
+from raw data and is skipped unless the raw files are supplied:
+
+    MPL_CNLI_DIR=.../contract-nli MPL_CUAD_JSON=.../CUADv1.json MPL_MAUD_CSV=.../main.csv \\
+        python3 -m unittest tests.test_data
+"""
+import collections
+import contextlib
+import datetime
+import io
+import json
+import math
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import unittest
+
+import yaml
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+SCRIPTS = os.path.join(ROOT, "scripts")
+with open(os.path.join(ROOT, "data", "market-index.yaml")) as f:
+    IX = yaml.safe_load(f)
+P, C = IX["positions"], IX["corpora"]
+
+
+def wilson(k, n, z=1.959964):
+    p = k / n
+    d = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / d
+    h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return c - h, c + h
+
+
+def build(script, *args):
+    r = subprocess.run([sys.executable, os.path.join(SCRIPTS, script), *args],
+                       capture_output=True, text=True)
+    if r.returncode:
+        raise AssertionError(f"{script} failed: {r.stderr[-400:] or r.stdout[-400:]}")
+
+
+class IndexArithmetic(unittest.TestCase):
+    def assertNear(self, a, b, tag):
+        self.assertLessEqual(abs(a - b), 0.00011, tag)
+
+    def test_prevalence_and_wilson_recompute(self):
+        for pid, p in P.items():
+            for sn, s in p["strata"].items():
+                tag = f"{pid}/{sn}"
+                if p["kind"] == "presence":
+                    pairs = [(s["present"], s["prevalence"], s["wilson95"])]
+                elif p["kind"] == "presence-nli":
+                    pairs = [(s["entailed"], s["prevalence_entailed"], s["wilson95_entailed"]),
+                             (s["entailed"] + s["contradicted"], s["prevalence_addressed"],
+                              s["wilson95_addressed"])]
+                else:
+                    continue
+                for k, prev, ci in pairs:
+                    if not s["n"]:
+                        continue
+                    lo, hi = wilson(k, s["n"])
+                    self.assertNear(prev, k / s["n"], tag)
+                    self.assertNear(ci[0], lo, tag)
+                    self.assertNear(ci[1], hi, tag)
+
+    def test_denominators_account_for_every_document(self):
+        """n plus every reported exclusion equals the corpus size on the 'all' stratum."""
+        excl = ("unclear_excluded", "not_applicable", "not_assessed", "no_provision",
+                "multiple_excluded", "unparsed_excluded")
+        for pid, p in P.items():
+            if p["kind"] == "distribution" or pid in ("vendor-cap-basis", "vendor-governing-law"):
+                continue  # vendor categoricals are conditional and do not itemise exclusions
+            a = p["strata"]["all"]
+            self.assertEqual(a["n"] + sum(a.get(k, 0) for k in excl),
+                             C[p["corpus"]]["n_documents"], pid)
+
+    def test_strata(self):
+        for pid, p in P.items():
+            a = p["strata"]["all"]
+            for sn, s in p["strata"].items():
+                self.assertIn(sn, C[p["corpus"]]["strata_definitions"], f"{pid}/{sn}")
+                for key in ("n", "present", "entailed", "n_present", "n_parsed"):
+                    if key in s and key in a:
+                        self.assertLessEqual(s[key], a[key], f"{pid}/{sn}/{key}")
+            if p["corpus"] == "contractnli-v1":  # web-form + sec-filed partition the corpus
+                w, e = p["strata"]["web-form"], p["strata"]["sec-filed"]
+                for key in ("n", "entailed", "contradicted", "silent"):
+                    self.assertEqual(w[key] + e[key], a[key], f"{pid}/{key}")
+
+    def test_distributions(self):
+        for pid, p in P.items():
+            if p["kind"] != "distribution":
+                continue
+            src = p.get("source_presence_position")
+            for sn, s in p["strata"].items():
+                tag = f"{pid}/{sn}"
+                if src and sn in P[src]["strata"]:
+                    self.assertEqual(s["n_present"], P[src]["strata"][sn]["present"], tag)
+                if not s["n_parsed"]:
+                    continue
+                self.assertTrue(s["min"] <= s["p25"] <= s["p50"] <= s["p75"] <= s["max"], tag)
+                self.assertNear(s["coverage"], s["n_parsed"] / s["n_present"], tag)
+                tv = s.get("top_values") or []
+                self.assertLessEqual(sum(k for _, k in tv), s["n_parsed"], tag)
+                for v, k in tv:
+                    self.assertTrue(s["min"] <= v <= s["max"] and k >= 2, tag)
+                # the focal table cannot contradict the quartiles it sits beside
+                n = s["n_parsed"]
+                self.assertLessEqual(sum(k for v, k in tv if v < s["p25"]), 0.25 * n + 1, tag)
+                self.assertLessEqual(sum(k for v, k in tv if v > s["p75"]), 0.25 * n + 1, tag)
+                self.assertLessEqual(sum(k for v, k in tv if v < s["p50"]), 0.5 * n + 1, tag)
+                self.assertLessEqual(sum(k for v, k in tv if v > s["p50"]), 0.5 * n + 1, tag)
+
+    def test_links_resolve(self):
+        for pid, p in P.items():
+            for k in ("see_also", "source_presence_position"):
+                if p.get(k):
+                    self.assertIn(p[k], P, f"{pid}.{k}")
+        for name in ("aliases", "concepts"):
+            with open(os.path.join(ROOT, "data", f"{name}.yaml")) as f:
+                d = yaml.safe_load(f)[name]
+            ids = d if name == "aliases" else [x for v in d.values() for x in v]
+            for pid in ids:
+                self.assertIn(pid, P, f"{name}: {pid}")
+
+
+class VendorCorpus(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        with open(os.path.join(ROOT, "data", "vendor-corpus.yaml")) as f:
+            cls.recs = yaml.safe_load(f)["vendors"]
+
+    def test_read_supplement_is_not_scored_absent(self):
+        """A DPA or SLA that was read as a supplement exists, so the field that asks whether
+        the terms link or contain one cannot be `absent` (2026-11-29 audit: two records were)."""
+        for v in self.recs:
+            names = {s["name"] for s in v.get("supplements", [])}
+            f = v["fields"]
+            for sup, field in (("dpa", "dpa_available"), ("sla", "sla_commitment")):
+                if sup in names:
+                    self.assertNotEqual((f.get(field) or {}).get("status"), "absent",
+                                        f"{v['vendor']}: {sup} supplement read but {field} absent")
+            if (f.get("liability_cap") or {}).get("status") != "present":
+                self.assertIsNone(f.get("cap_basis"), v["vendor"])
+
+    def test_record_integrity(self):
+        names = collections.Counter(v["vendor"].lower() for v in self.recs)
+        urls = collections.Counter(v["url"] for v in self.recs)
+        self.assertEqual([k for k, c in names.items() if c > 1], [])
+        self.assertEqual([k for k, c in urls.items() if c > 1], [])
+        for v in self.recs:
+            n = v["vendor"]
+            self.assertTrue(str(v["url"]).startswith("https://"), n)
+            self.assertLessEqual(datetime.date.fromisoformat(str(v["harvested"])),
+                                 datetime.date.today(), n)
+            f = v["fields"]
+            for k, x in f.items():
+                if not (isinstance(x, dict) and "status" in x):
+                    continue
+                self.assertIn(x["status"], ("present", "absent", "unclear", "not-applicable"),
+                              f"{n}.{k}")
+                if x["status"] == "present":  # every 'present' carries its evidentiary quote
+                    self.assertGreaterEqual(len(str(x.get("quote", "")).strip()), 15, f"{n}.{k}")
+                if x["status"] == "absent":   # truncation rule: 'absent' requires a full read
+                    self.assertFalse(v.get("truncated"), f"{n}.{k} absent in a truncated read")
+            cap = f.get("liability_cap", {}).get("status")
+            self.assertEqual(f.get("cap_basis") is not None, cap == "present", n)
+            self.assertIn(v["segment"], ("enterprise", "self-serve", "prosumer"), n)
+            self.assertIsInstance(v["ai_product"], bool, n)
+            # field set v2 is all-or-nothing per record; AI-only fields follow ai_product
+            v2 = ("customer_data_training", "output_ownership", "output_ip_indemnity",
+                  "liability_supercap", "sla_commitment", "sla_credits_sole_remedy",
+                  "breach_notification", "suspension_right", "renewal_price_increase_cap",
+                  "model_deprecation_notice", "beta_carveout", "subprocessor_notice",
+                  "subprocessor_objection", "data_deletion_at_exit", "customer_audit_right",
+                  "audit_reports")
+            self.assertEqual({k in f for k in v2}, {bool(v.get("v2_assessed"))}, n)
+            if v.get("v2_assessed"):
+                for k in ("output_ownership", "output_ip_indemnity", "model_deprecation_notice"):
+                    self.assertEqual(f[k]["status"] == "not-applicable", not v["ai_product"],
+                                     f"{n}.{k}")
+                t = f["customer_data_training"]
+                if t["value"] not in ("not-addressed", "unclear"):
+                    self.assertGreaterEqual(len(str(t.get("quote", "")).strip()), 15, n)
+
+    def test_termination_group_is_staged(self):
+        """The termination terms (rules of 2026-12-06) are read from the main terms alone: no
+        record carries them until the reading is collected, then every v2-assessed record does,
+        and the index carries their positions exactly when the corpus carries the fields."""
+        sys.path.insert(0, SCRIPTS)
+        import build_index_vendor as biv
+        group = biv.staged_fields("term")
+        self.assertEqual(group, ["customer_termination_for_cause", "cure_period",
+                                 "refund_on_termination_for_cause", "vendor_termination_for_convenience"])
+        pids = [biv.pid_of(k) for k in group] + [s[0] for s in biv.TERM_NUMERIC.values()]
+        carried = [v for v in self.recs if "customer_termination_for_cause" in v["fields"]]
+        self.assertIn(len(carried), (0, sum(1 for v in self.recs if v.get("v2_assessed"))))
+        self.assertEqual({p in P for p in pids}, {bool(carried)})
+        for v in self.recs:
+            n, f = v["vendor"], v["fields"]
+            self.assertEqual({k in f for k in group}, {bool(carried)}, n)
+            if not carried:
+                self.assertNotIn("termination_terms", v, n)
+                self.assertNotIn("cure_period_days", f, n)
+                continue
+            cause = f["customer_termination_for_cause"]["status"]
+            self.assertEqual(f["refund_on_termination_for_cause"]["status"] == "not-applicable",
+                             cause != "present", n)
+            if not v.get("termination_terms"):        # not read: unclear, the refund by its rule
+                self.assertEqual({f[k]["status"] for k in group if k != "refund_on_termination_for_cause"},
+                                 {"unclear"}, n)
+            for k in group:
+                if f[k]["status"] == "present":
+                    self.assertEqual(f[k].get("quote_source"), "main", f"{n}.{k}")
+            if "cure_period_days" in f:
+                self.assertEqual(f["cure_period"]["status"], "present", n)
+                self.assertTrue(0 <= f["cure_period_days"] <= 365, n)
+
+    def test_termination_positions_appear_with_the_fields(self):
+        """On a copy of the corpus given the termination fields (invented answers), the builder
+        adds the five positions and leaves every other figure as it was; a partial group, a
+        refund that ignores the cause right, or a period beside no cure right fails."""
+        import copy
+        sys.path.insert(0, SCRIPTS)
+        import build_index_vendor as biv
+        recs = copy.deepcopy(self.recs)
+        if "customer_termination_for_cause" in recs[0]["fields"]:
+            self.skipTest("the corpus carries the termination fields: test_termination_group_is_staged covers it")
+        q = "Either party may terminate this Agreement if the other party materially breaches it"
+        for i, r in enumerate(recs):
+            cause = i % 3 != 0
+            r["fields"].update({
+                "customer_termination_for_cause": {"status": "present", "quote": q, "quote_source": "main"}
+                if cause else {"status": "absent"},
+                "cure_period": {"status": "present", "quote": "uncured thirty (30) days after written notice",
+                                "quote_source": "main"} if i % 2 else {"status": "unclear"},
+                "refund_on_termination_for_cause": {"status": "absent" if cause else "not-applicable"},
+                "vendor_termination_for_convenience": {"status": "absent"}})
+            if i % 2:
+                r["fields"]["cure_period_days"] = 30
+            r["termination_terms"] = {"read": "2026-12-06"}
+        biv.validate(recs)
+        for breakage in (lambda r: r["fields"].pop("cure_period"),
+                         lambda r: r["fields"].update(refund_on_termination_for_cause={"status": "absent"},
+                                                      customer_termination_for_cause={"status": "unclear"}),
+                         lambda r: r["fields"].update(cure_period={"status": "absent"}, cure_period_days=30)):
+            bad = copy.deepcopy(recs)
+            breakage(bad[1])
+            with self.assertRaises(SystemExit):
+                biv.validate(bad)
+        with tempfile.TemporaryDirectory() as d:
+            src, out = os.path.join(d, "vendor-corpus.yaml"), os.path.join(d, "out.yaml")
+            for name in ("reference-forms.yaml", "signed-agreements.yaml", "vendor-reader-audit.json"):
+                with open(os.path.join(ROOT, "data", name), "rb") as a, open(os.path.join(d, name), "wb") as b:
+                    b.write(a.read())
+            with open(src, "w") as fh:
+                yaml.safe_dump({"vendors": recs}, fh, sort_keys=False)
+            with contextlib.redirect_stdout(io.StringIO()):
+                biv.build(src, out)
+            with open(out) as fh:
+                got = yaml.safe_load(fh)["positions"]
+        shipped = {pid: p for pid, p in P.items() if p["corpus"] == "vendor-terms-v1"}
+        new = sorted(set(got) - set(shipped))
+        self.assertEqual(new, sorted([biv.pid_of(k) for k in biv.staged_fields("term")]
+                                     + [s[0] for s in biv.TERM_NUMERIC.values()]))
+        self.assertEqual(set(shipped) - set(got), set())
+        for pid in shipped:
+            self.assertEqual(got[pid]["strata"], shipped[pid]["strata"], pid)
+        cp = got["vendor-cure-period"]["strata"]["all"]
+        self.assertEqual((cp["present"], cp["unclear_excluded"]), (len(recs) // 2, len(recs) - len(recs) // 2))
+        refund = got["vendor-breach-termination-refund"]["strata"]["all"]
+        self.assertEqual(refund["n"] + refund["not_applicable"], len(recs))
+        mag = got["vendor-cure-period-magnitude"]
+        self.assertEqual((mag["source_presence_position"], mag["strata"]["all"]["p50"]), ("vendor-cure-period", 30))
+        self.assertIn("not part of the second reading", got["vendor-vendor-tfc"]["caveat"])
+
+    def test_named_vendors_match_the_counts(self):
+        """Every vendor figure opens into the vendors behind it: the name lists are the same
+        records the statistics count, each vendor once, and quotes belong to named vendors."""
+        with open(os.path.join(ROOT, "data", "vendor-corpus.yaml")) as f:
+            known = {v["vendor"] for v in yaml.safe_load(f)["vendors"]}
+        seen = 0
+        for pid, p in P.items():
+            if p["corpus"] != "vendor-terms-v1":
+                self.assertNotIn("vendor_quotes", p, pid)
+                continue
+            for name, s in p["strata"].items():
+                v = s.get("vendors", {})
+                flat = [n for ns in v.values() for n in ns]
+                self.assertEqual(len(flat), len(set(flat)), f"{pid}/{name}")
+                self.assertLessEqual(set(flat), known, f"{pid}/{name}")
+                if p["kind"] == "presence":
+                    self.assertEqual([len(v.get(k, [])) for k in ("present", "absent", "unclear")],
+                                     [s["present"], s["absent"], s["unclear_excluded"]],
+                                     f"{pid}/{name}")
+                    self.assertEqual(len(v.get("not-applicable", [])), s.get("not_applicable", 0))
+                    self.assertEqual(len(v.get("not-assessed", [])), s.get("not_assessed", 0))
+                elif p["kind"] == "categorical":
+                    self.assertEqual({k: len(ns) for k, ns in v.items()
+                                      if k not in ("unclear", "not-assessed")},
+                                     s.get("counts", {}), f"{pid}/{name}")
+                else:
+                    self.assertEqual(len(flat), s["n_parsed"], f"{pid}/{name}")
+                seen += bool(flat)
+            self.assertLessEqual(set(p.get("vendor_quotes", {})), known, pid)
+        self.assertGreater(seen, 0)
+
+    def test_strata_partition_and_reference_forms_stay_out(self):
+        """Segments partition the corpus, and no standard form is ever counted as a vendor."""
+        n_docs = C["vendor-terms-v1"]["n_documents"]
+        self.assertEqual(n_docs, len(self.recs))
+        with open(os.path.join(ROOT, "data", "reference-forms.yaml")) as fh:
+            forms = yaml.safe_load(fh)["forms"]
+        names = {v["vendor"].lower() for v in self.recs}
+        for fm in forms:
+            self.assertNotIn(fm["form"].lower(), names)
+            self.assertEqual(fm["license"], "CC BY 4.0", fm["form"])
+            self.assertRegex(fm["commit"], r"^[0-9a-f]{40}$", fm["form"])
+        for pid, p in P.items():
+            if p["corpus"] != "vendor-terms-v1":
+                self.assertNotIn("reference_forms", p, pid)
+                continue
+            for r in p.get("reference_forms", []):
+                self.assertIn(r["form"], [fm["form"] for fm in forms], pid)
+            if p["kind"] != "presence":
+                continue
+            seg = [p["strata"][s] for s in ("segment-enterprise", "segment-self-serve",
+                                             "segment-prosumer")]
+            for key in ("n", "present", "absent"):
+                self.assertEqual(sum(s[key] for s in seg), p["strata"]["all"][key], f"{pid}/{key}")
+
+    def test_index_fragment_reproduces_from_corpus(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = os.path.join(tmp, "v.yaml")
+            build("build_index_vendor.py", "--corpus",
+                  os.path.join(ROOT, "data", "vendor-corpus.yaml"), "--out", out)
+            with open(out) as f:
+                frag = yaml.safe_load(f)["positions"]
+        shipped = {k: v for k, v in P.items() if v["corpus"] == "vendor-terms-v1"}
+        self.assertEqual(frag, shipped)
+
+
+RAW = {k: os.environ.get(k) for k in ("MPL_CNLI_DIR", "MPL_CUAD_JSON", "MPL_MAUD_CSV")}
+
+
+@unittest.skipUnless(all(RAW.values()), "raw corpora not supplied (see module docstring)")
+class FromSource(unittest.TestCase):
+    def test_expert_corpora_rebuild_identically(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            o = lambda n: os.path.join(tmp, n + ".yaml")  # noqa: E731
+            build("build_index_contractnli.py", "--data-dir", RAW["MPL_CNLI_DIR"], "--out", o("a"))
+            build("build_index_cuad.py", "--cuad-json", RAW["MPL_CUAD_JSON"], "--out", o("b"))
+            build("build_index_cap_classes.py", "--cuad-json", RAW["MPL_CUAD_JSON"], "--out", o("c"))
+            build("build_index_maud.py", "--maud-csv", RAW["MPL_MAUD_CSV"], "--out", o("d"))
+            rebuilt = {}
+            for n in "abcd":
+                with open(o(n)) as f:
+                    rebuilt.update(yaml.safe_load(f)["positions"])
+        # only the four expert-annotated corpora are rebuilt here; the vendor, LEDGAR and
+        # 2022-onward EDGAR corpora have their own reproduction tests below
+        expert = ("contractnli-v1", "cuad-v1", "cuad-v1-caps", "maud-v1")
+        shipped = {k: v for k, v in P.items() if v["corpus"] in expert}
+        self.assertEqual(rebuilt, shipped)
+
+
+class SideLayers(unittest.TestCase):
+    """Layers that sit BESIDE the statistics — signed agreements, drafting precedents — must
+    never leak into them, and the declared (floor) corpus must never read as an estimate."""
+
+    def test_signed_agreements_are_cases_not_records(self):
+        with open(os.path.join(ROOT, "data", "signed-agreements.yaml")) as f:
+            ags = yaml.safe_load(f)["agreements"]
+        with open(os.path.join(ROOT, "data", "vendor-corpus.yaml")) as f:
+            vendors = {v["vendor"] for v in yaml.safe_load(f)["vendors"]}
+        names = [a["agreement"] for a in ags]
+        self.assertEqual(len(names), len(set(names)))
+        for a in ags:
+            self.assertNotIn(a["agreement"], vendors)
+            self.assertIn(a["kind"], ("vendor-negotiated", "buyer-master", "buyer-paper"))
+            if "filing" in a:          # an SEC exhibit must be traceable to its filing
+                self.assertTrue(a["filing"]["url"].startswith("https://www.sec.gov/Archives/edgar/data/"))
+                self.assertRegex(a["filing"]["accession"], r"^\d{10}-\d{2}-\d{6}$")
+            if a.get("corpus_vendor"):     # the opening-vs-signed link must point at a record
+                self.assertIn(a["corpus_vendor"], vendors, a["agreement"])
+            for k, fv in a["fields"].items():
+                if isinstance(fv, dict) and fv.get("status") == "present":
+                    self.assertGreaterEqual(len(str(fv.get("quote", ""))), 15, f"{a['agreement']}.{k}")
+                if isinstance(fv, dict) and "adopted_in" in fv:
+                    self.assertTrue(0 <= fv["adopted_in"] <= a["signed_copies"], k)
+        for pid, p in P.items():
+            for r in p.get("signed_agreements", []):
+                self.assertEqual(p["corpus"], "vendor-terms-v1", pid)
+                self.assertIn(r["agreement"], names, pid)
+
+    def test_acord_precedents_point_at_positions(self):
+        with open(os.path.join(ROOT, "data", "acord-exemplars.yaml")) as f:
+            d = yaml.safe_load(f)
+        self.assertEqual(d["source"]["license"], "CC BY 4.0")
+        self.assertEqual((d["source"]["n_queries"], d["source"]["n_clauses"]), (114, 3931))
+        with open(os.path.join(ROOT, "data", "acord-query-map.yaml")) as f:
+            qmap = yaml.safe_load(f)["positions"]
+        for pid, precs in d["precedents"].items():
+            self.assertIn(pid, P, pid)
+            for e in precs:
+                self.assertIn(e["query"], qmap[pid], pid)
+                self.assertIn(e["stars"], (4, 5), pid)      # only attorney-rated 4-5 star clauses
+                self.assertGreater(len(e["text"]), 40, pid)
+
+    def test_declared_corpus_is_a_floor_everywhere(self):
+        sys.path.insert(0, SCRIPTS)
+        import query_market as qm
+        declared = [pid for pid, p in P.items() if C[p["corpus"]]["measurement"] == "declared"]
+        self.assertTrue(declared)
+        for pid in declared:
+            p = P[pid]
+            self.assertIn("FLOOR", p["caveat"], pid)
+            for sn, s in p["strata"].items():
+                self.assertEqual(s["n"], s["present"] + s["absent"], f"{pid}/{sn}")
+                q, _ = qm.build_query_payload(IX, pid, p, sn)
+                if q["gate"] != "OK":
+                    continue
+                self.assertTrue(q["floor"], pid)
+                # a floor may support 'standard'; below that it supports no minority claim
+                self.assertIn(q["negotiation_band"], ("standard-ask", "floor-common", "floor-only"))
+                self.assertNotIn(q["postures"]["resist"]["leverage"], ("strong",), f"{pid}/{sn}")
+                self.assertNotIn("minority position", q["negotiation_read"], f"{pid}/{sn}")
+                if s["prevalence"] < 0.25:
+                    self.assertEqual(q["postures"]["ask"]["leverage"], "none", f"{pid}/{sn}")
+        # every concept CUAD also labels is withheld unless its measured gap is small
+        with open(os.path.join(ROOT, "data", "ledgar-audit.json")) as f:
+            audit = json.load(f)
+        for pid in audit["withheld_cuad_twins"]:
+            self.assertNotIn(pid, P, pid)
+        for pid in declared:
+            cal = audit["positions"][pid]["cuad_calibration"]
+            if cal:
+                self.assertLessEqual(cal["false_negative_share"], 0.15, pid)
+
+    def test_ledgar_label_roll_up(self):
+        sys.path.insert(0, SCRIPTS)
+        import build_index_ledgar as bl
+        lm = bl.LabelMap(os.path.join(ROOT, "data", "ledgar-label-map.yaml"))
+        con = lambda s: set(lm.concepts_of(bl.lemmas(s)))  # noqa: E731
+        self.assertEqual(con("Governing Laws"), {"ledgar-governing-law"})
+        self.assertEqual(con("governing law and venue"),
+                         {"ledgar-governing-law", "ledgar-jurisdiction-venue"})
+        self.assertEqual(con("notices"), {"ledgar-notices"})
+        self.assertEqual(con("notice of termination"), set())          # exact-only head
+        self.assertEqual(con("tax indemnification"), set())            # excluded run
+        self.assertEqual(con("no general solicitation"), set())
+        self.assertEqual(con("limited liability company"), set())
+        fam = lambda *labs: lm.family_of({bl.lemmas(x) for x in labs})  # noqa: E731
+        self.assertEqual(fam("base salary", "vacation", "governing law"), "employment")
+        self.assertEqual(fam("grant of option", "vesting", "exercise price"), "equity-award")
+        self.assertEqual(fam("governing law", "counterparts"), "other")
+        # commercial needs four signals AND the strictly highest score
+        self.assertEqual(fam("license grant", "royalty", "territory", "force majeure"), "commercial")
+        self.assertEqual(fam("delivery", "order", "exercise price", "warrant", "conversion",
+                             "common stock"), "securities-transaction")
+
+
+class Parsers(unittest.TestCase):
+    """Regressions from the 2026-12 data audit: each case is a span the builders once misread."""
+
+    def test_cap_structure_classifier(self):
+        sys.path.insert(0, SCRIPTS)
+        import build_index_cap_classes as cc
+        cls = lambda t: cc.classify_span(t)[0]  # noqa: E731
+        # a ceiling beside a consequential-damages waiver is a ceiling
+        self.assertEqual(cls("NEITHER PARTY SHALL BE LIABLE FOR CONSEQUENTIAL DAMAGES. EACH PARTY'S "
+                             "TOTAL CUMULATIVE LIABILITY WILL NOT EXCEED THE AGGREGATE AMOUNT OF FEES "
+                             "AND EXPENSES OWED UNDER THIS AGREEMENT."), "fees-paid-total")
+        self.assertEqual(cls("Chase's aggregate liability shall in no event exceed the total "
+                             "Commissions paid or payable by Chase to Affiliate."), "fees-paid-total")
+        self.assertEqual(cls("total liability in respect of all claims shall not (except in the case of "
+                             "claims for personal injury or death) exceed the sum of (pounds)500,000."),
+                         "ceiling-unclassified")
+        self.assertEqual(cls("Any liability of Agent will be limited in the aggregate to an amount equal "
+                             "to twenty four (24) times the monthly administrative fee to be paid by "
+                             "Client."), "multiple-of-fees")
+        self.assertEqual(cls("each party's total liability is limited to the greater of: (a) [ * ] Euros; "
+                             "and (b) [ * ]% of the total payment due"), "redacted-amount")
+        # not ceilings: an illustration, a limit on the kind of recovery, a cap on something else
+        self.assertEqual(cls("neither party shall be liable for indirect damages, including but not "
+                             "limited to loss of profits"), "damages-exclusion-only")
+        self.assertEqual(cls("THE LIABILITY OF DELTATHREE FOR DAMAGES IS LIMITED TO, AND WILL NOT EXCEED, "
+                             "PRIMECALL'S DIRECT DAMAGES."), "direct-damages-only")
+        self.assertEqual(cls("provided further that such fee shall in no event exceed RUB 50 000 000"),
+                         "unclassified")
+        self.assertEqual(cls("Cremer's liability arising from this Agreement is limited to intentional "
+                             "misconduct or gross negligence."), "unclassified")
+        c = P["cuad-cap-structure"]["strata"]["all"]["counts"]
+        self.assertEqual(sum(c.values()), P["cuad-cap-structure"]["strata"]["all"]["n"])
+
+    def test_duration_parser(self):
+        sys.path.insert(0, SCRIPTS)
+        import build_index_cuad as bc
+        ren = lambda t: bc.parse_duration(t, "months", context_kw=bc.RE_RENEW_KW, bounds=(1, 240))  # noqa: E731
+        war = lambda t: bc.parse_duration(t, "months", bounds=(1, 120), day_conv_kw=bc.RE_WARRANT_KW)  # noqa: E731
+        self.assertEqual(ren("If the parties are unable to agree upon the terms for renewal at least six "
+                             "(6) months prior to the expiration of the Term, Customer may renew this "
+                             "Agreement for one (1) twelve month period."), 12)
+        self.assertEqual(ren("the agreement shall automatically renew for successive five (5)-year terms, "
+                             "unless either Party gives notice at least six (6) months prior to the "
+                             "expiration of the then-current Term."), 60)
+        self.assertEqual(ren("this Agreement shall be renewed automatically on a five (5) year basis"), 60)
+        self.assertEqual(ren("subject to any automatic renewal or extension for one year as required by "
+                             "law"), 12)
+        self.assertIsNone(ren("this Agreement shall automatically continue in effect until either party "
+                              "gives the other at least six (6) months prior written notice of "
+                              "termination."))
+        self.assertEqual(war("STAAR warrants that, for the period of twelve (12) months from the date of "
+                             "delivery, the Products will meet specifications."), 12)
+        self.assertEqual(war("Company warrants all Products to be free from defects for a period of "
+                             "ninety (90) days from the date of delivery."), 3.0)
+        self.assertIsNone(war("The Company warrants that all Products will have a then remaining shelf "
+                              "life of at least twelve (12) months."))
+        self.assertIsNone(war("APOLLO has the right to reject, via written notification within this "
+                              "thirty (30) day period, any shipment that fails to satisfy any warranty."))
+
+    def test_ledgar_overlap_is_same_document(self):
+        """A CUAD-LEDGAR pair is one document only at >= 90% provision coverage, one pair per
+        LEDGAR contract; and no shipped position rests on a gap measured from too few pairs."""
+        with open(os.path.join(ROOT, "data", "ledgar-audit.json")) as f:
+            audit = json.load(f)
+        m = audit["cuad_overlap_matches"]
+        self.assertTrue(m)
+        self.assertTrue(all(x["coverage"] >= 0.9 and x["provision_hits"] >= 3 for x in m))
+        self.assertEqual(len({x["ledgar_source"] for x in m}), len(m))
+        for pid, why in audit["withheld_cuad_twins"].items():
+            cal = audit["positions"][pid]["cuad_calibration"]
+            self.assertEqual(cal["overlap_documents"], len(m), pid)
+            if cal["gold_present"] < 30:
+                self.assertIn("not measurable", why, pid)
+
+
+LEDGAR_RAW = {k: os.environ.get(k) for k in ("MPL_LEDGAR_JSONL", "MPL_CUAD_JSON")}
+
+
+@unittest.skipUnless(all(LEDGAR_RAW.values()), "LEDGAR raw file not supplied (MPL_LEDGAR_JSONL)")
+class LedgarFromSource(unittest.TestCase):
+    def test_ledgar_rebuilds_identically(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = os.path.join(tmp, "l.yaml")
+            audit = os.path.join(tmp, "a.json")
+            import shutil
+            shutil.copy(os.path.join(ROOT, "data", "ledgar-audit.json"), audit)
+            build("build_index_ledgar.py", "--jsonl", LEDGAR_RAW["MPL_LEDGAR_JSONL"], "--out", out,
+                  "--audit", audit, "--cuad-json", LEDGAR_RAW["MPL_CUAD_JSON"])
+            with open(out) as f:
+                rebuilt = yaml.safe_load(f)["positions"]
+        self.assertEqual(rebuilt, {k: v for k, v in P.items() if v["corpus"] == "ledgar-2016-2019"})
+
+
+class EdgarCorpora(unittest.TestCase):
+    """The pattern-read merger corpus and the two EDGAR manifests. No network: the figures
+    must follow from the committed readings, and the readings from the committed manifest."""
+
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, SCRIPTS)
+        d = os.path.join(ROOT, "data")
+        with open(os.path.join(d, "edgar-merger-manifest.yaml")) as f:
+            cls.merger = yaml.safe_load(f)
+        with open(os.path.join(d, "edgar-dpa-manifest.yaml")) as f:
+            cls.dpa = yaml.safe_load(f)
+        with open(os.path.join(d, "edgar-merger-readings.yaml")) as f:
+            cls.readings = yaml.safe_load(f)
+        with open(os.path.join(d, "merger-reader-audit.json")) as f:
+            cls.audit = json.load(f)
+        cls.pos = {k: v for k, v in P.items() if v["corpus"] == "edgar-mergers-2022"}
+
+    def test_only_questions_that_passed_the_expert_check_are_indexed(self):
+        import build_index_merger_edgar as b
+        self.assertEqual(C["edgar-mergers-2022"]["measurement"], "pattern-read")
+        passed = {b.QUESTIONS[q][1] for q in self.audit["passed"]} | {
+            b.CATEGORICAL[q][1] for q in self.audit["categorical_passed"]}
+        for q, a in self.audit["categorical_questions"].items():
+            ok = (a["agreement"] >= 0.95 and a["held_out_agreement"] >= 0.95 and a["located"] >= 0.95)
+            self.assertEqual(a["passed"], ok, q)
+        self.assertEqual(set(self.pos), passed)
+        self.assertTrue(self.audit["failed"])      # the rule withheld something
+        for q, a in self.audit["questions"].items():
+            ok = (a["agreement"] >= 0.95 and a["held_out_agreement"] >= 0.95 and a["located"] >= 0.95)
+            self.assertEqual(a["passed"], ok, q)
+            self.assertEqual(a["compared"], a["reader_yes_expert_yes"] + a["reader_no_expert_no"]
+                             + a["reader_yes_expert_no"] + a["reader_no_expert_yes"], q)
+        for pid, p in self.pos.items():
+            self.assertGreaterEqual(p["reader_check"]["agreement"], 0.95, pid)
+            self.assertGreaterEqual(p["reader_check"]["held_out_agreement"], 0.95, pid)
+            self.assertIn("PATTERN-READ", p["caveat"], pid)
+            self.assertEqual(P[p["see_also"]]["corpus"], "maud-v1", pid)
+
+    def test_figures_follow_from_the_readings(self):
+        import build_index_merger_edgar as b
+        positions, _ = b.build_positions(self.readings["readings"], self.audit)
+        self.assertEqual(positions, self.pos)
+        self.assertEqual(len(self.readings["readings"]), C["edgar-mergers-2022"]["n_documents"])
+
+    def test_a_re_merge_gets_both_edgar_corpora_back_offline(self):
+        """merge_indexes.py writes only its fragments, so a full re-merge drops the two EDGAR
+        corpora; the rebuild recipe in SKILL.md splices them back from committed files."""
+        import tempfile
+        drop = ("edgar-mergers-2022", "edgar-ex10-2022", "edgar-ex10-tech-terms-2022")
+        with open(os.path.join(ROOT, "data", "market-index.yaml")) as f:
+            shipped = yaml.safe_load(f)
+        cut = dict(shipped, corpora={k: v for k, v in shipped["corpora"].items() if k not in drop},
+                   positions={k: v for k, v in shipped["positions"].items() if v["corpus"] not in drop})
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "index.yaml")
+            with open(path, "w") as f:
+                yaml.safe_dump(cut, f, sort_keys=False, allow_unicode=True)
+            readings = os.path.join(ROOT, "data", "edgar-merger-readings.yaml")
+            with open(readings, "rb") as f:
+                before = f.read()
+            build("build_index_merger_edgar.py", "build", "--from-readings", "--into", path,
+                       "--cache", os.path.join(tmp, "no-cache"))
+            build("build_index_ex10_edgar.py", "build", "--into", path)
+            build("build_index_ex10_terms.py", "build", "--into", path)
+            with open(readings, "rb") as f:
+                self.assertEqual(f.read(), before)
+            self.assertFalse(os.path.exists(os.path.join(tmp, "no-cache")))
+            with open(path) as f:
+                rebuilt = yaml.safe_load(f)
+        self.assertEqual(rebuilt["positions"], shipped["positions"])
+        self.assertEqual(rebuilt["corpora"], shipped["corpora"])
+
+    def test_readings_follow_from_the_manifest(self):
+        rows = {r["id"]: r for r in self.merger["exhibits"]}
+        want = {i for i, r in rows.items()
+                if r["family"] == "merger-agreement" and "duplicate_of" not in r
+                and "restated_by" not in r}
+        self.assertEqual({r["id"] for r in self.readings["readings"]}, want)
+        for r in self.readings["readings"]:
+            self.assertEqual(r["sha1"], rows[r["id"]]["sha1"], r["id"])
+            for q, v in r.get("evidence", {}).items():
+                self.assertIs(r["answers"][q], True, r["id"])   # evidence only behind a yes
+
+    def test_manifests_count_each_agreement_once(self):
+        for m in (self.merger, self.dpa):
+            rows = m["exhibits"]
+            ids = {r["id"] for r in rows}
+            self.assertEqual(len(ids), len(rows))
+            self.assertEqual(len(rows), m["exhibits_listed"])
+            unique = [r for r in rows if "duplicate_of" not in r]
+            self.assertEqual(len(unique), m["exhibits_unique"])
+            for r in rows:
+                for k in ("duplicate_of", "same_form_as"):
+                    if k in r:   # points at a kept exhibit filed no later
+                        self.assertIn(r[k], ids, r["id"])
+                        self.assertNotIn("duplicate_of", next(x for x in rows if x["id"] == r[k]))
+                self.assertTrue(r["url"].startswith("https://www.sec.gov/Archives/edgar/data/"))
+                self.assertTrue(m["filed_from"] <= r["filed"] <= m["filed_to"], r["id"])
+            self.assertEqual(sum(m["families"].values()), m["exhibits_counted"])
+        # a form many filers sign is one drafting in the DPA manifest; every deal counts in the merger one
+        self.assertEqual(self.dpa["exhibits_counted"],
+                         self.dpa["exhibits_unique"] - self.dpa["same_form_as_an_earlier_exhibit"])
+        self.assertEqual(self.merger["exhibits_counted"],
+                         self.merger["exhibits_unique"] - self.merger["restated_by_a_later_exhibit"])
+
+    def test_a_restated_merger_agreement_replaces_the_one_it_restates(self):
+        rows = {r["id"]: r for r in self.merger["exhibits"]}
+        restated = [r for r in rows.values() if "restates" in r]
+        self.assertEqual(len(restated), self.merger["restated_by_a_later_exhibit"])
+        self.assertTrue(restated)
+        for later in restated:
+            earlier = rows[later["restates"]]
+            self.assertEqual(earlier["restated_by"], later["id"])
+            self.assertEqual(earlier["cik"], later["cik"])              # the same filer's deal
+            self.assertLess(earlier["filed"], later["filed"])
+            self.assertEqual(later["same_form_as"], earlier["id"])
+            self.assertNotIn("duplicate_of", later)
+            self.assertNotIn("restated_by", later)                      # the last version counts
+        read = {r["id"] for r in self.readings["readings"]}
+        for r in rows.values():
+            if "restated_by" in r:
+                self.assertNotIn(r["id"], read)
+                self.assertIn(r["restated_by"], read)
+        import harvest_edgar
+        self.assertTrue(harvest_edgar.RESTATED.search("AMENDED AND RESTATED\nAGREEMENT AND PLAN OF MERGER"))
+        self.assertFalse(harvest_edgar.RESTATED.search("AGREEMENT AND PLAN OF MERGER"))
+
+    def test_reader_on_written_examples(self):
+        import merger_reader as r
+        base = ("Section 1.1 Definitions. \u201cCompany Material Adverse Effect\u201d means any change that has a "
+                "material adverse effect on the business of the Company and its Subsidiaries, taken as a whole; "
+                "provided, however, that none of the following shall be taken into account: (i) changes in "
+                "general economic conditions; (ii) changes in the industries in which the Company operates; "
+                "(iii) changes in Law or GAAP; (iv) acts of war or terrorism, natural disasters{limb}; "
+                "(v) the announcement or pendency of the Merger; or (vi) any failure to meet projections. "
+                "\u201cCompany Option\u201d means an option to purchase Company Common Stock. {defs}")
+        plain = r.read(base.format(limb="", defs=""))
+        self.assertIs(plain["pandemic-carveout"], False)
+        self.assertIs(plain["carveout-gaap"], True)
+        named = r.read(base.format(limb=", epidemics or pandemics (including COVID-19)", defs=""))
+        self.assertIs(named["pandemic-carveout"], True)
+        self.assertIs(named["covid-reference"], True)
+        generic = r.read(base.format(limb=" or any Emergency", defs=(
+            "\u201cEmergency\u201d means any natural disaster, including any epidemic, pandemic or disease outbreak.")))
+        self.assertIs(generic["pandemic-carveout"], True)     # followed through the defined term
+        self.assertIs(generic["covid-reference"], False)
+        self.assertIsNone(r.read("This agreement defines nothing.")["pandemic-carveout"])
+
+    def test_title_screen(self):
+        import harvest_edgar as h
+        self.assertEqual(h.merger_family("AGREEMENT AND PLAN OF MERGER"), "merger-agreement")
+        self.assertEqual(h.merger_family("SECOND AMENDMENT TO THE AGREEMENT AND PLAN OF MERGER"), "amendment-only")
+        self.assertEqual(h.merger_family("TETON MERGER SUB, INC", "x AGREEMENT AND PLAN OF MERGER by and among"),
+                         "merger-agreement")
+        for title, fam in (("MASTER SERVICES AGREEMENT", "services-and-software"),
+                           ("SOFTWARE-AS-A-SERVICE SUBSCRIPTION AGREEMENT", "services-and-software"),
+                           ("SUBSCRIPTION AGREEMENT", "out-of-scope"),
+                           ("TRANSITION SERVICES AGREEMENT", "transition-services"),
+                           ("EXCLUSIVE LICENSE AGREEMENT", "licence-collaboration-supply"),
+                           ("MASTER CUSTODY SERVICE AGREEMENT", "custody-payments"),
+                           ("CREDIT AGREEMENT", "out-of-scope")):
+            self.assertEqual(h.dpa_family(title), fam, title)
+        a = h.sketch("the quick brown fox jumps over the lazy dog " * 40 + "and then some more words follow here")
+        self.assertEqual(h.overlap(a, a), 1.0)
+        self.assertEqual(h.overlap(a, h.sketch("entirely different words in another order altogether " * 40)), 0.0)
+
+
+class Ex10Corpus(unittest.TestCase):
+    """The model-read EX-10 corpus: audit and figures must follow from the committed readings."""
+
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, SCRIPTS)
+        d = os.path.join(ROOT, "data")
+        with open(os.path.join(d, "edgar-ex10-readings.yaml")) as f:
+            cls.readings = yaml.safe_load(f)["readings"]
+        with open(os.path.join(d, "ex10-calibration-readings.yaml")) as f:
+            cls.calib = yaml.safe_load(f)["readings"]
+        with open(os.path.join(d, "ex10-reader-audit.json")) as f:
+            cls.audit = json.load(f)
+        cls.manifest = {}
+        for frame in ("dpa", "tech", "tech2"):
+            with open(os.path.join(d, f"edgar-{frame}-manifest.yaml")) as f:
+                cls.manifest[frame] = {r["id"]: r for r in yaml.safe_load(f)["exhibits"]}
+        cls.pos = {k: v for k, v in P.items() if v["corpus"] == "edgar-ex10-2022"}
+
+    def test_audit_follows_from_the_calibration_readings(self):
+        import build_index_ex10_edgar as b
+        import adjudicate_readers
+        again = b.audit_of(self.calib, adjudicate_readers.verdicts("ex10"))
+        self.assertEqual(json.loads(json.dumps(again)), {k: v for k, v in self.audit.items() if k != "corpus"})
+        # adjudication can only withhold: every field that passed before still needs the old rule
+        for k in self.audit["passed"]:
+            self.assertTrue(self.audit["fields"][k]["passed_agreement_rule"], k)
+        # two draws of fifty, no contract in both
+        self.assertEqual(self.audit["draws"], {"1": 50, "2": 50})
+        self.assertEqual(len({r["title"] for r in self.calib}), 100)
+        for k, f in self.audit["fields"].items():
+            self.assertEqual(f["passed"], f["agreement"] >= 0.90 and f["expert_yes_total"] >= 5
+                             and f["by_draw"]["2"]["agreement"] >= 0.85, k)
+        self.assertTrue(self.audit["failed"])
+        # the pooled rule withdrew a field the first draw alone had passed
+        self.assertIn("termination_for_convenience", self.audit["failed"])
+        self.assertNotIn("edgar-ex10-termination-for-convenience", P)
+
+    def test_figures_follow_from_the_readings(self):
+        import build_index_ex10_edgar as b
+        units = b.relationships(self.readings)
+        positions, _ = b.build_positions(units, self.audit)
+        self.assertEqual(positions, self.pos)
+        self.assertEqual(len(units), C["edgar-ex10-2022"]["n_documents"])
+        self.assertEqual(C["edgar-ex10-2022"]["measurement"], "model-extracted")
+        self.assertEqual({k.replace("edgar-ex10-", "").replace("-", "_") for k in self.pos},
+                         set(self.audit["passed"]))
+        for u in units:    # only services and technology agreements with governing terms
+            self.assertIn(u["type"], ("technology", "other-services"))
+        for pid, p in self.pos.items():
+            self.assertIn("MODEL-READ", p["caveat"], pid)
+            for a, b_ in (("technology", "other-services"), ("found-by-dpa", "found-by-title")):
+                t, o = p["strata"][a], p["strata"][b_]
+                for key in ("n", "present", "absent"):
+                    self.assertEqual(t[key] + o[key], p["strata"]["all"][key], f"{pid}/{key}")
+
+    def test_every_present_has_a_quote_and_every_exhibit_is_in_the_manifest(self):
+        self.assertEqual(len({r["id"] for r in self.readings}), len(self.readings))
+        for r in self.readings:
+            m = self.manifest[r.get("frame", "dpa")][r["id"]]
+            self.assertNotIn("duplicate_of", m)
+            self.assertNotIn("same_form_as", m)
+            self.assertNotIn("in_manifest", m)     # an exhibit is read in one frame only
+            for k, v in r["answers"].items():
+                self.assertEqual(v is True, k in r["quotes"], f"{r['id']}/{k}")
+        for r in self.calib:
+            self.assertEqual(set(r["answers"]), set(r["expert"]))
+
+
+class Ex10TermsCorpus(unittest.TestCase):
+    """The technology relationships read a second time for negotiated terms: the audit and
+    every figure must follow from the committed readings under the rules fixed before reading."""
+
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, SCRIPTS)
+        import build_index_ex10_terms as b
+        cls.b = b
+        with open(b.READINGS) as f:
+            cls.rd = yaml.safe_load(f)
+        with open(b.CALIB) as f:
+            cls.calib = yaml.safe_load(f)["readings"]
+        with open(b.AUDIT) as f:
+            cls.audit = json.load(f)
+        cls.pos = {k: v for k, v in P.items() if v["corpus"] == b.CORPUS_ID}
+
+    def test_audit_follows_from_the_readings(self):
+        b = self.b
+        self.assertEqual(json.loads(json.dumps(b.cuad_check(self.calib, {}))), self.audit["cuad_cap_check"])
+        self.assertEqual(json.loads(json.dumps(b.second_reader_check(self.rd["readings"], self.rd["second_readings"]))),
+                         self.audit["second_reader"])
+        cu = self.audit["cuad_cap_check"]
+        self.assertEqual(len(self.calib), b.CALIBRATION)
+        self.assertEqual(cu["compared"] + cu["quote_not_found"], b.CALIBRATION)
+        self.assertEqual(cu["passed"], cu["agreement"] >= b.PASS_AGREEMENT)      # passed on raw agreement
+        self.assertEqual(self.audit["second_reader"]["exhibits_read_twice"], b.SECOND_READS)
+        for k, f in self.audit["second_reader"]["fields"].items():
+            if k in b.MAGNITUDES and f["compared"] < b.MIN_PAIRS:
+                self.assertIsNone(f["passed"], k)
+            else:
+                self.assertEqual(f["passed"], f["compared"] > 0 and f["agreement"] >= b.PASS_AGREEMENT, k)
+
+    def test_figures_follow_from_the_readings(self):
+        b = self.b
+        units, _ = b.tech_exhibits()
+        recs = b.units_of(units, {r["id"]: r for r in self.rd["readings"]})
+        import build_index_ex10_data_terms as data_terms            # the third reading: four data terms
+        drd = data_terms.load()
+        data_terms.attach(recs, drd)
+        self.assertEqual(json.loads(json.dumps(data_terms.second_reader_check(drd))),
+                         self.audit["data_terms"]["second_reader"])
+        models = {r["id"]: r["reader_model"] for r in drd["readings"]}
+        for r in drd["second_readings"]:                            # never the first reader's model
+            self.assertNotEqual(r["reader_model"], models[r["id"]], r["id"])
+        rr = drd["reread"]                                          # the reread, likewise
+        models = {r["id"]: r["reader_model"] for r in rr["readings"]}
+        self.assertEqual(len(models), len(drd["readings"]))
+        for r in rr["second_readings"]:
+            self.assertNotEqual(r["reader_model"], models[r["id"]], r["id"])
+        positions, withheld = b.build_positions(recs, self.audit)
+        self.assertEqual(json.loads(json.dumps(positions)), self.pos)
+        self.assertEqual(withheld, self.audit["withheld"])
+        self.assertEqual(sorted(positions), self.audit["indexed"])
+        corpus = C[b.CORPUS_ID]
+        self.assertEqual(len(recs), corpus["n_documents"])
+        self.assertEqual(corpus["measurement"], "model-extracted")
+        # the same relationships the first lens counts as technology
+        self.assertEqual(len(recs), P["edgar-ex10-cap-on-liability"]["strata"]["technology"]["n"]
+                         + P["edgar-ex10-cap-on-liability"]["strata"]["technology"].get("unclear_excluded", 0))
+        for pid, p in self.pos.items():
+            self.assertIn("MODEL-READ", p["caveat"], pid)
+            if p["reader_check"]["kind"] == "second-reader":
+                self.assertIn("NO EXPERT LABEL", p["caveat"], pid)
+            if "see_also" in p:
+                self.assertIn(p["see_also"], P, pid)
+            if p["kind"] == "presence":
+                a, d, t = (p["strata"][s] for s in ("all", "found-by-dpa", "found-by-title"))
+                for key in ("n", "present", "absent"):
+                    self.assertEqual(d[key] + t[key], a[key], f"{pid}/{key}")
+        # conditional positions are shares of the agreements they apply to
+        general = P["edgar-tech-cap-structure"]["strata"]["all"]["counts"]["ceiling"]
+        for pid in ("edgar-tech-cap-carveouts", "edgar-tech-supercap"):
+            a = self.pos[pid]["strata"]["all"]
+            self.assertEqual(a["n"] + a["unclear_excluded"], general, pid)
+            self.assertEqual(a["not_applicable"], len(recs) - general, pid)
+        self.assertEqual(self.pos["edgar-tech-cap-basis"]["strata"]["all"]["n"], general)
+
+    def test_every_call_rests_on_text_in_the_filing(self):
+        b = self.b
+        firsts = self.rd["readings"]
+        self.assertEqual(len({r["id"] for r in firsts}), len(firsts))
+        self.assertLessEqual({r["id"] for r in self.rd["second_readings"]}, {r["id"] for r in firsts})
+        for r in firsts + self.rd["second_readings"] + self.calib:
+            who = r.get("id") or r["title"]
+            cap = r["cap"]
+            self.assertEqual(cap["type"] in ("ceiling", "exclusion-only"), bool(cap.get("quote")), who)
+            if cap["type"] == "ceiling":
+                self.assertIn(cap["basis"], b.BASES, who)
+                for n, found in ((cap.get("period_months"), b.period_in), (cap.get("multiple"), b.multiple_in),
+                                 (cap.get("fixed_amount_usd"), b.amount_in)):
+                    if n is not None:
+                        self.assertTrue(found(n, cap["quote"]), f"{who}: {n}")
+            for key in ("carveouts", "supercap"):
+                if r[key]["present"] is True:
+                    self.assertEqual(cap["type"], "ceiling", who)
+                    for c in r[key].get("categories") or []:
+                        if c in b.CATEGORIES:
+                            self.assertTrue(re.search(b.CATEGORIES[c], r[key]["quote"], re.I), f"{who}/{key}/{c}")
+            for key in b.PRESENCE + b.THREE_VALUED:
+                self.assertEqual(r[key]["present"] in (True, "elsewhere"), bool(r[key].get("quote")), f"{who}/{key}")
+
+
+class NdaCorpus(unittest.TestCase):
+    """Tender-offer confidentiality agreements: model-read, checked against ContractNLI."""
+
+    @classmethod
+    def setUpClass(cls):
+        d = os.path.join(ROOT, "data")
+        with open(os.path.join(d, "edgar-nda-readings.yaml")) as f:
+            cls.readings = yaml.safe_load(f)["readings"]
+        with open(os.path.join(d, "nda-calibration-readings.yaml")) as f:
+            cls.calib = yaml.safe_load(f)["readings"]
+        with open(os.path.join(d, "nda-reader-audit.json")) as f:
+            cls.audit = json.load(f)
+        with open(os.path.join(d, "edgar-nda-manifest.yaml")) as f:
+            cls.manifest = yaml.safe_load(f)
+        cls.pos = {k: v for k, v in P.items() if v["corpus"] == "edgar-nda-tender-2022"}
+
+    def test_audit_follows_from_the_calibration_readings(self):
+        import build_index_nda_edgar as b
+        import adjudicate_readers
+        again = b.audit_of(self.calib, adjudicate_readers.verdicts("nda"))
+        self.assertEqual(json.loads(json.dumps(again)),
+                         {k: v for k, v in self.audit.items() if k not in ("corpus", "residuals")})
+        self.assertEqual(len(self.calib), 50)
+        for k, h in self.audit["hypotheses"].items():
+            self.assertEqual(h["passed"], h["agreement"] >= 0.90 and h["expert_addressed_total"] >= 5, k)
+            self.assertEqual(h["hypothesis"], P[k]["hypothesis"], k)    # ContractNLI's wording, verbatim
+        self.assertTrue(self.audit["failed"])                       # the rule withheld something
+
+    def test_figures_follow_from_the_readings(self):
+        import build_index_nda_edgar as b
+        deals = [r for r in self.readings if r["document_type"] == "deal-nda"]
+        positions, strata = b.build_positions(deals, self.audit)
+        import build_index_nda_residuals as residuals      # the second reading, for residuals alone
+        pos, check = residuals.position(residuals.load(), strata, b.CORPUS_ID, b.POPULATION,
+                                        b.wilson_ci, b.names_a_person)
+        self.assertEqual(json.loads(json.dumps(check)), self.audit["residuals"]["second_reader"])
+        self.assertEqual(pos is not None, self.audit["residuals"]["indexed"])
+        if pos:
+            positions["edgar-nda-residuals"] = pos
+            self.assertGreaterEqual(pos["reader_check"]["agreement"], 0.90)
+            self.assertIn("NOT LABELLED BY CONTRACTNLI", pos["caveat"])
+        self.assertEqual(positions, self.pos)
+        self.assertEqual(len(deals), C["edgar-nda-tender-2022"]["n_documents"])
+        self.assertEqual(C["edgar-nda-tender-2022"]["measurement"], "model-extracted")
+        nli = {k for k, p in self.pos.items() if p["kind"] == "presence-nli"} - {"edgar-nda-residuals"}
+        self.assertEqual(nli, {"edgar-" + k for k in self.audit["passed"]})
+        for pid, p in self.pos.items():
+            if pid == "edgar-nda-residuals":
+                pass
+            elif pid in nli:      # a checked hypothesis prints its agreement rate and its twin
+                self.assertIn("MODEL-READ", p["caveat"], pid)
+                self.assertGreaterEqual(p["reader_check"]["agreement"], 0.90, pid)
+                self.assertEqual(P[p["see_also"]]["corpus"], "contractnli-v1", pid)
+            else:               # a term ContractNLI does not label says it has no expert check
+                self.assertIn("NOT checked against expert labels", p["caveat"], pid)
+                self.assertNotIn("reader_check", p, pid)
+            m, o, a = (p["strata"][s] for s in ("mutual", "one-way", "all"))
+            for key in ("n", "n_present"):
+                if key in a:
+                    self.assertEqual(m[key] + o[key], a[key], f"{pid}/{key}")
+
+    def test_every_answer_has_a_quote_and_every_exhibit_is_in_the_manifest(self):
+        rows = {r["id"]: r for r in self.manifest["exhibits"]}
+        want = {i for i, r in rows.items()
+                if r["family"] == "confidentiality-agreement" and "duplicate_of" not in r}
+        self.assertEqual({r["id"] for r in self.readings}, want)
+        for r in self.readings:
+            for k, v in r["labels"].items():
+                self.assertEqual(v in ("Entailment", "Contradiction"), k in r["quotes"], f"{r['id']}/{k}")
+            for k, t in r["terms"].items():
+                self.assertEqual(t["present"] is True, "quote" in t, f"{r['id']}/{k}")
+        for r in self.calib:
+            self.assertEqual(set(r["labels"]), set(r["expert"]))
+
+    def test_title_screen(self):
+        import harvest_edgar as h
+        self.assertEqual(h.nda_family("MUTUAL CONFIDENTIALITY AGREEMENT"), "confidentiality-agreement")
+        self.assertEqual(h.nda_family("FIRST AMENDMENT TO CONFIDENTIALITY AGREEMENT"), "amendment-only")
+        self.assertEqual(h.nda_family("CLEAN TEAM CONFIDENTIALITY AGREEMENT"), "clean-team-or-common-interest")
+        self.assertEqual(h.nda_family("Re: Exclusivity Agreement"), "other-deal-document")
+        letter = ("Dear Sirs: In connection with your consideration of a possible negotiated transaction "
+                  "with the Company, you have requested confidential information. As a condition, you agree "
+                  "to treat the Evaluation Material as confidential.")
+        self.assertEqual(h.nda_family(None, letter), "confidentiality-agreement")
+
+
+class Ex10ClausesCorpus(unittest.TestCase):
+    """The EX-10 relationships read a third time: termination, assignment, disputes, insurance,
+    personnel and residuals. No expert labels: a blind second reader is the only check."""
+
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, SCRIPTS)
+        import build_index_ex10_clauses as b
+        cls.b = b
+        cls.rd = b.load()
+        with open(os.path.join(ROOT, "data", "ex10-clauses-audit.json")) as f:
+            cls.audit = json.load(f)
+        cls.pos = {k: v for k, v in P.items() if v["corpus"] == b.CORPUS_ID}
+
+    def test_audit_and_figures_follow_from_the_readings(self):
+        b = self.b
+        again = b.second_reader_check(self.rd)
+        self.assertEqual(json.loads(json.dumps(again)), self.audit["second_reader"])
+        recs = b.records(self.rd)
+        positions, withheld = b.build_positions(recs, self.audit)
+        self.assertEqual(json.loads(json.dumps(positions)), json.loads(json.dumps(self.pos)))
+        self.assertEqual(sorted(positions), self.audit["indexed"])
+        self.assertEqual(withheld, self.audit["withheld"])
+        self.assertEqual(len(recs), C[b.CORPUS_ID]["n_documents"])
+
+    def test_the_gate_and_the_caveats(self):
+        fields = self.audit["second_reader"]["fields"]
+        for k, f in fields.items():
+            if f["passed"] is not None:
+                self.assertEqual(f["passed"], f["agreement"] >= 0.90, k)
+        for pid, p in self.pos.items():
+            self.assertIn("MODEL-READ", p["caveat"], pid)
+            self.assertGreaterEqual(p["reader_check"]["agreement"], 0.90, pid)
+            if p["kind"] == "presence":
+                a = p["strata"]["all"]
+                for t, o in (("technology", "other-services"),):
+                    for key in ("n", "present", "absent"):
+                        self.assertEqual(p["strata"][t][key] + p["strata"][o][key], a[key], f"{pid}/{key}")
+        for pid in ("edgar-ex10-assignment-to-affiliate", "edgar-ex10-assignment-on-merger",
+                    "edgar-ex10-mediation"):
+            self.assertIn("CONDITIONAL", self.pos[pid]["caveat"], pid)
+
+
+class PrivateDealCorpus(unittest.TestCase):
+    """Private-target purchase agreements: a random sample, model-read and quote-audited."""
+
+    @classmethod
+    def setUpClass(cls):
+        d = os.path.join(ROOT, "data")
+        with open(os.path.join(d, "edgar-private-readings.yaml")) as f:
+            cls.doc = yaml.safe_load(f)
+        cls.readings = cls.doc["readings"]
+        with open(os.path.join(d, "edgar-private-manifest.yaml")) as f:
+            cls.manifest = yaml.safe_load(f)
+        with open(os.path.join(d, "private-deal-calibration-readings.yaml")) as f:
+            cls.calib = yaml.safe_load(f)
+        cls.pos = {k: v for k, v in P.items() if v["corpus"] == "edgar-private-deals-2022"}
+        cls.corpus = C["edgar-private-deals-2022"]
+
+    def test_figures_follow_from_the_readings(self):
+        import build_index_private_edgar as b
+        positions, strata, second = b.build_positions(self.readings, self.doc["population"])
+        self.assertEqual(json.loads(json.dumps(positions)), self.pos)
+        self.assertEqual(len(strata["all"]), self.corpus["n_documents"])
+        self.assertEqual(self.corpus["measurement"], "model-extracted")
+        self.assertEqual(self.corpus["second_reader"], json.loads(json.dumps(second)))
+        self.assertEqual(len(self.pos), len(b.FIELDS) + 2)
+        for pid, p in self.pos.items():     # no expert check exists, and every figure says so
+            self.assertIn("NOT checked against expert labels", p["caveat"], pid)
+            self.assertIn("random sample", p["caveat"], pid)
+            self.assertNotIn("reader_check", p, pid)
+            a = p["strata"]["all"]
+            parts = [p["strata"][t] for t in b.TYPES if t in p["strata"]]
+            if len(parts) == 2:
+                for key in ("n", "present", "n_present", "n_parsed"):
+                    if key in a:
+                        self.assertEqual(sum(x[key] for x in parts), a[key], f"{pid}/{key}")
+            if "prevalence" in a:
+                lo, hi = wilson(a["present"], a["n"])
+                self.assertEqual(a["wilson95"], [round(lo, 4), round(hi, 4)], pid)
+
+    def test_the_sample_is_drawn_from_the_listed_population(self):
+        rows = {r["id"]: r for r in self.manifest["exhibits"]}
+        listed = {i for i, r in rows.items() if r["family"] in ("equity-purchase", "asset-purchase")
+                  and "duplicate_of" not in r and "restated_by" not in r}
+        self.assertEqual(len(listed), self.doc["population"])
+        ids = [r["id"] for r in self.readings]
+        self.assertEqual(len(ids), len(set(ids)))
+        self.assertLessEqual(set(ids), listed)
+        self.assertEqual(len(ids), self.doc["agreements_read"])
+        self.assertEqual(self.corpus["exhibits_read"], len(ids))
+        for r in self.readings:
+            self.assertEqual(r["sha1"], rows[r["id"]]["sha1"], r["id"])
+            self.assertTrue(r["reader_model"], r["id"])
+        self.assertEqual(dict(collections.Counter(r["reader_model"] for r in self.readings)),
+                         self.doc["reader_models"])
+        self.assertEqual(self.corpus["reader_models"], self.doc["reader_models"])
+
+    def test_every_yes_has_a_quote(self):
+        import build_index_private_edgar as b
+        for r in self.readings:
+            for reading in (r, r.get("second_reading")):
+                if not reading:
+                    continue
+                for f in b.FIELDS:
+                    if reading["answers"][f] is True:
+                        self.assertIn(f, reading["quotes"], f"{r['id']}/{f}")
+                    self.assertIn(reading["answers"][f], (True, False, None))
+                if reading["survival_months"] is not None:
+                    self.assertEqual(reading["survival"], "period", r["id"])
+        self.assertEqual(sum(1 for r in self.readings if "second_reading" in r), self.doc["second_readings"])
+
+    def test_the_pattern_reader_is_recorded_as_failed_and_feeds_nothing(self):
+        check = self.calib["pattern_reader_check"]
+        self.assertEqual(len(self.calib["readings"]), 36)
+        for q, t in check.items():
+            self.assertEqual(t["passed"], t["agree"] / t["compared"] >= 0.95, q)
+        self.assertEqual([q for q, t in check.items() if t["passed"]], ["rw-insurance"])
+        with open(os.path.join(SCRIPTS, "build_index_private_edgar.py")) as f:
+            self.assertNotIn("import private_deal_reader", f.read())
+
+    def test_title_screen(self):
+        import harvest_edgar as h
+        self.assertEqual(h.private_family("STOCK PURCHASE AGREEMENT"), "equity-purchase")
+        self.assertEqual(h.private_family("MEMBERSHIP INTEREST PURCHASE AGREEMENT"), "equity-purchase")
+        self.assertEqual(h.private_family("ASSET PURCHASE AGREEMENT"), "asset-purchase")
+        self.assertEqual(h.private_family("FIRST AMENDMENT TO ASSET PURCHASE AGREEMENT"), "amendment-only")
+        self.assertEqual(h.private_family("AMENDED AND RESTATED EQUITY PURCHASE AGREEMENT"), "equity-purchase")
+        self.assertEqual(h.private_family("SECURITIES PURCHASE AGREEMENT"), "securities-purchase")
+        self.assertEqual(h.private_family("AGREEMENT AND PLAN OF MERGER"), "merger-agreement")
+
+
+class MergerCategories(unittest.TestCase):
+    def test_reader_on_written_examples(self):
+        import merger_reader as r
+        t = ("\u201cKnowledge of the Company\u201d means the actual knowledge, after reasonable inquiry, of the "
+             "persons listed. The parties agree that irreparable damage would occur and that the parties shall "
+             "be entitled to seek an injunction. If within nine (9) months after such termination the Company "
+             "enters into an Acquisition Proposal, it shall pay the Termination Fee.")
+        self.assertEqual(r.knowledge_definition(t), "Constructive knowledge")
+        self.assertEqual(r.specific_performance(t), '"entitled to seek" specific performance')
+        self.assertEqual(r.tail_period(t), "within 9 months")
+        self.assertEqual(r.knowledge_definition(t.replace(", after reasonable inquiry,", "")), "Actual knowledge")
+        self.assertEqual(r.specific_performance(t.replace("to seek an", "to an")),
+                         '"entitled to" specific performance')
+        self.assertEqual(r.tail_period(t.replace("within nine (9) months after",
+                                                 "on or prior to the first (1st) anniversary of")), "within 12 months")
+        # a look-back in the no-shop is not a tail
+        self.assertIsNone(r.tail_period("any confidentiality agreement for an Acquisition Proposal entered into "
+                                        "within the three (3) month period immediately preceding the date hereof, "
+                                        "and terminate all access."))
+
+
+class PersonalData(unittest.TestCase):
+    """Individuals stay out of shipped language: no exemplar names one, and no exhibit title
+    carries a signature block. Company names identify the documents read and are not covered."""
+
+    def test_no_exemplar_names_a_person(self):
+        sys.path.insert(0, SCRIPTS)
+        from personal_data import names_a_person
+        bad = [(pid, e.get("text", "")[:80]) for pid, p in P.items()
+               for e in (p.get("exemplars") or []) if names_a_person(e.get("text", ""))]
+        with open(os.path.join(ROOT, "data", "acord-exemplars.yaml")) as f:
+            for pid, rows in yaml.safe_load(f)["precedents"].items():
+                bad += [(pid, r["text"][:80]) for r in rows if names_a_person(r["text"])]
+        self.assertEqual(bad, [])
+
+    def test_no_title_carries_a_signature_block(self):
+        sys.path.insert(0, SCRIPTS)
+        from personal_data import strip_signature
+        bad = []
+
+        def walk(node, name):
+            if isinstance(node, dict):
+                for k, v in node.items():
+                    if k == "title" and isinstance(v, str) and strip_signature(v) != v:
+                        bad.append((name, v[-80:]))
+                    else:
+                        walk(v, name)
+            elif isinstance(node, list):
+                for v in node:
+                    walk(v, name)
+
+        data = os.path.join(ROOT, "data")
+        for name in sorted(os.listdir(data)):
+            if name.endswith(".yaml"):
+                with open(os.path.join(data, name)) as f:
+                    walk(yaml.safe_load(f), name)
+        self.assertEqual(bad, [])
+
+    def test_the_check_itself(self):
+        sys.path.insert(0, SCRIPTS)
+        from personal_data import names_a_person, strip_signature
+        self.assertTrue(names_a_person("Mr. Example agrees to keep the terms confidential."))
+        self.assertTrue(names_a_person("ACME LLC By: /s/ A Person"))
+        self.assertFalse(names_a_person("The Receiving Party shall hold the information in confidence."))
+        self.assertEqual(strip_signature("[Signature Page to Agreement] ACME LLC By: Name: Title"),
+                         "[Signature Page to Agreement] ACME LLC")
+        self.assertEqual(strip_signature("[FORM OF] SERVICES AGREEMENT"), "[FORM OF] SERVICES AGREEMENT")
+
+
+if __name__ == "__main__":
+    unittest.main()

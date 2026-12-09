@@ -1,0 +1,2424 @@
+what: 'the text each vendor record rests on: where it was taken from, its SHA-256 and length, and how many of the
+  record''s quotes are found in it. The text is not in the repository.'
+matching: 'quotes are matched as scripts/ota_sync.py matches them: case, white space and punctuation ignored, each
+  literal segment of an elided quote found'
+text_verified: at least 80% of the record's quotes found and a main document of at least 400 words
+vendors:
+- vendor: Atlassian
+  documents:
+  - role: main
+    document: Atlassian Customer Agreement
+    url: https://www.atlassian.com/legal/atlassian-customer-agreement
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 8079
+    sha256: 18f79317e90a53440fc0d7de8e5a598b045326cac9f85ca45b7419bdc22caa6a
+  - role: dpa
+    document: Data Processing Addendum
+    url: https://www.atlassian.com/legal/data-processing-addendum
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 6835
+    sha256: 4376f4bb3869ac1fd3c6c080f8b43d71efc5558a01ae46a2ae7e55ee18889a93
+  - role: sla
+    document: Service Level Agreement
+    url: https://www.atlassian.com/legal/sla
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 2561
+    sha256: a9fe899ec479bf947a0774e4f48b755e9e94877e57e109a8558f9527b6e4aeb5
+  quotes_found: 14/14
+  quotes_not_found: []
+  text_verified: true
+- vendor: HubSpot
+  documents:
+  - role: main
+    document: HubSpot Customer Terms of Service
+    url: https://legal.hubspot.com/terms-of-service
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 11530
+    sha256: 4bd0328ca3c22c830e6011501e6c6676fd7deddd4bbf3b726d5acf37e4c94730
+  - role: dpa
+    document: Data Processing Agreement
+    url: https://legal.hubspot.com/dpa
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 9923
+    sha256: 057ec2f419423679abcb2e7e0d44ade6c2be70e6847ca783e921c7cfc56edadb
+  - role: product-terms
+    document: Product Specific Terms
+    url: https://legal.hubspot.com/product-specific-terms
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 8920
+    sha256: 9ffa088a2d2a403d88a7a9dc77bf5be50b13eb062537bb0bbf71c964cc91d3e8
+  quotes_found: 12/12
+  quotes_not_found: []
+  text_verified: true
+- vendor: Zendesk
+  documents:
+  - role: main
+    document: Zendesk Customer Agreement
+    url: https://www.zendesk.com/company/agreements-and-terms/zendesk-customer-agreement/
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 5331
+    sha256: 3c8adfb540d7b65db9d46a41d5b261b4a858042ffec79a9bad3cc9271ba9c24a
+  - role: dpa
+    document: Data Processing Agreement
+    url: https://www.zendesk.com/company/data-processing-agreement/
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 4419
+    sha256: af4e2861abe2fb0369c384d2d761511844bc8eeb34b5e658a7542a14ca0dc85b
+  quotes_found: 9/9
+  quotes_not_found: []
+  text_verified: true
+- vendor: GitLab
+  documents:
+  - role: main
+    document: GitLab Subscription Agreement (v8 web)
+    url: https://handbook.gitlab.com/handbook/legal/subscription-agreement/
+    source: vendor page as it stood on 2026-12-04 (http, html, main element)
+    words: 11409
+    sha256: af31e529da4cb2baa251cc3c4f6bcd89af8d21020aaab73ff116b09eec4c3373
+  - role: dpa
+    document: GitLab Data Processing Addendum
+    url: https://handbook.gitlab.com/pdfs/legal/privacy/customer_dpa_5_1_26.pdf
+    source: vendor page as it stood on 2026-12-04 (http, pdf)
+    words: 7630
+    sha256: 0bc091678a23f4b414d59f26dd6798b2b27f6e1d4609e20937df2dadf5b5b4f5
+  - role: sla
+    document: Availability Measurement for GitLab SaaS Services
+    url: https://handbook.gitlab.com/handbook/engineering/infrastructure-platforms/service-level-agreement/
+    source: vendor page as it stood on 2026-12-04 (http, html, main element)
+    words: 1695
+    sha256: 30a87cfa6d26a44e8c3939d89fda16827db10044ad9eba51ffd22f267324a2df
+  quotes_found: 11/11
+  quotes_not_found: []
+  text_verified: true
+- vendor: Datadog
+  documents:
+  - role: main
+    document: Master Subscription Agreement
+    url: https://www.datadoghq.com/legal/msa/
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 10570
+    sha256: d7cdc074d9ff73c0d740ca769734dd5ec4764976a9f100437459ad9a0b2f64d9
+  - role: dpa
+    document: Data Processing Addendum
+    url: https://www.datadoghq.com/legal/data-processing-addendum/
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 5641
+    sha256: e7ab193b9cb347d5d4963b693059cd72e84b31945fabc160084220ec2a9f9d70
+  quotes_found: 13/13
+  quotes_not_found: []
+  text_verified: true
+- vendor: Sourcegraph
+  documents:
+  - role: main
+    document: Terms of Service for Sourcegraph (last modified 2026-07-22)
+    url: https://sourcegraph.com/terms/cloud
+    source: vendor page as it stood on 2026-12-04 (http, html)
+    words: 7143
+    sha256: 0c468454ba64758c79e716fdea9aa4bfd66ed19d1cb82954e9f547627cdaebf8
+  - role: dpa
+    document: Data Processing Addendum
+    url: https://sourcegraph.com/terms/dpa
+    source: vendor page as it stood on 2026-12-04 (http, html)
+    words: 4267
+    sha256: e91be959e47a52a626f74d6022d57411c159ba81f6dc9d08b355115cb871b75e
+  quotes_found: 14/14
+  quotes_not_found: []
+  text_verified: true
+- vendor: GitHub
+  documents:
+  - role: main
+    document: GitHub Terms of Service
+    url: https://docs.github.com/en/site-policy/github-terms/github-terms-of-service
+    source: Open Terms Archive snapshot OpenTermsArchive/contrib-versions@77a83311f3d9
+    words: 7574
+    sha256: 14b536828beda20fe63b445f113b740add2d9175171e06025bec2f9849646b6f
+  quotes_found: 6/6
+  quotes_not_found: []
+  text_verified: true
+- vendor: Automattic (WordPress.com)
+  documents:
+  - role: main
+    document: WordPress.com Terms of Service
+    url: https://automattic.com/tos/
+    source: vendor page as it stood on 2026-12-04 (http, html, main element)
+    words: 11228
+    sha256: 6c33ca3accddfab62df60e59e96268a6f661860877ed50aa4437cc287a6d6fc3
+  quotes_found: 8/8
+  quotes_not_found: []
+  text_verified: true
+- vendor: Supabase
+  documents:
+  - role: main
+    document: Terms of Service v4.1 (effective 2026-10-09)
+    url: https://supabase.com/terms
+    source: vendor page as it stood on 2026-12-06 (http, html)
+    words: 8914
+    sha256: 1de9c64228a14a55e98197e869836a858094999b485d277447260d282e6840f5
+  - role: dpa
+    document: Data Processing Addendum v1
+    url: https://supabase.com/legal/customer-resources/data-processing-addendum
+    source: vendor page as it stood on 2026-12-06 (http, html)
+    words: 7350
+    sha256: 517c999e1eb1600a2dc5205062aee6b43d7d300b4840cd402d5c4d63adfbbfe9
+  quotes_found: 21/21
+  quotes_not_found: []
+  text_verified: true
+- vendor: 37signals
+  documents:
+  - role: main
+    document: Terms of Service
+    url: https://37signals.com/policies/terms
+    source: vendor page as it stood on 2026-12-06 (http, html)
+    words: 2270
+    sha256: 07e5895ba5ad7c891a660d1a49815cb8b11d6155b397fccf4b43823a4ea63d21
+  - role: dpa
+    document: Data Processing Addendum
+    url: https://37signals.com/policies/privacy/regulations/dpa/Data_Processing_Addendum_current.pdf
+    source: vendor page as it stood on 2026-12-06 (http, pdf)
+    words: 5584
+    sha256: e8fd6558005cac56cab0223aba7dde715966dc66d75c26b0d6cbbbade5a4f0f9
+  quotes_found: 11/11
+  quotes_not_found: []
+  text_verified: true
+  before_reharvest:
+    documents:
+    - role: main
+      document: Terms of Service (last updated 2023-01-06; repo README marks policies moved to 37signals.com — treat
+        as possibly superseded)
+      url: https://basecamp.com/about/policies/terms
+      source: vendor page as it stood on 2026-12-03 (http, text)
+      words: 0
+      sha256: null
+    - role: dpa
+      document: Data Processing Addendum
+      url: https://basecamp.com/about/policies/privacy/regulations/dpa
+      source: vendor page as it stood on 2026-12-03 (http, text)
+      words: 0
+      sha256: null
+    - role: sla
+      document: Basecamp Big Service Level Agreement
+      url: https://basecamp.com/about/policies/sla
+      source: vendor page as it stood on 2026-12-03 (http, text)
+      words: 0
+      sha256: null
+    quotes_found: 0/8
+    quotes_not_found:
+    - auto_renewal
+    - breach_notification
+    - customer_tfc
+    - dpa_available
+    - sla_commitment
+    - suspension_right
+    - unilateral_amendment
+    - warranty_disclaimer
+    text_verified: false
+- vendor: Plausible Analytics
+  documents:
+  - role: main
+    document: Terms of Service (last updated September 2026)
+    url: https://plausible.io/terms
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 1737
+    sha256: 077d962660004f94bbe4f4534802a58f7b4251fb2b3598823395ce942978f432
+  - role: dpa
+    document: Data Processing Agreement
+    url: https://plausible.io/dpa
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 1683
+    sha256: 84d255ac5b9886735721fdf1dbb941f59dbf0f7fc0503ab6525df9a8b23db92d
+  quotes_found: 7/7
+  quotes_not_found: []
+  text_verified: true
+- vendor: Cloudflare
+  documents:
+  - role: main
+    document: Self-Serve Subscription Agreement (Last Updated September 12, 2025)
+    url: https://www.cloudflare.com/terms/
+    source: vendor page as it stood on 2026-12-04 (http, html)
+    words: 7198
+    sha256: 26e2cc3936c810d9db3d004940c337b864a4cc88845813efd7aa7dc361c778f9
+  - role: dpa
+    document: Customer Data Processing Addendum
+    url: https://www.cloudflare.com/cloudflare-customer-dpa/
+    source: vendor page as it stood on 2026-12-04 (http, html)
+    words: 9252
+    sha256: 7fb65d0053e62c8684d5cbc6adb87577f82f60976d12fb1544c4ed5d4feba3b9
+  quotes_found: 12/12
+  quotes_not_found: []
+  text_verified: true
+- vendor: Google Cloud Platform
+  documents:
+  - role: main
+    document: Google Cloud Platform, Google Workspace, and related services master agreement
+    url: https://cloud.google.com/terms
+    source: vendor page as it stood on 2026-12-04 (http, html)
+    words: 13947
+    sha256: 967ea7df8cf8bc211897523f23f4c17b348e252770c6c089630ad4fef7a5b564
+  - role: dpa
+    document: Cloud Data Processing Addendum (Customers)
+    url: https://cloud.google.com/terms/data-processing-addendum
+    source: vendor page as it stood on 2026-12-04 (http, html)
+    words: 20251
+    sha256: 3f3925eba57a71d394062ecef3dce6ccf51ca8739b0d9dd82c4260f7503d122b
+  - role: sla
+    document: Compute Engine Service Level Agreement
+    url: https://cloud.google.com/compute/sla
+    source: vendor page as it stood on 2026-12-04 (http, html)
+    words: 5968
+    sha256: f74f21028686dfd09aacf8c4d1403743d8e361327c84739f508a0fb9fd80283d
+  quotes_found: 13/13
+  quotes_not_found: []
+  text_verified: true
+- vendor: Bitwarden
+  documents:
+  - role: main
+    document: Terms of Service
+    url: https://bitwarden.com/terms/
+    source: vendor page as it stood on 2026-12-04 (http, text)
+    words: 3460
+    sha256: 9cf821db85a8bcc0d14597ad150ed73cc4ea1d1f722f28efe91adb2b333e7cb2
+  quotes_found: 4/4
+  quotes_not_found: []
+  text_verified: true
+- vendor: Zoom
+  documents:
+  - role: main
+    document: Zoom Terms of Service
+    url: https://www.zoom.com/en/trust/terms/
+    source: vendor page as it stood on 2026-12-04 (http, html, main element)
+    words: 13809
+    sha256: 27a19c264baf5dcedcad70c840decf7d4a6a79f5d50b4ec030ea21e2dd18853f
+  quotes_found: 12/12
+  quotes_not_found: []
+  text_verified: true
+- vendor: Miro
+  documents:
+  - role: main
+    document: Terms of Service
+    url: https://miro.com/legal/terms-of-service/
+    source: vendor page as it stood on 2026-12-04 (http, html)
+    words: 6776
+    sha256: 03a453ea0682f00fb1a883c06218fd4aaf95f2a2b1667ade1fb0f7fb0a943331
+  - role: dpa
+    document: Customer Data Processing Addendum
+    url: https://miro.com/legal/customer-data-processing-addendum/
+    source: vendor page as it stood on 2026-12-04 (http, html)
+    words: 4945
+    sha256: 64c43123825b3f82af252bb4ccaea9e5357affd24a428ff9882fdbb507615713
+  quotes_found: 11/11
+  quotes_not_found: []
+  text_verified: true
+- vendor: Linear
+  documents:
+  - role: main
+    document: Terms of Service
+    url: https://linear.app/terms
+    source: vendor page as it stood on 2026-12-04 (http, html)
+    words: 5719
+    sha256: 452f8893045b02949103d572b997b4a7f60bbf952a7f5ef0f978dc269c8dbb86
+  - role: dpa
+    document: Data Processing Agreement
+    url: https://linear.app/dpa
+    source: vendor page as it stood on 2026-12-04 (http, html)
+    words: 6161
+    sha256: ee42a53aae3f61c5ee9705e1b3abecfac6fdfcaf743666eb3796cd7aef8eef73
+  quotes_found: 8/8
+  quotes_not_found: []
+  text_verified: true
+- vendor: Sinch Email (Mailjet/Mailgun)
+  documents:
+  - role: main
+    document: Sinch Email Terms of Service
+    url: https://www.mailjet.com/legal/terms/
+    source: vendor page as it stood on 2026-12-04 (http, html, main element)
+    words: 6807
+    sha256: 700241ad7e180b782ebce19244937244c6ea71b4670b45b6a073b1ac09670bd0
+  - role: dpa
+    document: Sinch Data Processing Agreement
+    url: https://sinch.com/legal/terms-and-conditions/other-sinch-terms-conditions/data-processing-agreement/
+    source: vendor page as it stood on 2026-12-04 (http, html, main element)
+    words: 6796
+    sha256: 28b26d48eadb2be116e82de45bd7e0444492d660f186bb92b2f9ad59a77718dd
+  quotes_found: 13/13
+  quotes_not_found: []
+  text_verified: true
+- vendor: Brevo
+  documents:
+  - role: main
+    document: Terms of Service (incl. DPA and SLA appendices)
+    url: https://www.brevo.com/legal/termsofuse/
+    source: vendor page as it stood on 2026-12-04 (http, html, main element)
+    words: 23657
+    sha256: 452b3f69a95c8672b45faa99e26631dc36020e263d8fad235cda3eb8adc9d250
+  quotes_found: 11/11
+  quotes_not_found: []
+  text_verified: true
+- vendor: SurveyMonkey
+  documents:
+  - role: main
+    document: Terms of Use (self-serve; enterprise GSA is separate)
+    url: https://www.surveymonkey.com/mp/legal/terms-of-use/
+    source: vendor page as it stood on 2026-12-04 (http, html, main element)
+    words: 8747
+    sha256: 96b96173fecc62a813efabcfd8958945cc1729d8fa9b63de507b173ec3a7126c
+  - role: dpa
+    document: Data Processing Agreement
+    url: https://www.surveymonkey.com/mp/legal/data-processing-agreement/
+    source: vendor page as it stood on 2026-12-04 (http, html, main element)
+    words: 8954
+    sha256: 1e922906f5c4434199adc911e191523af0e94150771eb3e3208f0cb9722610f8
+  quotes_found: 10/10
+  quotes_not_found: []
+  text_verified: true
+- vendor: OVHcloud
+  documents:
+  - role: main
+    document: General Terms of Service
+    url: https://contract.eu.ovhapis.com/1.0/pdf/contrat_genServices-ie.pdf
+    source: vendor page as it stood on 2026-12-04 (http, pdf)
+    words: 12510
+    sha256: 0ff826d2f875e3b5ce3f49bfdb72fc9f056f6ae81e7c799675da90fd0cdc87f7
+  - role: dpa
+    document: Data Processing Agreement
+    url: https://contract.eu.ovhapis.com/1.0/pdf/OVH_Data_Protection_Agreement-ie.pdf
+    source: vendor page as it stood on 2026-12-04 (http, pdf)
+    words: 16360
+    sha256: 789221d330c97f33a17039d8cc98c31f1d76b97ba70364ed2059684a1ce17e7a
+  - role: sla
+    document: Specific Conditions for Public Cloud Services
+    url: https://contract.eu.ovhapis.com/1.0/pdf/Conditions_particulieres_OVH_Stack-ie.pdf
+    source: vendor page as it stood on 2026-12-04 (http, pdf)
+    words: 24294
+    sha256: 097355459f12a67d34588d5056f3b53601552777fa96194e874de4963de5ed31
+  quotes_found: 12/12
+  quotes_not_found: []
+  text_verified: true
+- vendor: Better Stack
+  documents:
+  - role: main
+    document: Terms of Use
+    url: https://betterstack.com/terms/
+    source: vendor page as it stood on 2026-12-04 (http, html)
+    words: 2843
+    sha256: af4ca5b80bb326776bd5c30f3041b7fb85f75e6526d3b671f416b720d4263231
+  - role: dpa
+    document: Data Processing Agreement
+    url: https://betterstack.com/dpa
+    source: vendor page as it stood on 2026-12-04 (http, html)
+    words: 3113
+    sha256: 391724e189946ac0b8a2c99dd74881063254f84ca9d555b0b2a9e1917aa287c1
+  quotes_found: 8/8
+  quotes_not_found: []
+  text_verified: true
+- vendor: Tresorit
+  documents:
+  - role: main
+    document: Terms of Service
+    url: https://tresorit.com/legal/terms-of-service
+    source: vendor page as it stood on 2026-12-04 (http, html)
+    words: 10087
+    sha256: 2917233ce63879b6777e90a1490f23edf80db3b1bbabba9a282c67d6ab1f8d34
+  quotes_found: 10/10
+  quotes_not_found: []
+  text_verified: true
+- vendor: WP Engine
+  documents:
+  - role: main
+    document: Terms of Service
+    url: https://wpengine.com/legal/terms-of-service/
+    source: vendor page as it stood on 2026-12-04 (http, html, main element)
+    words: 4708
+    sha256: b49a1255790dab71a761e452ed1f6be86f8c7abc0959525f9ae7b955371daf2e
+  - role: dpa
+    document: Data Privacy Addendum
+    url: https://wpengine.com/legal/dpa/
+    source: vendor page as it stood on 2026-12-04 (http, html, main element)
+    words: 9038
+    sha256: 9e0c02cc871e25c327e797f666a74d185c72d582ffb0ff3873bc7be5b1517ee0
+  - role: sla
+    document: Service Level Agreement
+    url: https://wpengine.com/legal/sla/
+    source: vendor page as it stood on 2026-12-04 (http, html, main element)
+    words: 522
+    sha256: 0b1152067d8eb94f6546fcb9e558d5062ddf9323956dbff5f538d1d711bd72c2
+  quotes_found: 12/12
+  quotes_not_found: []
+  text_verified: true
+- vendor: Hugging Face
+  documents:
+  - role: main
+    document: Terms of Service
+    url: https://huggingface.co/terms-of-service
+    source: vendor page as it stood on 2026-12-04 (http, html)
+    words: 4826
+    sha256: 7ff74f1e53949d0c63c778fd65274f81177aff6c37c5bb72d68fdee2edadf851
+  quotes_found: 5/5
+  quotes_not_found: []
+  text_verified: true
+- vendor: Hygraph
+  documents:
+  - role: main
+    document: Terms of Service
+    url: https://hygraph.com/terms
+    source: vendor page as it stood on 2026-12-04 (http, html, main element)
+    words: 4699
+    sha256: 60ab2621c34411fbc994d6632ad461f1340848704d5aac72c877ccd27dd24f89
+  quotes_found: 6/6
+  quotes_not_found: []
+  text_verified: true
+- vendor: HackerOne
+  documents:
+  - role: main
+    document: Customer Terms and Conditions, read with the incorporated General Terms and Conditions
+    url: https://www.hackerone.com/terms
+    source: vendor page as it stood on 2026-12-04 (http, html)
+    words: 5214
+    sha256: 26bd5ee35b17229209cd0105e7d466d4cb131b2c286eacf6189fb842cd327d77
+  - role: general-terms
+    document: 'General Terms and Conditions (Effective Date: May 11, 2026)'
+    url: https://www.hackerone.com/terms/general
+    source: vendor page as it stood on 2026-12-04 (http, html)
+    words: 4145
+    sha256: aea065b7cac7a754f0932303faed7ca4982170f33b9a27cbf9cf28a8b5dae4bb
+  quotes_found: 9/9
+  quotes_not_found: []
+  text_verified: true
+- vendor: Overleaf
+  documents:
+  - role: main
+    document: Terms of Service
+    url: https://www.overleaf.com/legal
+    source: vendor page as it stood on 2026-12-04 (http, html, main element)
+    words: 10891
+    sha256: 3084a08c5a3729373e6ce94c7eaca69ac5f547d9ca4e579cf6f659f086d2a628
+  quotes_found: 9/9
+  quotes_not_found: []
+  text_verified: true
+- vendor: IPinfo
+  documents:
+  - role: main
+    document: Terms of Service
+    url: https://ipinfo.io/terms-of-service
+    source: vendor page as it stood on 2026-12-04 (http, html, main element)
+    words: 3215
+    sha256: c985e7484b56e8e555c2918e6114978fc5da7f3eb92cf3fb49469cbd77c9645c
+  - role: dpa
+    document: Online Data Processing Agreement
+    url: https://ipinfo.io/data-processing-agreement
+    source: vendor page as it stood on 2026-12-04 (http, html, main element)
+    words: 7187
+    sha256: 00172a6c1fe25a2dce5f3707d16042a1f1a6eba444da1eaad7c4229db045d551
+  quotes_found: 9/9
+  quotes_not_found: []
+  text_verified: true
+- vendor: Superhuman (formerly Grammarly)
+  documents:
+  - role: main
+    document: Customer Business Agreement
+    url: https://superhuman.com/legal/terms/customer-business-agreement
+    source: vendor page as it stood on 2026-12-04 (http, html, main element)
+    words: 6816
+    sha256: 2c973fbd4c13c0f409b4d81b69243194a7d66041d38e65db9b9dc23dd067992b
+  - role: dpa
+    document: Superhuman Data Privacy Addendum
+    url: https://superhuman.com/legal/dpa
+    source: vendor page as it stood on 2026-12-04 (http, html, main element)
+    words: 4782
+    sha256: 47aa2b11015931dea86d3ee4d7e24e2b48d58abe5ab1befe484a81088d8bb6a7
+  quotes_found: 15/15
+  quotes_not_found: []
+  text_verified: true
+- vendor: Vimeo
+  documents:
+  - role: main
+    document: Terms of Service (self-serve; Enterprise Terms separate)
+    url: https://vimeo.com/legal/terms.md
+    source: vendor page as it stood on 2026-12-04 (http, text)
+    words: 8526
+    sha256: 78dfc9e8f37310dde1b3ba1a9f59d324846caea3e4d04f5b6ead4c488b7d6b53
+  quotes_found: 10/10
+  quotes_not_found: []
+  text_verified: true
+- vendor: Evernote
+  documents:
+  - role: main
+    document: Terms of Service
+    url: https://evernote.com/legal/terms-of-service
+    source: Open Terms Archive snapshot OpenTermsArchive/contrib-versions@52e7584ae1ba
+    words: 17741
+    sha256: f849948870b6b6e991ba183c865b9b2c4e350d26c07dba589a325d6bd702a6a3
+  quotes_found: 9/9
+  quotes_not_found: []
+  text_verified: true
+- vendor: WeTransfer
+  documents:
+  - role: main
+    document: Terms of Service (US version; regional version in same document)
+    url: https://wetransfer.com/explore/legal/terms
+    source: vendor page as it stood on 2026-12-04 (rendered in a browser)
+    words: 21147
+    sha256: 4e559b667c96ff85a4215d2417e1147ab6de6e120a344d4f6c311e594ab87d8e
+  - role: dpa
+    document: Data Processing Agreement
+    url: https://wetransfer.com/documents/WeTransfer_Data_Processing_Agreement.pdf
+    source: vendor page as it stood on 2026-12-04 (http, pdf)
+    words: 4273
+    sha256: 5247a0ad670c09da5aca421d7858db724d78e379b501e3e68c97a07fcc0ab337
+  quotes_found: 13/13
+  quotes_not_found: []
+  text_verified: true
+- vendor: sourcehut
+  documents:
+  - role: main
+    document: Terms of Service (sr.ht)
+    url: https://man.sr.ht/terms.md
+    source: vendor page as it stood on 2026-12-04 (http, html)
+    words: 1258
+    sha256: 2faf9827962ece46b67924cf8fdaac77014415e97f106701d7a39315800729c4
+  quotes_found: 3/3
+  quotes_not_found: []
+  text_verified: true
+- vendor: Anthropic
+  documents:
+  - role: main
+    document: Commercial Terms of Service
+    url: https://www.anthropic.com/legal/commercial-terms
+    source: Open Terms Archive snapshot OpenTermsArchive/genai-versions@08d320f6118f
+    words: 3794
+    sha256: 289a345e1a1cbb0aa10dd6b15f7a8f6d781e777692fa7ea5edbb1bc1db2e80d0
+  - role: dpa
+    document: Data Processing Addendum
+    url: https://www.anthropic.com/legal/data-processing-addendum
+    source: Open Terms Archive snapshot OpenTermsArchive/genai-versions@45456b5c9ba9
+    words: 5415
+    sha256: f16088fb5405b786c479f76130ff6de60a2589c8a5e88c93d0117d0790f3521d
+  quotes_found: 14/14
+  quotes_not_found: []
+  text_verified: true
+- vendor: Bardeen
+  documents:
+  - role: main
+    document: Terms of Service
+    url: https://www.bardeen.ai/terms-of-service
+    source: Open Terms Archive snapshot OpenTermsArchive/genai-versions@bd76a4d2eda0
+    words: 4267
+    sha256: 53c40f89dd4e810754c8c2b9908673c3f1bfac56c400e29cc4bf2af6ea2ca894
+  quotes_found: 8/8
+  quotes_not_found: []
+  text_verified: true
+- vendor: Berget AI
+  documents:
+  - role: main
+    document: Terms of Service
+    url: https://berget.ai/terms
+    source: Open Terms Archive snapshot OpenTermsArchive/genai-versions@e92a3a57650c
+    words: 6228
+    sha256: 8dde626a3d20dd6566da892c3ddd7d25119dd6455c33ebfc7c6cee8203025fa4
+  - role: sla
+    document: Service Level Agreement
+    url: https://berget.ai/sla
+    source: Open Terms Archive snapshot OpenTermsArchive/genai-versions@b604ee5b310f
+    words: 1018
+    sha256: a318cda3a1a1ca66af4c2d473828d80a2fea62db1fbe88a2d06af566112243a4
+  - role: dpa
+    document: Data Processing Addendum
+    url: https://berget.ai/dpa
+    source: Open Terms Archive snapshot OpenTermsArchive/genai-versions@4d0b1aa8f17a
+    words: 3149
+    sha256: 321d9c0e749b410ccb2378a665cb3cf86767e9acb43cc5f82e17c332f27da3ec
+  quotes_found: 14/14
+  quotes_not_found: []
+  text_verified: true
+- vendor: Bolt.new (StackBlitz)
+  documents:
+  - role: main
+    document: Terms of Service
+    url: https://stackblitz.com/terms-of-service
+    source: Open Terms Archive snapshot OpenTermsArchive/genai-versions@265925da8fff
+    words: 7649
+    sha256: 094e275acc4e8fb8e36fcb9ed2ec359269cc4345466c069926176b910ba3edc5
+  quotes_found: 11/11
+  quotes_not_found: []
+  text_verified: true
+- vendor: Cognition (Windsurf)
+  documents:
+  - role: main
+    document: Platform Terms of Service
+    url: https://codeium.com/terms-of-service-individual
+    source: Open Terms Archive snapshot OpenTermsArchive/genai-versions@5d9dba2b6b73
+    words: 6015
+    sha256: 57ee48a1f2e3f1c42023d4042e2d40bfa9bca6031138c5f89c36eb5c501d9595
+  quotes_found: 13/13
+  quotes_not_found: []
+  text_verified: true
+- vendor: Copy.ai
+  documents:
+  - role: main
+    document: Terms of Service
+    url: https://www.copy.ai/terms-of-service
+    source: Open Terms Archive snapshot OpenTermsArchive/genai-versions@5eee6f3b7757
+    words: 4933
+    sha256: 4868ddc3f94867cab6b450e8d843b9ea1f63ec875bc5fd401bf56870d0c4afc2
+  quotes_found: 8/8
+  quotes_not_found: []
+  text_verified: true
+- vendor: Cursor (Anysphere)
+  documents:
+  - role: main
+    document: Terms of Service
+    url: https://cursor.com/terms-of-service
+    source: vendor page as it stood on 2026-12-06 (http, html)
+    words: 5037
+    sha256: af1fb202b5b4a8f50568dc52dc0358e744851aa222cba594120348734077571f
+  quotes_found: 11/11
+  quotes_not_found: []
+  text_verified: true
+  before_reharvest:
+    documents:
+    - role: main
+      document: Terms of Service
+      url: https://www.cursor.com/terms-of-service
+      source: Open Terms Archive snapshot OpenTermsArchive/genai-versions@dcd180d489fd
+      words: 5609
+      sha256: 46704ffa4708f142ceb252fdaccdb8fbec4ea9952ce5c0e15d9efce42d147557
+    quotes_found: 11/11
+    quotes_not_found: []
+    text_verified: true
+- vendor: DeepSeek
+  documents:
+  - role: main
+    document: DeepSeek Open Platform Terms of Service
+    url: https://cdn.deepseek.com/policies/en-US/deepseek-open-platform-terms-of-service.html
+    source: Open Terms Archive snapshot OpenTermsArchive/genai-versions@a916ac6b52d3
+    words: 3549
+    sha256: 3a99f46105587f31c6ae6264454efdf988bf3850744a64a049142dcfe6c45331
+  quotes_found: 6/6
+  quotes_not_found: []
+  text_verified: true
+- vendor: fal
+  documents:
+  - role: main
+    document: Terms of Service
+    url: https://fal.ai/terms
+    source: Open Terms Archive snapshot OpenTermsArchive/genai-versions@434525e30d9c
+    words: 8890
+    sha256: f2501398609c786d0ac485b25e6ad1f27d9936593a02f109a15868d34ef4b598
+  - role: dpa
+    document: Data Processing Addendum
+    url: https://fal.ai/legal/data-processing-addendum
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 3525
+    sha256: 1e4a9f78dc84ce4b046f1934d305106827d0c18f2f7e25ef1b4dc89f5fdcd2f0
+  quotes_found: 10/10
+  quotes_not_found: []
+  text_verified: true
+- vendor: Fireworks AI
+  documents:
+  - role: main
+    document: Terms of Service
+    url: https://fireworks.ai/terms-of-service
+    source: vendor page as it stood on 2026-12-06 (http, pdf)
+    words: 10966
+    sha256: ffed5bde3e285a0c9a598fbecce627fcb3cf4f30d07ab588c71092da77f0bd32
+  - role: dpa
+    document: Data Processing Addendum
+    url: https://fireworks.ai/dpa
+    source: vendor page as it stood on 2026-12-06 (http, pdf)
+    words: 6788
+    sha256: f3b7cac5d096ccd454151a5577e0cdf1b55ae25c250c500a06294fb63154b4de
+  quotes_found: 19/19
+  quotes_not_found: []
+  text_verified: true
+  before_reharvest:
+    documents:
+    - role: main
+      document: Terms of Service
+      url: https://fireworks.ai/terms-of-service
+      source: Open Terms Archive snapshot OpenTermsArchive/genai-versions@4468e70a7dec
+      words: 10269
+      sha256: 0ca0b4e453e35734a282584ac87509e8666754ca8cdc55e6038fa564911279d9
+    quotes_found: 9/9
+    quotes_not_found: []
+    text_verified: true
+- vendor: Intric
+  documents:
+  - role: main
+    document: Terms and Conditions
+    url: https://intric.ai/en/terms-and-conditions
+    source: Open Terms Archive snapshot OpenTermsArchive/genai-versions@03e06cc98955
+    words: 4362
+    sha256: 6884dd395cd8e80a552ee3f8de69556b3983ff46682938b7b588fbdccfc9f5fd
+  - role: sla
+    document: Service Level Agreement
+    url: https://intric.ai/en/service-level-agreement
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 854
+    sha256: 651deedaaa5255dd720b138a18fa0cfbf5f2143619e39a6f51ad41bc4e1a926d
+  quotes_found: 10/10
+  quotes_not_found: []
+  text_verified: true
+- vendor: Jasper
+  documents:
+  - role: main
+    document: Terms of Service
+    url: https://www.jasper.ai/legal/terms
+    source: Open Terms Archive snapshot OpenTermsArchive/genai-versions@d8600c36f9a3
+    words: 8709
+    sha256: cd8fb421678435376e2799cd386785374c17d2657e6a989bc1a3cad1c8882534
+  - role: dpa
+    document: Data Processing Addendum
+    url: https://www.jasper.ai/legal/dpa
+    source: Open Terms Archive snapshot OpenTermsArchive/genai-versions@6382a971b889
+    words: 7566
+    sha256: 1b3f5c9fc3e033280f09ee34c7726764c2dac15a3614fe987b25e28466aea1ca
+  quotes_found: 13/13
+  quotes_not_found: []
+  text_verified: true
+- vendor: Lovable
+  documents:
+  - role: main
+    document: Terms of Service
+    url: https://lovable.dev/terms
+    source: Open Terms Archive snapshot OpenTermsArchive/genai-versions@52d04643891e
+    words: 5010
+    sha256: bd05f1fd4e973d2209369604e9a60ae24c7a4a4443b15ed3507c0488c47942aa
+  quotes_found: 11/11
+  quotes_not_found: []
+  text_verified: true
+- vendor: Meta (Llama API)
+  documents:
+  - role: main
+    document: Terms of Service
+    url: https://dev.meta.ai/legal/terms-of-service
+    source: vendor page as it stood on 2026-12-06 (http, html)
+    words: 10536
+    sha256: 1d940c08c3a919b6bb175ddfd6517afd953a4f5fcc43bf6dec82116f538e6ac3
+  quotes_found: 13/13
+  quotes_not_found: []
+  text_verified: true
+  before_reharvest:
+    documents:
+    - role: main
+      document: Terms of Service
+      url: https://llama.developer.meta.com/legal/terms-of-service
+      source: Open Terms Archive snapshot OpenTermsArchive/genai-versions@3b31ba64badf
+      words: 11938
+      sha256: d976ecdcdcb1ed018abe86751c1c403e560e124654ae692938b1363d0627a154
+    quotes_found: 13/13
+    quotes_not_found: []
+    text_verified: true
+- vendor: Mistral AI
+  documents:
+  - role: main
+    document: Commercial Terms of Service
+    url: https://legal.mistral.ai/terms/commercial-terms-of-service
+    source: vendor page as it stood on 2026-12-06 (http, html)
+    words: 6766
+    sha256: 77fe0cb665c407b7e52fbf73029ddaca0f30a29264efebf0608aa7cc0237b18e
+  - role: dpa
+    document: Data Processing Addendum
+    url: https://legal.mistral.ai/terms/data-processing-addendum
+    source: vendor page as it stood on 2026-12-06 (http, html)
+    words: 3447
+    sha256: 874625c26860424041b8796a88dd4df2b37b4243c84d34cac4f4f68e333cb8f6
+  - role: other1
+    document: Additional Product Terms
+    url: https://legal.mistral.ai/terms/additional-terms
+    source: vendor page as it stood on 2026-12-06 (http, html)
+    words: 5798
+    sha256: e75d0595ea05a2887299d9adaec11d276ed51b943350289e135fb47240a26638
+  quotes_found: 16/16
+  quotes_not_found: []
+  text_verified: true
+  before_reharvest:
+    documents:
+    - role: main
+      document: Terms of Service
+      url: https://mistral.ai/terms/
+      source: Open Terms Archive snapshot OpenTermsArchive/genai-versions@2e78945323af
+      words: 8751
+      sha256: 10369e681c23f47dc0703effe865701cb6f1cf02399ea3a2a3c3eacd14835f18
+    - role: dpa
+      document: Data Processing Addendum
+      url: https://mistral.ai/terms/
+      source: Open Terms Archive snapshot OpenTermsArchive/genai-versions@8349abf637ba
+      words: 3566
+      sha256: 24841a777849b5228312404b6d3d4fc392c7f5d05f1fb1ea802d01e11242120c
+    quotes_found: 11/11
+    quotes_not_found: []
+    text_verified: true
+- vendor: OpenAI
+  documents:
+  - role: main
+    document: OpenAI Services Agreement
+    url: https://openai.com/policies/services-agreement/
+    source: Open Terms Archive snapshot OpenTermsArchive/genai-versions@d5e710545887
+    words: 6791
+    sha256: 76cf0b33d088642a7c06e73e12eee10e63fc880e7acfd16b872a83aace96948a
+  - role: dpa
+    document: Data Processing Addendum
+    url: https://openai.com/policies/data-processing-addendum/
+    source: Open Terms Archive snapshot OpenTermsArchive/genai-versions@0fd6e846d65a
+    words: 2896
+    sha256: 3bad63cdf91a67f59c3f55940ba2b2fd6e34a3ddcb196498f655f160c4bf8715
+  quotes_found: 12/12
+  quotes_not_found: []
+  text_verified: true
+- vendor: OpenRouter
+  documents:
+  - role: main
+    document: Terms of Service
+    url: https://openrouter.ai/terms
+    source: Open Terms Archive snapshot OpenTermsArchive/genai-versions@8c17a500950d
+    words: 7638
+    sha256: 783434ea0ca7988308444b40098bfd2df14d0b16610199ecd7b9d13cc72fb78a
+  - role: dpa
+    document: Data Processing Agreement
+    url: https://openrouter.ai/data-processing-agreement
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 9423
+    sha256: 7771733d4b681c5d07d837be5038961cbc83bcf6779b9b5d22357a582377e06b
+  quotes_found: 9/10
+  quotes_not_found:
+  - breach_notification
+  text_verified: true
+- vendor: Perplexity
+  documents:
+  - role: main
+    document: Perplexity API Terms of Service
+    url: https://www.perplexity.ai/hub/legal/perplexity-api-terms-of-service
+    source: Open Terms Archive snapshot OpenTermsArchive/genai-versions@39a02032b9ae
+    words: 4889
+    sha256: 67b1600b12abbb7c71bf321141f6c29d77ef662f2b0177580224d9260c8e583e
+  - role: dpa
+    document: Data Processing Addendum
+    url: https://www.perplexity.ai/hub/legal/dpa
+    source: Open Terms Archive snapshot OpenTermsArchive/genai-versions@b62f3abd55ac
+    words: 3094
+    sha256: e7e0dd69f7f16ccd8b020286e54db1d5a85fa1d9962090987c87f377b06e12a4
+  quotes_found: 12/12
+  quotes_not_found: []
+  text_verified: true
+- vendor: Replicate
+  documents:
+  - role: main
+    document: Terms of service
+    url: https://replicate.com/terms
+    source: Open Terms Archive snapshot OpenTermsArchive/genai-versions@1394d1ef44ce
+    words: 12109
+    sha256: 4bd365d7b916213e2ee10dba9e05a35dee927fe3c7357fec5a9d1e7172113451
+  quotes_found: 9/9
+  quotes_not_found: []
+  text_verified: true
+- vendor: Sana
+  documents:
+  - role: main
+    document: Master Services Agreement
+    url: https://sanalabs.com/download/legal/master-services-agreement.pdf
+    source: vendor page as it stood on 2026-12-05 (http, pdf); unchanged on 2026-12-06
+    words: 10473
+    sha256: 8c7f8a6935cfbcc395b4384daf5b7e2ed364b25927ff14d641c2fbb6cb162d03
+  - role: sla
+    document: Service Level Agreement
+    url: https://sanalabs.com/download/legal/Sana-Labs-Service-Level.pdf
+    source: vendor page as it stood on 2026-12-05 (http, pdf); unchanged on 2026-12-06
+    words: 1772
+    sha256: 98b0f643cf6d0ea7f200de66b7e63330b0d8fada86e81ae6f627cf755268c26c
+  - role: dpa
+    document: Data Processing Agreement
+    url: https://sanalabs.com/download/legal/data-processing-agreement.pdf
+    source: vendor page as it stood on 2026-12-05 (http, pdf); unchanged on 2026-12-06
+    words: 9358
+    sha256: c404652b9a20dc58b575554857d92568a76efe9f82f78ac7458e450867cd5afc
+  quotes_found: 25/25
+  quotes_not_found: []
+  text_verified: true
+  before_reharvest:
+    documents:
+    - role: main
+      document: Master Services Agreement
+      url: https://sanalabs.com/download/legal/master-services-agreement.pdf
+      source: Open Terms Archive snapshot OpenTermsArchive/genai-versions@141f50ce04d9
+      words: 10516
+      sha256: 0c0e6f017fe140ef1e6d0e5670358b0dda47a4add63ccc190f5afc9f68e08769
+    - role: sla
+      document: Service Level Agreement
+      url: https://sanalabs.com/download/legal/Sana-Labs-Service-Level.pdf
+      source: Open Terms Archive snapshot OpenTermsArchive/genai-versions@cdc16eb693fb
+      words: 2270
+      sha256: 24498358364071749bded677b80400c8eb1441a4fded2e4f89c1d865097ea2b1
+    - role: dpa
+      document: Data Processing Addendum
+      url: https://sanalabs.com/download/legal/data-processing-addendum.pdf
+      source: Open Terms Archive snapshot OpenTermsArchive/genai-versions@71ec182a68ba
+      words: 10330
+      sha256: a58ad37846ae3ddda8131f6801ea980858daf022585516d9f2552faedc20f43e
+    quotes_found: 16/16
+    quotes_not_found: []
+    text_verified: true
+- vendor: Scribe
+  documents:
+  - role: main
+    document: Terms of Use
+    url: https://scribe.com/legal/terms
+    source: vendor page as it stood on 2026-12-06 (http, html)
+    words: 9893
+    sha256: 12862f1d10fe37c18bef5db5843caa701da990d959f31fc697e64a2dbc26a9d5
+  quotes_found: 12/12
+  quotes_not_found: []
+  text_verified: true
+  before_reharvest:
+    documents:
+    - role: main
+      document: Terms of Use
+      url: https://scribehow.com/legal/terms
+      source: Open Terms Archive snapshot OpenTermsArchive/genai-versions@c592787aaa2c
+      words: 6612
+      sha256: 64bf4715fd0ce2129830538fa3f0eb00bc79f8675f83fee6521b7fcbe26bc417
+    quotes_found: 10/10
+    quotes_not_found: []
+    text_verified: true
+- vendor: Stability AI
+  documents:
+  - role: main
+    document: Terms of Service
+    url: https://stability.ai/terms-of-service
+    source: Open Terms Archive snapshot OpenTermsArchive/genai-versions@dc67a017c629
+    words: 5381
+    sha256: 062c80451bb34073f38e8873b3be9ab8ebb5bb8f9f0a568a70e12bb1cf0c4c66
+  quotes_found: 10/10
+  quotes_not_found: []
+  text_verified: true
+- vendor: Together AI
+  documents:
+  - role: main
+    document: Terms of Service
+    url: https://www.together.ai/terms-of-service
+    source: Open Terms Archive snapshot OpenTermsArchive/genai-versions@3f8926477d06
+    words: 3376
+    sha256: 063cbfa1dbfc9eea69951720b4be8e26e8ce8dfe9bf7cfb0532a02d498560552
+  quotes_found: 6/6
+  quotes_not_found: []
+  text_verified: true
+- vendor: xAI
+  documents:
+  - role: main
+    document: Terms of Service - Enterprise
+    url: https://x.ai/legal/terms-of-service-enterprise
+    source: Open Terms Archive snapshot OpenTermsArchive/genai-versions@1fa3409381a5
+    words: 6284
+    sha256: b3d7c900ed3a97677b79de6a3bb585ee12b8498a6f4c8961a42b89bac2401a8c
+  - role: dpa
+    document: Data Processing Addendum
+    url: https://x.ai/legal/data-processing-addendum
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 123
+    sha256: b94c5237aef55435a28ec997ff2d447705b7c6a897ebdce9dd3f6cab7966d0d9
+  quotes_found: 11/12
+  quotes_not_found:
+  - breach_notification
+  text_verified: true
+- vendor: Amazon Web Services
+  documents:
+  - role: main
+    document: AWS Customer Agreement
+    url: https://aws.amazon.com/agreement/
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 10832
+    sha256: a9083a5749076f7ddcc3619c59c752e20c5e05bc32f17c7b831fc336694e820c
+  - role: sla
+    document: Amazon Compute Service Level Agreement
+    url: https://aws.amazon.com/compute/sla/
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 2017
+    sha256: 9e0501a05d17b8c1133b6c21c7a2dd236d44990cc5bb8be4d8c41079ced7254e
+  - role: dpa
+    document: AWS GDPR Data Processing Addendum
+    url: https://d1.awsstatic.com/legal/aws-dpa/aws-dpa.pdf
+    source: vendor page as it stood on 2026-12-03 (http, pdf)
+    words: 4354
+    sha256: 32d7700febef58b6b30bd6d281e314e2d79ccc3da30c5b8ecd0eade441651b9c
+  quotes_found: 11/11
+  quotes_not_found: []
+  text_verified: true
+- vendor: Databricks
+  documents:
+  - role: main
+    document: Master Cloud Services Agreement
+    url: https://www.databricks.com/legal/mcsa
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 6134
+    sha256: c8d6d991597de1d1e28bce98fe2226fba395eb0b39a4a20a2af1135e4a3adf78
+  - role: dpa
+    document: Data Processing Addendum
+    url: https://www.databricks.com/legal/dpa
+    source: vendor page as it stood on 2026-12-03 (http, pdf)
+    words: 4525
+    sha256: 8e52cb89ce147bb196c83326be8fccc6811a7c8667d0bcdee41b414c0eafa6a8
+  quotes_found: 10/10
+  quotes_not_found: []
+  text_verified: true
+- vendor: DocuSign
+  documents:
+  - role: main
+    document: DOCUSIGN MASTER SERVICES AGREEMENT
+    url: https://www.docusign.com/legal/terms-and-conditions/msa
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 8564
+    sha256: d674f6f419d7cd48e6239f6e70641f0616cb9bdd430e8101d1767100e5e5bbaf
+  - role: dpa
+    document: Data Protection Attachment
+    url: https://www.docusign.com/legal/terms-and-conditions/data-protection-attachment
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 4235
+    sha256: 914e1b072939f0db4337a5b3f2dd65c869c80ad58e5a0b5d022ce4cfaaebf662
+  quotes_found: 6/6
+  quotes_not_found: []
+  text_verified: true
+- vendor: MongoDB
+  documents:
+  - role: main
+    document: MongoDB Cloud Terms of Service
+    url: https://www.mongodb.com/legal/terms-and-conditions/cloud
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 5575
+    sha256: a1215504247bb3d9db4d85cfe27c41f745de93623526ab84ff27cb62707e0f5d
+  - role: dpa
+    document: Data Processing Agreement
+    url: https://www.mongodb.com/legal/data-processing-agreement
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 3810
+    sha256: dd33fcc31ca677b7cdf224fba3506b3fd50e804983dce02e7afd2f9a00163af9
+  - role: sla
+    document: MongoDB Atlas Service Level Agreement
+    url: https://www.mongodb.com/legal/sla/cloud/atlas-database
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 1097
+    sha256: 28651c0a124f873ea375a3edb53ff613424cabb6217c0be02744c51175381f4d
+  quotes_found: 11/11
+  quotes_not_found: []
+  text_verified: true
+- vendor: Okta
+  documents:
+  - role: main
+    document: MASTER SUBSCRIPTION AGREEMENT
+    url: https://www.okta.com/content/dam/okta---digital/en_us/legal/msa-q1fy26-online-terms-2025-02.pdf
+    source: vendor page as it stood on 2026-12-03 (http, pdf)
+    words: 7965
+    sha256: 903f267b0117d4861edc264bf01632bd92b379962cffe625cc0118e6d1ba571d
+  - role: dpa
+    document: Customer Data Processing Addendum
+    url: https://www.okta.com/content/dam/okta-www/en_us/legal/trustandcompliance/Okta-customer-data-processing-addendeum.pdf
+    source: vendor page as it stood on 2026-12-03 (http, pdf)
+    words: 5862
+    sha256: f6f3f21c883d7c042fd18b3b29d742a4787bff1d54e81a307168b2ae0bbe9e2c
+  quotes_found: 8/8
+  quotes_not_found: []
+  text_verified: true
+- vendor: Salesforce
+  documents:
+  - role: main
+    document: MAIN SERVICES AGREEMENT
+    url: https://www.salesforce.com/content/dam/web/en_us/www/documents/legal/salesforce_MSA.pdf
+    source: vendor page as it stood on 2026-12-03 (http, pdf)
+    words: 11837
+    sha256: 695d01ecb1270fbda4e31a1860182d3f162315a1cda512f6b186c84b38589274
+  quotes_found: 7/7
+  quotes_not_found: []
+  text_verified: true
+- vendor: Stripe
+  documents:
+  - role: main
+    document: Stripe Services Agreement—General Terms
+    url: https://stripe.com/legal/ssa
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 19657
+    sha256: 1e1d357cbe24f5401ec5062bea40f5c8b0d764a439a608c3393889f8bcf4436a
+  - role: dpa
+    document: Data Processing Agreement
+    url: https://stripe.com/legal/dpa
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 4607
+    sha256: 4a22df4ffbf242f0bfdd40084d43a6239ee9d1f985c5c3cc17461c0a955f2e20
+  quotes_found: 12/12
+  quotes_not_found: []
+  text_verified: true
+- vendor: Twilio
+  documents:
+  - role: main
+    document: Twilio Terms of Service
+    url: https://www.twilio.com/en-us/legal/tos
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 17294
+    sha256: fef248a7a53fa942be60de66d8005fb916e261ebfd35f44b0e145d67901cceb9
+  - role: dpa
+    document: Data Protection Addendum
+    url: https://www.twilio.com/en-us/legal/data-protection-addendum
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 10779
+    sha256: 3d50b2387c9709d6a2f4b5bf5c6c8166ce01742dcf95d87496edbaa8c4f44e6e
+  - role: sla
+    document: Twilio APIs Service Level Agreement
+    url: https://www.twilio.com/en-us/legal/service-level-agreement/twilio-apis
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 3011
+    sha256: 221bff5d48319962c145ba4ea1fc273857df9decca802393bb8ddd588b3967d3
+  quotes_found: 13/13
+  quotes_not_found: []
+  text_verified: true
+- vendor: Workday
+  documents:
+  - role: main
+    document: Universal Main Subscription Agreement
+    url: https://www.workday.com/content/dam/web/en-us/documents/legal/umsa-americas-v268.pdf
+    source: vendor page as it stood on 2026-12-03 (http, pdf)
+    words: 7057
+    sha256: 96f5b25301e52d2a6d85230c98828fdc5c595f8e6e3545ded3a300f651affc0c
+  - role: sla
+    document: Universal Service Level Availability and Support Policy
+    url: https://www.workday.com/content/dam/web/en-us/documents/legal/usla.pdf
+    source: vendor page as it stood on 2026-12-03 (http, pdf)
+    words: 1184
+    sha256: 49de3f25b463e3b3039f20a99fc9b9bd3f38b862db7a7b69c4c353ddd813f390
+  quotes_found: 10/10
+  quotes_not_found: []
+  text_verified: true
+- vendor: Microsoft
+  documents:
+  - role: main
+    document: Microsoft Customer Agreement (United States sample, March 2023)
+    url: https://www.microsoft.com/licensing/docs/documents/download/MCASample_United%20States_March2023_en-us.docx
+    source: vendor page as it stood on 2026-12-06 (browser download, docx)
+    words: 5967
+    sha256: 77274cedc8ec5ffdeb4fa2ca0d1672867aab3fa7710b67f4c744231eb0b2ff02
+  - role: dpa
+    document: Microsoft Products and Services Data Protection Addendum (WW, November 2026)
+    url: https://www.microsoft.com/licensing/docs/documents/download/MicrosoftProductandServicesDPA(WW)(English)(November_2026)(CR).docx
+    source: vendor page as it stood on 2026-12-06 (browser download, docx)
+    words: 12286
+    sha256: 5382f82a4a67442e272d20a91c42d563e1c56fd7c4342c35516685fc03306049
+  - role: sla
+    document: Service Level Agreement for Microsoft Online Services (WW, December 2026)
+    url: https://www.microsoft.com/licensing/docs/documents/download/OnlineSvcsConsolidatedSLA(WW)(English)(December_2026)(CR).docx
+    source: vendor page as it stood on 2026-12-06 (browser download, docx)
+    words: 59222
+    sha256: f075ab3fb345b156f556ab8bd46e8307188c39a35f3ed3f08d085266256b4c45
+  quotes_found: 21/21
+  quotes_not_found: []
+  text_verified: true
+  before_reharvest:
+    documents:
+    - role: main
+      document: Microsoft Customer Agreement (United States sample)
+      url: https://www.microsoft.com/licensing/docs/customeragreement
+      source: vendor page as it stood on 2026-12-03 (http, html)
+      words: 944
+      sha256: cb8f35c6609d0bd5210c0a46cb3aaca8dec5ab60ec8f4499eacf1ca00ccaa883
+    - role: dpa
+      document: Microsoft Products and Services Data Protection Addendum (WW)
+      url: https://www.microsoft.com/licensing/docs/view/Microsoft-Products-and-Services-Data-Protection-Addendum-DPA
+      source: vendor page as it stood on 2026-12-03 (http, html)
+      words: 6143
+      sha256: 6164b9221c51115c8ca7757f37f3b8f6c81feaced01620221dc62f1a0bbfeffd
+    - role: sla
+      document: Service Level Agreement for Microsoft Online Services (WW)
+      url: https://www.microsoft.com/licensing/docs/view/Service-Level-Agreements-SLA-for-Online-Services
+      source: vendor page as it stood on 2026-12-03 (http, html)
+      words: 29274
+      sha256: 78d69cd818c72f5d5dfea35997d5b76c05c62a207042aadf8d67f15bc484c1da
+    quotes_found: 0/12
+    quotes_not_found:
+    - auto_renewal
+    - beta_carveout
+    - breach_notification
+    - customer_tfc
+    - dpa_available
+    - liability_cap
+    - sla_commitment
+    - sla_credits_sole_remedy
+    - suspension_right
+    - unilateral_amendment
+    - vendor_ip_indemnity
+    - warranty_disclaimer
+    text_verified: false
+- vendor: Adobe
+  documents:
+  - role: main
+    document: Adobe General Terms (2025v1) - North America
+    url: https://www.adobe.com/cc-shared/assets/pdf/legal/terms/enterprise/pdfs/generalterms-na-2025v1.pdf
+    source: vendor page as it stood on 2026-12-06 (http, pdf)
+    words: 7573
+    sha256: af1625154ed9b5d7fd6f720326c49ff523a209921671ff205888a93483157219
+  - role: sla
+    document: Unified Service Level Agreement - Adobe On-demand and Managed Services (effective 3 August 2026)
+    url: https://www.adobe.com/cc-shared/assets/pdf/legal/terms/enterprise/pdfs/sla-adobeon-demand-managedservices-20206aug3.pdf
+    source: vendor page as it stood on 2026-12-06 (http, pdf)
+    words: 1390
+    sha256: 2e5734c43315a72b2545bd69dfcddee4929219045ee72f1cc3235de214078be6
+  - role: dpa
+    document: Adobe Data Processing Addendum (Cloud Services Only)
+    url: https://www.adobe.com/cc-shared/assets/pdf/legal/terms/enterprise/pdfs/dpa-ww.pdf
+    source: vendor page as it stood on 2026-12-06 (http, pdf)
+    words: 3399
+    sha256: 5672ecb9e47313d68c6324cedf1de366027b70db306bf80ac25a44a4d50cfc86
+  - role: other1
+    document: Generative Artificial Intelligence Features Terms (2026v1)
+    url: https://www.adobe.com/cc-shared/assets/pdf/legal/terms/enterprise/pdfs/specific-licensing-terms-for-adobe-genai-features-ww-2026v1.pdf
+    source: vendor page as it stood on 2026-12-06 (http, pdf)
+    words: 670
+    sha256: 0b983526ccf6865ed5ec3812524db4c7f4a6472a8bde055b44f54b00b1f12b36
+  quotes_found: 10/10
+  quotes_not_found: []
+  text_verified: true
+- vendor: AI21 Labs
+  documents:
+  - role: main
+    document: AI21 LABS – TERMS OF SERVICE
+    url: https://www.ai21.com/terms-policies/terms-of-use/
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 4848
+    sha256: 653fade272fe8d557b6b14eecf63d0403f2342ef7322ea82619f104d77b09c6b
+  - role: other1
+    document: AI21 Labs - Acceptable Use Policy
+    url: https://www.ai21.com/terms-policies/acceptable-use/
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 996
+    sha256: 7acdfcd4791b9837a1cde9902299b4a3465cd505d56f277f63fd068de98f3f86
+  quotes_found: 10/10
+  quotes_not_found: []
+  text_verified: true
+- vendor: Airtable
+  documents:
+  - role: main
+    document: Airtable Master Subscription Agreement
+    url: https://www.airtable.com/company/msa
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 9974
+    sha256: 5657de5203878b5fbccc23de744d2974fe3cc455d7031a124f098cea4c2f090b
+  - role: sla
+    document: Airtable Service Level Agreement
+    url: https://www.airtable.com/company/sla
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 1303
+    sha256: 1c640930e1cb9dbdebca6c6db572cd8e42d9852d6bfa5f4e8686698a29d37d81
+  - role: dpa
+    document: Airtable Data Processing Addendum
+    url: https://www.airtable.com/company/dpa
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 4954
+    sha256: f2bdab1258b757ad956855cfa1a7da29c630e6d6e34f7c31a4a2bc1204dec1f0
+  - role: other1
+    document: Airtable AI Terms
+    url: https://www.airtable.com/company/ai-terms
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 2172
+    sha256: 0ca9ae32d620d7a68ff6e8e6d0168844bac5e20b3394530b58f6f3567f915e9c
+  quotes_found: 13/13
+  quotes_not_found: []
+  text_verified: true
+- vendor: Amplitude
+  documents:
+  - role: main
+    document: Amplitude, Inc. Main Service Agreement
+    url: https://amplitude.com/msa
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 6888
+    sha256: 75b6f852875e082a104a3f9e7be78ebf6a35c3ab18131e59b21245672d068090
+  - role: dpa
+    document: Data Processing Addendum
+    url: https://amplitude.com/dpa
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 5417
+    sha256: 6ff5d9e02e494d8d526f7b5a2a7da24582e1f2ed0176b05018724ecf36fa8390
+  quotes_found: 10/10
+  quotes_not_found: []
+  text_verified: true
+- vendor: Asana
+  documents:
+  - role: main
+    document: Asana Subscriber Terms
+    url: https://asana.com/terms/subscriber-terms
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 6003
+    sha256: 7ac24b72ca3e4afe64ad230835021b01ddf8923b77337ce1a7323e6b63cd6b67
+  - role: sla
+    document: Asana Service Level Addendum
+    url: https://asana.com/service-levels
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 974
+    sha256: 2047f0e267bc44ca614a48d166507ed56320a084dcf9527e5309fd80a8599429
+  - role: dpa
+    document: Asana Data Processing Addendum
+    url: https://asana.com/terms/data-processing
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 6438
+    sha256: 25cfb36761ced5f8ee60b780633f261fbb6f4461df394a25d075c05caefebaf5
+  quotes_found: 10/10
+  quotes_not_found: []
+  text_verified: true
+- vendor: AssemblyAI
+  documents:
+  - role: main
+    document: AssemblyAI Terms of Service
+    url: https://www.assemblyai.com/legal/terms-of-service
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 8041
+    sha256: 95193370fe6abde1a49fd8ea35c57b6156c9a7a4c46b223e08874e0581615d39
+  - role: sla
+    document: Service Level Agreement
+    url: https://www.assemblyai.com/legal/service-level-agreement
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 1128
+    sha256: 22bda7aa17d8c9205345229e6224da498f6619a5dcf29a0e226b4106cfc38b41
+  - role: dpa
+    document: Data Processing Addendum
+    url: https://www.assemblyai.com/legal/data-processing-addendum
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 6152
+    sha256: e59b1926aa0bd227022da8be7da62161b529819045e1b1b890ebb686ef92090f
+  - role: other1
+    document: Acceptable Use Policy
+    url: https://www.assemblyai.com/legal/acceptable-use-policy
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 2731
+    sha256: 83b9266e7274661163a1888a79690197a499a1b6dedd008d313af3f6665e3846
+  - role: other2
+    document: Biometric Data Addendum
+    url: https://www.assemblyai.com/legal/biometric-data-addendum
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 1199
+    sha256: ac0c76c1ef0e8ee97ff3331320c68f50ac888df7f89dc929527306ab5550d55b
+  quotes_found: 15/15
+  quotes_not_found: []
+  text_verified: true
+- vendor: Baseten
+  documents:
+  - role: main
+    document: Baseten Terms and Conditions
+    url: https://www.baseten.co/terms-and-conditions/
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 6677
+    sha256: b03803e73168d4a138b0817e4e80f446507f06d27fdca3c0e286a9bcdc0e2aa3
+  - role: sla
+    document: Service Level Agreement
+    url: https://www.baseten.co/service-level-agreement/
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 1242
+    sha256: ab03e816939d63faaff2a2040e3bcf0297d7f5f54c143829d747c523292d2265
+  - role: dpa
+    document: Baseten Data Processing Addendum
+    url: https://www.baseten.co/dpa/
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 2993
+    sha256: 1a1d5e1e9d5a03f20fcc091fcc1c70e790577e5f40c4949d251d8e4b2bbbb8bb
+  - role: other1
+    document: Baseten Security Practices
+    url: https://www.baseten.co/security-practices/
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 2544
+    sha256: 2e988ad739fc22f8c60355e7ec13dd23eb9391091ba5bb6887dc0862c4a6b563
+  quotes_found: 12/12
+  quotes_not_found: []
+  text_verified: true
+- vendor: Braze
+  documents:
+  - role: main
+    document: Main Subscription Agreement
+    url: https://www.braze.com/company/legal/terms
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 5690
+    sha256: 3b09e910f9408f9e8e3c9d2a7978910737cb2c12382b46f4fa1c985b00b21f27
+  quotes_found: 9/9
+  quotes_not_found: []
+  text_verified: true
+- vendor: Cerebras
+  documents:
+  - role: main
+    document: Website Terms of Use (Cerebras Systems Inc.)
+    url: https://www.cerebras.ai/terms-of-service
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 4651
+    sha256: 34924f90dd4e599432726258c923be7b3bc799896987dcd08d648cdef77ac9e3
+  quotes_found: 9/9
+  quotes_not_found: []
+  text_verified: true
+- vendor: Cisco
+  documents:
+  - role: main
+    document: Cisco General Terms (v6.0, Sept 2025)
+    url: https://www.cisco.com/c/dam/en_us/about/doing_business/legal/Cisco_General_Terms.pdf
+    source: vendor page as it stood on 2026-12-06 (http, pdf)
+    words: 5046
+    sha256: b78f9b80b755fc1bb045e87990a880f4cac578aa1b3e1de183b1bd06e18fc36b
+  - role: dpa
+    document: Cisco Master Data Protection Agreement (DPA Version 8)
+    url: https://trustportal.cisco.com/c/dam/r/ctp/docs/dataprotection/cisco-master-data-protection-agreement.pdf
+    source: vendor page as it stood on 2026-12-06 (http, pdf)
+    words: 2659
+    sha256: ceee08fab381b536094e5043d0efdfe757d9b8f77e92abc01024ec2c31394970
+  quotes_found: 13/13
+  quotes_not_found: []
+  text_verified: true
+- vendor: Cohere
+  documents:
+  - role: main
+    document: Cohere Software as a Service Agreement (Commercial SaaS Agreement)
+    url: https://cohere.com/saas-agreement
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 12552
+    sha256: e04bd5e3571ac3ecb4cecfa2b8a30ee38681a7af80c30d0c1936f6a1d7ca1ee1
+  - role: dpa
+    document: Data Processing Addendum (DPA)
+    url: https://cohere.com/dpa
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 4545
+    sha256: c77699b19d69850ce572aea146679458ae9088af7f8935706c42352e79012e68
+  - role: other1
+    document: Cohere Usage Policy
+    url: https://docs.cohere.com/docs/usage-policy
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 1818
+    sha256: 5d6d61d506d3df2a0dd3c5596f63b3d1e6e28403dec78121dae441dbeb0cab13
+  quotes_found: 14/14
+  quotes_not_found: []
+  text_verified: true
+- vendor: Confluent
+  documents:
+  - role: main
+    document: Confluent Cloud Services Agreement (v. November 2023)
+    url: https://www.confluent.io/confluent-cloud-tos
+    source: vendor page as it stood on 2026-12-03 (http, pdf)
+    words: 4721
+    sha256: 4dd63e3b2226007fab8cb2a0f192bd0b9260e7e2bdb315aea086c25249459edd
+  - role: sla
+    document: Confluent Cloud Service Level Agreement (March 19, 2025)
+    url: https://www.confluent.io/confluent-cloud-uptime-sla/
+    source: vendor page as it stood on 2026-12-03 (http, pdf)
+    words: 2398
+    sha256: 3dab7e5d591538a3c8130386af306c81c1911faafc1bd2bb9268e115a44a25e9
+  - role: dpa
+    document: Confluent Data Processing Addendum (Updated October 12, 2025)
+    url: https://assets.confluent.io/m/78afbc1f72e9145b/original/Confluent-Data-Processing-Addendum-October-2025-LEGAL.pdf
+    source: vendor page as it stood on 2026-12-03 (http, pdf)
+    words: 4801
+    sha256: 73f3c82feda23ca710e909002bd4e98a242028f2e79f727d5a67334f41c31889
+  quotes_found: 11/11
+  quotes_not_found: []
+  text_verified: true
+- vendor: Coupa
+  documents:
+  - role: main
+    document: Master Subscription Agreement
+    url: https://www.coupa.com/wp-content/uploads/2024/09/English-PDF.pdf
+    source: vendor page as it stood on 2026-12-03 (http, pdf)
+    words: 9340
+    sha256: 344e3c0e57130613725aa436600fa9e3967cf2543491c83623f2dbff115e4e4a
+  - role: dpa
+    document: Exhibit B-2 EU Privacy Annex (DPA) (10-Apr-2024)
+    url: https://www.coupa.com/wp-content/uploads/2024/09/EU-Privacy-Annex-DPA.pdf
+    source: vendor page as it stood on 2026-12-03 (http, pdf)
+    words: 7810
+    sha256: 054af8a3a5bdf77d2bc5862496b2c47658f6971cb22a25780df5f3cb449fca3c
+  quotes_found: 8/8
+  quotes_not_found: []
+  text_verified: true
+- vendor: CrowdStrike
+  documents:
+  - role: main
+    document: CrowdStrike Terms and Conditions
+    url: https://www.crowdstrike.com/en-us/legal/terms-conditions/
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 10401
+    sha256: 29f0123dc3de3b2c7f74fc3a9d1e056fb4c0138fab04354d0735ed0fc044a7e3
+  quotes_found: 9/9
+  quotes_not_found: []
+  text_verified: true
+- vendor: Deepgram
+  documents:
+  - role: main
+    document: Deepgram Master Service Agreement (MSA_20240315)
+    url: https://static.deepgram.com/business/MSA_20240315.pdf
+    source: vendor page as it stood on 2026-12-03 (http, pdf)
+    words: 3750
+    sha256: f413acdfbd659956cdea4b07d2018f05ed8dcf99331d7f44f012074ff61e3e83
+  quotes_found: 6/6
+  quotes_not_found: []
+  text_verified: true
+- vendor: DeepL
+  documents:
+  - role: main
+    document: DeepL Pro - B2B Terms and Conditions (US Law Version) / Terms and Conditions for Enterprise (NA)
+    url: https://www.deepl.com/en/pro-license-enterprise-na
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 11027
+    sha256: 6bc57884c92d83939eb42570bd65f9b60f8ef19ef77f37eccaaa8852b38ab9eb
+  - role: other1
+    document: DeepL Pro - Enterprise - Service Specification
+    url: https://www.deepl.com/en/pro-service-specifications
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 5424
+    sha256: f8d9bd9c26a5355d8bcce0762f6430d2a3479fdf9fe4a9dd462ff9ba067412b4
+  quotes_found: 13/13
+  quotes_not_found: []
+  text_verified: true
+- vendor: Dropbox
+  documents:
+  - role: main
+    document: Dropbox Services Agreement
+    url: https://www.dropbox.com/business_agreement
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 7914
+    sha256: 0f9d7d112115af808aee53c4c6df1555a67a5b11ee443f3558d1fab243e3acfd
+  - role: dpa
+    document: Dropbox Data Processing Agreement (v. Aug-23-2024 per search snippet)
+    url: https://assets.dropbox.com/documents/en/legal/dfb-data-processing-agreement.pdf
+    source: vendor page as it stood on 2026-12-03 (http, pdf)
+    words: 2108
+    sha256: 5bd40754d780541d5d47a01e87b60acca83d1e5d714ab1ca999405f631eca56b
+  quotes_found: 11/11
+  quotes_not_found: []
+  text_verified: true
+- vendor: Dynatrace
+  documents:
+  - role: main
+    document: Dynatrace Subscription Agreement (April 2023, English)
+    url: https://assets.dynatrace.com/global/legal/Online-SA-April-2023-English.pdf
+    source: vendor page as it stood on 2026-12-03 (http, pdf)
+    words: 8003
+    sha256: 76b7da2718cf9180d70a00f043f7e24147ec99623a8cdf6e32f65daaaeee110d
+  - role: sla
+    document: Dynatrace SaaS Service Level Agreement (SLA)
+    url: https://www.dynatrace.com/company/trust-center/sla/saas/
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 650
+    sha256: 405b2968eb8a20f6105f504d4e6ce0f35008f5853a06356f2e01d3d17d902f54
+  - role: dpa
+    document: Dynatrace Data Processing Agreement (rev 01 Apr 2022)
+    url: https://assets.dynatrace.com/global/legal/Data-Processing-Agreement-English.pdf
+    source: vendor page as it stood on 2026-12-03 (http, pdf)
+    words: 7201
+    sha256: 10a8ad334b1c6abc8ddaf8216e0f3e1cae5e5dfcb6f1ad10a5262e40013599a3
+  - role: other1
+    document: Dynatrace AI Terms (updated 1 June 2026)
+    url: https://www.dynatrace.com/company/trust-center/customers/dynatrace-ai-terms/
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 524
+    sha256: 4f87ab19aefdeabd3043598bcc062dbe119e1fc3e69330d180b62e0433d073d9
+  quotes_found: 13/13
+  quotes_not_found: []
+  text_verified: true
+- vendor: Elastic
+  documents:
+  - role: main
+    document: Elastic Cloud Service Subscription Agreement - Global (v03052026.1)
+    url: https://www.elastic.co/pdf/elastic-cloud-subscription-agreement-global-v03052026-1.pdf
+    source: vendor page as it stood on 2026-12-03 (http, pdf)
+    words: 9540
+    sha256: d1a90871f2251b973cb2a2a838cd4361c5a8275064f468cbb77a334f78af8418
+  - role: sla
+    document: Service Level Agreement - Elastic Cloud Hosted Service (Global, v09122025.1)
+    url: https://www.elastic.co/cn/pdf/elastic-service-level-agreement-ech-global-v09122025-1.pdf
+    source: vendor page as it stood on 2026-12-03 (http, pdf)
+    words: 1068
+    sha256: 68ad9ffced98c6b5e227be15297d38cdbc3832667c3da7a9268b00f5e0c63a80
+  - role: dpa
+    document: Elastic Customer Data Processing Addendum (v021423.0)
+    url: https://www.elastic.co/pdf/v021423.0-elastic-customer-dpa.pdf
+    source: vendor page as it stood on 2026-12-03 (http, pdf)
+    words: 4920
+    sha256: ff0e074d3d437151f5ff990e026329e54757f0af64120d842abbf0bb2d2fa672
+  quotes_found: 10/10
+  quotes_not_found: []
+  text_verified: true
+- vendor: ElevenLabs
+  documents:
+  - role: main
+    document: ElevenLabs Terms of Service (non-EEA)
+    url: https://elevenlabs.io/terms-of-use
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 9625
+    sha256: 52fd7ac128b1fd8d6c20a926c0acb65150d16e0525d28fa695cc5a036d03d270
+  - role: dpa
+    document: ElevenLabs Data Processing Addendum
+    url: https://elevenlabs.io/dpa
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 4039
+    sha256: 94cefc23cdaf3217d25fc74393a1199effda40da766d26bbcd82b2568cc42794
+  - role: other1
+    document: ElevenAPI Terms (service-specific terms for API, MCP, CLI)
+    url: https://elevenlabs.io/elevenapi-terms
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 2337
+    sha256: 21fbac622bcf9cac620594651382ae98c7a70c6ef01c127dd7819dc3d3323e99
+  - role: other2
+    document: ElevenLabs Prohibited Use Policy
+    url: https://elevenlabs.io/use-policy
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 2310
+    sha256: f0c058d3445e0b33de5dd8eb57278b6a97cf4e60b56a91d19f328a7edbfa6969
+  quotes_found: 13/13
+  quotes_not_found: []
+  text_verified: true
+- vendor: Fastly
+  documents:
+  - role: main
+    document: Fastly Terms of Service
+    url: https://www.fastly.com/terms
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 6604
+    sha256: 7dac33ea40be6e3d3f64b85e43dad47cc1cee6db3b80e31e8940a8fdd67ca83c
+  - role: sla
+    document: Fastly Network Services service availability SLA
+    url: https://docs.fastly.com/products/network-services-service-availability-sla
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 1033
+    sha256: 324392ced4bad9eef81760efd8cda030f1322bc9b68f80079a15a0e35e17459e
+  - role: dpa
+    document: Fastly Data Processing Terms
+    url: https://www.fastly.com/data-processing
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 5870
+    sha256: ada89febfea9020e1d1ebb43652d36c51efe55b690fc08221dc0ba74df66c2dd
+  quotes_found: 11/11
+  quotes_not_found: []
+  text_verified: true
+- vendor: Figma
+  documents:
+  - role: main
+    document: Figma Software Services Agreement
+    url: https://www.figma.com/ssa/
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 7334
+    sha256: 8924db28e82af64c9fb2ffc57ca54fd7330f17f13b3efe95c4950c4ceb83e714
+  - role: dpa
+    document: Figma Data Processing Addendum
+    url: https://www.figma.com/legal/dpa/
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 4072
+    sha256: 8847388c7911f41d7ee594aebc7512cd98503b336d98103cb0539ef21968f1ca
+  - role: other1
+    document: Figma AI Terms
+    url: https://www.figma.com/legal/ai-terms/
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 2011
+    sha256: 9eba5ace0e5e0ad63991aca837a0634eac661c267a81c7dc626945c076ecf02e
+  quotes_found: 7/7
+  quotes_not_found: []
+  text_verified: true
+- vendor: Glean
+  documents:
+  - role: main
+    document: Glean Terms of Service (Jun 5 2026)
+    url: https://www.glean.com/legal/terms
+    source: vendor page as it stood on 2026-12-06 (http, pdf)
+    words: 5324
+    sha256: f563755849ea7d697dfcfd0219f128df3ab9334b608df0d1470bc762f0a93d4e
+  - role: sla
+    document: Glean Customer Support SLA (Mar 6 2026)
+    url: https://www.glean.com/legal/sla
+    source: vendor page as it stood on 2026-12-06 (http, pdf)
+    words: 1484
+    sha256: bbbe262d3cc31fe76de4e32fac64e8e60dd9166c48bcfed1fb92bacc4d7edad0
+  - role: dpa
+    document: Glean Data Processing Addendum (Online, Mar 6 2026)
+    url: https://www.glean.com/legal/dpa
+    source: vendor page as it stood on 2026-12-06 (http, pdf)
+    words: 4552
+    sha256: 780cdabac1d6ec3ad71adde4f1266fa6cb9525a8851b06c2bdd8901b9d1d0a4d
+  - role: other1
+    document: Glean AI Addendum (Jun 5 2026)
+    url: https://www.glean.com/legal/ai-addendum
+    source: vendor page as it stood on 2026-12-06 (http, pdf)
+    words: 1167
+    sha256: 33162a87f45714657e8612638e43cf6e50bf89d233596853d3e7c51b0662e549
+  - role: other2
+    document: Glean Security and Privacy Standard (Aug 2026)
+    url: https://www.glean.com/legal/security-standard
+    source: vendor page as it stood on 2026-12-06 (http, pdf)
+    words: 4787
+    sha256: 3ad7597edda349a2c33d71afc1ba29a1c0ea28adac6739d0cb8ced5a483578e1
+  quotes_found: 20/20
+  quotes_not_found: []
+  text_verified: true
+  before_reharvest:
+    documents:
+    - role: main
+      document: Glean Terms of Service
+      url: https://www.glean.com/legal/terms
+      source: vendor page as it stood on 2026-12-03 (http, pdf)
+      words: 5324
+      sha256: f563755849ea7d697dfcfd0219f128df3ab9334b608df0d1470bc762f0a93d4e
+    - role: sla
+      document: Glean Customer Support SLA
+      url: https://www.glean.com/legal/sla
+      source: vendor page as it stood on 2026-12-03 (http, pdf)
+      words: 1484
+      sha256: bbbe262d3cc31fe76de4e32fac64e8e60dd9166c48bcfed1fb92bacc4d7edad0
+    - role: dpa
+      document: Glean Data Processing Addendum (Online)
+      url: https://www.glean.com/legal/dpa
+      source: vendor page as it stood on 2026-12-03 (http, pdf)
+      words: 4552
+      sha256: 780cdabac1d6ec3ad71adde4f1266fa6cb9525a8851b06c2bdd8901b9d1d0a4d
+    - role: other1
+      document: Glean AI Addendum
+      url: https://www.glean.com/legal/ai-addendum
+      source: vendor page as it stood on 2026-12-03 (http, pdf)
+      words: 1167
+      sha256: 33162a87f45714657e8612638e43cf6e50bf89d233596853d3e7c51b0662e549
+    - role: other2
+      document: Glean Security and Privacy Standard
+      url: https://www.glean.com/legal/security-standard
+      source: vendor page as it stood on 2026-12-03 (http, pdf)
+      words: 4787
+      sha256: 3ad7597edda349a2c33d71afc1ba29a1c0ea28adac6739d0cb8ced5a483578e1
+    quotes_found: 13/13
+    quotes_not_found: []
+    text_verified: true
+- vendor: Google (Gemini API)
+  documents:
+  - role: main
+    document: Gemini API Additional Terms of Service (read with the Google APIs Terms of Service it sits on)
+    url: https://ai.google.dev/gemini-api/terms
+    source: vendor page as it stood on 2026-12-06 (http, text)
+    words: 3286
+    sha256: 3c5a5ed75bfbb6095e1db553fc5ac12c2f378896b41fc18e9897573ca5001afe
+  - role: dpa
+    document: Data Processing Addendum for Products where Google is a Data Processor
+    url: https://business.safety.google/processorterms/
+    source: vendor page as it stood on 2026-12-06 (http, html)
+    words: 10704
+    sha256: 6c753f8a85c2ad9d84051a473a4445a26e857e9b92c193467f46a6bdc65ed6fe
+  - role: other1
+    document: Google APIs Terms of Service
+    url: https://developers.google.com/terms
+    source: vendor page as it stood on 2026-12-06 (http, html)
+    words: 3834
+    sha256: 1a033e142c04849d63f1312e6d78938f6a3cc0ecc727be9661971c5196646725
+  quotes_found: 14/14
+  quotes_not_found: []
+  text_verified: true
+- vendor: Grafana Labs
+  documents:
+  - role: main
+    document: Grafana Labs Master Services Agreement
+    url: https://grafana.com/legal/msa/
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 7105
+    sha256: a0610f74f0a070968dae875c0a13dc0ff2bb92224e0b63087a99aa3651164564
+  - role: sla
+    document: Grafana Cloud SLA
+    url: https://grafana.com/legal/grafana-cloud-sla/
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 968
+    sha256: e063fc9a09e2a78b256510556b0eb2e66a1a4774676e3849efba346da1a38e3f
+  - role: other1
+    document: Grafana Labs Supplemental Terms (incl. AI features)
+    url: https://grafana.com/legal/supplemental-terms/
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 614
+    sha256: 24db050054d3b5142ce2c140ec5bf9a1e9fd8decd8d67a973c32f2038213534c
+  - role: other2
+    document: Grafana Labs Data Security Policy
+    url: https://grafana.com/legal/data-security-policy/
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 977
+    sha256: a10c07ffdea2fbae45430162dcc5990bc24c87f02019097c5d13faec5623aeb8
+  quotes_found: 12/12
+  quotes_not_found: []
+  text_verified: true
+- vendor: Groq
+  documents:
+  - role: main
+    document: Groq Services Agreement
+    url: https://console.groq.com/docs/legal/services-agreement
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 9589
+    sha256: 13925e6315c3eadb3833c6bb676e83f0d7efcd9059c6c5920410460606ba0e6e
+  - role: dpa
+    document: Data Processing Addendum for GroqCloud Services
+    url: https://console.groq.com/docs/legal/customer-data-processing-addendum
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 5145
+    sha256: 2fcca5bdf5f9fad3393e39066516261c5c064b6e3b449c56bb05c139660af66a
+  - role: other1
+    document: Groq Acceptable Use & Responsible AI Policy
+    url: https://console.groq.com/docs/legal/ai-policy
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 847
+    sha256: f3492360ad9a0306f09bfe5cc9fa38bfcb61032ef435d5ab1626e5a66ef511dd
+  - role: other2
+    document: Groq Service-Specific Terms (lower section of Terms of Use page)
+    url: https://groq.com/terms-of-use
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 3241
+    sha256: b957a7fe25330e4b9bd59d277fa8d5179f49b2b3b78755bea2f58a41e5378841
+  quotes_found: 12/12
+  quotes_not_found: []
+  text_verified: true
+- vendor: Harvey
+  documents:
+  - role: main
+    document: Harvey Platform Agreement
+    url: https://www.harvey.ai/legal/platform-agreement
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 5557
+    sha256: bb52275787ea2356bf8f6e0f659454826b1ec38a14c6e8c466d9b5873d3d91d8
+  - role: sla
+    document: Support and Service Level Terms
+    url: https://www.harvey.ai/legal/support-and-service-level-terms
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 1322
+    sha256: bad114e76612b57cf6648f75bf385d77ebf5b107bd9325bbf3c2be7c1fe3f2d1
+  - role: dpa
+    document: Data Processing Addendum
+    url: https://www.harvey.ai/legal/data-processing-addendum
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 3925
+    sha256: e0de6c83ec0dfaf58aad4b9342899a30356f3c7db0014ac8be09200fd0f817d7
+  - role: other1
+    document: Service Terms
+    url: https://www.harvey.ai/legal/service-terms
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 2171
+    sha256: 5ab543b83a1c96f5d07ae3ebe518a84c84bcc1414fa8627b3f59629077e1c53f
+  - role: other2
+    document: Security Addendum
+    url: https://www.harvey.ai/legal/security-addendum
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 2741
+    sha256: 881e751e855b81e8dd932dc7a97746cdd23fd25d24db6114f07a780d41cedb12
+  quotes_found: 15/15
+  quotes_not_found: []
+  text_verified: true
+- vendor: LaunchDarkly
+  documents:
+  - role: main
+    document: LaunchDarkly Subscription Terms – Enterprise (Terms of Service - Enterprise)
+    url: https://launchdarkly.com/policies/subscription-terms-enterprise/
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 5958
+    sha256: 19a5d43f2bfdcfce7d866abd8002a52b891d1c78881b290335afbaa443c15cf5
+  - role: sla
+    document: LaunchDarkly Service Level Agreement Terms
+    url: https://launchdarkly.com/policies/service-level-agreement/
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 1367
+    sha256: 848fc8e94a84cbd9fd2dd0afc7a15be298508d438f88a943ae2443a598c74a3e
+  - role: dpa
+    document: LaunchDarkly Data Processing Addendum
+    url: https://launchdarkly.com/policies/data-processing-addendum/
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 6225
+    sha256: 77442729d349e225442582a6fdf98dad7ede863814e7a3876e652fc02f662f56
+  - role: other1
+    document: LaunchDarkly Product-Specific Terms
+    url: https://launchdarkly.com/policies/product-specific-terms/
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 1040
+    sha256: f05fdda314985ad78af306bcdee44d9a2d3c68282ede4ceedcca356615cc7c65
+  - role: other2
+    document: LaunchDarkly Support Policy and Service Level Agreement
+    url: https://launchdarkly.com/policies/support-plans/
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 2653
+    sha256: e81b128752de8d51a9eff331fa99f4c641b1c47e2d21db8bc7003ac1082fa917
+  quotes_found: 10/10
+  quotes_not_found: []
+  text_verified: true
+- vendor: Modal
+  documents:
+  - role: main
+    document: Software as a Service Agreement
+    url: https://modal.com/legal/terms
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 8092
+    sha256: 488ca6362b387217404bc12235fe26f58415b9daa4f40b20a86dd7112f074e6e
+  - role: dpa
+    document: Modal Labs, Inc. Data Processing Addendum
+    url: https://modal.com/legal/dpa
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 4142
+    sha256: c71d05cff15ea08d8554c6e4decfac85c2b865068e695d1db42f6431b9e5fbb1
+  quotes_found: 9/9
+  quotes_not_found: []
+  text_verified: true
+- vendor: monday.com
+  documents:
+  - role: main
+    document: monday.com Terms of Service
+    url: https://monday.com/l/legal/tos/
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 14105
+    sha256: 42aa8a80af1445a51cf08e131d05cebbdc24f4b5ffb5a201d5c5255e04496ed8
+  - role: sla
+    document: Service Level Agreement for Enterprise Plan
+    url: https://monday.com/l/legal/monday-com-service-level-agreement-for-enterprise-plan
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 3136
+    sha256: fb40ae23cb517470a09a58bfdbb7f87934a6165b185cb2c6b606ead83c0e5cf5
+  - role: dpa
+    document: Data Processing Addendum (DPA)
+    url: https://monday.com/l/legal/dpa/
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 6173
+    sha256: 696f6196de5d12ea9c6c76ff6d5f98b16b758e6b2168ef190a7a6e88a2fab776
+  quotes_found: 15/15
+  quotes_not_found: []
+  text_verified: true
+- vendor: New Relic
+  documents:
+  - role: main
+    document: New Relic Terms of Service (paid)
+    url: https://newrelic.com/termsandconditions/paid
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 8568
+    sha256: ff794f08ce6fb124c61e7358c26d9413345af27485cdc526c7d26fbd2ba2c43b
+  - role: dpa
+    document: New Relic Data Processing Addendum
+    url: https://newrelic.com/termsandconditions/dataprotection
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 8321
+    sha256: 2423a54f8d58c03e4115ac9571892870b7039ad79d21cb90486043d3b2c862ca
+  - role: other1
+    document: New Relic Service Specific Terms (generative AI, AI Monitoring)
+    url: https://newrelic.com/termsandconditions/service-specific
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 3885
+    sha256: 53ccf6cedefc60577e24443da883e922e54ec5d8605d3a8fa9d7d5c02e388493
+  quotes_found: 8/8
+  quotes_not_found: []
+  text_verified: true
+- vendor: Oracle
+  documents:
+  - role: main
+    document: Oracle Cloud Services Agreement (CSA) Online v062223 US ENG
+    url: https://www.oracle.com/contracts/docs/cloud_csa_online_v062223_us_eng.pdf
+    source: vendor page as it stood on 2026-12-03 (http, pdf)
+    words: 6239
+    sha256: bc7bf2ee342795f1a1cbc950e0d9a21d7aa40220f7e92a764d54c8f83cefdc71
+  - role: sla
+    document: Oracle PaaS and IaaS Public Cloud Services Pillar Document (October 2026)
+    url: https://www.oracle.com/contracts/docs/paas_iaas_pub_cld_srvs_pillar_4021422.pdf
+    source: vendor page as it stood on 2026-12-03 (http, pdf)
+    words: 54868
+    sha256: 475b9bfa3c3e5586ee0e794b4eb2665a5ad501467b01b2e244055c1087ce0bcd
+  - role: dpa
+    document: Data Processing Agreement for Oracle Services (Version 14 August 2025)
+    url: https://www.oracle.com/contracts/docs/data-processing-agreement-oracle-services-081425.pdf
+    source: vendor page as it stood on 2026-12-03 (http, pdf)
+    words: 3763
+    sha256: 6131aee201c23df49dbf1301a5bd9c103b203ca1980e6851b170001dfa5da36e
+  - role: other1
+    document: Oracle Cloud Hosting and Delivery Policies (v3.4, December 2022)
+    url: https://www.oracle.com/us/corporate/contracts/ocloud-hosting-delivery-policies-3089853.pdf
+    source: vendor page as it stood on 2026-12-03 (http, pdf)
+    words: 6606
+    sha256: f7687741452c82b8016add225abff65a31d59395937bec7f0dfaed42af8d0f11
+  quotes_found: 9/9
+  quotes_not_found: []
+  text_verified: true
+- vendor: PagerDuty
+  documents:
+  - role: main
+    document: PagerDuty Terms of Service
+    url: https://www.pagerduty.com/terms-of-service/
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 8528
+    sha256: da9e304f03014d6d3fd1002d6559d018af5f12a10da8b5e7c38dab0b1fdb3304
+  - role: sla
+    document: PagerDuty Standard Service Level Agreement (effective September 14, 2026)
+    url: https://www.pagerduty.com/standard-service-level-agreement/
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 1458
+    sha256: 4de7a082746803b7034508e75c8eaf6c445b5ac31c7ff8841e7891b97ed48575
+  - role: dpa
+    document: PagerDuty Data Processing Addendum (effective August 1, 2025)
+    url: https://www.pagerduty.com/data-processing-addendum/
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 5418
+    sha256: ee5995746765c0e85290d0dd613204cf3c7788d7de108e1d3f8c11d083085636
+  - role: other1
+    document: PagerDuty Product-Specific Terms (incl. AI Actions / generative AI)
+    url: https://www.pagerduty.com/product-specific-terms/
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 2376
+    sha256: 387c64f0e47d3d4bd164beea386746ea0b68de6392a7aab8a69d439a3f0349b7
+  - role: other2
+    document: PagerDuty Support and Success Policy
+    url: https://www.pagerduty.com/support-policy/
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 1058
+    sha256: 0f99cc488e19e0241662f9fd1d98da6311c9108e7243aaf12fddd89e545f0563
+  quotes_found: 12/12
+  quotes_not_found: []
+  text_verified: true
+- vendor: Pinecone
+  documents:
+  - role: main
+    document: Master Subscription Agreement
+    url: https://www.pinecone.io/legal/master-subscription-agreement/
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 7809
+    sha256: 096abe6d3a5bbd3ed8a78b5a7e7ac1f02b7d56ebfa481c8dae6487baa8713ebd
+  - role: sla
+    document: Database Service Level Addendum
+    url: https://www.pinecone.io/legal/Pinecone_Database_Service_Level_Addendum.pdf
+    source: vendor page as it stood on 2026-12-03 (http, pdf)
+    words: 1023
+    sha256: 91d0a421c336af910512ed31cdafe4705f937787f3fbd7693b576076de0bf084
+  - role: dpa
+    document: Data Processing Addendum
+    url: https://www.pinecone.io/legal/data-processing-addendum/
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 4551
+    sha256: 05a4720467242d334b85d13f6a74d8e65a81bde4a717931608866bf193c283f2
+  - role: other1
+    document: AI Services Addendum
+    url: https://www.pinecone.io/legal/Pinecone_AI_Services_Addendum.pdf
+    source: vendor page as it stood on 2026-12-03 (http, pdf)
+    words: 1035
+    sha256: 5264728eca781d2bfc49143c6a7b7aaed7f119520dfedc525b47f61453d8fe8b
+  - role: other2
+    document: Support Policy
+    url: https://www.pinecone.io/legal/support-policy/
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 1530
+    sha256: 4ea38299ce8df29badbd7391247590a1b62550e16a6d0c63b12805338a711b8f
+  quotes_found: 13/13
+  quotes_not_found: []
+  text_verified: true
+- vendor: Runway
+  documents:
+  - role: main
+    document: Runway Enterprise Services Terms
+    url: https://runway.com/enterprise-terms
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 4273
+    sha256: 037058dab0156f9beb6950f789dd388ae777197b3f6fb4567afab2856308f8e9
+  - role: dpa
+    document: Customer Data Processing Addendum
+    url: https://runway.com/customer-data-processing-addendum.pdf
+    source: vendor page as it stood on 2026-12-03 (http, pdf)
+    words: 3976
+    sha256: 3ec2696d985ae6854bec4d1f956b50eee745642b03aac52facc4bb4cc9ae86b9
+  quotes_found: 13/13
+  quotes_not_found: []
+  text_verified: true
+- vendor: Scale AI
+  documents:
+  - role: main
+    document: Scale Main Services Agreement
+    url: https://scale.com/legal/msa
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 5061
+    sha256: ac35afd0ee83ab38be65f3962e9ec2ce91074114bd198fec9a67c013e7a5c7bd
+  - role: other1
+    document: Scale Product Terms
+    url: https://scale.com/legal/product-terms
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 689
+    sha256: 64f40053750fd1be46b899dc84d6e1ef2b2414b88332d42e2399f2658d23b551
+  - role: other2
+    document: Scale Acceptable Use Policy
+    url: https://scale.com/legal/aup
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 425
+    sha256: ce8917a92f399fe438dfaba3df6174bcb6deccd32706eeea6a97ba7bd6e5ee77
+  quotes_found: 13/13
+  quotes_not_found: []
+  text_verified: true
+- vendor: Smartsheet
+  documents:
+  - role: main
+    document: Smartsheet User Agreement
+    url: https://www.smartsheet.com/legal/user-agreement
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 7139
+    sha256: da195120a73ce6a4641b380cdb138fda39ea0b7f6296e37dc36e617a49943184
+  - role: sla
+    document: Smartsheet Service Level Agreement
+    url: https://www.smartsheet.com/legal/sla
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 946
+    sha256: 6b6d346a2dfc0e17033d6ccb5d729d83db2de8babafc8b4267e111f012eb1444
+  - role: dpa
+    document: Smartsheet Data Processing Addendum
+    url: https://www.smartsheet.com/legal/DPA
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 4039
+    sha256: ca50c4e9585da75aa898ea45c6245ee677ef0b58d319497640674a7be9530230
+  - role: other1
+    document: Smartsheet Supplement (Agreement Supplement)
+    url: https://www.smartsheet.com/legal/agreement-supplement
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 2830
+    sha256: cdcb09011d40c701cfab6335b43907ef098038c7f25b413f0741902fb9724cb9
+  - role: other2
+    document: Smartsheet Support Policy
+    url: https://www.smartsheet.com/legal/support-policy
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 1160
+    sha256: 02b435aaf86d85bfa4a7c150eb140d37e549f35a509872147f47b11c601c9404
+  quotes_found: 12/12
+  quotes_not_found: []
+  text_verified: true
+- vendor: Splunk
+  documents:
+  - role: main
+    document: Splunk General Terms
+    url: https://www.splunk.com/en_us/legal/splunk-general-terms.html
+    source: vendor page as it stood on 2026-12-06 (http, html)
+    words: 9777
+    sha256: 7fe194e6a4d74e2f616fe60510be393f11f55dc3984b20bd8cb007a70c93769a
+  - role: sla
+    document: Splunk Cloud Platform Service Level Schedule
+    url: https://www.splunk.com/en_us/legal/splunk-cloud-service-level-schedule.html
+    source: vendor page as it stood on 2026-12-06 (http, html)
+    words: 1109
+    sha256: 45b23e99399f6b4ea8d29eb5be5a7919ccf60ea9591cdf474393dbd757e5bd23
+  - role: other1
+    document: Splunk Specific Terms
+    url: https://www.splunk.com/en_us/legal/splunk-specific-terms.html
+    source: vendor page as it stood on 2026-12-06 (http, html)
+    words: 8226
+    sha256: 1c9fb39d67e3e15dceb575916a12f90efc90af4e5013a15d613a3623a4f9419c
+  - role: dpa
+    document: Splunk Data Protection Agreement
+    url: https://www.splunk.com/en_us/pdfs/legal/splunk-data-protection-agreeement.pdf
+    source: vendor page as it stood on 2026-12-06 (http, pdf)
+    words: 2545
+    sha256: 62419d34a336a700b6110713050fc6821911193b3963664fcf8a655f457b651f
+  quotes_found: 19/19
+  quotes_not_found: []
+  text_verified: true
+  before_reharvest:
+    documents:
+    - role: main
+      document: Splunk General Terms
+      url: https://www.splunk.com/en_us/legal/splunk-general-terms.html
+      source: vendor page as it stood on 2026-12-03 (http, html)
+      words: 9777
+      sha256: 7fe194e6a4d74e2f616fe60510be393f11f55dc3984b20bd8cb007a70c93769a
+    - role: sla
+      document: Splunk Cloud Platform Service Level Schedule
+      url: https://www.splunk.com/en_us/legal/splunk-cloud-service-level-schedule.html
+      source: vendor page as it stood on 2026-12-03 (http, html)
+      words: 15
+      sha256: 4461dc706dae4cecc117b0287e4814cf60f16bc3bcb22b7de05f6257f0000292
+    - role: dpa
+      document: Splunk Data Processing Addendum (US-based, Dec 2024)
+      url: https://www.splunk.com/en_us/pdfs/legal/splunk-us-based-dpa-dec-2024.pdf
+      source: vendor page as it stood on 2026-12-03 (http, pdf)
+      words: 3175
+      sha256: 6fdcf4945df09c9c5573733db7191f4f4bb999c4467704ea1bdd88ceb6ebbbc1
+    - role: other1
+      document: Splunk Specific Terms (Specific Terms for Splunk Offerings, incl. Splunk AI Offerings)
+      url: https://www.splunk.com/en_us/legal/splunk-specific-terms.html
+      source: vendor page as it stood on 2026-12-03 (http, html)
+      words: 8226
+      sha256: 1c9fb39d67e3e15dceb575916a12f90efc90af4e5013a15d613a3623a4f9419c
+    quotes_found: 10/12
+    quotes_not_found:
+    - sla_commitment
+    - sla_credits_sole_remedy
+    text_verified: true
+- vendor: Synthesia
+  documents:
+  - role: main
+    document: Synthesia Customer Terms of Service
+    url: https://www.synthesia.io/legal/customer-terms-of-service
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 6999
+    sha256: 1938ae1a9cf05fe83fad8d878cb2bb098a4c7e3afc6777bd910d3c3a2c354984
+  - role: dpa
+    document: Synthesia Data Processing Addendum (2026.07.22)
+    url: https://cdn.prod.website-files.com/65e89895c5a4b8d764c0d710/6a60d5cc5118f1e8bd486899_2026.07.22_Synthesia_DPA.docx.pdf
+    source: vendor page as it stood on 2026-12-03 (http, pdf)
+    words: 3226
+    sha256: 226548d3889f3615348dcc297c74135d302973f344e32a5198db45c0cf7bb149
+  - role: other1
+    document: Security Practices
+    url: https://www.synthesia.io/legal/security-practices
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 2571
+    sha256: a1956ad40765f1f3747a23b007be39f3b8098e8f2263041e240e5891d28710cd
+  - role: other2
+    document: Acceptable Use Policy
+    url: https://www.synthesia.io/legal/acceptable-use-policy
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 1945
+    sha256: ce194397ce91926d5870cbafdc7c3a417979f7ce399d38dd7955520c464c7ad8
+  quotes_found: 12/12
+  quotes_not_found: []
+  text_verified: true
+- vendor: Vercel
+  documents:
+  - role: main
+    document: Enterprise Terms and Conditions
+    url: https://vercel.com/legal/enterprise-terms
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 6444
+    sha256: 87cb6767f2fea53f5b74447df8103797b21810ccfa09745ec712e9788e21814a
+  - role: sla
+    document: Enterprise Service Level Agreement
+    url: https://vercel.com/legal/sla
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 781
+    sha256: f3a5719986f10e4341400eb8ca75ee6470f6f1afda3e4c2f08febfa7cf3423d8
+  - role: dpa
+    document: Data Processing Addendum
+    url: https://vercel.com/legal/dpa
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 9402
+    sha256: 1d7660733086993bf336f63b9fb4cf30fd5f31b153ec4e82507c626ede80ea15
+  - role: other1
+    document: AI Product Terms
+    url: https://vercel.com/legal/ai-product-terms
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 4567
+    sha256: 247c3423807dd0676cddebf078f2955fff932b9b27783f283122d1f8c7c578ef
+  quotes_found: 13/13
+  quotes_not_found: []
+  text_verified: true
+- vendor: Weights & Biases
+  documents:
+  - role: main
+    document: W&B Master Service Agreement
+    url: https://wandb.ai/site/terms/
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 7595
+    sha256: 755dad6663561e97ca5e31c8fe251aafc65812cb73ffaefb07bb7f11b9a30b42
+  - role: sla
+    document: Service Level Agreement
+    url: https://wandb.ai/site/service-level-agreement/
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 1335
+    sha256: a440ff4e02d728b1d34ccc79fab696a0fb9d0ae9e4f8158091718da888ee285e
+  - role: dpa
+    document: Data Processing Addendum
+    url: https://wandb.ai/site/dpa/
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 6967
+    sha256: f42a6f3157f20cc54a720fcb958764776a3df1b7bc908aef4026877f2f280e1e
+  - role: other1
+    document: W&B AI Terms
+    url: https://wandb.ai/site/ai-terms/
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 1467
+    sha256: a09d40823f71411e9ea20bdddcda4bfcbf3f7a78cb16253808ce91b36f22355f
+  - role: other2
+    document: Product-Specific Terms
+    url: https://wandb.ai/site/product-terms/
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 1290
+    sha256: 0b68d35df0c464cafecba1d1146c8df5ccf4ba7dd3c71e92dbeb2fcf778a49a7
+  quotes_found: 15/15
+  quotes_not_found: []
+  text_verified: true
+- vendor: Writer
+  documents:
+  - role: main
+    document: Writer Platform Services Agreement
+    url: https://writer.com/legal/platform-services/
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 5329
+    sha256: 2cd081daf94d52b7c810c76e2353109e85a7d7dc1d80366a56580f80155aa4e8
+  - role: sla
+    document: WRITER Service Level & Support Agreement
+    url: https://writer.com/legal/sla/
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 1045
+    sha256: 08a7ad8646961bf4310a0199c9d66f6822fc5bec00cb2d3ee021a66eceea3b1b
+  - role: dpa
+    document: Writer Data Processing Agreement
+    url: https://writer.com/legal/data-processing/
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 4654
+    sha256: d0dc99a4688abcf3c194ce0bd198d8b8c3bbb7f945f17dcf4370b0a3ce9785a5
+  - role: other1
+    document: Writer Acceptable Use Policy
+    url: https://writer.com/legal/acceptable-use/
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 1728
+    sha256: 1f3b771c3efc3b7e45566561c755163337414f4fa7c9861c5b9c1114bf1cc475
+  quotes_found: 14/14
+  quotes_not_found: []
+  text_verified: true
+- vendor: ZoomInfo
+  documents:
+  - role: main
+    document: ZoomInfo License Terms and Conditions
+    url: https://www.zoominfo.com/legal/ltc
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 8387
+    sha256: dfb9f64a74e329cd20cd84b14e474e53e92f35249e2547d1f66e172af352a1fe
+  - role: dpa
+    document: Data Processing Addendum (Controller-to-Processor, with SCCs and UK Addendum, April 2025)
+    url: https://www.zoominfo.com/cws/uploads/2025/04/DPA-ZoomInfo-C2P-SCCs-w_-UK-Addendum-April-23-25.docx.pdf
+    source: vendor page as it stood on 2026-12-03 (http, pdf)
+    words: 12801
+    sha256: ca10254fafa531c25330843019480ac45d78c6a91d715e2ce19a5ab90c1a22b4
+  - role: other1
+    document: Controller-to-Controller Data Processing Addendum (April 2025)
+    url: https://www.zoominfo.com/cws/uploads/2025/04/DPA-ZoomInfo-w-C2C-SCCs-w-UK-Addendum-April-25.docx.pdf
+    source: vendor page as it stood on 2026-12-03 (http, pdf)
+    words: 9788
+    sha256: e29a5215d59bf4cc2d194f026acf6db275d8537da4d47a28f02fff2616f5261f
+  - role: other2
+    document: Artificial Intelligence Acceptable Use Policy
+    url: https://www.zoominfo.com/legal/ai-aup
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 1339
+    sha256: 01583568c3b69ace7c8dbcaa40855b874981c85406611cfedbbb6275e11a1811
+  quotes_found: 12/12
+  quotes_not_found: []
+  text_verified: true
+- vendor: Zscaler
+  documents:
+  - role: main
+    document: Zscaler End User Subscription Agreement
+    url: https://www.zscaler.com/legal/end-user-subscription-agreement
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 6297
+    sha256: d5ec14ac5cf2ea1bc534b9bf7f4a9e8de55ed272c3af3497b5b8e814d9399b10
+  - role: sla
+    document: Zscaler SLA Support (Service Level Agreements)
+    url: https://www.zscaler.com/legal/sla-support
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 8265
+    sha256: b1dc255ca09e3be9d1844a7636a7155844efe88c9e8e3b4e05acc494e6c19f78
+  - role: dpa
+    document: Zscaler Data Processing Agreement
+    url: https://www.zscaler.com/legal/data-processing-agreement
+    source: vendor page as it stood on 2026-12-03 (http, html)
+    words: 3755
+    sha256: 37ab55c265010410891e605b50b27f301d9cd7c493d0d56b5b42dad5fcc9b61d
+  quotes_found: 10/10
+  quotes_not_found: []
+  text_verified: true
+- vendor: Zuora
+  documents:
+  - role: main
+    document: Zuora Master Subscription Agreement (US, Online)
+    url: https://www.zuora.com/documents/legal/master-subscription-agreements-and-non-disclosure-agreements/US_MSA_Online.pdf
+    source: vendor page as it stood on 2026-12-06 (http, pdf)
+    words: 7909
+    sha256: 7f4054f296be3d4434cc21f67fdd432d38a68a0efb64f9dd26de464087d42c4a
+  - role: sla
+    document: Service Level Agreements (Zuora product documentation)
+    url: https://docs.zuora.com/en/support-and-policies/service-level-agreements
+    source: vendor page as it stood on 2026-12-06 (http, html)
+    words: 2032
+    sha256: 133bbc7a2fb441b7691935c792eb6d9f69dd1431d7c04206215604ed70ffde08
+  - role: dpa
+    document: Zuora Customer DPA (Version 6, October 2025, pre-signed)
+    url: https://www.zuora.com/wp-content/uploads/2025/11/Zuora_CustomerDPA_Oct_2025_presigned.pdf
+    source: vendor page as it stood on 2026-12-06 (http, pdf)
+    words: 5112
+    sha256: 5ed6338d2cdeecc7100b8a99b6af718e8b9c57d233daea3e0830d5baa75b7b55
+  quotes_found: 12/12
+  quotes_not_found: []
+  text_verified: true
+before_reharvest: an entry re-read by scripts/vendor_reharvest.py keeps, under before_reharvest, the texts the earlier
+  readings and the seeded audits rest on

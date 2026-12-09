@@ -1,0 +1,266 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Warren Allen. Part of market-lookup; see LICENSE and NOTICE.
+"""The reader-error correction: its arithmetic, its interval's coverage, and that every
+reader-adjusted figure in the shipped index follows from the published audit counts."""
+import json
+import os
+import random
+import sys
+import unittest
+
+import yaml
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import reader_error as re_  # noqa: E402
+
+
+def counts(r):
+    return {"tp": r["found"], "fn": r["missed"], "tn": r["left"], "fp": r["false_finds"]}
+
+
+class Arithmetic(unittest.TestCase):
+    def test_perfect_reader_changes_nothing(self):
+        a = re_.adjusted(30, 100, {"tp": 40, "fn": 0, "tn": 60, "fp": 0})
+        self.assertAlmostEqual(a["estimate"], 0.30)
+        lo, hi = re_.wilson_ci(30, 100)
+        self.assertLessEqual(a["interval95"][0], lo + 0.01)   # never narrower than sampling error alone
+        self.assertGreaterEqual(a["interval95"][1], hi - 0.01)
+
+    def test_a_reader_that_misses_reads_low_and_is_corrected_upward(self):
+        a = re_.adjusted(30, 100, {"tp": 16, "fn": 9, "tn": 74, "fp": 1})
+        self.assertGreater(a["estimate"], 0.30)
+
+    def test_a_reader_that_overfinds_is_corrected_downward(self):
+        a = re_.adjusted(30, 100, {"tp": 28, "fn": 0, "tn": 65, "fp": 7})
+        self.assertLess(a["estimate"], 0.30)
+
+    def test_no_correction_without_both_classes_or_from_a_chance_reader(self):
+        self.assertIsNone(re_.adjusted(5, 50, {"tp": 0, "fn": 0, "tn": 50, "fp": 0}))
+        self.assertIsNone(re_.adjusted(5, 50, {"tp": 5, "fn": 5, "tn": 5, "fp": 5}))
+        self.assertIsNone(re_.adjusted(0, 0, {"tp": 5, "fn": 0, "tn": 5, "fp": 0}))
+
+    def test_envelope_contains_both_intervals_and_stays_in_range(self):
+        e, a = {"tp": 16, "fn": 9, "tn": 74, "fp": 1}, {"tp": 17, "fn": 9, "tn": 74, "fp": 0}
+        env = re_.adjusted_envelope(84, 275, e, a)
+        for ref in ("on_expert_reference", "on_adjudicated_reference"):
+            self.assertLessEqual(env["interval95"][0], env[ref]["interval95"][0])
+            self.assertGreaterEqual(env["interval95"][1], env[ref]["interval95"][1])
+        self.assertTrue(0 <= env["interval95"][0] <= env["estimate"] <= env["interval95"][1] <= 1)
+
+    def test_rates(self):
+        r = re_.rates(re_.confusion([(True, True)] * 16 + [(False, True)] * 9
+                                    + [(False, False)] * 74 + [(True, False)] + [(None, True)]))
+        self.assertEqual((r["reference_yes"], r["reference_no"]), (25, 75))
+        self.assertEqual(r["sensitivity"], 0.64)
+
+
+class Coverage(unittest.TestCase):
+    """The interval must hold the true prevalence about 95% of the time at this index's sizes."""
+
+    def test_coverage_by_simulation(self):
+        rng = random.Random(20261204)
+        draw = lambda p, n: sum(rng.random() < p for _ in range(n))
+        for p, se, sp, n, nse, nsp in ((0.30, 0.64, 0.99, 275, 25, 75), (0.60, 0.97, 0.90, 155, 62, 38),
+                                       (0.10, 0.90, 0.95, 143, 12, 38)):
+            hit = tot = 0
+            for _ in range(1500):
+                tp, tn = draw(se, nse), draw(sp, nsp)
+                a = re_.adjusted(draw(p * se + (1 - p) * (1 - sp), n), n,
+                                 {"tp": tp, "fn": nse - tp, "tn": tn, "fp": nsp - tn})
+                if a:
+                    tot += 1
+                    hit += a["interval95"][0] <= p <= a["interval95"][1]
+            self.assertGreaterEqual(hit / tot, 0.93, (p, se, sp))
+
+
+class ShippedFigures(unittest.TestCase):
+    """Every reader_adjusted in the index recomputes from the audit's published counts."""
+
+    @classmethod
+    def setUpClass(cls):
+        with open(os.path.join(ROOT, "data", "market-index.yaml")) as fh:
+            cls.ix = yaml.load(fh, Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))
+        with open(os.path.join(ROOT, "data", "ex10-reader-audit.json")) as fh:
+            cls.ex10 = json.load(fh)
+
+    def test_ex10_adjusted_figures_follow_from_the_audit(self):
+        seen = 0
+        for key, f in self.ex10["fields"].items():
+            pos = self.ix["positions"].get("edgar-ex10-" + key.replace("_", "-"))
+            if not pos or "on_adjudicated_reference" not in f:
+                continue
+            for name, s in pos["strata"].items():
+                want = re_.adjusted_envelope(s["present"], s["n"], counts(f["on_expert_reference"]),
+                                             counts(f["on_adjudicated_reference"]))
+                if want is None:
+                    self.assertNotIn("reader_adjusted", s)
+                    continue
+                self.assertEqual(s["reader_adjusted"]["estimate"], want["estimate"], (key, name))
+                self.assertEqual(s["reader_adjusted"]["interval95"], want["interval95"], (key, name))
+                # the raw figure is untouched and the adjusted interval is never the narrower
+                self.assertGreaterEqual(s["reader_adjusted"]["interval95"][1] - s["reader_adjusted"]["interval95"][0],
+                                        (s["wilson95"][1] - s["wilson95"][0]) * 0.9)
+                seen += 1
+        self.assertGreater(seen, 0)
+
+    def test_a_withheld_field_has_no_position_and_none_was_admitted(self):
+        for key, f in self.ex10["fields"].items():
+            pid = "edgar-ex10-" + key.replace("_", "-")
+            self.assertEqual(pid in self.ix["positions"], f["passed"], key)
+            if "passed_agreement_rule" in f:
+                self.assertTrue(f["passed_agreement_rule"] or not f["passed"], key)
+
+    def test_the_adjudicated_reference_changes_only_reader_verdicts(self):
+        with open(os.path.join(ROOT, "data", "reader-adjudication.yaml")) as fh:
+            adj = yaml.load(fh, Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))
+        cells = adj["lenses"]["ex10"]["cells"]
+        for c in cells:
+            want = ("reader" if c["a"]["answer"] == c["b"]["answer"] == c["reader"] else
+                    "expert" if c["a"]["answer"] == c["b"]["answer"] == c["expert"] else "unclear")
+            self.assertEqual(c["verdict"], want, (c["doc"], c["field"]))
+            for w in ("a", "b"):
+                if c[w]["answer"] == "present":
+                    self.assertTrue(c[w].get("quote"), (c["doc"], c["field"], w))
+        for key, f in self.ex10["fields"].items():
+            mine = [c for c in cells if c["field"] == key]
+            self.assertEqual(f["adjudication"]["cells"], len(mine), key)
+            self.assertEqual(f["adjudication"]["for_reader"], sum(c["verdict"] == "reader" for c in mine), key)
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+
+class VendorSecondReading(unittest.TestCase):
+    """The vendor audit follows from the committed readings, and the index says what it says."""
+
+    def test_audit_and_index_follow_from_the_committed_files(self):
+        import json
+        import yaml
+        import vendor_second_reading as v
+        with open(v.AUDIT) as f:
+            shipped = json.load(f)
+        again = json.loads(json.dumps(v.audit()))
+        for key in ("fields", "passed", "failed", "not_checked", "corrections", "unresolved"):
+            self.assertEqual(again[key], shipped[key], key)
+        self.assertEqual(shipped["failed"], [])
+        for f in shipped["fields"].values():
+            if f["status"] == "passed":
+                self.assertGreaterEqual(f["compared"], v.MIN_COMPARED)
+                self.assertGreaterEqual(f["first_reading_accuracy"], v.PASS_ACCURACY)
+        # every correction is on the record, and the list keeps what the first reading said
+        records = {r["vendor"]: r for r in v.load(v.CORPUS)["vendors"]}
+        listed = {(c["vendor"], c["field"]) for c in v.load(v.ADJUDICATION)["corrections"]}
+        self.assertEqual(listed, {(c["vendor"], c["field"]) for c in shipped["corrections"]})
+        for c in shipped["corrections"]:
+            self.assertIn(c["field"], [m["field"] for m in records[c["vendor"]]["corrected"]])
+        with open(os.path.join(os.path.dirname(v.AUDIT), "market-index.yaml")) as f:
+            ix = yaml.load(f, Loader=yaml.CSafeLoader)
+        for pid, p in ix["positions"].items():
+            if p["corpus"] != "vendor-terms-v1":
+                continue
+            self.assertIn("MODEL-READ", p["caveat"], pid)
+            if "reader_check" in p:
+                field = shipped["fields"]
+                self.assertIn(p["reader_check"]["status"], ("passed", "not-checked"), pid)
+                self.assertTrue(any(f["compared"] == p["reader_check"]["compared"] for f in field.values()))
+
+
+    def test_supplement_scores_only_its_fields(self):
+        """The 2026-12-05 supplement: read for the SLA details and the breach deadline, scored on
+        nothing else, and never drawn from the sample."""
+        import json
+        import vendor_second_reading as v
+        second = v.load(v.SECOND)["readings"]
+        supp = [s for s in second if s.get("supplement") == v.SUPPLEMENT]
+        dpa = [s for s in second if s.get("supplement") == v.DPA_SUPPLEMENT]
+        term = [s for s in second if s.get("supplement") == v.TERM_SUPPLEMENT]
+        self.assertEqual(len(supp) + len(dpa) + len(term), sum(1 for s in second if s.get("supplement")))
+        sampled = {s["vendor"] for s in second if not s.get("supplement")}
+        self.assertTrue(supp)
+        self.assertFalse(sampled & {s["vendor"] for s in supp})
+        with open(v.AUDIT) as f:
+            shipped = json.load(f)
+        self.assertEqual(shipped["sample"]["vendors"], len(sampled))
+        self.assertEqual(shipped["supplement"]["vendors"], len(supp))
+        for key, f in shipped["fields"].items():
+            if key in v.SUPP_FIELDS:
+                self.assertEqual(f["compared_in_sample"] + f["compared_in_supplement"], f["compared"], key)
+            else:
+                self.assertNotIn("compared_in_supplement", f, key)
+        # without the supplement's readings the sample alone gives the old counts
+        # the DPA reading scores the DPA terms and nothing else; a sample reading never scores them
+        self.assertEqual(shipped["dpa_reading"]["drawn"], len(dpa))
+        for s in dpa:
+            self.assertEqual(s["documents_read"], ["dpa"])
+            self.assertTrue(v.scored(s, "audit_reports"))
+            self.assertFalse(v.scored(s, "sla_uptime_pct"))
+            self.assertFalse(v.scored(s, "liability_cap"))
+        for s in second:
+            if not s.get("supplement"):
+                self.assertFalse(v.scored(s, "audit_reports"))
+                self.assertFalse(v.scored(s, "customer_termination_for_cause"))
+                self.assertFalse(v.scored(s, "cure_period_days"))
+        for key in v.DPA_FIELDS:
+            self.assertEqual(shipped["fields"][key]["compared_in_dpa_reading"],
+                             shipped["fields"][key]["compared"], key)
+        # the termination reading (rules of 2026-12-06), the same way, once it is collected; until
+        # then the audit has no entry for its fields
+        for s in term:
+            self.assertEqual(s["documents_read"], ["main"])
+            self.assertTrue(v.scored(s, "cure_period"))
+            self.assertFalse(v.scored(s, "audit_reports"))
+            self.assertFalse(v.scored(s, "customer_tfc"))
+            for t in s["texts_read"]:
+                self.assertRegex(t["sha256"], r"^[0-9a-f]{64}$")
+        if term:
+            self.assertEqual(shipped["termination_reading"]["drawn"], len(term))
+        for key in v.TERM_FIELDS:
+            if term:
+                self.assertEqual(shipped["fields"][key]["compared_in_termination_reading"],
+                                 shipped["fields"][key]["compared"], key)
+            else:
+                self.assertNotIn(key, shipped["fields"], key)
+        for key, f in shipped["fields"].items():
+            if key not in v.DPA_FIELDS + v.TERM_FIELDS:
+                self.assertFalse([k for k in f if k.endswith("_reading")], key)
+        for s in supp:
+            self.assertTrue(v.scored(s, "sla_uptime_pct"))
+            self.assertFalse(v.scored(s, "sla_commitment"))
+            self.assertFalse(v.scored(s, "liability_cap"))
+            for t in s["texts_read"]:
+                self.assertRegex(t["sha256"], r"^[0-9a-f]{64}$")
+        # a call settled by a third reading stays unresolved in the score and is listed apart
+        adj = v.load(v.ADJUDICATION)
+        settled = {(c["vendor"], c["field"]) for c in adj.get("settled_by_third_reading", [])}
+        self.assertEqual(settled, {(u["vendor"], u["field"]) for u in shipped["unresolved"]
+                                   if u.get("settled_for") == "second"})
+        self.assertFalse(settled & {(c["vendor"], c["field"]) for c in shipped["corrections"]})
+    def test_termination_answers_are_checked_against_the_text(self):
+        """scripts/vendor_termination_terms.py (rules of 2026-12-06): a quote must be in the text,
+        the period must be stated in its quote, and the refund follows the cause right."""
+        import ota_sync
+        import vendor_termination_terms as t
+        text = ("12. Termination. Either party may terminate this Agreement if the other party materially "
+                "breaches it and the breach remains uncured thirty (30) days after written notice. We may "
+                "terminate these Terms at any time for any reason on notice to you.")
+        nt = ota_sync.norm(text)
+        cause = "Either party may terminate this Agreement if the other party materially breaches it"
+        cure = "the breach remains uncured thirty (30) days after written notice"
+        raw = {"fields": {"customer_termination_for_cause": {"status": "present", "quote": cause},
+                          "cure_period": {"status": "present", "quote": cure}, "cure_period_days": 30,
+                          "refund_on_termination_for_cause": {"status": "absent"},
+                          "vendor_termination_for_convenience": {"status": "present",
+                                                                 "quote": "a quote that is not in the text at all"}}}
+        out, bad = t.clean(raw, nt)
+        self.assertEqual((out["cure_period_days"], out["customer_termination_for_cause"]["quote_source"]), (30, "main"))
+        self.assertEqual((out["vendor_termination_for_convenience"]["status"], bad),
+                         (None, ["vendor_termination_for_convenience"]))
+        raw["fields"]["cure_period_days"] = 45                  # not what the quote says
+        self.assertEqual(t.clean(raw, nt)[1], ["vendor_termination_for_convenience", "cure_period_days"])
+        raw["fields"]["customer_termination_for_cause"] = {"status": "absent"}
+        self.assertEqual(t.clean(raw, nt)[0]["refund_on_termination_for_cause"], {"status": "not-applicable"})
+        self.assertTrue(t.days_in(60, "within two (2) months of notice"))
+        self.assertTrue(t.days_in(30, "fails to cure within one month"))
+        self.assertFalse(t.days_in(10, "thirty (30) days after notice"))

@@ -1,0 +1,7518 @@
+{
+ "corpus": "ledgar-2016-2019",
+ "source_file": "sec_corpus_2016-2019.jsonl",
+ "observed": {
+  "provisions": 1850284,
+  "contracts": 72605,
+  "contracts_in_denominator": 51633,
+  "min_provisions": 8
+ },
+ "family_counts": {
+  "credit": 9048,
+  "employment": 9180,
+  "other": 13410,
+  "equity-award": 11712,
+  "securities-transaction": 5139,
+  "commercial": 1507,
+  "lease": 846,
+  "asset-purchase": 791
+ },
+ "positions": {
+  "ledgar-governing-law": {
+   "labels_consumed": [
+    [
+     "governing law",
+     29881
+    ],
+    [
+     "applicable law",
+     2890
+    ],
+    [
+     "choice of law",
+     2245
+    ],
+    [
+     "governing law and venue",
+     649
+    ],
+    [
+     "governing law and jurisdiction",
+     279
+    ],
+    [
+     "controlling law",
+     253
+    ],
+    [
+     "applicable law and consent to jurisdiction",
+     230
+    ],
+    [
+     "choice of law and venue",
+     170
+    ],
+    [
+     "law governing",
+     154
+    ],
+    [
+     "governing law and forum",
+     105
+    ],
+    [
+     "governing law and consent to jurisdiction",
+     103
+    ],
+    [
+     "governing law and interpretation",
+     97
+    ],
+    [
+     "governing law and severability",
+     95
+    ],
+    [
+     "governing law jurisdiction and venue",
+     89
+    ],
+    [
+     "law governing this agreement",
+     78
+    ],
+    [
+     "governing law etc",
+     60
+    ],
+    [
+     "governing law and time",
+     58
+    ],
+    [
+     "choice of law and forum",
+     51
+    ],
+    [
+     "applicable law and venue",
+     43
+    ],
+    [
+     "governing law and dispute resolution",
+     43
+    ],
+    [
+     "conformity to applicable law",
+     37
+    ],
+    [
+     "payment that would violate federal security law or other applicable law",
+     37
+    ],
+    [
+     "entire agreement governing law",
+     31
+    ],
+    [
+     "governing law jurisdiction",
+     31
+    ],
+    [
+     "governing law and choice of venue",
+     30
+    ]
+   ],
+   "distinct_labels_consumed": 366,
+   "denominator_sensitivity": {
+    "K=1": {
+     "n": 72605,
+     "prevalence": 0.5729
+    },
+    "K=5": {
+     "n": 58310,
+     "prevalence": 0.6902
+    },
+    "K=8": {
+     "n": 51633,
+     "prevalence": 0.7303
+    }
+   },
+   "cuad_calibration": {
+    "cuad_category": "Governing Law",
+    "overlap_documents": 29,
+    "gold_present": 26,
+    "declared_of_gold_present": 19,
+    "false_negative": 7,
+    "declared_but_gold_absent": 0,
+    "neither": 3,
+    "false_negative_share": 0.2692
+   }
+  },
+  "ledgar-counterparts": {
+   "labels_consumed": [
+    [
+     "counterpart",
+     24744
+    ],
+    [
+     "execution in counterpart",
+     1090
+    ],
+    [
+     "signature in counterpart",
+     328
+    ],
+    [
+     "execution and counterpart",
+     286
+    ],
+    [
+     "multiple counterpart",
+     207
+    ],
+    [
+     "identical counterpart",
+     186
+    ],
+    [
+     "counterpart execution",
+     156
+    ],
+    [
+     "separate counterpart",
+     145
+    ],
+    [
+     "executed counterpart",
+     138
+    ],
+    [
+     "counterpart and facsimile",
+     90
+    ],
+    [
+     "execution of counterpart",
+     66
+    ],
+    [
+     "counterpart and signature",
+     40
+    ],
+    [
+     "execution of counterpart of amendment",
+     35
+    ],
+    [
+     "counterpart and electronic signature",
+     32
+    ],
+    [
+     "counterpart etc",
+     28
+    ],
+    [
+     "counterpart original",
+     24
+    ],
+    [
+     "execution in counterpart effectiveness etc",
+     23
+    ],
+    [
+     "counterpart signature",
+     23
+    ],
+    [
+     "counterpart and facsimile signature",
+     18
+    ],
+    [
+     "counterpart electronic signature",
+     12
+    ],
+    [
+     "counterpart effect of facsimile emailed and photocopied signature",
+     12
+    ],
+    [
+     "counterpart and delivery",
+     11
+    ],
+    [
+     "fax electronic mail and counterpart",
+     10
+    ],
+    [
+     "counterpart effectiveness",
+     10
+    ],
+    [
+     "counterpart integration effectiveness",
+     10
+    ]
+   ],
+   "distinct_labels_consumed": 169,
+   "denominator_sensitivity": {
+    "K=1": {
+     "n": 72605,
+     "prevalence": 0.4324
+    },
+    "K=5": {
+     "n": 58310,
+     "prevalence": 0.513
+    },
+    "K=8": {
+     "n": 51633,
+     "prevalence": 0.5318
+    }
+   },
+   "cuad_calibration": null
+  },
+  "ledgar-severability": {
+   "labels_consumed": [
+    [
+     "severability",
+     26924
+    ],
+    [
+     "severability of provision",
+     1238
+    ],
+    [
+     "agreement severable",
+     384
+    ],
+    [
+     "partial invalidity",
+     375
+    ],
+    [
+     "separability",
+     161
+    ],
+    [
+     "governing law and severability",
+     95
+    ],
+    [
+     "severability and reformation",
+     68
+    ],
+    [
+     "severability clause",
+     59
+    ],
+    [
+     "severability and modification of covenant",
+     48
+    ],
+    [
+     "severable provision",
+     46
+    ],
+    [
+     "severability of covenant",
+     46
+    ],
+    [
+     "validity and severability",
+     45
+    ],
+    [
+     "governing law severability",
+     28
+    ],
+    [
+     "provision severable",
+     26
+    ],
+    [
+     "separability of provision",
+     26
+    ],
+    [
+     "severability and waiver",
+     22
+    ],
+    [
+     "reformation and severability",
+     22
+    ],
+    [
+     "reasonableness of restriction severability and court modification",
+     22
+    ],
+    [
+     "construction and severability",
+     21
+    ],
+    [
+     "modification and severability",
+     20
+    ],
+    [
+     "choice of law and severability",
+     17
+    ],
+    [
+     "severability and modification",
+     16
+    ],
+    [
+     "severability and construction",
+     16
+    ],
+    [
+     "invalidity and severability",
+     15
+    ],
+    [
+     "amendment waiver and severability",
+     15
+    ]
+   ],
+   "distinct_labels_consumed": 167,
+   "denominator_sensitivity": {
+    "K=1": {
+     "n": 72605,
+     "prevalence": 0.4229
+    },
+    "K=5": {
+     "n": 58310,
+     "prevalence": 0.5232
+    },
+    "K=8": {
+     "n": 51633,
+     "prevalence": 0.5764
+    }
+   },
+   "cuad_calibration": null
+  },
+  "ledgar-entire-agreement": {
+   "labels_consumed": [
+    [
+     "entire agreement",
+     19824
+    ],
+    [
+     "integration",
+     3830
+    ],
+    [
+     "complete agreement",
+     908
+    ],
+    [
+     "no integration",
+     628
+    ],
+    [
+     "entirety",
+     286
+    ],
+    [
+     "entire understanding",
+     167
+    ],
+    [
+     "entire agreement and amendment",
+     149
+    ],
+    [
+     "merger and integration",
+     102
+    ],
+    [
+     "entire agreement amendment",
+     74
+    ],
+    [
+     "entire agreement and modification",
+     48
+    ],
+    [
+     "integration and entire agreement",
+     38
+    ],
+    [
+     "integration of term",
+     36
+    ],
+    [
+     "entire agreement amendment and waiver",
+     33
+    ],
+    [
+     "entire agreement etc",
+     33
+    ],
+    [
+     "entire agreement governing law",
+     31
+    ],
+    [
+     "entirety etc",
+     28
+    ],
+    [
+     "integration clause",
+     22
+    ],
+    [
+     "entire agreement and effectiveness",
+     21
+    ],
+    [
+     "entirety and amendment",
+     19
+    ],
+    [
+     "merger and integration superseding effect",
+     15
+    ],
+    [
+     "entire agreement of the party",
+     14
+    ],
+    [
+     "merger clause",
+     13
+    ],
+    [
+     "integration and non exclusivity",
+     13
+    ],
+    [
+     "amendment in writing integration",
+     12
+    ],
+    [
+     "governing law entire agreement etc",
+     11
+    ]
+   ],
+   "distinct_labels_consumed": 193,
+   "denominator_sensitivity": {
+    "K=1": {
+     "n": 72605,
+     "prevalence": 0.3581
+    },
+    "K=5": {
+     "n": 58310,
+     "prevalence": 0.4387
+    },
+    "K=8": {
+     "n": 51633,
+     "prevalence": 0.4799
+    }
+   },
+   "cuad_calibration": null
+  },
+  "ledgar-notices": {
+   "labels_consumed": [
+    [
+     "notice",
+     16020
+    ],
+    [
+     "notice etc",
+     508
+    ],
+    [
+     "address for notice",
+     223
+    ],
+    [
+     "notice generally",
+     158
+    ],
+    [
+     "notice and communication",
+     17
+    ],
+    [
+     "manner of notice",
+     10
+    ],
+    [
+     "giving of notice",
+     1
+    ]
+   ],
+   "distinct_labels_consumed": 7,
+   "denominator_sensitivity": {
+    "K=1": {
+     "n": 72605,
+     "prevalence": 0.2397
+    },
+    "K=5": {
+     "n": 58310,
+     "prevalence": 0.2955
+    },
+    "K=8": {
+     "n": 51633,
+     "prevalence": 0.3261
+    }
+   },
+   "cuad_calibration": null
+  },
+  "ledgar-amendment": {
+   "labels_consumed": [
+    [
+     "amendment",
+     14158
+    ],
+    [
+     "amendment and waiver",
+     2701
+    ],
+    [
+     "modification",
+     2465
+    ],
+    [
+     "waiver and amendment",
+     1792
+    ],
+    [
+     "modification and waiver",
+     801
+    ],
+    [
+     "amendment and modification",
+     456
+    ],
+    [
+     "amendment etc",
+     320
+    ],
+    [
+     "amendment in writing",
+     253
+    ],
+    [
+     "no oral modification",
+     243
+    ],
+    [
+     "amendment or waiver",
+     154
+    ],
+    [
+     "amendment or modification",
+     146
+    ],
+    [
+     "modification and amendment",
+     140
+    ],
+    [
+     "waiver and modification",
+     75
+    ],
+    [
+     "entire agreement amendment",
+     74
+    ],
+    [
+     "amendment waiver",
+     71
+    ],
+    [
+     "modification or amendment",
+     62
+    ],
+    [
+     "change and modification",
+     4
+    ]
+   ],
+   "distinct_labels_consumed": 17,
+   "denominator_sensitivity": {
+    "K=1": {
+     "n": 72605,
+     "prevalence": 0.3249
+    },
+    "K=5": {
+     "n": 58310,
+     "prevalence": 0.4
+    },
+    "K=8": {
+     "n": 51633,
+     "prevalence": 0.4413
+    }
+   },
+   "cuad_calibration": null
+  },
+  "ledgar-waiver": {
+   "labels_consumed": [
+    [
+     "waiver",
+     10719
+    ],
+    [
+     "no waiver",
+     4462
+    ],
+    [
+     "amendment and waiver",
+     2701
+    ],
+    [
+     "waiver and amendment",
+     1792
+    ],
+    [
+     "modification and waiver",
+     801
+    ],
+    [
+     "waiver of breach",
+     534
+    ],
+    [
+     "non waiver",
+     250
+    ],
+    [
+     "no implied waiver",
+     157
+    ],
+    [
+     "amendment or waiver",
+     154
+    ],
+    [
+     "waiver of default",
+     124
+    ],
+    [
+     "nonwaiver",
+     102
+    ],
+    [
+     "waiver and modification",
+     75
+    ],
+    [
+     "non waiver of right",
+     41
+    ],
+    [
+     "no waiver cumulative remedy",
+     17
+    ],
+    [
+     "delay not waiver",
+     10
+    ],
+    [
+     "no waiver by conduct",
+     1
+    ]
+   ],
+   "distinct_labels_consumed": 16,
+   "denominator_sensitivity": {
+    "K=1": {
+     "n": 72605,
+     "prevalence": 0.2869
+    },
+    "K=5": {
+     "n": 58310,
+     "prevalence": 0.3541
+    },
+    "K=8": {
+     "n": 51633,
+     "prevalence": 0.3912
+    }
+   },
+   "cuad_calibration": null
+  },
+  "ledgar-assignment-successors": {
+   "labels_consumed": [
+    [
+     "successor and assign",
+     11910
+    ],
+    [
+     "assignment",
+     7170
+    ],
+    [
+     "binding effect",
+     5929
+    ],
+    [
+     "successor",
+     2944
+    ],
+    [
+     "benefit",
+     2003
+    ],
+    [
+     "assignability",
+     1369
+    ],
+    [
+     "successor and assign generally",
+     883
+    ],
+    [
+     "no assignment to certain person",
+     856
+    ],
+    [
+     "no assignment",
+     796
+    ],
+    [
+     "party in interest",
+     524
+    ],
+    [
+     "no assignment to natural person",
+     519
+    ],
+    [
+     "non assignability",
+     239
+    ],
+    [
+     "nonassignability",
+     225
+    ],
+    [
+     "binding nature",
+     198
+    ],
+    [
+     "binding effect of decision",
+     122
+    ],
+    [
+     "no assignment to borrower",
+     93
+    ],
+    [
+     "assign",
+     93
+    ],
+    [
+     "assignment and successor",
+     93
+    ],
+    [
+     "heir successor and assign",
+     91
+    ],
+    [
+     "binding on successor and assign",
+     81
+    ],
+    [
+     "successor and assign bound",
+     80
+    ],
+    [
+     "binding effect and assignment",
+     76
+    ],
+    [
+     "no assignment of benefit",
+     73
+    ],
+    [
+     "successor and assign of the company",
+     70
+    ],
+    [
+     "binding effect etc",
+     65
+    ]
+   ],
+   "distinct_labels_consumed": 330,
+   "denominator_sensitivity": {
+    "K=1": {
+     "n": 72605,
+     "prevalence": 0.4219
+    },
+    "K=5": {
+     "n": 58310,
+     "prevalence": 0.519
+    },
+    "K=8": {
+     "n": 51633,
+     "prevalence": 0.5671
+    }
+   },
+   "cuad_calibration": {
+    "cuad_category": "Anti-Assignment",
+    "overlap_documents": 29,
+    "gold_present": 21,
+    "declared_of_gold_present": 14,
+    "false_negative": 7,
+    "declared_but_gold_absent": 1,
+    "neither": 7,
+    "false_negative_share": 0.3333
+   }
+  },
+  "ledgar-jury-trial-waiver": {
+   "labels_consumed": [
+    [
+     "waiver of jury trial",
+     8008
+    ],
+    [
+     "waiver of trial by jury",
+     538
+    ],
+    [
+     "jury trial waiver",
+     431
+    ],
+    [
+     "jury trial",
+     423
+    ],
+    [
+     "waiver of right to trial by jury",
+     254
+    ],
+    [
+     "jury waiver",
+     226
+    ],
+    [
+     "trial by jury",
+     118
+    ],
+    [
+     "waiver of right to jury trial",
+     106
+    ],
+    [
+     "waiver of jury trial etc",
+     98
+    ],
+    [
+     "mutual waiver of jury trial",
+     83
+    ],
+    [
+     "waiver of jury",
+     37
+    ],
+    [
+     "venue and waiver of jury trial",
+     18
+    ],
+    [
+     "trial by jury waiver",
+     18
+    ],
+    [
+     "non jury trial",
+     11
+    ],
+    [
+     "no jury trial",
+     11
+    ],
+    [
+     "waiver of jury trial punitive damage etc",
+     9
+    ],
+    [
+     "waiver of jury trail",
+     9
+    ],
+    [
+     "jurisdiction waiver of jury trial waiver of damage",
+     9
+    ],
+    [
+     "waiver of the right to trial by jury",
+     8
+    ],
+    [
+     "law jurisdiction and venue jury trial waiver",
+     6
+    ],
+    [
+     "wavier of jury trial",
+     6
+    ],
+    [
+     "waiver of jury trial and judicial reference",
+     6
+    ],
+    [
+     "governing law forum selection jury waiver",
+     6
+    ],
+    [
+     "governing law and waiver of jury trial",
+     6
+    ],
+    [
+     "right to jury trial",
+     6
+    ]
+   ],
+   "distinct_labels_consumed": 125,
+   "denominator_sensitivity": {
+    "K=1": {
+     "n": 72605,
+     "prevalence": 0.1509
+    },
+    "K=5": {
+     "n": 58310,
+     "prevalence": 0.184
+    },
+    "K=8": {
+     "n": 51633,
+     "prevalence": 0.2024
+    }
+   },
+   "cuad_calibration": null
+  },
+  "ledgar-jurisdiction-venue": {
+   "labels_consumed": [
+    [
+     "jurisdiction",
+     3280
+    ],
+    [
+     "submission to jurisdiction",
+     2182
+    ],
+    [
+     "venue",
+     1845
+    ],
+    [
+     "consent to jurisdiction",
+     1704
+    ],
+    [
+     "waiver of venue",
+     1013
+    ],
+    [
+     "governing law and venue",
+     649
+    ],
+    [
+     "jurisdiction and venue",
+     344
+    ],
+    [
+     "governing law and jurisdiction",
+     279
+    ],
+    [
+     "applicable law and consent to jurisdiction",
+     230
+    ],
+    [
+     "jurisdiction of organization",
+     189
+    ],
+    [
+     "consent to jurisdiction and venue",
+     170
+    ],
+    [
+     "choice of law and venue",
+     170
+    ],
+    [
+     "choice of forum",
+     156
+    ],
+    [
+     "exclusive jurisdiction",
+     121
+    ],
+    [
+     "choice of venue",
+     110
+    ],
+    [
+     "governing law and consent to jurisdiction",
+     103
+    ],
+    [
+     "governing law jurisdiction and venue",
+     89
+    ],
+    [
+     "forum selection",
+     84
+    ],
+    [
+     "jurisdiction etc",
+     66
+    ],
+    [
+     "consent to personal jurisdiction",
+     59
+    ],
+    [
+     "consent to jurisdiction and service of process",
+     51
+    ],
+    [
+     "venue and jurisdiction",
+     46
+    ],
+    [
+     "forum selection and consent to jurisdiction",
+     43
+    ],
+    [
+     "applicable law and venue",
+     43
+    ],
+    [
+     "consent to venue",
+     40
+    ]
+   ],
+   "distinct_labels_consumed": 389,
+   "denominator_sensitivity": {
+    "K=1": {
+     "n": 72605,
+     "prevalence": 0.183
+    },
+    "K=5": {
+     "n": 58310,
+     "prevalence": 0.2249
+    },
+    "K=8": {
+     "n": 51633,
+     "prevalence": 0.2469
+    }
+   },
+   "cuad_calibration": null
+  },
+  "ledgar-arbitration": {
+   "labels_consumed": [
+    [
+     "arbitration",
+     2308
+    ],
+    [
+     "arbitration of dispute",
+     223
+    ],
+    [
+     "agreement to arbitrate",
+     87
+    ],
+    [
+     "arbitration procedure",
+     85
+    ],
+    [
+     "arbitration of claim",
+     85
+    ],
+    [
+     "binding arbitration",
+     74
+    ],
+    [
+     "cost of arbitration",
+     54
+    ],
+    [
+     "arbitration agreement",
+     34
+    ],
+    [
+     "mandatory arbitration",
+     32
+    ],
+    [
+     "initiation of arbitration",
+     31
+    ],
+    [
+     "governing law legal proceeding and arbitration",
+     28
+    ],
+    [
+     "payment of arbitration cost and fee",
+     26
+    ],
+    [
+     "location of arbitration",
+     21
+    ],
+    [
+     "mediation and arbitration",
+     18
+    ],
+    [
+     "site of arbitration",
+     17
+    ],
+    [
+     "dispute subject to arbitration",
+     16
+    ],
+    [
+     "arbitration absence of litigation",
+     12
+    ],
+    [
+     "rule of arbitration",
+     12
+    ],
+    [
+     "governing law and arbitration",
+     11
+    ],
+    [
+     "place of arbitration",
+     11
+    ],
+    [
+     "arbitration award",
+     10
+    ],
+    [
+     "arbitration rule",
+     10
+    ],
+    [
+     "arbitration and governing law",
+     9
+    ],
+    [
+     "interstate commerce and the federal arbitration act",
+     8
+    ],
+    [
+     "rule applicable to arbitration",
+     8
+    ]
+   ],
+   "distinct_labels_consumed": 203,
+   "denominator_sensitivity": {
+    "K=1": {
+     "n": 72605,
+     "prevalence": 0.0453
+    },
+    "K=5": {
+     "n": 58310,
+     "prevalence": 0.0556
+    },
+    "K=8": {
+     "n": 51633,
+     "prevalence": 0.0615
+    }
+   },
+   "cuad_calibration": null
+  },
+  "ledgar-further-assurances": {
+   "labels_consumed": [
+    [
+     "further assurance",
+     7610
+    ],
+    [
+     "further action",
+     476
+    ],
+    [
+     "additional document",
+     359
+    ],
+    [
+     "further assurance and corrective instrument",
+     37
+    ],
+    [
+     "additional document and expense",
+     25
+    ],
+    [
+     "additional document and act",
+     13
+    ],
+    [
+     "execution of additional document",
+     8
+    ],
+    [
+     "further action evidencing purchase",
+     8
+    ],
+    [
+     "further assurance and cooperation",
+     8
+    ],
+    [
+     "further action evidencing purchase and reinvestment",
+     7
+    ],
+    [
+     "further assurance and additional act",
+     7
+    ],
+    [
+     "further assurance and information",
+     7
+    ],
+    [
+     "no further action",
+     7
+    ],
+    [
+     "covenant of further assurance",
+     6
+    ],
+    [
+     "additional document and future action",
+     5
+    ],
+    [
+     "further assurance and post closing condition",
+     5
+    ],
+    [
+     "further assurance and transaction approval",
+     4
+    ],
+    [
+     "other further assurance",
+     4
+    ],
+    [
+     "further assurance etc",
+     4
+    ],
+    [
+     "further assurance and correction",
+     4
+    ],
+    [
+     "ownership interest further assurance etc",
+     3
+    ],
+    [
+     "instrument of further assurance",
+     3
+    ],
+    [
+     "tax representation and further assurance",
+     3
+    ],
+    [
+     "additional document and action",
+     3
+    ],
+    [
+     "further assurance and post closing matter",
+     3
+    ]
+   ],
+   "distinct_labels_consumed": 102,
+   "denominator_sensitivity": {
+    "K=1": {
+     "n": 72605,
+     "prevalence": 0.1208
+    },
+    "K=5": {
+     "n": 58310,
+     "prevalence": 0.1492
+    },
+    "K=8": {
+     "n": 51633,
+     "prevalence": 0.1642
+    }
+   },
+   "cuad_calibration": null
+  },
+  "ledgar-expenses": {
+   "labels_consumed": [
+    [
+     "expense",
+     6312
+    ],
+    [
+     "fee and expense",
+     2410
+    ],
+    [
+     "cost and expense",
+     1983
+    ],
+    [
+     "cost",
+     566
+    ],
+    [
+     "payment of expense",
+     531
+    ],
+    [
+     "legal fee",
+     489
+    ],
+    [
+     "transaction expense",
+     40
+    ],
+    [
+     "expense and fee",
+     21
+    ],
+    [
+     "cost expense",
+     13
+    ],
+    [
+     "expense etc",
+     7
+    ],
+    [
+     "fee expense",
+     4
+    ],
+    [
+     "expense of the party",
+     2
+    ]
+   ],
+   "distinct_labels_consumed": 12,
+   "denominator_sensitivity": {
+    "K=1": {
+     "n": 72605,
+     "prevalence": 0.1736
+    },
+    "K=5": {
+     "n": 58310,
+     "prevalence": 0.2119
+    },
+    "K=8": {
+     "n": 51633,
+     "prevalence": 0.2266
+    }
+   },
+   "cuad_calibration": null
+  },
+  "ledgar-attorneys-fees": {
+   "labels_consumed": [
+    [
+     "attorney fee",
+     1963
+    ],
+    [
+     "attorney fee and cost",
+     148
+    ],
+    [
+     "legal fee and expense",
+     103
+    ],
+    [
+     "attorney fee and cost of collection",
+     66
+    ],
+    [
+     "cost and attorney fee",
+     41
+    ],
+    [
+     "attorney fee and expense",
+     33
+    ],
+    [
+     "cost expense and attorney fee",
+     27
+    ],
+    [
+     "injunctive relief and attorney fee",
+     22
+    ],
+    [
+     "attorney fee and other cost",
+     18
+    ],
+    [
+     "attorney fee and other fee and expense",
+     10
+    ],
+    [
+     "expense and attorney fee",
+     9
+    ],
+    [
+     "attorney fee cost and expense",
+     9
+    ],
+    [
+     "recovery of attorney fee",
+     9
+    ],
+    [
+     "reimbursement of attorney fee",
+     8
+    ],
+    [
+     "agreement to pay attorney fee and expense",
+     7
+    ],
+    [
+     "payment of legal fee and expense",
+     6
+    ],
+    [
+     "attorney fee cost and expense of collection",
+     5
+    ],
+    [
+     "attorney fee and related expense",
+     5
+    ],
+    [
+     "attorney fee and cost for breach",
+     5
+    ],
+    [
+     "attorney fee cost",
+     4
+    ],
+    [
+     "no recovery of attorney fee and cost",
+     4
+    ],
+    [
+     "scope of reimbursable attorney fee",
+     4
+    ],
+    [
+     "exception to attorney fee obligation",
+     4
+    ],
+    [
+     "obligation to pay attorney fee and cost",
+     4
+    ],
+    [
+     "default interest and attorney fee",
+     4
+    ]
+   ],
+   "distinct_labels_consumed": 93,
+   "denominator_sensitivity": {
+    "K=1": {
+     "n": 72605,
+     "prevalence": 0.0364
+    },
+    "K=5": {
+     "n": 58310,
+     "prevalence": 0.0447
+    },
+    "K=8": {
+     "n": 51633,
+     "prevalence": 0.0499
+    }
+   },
+   "cuad_calibration": null
+  },
+  "ledgar-survival": {
+   "labels_consumed": [
+    [
+     "survival",
+     9751
+    ],
+    [
+     "survival of representation and warranty",
+     1111
+    ],
+    [
+     "survival of obligation",
+     401
+    ],
+    [
+     "survival of agreement",
+     368
+    ],
+    [
+     "survival of provision",
+     300
+    ],
+    [
+     "survival of representation",
+     296
+    ],
+    [
+     "survival of covenant",
+     183
+    ],
+    [
+     "survival of certain provision",
+     123
+    ],
+    [
+     "representation and agreement to survive delivery",
+     120
+    ],
+    [
+     "survival of indemnity",
+     119
+    ],
+    [
+     "survival of term",
+     104
+    ],
+    [
+     "survival of representation warranty and agreement",
+     80
+    ],
+    [
+     "survival of warranty",
+     63
+    ],
+    [
+     "survival of representation warranty and covenant",
+     49
+    ],
+    [
+     "non survival of representation and warranty",
+     46
+    ],
+    [
+     "no survival",
+     38
+    ],
+    [
+     "survival of right",
+     37
+    ],
+    [
+     "survival of termination",
+     35
+    ],
+    [
+     "representation and indemnity to survive",
+     32
+    ],
+    [
+     "survival of certain obligation",
+     29
+    ],
+    [
+     "survival of indemnification",
+     29
+    ],
+    [
+     "survival of representation and warranty etc",
+     27
+    ],
+    [
+     "guarantor s obligation survive foreclosure",
+     26
+    ],
+    [
+     "survival of restrictive covenant",
+     22
+    ],
+    [
+     "survival and assignment by the company",
+     20
+    ]
+   ],
+   "distinct_labels_consumed": 361,
+   "denominator_sensitivity": {
+    "K=1": {
+     "n": 72605,
+     "prevalence": 0.185
+    },
+    "K=5": {
+     "n": 58310,
+     "prevalence": 0.2288
+    },
+    "K=8": {
+     "n": 51633,
+     "prevalence": 0.2557
+    }
+   },
+   "cuad_calibration": null
+  },
+  "ledgar-headings": {
+   "labels_consumed": [
+    [
+     "heading",
+     14306
+    ],
+    [
+     "caption",
+     2106
+    ],
+    [
+     "descriptive heading",
+     389
+    ],
+    [
+     "title and heading",
+     338
+    ],
+    [
+     "heading and caption",
+     240
+    ],
+    [
+     "table of content and heading",
+     204
+    ],
+    [
+     "effect of heading",
+     193
+    ],
+    [
+     "title and caption",
+     126
+    ],
+    [
+     "caption and heading",
+     103
+    ],
+    [
+     "heading descriptive",
+     103
+    ],
+    [
+     "paragraph heading",
+     86
+    ],
+    [
+     "heading and construction",
+     61
+    ],
+    [
+     "heading etc",
+     61
+    ],
+    [
+     "heading and reference",
+     58
+    ],
+    [
+     "caption and cross reference",
+     52
+    ],
+    [
+     "plan heading",
+     47
+    ],
+    [
+     "construction heading",
+     43
+    ],
+    [
+     "heading and cross reference",
+     37
+    ],
+    [
+     "caption cross reference and exhibit",
+     35
+    ],
+    [
+     "heading and interpretation",
+     30
+    ],
+    [
+     "caption heading",
+     29
+    ],
+    [
+     "title and heading reference to section of the code or exchange act",
+     27
+    ],
+    [
+     "heading schedule and exhibit",
+     27
+    ],
+    [
+     "heading and section",
+     25
+    ],
+    [
+     "effect of heading and table of content",
+     23
+    ]
+   ],
+   "distinct_labels_consumed": 196,
+   "denominator_sensitivity": {
+    "K=1": {
+     "n": 72605,
+     "prevalence": 0.2773
+    },
+    "K=5": {
+     "n": 58310,
+     "prevalence": 0.3406
+    },
+    "K=8": {
+     "n": 51633,
+     "prevalence": 0.3704
+    }
+   },
+   "cuad_calibration": null
+  },
+  "ledgar-specific-performance": {
+   "labels_consumed": [
+    [
+     "specific performance",
+     2251
+    ],
+    [
+     "injunctive relief",
+     1230
+    ],
+    [
+     "equitable relief",
+     449
+    ],
+    [
+     "equitable remedy",
+     270
+    ],
+    [
+     "specific enforcement",
+     179
+    ],
+    [
+     "remedy other obligation breache and injunctive relief",
+     98
+    ],
+    [
+     "specific performance of certain covenant",
+     56
+    ],
+    [
+     "specific performance etc",
+     40
+    ],
+    [
+     "legal and equitable remedy",
+     38
+    ],
+    [
+     "injunctive relief with respect to covenant",
+     28
+    ],
+    [
+     "remedy and injunctive relief",
+     28
+    ],
+    [
+     "availability of injunctive relief",
+     23
+    ],
+    [
+     "injunctive relief and attorney fee",
+     22
+    ],
+    [
+     "right to specific performance and injunctive relief",
+     19
+    ],
+    [
+     "specific enforcement consent to jurisdiction",
+     16
+    ],
+    [
+     "injunction and specific performance",
+     14
+    ],
+    [
+     "equitable relief and other remedy",
+     12
+    ],
+    [
+     "injunctive relief and additional remedy",
+     11
+    ],
+    [
+     "no injunctive relief",
+     11
+    ],
+    [
+     "injunctive relief and additional remedy for breach",
+     9
+    ],
+    [
+     "specific performance and severability",
+     8
+    ],
+    [
+     "company s right to injunctive relief",
+     7
+    ],
+    [
+     "equitable relief available",
+     7
+    ],
+    [
+     "injunctive relief damage etc",
+     7
+    ],
+    [
+     "equitable relief remedy",
+     7
+    ]
+   ],
+   "distinct_labels_consumed": 114,
+   "denominator_sensitivity": {
+    "K=1": {
+     "n": 72605,
+     "prevalence": 0.0686
+    },
+    "K=5": {
+     "n": 58310,
+     "prevalence": 0.0846
+    },
+    "K=8": {
+     "n": 51633,
+     "prevalence": 0.0945
+    }
+   },
+   "cuad_calibration": null
+  },
+  "ledgar-cumulative-remedies": {
+   "labels_consumed": [
+    [
+     "cumulative remedy",
+     1938
+    ],
+    [
+     "remedy cumulative",
+     1165
+    ],
+    [
+     "cumulative right",
+     265
+    ],
+    [
+     "right cumulative",
+     228
+    ],
+    [
+     "right and remedy cumulative",
+     101
+    ],
+    [
+     "remedy not exclusive",
+     52
+    ],
+    [
+     "investor s right and remedy cumulative",
+     45
+    ],
+    [
+     "right and remedy not exclusive",
+     43
+    ],
+    [
+     "cumulative right and remedy",
+     39
+    ],
+    [
+     "cumulative right etc",
+     26
+    ],
+    [
+     "remedy cumulative concurrent and nonexclusive",
+     26
+    ],
+    [
+     "no waiver and cumulative remedy",
+     17
+    ],
+    [
+     "no waiver cumulative remedy",
+     17
+    ],
+    [
+     "no deemed waiver remedy cumulative",
+     15
+    ],
+    [
+     "remedy cumulative no waiver",
+     12
+    ],
+    [
+     "buyer s right and remedy cumulative",
+     9
+    ],
+    [
+     "remedy cumulative etc",
+     8
+    ],
+    [
+     "remedy cumulative and continuing",
+     7
+    ],
+    [
+     "remedy cumulative and concurrent",
+     7
+    ],
+    [
+     "no waiver remedy cumulative",
+     6
+    ],
+    [
+     "no waiver by course of conduct cumulative remedy",
+     6
+    ],
+    [
+     "cumulative remedy enforcement",
+     6
+    ],
+    [
+     "right cumulative no waiver",
+     4
+    ],
+    [
+     "amendment in writing no waiver cumulative remedy",
+     4
+    ],
+    [
+     "cumulative right no waiver",
+     4
+    ]
+   ],
+   "distinct_labels_consumed": 47,
+   "denominator_sensitivity": {
+    "K=1": {
+     "n": 72605,
+     "prevalence": 0.0543
+    },
+    "K=5": {
+     "n": 58310,
+     "prevalence": 0.0675
+    },
+    "K=8": {
+     "n": 51633,
+     "prevalence": 0.0759
+    }
+   },
+   "cuad_calibration": null
+  },
+  "ledgar-third-party-beneficiaries": {
+   "labels_consumed": [
+    [
+     "no third party beneficiary",
+     4151
+    ],
+    [
+     "third party beneficiary",
+     2977
+    ],
+    [
+     "no third party right",
+     174
+    ],
+    [
+     "third party right",
+     106
+    ],
+    [
+     "no third party beneficiary or other right",
+     42
+    ],
+    [
+     "no third party beneficiary right",
+     23
+    ],
+    [
+     "assignment successor and no third party right",
+     23
+    ],
+    [
+     "third party beneficiary right",
+     9
+    ],
+    [
+     "entire agreement no third party beneficiary",
+     8
+    ],
+    [
+     "binding effect third party beneficiary",
+     7
+    ],
+    [
+     "binding nature no third party beneficiary",
+     7
+    ],
+    [
+     "other creditor etc not third party beneficiary",
+     6
+    ],
+    [
+     "intended third party beneficiary",
+     6
+    ],
+    [
+     "no other third party beneficiary",
+     6
+    ],
+    [
+     "equitable relief and intended third party beneficiary",
+     5
+    ],
+    [
+     "absence of third party beneficiary right",
+     4
+    ],
+    [
+     "successor and assign no third party beneficiary",
+     4
+    ],
+    [
+     "no third party right created hereby",
+     4
+    ],
+    [
+     "infringement of third party right",
+     4
+    ],
+    [
+     "limited third party beneficiary",
+     3
+    ],
+    [
+     "covered person as third party beneficiary",
+     3
+    ],
+    [
+     "no third party beneficiary assignment",
+     2
+    ],
+    [
+     "assignment third party beneficiary",
+     2
+    ],
+    [
+     "no violation of third party right",
+     2
+    ],
+    [
+     "no third party beneficiary etc",
+     2
+    ]
+   ],
+   "distinct_labels_consumed": 63,
+   "denominator_sensitivity": {
+    "K=1": {
+     "n": 72605,
+     "prevalence": 0.1055
+    },
+    "K=5": {
+     "n": 58310,
+     "prevalence": 0.1309
+    },
+    "K=8": {
+     "n": 51633,
+     "prevalence": 0.1462
+    }
+   },
+   "cuad_calibration": null
+  },
+  "ledgar-confidentiality": {
+   "labels_consumed": [
+    [
+     "confidentiality",
+     4119
+    ],
+    [
+     "confidential information",
+     1290
+    ],
+    [
+     "certain transaction and confidentiality",
+     672
+    ],
+    [
+     "non disclosure",
+     306
+    ],
+    [
+     "return of confidential information",
+     238
+    ],
+    [
+     "confidentiality of agreement",
+     128
+    ],
+    [
+     "nondisclosure",
+     121
+    ],
+    [
+     "use of confidential information",
+     108
+    ],
+    [
+     "non disclosure of confidential information",
+     99
+    ],
+    [
+     "trade secret and confidential information",
+     78
+    ],
+    [
+     "confidentiality of this agreement",
+     78
+    ],
+    [
+     "protection of confidential information",
+     78
+    ],
+    [
+     "disclosure of confidential information",
+     63
+    ],
+    [
+     "confidential information and invention assignment agreement",
+     62
+    ],
+    [
+     "confidential and proprietary information",
+     53
+    ],
+    [
+     "nondisclosure of confidential information",
+     51
+    ],
+    [
+     "information confidential",
+     48
+    ],
+    [
+     "confidentiality obligation",
+     48
+    ],
+    [
+     "confidential",
+     43
+    ],
+    [
+     "confidentiality of information",
+     41
+    ],
+    [
+     "short sale and confidentiality",
+     38
+    ],
+    [
+     "confidential term",
+     35
+    ],
+    [
+     "confidential information and trade secret",
+     33
+    ],
+    [
+     "non disclosure and non use of confidential information",
+     31
+    ],
+    [
+     "duty of confidentiality",
+     29
+    ]
+   ],
+   "distinct_labels_consumed": 818,
+   "denominator_sensitivity": {
+    "K=1": {
+     "n": 72605,
+     "prevalence": 0.1299
+    },
+    "K=5": {
+     "n": 58310,
+     "prevalence": 0.1584
+    },
+    "K=8": {
+     "n": 51633,
+     "prevalence": 0.1738
+    }
+   },
+   "cuad_calibration": null
+  },
+  "ledgar-indemnification": {
+   "labels_consumed": [
+    [
+     "indemnification",
+     4917
+    ],
+    [
+     "indemnity",
+     1519
+    ],
+    [
+     "indemnification by the borrower",
+     749
+    ],
+    [
+     "indemnification by the lender",
+     725
+    ],
+    [
+     "indemnification of purchaser",
+     521
+    ],
+    [
+     "indemnification by the company",
+     475
+    ],
+    [
+     "conduct of indemnification proceeding",
+     457
+    ],
+    [
+     "indemnification by the loan party",
+     368
+    ],
+    [
+     "indemnification for expense of a witness",
+     323
+    ],
+    [
+     "partial indemnification",
+     287
+    ],
+    [
+     "indemnification for expense of a party who is wholly or partly successful",
+     257
+    ],
+    [
+     "indemnification procedure",
+     242
+    ],
+    [
+     "indemnity in third party proceeding",
+     206
+    ],
+    [
+     "indemnification by holder",
+     189
+    ],
+    [
+     "indemnification by asset representation reviewer",
+     182
+    ],
+    [
+     "indemnity in proceeding by or in the right of the company",
+     167
+    ],
+    [
+     "survival of indemnity",
+     119
+    ],
+    [
+     "indemnification by borrower",
+     110
+    ],
+    [
+     "indemnification by seller",
+     92
+    ],
+    [
+     "indemnification by the credit party",
+     88
+    ],
+    [
+     "other indemnification",
+     82
+    ],
+    [
+     "indemnification by company",
+     81
+    ],
+    [
+     "indemnification by buyer",
+     80
+    ],
+    [
+     "indemnification by the investor",
+     79
+    ],
+    [
+     "indemnification and insurance",
+     78
+    ]
+   ],
+   "distinct_labels_consumed": 2014,
+   "denominator_sensitivity": {
+    "K=1": {
+     "n": 72605,
+     "prevalence": 0.1817
+    },
+    "K=5": {
+     "n": 58310,
+     "prevalence": 0.2232
+    },
+    "K=8": {
+     "n": 51633,
+     "prevalence": 0.2489
+    }
+   },
+   "cuad_calibration": null
+  },
+  "ledgar-limitation-of-liability": {
+   "labels_consumed": [
+    [
+     "limitation of liability",
+     1773
+    ],
+    [
+     "waiver of consequential damage etc",
+     900
+    ],
+    [
+     "limitation on liability",
+     545
+    ],
+    [
+     "limitation of liability of owner trustee",
+     271
+    ],
+    [
+     "exculpation",
+     258
+    ],
+    [
+     "consequential damage",
+     99
+    ],
+    [
+     "limitation on liability of seller and other",
+     96
+    ],
+    [
+     "limited liability",
+     92
+    ],
+    [
+     "limitation on damage",
+     69
+    ],
+    [
+     "no consequential damage",
+     56
+    ],
+    [
+     "waiver of consequential damage",
+     53
+    ],
+    [
+     "limit of liability",
+     49
+    ],
+    [
+     "limitation on liability of servicer and other",
+     48
+    ],
+    [
+     "exculpation of liability",
+     42
+    ],
+    [
+     "limitation of damage",
+     39
+    ],
+    [
+     "limitation of liability of owner trustee and indenture trustee",
+     38
+    ],
+    [
+     "landlord exculpation",
+     29
+    ],
+    [
+     "exculpation among purchaser",
+     29
+    ],
+    [
+     "exculpation of lender",
+     26
+    ],
+    [
+     "general limitation of liability",
+     22
+    ],
+    [
+     "right exculpation etc",
+     19
+    ],
+    [
+     "limitation of remedy",
+     16
+    ],
+    [
+     "disclaimer of consequential damage",
+     14
+    ],
+    [
+     "limit of liability and blanket policy",
+     14
+    ],
+    [
+     "no limitation on liability",
+     13
+    ]
+   ],
+   "distinct_labels_consumed": 249,
+   "denominator_sensitivity": {
+    "K=1": {
+     "n": 72605,
+     "prevalence": 0.0619
+    },
+    "K=5": {
+     "n": 58310,
+     "prevalence": 0.0765
+    },
+    "K=8": {
+     "n": 51633,
+     "prevalence": 0.0857
+    }
+   },
+   "cuad_calibration": {
+    "cuad_category": "Cap On Liability",
+    "overlap_documents": 29,
+    "gold_present": 17,
+    "declared_of_gold_present": 5,
+    "false_negative": 12,
+    "declared_but_gold_absent": 0,
+    "neither": 12,
+    "false_negative_share": 0.7059
+   }
+  },
+  "ledgar-force-majeure": {
+   "labels_consumed": [
+    [
+     "force majeure",
+     1007
+    ],
+    [
+     "force majeure event",
+     16
+    ],
+    [
+     "effect of force majeure",
+     11
+    ],
+    [
+     "reduction for non force majeure operational difficulty",
+     10
+    ],
+    [
+     "excusable delay",
+     9
+    ],
+    [
+     "labor dispute and act of god",
+     7
+    ],
+    [
+     "notice of force majeure event",
+     6
+    ],
+    [
+     "force majeure notice",
+     5
+    ],
+    [
+     "force majeure defined",
+     4
+    ],
+    [
+     "termination due to force majeure",
+     3
+    ],
+    [
+     "termination for extended force majeure",
+     3
+    ],
+    [
+     "termination for force majeure",
+     3
+    ],
+    [
+     "no force majeure event",
+     3
+    ],
+    [
+     "act of god and labor matter",
+     2
+    ],
+    [
+     "termination in the event of an extended force majeure",
+     2
+    ],
+    [
+     "termination for certain force majeure event",
+     2
+    ],
+    [
+     "obligation to remedy force majeure event",
+     2
+    ],
+    [
+     "limitation on effect of force majeure",
+     2
+    ],
+    [
+     "adjustment for illegality or force majeure event",
+     2
+    ],
+    [
+     "notice of force majeure",
+     2
+    ],
+    [
+     "act of god",
+     2
+    ],
+    [
+     "termination upon force majeure",
+     2
+    ],
+    [
+     "act of god or force majeure",
+     1
+    ],
+    [
+     "termination for force majeure or buyer caused delay",
+     1
+    ],
+    [
+     "mitigation of force majeure and buyer caused delay",
+     1
+    ]
+   ],
+   "distinct_labels_consumed": 47,
+   "denominator_sensitivity": {
+    "K=1": {
+     "n": 72605,
+     "prevalence": 0.0155
+    },
+    "K=5": {
+     "n": 58310,
+     "prevalence": 0.0191
+    },
+    "K=8": {
+     "n": 51633,
+     "prevalence": 0.0214
+    }
+   },
+   "cuad_calibration": null
+  },
+  "ledgar-insurance": {
+   "labels_consumed": [
+    [
+     "insurance",
+     5874
+    ],
+    [
+     "maintenance of insurance",
+     578
+    ],
+    [
+     "liability insurance",
+     263
+    ],
+    [
+     "evidence of insurance",
+     184
+    ],
+    [
+     "d o insurance",
+     142
+    ],
+    [
+     "director and officer liability insurance",
+     85
+    ],
+    [
+     "certificate of insurance",
+     82
+    ],
+    [
+     "insurance coverage",
+     82
+    ],
+    [
+     "insurance policy",
+     81
+    ],
+    [
+     "director and officer insurance",
+     80
+    ],
+    [
+     "commercial general liability insurance",
+     80
+    ],
+    [
+     "indemnification and insurance",
+     78
+    ],
+    [
+     "insurance certificate",
+     66
+    ],
+    [
+     "certificate of insurer insurance coverage",
+     62
+    ],
+    [
+     "property insurance",
+     52
+    ],
+    [
+     "insurance premium",
+     50
+    ],
+    [
+     "compliance with insurance requirement",
+     49
+    ],
+    [
+     "insurance requirement",
+     45
+    ],
+    [
+     "lender s succession to insurance policy",
+     44
+    ],
+    [
+     "borrower acknowledgment of lender s right to change insurance requirement",
+     43
+    ],
+    [
+     "property and liability insurance",
+     42
+    ],
+    [
+     "landlord s insurance",
+     40
+    ],
+    [
+     "maintain insurance",
+     39
+    ],
+    [
+     "terrorism insurance",
+     39
+    ],
+    [
+     "additional insurance obligation",
+     33
+    ]
+   ],
+   "distinct_labels_consumed": 902,
+   "denominator_sensitivity": {
+    "K=1": {
+     "n": 72605,
+     "prevalence": 0.1175
+    },
+    "K=5": {
+     "n": 58310,
+     "prevalence": 0.1454
+    },
+    "K=8": {
+     "n": 51633,
+     "prevalence": 0.1629
+    }
+   },
+   "cuad_calibration": {
+    "cuad_category": "Insurance",
+    "overlap_documents": 29,
+    "gold_present": 10,
+    "declared_of_gold_present": 5,
+    "false_negative": 5,
+    "declared_but_gold_absent": 0,
+    "neither": 19,
+    "false_negative_share": 0.5
+   }
+  },
+  "ledgar-compliance-with-laws": {
+   "labels_consumed": [
+    [
+     "compliance with law",
+     5226
+    ],
+    [
+     "compliance with applicable law",
+     561
+    ],
+    [
+     "compliance with law and agreement",
+     497
+    ],
+    [
+     "compliance with law etc",
+     419
+    ],
+    [
+     "compliance with law and regulation",
+     410
+    ],
+    [
+     "compliance with legal requirement",
+     228
+    ],
+    [
+     "legal compliance",
+     186
+    ],
+    [
+     "compliance with law and material contractual obligation",
+     101
+    ],
+    [
+     "compliance with law and approval",
+     50
+    ],
+    [
+     "compliance with law and material contract",
+     32
+    ],
+    [
+     "compliance with law and contractual obligation",
+     29
+    ],
+    [
+     "compliance with law contract license and permit",
+     29
+    ],
+    [
+     "compliance with law other instrument etc",
+     18
+    ],
+    [
+     "compliance with applicable law and regulation",
+     13
+    ],
+    [
+     "compliance with law and nature of grant acknowledgement",
+     13
+    ],
+    [
+     "compliance with law and preservation of corporate existence",
+     12
+    ],
+    [
+     "compliance with law and obligation",
+     12
+    ],
+    [
+     "compliance with applicable law in the exchange",
+     12
+    ],
+    [
+     "compliance with applicable law and policy",
+     10
+    ],
+    [
+     "compliance with law and other instrument",
+     10
+    ],
+    [
+     "compliance with law and exchange requirement",
+     9
+    ],
+    [
+     "compliance with law and policy",
+     9
+    ],
+    [
+     "co op loan compliance with law",
+     9
+    ],
+    [
+     "compliance with law and order",
+     9
+    ],
+    [
+     "compliance with law c",
+     8
+    ]
+   ],
+   "distinct_labels_consumed": 169,
+   "denominator_sensitivity": {
+    "K=1": {
+     "n": 72605,
+     "prevalence": 0.1016
+    },
+    "K=5": {
+     "n": 58310,
+     "prevalence": 0.1261
+    },
+    "K=8": {
+     "n": 51633,
+     "prevalence": 0.142
+    }
+   },
+   "cuad_calibration": null
+  },
+  "ledgar-publicity": {
+   "labels_consumed": [
+    [
+     "publicity",
+     1940
+    ],
+    [
+     "public announcement",
+     595
+    ],
+    [
+     "press release",
+     270
+    ],
+    [
+     "public disclosure",
+     178
+    ],
+    [
+     "public statement",
+     60
+    ],
+    [
+     "press release and related matter",
+     26
+    ],
+    [
+     "press release and announcement",
+     25
+    ],
+    [
+     "press release and public announcement",
+     25
+    ],
+    [
+     "no publicity",
+     23
+    ],
+    [
+     "public announcement and filing",
+     21
+    ],
+    [
+     "no public announcement",
+     19
+    ],
+    [
+     "no public disclosure",
+     17
+    ],
+    [
+     "disclosure and publicity",
+     16
+    ],
+    [
+     "press release and communication",
+     14
+    ],
+    [
+     "publication and public statement",
+     10
+    ],
+    [
+     "advertising and publicity",
+     10
+    ],
+    [
+     "public disclosure of buyer",
+     9
+    ],
+    [
+     "press release and disclosure",
+     7
+    ],
+    [
+     "public statement or release",
+     7
+    ],
+    [
+     "publicity and confidentiality",
+     6
+    ],
+    [
+     "filing of 8 k and press release",
+     6
+    ],
+    [
+     "press release authorization",
+     6
+    ],
+    [
+     "security law disclosure publicity",
+     6
+    ],
+    [
+     "press release etc",
+     5
+    ],
+    [
+     "publicity and advertising",
+     5
+    ]
+   ],
+   "distinct_labels_consumed": 105,
+   "denominator_sensitivity": {
+    "K=1": {
+     "n": 72605,
+     "prevalence": 0.0474
+    },
+    "K=5": {
+     "n": 58310,
+     "prevalence": 0.0585
+    },
+    "K=8": {
+     "n": 51633,
+     "prevalence": 0.0654
+    }
+   },
+   "cuad_calibration": null
+  },
+  "ledgar-non-compete": {
+   "labels_consumed": [
+    [
+     "non competition",
+     1133
+    ],
+    [
+     "noncompetition",
+     269
+    ],
+    [
+     "non compete",
+     247
+    ],
+    [
+     "covenant not to compete",
+     181
+    ],
+    [
+     "non competition agreement",
+     54
+    ],
+    [
+     "non competition and non solicitation",
+     47
+    ],
+    [
+     "non competition covenant",
+     36
+    ],
+    [
+     "noncompetition and nonsolicitation",
+     30
+    ],
+    [
+     "competitive activity",
+     29
+    ],
+    [
+     "no competition",
+     26
+    ],
+    [
+     "non competition during employment",
+     25
+    ],
+    [
+     "noncompete",
+     21
+    ],
+    [
+     "non competition non solicitation and confidentiality",
+     21
+    ],
+    [
+     "non competition non solicitation and related covenant",
+     19
+    ],
+    [
+     "non compete agreement",
+     18
+    ],
+    [
+     "non solicitation and non competition",
+     16
+    ],
+    [
+     "confidentiality and non competition",
+     16
+    ],
+    [
+     "noncompetition covenant",
+     14
+    ],
+    [
+     "non compete and non disclosure",
+     13
+    ],
+    [
+     "confidentiality non disclosure and non competition agreement",
+     13
+    ],
+    [
+     "non competition restriction",
+     13
+    ],
+    [
+     "non competition period",
+     13
+    ],
+    [
+     "confidentiality non competition and assignment of invention",
+     12
+    ],
+    [
+     "non competition after termination",
+     11
+    ],
+    [
+     "noncompetition agreement",
+     10
+    ]
+   ],
+   "distinct_labels_consumed": 276,
+   "denominator_sensitivity": {
+    "K=1": {
+     "n": 72605,
+     "prevalence": 0.0401
+    },
+    "K=5": {
+     "n": 58310,
+     "prevalence": 0.0485
+    },
+    "K=8": {
+     "n": 51633,
+     "prevalence": 0.0531
+    }
+   },
+   "cuad_calibration": {
+    "cuad_category": "Non-Compete",
+    "overlap_documents": 29,
+    "gold_present": 6,
+    "declared_of_gold_present": 2,
+    "false_negative": 4,
+    "declared_but_gold_absent": 0,
+    "neither": 23,
+    "false_negative_share": 0.6667
+   }
+  },
+  "ledgar-non-solicitation": {
+   "labels_consumed": [
+    [
+     "non solicitation",
+     1315
+    ],
+    [
+     "non solicitation of employee",
+     573
+    ],
+    [
+     "non solicitation of customer",
+     270
+    ],
+    [
+     "nonsolicitation",
+     253
+    ],
+    [
+     "no solicitation",
+     195
+    ],
+    [
+     "non interference",
+     166
+    ],
+    [
+     "non solicit",
+     58
+    ],
+    [
+     "nonsolicitation of employee",
+     56
+    ],
+    [
+     "non solicitation of client",
+     49
+    ],
+    [
+     "no hire",
+     47
+    ],
+    [
+     "non competition and non solicitation",
+     47
+    ],
+    [
+     "no solicitation or hiring of employee",
+     38
+    ],
+    [
+     "nonsolicitation of customer",
+     37
+    ],
+    [
+     "no solicitation of employee",
+     33
+    ],
+    [
+     "non solicitation of business",
+     33
+    ],
+    [
+     "noncompetition and nonsolicitation",
+     30
+    ],
+    [
+     "non solicitation of protected customer",
+     29
+    ],
+    [
+     "non interference with business relationship",
+     25
+    ],
+    [
+     "non solicitation covenant",
+     25
+    ],
+    [
+     "non solicitation of business partner",
+     24
+    ],
+    [
+     "non solicitation of employee and consultant",
+     24
+    ],
+    [
+     "employee non solicitation",
+     22
+    ],
+    [
+     "non competition non solicitation and confidentiality",
+     21
+    ],
+    [
+     "non solicitation or hire",
+     20
+    ],
+    [
+     "non solicitation restriction",
+     20
+    ]
+   ],
+   "distinct_labels_consumed": 388,
+   "denominator_sensitivity": {
+    "K=1": {
+     "n": 72605,
+     "prevalence": 0.0539
+    },
+    "K=5": {
+     "n": 58310,
+     "prevalence": 0.065
+    },
+    "K=8": {
+     "n": 51633,
+     "prevalence": 0.0716
+    }
+   },
+   "cuad_calibration": {
+    "cuad_category": "No-Solicit Of Employees",
+    "overlap_documents": 29,
+    "gold_present": 6,
+    "declared_of_gold_present": 2,
+    "false_negative": 4,
+    "declared_but_gold_absent": 0,
+    "neither": 23,
+    "false_negative_share": 0.6667
+   }
+  },
+  "ledgar-non-disparagement": {
+   "labels_consumed": [
+    [
+     "non disparagement",
+     2071
+    ],
+    [
+     "nondisparagement",
+     457
+    ],
+    [
+     "mutual non disparagement",
+     121
+    ],
+    [
+     "no disparagement",
+     62
+    ],
+    [
+     "mutual nondisparagement",
+     35
+    ],
+    [
+     "cooperation and non disparagement",
+     14
+    ],
+    [
+     "confidentiality and non disparagement",
+     12
+    ],
+    [
+     "non disparagement and no cooperation",
+     11
+    ],
+    [
+     "non disparagement and confidentiality",
+     9
+    ],
+    [
+     "non disparagement by executive",
+     7
+    ],
+    [
+     "no disparagement or harm",
+     7
+    ],
+    [
+     "confidentiality non competition non solicitation and non disparagement",
+     7
+    ],
+    [
+     "confidentiality non solicitation and non disparagement",
+     6
+    ],
+    [
+     "non disparagement and non interference",
+     6
+    ],
+    [
+     "non defamation and non disparagement",
+     5
+    ],
+    [
+     "no disparagement or detrimental comment",
+     5
+    ],
+    [
+     "non disparagement of the company",
+     4
+    ],
+    [
+     "nondisparagement by executive",
+     4
+    ],
+    [
+     "nondisparagement by designated company representative",
+     4
+    ],
+    [
+     "no disparagement or encouragement of claim",
+     4
+    ],
+    [
+     "non disparagement and non publication",
+     4
+    ],
+    [
+     "company non disparagement",
+     3
+    ],
+    [
+     "non solicitation and non disparagement",
+     3
+    ],
+    [
+     "non competition non solicitation and non disparagement",
+     3
+    ],
+    [
+     "non disparagement and cooperation",
+     3
+    ]
+   ],
+   "distinct_labels_consumed": 75,
+   "denominator_sensitivity": {
+    "K=1": {
+     "n": 72605,
+     "prevalence": 0.0422
+    },
+    "K=5": {
+     "n": 58310,
+     "prevalence": 0.0509
+    },
+    "K=8": {
+     "n": 51633,
+     "prevalence": 0.0561
+    }
+   },
+   "cuad_calibration": {
+    "cuad_category": "Non-Disparagement",
+    "overlap_documents": 29,
+    "gold_present": 4,
+    "declared_of_gold_present": 0,
+    "false_negative": 4,
+    "declared_but_gold_absent": 0,
+    "neither": 25,
+    "false_negative_share": 1.0
+   }
+  },
+  "ledgar-change-of-control": {
+   "labels_consumed": [
+    [
+     "change in control",
+     2245
+    ],
+    [
+     "change of control",
+     1456
+    ],
+    [
+     "effect of change in control",
+     134
+    ],
+    [
+     "effect of a change in control",
+     83
+    ],
+    [
+     "change in control payment",
+     69
+    ],
+    [
+     "change in control benefit",
+     67
+    ],
+    [
+     "administration prior to change in control",
+     40
+    ],
+    [
+     "administration upon change in control",
+     38
+    ],
+    [
+     "termination following a change in control",
+     35
+    ],
+    [
+     "effect of change of control",
+     33
+    ],
+    [
+     "termination in connection with a change in control",
+     33
+    ],
+    [
+     "merger or change in control",
+     32
+    ],
+    [
+     "severance benefit upon involuntary termination prior to change in control",
+     30
+    ],
+    [
+     "involuntary termination in connection with a change in control",
+     30
+    ],
+    [
+     "change in control treatment",
+     29
+    ],
+    [
+     "termination of service following a change in control",
+     28
+    ],
+    [
+     "change in control of the company",
+     27
+    ],
+    [
+     "termination following change in control",
+     26
+    ],
+    [
+     "change in control event",
+     24
+    ],
+    [
+     "definition of change in control",
+     23
+    ],
+    [
+     "no effect prior to change in control",
+     22
+    ],
+    [
+     "no change of control",
+     20
+    ],
+    [
+     "prior to a change in control",
+     20
+    ],
+    [
+     "no change in control",
+     20
+    ],
+    [
+     "vesting upon a change in control",
+     19
+    ]
+   ],
+   "distinct_labels_consumed": 911,
+   "denominator_sensitivity": {
+    "K=1": {
+     "n": 72605,
+     "prevalence": 0.0916
+    },
+    "K=5": {
+     "n": 58310,
+     "prevalence": 0.1094
+    },
+    "K=8": {
+     "n": 51633,
+     "prevalence": 0.1193
+    }
+   },
+   "cuad_calibration": {
+    "cuad_category": "Change Of Control",
+    "overlap_documents": 29,
+    "gold_present": 6,
+    "declared_of_gold_present": 0,
+    "false_negative": 6,
+    "declared_but_gold_absent": 1,
+    "neither": 22,
+    "false_negative_share": 1.0
+   }
+  },
+  "ledgar-audit-rights": {
+   "labels_consumed": [
+    [
+     "book and record",
+     1975
+    ],
+    [
+     "record",
+     849
+    ],
+    [
+     "inspection right",
+     752
+    ],
+    [
+     "inspection",
+     613
+    ],
+    [
+     "audit",
+     352
+    ],
+    [
+     "audit right",
+     131
+    ],
+    [
+     "maintenance of and access to record",
+     113
+    ],
+    [
+     "inspection and audit right",
+     88
+    ],
+    [
+     "right to audit",
+     81
+    ],
+    [
+     "right of inspection",
+     70
+    ],
+    [
+     "access to record",
+     69
+    ],
+    [
+     "maintenance of book and record",
+     68
+    ],
+    [
+     "access to book and record",
+     63
+    ],
+    [
+     "location of book and record",
+     63
+    ],
+    [
+     "delivery of book and record",
+     49
+    ],
+    [
+     "inspection of property book and record",
+     35
+    ],
+    [
+     "examination of book and record",
+     18
+    ],
+    [
+     "general right of inspection",
+     16
+    ],
+    [
+     "inspection of book and record",
+     15
+    ],
+    [
+     "audit and inspection",
+     14
+    ],
+    [
+     "keeping book and record",
+     10
+    ],
+    [
+     "inspection of property and book and record",
+     10
+    ],
+    [
+     "book and record internal accounting control",
+     10
+    ],
+    [
+     "keeping of book and record",
+     10
+    ],
+    [
+     "access to record and document",
+     8
+    ]
+   ],
+   "distinct_labels_consumed": 173,
+   "denominator_sensitivity": {
+    "K=1": {
+     "n": 72605,
+     "prevalence": 0.0623
+    },
+    "K=5": {
+     "n": 58310,
+     "prevalence": 0.0773
+    },
+    "K=8": {
+     "n": 51633,
+     "prevalence": 0.0868
+    }
+   },
+   "cuad_calibration": {
+    "cuad_category": "Audit Rights",
+    "overlap_documents": 29,
+    "gold_present": 14,
+    "declared_of_gold_present": 5,
+    "false_negative": 9,
+    "declared_but_gold_absent": 0,
+    "neither": 15,
+    "false_negative_share": 0.6429
+   }
+  },
+  "ledgar-relationship-of-parties": {
+   "labels_consumed": [
+    [
+     "independent contractor",
+     656
+    ],
+    [
+     "no joint venture",
+     332
+    ],
+    [
+     "relationship of party",
+     278
+    ],
+    [
+     "no partnership",
+     252
+    ],
+    [
+     "relationship of the party",
+     224
+    ],
+    [
+     "no agency",
+     103
+    ],
+    [
+     "independent contractor status",
+     89
+    ],
+    [
+     "no partnership or joint venture",
+     75
+    ],
+    [
+     "independent contractor relationship",
+     54
+    ],
+    [
+     "no joint venture or partnership",
+     50
+    ],
+    [
+     "no partnership agency or joint venture",
+     41
+    ],
+    [
+     "non recruitment of employee and independent contractor",
+     15
+    ],
+    [
+     "status as independent contractor",
+     12
+    ],
+    [
+     "relationship between the party",
+     9
+    ],
+    [
+     "no agency relationship",
+     9
+    ],
+    [
+     "no partnership etc",
+     8
+    ],
+    [
+     "no partnership or agency",
+     8
+    ],
+    [
+     "employee and independent contractor nonsolicitation and noninterference",
+     8
+    ],
+    [
+     "non solicitation of employee and independent contractor",
+     7
+    ],
+    [
+     "status as an independent contractor",
+     5
+    ],
+    [
+     "eligible independent contractor",
+     3
+    ],
+    [
+     "employee and independent contractor",
+     3
+    ],
+    [
+     "no agency cross transaction",
+     3
+    ],
+    [
+     "no agency partnership or joint venture",
+     3
+    ],
+    [
+     "employee and independent contractor non acceptance",
+     3
+    ]
+   ],
+   "distinct_labels_consumed": 76,
+   "denominator_sensitivity": {
+    "K=1": {
+     "n": 72605,
+     "prevalence": 0.0317
+    },
+    "K=5": {
+     "n": 58310,
+     "prevalence": 0.0391
+    },
+    "K=8": {
+     "n": 51633,
+     "prevalence": 0.043
+    }
+   },
+   "cuad_calibration": null
+  },
+  "ledgar-setoff": {
+   "labels_consumed": [
+    [
+     "right of setoff",
+     1085
+    ],
+    [
+     "set off",
+     631
+    ],
+    [
+     "setoff",
+     469
+    ],
+    [
+     "right of set off",
+     444
+    ],
+    [
+     "offset",
+     353
+    ],
+    [
+     "no offset",
+     281
+    ],
+    [
+     "right of offset",
+     240
+    ],
+    [
+     "qualified income offset",
+     175
+    ],
+    [
+     "sharing of set off",
+     149
+    ],
+    [
+     "no set off",
+     111
+    ],
+    [
+     "offset counterclaim and defense",
+     86
+    ],
+    [
+     "waiver of statute of limitation offset and counterclaim",
+     74
+    ],
+    [
+     "set off and recoupment",
+     71
+    ],
+    [
+     "no mitigation or offset",
+     56
+    ],
+    [
+     "no setoff",
+     55
+    ],
+    [
+     "sharing of setoff",
+     48
+    ],
+    [
+     "benefit of setoff",
+     45
+    ],
+    [
+     "guaranteed obligation not reduced by offset",
+     38
+    ],
+    [
+     "no collateral or setoff",
+     37
+    ],
+    [
+     "setoff right",
+     32
+    ],
+    [
+     "set off etc",
+     29
+    ],
+    [
+     "set off right",
+     29
+    ],
+    [
+     "no right of set off",
+     29
+    ],
+    [
+     "offset right",
+     29
+    ],
+    [
+     "waiver of setoff",
+     27
+    ]
+   ],
+   "distinct_labels_consumed": 293,
+   "denominator_sensitivity": {
+    "K=1": {
+     "n": 72605,
+     "prevalence": 0.0689
+    },
+    "K=5": {
+     "n": 58310,
+     "prevalence": 0.0849
+    },
+    "K=8": {
+     "n": 51633,
+     "prevalence": 0.0947
+    }
+   },
+   "cuad_calibration": null
+  },
+  "ledgar-time-of-essence": {
+   "labels_consumed": [
+    [
+     "time of the essence",
+     523
+    ],
+    [
+     "time of essence",
+     498
+    ],
+    [
+     "time is of the essence",
+     414
+    ],
+    [
+     "time of the essence business day convention",
+     1
+    ],
+    [
+     "time of the essence in this tenant work letter",
+     1
+    ]
+   ],
+   "distinct_labels_consumed": 5,
+   "denominator_sensitivity": {
+    "K=1": {
+     "n": 72605,
+     "prevalence": 0.0199
+    },
+    "K=5": {
+     "n": 58310,
+     "prevalence": 0.0247
+    },
+    "K=8": {
+     "n": 51633,
+     "prevalence": 0.0276
+    }
+   },
+   "cuad_calibration": null
+  }
+ },
+ "withheld_cuad_twins": {
+  "ledgar-governing-law": "CUAD twin 'Governing Law': only 26 overlapping gold-present documents (need 30) — floor gap not measurable",
+  "ledgar-assignment-successors": "CUAD twin 'Anti-Assignment': only 21 overlapping gold-present documents (need 30) — floor gap not measurable",
+  "ledgar-limitation-of-liability": "CUAD twin 'Cap On Liability': only 17 overlapping gold-present documents (need 30) — floor gap not measurable",
+  "ledgar-insurance": "CUAD twin 'Insurance': only 10 overlapping gold-present documents (need 30) — floor gap not measurable",
+  "ledgar-non-compete": "CUAD twin 'Non-Compete': only 6 overlapping gold-present documents (need 30) — floor gap not measurable",
+  "ledgar-non-solicitation": "CUAD twin 'No-Solicit Of Employees': only 6 overlapping gold-present documents (need 30) — floor gap not measurable",
+  "ledgar-non-disparagement": "CUAD twin 'Non-Disparagement': only 4 overlapping gold-present documents (need 30) — floor gap not measurable",
+  "ledgar-change-of-control": "CUAD twin 'Change Of Control': only 6 overlapping gold-present documents (need 30) — floor gap not measurable",
+  "ledgar-audit-rights": "CUAD twin 'Audit Rights': only 14 overlapping gold-present documents (need 30) — floor gap not measurable"
+ },
+ "cuad_overlap_matches": [
+  {
+   "cuad_title": "ARMSTRONGFLOORING,INC_01_07_2019-EX-10.2-INTELLECTUAL PROPERTY AGREEMENT",
+   "ledgar_source": "2019/QTR1/000119312519003881/d683999dex102.htm",
+   "provision_hits": 29,
+   "coverage": 1.0
+  },
+  {
+   "cuad_title": "Antares Pharma, Inc. - Manufacturing Agreement",
+   "ledgar_source": "2018/QTR2/000079297718000023/ex103q12018.htm",
+   "provision_hits": 37,
+   "coverage": 1.0
+  },
+  {
+   "cuad_title": "ArcGroupInc_20171211_8-K_EX-10.1_10976103_EX-10.1_Sponsorship Agreement",
+   "ledgar_source": "2017/QTR4/000114420417063133/tv481167_ex10-1.htm",
+   "provision_hits": 6,
+   "coverage": 1.0
+  },
+  {
+   "cuad_title": "Array BioPharma Inc. - LICENSE, DEVELOPMENT AND COMMERCIALIZATION AGREEMENT",
+   "ledgar_source": "2017/QTR3/000162828017008555/onolicenseagreementredacted.htm",
+   "provision_hits": 97,
+   "coverage": 1.0
+  },
+  {
+   "cuad_title": "BELLICUMPHARMACEUTICALS,INC_05_07_2019-EX-10.1-Supply Agreement",
+   "ledgar_source": "2019/QTR2/000135840319000058/exhibit101-supplyagreement.htm",
+   "provision_hits": 82,
+   "coverage": 1.0
+  },
+  {
+   "cuad_title": "BravatekSolutionsInc_20170418_8-K_EX-10.1_10205739_EX-10.1_Reseller Agreement",
+   "ledgar_source": "2017/QTR2/000147793217001806/bvtk_ex101.htm",
+   "provision_hits": 10,
+   "coverage": 1.0
+  },
+  {
+   "cuad_title": "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10.2_Promotion Agreement",
+   "ledgar_source": "2018/QTR4/000168507118000010/dovaq32018ex102co-promotio.htm",
+   "provision_hits": 71,
+   "coverage": 0.973
+  },
+  {
+   "cuad_title": "ENERGOUSCORP_03_16_2017-EX-10.24-STRATEGIC ALLIANCE AGREEMENT",
+   "ledgar_source": "2017/QTR1/000114420417015126/v460994_ex10-24.htm",
+   "provision_hits": 46,
+   "coverage": 1.0
+  },
+  {
+   "cuad_title": "EcoScienceSolutionsInc_20171117_8-K_EX-10.1_10956472_EX-10.1_Endorsement Agreement",
+   "ledgar_source": "2017/QTR4/000159406217000276/ex101.htm",
+   "provision_hits": 20,
+   "coverage": 1.0
+  },
+  {
+   "cuad_title": "FIBROGENINC_10_01_2014-EX-10.11-COLLABORATION AGREEMENT",
+   "ledgar_source": "2017/QTR4/000156459017022738/fgen-ex109_208.htm",
+   "provision_hits": 40,
+   "coverage": 1.0
+  },
+  {
+   "cuad_title": "FLOTEKINDUSTRIESINCCN_05_09_2019-EX-10.1-SUPPLY AGREEMENT",
+   "ledgar_source": "2019/QTR2/000092805419000033/exhibit101-supplyagree.htm",
+   "provision_hits": 18,
+   "coverage": 1.0
+  },
+  {
+   "cuad_title": "GIGGLESN_HUGS,INC_06_23_2016-EX-10.2-STRATEGIC ALLIANCE AGREEMENT",
+   "ledgar_source": "2016/QTR2/000149315216011022/ex10-2.htm",
+   "provision_hits": 9,
+   "coverage": 1.0
+  },
+  {
+   "cuad_title": "GWG HOLDINGS, INC. - ORDERLY MARKETING AGREEMENT",
+   "ledgar_source": "2019/QTR1/000121390019000219/f8k122818ex10-3_gwgholdings.htm",
+   "provision_hits": 9,
+   "coverage": 1.0
+  },
+  {
+   "cuad_title": "GridironBionutrientsInc_20171206_8-K_EX-10.1_10972555_EX-10.1_Endorsement Agreement",
+   "ledgar_source": "2017/QTR4/000147793217005966/mycloudz_ex101.htm",
+   "provision_hits": 3,
+   "coverage": 1.0
+  },
+  {
+   "cuad_title": "HERTZGLOBALHOLDINGS,INC_07_07_2016-EX-10.4-INTELLECTUAL PROPERTY AGREEMENT",
+   "ledgar_source": "2016/QTR3/000110465916131559/a16-14596_1ex10d4.htm",
+   "provision_hits": 19,
+   "coverage": 1.0
+  },
+  {
+   "cuad_title": "INGEVITYCORP_05_16_2016-EX-10.5-INTELLECTUAL PROPERTY AGREEMENT",
+   "ledgar_source": "2016/QTR2/000157104916015408/t1601375_ex10-5.htm",
+   "provision_hits": 11,
+   "coverage": 1.0
+  },
+  {
+   "cuad_title": "IOVANCEBIOTHERAPEUTICS,INC_08_03_2017-EX-10.1-STRATEGIC ALLIANCE AGREEMENT",
+   "ledgar_source": "2017/QTR3/000114420417040380/v471203_ex10-1.htm",
+   "provision_hits": 41,
+   "coverage": 1.0
+  },
+  {
+   "cuad_title": "IdeanomicsInc_20160330_10-K_EX-10.26_9512211_EX-10.26_Content License Agreement",
+   "ledgar_source": "2016/QTR1/000106299316008570/exhibit10-26.htm",
+   "provision_hits": 14,
+   "coverage": 1.0
+  },
+  {
+   "cuad_title": "Loop Industries, Inc. - Marketing Agreement",
+   "ledgar_source": "2018/QTR3/000147793218004682/loop_ex103.htm",
+   "provision_hits": 29,
+   "coverage": 1.0
+  },
+  {
+   "cuad_title": "Monsanto Company - SECOND A_R EXCLUSIVE AGENCY AND MARKETING AGREEMENT ",
+   "ledgar_source": "2017/QTR4/000154638017000042/exhibit1014asmg930201710kf.htm",
+   "provision_hits": 9,
+   "coverage": 1.0
+  },
+  {
+   "cuad_title": "PLAYAHOTELS_RESORTSNV_03_14_2017-EX-10.22-STRATEGIC ALLIANCE AGREEMENT (Hyatt Ziva Cancun)",
+   "ledgar_source": "2017/QTR1/000119312517082177/d357756dex1022.htm",
+   "provision_hits": 12,
+   "coverage": 1.0
+  },
+  {
+   "cuad_title": "SEASPINEHOLDINGSCORP_10_10_2018-EX-10.1-SUPPLY AGREEMENT",
+   "ledgar_source": "2018/QTR4/000119312518296848/d560019dex101.htm",
+   "provision_hits": 30,
+   "coverage": 1.0
+  },
+  {
+   "cuad_title": "SalesforcecomInc_20171122_10-Q_EX-10.1_10961535_EX-10.1_Reseller Agreement",
+   "ledgar_source": "2017/QTR4/000110852417000040/crm-ex101xreselleragreement.htm",
+   "provision_hits": 3,
+   "coverage": 1.0
+  },
+  {
+   "cuad_title": "ScansourceInc_20190509_10-Q_EX-10.2_11661422_EX-10.2_Distributor Agreement",
+   "ledgar_source": "2019/QTR2/000091896519000011/scansourceex1023312019.htm",
+   "provision_hits": 6,
+   "coverage": 1.0
+  },
+  {
+   "cuad_title": "SimplicityEsportsGamingCompany_20181130_8-K_EX-10.1_11444071_EX-10.1_Franchise Agreement",
+   "ledgar_source": "2018/QTR4/000161577418013568/s114256_ex10-1.htm",
+   "provision_hits": 23,
+   "coverage": 1.0
+  },
+  {
+   "cuad_title": "URSCORPNEW_03_17_2014-EX-99-COOPERATION AGREEMENT",
+   "ledgar_source": "2017/QTR1/000141148817000016/exhibit101cooperationagree.htm",
+   "provision_hits": 6,
+   "coverage": 1.0
+  },
+  {
+   "cuad_title": "VerizonAbsLlc_20200123_8-K_EX-10.4_11952335_EX-10.4_Service Agreement",
+   "ledgar_source": "2018/QTR4/000092963818000828/exhibit10-4.htm",
+   "provision_hits": 118,
+   "coverage": 0.983
+  },
+  {
+   "cuad_title": "VitalibisInc_20180316_8-K_EX-10.2_11100168_EX-10.2_Hosting Agreement",
+   "ledgar_source": "2018/QTR1/000168316818000700/vitalibis_8k-ex1002.htm",
+   "provision_hits": 4,
+   "coverage": 1.0
+  },
+  {
+   "cuad_title": "Zounds Hearing, Inc. - MANUFACTURING DESIGN MARKETING AGREEMENT",
+   "ledgar_source": "2018/QTR4/000155479518000287/innd1002form8kexh10_1.htm",
+   "provision_hits": 6,
+   "coverage": 1.0
+  }
+ ],
+ "unmatched_labels_top": [
+  [
+   "remedy",
+   6488
+  ],
+  [
+   "tax",
+   5252
+  ],
+  [
+   "termination",
+   5124
+  ],
+  [
+   "authorization",
+   4902
+  ],
+  [
+   "term",
+   4768
+  ],
+  [
+   "construction",
+   4528
+  ],
+  [
+   "payment",
+   4481
+  ],
+  [
+   "use of proceed",
+   4396
+  ],
+  [
+   "general",
+   4360
+  ],
+  [
+   "no conflict",
+   4330
+  ],
+  [
+   "withholding",
+   4230
+  ],
+  [
+   "litigation",
+   4075
+  ],
+  [
+   "definition",
+   3949
+  ],
+  [
+   "enforcement",
+   3498
+  ],
+  [
+   "disclosure",
+   3496
+  ],
+  [
+   "financial statement",
+   3387
+  ],
+  [
+   "representation and warranty",
+   3349
+  ],
+  [
+   "interpretation",
+   3329
+  ],
+  [
+   "organization",
+   3026
+  ],
+  [
+   "enforceability",
+   2858
+  ],
+  [
+   "authority",
+   2855
+  ],
+  [
+   "subsidiary",
+   2797
+  ],
+  [
+   "base salary",
+   2795
+  ],
+  [
+   "no default",
+   2651
+  ],
+  [
+   "defined term",
+   2603
+  ],
+  [
+   "solvency",
+   2571
+  ],
+  [
+   "miscellaneous",
+   2569
+  ],
+  [
+   "release",
+   2488
+  ],
+  [
+   "intellectual property",
+   2452
+  ],
+  [
+   "tax withholding",
+   2422
+  ],
+  [
+   "cooperation",
+   2366
+  ],
+  [
+   "adjustment",
+   2256
+  ],
+  [
+   "death",
+   2218
+  ],
+  [
+   "closing",
+   2192
+  ],
+  [
+   "compliance",
+   2129
+  ],
+  [
+   "participation",
+   2125
+  ],
+  [
+   "effectiveness",
+   2121
+  ],
+  [
+   "fee",
+   2031
+  ],
+  [
+   "information",
+   2015
+  ],
+  [
+   "capitalization",
+   2002
+  ],
+  [
+   "vesting",
+   1946
+  ],
+  [
+   "employment",
+   1858
+  ],
+  [
+   "vacation",
+   1842
+  ],
+  [
+   "evidence of payment",
+   1836
+  ],
+  [
+   "erisa",
+   1832
+  ],
+  [
+   "transferability",
+   1826
+  ],
+  [
+   "organization and qualification",
+   1803
+  ],
+  [
+   "effective date",
+   1795
+  ],
+  [
+   "investment company act",
+   1787
+  ],
+  [
+   "consent",
+   1775
+  ],
+  [
+   "disability",
+   1747
+  ],
+  [
+   "title",
+   1697
+  ],
+  [
+   "withholding tax",
+   1686
+  ],
+  [
+   "no integrated offering",
+   1674
+  ],
+  [
+   "interest",
+   1579
+  ],
+  [
+   "transaction with affiliate",
+   1579
+  ],
+  [
+   "clawback",
+   1562
+  ],
+  [
+   "lien",
+   1561
+  ],
+  [
+   "no strict construction",
+   1558
+  ],
+  [
+   "execution",
+   1533
+  ]
+ ],
+ "family_audit_sample": [
+  {
+   "source": "2018/QTR1/000004054518000014/gecompany-revolvingcredita.htm",
+   "family": "credit",
+   "n_provisions": 15,
+   "labels": [
+    "amendment",
+    "commitment fee",
+    "counterpart effectiveness",
+    "credit facility",
+    "duration of credit facility",
+    "governing law",
+    "illegality",
+    "indemnity",
+    "jurisdiction",
+    "mandatory prepayment",
+    "no fiduciary duty",
+    "successor and assign",
+    "tax",
+    "usa patriot act",
+    "waiver",
+    "waiver of jury trial"
+   ]
+  },
+  {
+   "source": "2016/QTR2/000149764516000005/a3-31x2016exhibit105.htm",
+   "family": "equity-award",
+   "n_provisions": 9,
+   "labels": [
+    "binding effect",
+    "change in capital structure",
+    "forfeiture",
+    "governing law",
+    "grant of stock award",
+    "no right to continued employment",
+    "participant bound by plan",
+    "stockholder right",
+    "transferability"
+   ]
+  },
+  {
+   "source": "2019/QTR1/000156459019000589/leds-ex101_407.htm",
+   "family": "other",
+   "n_provisions": 8,
+   "labels": [
+    "counterpart",
+    "governmental consent",
+    "inspection",
+    "maturity of the loan",
+    "no winding up",
+    "non waiver",
+    "other matter",
+    "third party right"
+   ]
+  },
+  {
+   "source": "2019/QTR2/000156459019013792/msci-ex102_7.htm",
+   "family": "equity-award",
+   "n_provisions": 17,
+   "labels": [
+    "cancellation of award",
+    "certain remedy",
+    "compliance with law and regulation",
+    "consent under local law",
+    "designation of a beneficiary",
+    "dividend equivalent payment",
+    "non solicit and no hire",
+    "non u s participant",
+    "nontransferability",
+    "ownership and possession",
+    "psus generally",
+    "restrictive covenant",
+    "rule of construction for timing of conversion",
+    "security law compliance matter",
+    "severability",
+    "successor",
+    "venue"
+   ]
+  },
+  {
+   "source": "2016/QTR2/000119312516554368/d178144dex109.htm",
+   "family": "equity-award",
+   "n_provisions": 58,
+   "labels": [
+    "acknowledgment",
+    "agent",
+    "annual deferral amount",
+    "beneficiary",
+    "beneficiary designation",
+    "caption",
+    "change",
+    "commencement of participation",
+    "committee duty",
+    "coordination with other benefit",
+    "court order",
+    "crediting or debiting method",
+    "death prior to completion of retirement benefit",
+    "death prior to completion of termination benefit",
+    "disability benefit",
+    "discharge of obligation",
+    "distribution",
+    "distribution from the trust",
+    "doubt as to beneficiary",
+    "effect of payment",
+    "election of measurement fund",
+    "eligibility",
+    "employer discretion",
+    "employer information",
+    "employer s liability",
+    "first plan year",
+    "furnishing information",
+    "governing law",
+    "indemnity of committee",
+    "interrelationship of the plan and the trust",
+    "investment of trust asset",
+    "leave of absence",
+    "legal action",
+    "measurement fund",
+    "no claim on trust asset",
+    "non discretionary cashout",
+    "nonassignability",
+    "not a contract of employment",
+    "other benefit take precedence over short term",
+    "payment of retirement benefit"
+   ]
+  },
+  {
+   "source": "2016/QTR1/000101968716005552/oculus_8k-ex1001.htm",
+   "family": "commercial",
+   "n_provisions": 43,
+   "labels": [
+    "agreement not to use or disclose",
+    "agreement to maintain confidentiality",
+    "amendment",
+    "attorney s fee",
+    "cancellation",
+    "compliance with law",
+    "conflict",
+    "counterpart",
+    "delivery",
+    "enforcement",
+    "entire agreement",
+    "exclusive distribution right",
+    "force majeure",
+    "general",
+    "governing law jurisdiction venue",
+    "injunctive relief",
+    "management and governance",
+    "manna pro s indemnity",
+    "manufacturing facility audit",
+    "minimum purchase",
+    "non exclusive distribution right",
+    "notice",
+    "oculus invoice",
+    "oculus obligation",
+    "oculus s indemnity",
+    "ownership of confidential information",
+    "packaging",
+    "payment",
+    "price",
+    "procedure",
+    "product availability",
+    "purchase order",
+    "rescheduling",
+    "risk of loss or damage",
+    "severability",
+    "shipment of product",
+    "shipping and inventory",
+    "specific performance",
+    "subject heading",
+    "survival"
+   ]
+  },
+  {
+   "source": "2018/QTR4/000110465918062367/a18-19057_1ex10d11.htm",
+   "family": "credit",
+   "n_provisions": 39,
+   "labels": [
+    "amendment",
+    "bankruptcy non petition and limited recourse",
+    "binding obligation",
+    "certain reference",
+    "claim",
+    "compliance with law",
+    "condition precedent to all purchase",
+    "condition precedent to effectiveness",
+    "covenant of issuer regarding affiliate transaction",
+    "cumulative remedy",
+    "defined term",
+    "designation of collateral obligation",
+    "eligibility of sale portfolio",
+    "execution and delivery",
+    "general",
+    "governing law",
+    "heading and exhibit",
+    "information true and correct",
+    "intent of the transferor",
+    "jury waiver",
+    "limited agency",
+    "loan assignment",
+    "no lien etc",
+    "no proceeding",
+    "no violation",
+    "notice",
+    "organization and good standing",
+    "other term",
+    "power and authority",
+    "ratification of the agreement",
+    "retention undertaking letter",
+    "sale agreement",
+    "severability of provision",
+    "solvency",
+    "state of organization etc",
+    "third party beneficiary",
+    "valid transfer and security interest",
+    "value given",
+    "waiver"
+   ]
+  },
+  {
+   "source": "2017/QTR3/000143774917014529/ex10-54.htm",
+   "family": "other",
+   "n_provisions": 16,
+   "labels": [
+    "adjustment mechanism",
+    "automatic exercise",
+    "capital adjustment",
+    "counterpart",
+    "descriptive heading",
+    "governing law",
+    "issuance",
+    "jury trial waiver",
+    "mutilation or loss of warrant",
+    "remedy",
+    "reservation of share",
+    "right of the holder",
+    "severability",
+    "supplement and amendment",
+    "transfer to comply with the security act",
+    "waiver",
+    "whole agreement"
+   ]
+  },
+  {
+   "source": "2017/QTR3/000126297617000020/ex102secondarguaranty.htm",
+   "family": "credit",
+   "n_provisions": 21,
+   "labels": [
+    "change in writing",
+    "continuing guarantee",
+    "counterpart",
+    "definition",
+    "dutch limitation language for dutch loan party",
+    "expense of enforcement etc",
+    "governing law",
+    "heading",
+    "judgment currency",
+    "limitation on guaranty",
+    "limitation on guaranty of certain swap obligation",
+    "merger",
+    "no strict construction",
+    "no waiver",
+    "setoff",
+    "severability",
+    "stay of acceleration",
+    "subordination of intercompany indebtedness",
+    "subordination of subrogation",
+    "successor and assign",
+    "termination of guaranty"
+   ]
+  },
+  {
+   "source": "2017/QTR3/000000296917000031/apd-exhibit101x6302017.htm",
+   "family": "employment",
+   "n_provisions": 20,
+   "labels": [
+    "accrued vacation",
+    "action of the administrator",
+    "authority and duty",
+    "change in control",
+    "discretion",
+    "earned salary",
+    "entire agreement",
+    "expense of the administrator",
+    "gender and number",
+    "heading and caption",
+    "long term incentive plan benefit",
+    "lost payee",
+    "no contract of employment",
+    "nonalienation of benefit",
+    "payment to incompetent person etc",
+    "purpose",
+    "record",
+    "severability of provision",
+    "successor heir assign and personal representative",
+    "term of the plan",
+    "unfunded plan"
+   ]
+  },
+  {
+   "source": "2018/QTR2/000117184318004784/exh_1001.htm",
+   "family": "credit",
+   "n_provisions": 27,
+   "labels": [
+    "advancing term loan 2",
+    "applicable law",
+    "beneficial ownership and responsibility",
+    "counterpart",
+    "deleted definition",
+    "effect of amendment",
+    "enforceability",
+    "financial matter",
+    "financial statement and other report",
+    "heading",
+    "interest",
+    "legal matter",
+    "litigation",
+    "miscellaneous",
+    "no consent",
+    "no course of dealing",
+    "no default",
+    "no modification",
+    "no violation",
+    "other reference to guaranty and guarantor",
+    "past acceptance",
+    "payment",
+    "power",
+    "prepayment",
+    "ratification and affirmation",
+    "reaffirmation",
+    "reimbursement of expense",
+    "release",
+    "release of guaranty and guarantor",
+    "replacement revolving note",
+    "security for the loan",
+    "transactional authority"
+   ]
+  },
+  {
+   "source": "2019/QTR1/000110448519000002/firstamendmenttoamendedand.htm",
+   "family": "other",
+   "n_provisions": 10,
+   "labels": [
+    "confirmation",
+    "counterpart",
+    "defined term",
+    "governing law",
+    "miscellaneous",
+    "no oral agreement",
+    "payment of expense",
+    "representation and warranty",
+    "severability",
+    "successor and assign"
+   ]
+  },
+  {
+   "source": "2016/QTR1/000154565416000058/a2015exhibit10axvii.htm",
+   "family": "credit",
+   "n_provisions": 105,
+   "labels": [
+    "action pending",
+    "additional lender",
+    "anti corruption law",
+    "applicability of isp and ucp",
+    "application",
+    "appointment and authority",
+    "assignment and assumption",
+    "borrowing procedure",
+    "c issuer",
+    "c issuer and lender",
+    "c issuer or swing line lender after assignment",
+    "capital requirement",
+    "cash collateral repayment of swing line loan",
+    "certain additional payment",
+    "certain credit support event",
+    "certain pledge",
+    "change in gaap",
+    "change of control",
+    "commitment fee",
+    "committed loan",
+    "condition to effectiveness of increase",
+    "conflict with issuer document",
+    "conflicting agreement and other matter",
+    "conflicting provision",
+    "cost and expense",
+    "covenant to secure obligation equally",
+    "cumulative remedy",
+    "defaulting lender cure",
+    "delay in request",
+    "delegation of duty",
+    "designation of a different lending office",
+    "disclosure",
+    "effective date and allocation",
+    "employee relation",
+    "environmental and safety matter",
+    "erisa",
+    "evidence of payment",
+    "funding by lender",
+    "funding source",
+    "general"
+   ]
+  },
+  {
+   "source": "2017/QTR1/000007050217000025/nrufy2017q2form10-qxex107.htm",
+   "family": "credit",
+   "n_provisions": 130,
+   "labels": [
+    "acceptance by seller",
+    "accounting requirement",
+    "additional collateral document",
+    "advance",
+    "amendment",
+    "amortization expense",
+    "amount held for future distribution",
+    "asset sale",
+    "authorized officer",
+    "average equity to total asset",
+    "average equity to total capitalization ratio",
+    "average long term debt to net utility plant ratio",
+    "average modified debt service coverage ratio distribution",
+    "average modified debt service coverage ratio g t",
+    "borrower",
+    "borrower rating",
+    "business day",
+    "cash liquidation proceed",
+    "cfc",
+    "change in control",
+    "class a member",
+    "class b member",
+    "code",
+    "collection",
+    "collection account",
+    "collection period",
+    "compliance certification",
+    "condemnation proceed",
+    "counterpart",
+    "covered loan",
+    "covered loan criteria",
+    "custodial agreement",
+    "custodian",
+    "customary servicing procedure",
+    "debt to ebitda ratio",
+    "defaulted loan",
+    "defective loan",
+    "defined term",
+    "depreciation and amortization expense",
+    "distribution account"
+   ]
+  },
+  {
+   "source": "2019/QTR1/000172268419000008/wh-ex1019_20181231x10k.htm",
+   "family": "other",
+   "n_provisions": 11,
+   "labels": [
+    "amendment and waiver",
+    "arbitration",
+    "continuing obligation",
+    "governing law",
+    "jury waiver",
+    "no admission of wrongdoing",
+    "nondisparagement",
+    "permitted disclosure",
+    "return of company property",
+    "review and revocation period",
+    "saving clause",
+    "third party beneficiary"
+   ]
+  },
+  {
+   "source": "2017/QTR2/000164750917000043/ex101changeofcontrolagreem.htm",
+   "family": "employment",
+   "n_provisions": 20,
+   "labels": [
+    "accrued right",
+    "cash severance",
+    "cause",
+    "confidentiality",
+    "customer non solicitation",
+    "death and disability",
+    "divisible provision",
+    "employee non solicitation",
+    "good reason",
+    "incentive plan",
+    "injunctive relief and remedy",
+    "non competition",
+    "notice of termination",
+    "notification",
+    "other benefit",
+    "outplacement",
+    "protected activity",
+    "reimbursement",
+    "release of claim",
+    "restricted share and unit"
+   ]
+  },
+  {
+   "source": "2016/QTR2/000119312516559898/d164203dex101.htm",
+   "family": "equity-award",
+   "n_provisions": 26,
+   "labels": [
+    "amendment modification and termination",
+    "change in eligible position",
+    "committee",
+    "company performance objective",
+    "compensation recoupment policy",
+    "decision binding",
+    "definition",
+    "demotion",
+    "designation of participant",
+    "effective date",
+    "expense",
+    "funding",
+    "gender and number",
+    "governing law",
+    "individual performance objective",
+    "no right to employment",
+    "no right to participate",
+    "partial year participation",
+    "payout form and timing",
+    "plan structure",
+    "purpose",
+    "qualified performance based award",
+    "termination",
+    "termination during plan year",
+    "termination of employment",
+    "title and heading",
+    "withholding"
+   ]
+  },
+  {
+   "source": "2018/QTR4/000114036118045141/ex10_1.htm",
+   "family": "employment",
+   "n_provisions": 14,
+   "labels": [
+    "assignment",
+    "base salary",
+    "employment period",
+    "entire agreement",
+    "expense",
+    "governing law and consent to jurisdiction",
+    "health insurance and other plan",
+    "injunctive relief",
+    "representation and warranty",
+    "severability",
+    "stock option",
+    "vacation",
+    "variable bonus",
+    "waiver"
+   ]
+  },
+  {
+   "source": "2018/QTR1/000119312518075960/d544140dex107.htm",
+   "family": "other",
+   "n_provisions": 13,
+   "labels": [
+    "action of other",
+    "applicable law and consent to jurisdiction",
+    "contribution",
+    "counterpart",
+    "indemnification",
+    "indemnity in proceeding by or in the right of the company",
+    "indemnity in third party proceeding",
+    "miscellaneous",
+    "modification and waiver",
+    "procedure",
+    "reliance as safe harbor",
+    "severability",
+    "third party beneficiary"
+   ]
+  },
+  {
+   "source": "2016/QTR4/000110465916154839/a16-20363_9ex10d1.htm",
+   "family": "commercial",
+   "n_provisions": 33,
+   "labels": [
+    "aggregate liability",
+    "applicable law",
+    "approval and further assurance",
+    "assignment",
+    "conflicting provision",
+    "effect of termination",
+    "encryption and prohibited data",
+    "entire agreement",
+    "exception",
+    "failure to notify",
+    "general",
+    "heading and counterpart",
+    "indirect damage",
+    "injunctive relief",
+    "mandated disclosure",
+    "modification severance and waiver",
+    "no third party beneficiary",
+    "obligation",
+    "overstock",
+    "overstock intellectual property",
+    "overstock warranty",
+    "payment",
+    "pricing",
+    "purpose",
+    "sitehelix intellectual property",
+    "sitehelix license to overstock",
+    "sitehelix warranty",
+    "survival of term",
+    "suspension of performance",
+    "term",
+    "termination",
+    "unauthorized disclosure",
+    "warranty disclaimer"
+   ]
+  },
+  {
+   "source": "2018/QTR1/000114420418007449/tv485373_ex10-2.htm",
+   "family": "credit",
+   "n_provisions": 70,
+   "labels": [
+    "account receivable",
+    "acquisition of intellectual property",
+    "additional granting party",
+    "additional share",
+    "amendment etc with respect to the obligation",
+    "amendment in writing",
+    "application of proceed",
+    "appointment of agent",
+    "assignment of letter of credit right",
+    "authority of collateral agent",
+    "certain matter relating to account",
+    "change in name jurisdiction of organization etc",
+    "code and other remedy",
+    "commercial tort action",
+    "communication with obligor",
+    "counterpart",
+    "covenant of each guarantor",
+    "covenant of each pledgor",
+    "cumulative remedy",
+    "deficiency",
+    "definition",
+    "delivery of instrument and chattel paper",
+    "designation of non lender secured party",
+    "duty of collateral agent",
+    "enforcement expense",
+    "financing statement",
+    "further documentation",
+    "governing law",
+    "grantor remain liable",
+    "guarantee",
+    "guarantee absolute and unconditional",
+    "guarantee and collateral agreement",
+    "indemnification",
+    "integration",
+    "intercreditor relation",
+    "judgment",
+    "jurisdiction of organization",
+    "letter of credit right",
+    "maintenance of perfected security interest",
+    "maintenance of record"
+   ]
+  },
+  {
+   "source": "2017/QTR1/000119312517075459/d330786dex101.htm",
+   "family": "commercial",
+   "n_provisions": 25,
+   "labels": [
+    "amendment and waiver",
+    "calculation",
+    "construction",
+    "entire agreement",
+    "force majeure",
+    "former sear entity",
+    "indemnification procedure",
+    "interpretation",
+    "license of intellectual property",
+    "license run with title",
+    "new product category",
+    "notice",
+    "post termination license to other licensed ip",
+    "provided",
+    "rate",
+    "relationship between the party",
+    "sear",
+    "severability",
+    "sho",
+    "specific performance",
+    "specified acquirer",
+    "survival",
+    "term",
+    "termination by sear",
+    "warranty arrangement under purchase and sale agreement"
+   ]
+  },
+  {
+   "source": "2017/QTR3/000001784317000050/exhibit10d6-30x2017.htm",
+   "family": "employment",
+   "n_provisions": 31,
+   "labels": [
+    "appeal of denial",
+    "bonus compensation deferral",
+    "change in form or time of distribution",
+    "default form and timing election",
+    "denial of claim for benefit",
+    "distribution due to a domestic relation order",
+    "distribution due to tax obligation",
+    "eligibility to participate",
+    "eligibility to receive deferral credit",
+    "employer addition",
+    "facility of payment",
+    "form of distribution",
+    "funding",
+    "funding upon termination",
+    "general",
+    "governing law",
+    "insolvency",
+    "investment fund",
+    "investment return",
+    "limited purpose of plan",
+    "non alienation",
+    "participation",
+    "plan interpretation",
+    "reservation of right",
+    "responsibility and report",
+    "restriction on election",
+    "salary deferral",
+    "source of distribution",
+    "survival of account and election",
+    "termination of employment",
+    "timing of distribution"
+   ]
+  },
+  {
+   "source": "2019/QTR1/000121390019003347/f8k021519ex10-1_nanoflex.htm",
+   "family": "securities-transaction",
+   "n_provisions": 37,
+   "labels": [
+    "absence of certain change",
+    "absence of litigation",
+    "accredited investor status",
+    "amendment",
+    "authorization",
+    "best effort",
+    "blue sky law",
+    "breach of covenant",
+    "breach of representation and warranty by the company",
+    "capitalization",
+    "closing date",
+    "corporate existence",
+    "counterpart",
+    "enforcement",
+    "entire agreement",
+    "expense",
+    "failure to comply with the 1934 act",
+    "financial statement",
+    "form d",
+    "form of payment",
+    "further assurance",
+    "governing law",
+    "heading",
+    "information",
+    "investment purpose",
+    "issuance of share",
+    "no broker",
+    "no integrated offering",
+    "no investment company",
+    "no strict construction",
+    "notice",
+    "purchase of note",
+    "reliance on exemption",
+    "remedy",
+    "sec document",
+    "severability",
+    "successor and assign",
+    "survival",
+    "transfer agent instruction",
+    "use of proceed"
+   ]
+  },
+  {
+   "source": "2018/QTR3/000117184318006194/exh_102.htm",
+   "family": "securities-transaction",
+   "n_provisions": 83,
+   "labels": [
+    "access to information",
+    "accredited investor",
+    "acknowledgment regarding holder s purchase of security",
+    "adjustment to exercise price",
+    "amendment",
+    "amendment and waiver",
+    "authority",
+    "authorization",
+    "authorization of the new security",
+    "blue sky",
+    "calculation",
+    "capitalization",
+    "charge tax and expense",
+    "closing of book",
+    "complete agreement",
+    "confidentiality",
+    "consent and approval",
+    "counterpart",
+    "credit against cash warrant exercise price",
+    "delivery of cash warrant share",
+    "delivery of new warrant upon exercise",
+    "delivery of warrant share upon exercise",
+    "disclosure",
+    "disclosure of transaction",
+    "exercise of warrant",
+    "exercise price",
+    "exercise procedure",
+    "expense",
+    "experience of the holder",
+    "finder s fee",
+    "fundamental transaction",
+    "furnishing of information",
+    "further assurance",
+    "general",
+    "general solicitation",
+    "governing law",
+    "heading",
+    "holder status",
+    "indemnification of holder",
+    "integration"
+   ]
+  },
+  {
+   "source": "2016/QTR1/000132164616000168/a10-k2015kraexhibit1027.htm",
+   "family": "equity-award",
+   "n_provisions": 14,
+   "labels": [
+    "adjustment",
+    "compliance with security law",
+    "delay or omission",
+    "delivery of share",
+    "forfeiture",
+    "governing law",
+    "grant date",
+    "grant of restricted stock unit",
+    "incorporation of plan",
+    "integration",
+    "jurisdiction and venue",
+    "mandatory withholding of tax",
+    "participant acknowledgment",
+    "participant employment",
+    "restriction",
+    "restriction imposed by law",
+    "settlement",
+    "vesting date"
+   ]
+  },
+  {
+   "source": "2018/QTR2/000002841218000104/ex107rsaagmtnoncliff.htm",
+   "family": "equity-award",
+   "n_provisions": 12,
+   "labels": [
+    "award of stock",
+    "binding nature of plan",
+    "cancellation of award",
+    "compliance with law and regulation",
+    "dividend",
+    "force and effect",
+    "no right to continued employment",
+    "notice",
+    "successor",
+    "voluntary participation",
+    "voting",
+    "withholding"
+   ]
+  },
+  {
+   "source": "2016/QTR2/000162828016014497/strm-20160131ex1012a.htm",
+   "family": "credit",
+   "n_provisions": 25,
+   "labels": [
+    "agreement not to contest",
+    "applicable law",
+    "application of proceed from sale or other disposition of the collateral",
+    "conflict",
+    "continuation of subordination",
+    "counterpart",
+    "further assurance",
+    "heading",
+    "incorrect payment",
+    "insurance proceed",
+    "marshaling",
+    "modification",
+    "modification to senior debt document",
+    "modification to subordinated debt document",
+    "notice",
+    "permitted refinancing",
+    "recovery",
+    "relative right",
+    "release of lien",
+    "representation and warranty of agent",
+    "representation and warranty of subordinated creditor",
+    "right relating to agent action with respect to the collateral",
+    "sale of collateral",
+    "severability",
+    "subordinated debt payment restriction",
+    "subordination of lien and security interest",
+    "subordination of subordinated debt to senior debt",
+    "subrogation",
+    "successor and assign",
+    "termination of agreement",
+    "waiver of jury trial"
+   ]
+  },
+  {
+   "source": "2016/QTR4/000161577416008470/s104708_ex10-1x8.htm",
+   "family": "credit",
+   "n_provisions": 13,
+   "labels": [
+    "amendment waiver etc",
+    "authority of guarantor or borrower",
+    "effectiveness",
+    "financial condition of borrower",
+    "further assurance",
+    "guarantor further agreement to pay",
+    "guaranty of payment and performance of obligation",
+    "invalidity of security or other guaranty",
+    "payment in dollar",
+    "restriction on subrogation and contribution right",
+    "subordination of other obligation",
+    "tax",
+    "unenforceability of obligation against borrower",
+    "waiver of jury trial"
+   ]
+  },
+  {
+   "source": "2018/QTR4/000119312518335371/d657167dex106.htm",
+   "family": "credit",
+   "n_provisions": 71,
+   "labels": [
+    "acceptance",
+    "access to asset review material",
+    "annual fee",
+    "asset representation reviewer representative",
+    "asset review notice",
+    "asset review period",
+    "asset review report",
+    "assignment",
+    "benefit of the agreement",
+    "binding obligation",
+    "change to personnel",
+    "characteristic of receivable",
+    "chattel paper",
+    "compelled disclosure",
+    "completion of asset review for certain asset review receivable",
+    "compliance with law",
+    "confirmation of status",
+    "counterpart",
+    "definition",
+    "delegation of obligation",
+    "dispute resolution",
+    "dispute resolution expense",
+    "effectiveness of resignation or removal",
+    "eligibility",
+    "engagement",
+    "good title",
+    "governing law",
+    "heading",
+    "identification of asset review receivable",
+    "indemnification by asset representation reviewer",
+    "indemnification of asset representation reviewer",
+    "insurance",
+    "limitation of liability of owner trustee",
+    "limitation on liability",
+    "maintenance of asset review material",
+    "marking record",
+    "merger consolidation or succession",
+    "missing or insufficient asset review material",
+    "no conflict and no violation",
+    "no default"
+   ]
+  },
+  {
+   "source": "2017/QTR4/000031314317000044/haeq2sep2018ex102.htm",
+   "family": "employment",
+   "n_provisions": 18,
+   "labels": [
+    "amendment and waiver",
+    "counterpart",
+    "equity vesting",
+    "governing law",
+    "heading of no effect",
+    "integration",
+    "no interference with other vested benefit",
+    "no mitigation",
+    "non competition and non solicitation",
+    "not an employment contract",
+    "outplacement service",
+    "payment",
+    "release",
+    "salary amount",
+    "severability",
+    "severance benefit",
+    "term",
+    "timing"
+   ]
+  },
+  {
+   "source": "2017/QTR4/000110465917065311/a17-24650_1ex10d4.htm",
+   "family": "equity-award",
+   "n_provisions": 40,
+   "labels": [
+    "additional agreement",
+    "additional issuance",
+    "application of limitation to grant of award",
+    "authority of the committee",
+    "availability of share not delivered under award",
+    "award and restriction",
+    "cash award",
+    "company policy",
+    "condition to delivery of stock",
+    "consideration for grant",
+    "deferral",
+    "delegation of authority",
+    "dividend and split",
+    "dividend equivalent",
+    "eligibility",
+    "evidencing stock",
+    "exercise price",
+    "existence of plan and award",
+    "facility of payment",
+    "form and timing of payment under award",
+    "fractional share",
+    "general",
+    "governing law",
+    "grant and restriction",
+    "interpretation",
+    "iso",
+    "limitation of liability",
+    "limitation on right conferred under plan",
+    "no repricing",
+    "no trust or fund created",
+    "nonexclusivity of the plan",
+    "other term",
+    "overall number of share available for delivery",
+    "performance award",
+    "plan effective date and term",
+    "recapitalization",
+    "right related to option",
+    "right to payment",
+    "settlement",
+    "stock award"
+   ]
+  },
+  {
+   "source": "2017/QTR4/000110465917068011/a17-26393_1ex10d1.htm",
+   "family": "other",
+   "n_provisions": 18,
+   "labels": [
+    "amendment and termination",
+    "appeal to court",
+    "binding effect",
+    "choice of law",
+    "consent to jurisdiction",
+    "contribution",
+    "counterpart",
+    "indemnification of losse and expense",
+    "interpretation",
+    "limitation with respect to company action",
+    "no construction as employment agreement",
+    "notice",
+    "notice of indemnification event",
+    "other proceeding",
+    "selection of counsel",
+    "settlement of claim",
+    "severability",
+    "successful proceeding",
+    "successor and assign"
+   ]
+  },
+  {
+   "source": "2018/QTR3/000138713118004110/ex10-20.htm",
+   "family": "securities-transaction",
+   "n_provisions": 29,
+   "labels": [
+    "adjustment due to distribution",
+    "adjustment due to merger consolidation etc",
+    "assignability",
+    "authorized share",
+    "bankruptcy",
+    "breach of covenant",
+    "breach of representation and warranty",
+    "cessation of operation",
+    "concerning the share",
+    "conversion and the share",
+    "cost of collection",
+    "delisting of common stock",
+    "delivery of common stock by electronic transfer",
+    "delivery of common stock upon conversion",
+    "failure or indulgence not waiver",
+    "failure to comply with the exchange act",
+    "failure to deliver common stock prior to deadline",
+    "failure to pay principal and interest",
+    "financial statement restatement",
+    "governing law",
+    "liquidation",
+    "mechanic of conversion",
+    "prepayment",
+    "purchase agreement",
+    "receiver or trustee",
+    "remedy",
+    "replacement of transfer agent",
+    "sale of asset",
+    "surrender of note upon conversion"
+   ]
+  },
+  {
+   "source": "2017/QTR2/000136513517000019/wu-3312017xex106.htm",
+   "family": "employment",
+   "n_provisions": 8,
+   "labels": [
+    "death",
+    "death following termination of employment or service",
+    "disability",
+    "exchange control information",
+    "involuntary termination without cause",
+    "other termination",
+    "retirement",
+    "termination for cause"
+   ]
+  },
+  {
+   "source": "2016/QTR3/000148695716000025/exhibit101_922016.htm",
+   "family": "credit",
+   "n_provisions": 74,
+   "labels": [
+    "additional filing",
+    "additional information",
+    "additional l",
+    "annual report",
+    "applicability of isp and ucp",
+    "application",
+    "appointment of additional l",
+    "assignment and assumption",
+    "borrowing procedure",
+    "c issuer",
+    "c issuer and lender",
+    "c issuer sublimit",
+    "c party",
+    "capital requirement",
+    "cash collateral repayment of swing line loan",
+    "cash collateralized letter of credit",
+    "certain additional payment",
+    "certain credit support event",
+    "certain pledge",
+    "certificate for reimbursement",
+    "change in gaap",
+    "compliance certificate",
+    "conflict with issuer document",
+    "conflicting provision",
+    "consolidation of variable interest entity and other person",
+    "cost and expense",
+    "cumulative remedy",
+    "defaulting lender cure",
+    "delay in request",
+    "dollar or canadian",
+    "effective date and allocation",
+    "electronic communication",
+    "enforcement",
+    "entire agreement",
+    "evidence of payment",
+    "failure to satisfy condition precedent",
+    "full force and effect of credit agreement",
+    "funding source",
+    "general",
+    "generally"
+   ]
+  },
+  {
+   "source": "2016/QTR2/000110465916128317/a16-12292_3ex10d44.htm",
+   "family": "other",
+   "n_provisions": 8,
+   "labels": [
+    "amendment modification and waiver",
+    "consent",
+    "counterpart",
+    "definition",
+    "fee and expense",
+    "legal opinion",
+    "reaffirmation of the credit party",
+    "severability"
+   ]
+  },
+  {
+   "source": "2018/QTR4/000137895018000010/ex-101prts8xkoctober52018.htm",
+   "family": "equity-award",
+   "n_provisions": 20,
+   "labels": [
+    "acceleration of vesting",
+    "attorney fee",
+    "confidential and proprietary information",
+    "consideration and revocation period",
+    "continuation of group health benefit",
+    "continuing obligation under security law",
+    "extension of option exercise period",
+    "future cooperation",
+    "integration",
+    "modification",
+    "negotiated agreement",
+    "no lawsuit",
+    "non reliance on other party",
+    "non solicitation and non disparagement",
+    "nonassignment",
+    "remedy",
+    "resignation as chief executive officer and director",
+    "return of company property",
+    "severability",
+    "severance payment",
+    "successor and assign",
+    "tax liability"
+   ]
+  },
+  {
+   "source": "2017/QTR2/000119312517189421/d514447dex101.htm",
+   "family": "other",
+   "n_provisions": 23,
+   "labels": [
+    "acknowledgment and agreement",
+    "agreement to sell and contribute on the closing date",
+    "authorization and no contravention",
+    "binding effect",
+    "choice of law",
+    "consideration and payment",
+    "counterpart",
+    "cumulative remedy",
+    "definition",
+    "entire agreement",
+    "existence and power",
+    "heading",
+    "lien filing",
+    "no consent required",
+    "no proceeding",
+    "notice etc",
+    "other interpretive provision",
+    "other lien or interest",
+    "repurchase upon breach",
+    "severability of provision",
+    "third party beneficiary",
+    "waiver"
+   ]
+  },
+  {
+   "source": "2018/QTR3/000155837018007401/ex-10d46.htm",
+   "family": "other",
+   "n_provisions": 13,
+   "labels": [
+    "additional draw",
+    "condition precedent",
+    "definition",
+    "fee",
+    "heading",
+    "multiple counterpart",
+    "notational amount of note and credit facilty",
+    "payment of fee and expense",
+    "ratification",
+    "regulation b notice of joint intent",
+    "release",
+    "representation warranty and confirmation",
+    "severability"
+   ]
+  },
+  {
+   "source": "2016/QTR4/000156459016027431/cogt-ex101_129.htm",
+   "family": "credit",
+   "n_provisions": 13,
+   "labels": [
+    "amendment",
+    "amendment fee",
+    "assignment",
+    "consent to venue",
+    "cost and expense",
+    "counterpart",
+    "governing law",
+    "heading",
+    "loan document",
+    "no default or event of default",
+    "no third party beneficiary",
+    "reaffirmation",
+    "representation and warranty",
+    "waiver of jury trial"
+   ]
+  },
+  {
+   "source": "2016/QTR4/000114036116090017/ex10_1.htm",
+   "family": "lease",
+   "n_provisions": 40,
+   "labels": [
+    "accord and satisfaction",
+    "alteration",
+    "assignment and subletting",
+    "binding effect",
+    "building",
+    "casualty",
+    "compliance with law and premise rule",
+    "condemnation",
+    "condition of premise",
+    "contest",
+    "counterpart",
+    "environmental requirement",
+    "estoppel certificate",
+    "exterior maintenance",
+    "force majeure",
+    "holdover",
+    "insurance",
+    "interest",
+    "interpretation",
+    "landlord responsibility",
+    "late charge",
+    "lien",
+    "modification",
+    "nonliability of landlord",
+    "notice",
+    "parking",
+    "payment",
+    "permitted use",
+    "rent",
+    "right of entry",
+    "subordination",
+    "surrender",
+    "tenant responsibility",
+    "transfer by landlord",
+    "triple net lease",
+    "use",
+    "utility",
+    "waiver",
+    "waiver of subrogation"
+   ]
+  },
+  {
+   "source": "2017/QTR4/000114420417058307/tv478457_ex10-1.htm",
+   "family": "commercial",
+   "n_provisions": 24,
+   "labels": [
+    "agreement to perform necessary act",
+    "ambiguity",
+    "amendment",
+    "attorney s fee and cost",
+    "binding effect",
+    "counterpart",
+    "effect of heading",
+    "entire agreement",
+    "equipment operational cost",
+    "exhibit",
+    "financing of equipment by gkf",
+    "force majeure",
+    "governing law",
+    "independent contractor status",
+    "lease",
+    "lgk agreement",
+    "marketing support",
+    "no warranty by gkf",
+    "non waiver",
+    "number and gender",
+    "removal of equipment",
+    "representation",
+    "tax",
+    "term of the agreement",
+    "validity"
+   ]
+  },
+  {
+   "source": "2016/QTR1/000114420416091106/v434650_ex10-15.htm",
+   "family": "commercial",
+   "n_provisions": 26,
+   "labels": [
+    "agreement to perform necessary act",
+    "alteration and upgrade to equipment",
+    "ambiguity",
+    "attorney s fee and cost",
+    "binding effect",
+    "counterpart",
+    "effect of heading",
+    "entire agreement amendment",
+    "equipment operational cost",
+    "exhibit",
+    "financing of equipment by gkf",
+    "force majeure",
+    "governing law",
+    "independent contractor status",
+    "lease",
+    "lgk agreement",
+    "marketing support",
+    "mediation",
+    "no warranty by gkf",
+    "non waiver",
+    "number and gender",
+    "removal of equipment",
+    "representation",
+    "tax",
+    "term of the agreement",
+    "validity"
+   ]
+  },
+  {
+   "source": "2016/QTR3/000114420416120374/v447291_ex10-1.htm",
+   "family": "credit",
+   "n_provisions": 116,
+   "labels": [
+    "additional lender",
+    "after acquired property",
+    "agent appointed attorney in fact",
+    "agent may perform",
+    "amendment and restatement",
+    "applicability of isp and ucp",
+    "application of proceed",
+    "assignee",
+    "assignment",
+    "assignment and assumption",
+    "assignor",
+    "borrowing procedure",
+    "c issuer",
+    "c issuer and lender",
+    "c issuer or swing line lender after assignment or resignation",
+    "capital requirement",
+    "cash collateral",
+    "cash collateral repayment of swing line loan",
+    "certain additional payment",
+    "certain pledge",
+    "certificate for reimbursement",
+    "change in gaap",
+    "change of address etc",
+    "collateral",
+    "commercial tort claim",
+    "commitment fee",
+    "condition to effectiveness of increase",
+    "conflict with issuer document",
+    "conflicting provision",
+    "continuing security interest",
+    "cost and expense",
+    "default etc",
+    "defaulting lender cure",
+    "defaulting lender waterfall",
+    "defense of claim",
+    "delay in request",
+    "delivery",
+    "delivery of certificated security collateral",
+    "designation of a different lending office",
+    "effectiveness"
+   ]
+  },
+  {
+   "source": "2016/QTR4/000086861116000124/sonc-20160831xex10_18.htm",
+   "family": "equity-award",
+   "n_provisions": 18,
+   "labels": [
+    "acceptance and acknowledgement of award",
+    "amendment",
+    "change of control",
+    "counterpart",
+    "determination of award",
+    "entire agreement",
+    "governing law",
+    "grant of award",
+    "heading",
+    "incorporation of the plan",
+    "nature of payment",
+    "no right to future award or employment",
+    "notice",
+    "other termination",
+    "payment of award",
+    "special circumstance",
+    "successor and assign",
+    "withholding"
+   ]
+  },
+  {
+   "source": "2017/QTR3/000114420417043199/v472550_ex10-1.htm",
+   "family": "equity-award",
+   "n_provisions": 10,
+   "labels": [
+    "action by company",
+    "adjustment provision",
+    "exercise period",
+    "interpretation",
+    "legality",
+    "no right as a stockholder",
+    "no right to continued service",
+    "stock option",
+    "termination",
+    "transferability"
+   ]
+  },
+  {
+   "source": "2017/QTR3/000114420417050743/v476228_ex10-1.htm",
+   "family": "equity-award",
+   "n_provisions": 20,
+   "labels": [
+    "compliance with security law",
+    "entire agreement",
+    "exercise of option",
+    "further instrument",
+    "grant of option",
+    "interpretation",
+    "method of exercise",
+    "method of payment",
+    "nontransferability of option",
+    "notice",
+    "representation of optionee",
+    "restriction on exercise",
+    "right as stockholder",
+    "severability",
+    "stock plan",
+    "successor and assign",
+    "tax consequence",
+    "tax consultation",
+    "taxation upon exercise of option",
+    "term of option"
+   ]
+  },
+  {
+   "source": "2017/QTR1/000114420417015877/v462333_ex10-2.htm",
+   "family": "other",
+   "n_provisions": 9,
+   "labels": [
+    "counterpart",
+    "further assurance",
+    "governing law",
+    "heading",
+    "modification",
+    "payment of expense",
+    "reaffirmation of loan agreement",
+    "third party right",
+    "waiver"
+   ]
+  },
+  {
+   "source": "2017/QTR2/000089710117000724/flexsteel171759_ex10-1.htm",
+   "family": "other",
+   "n_provisions": 20,
+   "labels": [
+    "agreement to pay attorney fee and expense",
+    "binding effect",
+    "book and record",
+    "certificate of completion",
+    "city s obligation at closing",
+    "closing",
+    "compliance with law",
+    "execution by facsimile",
+    "memorandum of development agreement",
+    "no implied waiver",
+    "no other exemption",
+    "non appropriation",
+    "non discrimination",
+    "preservation of property",
+    "real property tax",
+    "remedy on default by city",
+    "required minimum improvement",
+    "site preparation",
+    "term",
+    "termination date",
+    "transferability"
+   ]
+  },
+  {
+   "source": "2018/QTR3/000164033418001358/apyp_ex101.htm",
+   "family": "securities-transaction",
+   "n_provisions": 81,
+   "labels": [
+    "accountant",
+    "acknowledgment of dilution",
+    "acknowledgment regarding purchaser s purchase of security",
+    "amendment",
+    "application of takeover protection",
+    "authority",
+    "authorization",
+    "bank holding company act",
+    "blue sky filing",
+    "capitalization",
+    "certain fee",
+    "certain transaction",
+    "certain transaction and confidentiality",
+    "closing",
+    "compliance",
+    "construction",
+    "conversion procedure",
+    "disclosure",
+    "enforcement",
+    "entire agreement",
+    "execution",
+    "experience of the purchaser",
+    "fee and expense",
+    "filing consent and approval",
+    "financial statement",
+    "first closing",
+    "foreign corrupt practice",
+    "form d",
+    "full disclosure",
+    "general solicitation",
+    "governing law",
+    "heading",
+    "indemnification of purchaser",
+    "integration",
+    "intellectual property",
+    "internal accounting control",
+    "investment company",
+    "issuance of the security",
+    "labor relation",
+    "liquidated damage"
+   ]
+  },
+  {
+   "source": "2016/QTR4/000155837016009761/itg-20160930ex102d764d0.htm",
+   "family": "equity-award",
+   "n_provisions": 17,
+   "labels": [
+    "adjustment",
+    "amendment",
+    "annual stock unit",
+    "application of section 409a of the code",
+    "compliance with legal and trading requirement",
+    "continued service as an employee",
+    "distribution of share",
+    "effective date",
+    "forfeiture of unvested share unit",
+    "governing law",
+    "initial stock unit",
+    "no right to remain on the board",
+    "nonexclusivity of the subplan",
+    "right and restriction",
+    "termination of service",
+    "title and heading",
+    "unfunded status of award",
+    "vesting of award"
+   ]
+  },
+  {
+   "source": "2019/QTR1/000114420419003769/tv511973_ex10-1.htm",
+   "family": "employment",
+   "n_provisions": 29,
+   "labels": [
+    "additional option",
+    "annual salary",
+    "applicable law",
+    "attorney fee",
+    "bonuse",
+    "closing cost",
+    "consent to jurisdiction and venue",
+    "cooperation",
+    "counterpart",
+    "death",
+    "disability",
+    "election by company",
+    "election by executive",
+    "electronically transmitted document",
+    "entire agreement",
+    "execution by all party required to be binding",
+    "gender",
+    "heading",
+    "incorporation",
+    "moving expense",
+    "no assignment of right or delegation of duty by executive",
+    "no collateral representation",
+    "no third party beneficiary",
+    "notice",
+    "participation in employee benefit plan",
+    "preparation of agreement",
+    "reference",
+    "reimbursement of business expense",
+    "relocation adjustment",
+    "remedy cumulative",
+    "service as president and chief executive officer",
+    "severability",
+    "signing option",
+    "waiver"
+   ]
+  },
+  {
+   "source": "2016/QTR4/000159459016000273/exhibit101.htm",
+   "family": "employment",
+   "n_provisions": 8,
+   "labels": [
+    "at will employment",
+    "base salary",
+    "business expense",
+    "choice of law",
+    "nondisclosure",
+    "other obligation",
+    "requirement of employment",
+    "vacation"
+   ]
+  },
+  {
+   "source": "2018/QTR2/000117184318003268/exh_101.htm",
+   "family": "employment",
+   "n_provisions": 36,
+   "labels": [
+    "acknowledgement",
+    "amendment",
+    "annual leave",
+    "assignment",
+    "clawback",
+    "construction",
+    "cooperation",
+    "counterpart",
+    "definition of the company for section 6",
+    "dispute resolution",
+    "electronic salary slip",
+    "entire agreement",
+    "expiration of term",
+    "governing law",
+    "monitoring",
+    "non competition",
+    "non interference with business relation",
+    "non solicitation of employee and contractor",
+    "privacy",
+    "recreation pay",
+    "reimbursement of expense",
+    "resignation as officer or director",
+    "restrictive covenant agreement",
+    "salary",
+    "service and duty",
+    "severability",
+    "sick leave",
+    "study fund",
+    "survivorship",
+    "termination",
+    "termination by the company without cause or by executive for good reason",
+    "termination in connection with a change in control",
+    "termination upon death",
+    "travel expense",
+    "vesting of equity upon change of control",
+    "voluntary resignation by executive without good reason",
+    "waiver",
+    "withholding"
+   ]
+  },
+  {
+   "source": "2018/QTR1/000143774918001995/ex_104397.htm",
+   "family": "other",
+   "n_provisions": 13,
+   "labels": [
+    "continuation of obligation of company",
+    "determination of eligibility following change in control",
+    "general",
+    "heading",
+    "indemnification for expense incurred in serving as a witness",
+    "indemnification for expense of successful party",
+    "indemnitee s",
+    "liability insurance",
+    "non attribution of action of any indemnitee to any other indemnitee",
+    "payment of cost of determining eligibility",
+    "presumption and effect of certain proceeding",
+    "pronoun",
+    "reference",
+    "service by indemnitee",
+    "standard of conduct"
+   ]
+  },
+  {
+   "source": "2017/QTR1/000119312517072755/d339491dex101.htm",
+   "family": "credit",
+   "n_provisions": 407,
+   "labels": [
+    "acknowledgment",
+    "additional document",
+    "additional document and expense",
+    "additional guarantor",
+    "additional interest",
+    "adjusted consolidated ebitda",
+    "adjusted net operating income",
+    "agent",
+    "agent s head office",
+    "agent s special counsel",
+    "agreement",
+    "aloft atlanta joint venture",
+    "amendment",
+    "amendment and waiver",
+    "amendment to loan document",
+    "applicable law",
+    "appraisal",
+    "appraised value",
+    "approved brand",
+    "arranger",
+    "asset sale",
+    "assignment of interest",
+    "assignment of interest rate protection",
+    "assignment of lease and rent",
+    "authority document",
+    "authorization",
+    "authorized officer",
+    "authorized signer",
+    "bail in action",
+    "bail in legislation",
+    "bankruptcy",
+    "bankruptcy and litigation searche",
+    "bankruptcy code",
+    "base rate",
+    "base rate loan",
+    "borrower",
+    "borrower security agreement",
+    "borrowing base",
+    "borrowing base property or borrowing base property",
+    "borrowing base qualification document"
+   ]
+  },
+  {
+   "source": "2018/QTR1/000095015718000360/ex10-1.htm",
+   "family": "commercial",
+   "n_provisions": 169,
+   "labels": [
+    "academic standard",
+    "additional certification",
+    "additional information",
+    "admission support service",
+    "advisory committee make up and meeting",
+    "advisory committee recommendation",
+    "amendment and waiver",
+    "annual financial statement",
+    "annual new university budget",
+    "application of deposit credit",
+    "application of payment",
+    "audited financial statement",
+    "bankruptcy",
+    "book and record",
+    "breach of covenant",
+    "breach of representation and warranty",
+    "budget approval",
+    "business day convention",
+    "business office",
+    "buyout closing date",
+    "buyout option exercise",
+    "career service",
+    "cash transaction",
+    "change",
+    "change in academic cost",
+    "change in law",
+    "change of control",
+    "collateral",
+    "compliance",
+    "compliance with law",
+    "contributor cash transaction",
+    "covenant contributor",
+    "covenant purdue and new university",
+    "cross default",
+    "cumulative remedy",
+    "curriculum",
+    "default interest",
+    "definition",
+    "degree granting",
+    "discontinued course"
+   ]
+  },
+  {
+   "source": "2017/QTR3/000111776817001562/exhibit1088.htm",
+   "family": "credit",
+   "n_provisions": 13,
+   "labels": [
+    "application of payment",
+    "assignment",
+    "collection expense",
+    "governing law",
+    "heading",
+    "new note",
+    "notice",
+    "payment",
+    "prepayment",
+    "severability",
+    "unsecured indebtedness",
+    "usury",
+    "waiver"
+   ]
+  },
+  {
+   "source": "2019/QTR2/000121390019009397/f8k050319ex10-5_nanoflex.htm",
+   "family": "securities-transaction",
+   "n_provisions": 41,
+   "labels": [
+    "absence of litigation",
+    "accredited investor status",
+    "acknowledgment of dilution",
+    "acknowledgment regarding buyer purchase of security",
+    "additional investment option",
+    "amendment",
+    "authorization",
+    "authorization enforcement",
+    "bad actor",
+    "breach of covenant",
+    "breach of representation and warranty by the company",
+    "closing date",
+    "corporate existence",
+    "counterpart",
+    "enforcement",
+    "entire agreement",
+    "expense",
+    "filing",
+    "form of payment",
+    "further assurance",
+    "governing law",
+    "governmental review",
+    "heading",
+    "information",
+    "investment purpose",
+    "issuance of share",
+    "listing",
+    "no conflict",
+    "no integrated offering",
+    "no integration",
+    "no short sale",
+    "no strict construction",
+    "organization and qualification",
+    "purchase of note",
+    "reliance on exemption",
+    "remedy",
+    "residency",
+    "severability",
+    "signature by facsimile",
+    "successor and assign"
+   ]
+  }
+ ],
+ "family_commercial_sample": [
+  {
+   "source": "2016/QTR4/000149315216013851/ex10-2.htm",
+   "n_provisions": 31,
+   "labels": [
+    "access",
+    "acknowledgement of security interest",
+    "audit",
+    "board resolution",
+    "certain fee",
+    "collection on account",
+    "compliance with law and court order",
+    "counterpart",
+    "customer",
+    "effectiveness of agreement",
+    "entire agreement",
+    "general",
+    "governing law",
+    "governmental authorization",
+    "intellectual property right",
+    "interpretation",
+    "litigation",
+    "name change",
+    "no successor liability",
+    "no third party beneficiary",
+    "noncontravention",
+    "permit",
+    "recital incorporated",
+    "required consent",
+    "retained asset",
+    "segregation and delivery of foreclosed collateral by the debtor",
+    "tax return",
+    "transfer document",
+    "transferred subsidiary",
+    "transition service agreement",
+    "undisclosed liability"
+   ]
+  },
+  {
+   "source": "2016/QTR1/000162828016011699/itc20151231ex_10153.htm",
+   "n_provisions": 34,
+   "labels": [
+    "abandonment",
+    "affiliate status of party",
+    "amendment",
+    "assigning party to remain responsible",
+    "continued operation",
+    "cure and default",
+    "force majeure defined",
+    "forced outage",
+    "general",
+    "indemnification procedure",
+    "load growth and reliability need",
+    "local distribution company assignment right",
+    "local distribution company s indemnification",
+    "maintenance of common facility and jointly used asset",
+    "mutual agreement",
+    "order of disclosure",
+    "outage authority and coordination",
+    "planned outage",
+    "regulatory filing",
+    "remedy regarding confidentiality",
+    "right to compel performance",
+    "scope",
+    "standard of care",
+    "station power",
+    "survival",
+    "system restoration plan participation",
+    "term",
+    "termination on default",
+    "transmission owner assignment right",
+    "transmission owner s indemnification",
+    "use of information or documentation"
+   ]
+  },
+  {
+   "source": "2016/QTR4/000114420416141761/v455943_ex10-1.htm",
+   "n_provisions": 35,
+   "labels": [
+    "acceleration",
+    "amortization",
+    "annulment of default",
+    "authorization and non contravention",
+    "cash advance",
+    "cash collateral account",
+    "change of control",
+    "collateral",
+    "compliance with legal requirement",
+    "cross default",
+    "cumulative remedy",
+    "disposition",
+    "entry into agreement",
+    "exchange",
+    "exercise of right",
+    "further assurance",
+    "intellectual property",
+    "liquidation",
+    "maintenance of existence",
+    "management of patent",
+    "management of patent and monetization activity",
+    "minimum liquidity",
+    "obligation under patent purchase agreement",
+    "operation in conformity with law etc",
+    "organization and business",
+    "other covenant",
+    "patent license",
+    "payment",
+    "payment of expense",
+    "preservation of patent",
+    "public announcement",
+    "qualification",
+    "reporting",
+    "representation and warranty",
+    "repurchase right",
+    "required approval",
+    "specific performance",
+    "statement",
+    "tax and other charge"
+   ]
+  },
+  {
+   "source": "2017/QTR1/000010577017000011/ex1040licenseagreement_2016.htm",
+   "n_provisions": 28,
+   "labels": [
+    "acknowledgement of license",
+    "additional fee and commission",
+    "assistance",
+    "authority to enter agreement",
+    "continuing right upon expiration",
+    "counterpart",
+    "designation and disclosure of special material formula or process",
+    "disclaimer",
+    "duty to assist",
+    "entire agreement",
+    "exception to payment of royalty",
+    "exchange of document",
+    "expense of furnishing know how",
+    "furnishing of know how",
+    "governing law and venue",
+    "heading",
+    "modification and amendment",
+    "negotiation of sublicensing right",
+    "no assumption of liability indemnification",
+    "notice",
+    "option to bring suit",
+    "quality assurance",
+    "restriction on manufacturing site",
+    "right to bring suit",
+    "severability",
+    "survival",
+    "term",
+    "transferability of right and obligation"
+   ]
+  },
+  {
+   "source": "2016/QTR2/000119312516529481/d174159dex104.htm",
+   "n_provisions": 21,
+   "labels": [
+    "amendment",
+    "assignability",
+    "communication and collaboration",
+    "confidentiality",
+    "force majeure",
+    "governing law",
+    "grant of license",
+    "heading",
+    "limitation and reservation",
+    "limitation of liability",
+    "misdirected communication",
+    "mutual drafting",
+    "ownership of the mark",
+    "performance",
+    "recordation",
+    "recovery of fee",
+    "registration",
+    "right and remedy",
+    "specific performance",
+    "sublicensing",
+    "wall"
+   ]
+  },
+  {
+   "source": "2016/QTR2/000035470716000143/exhibit101.htm",
+   "n_provisions": 36,
+   "labels": [
+    "ability to supply",
+    "certificate of insurance",
+    "conflict of interest",
+    "contract is not an asset",
+    "counterpart",
+    "delivered",
+    "delivery in bulk to company s barge from seller s pipeline or terminal",
+    "effective date",
+    "entire agreement",
+    "environmental pollution",
+    "failure to procure insurance",
+    "fee tax assessment levy and impost",
+    "hawaii electric light company inc",
+    "heading",
+    "indemnification",
+    "indemnitee s right to control its defense",
+    "inspection",
+    "insurance paid",
+    "limitation of liability",
+    "material safety compliance",
+    "method of payment",
+    "miscellaneous",
+    "modification",
+    "operational contact",
+    "permit and license",
+    "pricing",
+    "quality",
+    "quality of fuel to be supplied",
+    "quantity of fuel to be delivered",
+    "record",
+    "release liability",
+    "right to audit",
+    "rounding",
+    "routine communication",
+    "seller warranty",
+    "spill",
+    "term",
+    "vessel",
+    "waiver and severability",
+    "waiver of subrogation"
+   ]
+  },
+  {
+   "source": "2016/QTR2/000119312516529487/d172815dex101.htm",
+   "n_provisions": 37,
+   "labels": [
+    "access",
+    "access requirement",
+    "amendment",
+    "audit assistance",
+    "awi and afi obligation",
+    "charge for service",
+    "destruction",
+    "dispute resolution",
+    "establishment",
+    "further assurance",
+    "governing law",
+    "heading",
+    "indemnification procedure",
+    "independent contractor",
+    "information transmission",
+    "interdependency",
+    "late payment",
+    "liability",
+    "mutual cooperation",
+    "mutual drafting",
+    "no release",
+    "no set off",
+    "obligation to re perform",
+    "ownership",
+    "privacy and data protection law",
+    "procedure",
+    "protective arrangement",
+    "provider indemnity",
+    "return or destruction",
+    "severability",
+    "subcontracting",
+    "survival of covenant",
+    "tax",
+    "term",
+    "third party beneficiary",
+    "third party claim",
+    "title to intellectual property",
+    "transitional nature of service",
+    "waiver of default"
+   ]
+  },
+  {
+   "source": "2016/QTR2/000119312516596119/d196115dex108.htm",
+   "n_provisions": 57,
+   "labels": [
+    "acceptance",
+    "access to review material",
+    "affiliate and third party",
+    "annual fee",
+    "audit of asset representation reviewer",
+    "completion of review for certain subject lease",
+    "compliance",
+    "confirmation of scope",
+    "delegation of obligation",
+    "disclosure",
+    "dispute resolution",
+    "effectiveness of resignation or removal",
+    "eligibility",
+    "eligibility requirement for asset representation reviewer",
+    "engagement",
+    "engagement of successor asset representation reviewer",
+    "governing law",
+    "heading",
+    "identification of subject lease",
+    "indemnification",
+    "independence of asset representation reviewer",
+    "inspection of asset representation reviewer",
+    "limitation of liability of owner trustee",
+    "limitation on liability",
+    "limitation on right of other",
+    "maintenance of review material",
+    "merger consolidation or succession",
+    "missing or insufficient review material",
+    "modification",
+    "no conflict and no violation",
+    "no petition",
+    "no resignation of asset representation reviewer",
+    "notice",
+    "notice of breach",
+    "notice of resignation or removal",
+    "organization and qualification",
+    "payment of fee and indemnity",
+    "personnel",
+    "power authority and enforceability",
+    "previously reviewed lease"
+   ]
+  },
+  {
+   "source": "2018/QTR4/000117633418000122/exhibit101stockpurchaseagr.htm",
+   "n_provisions": 37,
+   "labels": [
+    "amendment or modification",
+    "closing",
+    "confidentiality",
+    "consent",
+    "counterpart",
+    "direct claim",
+    "direct expense",
+    "entire agreement",
+    "equitable remedy",
+    "fee and expense",
+    "further assurance",
+    "governing law",
+    "grant of license",
+    "independent contractor relationship",
+    "invalid provision",
+    "jointly drafted",
+    "monthly fee",
+    "no assignment",
+    "no ownership right or license",
+    "no third party beneficiary",
+    "nontransferable",
+    "payment pricing and billing",
+    "ratification of the omnibus agreement",
+    "record",
+    "scope of management service",
+    "settlement of third party claim",
+    "standard of performance",
+    "submission to jurisdiction",
+    "successor and assign",
+    "term",
+    "use",
+    "variation",
+    "waiver",
+    "waiver of jury trial"
+   ]
+  },
+  {
+   "source": "2017/QTR3/000134012217000158/exhibit102-q22017.htm",
+   "n_provisions": 201,
+   "labels": [
+    "acceleration",
+    "acknowledgement",
+    "acknowledgment",
+    "additional covenant",
+    "additional inspection right",
+    "additional master netting and setoff",
+    "additional transaction term and guideline",
+    "adjustment to contract nomination",
+    "adjustment to target month end crude volume",
+    "adjustment to target volume",
+    "amendment",
+    "ancillary contract",
+    "applicable fee",
+    "applicable range",
+    "assignment",
+    "assignment purchase and conveyance",
+    "bulk transaction",
+    "change in weekly crude projection",
+    "change to target month end product volume",
+    "closeout",
+    "colorado city tariff",
+    "communication protocol",
+    "communication regarding nomination and delivery",
+    "company interim procurement contract crude payment",
+    "company interim tank crude payment",
+    "company purchase",
+    "company purchase agreement price",
+    "company s right",
+    "company sale",
+    "completeness and accuracy of record",
+    "compliance with law",
+    "condition and maintenance",
+    "condition to macquarie delivery of crude",
+    "confidentiality",
+    "confirmation procedure",
+    "constraint on target month end crude volume",
+    "contract nomination",
+    "coordination of resolution of dispute with third party",
+    "correction of reading",
+    "cost related to shortfall of crude oil"
+   ]
+  },
+  {
+   "source": "2016/QTR3/000088077116000163/scln-20160630xex10_1.htm",
+   "n_provisions": 25,
+   "labels": [
+    "amendment",
+    "assignment",
+    "consequence of termination",
+    "delivery",
+    "disclaimer",
+    "disclaimer of consequential damage",
+    "entire agreement",
+    "forecasting and ordering",
+    "governing law",
+    "indemnification by customer",
+    "indemnification procedure",
+    "jurisdiction",
+    "limitation of liability",
+    "maintenance by lonza of safety stock",
+    "minimum quantity",
+    "notice",
+    "payment of cancellation fee",
+    "performance of service",
+    "product quantity",
+    "project management",
+    "project plan",
+    "rescheduling",
+    "steering committee",
+    "storage",
+    "supply of customer information and customer material",
+    "survival",
+    "term"
+   ]
+  },
+  {
+   "source": "2016/QTR1/000088077116000135/scln-20151231ex10429b2e8.htm",
+   "n_provisions": 88,
+   "labels": [
+    "accrued liability",
+    "adverse event reporting",
+    "amendment",
+    "amendment of tier two agreement",
+    "anti corruption training",
+    "assignment",
+    "assignment of license",
+    "business conduct",
+    "company right of audit and investigation",
+    "competing product",
+    "compliance with law",
+    "confidentiality of this agreement",
+    "construction",
+    "continuing obligation to advise",
+    "conversion of exclusivity to non exclusivity",
+    "cooperation",
+    "coordination with importer",
+    "counterpart",
+    "custom",
+    "delivery of product",
+    "disclaimer",
+    "disclosure to u s government",
+    "dispute resolution",
+    "distribution to tier two distributor",
+    "documentation",
+    "entire agreement",
+    "example 1",
+    "example 2",
+    "force majeure",
+    "general",
+    "governing law",
+    "governmental consent",
+    "heading",
+    "importer policy certification",
+    "indemnity procedure",
+    "independent contractor",
+    "inspection of facility",
+    "inspection of product",
+    "insurance",
+    "inventory"
+   ]
+  },
+  {
+   "source": "2017/QTR4/000119312517313831/d437791dex101.htm",
+   "n_provisions": 29,
+   "labels": [
+    "air travel",
+    "airbus pilot instructor course apic",
+    "airbus world",
+    "application of payment",
+    "assignment",
+    "certificate of acceptance",
+    "confidentiality",
+    "customer originated change coc",
+    "duplicate remedy",
+    "exclusivity of warranty",
+    "limitation on credit",
+    "no representation outside of this agreement",
+    "notice and defense of claim",
+    "operation course",
+    "payment in full",
+    "performance",
+    "proprietary right",
+    "remedy",
+    "revision service",
+    "seller s responsibility",
+    "seller s right",
+    "transferability",
+    "transportation cost",
+    "type specific cabin crew training course",
+    "waiver",
+    "warranty claim substantiation",
+    "warranty for corrected replacement or repaired warranted part",
+    "warranty period"
+   ]
+  },
+  {
+   "source": "2017/QTR2/000107878217000742/f8k051817_ex10z1.htm",
+   "n_provisions": 42,
+   "labels": [
+    "advertising",
+    "amendment or modification",
+    "assignee",
+    "assignment",
+    "binding upon successor",
+    "book and record",
+    "change of control",
+    "confidential information",
+    "counterpart",
+    "disclaimer",
+    "effect of delay",
+    "effect of termination",
+    "entire contract",
+    "exclusive license",
+    "expense and proceed of litigation",
+    "governing law venue and jurisdiction",
+    "gross sale",
+    "indemnification",
+    "independent contractor",
+    "initiation",
+    "intellectual property right",
+    "interest",
+    "know how",
+    "licensee right to discontinue prosecution",
+    "licensor s right to sue",
+    "licensor shall own improvement by the inventor",
+    "limit on liability",
+    "limitation",
+    "no implied license",
+    "no representation or warranty regarding patent of third party",
+    "notice",
+    "option of licensee",
+    "past act",
+    "patent attorney",
+    "payment",
+    "product",
+    "product patent non assertion",
+    "prosecution cost",
+    "remedy",
+    "report"
+   ]
+  },
+  {
+   "source": "2018/QTR4/000119312518347842/d670386dex101.htm",
+   "n_provisions": 87,
+   "labels": [
+    "absence of further requirement",
+    "absence of material labor dispute",
+    "absence of proceeding",
+    "accounting control",
+    "adjustment for share split",
+    "amendment",
+    "anti corruption law",
+    "anti money laundering law",
+    "applicable law",
+    "approval for listing",
+    "authorization and execution of agreement",
+    "authorization of capital stock",
+    "authorization of placement share",
+    "certificate",
+    "change of circumstance",
+    "comfort letter",
+    "commission agreement",
+    "company counsel legal opinion",
+    "compliance with applicable law",
+    "compliance with erisa",
+    "compliance with law",
+    "compliance with registration requirement",
+    "compliance with sanction",
+    "compliance with sarbane oxley",
+    "consent to jurisdiction",
+    "counterpart",
+    "delivery of placement share",
+    "delivery of registration statement and prospectus",
+    "description of capital stock",
+    "disclosure control",
+    "distribution of offering material by the company",
+    "document incorporated by reference",
+    "earning statement",
+    "entire agreement",
+    "environmental law",
+    "financial statement",
+    "finra disclosure",
+    "foreign corrupt practice act",
+    "good standing of the company",
+    "hcw counsel legal opinion"
+   ]
+  },
+  {
+   "source": "2017/QTR4/000119312517370782/d500481dex101.htm",
+   "n_provisions": 69,
+   "labels": [
+    "additional study for regulatory approval of current product in europe",
+    "alliance manager",
+    "allocation of payment",
+    "almirall",
+    "almirall cost",
+    "almirall indemnification",
+    "almirall patent right",
+    "applicable law venue",
+    "athenex cost",
+    "certain disclosure",
+    "counterpart",
+    "currency exchange",
+    "current product payment",
+    "development guideline",
+    "development plan",
+    "disclaimer",
+    "early termination",
+    "employee and agent",
+    "entire agreement",
+    "financial accounting standard",
+    "first demand bank guarantee",
+    "force majeure",
+    "further assurance",
+    "general",
+    "good faith collaboration",
+    "grant by athenex",
+    "indemnity",
+    "independent contractor",
+    "information disclosure",
+    "information on marketing activity",
+    "inspection",
+    "interpretation",
+    "limitation of liability",
+    "limitation of power",
+    "line extension product payment",
+    "no third party beneficiary",
+    "notification of regulatory correspondence",
+    "ongoing disclosure",
+    "orange book listing",
+    "other termination"
+   ]
+  },
+  {
+   "source": "2018/QTR4/000121390018014632/f10q0918ex10-5_healthier.htm",
+   "n_provisions": 34,
+   "labels": [
+    "acceptance and rejection of purchase order",
+    "amendment",
+    "assignment",
+    "choice of forum",
+    "choice of law",
+    "compliance with law",
+    "confidential information",
+    "counterpart",
+    "disclaimer",
+    "entire agreement",
+    "exclusive appointment",
+    "force maieure",
+    "initial order",
+    "insurance",
+    "limitation of liability",
+    "limited product warranty",
+    "no right to appoint sub distributor",
+    "no third party beneficiary",
+    "notice",
+    "order",
+    "payment term",
+    "post term resale",
+    "price",
+    "purchase money security interest",
+    "relationship of the party",
+    "resale price",
+    "seller s trademark license grant",
+    "severability",
+    "shipment and delivery requirement",
+    "successor and assign",
+    "survival",
+    "term",
+    "term of sale",
+    "title and risk of loss",
+    "waiver",
+    "waiver of jury trial"
+   ]
+  },
+  {
+   "source": "2018/QTR3/000149315218009518/ex10-1.htm",
+   "n_provisions": 79,
+   "labels": [
+    "adequate assurance",
+    "affiliation with parmjit parmar",
+    "allocation of the purchase price",
+    "assignment",
+    "assignment motion and order",
+    "assignment of certain contract",
+    "audited financial statement",
+    "authorization",
+    "book and record",
+    "break up fee",
+    "broker",
+    "broker or finder",
+    "bulk sale law",
+    "certificate",
+    "consent to the transaction",
+    "construction",
+    "consummation of closing",
+    "cooperation of the party after closing",
+    "cure amount",
+    "defense of order",
+    "disclaimer",
+    "effect of termination",
+    "erisa",
+    "erisa and related matter",
+    "exception",
+    "exhibit and schedule",
+    "expense",
+    "expense reimbursement",
+    "financial information",
+    "funding",
+    "governmental approval",
+    "governmental or regulatory approval",
+    "instrument of conveyance assumption or assignment",
+    "insurance",
+    "legal proceeding",
+    "litigation",
+    "nature and survival of representation and warranty",
+    "necessary property",
+    "no conflict with other instrument or agreement",
+    "no injunction"
+   ]
+  },
+  {
+   "source": "2017/QTR3/000155837017006506/avxs-20170630ex103924cba.htm",
+   "n_provisions": 29,
+   "labels": [
+    "adjustment of fee for license",
+    "annual maintenance fee",
+    "applicable law",
+    "assignment",
+    "compliance with law",
+    "confidential information",
+    "counterpart",
+    "cumulative right and remedy",
+    "defense of infringement claim",
+    "diligence obligation",
+    "entire agreement",
+    "further assurance",
+    "government right",
+    "improvement",
+    "initial fee",
+    "insurance",
+    "license grant",
+    "licensee s right to terminate",
+    "marking",
+    "no discrimination",
+    "relationship",
+    "royalty",
+    "royalty payment period",
+    "severability and reformation",
+    "term of agreement",
+    "term of confidentiality",
+    "transfer of licensed know how",
+    "treatment of confidential information",
+    "waiver"
+   ]
+  },
+  {
+   "source": "2017/QTR2/000155837017004047/sn-20170331ex10854bbda.htm",
+   "n_provisions": 255,
+   "labels": [
+    "access to capital",
+    "adjustment",
+    "adjustment for unit split",
+    "advance payment",
+    "affiliate",
+    "affiliate transaction",
+    "aggregation of security",
+    "allocation for capital account purpose",
+    "allocation to separately managed account etc",
+    "allocation to side by side and similar fund",
+    "amendment",
+    "amendment procedure",
+    "annex d",
+    "appearance as a witness",
+    "applicable law",
+    "approval and authority",
+    "arbitration",
+    "arrangement with banking institution",
+    "assignment",
+    "assignment and binding effect",
+    "assignment of right",
+    "audit right",
+    "authority",
+    "authorization",
+    "available cash",
+    "bankruptcy related event",
+    "binding award",
+    "binding effect",
+    "book and record",
+    "business conduct",
+    "buyer s obligation",
+    "certain limitation",
+    "certificate",
+    "change in owner s ownership",
+    "chargeback of minimum gain attributable to member nonrecourse debt",
+    "class a unit",
+    "communication",
+    "company information",
+    "company minimum gain chargeback",
+    "compensation and reimbursement"
+   ]
+  },
+  {
+   "source": "2016/QTR3/000156459016023738/advm-ex103_297.htm",
+   "n_provisions": 21,
+   "labels": [
+    "amendment",
+    "counterpart and signature",
+    "disclosure",
+    "effect of termination",
+    "entire agreement",
+    "governing law",
+    "indemnification of annapurna",
+    "indemnification of cornell",
+    "independent contractor",
+    "inspection by annapurna",
+    "inspection by regulatory authority",
+    "material",
+    "obligation",
+    "permitted disclosure",
+    "phi",
+    "publicity",
+    "service",
+    "severability",
+    "tax",
+    "term",
+    "waiver"
+   ]
+  },
+  {
+   "source": "2016/QTR1/000145151416000070/exhibit10130mar2016.htm",
+   "n_provisions": 46,
+   "labels": [
+    "accredited investor",
+    "agreement to extension of the license agreement",
+    "agreement to license trademark",
+    "amendment",
+    "approval and consent",
+    "asset",
+    "assignment",
+    "authority",
+    "binding",
+    "bonus",
+    "broker",
+    "buyer s option to purchase trademark",
+    "capitalization",
+    "closing",
+    "compliance with law",
+    "consent",
+    "counterpart",
+    "delivery of document",
+    "effect of termination",
+    "enforceability",
+    "entirety of agreement",
+    "further assurance",
+    "governing law",
+    "independent agreement",
+    "jurisdiction",
+    "liability",
+    "license fee for trademark",
+    "litigation",
+    "no adverse decision",
+    "no third party right",
+    "no violation",
+    "non compete",
+    "organization",
+    "organization and good standing",
+    "performance",
+    "proceeding",
+    "purchase permitted by applicable law",
+    "reasonable effort",
+    "receipt of document",
+    "reference to time"
+   ]
+  },
+  {
+   "source": "2019/QTR1/000139952919000005/exhibit1036.htm",
+   "n_provisions": 69,
+   "labels": [
+    "absence of debarment",
+    "action regarding regulatory authority",
+    "alliance manager",
+    "assignment",
+    "availability of employee",
+    "binding effect",
+    "commercialization by lilly",
+    "competing product initial reduction",
+    "competing product royalty elimination",
+    "compliance with anti corruption law",
+    "compliance with internal compliance code",
+    "compliance with law",
+    "compliance with party specific regulation",
+    "compliance with this agreement",
+    "conduct pending hsr clearance date",
+    "construction",
+    "cooperation",
+    "counterpart",
+    "covenant",
+    "cumulative remedy",
+    "dicerna background ip",
+    "dicerna record of activity under research program",
+    "dicerna right to subcontract",
+    "english language",
+    "expense",
+    "export",
+    "extension to affiliate",
+    "force majeure",
+    "further assurance",
+    "galxc patent and dicerna background ip",
+    "governing law",
+    "ind filing",
+    "indemnification by dicerna",
+    "indemnification by lilly",
+    "know how transfer",
+    "license grant to dicerna",
+    "license grant to lilly",
+    "lilly forward looking statement",
+    "limitation",
+    "management of background patent"
+   ]
+  },
+  {
+   "source": "2016/QTR4/000156459016027375/ingn-ex101_119.htm",
+   "n_provisions": 60,
+   "labels": [
+    "advertising",
+    "amendment",
+    "appointment as distributor",
+    "assignment and binding effect",
+    "cancellation of order",
+    "change in control",
+    "claim for indemnification",
+    "compelled disclosure",
+    "compliance with law",
+    "confidentiality",
+    "conflict of interest",
+    "construction",
+    "customer and sale reporting",
+    "dispute resolution",
+    "distributor",
+    "effect of termination",
+    "entire agreement",
+    "exception",
+    "field service and technical support",
+    "finance and personnel",
+    "force majeure",
+    "further assurance",
+    "general and product liability insurance",
+    "governing law",
+    "governmental approval registration license and permit",
+    "import and export requirement",
+    "independent contractor",
+    "initial term",
+    "insurance",
+    "interpretation",
+    "invoicing",
+    "iso 9000 and ce mark",
+    "limitation of liability",
+    "limitation on liability",
+    "local language requirement",
+    "modification and discontinuation of product",
+    "no other right",
+    "no other warranty",
+    "no waiver",
+    "order"
+   ]
+  },
+  {
+   "source": "2016/QTR2/000155837016006514/avav-20160430ex103110562.htm",
+   "n_provisions": 23,
+   "labels": [
+    "arbitration",
+    "assignment",
+    "conflict of interest",
+    "consulting service",
+    "counterpart",
+    "email",
+    "evidence of citizenship or immigrant status",
+    "facsimile",
+    "indemnity",
+    "independent contractor",
+    "integration",
+    "invoice and payment",
+    "no employee benefit",
+    "notice",
+    "preparation of this agreement",
+    "progress report",
+    "proprietary right",
+    "right to decline",
+    "subcontract",
+    "subject heading",
+    "task order",
+    "term",
+    "termination",
+    "warranty"
+   ]
+  },
+  {
+   "source": "2018/QTR3/000119312518246060/d594543dex102.htm",
+   "n_provisions": 30,
+   "labels": [
+    "amendment",
+    "change",
+    "charge for the service",
+    "complete agreement",
+    "construction",
+    "counterpart",
+    "data transmission",
+    "disclaimer of consequential damage",
+    "disclaimer of warranty",
+    "effect if separation doe not occur",
+    "force majeure",
+    "general",
+    "general service provider indemnification",
+    "general service recipient indemnification",
+    "governing law",
+    "initial term",
+    "inspection right",
+    "invoice",
+    "liability cap",
+    "limited remedy",
+    "maintenance of book and record",
+    "no third party beneficiary",
+    "payment",
+    "provision of service",
+    "relationship of the party",
+    "return or destruction of confidential information",
+    "severability",
+    "survival",
+    "tax",
+    "termination for convenience",
+    "transitional nature of service",
+    "waiver",
+    "waiver of jury trial"
+   ]
+  },
+  {
+   "source": "2016/QTR4/000147793216013477/frzt_ex1039.htm",
+   "n_provisions": 34,
+   "labels": [
+    "allocation of risk",
+    "amendment",
+    "attorney fee",
+    "audit",
+    "competition notification",
+    "confidential information",
+    "confidentiality",
+    "construction of agreement",
+    "copyright and trademark notice",
+    "counterpart",
+    "disclaimer",
+    "entire agreement",
+    "force majeure",
+    "governing law",
+    "indemnification by licensee",
+    "indemnification by licensor",
+    "licensed work",
+    "licensee warranty",
+    "licensor intellectual property right",
+    "marketing support",
+    "notice",
+    "ownership",
+    "permission to use licensor s name",
+    "press release",
+    "relationship of the party",
+    "royalty",
+    "severability",
+    "survival",
+    "tax",
+    "term",
+    "termination occurrence",
+    "territory",
+    "waiver",
+    "waiver of consequential damage"
+   ]
+  },
+  {
+   "source": "2018/QTR3/000147793218004682/loop_ex103.htm",
+   "n_provisions": 33,
+   "labels": [
+    "acceptance of proposed contract",
+    "amendment",
+    "assignment",
+    "assignment of transferred contract",
+    "choice of law",
+    "compelled disclosure",
+    "confidentiality of agreement",
+    "consent",
+    "counterpart",
+    "customer interface",
+    "dispute",
+    "effect of termination",
+    "entire agreement",
+    "exclusivity",
+    "further assurance",
+    "governing law",
+    "independent contractor",
+    "limitation of liability",
+    "loop sale contract",
+    "no conflict",
+    "no other representation",
+    "no third party beneficiary",
+    "obligation",
+    "other termination",
+    "product branding",
+    "severability",
+    "spv",
+    "successor and assign",
+    "survival",
+    "term",
+    "termination for breach",
+    "waiver"
+   ]
+  },
+  {
+   "source": "2016/QTR4/000155837016009951/bpmc-20160930ex102db01b5.htm",
+   "n_provisions": 65,
+   "labels": [
+    "alternate manufacturing facility and manufacturer",
+    "analytical performance",
+    "assignment",
+    "background intellectual property",
+    "blueprint foreground intellectual property",
+    "blueprint responsibility",
+    "certification",
+    "compelled disclosure",
+    "conflicting provision",
+    "contract",
+    "counterpart and signature",
+    "defense and enforcement",
+    "diagnostic reimbursement",
+    "disclaimer",
+    "dispute resolution",
+    "entire agreement",
+    "equitable relief",
+    "financial record",
+    "force majeure",
+    "general principle",
+    "general warranty",
+    "independent development",
+    "initial press release",
+    "inspection audit or investigation of qiagen by regulatory authority",
+    "inspection finding and response",
+    "joint steering committee",
+    "late payment interest",
+    "law",
+    "license relevant for the blueprint compound",
+    "license relevant for the qiagen ivd",
+    "license relevant to biomarker",
+    "limitation of damage",
+    "medical affair activity",
+    "meeting",
+    "modification of agreement",
+    "no debarment or prohibited payment",
+    "no third party beneficiary",
+    "non confidential information",
+    "non routine matter",
+    "notice"
+   ]
+  },
+  {
+   "source": "2017/QTR4/000072361217000145/gmmy2018purchase_agreement.htm",
+   "n_provisions": 32,
+   "labels": [
+    "abg and its subsidiary",
+    "advertising",
+    "attachment 1b",
+    "attachment 3",
+    "attachment 3a",
+    "buyback provision",
+    "choice of law",
+    "confidentiality",
+    "dealer",
+    "delivery",
+    "depreciation rate",
+    "document retention and audit",
+    "entire agreement",
+    "force majeure",
+    "general term and condition",
+    "gm obligation to pay risk incentive",
+    "gm payment",
+    "gm purchase obligation",
+    "holding period",
+    "minimum equipment",
+    "minimum purchase for eligibility",
+    "order cancellation",
+    "payment term",
+    "repurchase unit volume",
+    "requirement to make necessary repair",
+    "sirius xm",
+    "specific unit"
+   ]
+  }
+ ],
+ "family_audit_review": {
+  "commercial": {
+   "date": "2026-11-28",
+   "reviewed": 30,
+   "correct": 24,
+   "not_commercial_sample_indexes": [
+    0,
+    2,
+    14,
+    17,
+    19,
+    21
+   ],
+   "not_commercial_what": "0 and 2 credit/security paper; 14 underwriting agreement; 17 bankruptcy asset purchase; 19 limited-partnership agreement; 21 trademark purchase with licence-back",
+   "borderline_counted_commercial": "7 (asset-representations reviewer services, in a securitisation)",
+   "method": "judged from each contract's heading list (labels) only, not from the exhibit text",
+   "sources": [
+    "2016/QTR4/000149315216013851/ex10-2.htm",
+    "2016/QTR1/000162828016011699/itc20151231ex_10153.htm",
+    "2016/QTR4/000114420416141761/v455943_ex10-1.htm",
+    "2017/QTR1/000010577017000011/ex1040licenseagreement_2016.htm",
+    "2016/QTR2/000119312516529481/d174159dex104.htm",
+    "2016/QTR2/000035470716000143/exhibit101.htm",
+    "2016/QTR2/000119312516529487/d172815dex101.htm",
+    "2016/QTR2/000119312516596119/d196115dex108.htm",
+    "2018/QTR4/000117633418000122/exhibit101stockpurchaseagr.htm",
+    "2017/QTR3/000134012217000158/exhibit102-q22017.htm",
+    "2016/QTR3/000088077116000163/scln-20160630xex10_1.htm",
+    "2016/QTR1/000088077116000135/scln-20151231ex10429b2e8.htm",
+    "2017/QTR4/000119312517313831/d437791dex101.htm",
+    "2017/QTR2/000107878217000742/f8k051817_ex10z1.htm",
+    "2018/QTR4/000119312518347842/d670386dex101.htm",
+    "2017/QTR4/000119312517370782/d500481dex101.htm",
+    "2018/QTR4/000121390018014632/f10q0918ex10-5_healthier.htm",
+    "2018/QTR3/000149315218009518/ex10-1.htm",
+    "2017/QTR3/000155837017006506/avxs-20170630ex103924cba.htm",
+    "2017/QTR2/000155837017004047/sn-20170331ex10854bbda.htm",
+    "2016/QTR3/000156459016023738/advm-ex103_297.htm",
+    "2016/QTR1/000145151416000070/exhibit10130mar2016.htm",
+    "2019/QTR1/000139952919000005/exhibit1036.htm",
+    "2016/QTR4/000156459016027375/ingn-ex101_119.htm",
+    "2016/QTR2/000155837016006514/avav-20160430ex103110562.htm",
+    "2018/QTR3/000119312518246060/d594543dex102.htm",
+    "2016/QTR4/000147793216013477/frzt_ex1039.htm",
+    "2018/QTR3/000147793218004682/loop_ex103.htm",
+    "2016/QTR4/000155837016009951/bpmc-20160930ex102db01b5.htm",
+    "2017/QTR4/000072361217000145/gmmy2018purchase_agreement.htm"
+   ]
+  },
+  "other_families": {
+   "note": "A 60-contract mixed sample was reviewed once under the first version of the family signatures: 41 of 43 classified contracts were in the right family; the two errors were a convertible note placed in commercial and an equity award placed in employment. The signatures were then tightened (commercial now needs 4 signals and the strictly highest score; asset-purchase added) and the non-commercial families were not re-reviewed."
+  }
+ }
+}

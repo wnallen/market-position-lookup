@@ -1,0 +1,2363 @@
+rubric: references/ex10-terms-rubric.md
+read: '2026-12-03'
+reader: a general-purpose model, one batch of up to three documents per reader, CUAD calibration contracts mixed
+  in under neutral file names
+checks: 'every quote was found verbatim in the text read; a number not found in its quote, and a category with no
+  supporting word in its quote, were dropped and are listed under ''dropped''; a ''present'' whose quote was not
+  found has present: null'
+source: 'CUAD v1 (CC BY 4.0): 50 contracts drawn at random (seed 20261203) from those whose title names services,
+  outsourcing, maintenance, support, hosting, software or development; ''reference'' is the CUAD cap layer''s class
+  (scripts/build_index_cap_classes.py) and CUAD''s own labels'
+contracts: 50
+readings:
+- title: IMAGEWARESYSTEMSINC_12_20_1999-EX-10.22-MAINTENANCE AGREEMENT
+  supplier: XIMAGE corporation
+  customer: SAGEM S.A., Departement MORPHO Systemes
+  cap:
+    type: ceiling
+    quote: MORPHO agrees that XIMAGE's total liability to MORPHO for any damages suffered in connection with, or
+      arising out of, this Agreement or MORPHO's use of any documentation, product or service provided (or to be
+      provided) hereunder, regardless of whether any such liability is based upon contract, tort or other basis,
+      shall be limited to an amount not to exceed the basic Monthly Maintenance Charges, for a sixty (60) day term
+      under this Agreement.
+    general: true
+    basis: fees-period
+    period_months: null
+    multiple: 1
+    fixed_amount_usd: null
+    figure_redacted: false
+    protects: supplier
+  carveouts:
+    present: false
+  supercap:
+    present: false
+  supplier_ip_indemnity:
+    present: true
+    quote: XIMAGE hereby indemnifies and agrees to hold MORPHO harmless from any claim of any third party that any
+      of the Software infringes any United States patent, copyright, trademark or other property right held by a
+      third party
+  supplier_data_indemnity:
+    present: false
+  supplier_general_indemnity:
+    present: false
+  customer_indemnity:
+    present: true
+    quote: MORPHO hereby indemnifies and holds XIMAGE harmless from any and all claims, suits, actions and procedures
+      brought or filed by third parties
+  sla_credits:
+    present: false
+  sla_credits_sole_remedy:
+    present: false
+  sla_termination_right:
+    present: false
+  breach_notification:
+    present: true
+    quote: Each party will immediately give notice to the Disclosing Party of any unauthorized use or disclosure
+      of the Confidential Information.
+    deadline_unit: no-number
+    deadline_number: null
+  sla_commitment:
+    present: true
+    quote: XIMAGE will maintain a 24 hour a day reporting facility to accept calls from MORPHO. XIMAGE agrees to
+      respond to any telephone call made, within 30 minutes.
+    kind: other
+    uptime_percent: null
+    figure_redacted: false
+  quotes_not_found: []
+  dropped:
+  - cap.period_months
+  reference:
+    cap_layer_class: ceiling-unclassified
+    cap_layer_ceiling: true
+    cap_layer_lookback_months: null
+    cap_layer_span: MORPHO agrees that XIMAGE's total liability to MORPHO for any damages suffered in connection
+      with, or arising out of, this Agreement or MORPHO's use of any documentation, product or service provided
+      (or to be provided) hereunder, regardless of whether any such liability is based upon contract, tort or other
+      basis, shall be limited to an amount not to exceed the basic Monthly Maintenance Charges, f
+    expert_cap_on_liability: true
+    expert_uncapped_liability: false
+- title: WPPPLC_04_30_2020-EX-4.28-SERVICE AGREEMENT
+  supplier: an individual (name withheld)
+  customer: WPP 2005 LIMITED
+  cap:
+    type: none
+  carveouts:
+    present: false
+  supercap:
+    present: false
+  supplier_ip_indemnity:
+    present: false
+  supplier_data_indemnity:
+    present: false
+  supplier_general_indemnity:
+    present: false
+  customer_indemnity:
+    present: false
+  sla_credits:
+    present: false
+  sla_credits_sole_remedy:
+    present: false
+  sla_termination_right:
+    present: false
+  breach_notification:
+    present: false
+  sla_commitment:
+    present: false
+  quotes_not_found: []
+  dropped: []
+  reference:
+    cap_layer_class: not-capped
+    cap_layer_ceiling: false
+    cap_layer_lookback_months: null
+    cap_layer_span: null
+    expert_cap_on_liability: false
+    expert_uncapped_liability: false
+- title: CHANGEPOINTCORP_03_08_2000-EX-10.6-LICENSE AND HOSTING AGREEMENT
+  supplier: Changepoint, Inc.
+  customer: Corio Inc.
+  cap:
+    type: ceiling
+    quote: IN NO EVENT SHALL EITHER PARTY'S LIABILITY ARISING OUT OF OR RELATED TO THIS AGREEMENT OR THE USE OR
+      PERFORMANCE OF THE SOFTWARE EXCEED THE TOTAL AMOUNT ACTUALLY PAID BY CORIO HEREUNDER FOR THE TRANSACTION WHICH
+      THE LIABILITY RELATES TO DURING THE TWELVE (12) MONTHS IMMEDIATELY PRIOR TO THE CAUSE OF
+    general: true
+    basis: fees-period
+    period_months: 12
+    multiple: 1
+    fixed_amount_usd: null
+    figure_redacted: false
+    protects: both
+  carveouts:
+    present: true
+    quote: EXCEPT FOR LIABILITY ARISING UNDER SECTIONS 2.7, 8, 10 AND 12.3 OF THIS AGREEMENT, IN NO EVENT SHALL
+      EITHER PARTY'S LIABILITY ARISING OUT OF OR RELATED TO THIS AGREEMENT
+    categories: []
+  supercap:
+    present: false
+  supplier_ip_indemnity:
+    present: true
+    quote: Changepoint shall indemnify, defend and hold harmless Corio and its Customers from any and all damages,
+      liabilities, costs and expenses (including reasonable attorneys' fees) awarded by a court against Corio or
+      its Customers, and from settlements approved in writing by Changepoint, arising out of any claim that the
+      Software infringes any patent, copyright, trademark or trade right secret of a third party
+  supplier_data_indemnity:
+    present: false
+  supplier_general_indemnity:
+    present: false
+  customer_indemnity:
+    present: true
+    quote: Corio shall indemnify, defend and hold harmless Changepoint and its affiliated companies from any and
+      all damages, liabilities, costs and expenses (including reasonable attorneys' fees) awarded by a court against
+      Changepoint and its affiliated companies, and from settlements approved in writing by Corio, for infringement
+      of any patent, copyright, trademark or trade right secret of a third party
+  sla_credits:
+    present: false
+  sla_credits_sole_remedy:
+    present: false
+  sla_termination_right:
+    present: false
+  breach_notification:
+    present: false
+  sla_commitment:
+    present: true
+    quote: '"Priority One Problems" are those in which the Software fails to perform major functions on a system-wide
+      basis resulting in a critical business impact. Changepoint will allocate resources to address the problem
+      within two (2) business hours.'
+    kind: other
+    uptime_percent: null
+    figure_redacted: false
+  quotes_not_found: []
+  dropped:
+  - carveouts.ip
+  - carveouts.indemnification
+  - carveouts.confidentiality
+  reference:
+    cap_layer_class: fees-lookback
+    cap_layer_ceiling: true
+    cap_layer_lookback_months: 12
+    cap_layer_span: EXCEPT FOR LIABILITY ARISING UNDER SECTIONS 2.7, 8, 10 AND 12.3 OF THIS AGREEMENT, IN NO EVENT
+      SHALL EITHER PARTY'S LIABILITY ARISING OUT OF OR RELATED TO THIS AGREEMENT OR THE USE OR PERFORMANCE OF THE
+      SOFTWARE EXCEED THE TOTAL AMOUNT ACTUALLY PAID BY CORIO HEREUNDER FOR THE TRANSACTION WHICH THE LIABILITY
+      RELATES TO DURING THE TWELVE (12) MONTHS IMMEDIATELY PRIOR TO THE CAUSE OF
+    expert_cap_on_liability: true
+    expert_uncapped_liability: true
+- title: OASYSMOBILE,INC_07_05_2001-EX-10.17-OUTSOURCING AGREEMENT
+  supplier: E.piphany, Inc.
+  customer: High Speed Net Solutions, Inc.
+  cap:
+    type: ceiling
+    quote: IN NO EVENT SHALL E.PIPHANY'S LIABILITY HEREUNDER EXCEED THE SUM TOTAL OF PAYMENTS MADE BY HSNS UNDER
+      THE INITIAL TERM OF THIS AGREEMENT.
+    general: true
+    basis: fees-total
+    period_months: null
+    multiple: 1
+    fixed_amount_usd: null
+    figure_redacted: false
+    protects: supplier
+  carveouts:
+    present: false
+  supercap:
+    present: false
+  supplier_ip_indemnity:
+    present: true
+    quote: E.piphany will defend or, at its option, settle a claim brought against HSNS that the Application, as
+      used within the scope of this Agreement, infringes a U.S. copyright, patent, trademark or trade secret, and
+      indemnify HSNS against all damages and costs
+  supplier_data_indemnity:
+    present: false
+  supplier_general_indemnity:
+    present: true
+    quote: Either party shall be solely responsible for, and shall indemnify and hold free and harmless the other
+      party for, any and all claims, damages or lawsuits (including reasonable legal fees) arising from the tortious
+      or grossly negligent acts of the indemnifying party's employees, agents or Contractors.
+  customer_indemnity:
+    present: true
+    quote: HSNS hereby agrees to indemnify, defend and hold harmless E.piphany, and its officers,
+  sla_credits:
+    present: false
+  sla_credits_sole_remedy:
+    present: false
+  sla_termination_right:
+    present: false
+  breach_notification:
+    present: false
+  sla_commitment:
+    present: true
+    quote: 'PRIORITY 1: Response in under fifteen (15) minutes for instances in which the Application is down (product
+      is unusable resulting in total disruption of use or outage of the Application).'
+    kind: other
+    uptime_percent: null
+    figure_redacted: false
+  quotes_not_found: []
+  dropped: []
+  reference:
+    cap_layer_class: fees-paid-total
+    cap_layer_ceiling: true
+    cap_layer_lookback_months: null
+    cap_layer_span: IN NO EVENT SHALL EITHER PARTY BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL OR CONSEQUENTIAL
+      DAMAGES, OR DAMAGES FOR LOSS OF PROFITS, REVENUE, DATA OR USE, INCURRED BY THE OTHER PARTY OR ANY THIRD PARTY,
+      WHETHER IN AN ACTION IN CONTRACT OR TORT, EVEN IF SUCH PARTY HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+      IN NO EVENT SHALL E.PIPHANY'S LIABILITY HEREUNDER EXCEED THE SUM TOTAL OF PAYME
+    expert_cap_on_liability: true
+    expert_uncapped_liability: false
+- title: NYLIACVARIABLEANNUITYSEPARATEACCOUNTIII_04_10_2020-EX-99.8.KK-SERVICE AGREEMENT
+  supplier: NEW YORK LIFE INSURANCE AND ANNUITY CORPORATION
+  customer: FIDELITY INVESTMENTS INSTITUTIONAL OPERATIONS COMPANY, INC.
+  cap:
+    type: none
+  carveouts:
+    present: false
+  supercap:
+    present: false
+  supplier_ip_indemnity:
+    present: false
+  supplier_data_indemnity:
+    present: false
+  supplier_general_indemnity:
+    present: false
+  customer_indemnity:
+    present: false
+  sla_credits:
+    present: false
+  sla_credits_sole_remedy:
+    present: false
+  sla_termination_right:
+    present: false
+  breach_notification:
+    present: false
+  sla_commitment:
+    present: false
+  quotes_not_found: []
+  dropped: []
+  reference:
+    cap_layer_class: not-capped
+    cap_layer_ceiling: false
+    cap_layer_lookback_months: null
+    cap_layer_span: null
+    expert_cap_on_liability: false
+    expert_uncapped_liability: false
+- title: MPLXLP_06_17_2015-EX-10.1-TRANSPORTATION SERVICES AGREEMENT
+  supplier: Marathon Pipe Line LLC
+  customer: Marathon Petroleum Company LP
+  cap:
+    type: exclusion-only
+    quote: in the event of any breach of a term or condition of this Agreement by either Party, the other Party's
+      remedy shall be limited to the direct damages caused thereby and in no event shall a Party be liable to the
+      other Party for any consequential, indirect, pecuniary, punitive, or economic damages, howsoever caused.
+  carveouts:
+    present: false
+  supercap:
+    present: false
+  supplier_ip_indemnity:
+    present: false
+  supplier_data_indemnity:
+    present: false
+  supplier_general_indemnity:
+    present: false
+  customer_indemnity:
+    present: false
+  sla_credits:
+    present: false
+  sla_credits_sole_remedy:
+    present: false
+  sla_termination_right:
+    present: false
+  breach_notification:
+    present: false
+  sla_commitment:
+    present: false
+  quotes_not_found: []
+  dropped: []
+  reference:
+    cap_layer_class: direct-damages-only
+    cap_layer_ceiling: false
+    cap_layer_lookback_months: null
+    cap_layer_span: Except as otherwise provided in Section 10.5, in the event of any breach of a term or condition
+      of this Agreement by either Party, the other Party's remedy shall be limited to the direct damages caused
+      thereby and in no event shall a Party be liable to the other Party for any consequential, indirect, pecuniary,
+      punitive, or economic damages, howsoever caused.
+    expert_cap_on_liability: true
+    expert_uncapped_liability: true
+- title: ReynoldsConsumerProductsInc_20200121_S-1A_EX-10.22_11948918_EX-10.22_Service Agreement
+  supplier: Reynolds Group Holdings Inc.
+  customer: Reynolds Consumer Products Inc.
+  cap:
+    type: ceiling
+    quote: IN NO EVENT SHALL A PARTY'S LIABILITY IN RELATION TO SERVICES PROVIDED UNDER THIS AGREEMENT EXCEED THE
+      FEES PAID TO IT UNDER THIS AGREEMENT FOR THE SPECIFIC SERVICE THAT RESULTED IN THE LOSS.
+    general: true
+    basis: fees-total
+    period_months: null
+    multiple: 1
+    fixed_amount_usd: null
+    figure_redacted: false
+    protects: both
+  carveouts:
+    present: false
+  supercap:
+    present: false
+  supplier_ip_indemnity:
+    present: false
+  supplier_data_indemnity:
+    present: false
+  supplier_general_indemnity:
+    present: true
+    quote: each Party (the "Indemnifying Party") agrees to indemnify, defend and hold harmless the other Party and
+      its Affiliates and its and their respective directors, officers, employees, agents, representatives, successors
+      and permitted assigns (collectively, the "Indemnified Parties") from and against all Losses imposed upon or
+      incurred by an Indemnified Party to the extent arising out of or resulting from the Indemnifying Party's or
+      its Affiliates' material breach of this Agreement
+  customer_indemnity:
+    present: true
+    quote: each Party (the "Indemnifying Party") agrees to indemnify, defend and hold harmless the other Party and
+      its Affiliates and its and their respective directors, officers, employees, agents, representatives, successors
+      and permitted assigns (collectively, the "Indemnified Parties") from and against all Losses imposed upon or
+      incurred by an Indemnified Party to the extent arising out of or resulting from the Indemnifying Party's or
+      its Affiliates' material breach of this Agreement
+  sla_credits:
+    present: false
+  sla_credits_sole_remedy:
+    present: false
+  sla_termination_right:
+    present: false
+  breach_notification:
+    present: true
+    quote: (each of (a) and (b), a "Security Incident"), such Party shall, at the cost of the Party responsible
+      for the Security Incident, (i) promptly (both orally, if practicable, and in any event in writing) notify
+      the other Party of the Security Incident
+    deadline_unit: no-number
+    deadline_number: null
+  sla_commitment:
+    present: false
+  quotes_not_found: []
+  dropped: []
+  reference:
+    cap_layer_class: fees-paid-total
+    cap_layer_ceiling: true
+    cap_layer_lookback_months: null
+    cap_layer_span: IN NO EVENT SHALL A PARTY'S LIABILITY IN RELATION TO SERVICES PROVIDED UNDER THIS AGREEMENT
+      EXCEED THE FEES PAID TO IT UNDER THIS AGREEMENT FOR THE SPECIFIC SERVICE THAT RESULTED IN THE LOSS.
+    expert_cap_on_liability: true
+    expert_uncapped_liability: false
+- title: REGANHOLDINGCORP_03_31_2008-EX-10-LICENSE AND HOSTING AGREEMENT
+  supplier: Legacy Marketing Group, Inc.
+  customer: Transaction Applications Group, Inc.
+  cap:
+    type: exclusion-only
+    quote: Neither party shall be liable to the other pursuant to this Agreement for any amounts representing loss
+      of profit, loss of business or indirect, consequential, exemplary, or punitive damages of the other party.
+  carveouts:
+    present: false
+  supercap:
+    present: false
+  supplier_ip_indemnity:
+    present: true
+    quote: LMG shall indemnify and hold TAG, its affiliates and their respective successors, officers, directors,
+      employees, and agents harmless from and against any and all actions, claims, losses, damages, liabilities,
+      awards, costs, and expenses including legal fees ("Losses") resulting from or arising out of any breach or
+      claimed breach of the foregoing warranties, or which is based on a claim of an Infringement
+  supplier_data_indemnity:
+    present: false
+  supplier_general_indemnity:
+    present: true
+    quote: LMG shall indemnify and hold TAG, its affiliates and their respective successors, officers, directors,
+      employees, and agents harmless from and against any and all Losses resulting from or arising out of any Claim
+      by New Customers arising from or relating to a breach of LMG's obligations under this Agreement.
+  customer_indemnity:
+    present: true
+    quote: TAG shall indemnify and hold LMG, its affiliates and their respective successors, officers, directors,
+      employees, and agents harmless from and against any and all Losses resulting from or arising out of (i) any
+      Infringement by software provided by TAG or PSC
+  sla_credits:
+    present: false
+  sla_credits_sole_remedy:
+    present: false
+  sla_termination_right:
+    present: false
+  breach_notification:
+    present: true
+    quote: In the event LMG discovers or is notified of a breach or attempted breach of security relating to Customer
+      Data, LMG shall (A) expeditiously notify TAG of such breach or attempted breach,
+    deadline_unit: no-number
+    deadline_number: null
+  sla_commitment:
+    present: true
+    quote: Except for downtime for scheduled maintenance, LMG shall make the LMG Tools, CSC Software and Other Third
+      Party Software available to users between 7:00 a.m. to 9:00 p.m. Eastern Time.
+    kind: other
+    uptime_percent: null
+    figure_redacted: false
+  quotes_not_found: []
+  dropped: []
+  reference:
+    cap_layer_class: damages-exclusion-only
+    cap_layer_ceiling: false
+    cap_layer_lookback_months: null
+    cap_layer_span: Neither party shall be liable to the other pursuant to this Agreement for any amounts representing
+      loss of profit, loss of business or indirect, consequential, exemplary, or punitive damages of the other party.
+    expert_cap_on_liability: true
+    expert_uncapped_liability: true
+- title: MARTINMIDSTREAMPARTNERSLP_01_23_2004-EX-10.3-TRANSPORTATION SERVICES AGREEMENT
+  supplier: Martin Operating Partnership L.P.
+  customer: Midstream Fuel Service LLC
+  cap:
+    type: exclusion-only
+    quote: The foregoing indemnities shall expressly exclude any liability for consequential, punitive, special
+      or similar damages, including, without limitation, lost profits.
+  carveouts:
+    present: false
+  supercap:
+    present: false
+  supplier_ip_indemnity:
+    present: false
+  supplier_data_indemnity:
+    present: false
+  supplier_general_indemnity:
+    present: true
+    quote: Owner covenants and agrees to fully defend, protect, indemnify and hold harmless Charterer and its affiliates
+      from and against each and every claim, demand, cause of action, liability, damage, cost or expense (including,
+      but not limited to, reasonable attorney's fees and expenses incurred in the defense of Charterer), resulting
+      from any damage to property or injury or death to persons caused, directly or indirectly, by Owner's acts
+      or omissions
+  customer_indemnity:
+    present: true
+    quote: Charterer covenants and agrees to fully defend, protect, indemnify and hold harmless Owner and its affiliates
+      from and against each and every claim, demand, cause of action, liability, damage, cost or expense (including,
+      but not limited to, reasonable attorney's fees and expenses incurred in the defense of Owner), resulting from
+      any damage to property or injury or death to persons caused, directly or indirectly, by Charterer's acts or
+      omissions
+  sla_credits:
+    present: false
+  sla_credits_sole_remedy:
+    present: false
+  sla_termination_right:
+    present: false
+  breach_notification:
+    present: false
+  sla_commitment:
+    present: false
+  quotes_not_found: []
+  dropped: []
+  reference:
+    cap_layer_class: damages-exclusion-only
+    cap_layer_ceiling: false
+    cap_layer_lookback_months: null
+    cap_layer_span: The foregoing indemnities shall expressly exclude any liability for consequential, punitive,
+      special or similar damages, including, without limitation, lost profits.
+    expert_cap_on_liability: true
+    expert_uncapped_liability: false
+- title: SYKESHEALTHPLANSERVICESINC_04_24_1998-EX-10.14-OUTSOURCING AGREEMENT
+  supplier: Sykes HealthPlan Services, Inc.
+  customer: HealthPlan Services, Inc.
+  cap:
+    type: none
+  carveouts:
+    present: false
+  supercap:
+    present: false
+  supplier_ip_indemnity:
+    present: false
+  supplier_data_indemnity:
+    present: false
+  supplier_general_indemnity:
+    present: true
+    quote: Each party agrees to defend, save and hold harmless the other from and against all suits and claims that
+      may be based on any injury to any person (including death) or to the property of any person or entity arising
+      out of the operations of the indemnifying party or any willful act, negligence or omission of any of the indemnifying
+      party's agents, servants or employees
+  customer_indemnity:
+    present: true
+    quote: Each party agrees to defend, save and hold harmless the other from and against all suits and claims that
+      may be based on any injury to any person (including death) or to the property of any person or entity arising
+      out of the operations of the indemnifying party
+  sla_credits:
+    present: false
+  sla_credits_sole_remedy:
+    present: false
+  sla_termination_right:
+    present: false
+  breach_notification:
+    present: false
+  sla_commitment:
+    present: false
+  quotes_not_found: []
+  dropped: []
+  reference:
+    cap_layer_class: not-capped
+    cap_layer_ceiling: false
+    cap_layer_lookback_months: null
+    cap_layer_span: null
+    expert_cap_on_liability: false
+    expert_uncapped_liability: false
+- title: HEALTHGATEDATACORP_11_24_1999-EX-10.1-HOSTING AND MANAGEMENT AGREEMENT - Escrow Agreement
+  supplier: NCC Escrow International Limited
+  customer: Blackwell Science Ltd
+  cap:
+    type: ceiling
+    quote: NCC's total liability in respect of all claims arising under or by virtue of this Agreement shall not
+      (except in the case of claims for personal injury or death) exceed the sum of (pounds)500,000.
+    general: true
+    basis: fixed-amount
+    period_months: null
+    multiple: null
+    fixed_amount_usd: null
+    figure_redacted: false
+    protects: supplier
+  carveouts:
+    present: true
+    quote: NCC's total liability in respect of all claims arising under or by virtue of this Agreement shall not
+      (except in the case of claims for personal injury or death) exceed the sum of (pounds)500,000.
+    categories:
+    - death-injury-property
+  supercap:
+    present: false
+  supplier_ip_indemnity:
+    present: false
+  supplier_data_indemnity:
+    present: false
+  supplier_general_indemnity:
+    present: false
+  customer_indemnity:
+    present: false
+  sla_credits:
+    present: false
+  sla_credits_sole_remedy:
+    present: false
+  sla_termination_right:
+    present: false
+  breach_notification:
+    present: false
+  sla_commitment:
+    present: false
+  quotes_not_found: []
+  dropped: []
+  reference:
+    cap_layer_class: ceiling-unclassified
+    cap_layer_ceiling: true
+    cap_layer_lookback_months: null
+    cap_layer_span: NCC shall not be liable for any loss caused to the Owner or the Licensee either jointly or severally
+      except for loss of or damage to the Material to the extent that such loss or damage is caused by the negligent
+      acts or omissions of NCC, its employees, agents or sub-contractors and in such event NCC's total liability
+      in respect of all claims arising under or by virtue of this Agreement shall not (
+    expert_cap_on_liability: true
+    expert_uncapped_liability: false
+- title: ELANDIAINTERNATIONALINC_04_25_2007-EX-10.21-Outsourcing Agreement
+  supplier: Datec (PNG) LTD
+  customer: Bank of South Pacific Limited
+  cap:
+    type: exclusion-only
+    quote: The amount payable by the BSP under clause 14.3 (Termination Fee) will be Datec's sole remedy for the
+      BSP terminating for convenience.
+  carveouts:
+    present: false
+  supercap:
+    present: false
+  supplier_ip_indemnity:
+    present: false
+  supplier_data_indemnity:
+    present: true
+    quote: (ii) its obligations with respect to BSP Confidential Information
+  supplier_general_indemnity:
+    present: true
+    quote: (iii) any Claim arising from any breach by Datec of its obligations under this agreement.
+  customer_indemnity:
+    present: true
+    quote: 'The BSP indemnifies Datec against all Damages that Datec may sustain or incur (including those sustained
+      or incurred as a result of a claim by a third party against Datec or any related company as a result of:'
+  sla_credits:
+    present: true
+    quote: Should Datec not achieve the agreed Service Levels contained in the Service Level Agreement as detailed
+      in Schedule B, a monthly rebate will be applied as per the Rebate Table in Pricing Schedule C,
+  sla_credits_sole_remedy:
+    present: false
+  sla_termination_right:
+    present: false
+  breach_notification:
+    present: true
+    quote: immediately report breaches of security evident during site visits to BSP. Such breaches are to include
+      all unauthorised attempts to use or obtain physical access to BSP Network resources and information;
+    deadline_unit: no-number
+    deadline_number: null
+  sla_commitment:
+    present: true
+    quote: 1 15 minutes 1 hour 2 30 minutes 2 hours 3 1 hour 4 hours 4 8 hours Next business day
+    kind: other
+    uptime_percent: null
+    figure_redacted: false
+  quotes_not_found: []
+  dropped: []
+  reference:
+    cap_layer_class: not-capped
+    cap_layer_ceiling: false
+    cap_layer_lookback_months: null
+    cap_layer_span: null
+    expert_cap_on_liability: false
+    expert_uncapped_liability: false
+- title: VERTEXENERGYINC_08_14_2014-EX-10.24-OPERATION AND MAINTENANCE AGREEMENT
+  supplier: OMEGA REFINING, LLC
+  customer: MAGELLAN TERMINALS HOLDINGS, L.P. (f/k/a Marrero Terminal, LLC)
+  cap:
+    type: exclusion-only
+    quote: neither Party shall be liable to the other Party for special, indirect, consequential, punitive, or exemplary
+      damages suffered by such Party resulting from or arising out of this Agreement or the breach thereof
+  carveouts:
+    present: false
+  supercap:
+    present: false
+  supplier_ip_indemnity:
+    present: false
+  supplier_data_indemnity:
+    present: false
+  supplier_general_indemnity:
+    present: true
+    quote: Operator shall indemnify, defend, and hold harmless the Owner Indemnified Parties from and against all
+      Claims and Losses arising out of or relating to (i) allegations of death or bodily injury or damage to property,
+      to the extent arising out of or resulting from the negligence, gross negligence or willful misconduct of Operator
+  customer_indemnity:
+    present: true
+    quote: Owner shall indemnify, defend, and hold harmless the Operator Indemnified Parties from and against all
+      Claims and Losses arising out of or relating to (i) allegations of death or bodily injury or damage to property,
+      to the extent arising out of or resulting from the negligence, gross negligence or willful misconduct of Owner
+  sla_credits:
+    present: false
+  sla_credits_sole_remedy:
+    present: false
+  sla_termination_right:
+    present: false
+  breach_notification:
+    present: false
+  sla_commitment:
+    present: false
+  quotes_not_found: []
+  dropped: []
+  reference:
+    cap_layer_class: damages-exclusion-only
+    cap_layer_ceiling: false
+    cap_layer_lookback_months: null
+    cap_layer_span: Notwithstanding anything in this agreement to the contrary, neither Party shall be liable to
+      the other Party for special, indirect, consequential, punitive, or exemplary damages suffered by such Party
+      resulting from or arising out of this Agreement or the breach thereof or under any other theory of liability,
+      whether tort, negligence, strict liability, breach of contract, warranty, indemnity, or o
+    expert_cap_on_liability: true
+    expert_uncapped_liability: false
+- title: HerImports_20161018_8-KA_EX-10.14_9765707_EX-10.14_Maintenance Agreement
+  supplier: Leader Act Ltd HK
+  customer: EZJR, Inc.
+  cap:
+    type: exclusion-only
+    quote: The representations and warranties in this Agreement shall terminate one year from the Closing Date,
+      and such representations or warranties shall thereafter be without force or effect, except any claim with
+      respect to which notice has been given to the party to be charged prior to such expiration date.
+  carveouts:
+    present: false
+  supercap:
+    present: false
+  supplier_ip_indemnity:
+    present: false
+  supplier_data_indemnity:
+    present: false
+  supplier_general_indemnity:
+    present: true
+    quote: LEADER hereby agrees to indemnify and hold EZJR, it successors, and assigns harmless from and against
+      any and all damage or deficiency resulting from any material misrepresentation, breach of warranty or covenant,
+      or nonfulfillment of any agreement on the part of LEADER under this Agreement.
+  customer_indemnity:
+    present: false
+  sla_credits:
+    present: false
+  sla_credits_sole_remedy:
+    present: false
+  sla_termination_right:
+    present: false
+  breach_notification:
+    present: false
+  sla_commitment:
+    present: false
+  quotes_not_found: []
+  dropped: []
+  reference:
+    cap_layer_class: not-capped
+    cap_layer_ceiling: false
+    cap_layer_lookback_months: null
+    cap_layer_span: null
+    expert_cap_on_liability: false
+    expert_uncapped_liability: false
+- title: DRAGONSYSTEMSINC_01_08_1999-EX-10.17-OUTSOURCING AGREEMENT
+  supplier: MODUS MEDIA INTERNATIONAL
+  customer: DRAGON SYSTEMS, INC.
+  cap:
+    type: exclusion-only
+    quote: MMI shall not be liable for indirect or consequential damages unless caused by intention or gross negligence.
+  carveouts:
+    present: false
+  supercap:
+    present: false
+  supplier_ip_indemnity:
+    present: true
+    quote: MMI will defend and indemnity Dragon Systems against a claim that the Services supplied hereunder infringe
+      a patent or copyright and will pay resulting costs and damages
+  supplier_data_indemnity:
+    present: false
+  supplier_general_indemnity:
+    present: true
+    quote: MMI shall reimburse Dragon Systems and hold Dragon Systems harmless from any liabilities or obligations
+      imposed upon Dragon Systems resulting directly or indirectly from MMI's or its employees or agents activities
+      under this Agreement.
+  customer_indemnity:
+    present: false
+  sla_credits:
+    present: false
+  sla_credits_sole_remedy:
+    present: false
+  sla_termination_right:
+    present: false
+  breach_notification:
+    present: false
+  sla_commitment:
+    present: elsewhere
+    quote: MMI shall deliver the Services in line with the agreed service levels to Dragon Systems.
+  quotes_not_found: []
+  dropped: []
+  reference:
+    cap_layer_class: damages-exclusion-only
+    cap_layer_ceiling: false
+    cap_layer_lookback_months: null
+    cap_layer_span: MMI shall not be liable for indirect or consequential damages unless caused by intention or
+      gross negligence.
+    expert_cap_on_liability: true
+    expert_uncapped_liability: false
+- title: HYPERIONSOFTWARECORP_09_28_1994-EX-10.47-EXCLUSIVE DISTRIBUTOR AGREEMENT
+  supplier: IMRS OPERATIONS INC. d/b/a IMRS INC.
+  customer: Delteq Pte Ltd
+  cap:
+    type: ceiling
+    quote: 'DEVELOPER''S MAXIMUM LIABILITY HEREUNDER IS EXPRESSLY LIMITED TO THE LESSER OF: THE AMOUNT PAID UNDER
+      THIS AGREEMENT BY DISTRIBUTOR TO DEVELOPER WITHIN THE SIX (6) MONTH PERIOD IMMEDIATELY PRECEDING THE CAUSE
+      GIVING RISE TO THE CLAIM; OR FIVE HUNDRED THOUSAND DOLLARS ($5OO,000).'
+    general: true
+    basis: lesser-of
+    period_months: 6
+    multiple: 1
+    fixed_amount_usd: 500000
+    figure_redacted: false
+    protects: supplier
+  carveouts:
+    present: false
+  supercap:
+    present: false
+  supplier_ip_indemnity:
+    present: true
+    quote: Developer shall indemnify, defend and hold Distributor harmless from any claims, demands, liabilities
+      or expenses, including reasonable attorneys' fees, directly resulting from any infringement or violation of
+      any copyright with respect to the Product(s)
+  supplier_data_indemnity:
+    present: false
+  supplier_general_indemnity:
+    present: false
+  customer_indemnity:
+    present: true
+    quote: Distributor shall indemnify, defend and hold Developer harmless from any claims, demands, liability or
+      expenses, including reasonable attorneys' fees, incurred by Developer as a result of any claim or proceeding
+      against Developer arising out of or based upon
+  sla_credits:
+    present: false
+  sla_credits_sole_remedy:
+    present: false
+  sla_termination_right:
+    present: false
+  breach_notification:
+    present: false
+  sla_commitment:
+    present: false
+  quotes_not_found: []
+  dropped: []
+  reference:
+    cap_layer_class: fees-lookback
+    cap_layer_ceiling: true
+    cap_layer_lookback_months: 6
+    cap_layer_span: 'DEVELOPER''S MAXIMUM LIABILITY HEREUNDER IS EXPRESSLY LIMITED TO THE LESSER OF: THE AMOUNT
+      PAID UNDER THIS AGREEMENT BY DISTRIBUTOR TO DEVELOPER WITHIN THE SIX (6) MONTH PERIOD IMMEDIATELY PRECEDING
+      THE CAUSE GIVING RISE TO THE CLAIM; OR FIVE HUNDRED THOUSAND DOLLARS ($5OO,000).'
+    expert_cap_on_liability: true
+    expert_uncapped_liability: false
+- title: LegacyEducationAllianceInc_20200330_10-K_EX-10.18_12090678_EX-10.18_Development Agreement
+  supplier: T&B Seminars, Inc.
+  customer: Legacy Education Alliance Holdings, Inc.
+  cap:
+    type: exclusion-only
+    quote: NEITHER PARTY WILL, UNDER ANY CIRCUMSTANCES, BE LIABLE TO THE OTHER PARTY FOR ANY LOST PROFITS OR ANY
+      OTHER SPECIAL, INDIRECT OR CONSEQUENTIAL DAMAGES ARISING OUT OF OR RELATING TO THIS AGREEMENT EVEN IF THE
+      PARTY HAS BEEN NOTIFIED OF THE POSSIBILITY OF SUCH DAMAGES.
+  carveouts:
+    present: false
+  supercap:
+    present: false
+  supplier_ip_indemnity:
+    present: false
+  supplier_data_indemnity:
+    present: false
+  supplier_general_indemnity:
+    present: true
+    quote: indemnify and hold harmless the other party and their respective Affiliates and their respective officers,
+      directors, agents, contractors, employees, successor, and assigns from and against all claims, demands or
+      causes of action, as well as any and all damages, expenses, costs, interest and reasonable legal fees, including
+      such fees incurred on appeal, in any way related to, arising out of or connected with a breach of the indemnifying
+      party's representations, warranties or covenants
+  customer_indemnity:
+    present: true
+    quote: LEA shall defend, hold harmless and indemnify T&B and T&B's agents and employees from and against any
+      and all claims, demands, losses, disputes, causes of action or damages, including, without limitation, FTC
+      actions or other regulatory actions
+  sla_credits:
+    present: false
+  sla_credits_sole_remedy:
+    present: false
+  sla_termination_right:
+    present: false
+  breach_notification:
+    present: false
+  sla_commitment:
+    present: false
+  quotes_not_found: []
+  dropped: []
+  reference:
+    cap_layer_class: damages-exclusion-only
+    cap_layer_ceiling: false
+    cap_layer_lookback_months: null
+    cap_layer_span: 'EXCEPT FOR AMOUNTS PAYABLE TO THIRD PARTIES IN CONNECTION WITH CLAIMS SUBJECT TO THE INDEMNIFICATION
+      PROVISIONS OF SECTION 9.1 OR A BREACH OF EITHER PARTY''S OBLIGATIONS UNDER SECTION 5 (CONFIDENTIALITY), NEITHER
+      PARTY WILL, UNDER ANY CIRCUMSTANCES, BE LIABLE TO THE OTHER PARTY FOR ANY LOST PROFITS OR ANY OTHER SPECIAL,
+      INDIRECT OR CONSEQUENTIAL DAMAGES ARISING OUT OF OR RELATING TO THIS AGREEMENT '
+    expert_cap_on_liability: true
+    expert_uncapped_liability: true
+- title: WARNINGMANAGEMENTSERVICESINC_12_10_1999-EX-10-ENDORSEMENT AGREEMENT
+  supplier: PEY DIRT, INC.
+  customer: FAMOUS FIXINS, INC.
+  cap:
+    type: ceiling
+    quote: shall Manning or Pey Dirt be liable to Company (or any entity claiming through Company) for any amount
+      in excess of the amounts of royalties actually received by Pey Dirt hereunder, excluding the reimbursement
+      of expenses.
+    general: true
+    basis: fees-total
+    period_months: null
+    multiple: 1
+    fixed_amount_usd: null
+    figure_redacted: false
+    protects: supplier
+  carveouts:
+    present: false
+  supercap:
+    present: false
+  supplier_ip_indemnity:
+    present: false
+  supplier_data_indemnity:
+    present: false
+  supplier_general_indemnity:
+    present: false
+  customer_indemnity:
+    present: true
+    quote: Company agrees to protect, indemnify and save harmless Pey Dirt, Pey Dirt's agent and Manning, or any
+      of them, from and against any and all expenses, damages, claims, suits, actions, judgments and costs whatsoever,
+      including reasonable attorneys' fees,
+  sla_credits:
+    present: false
+  sla_credits_sole_remedy:
+    present: false
+  sla_termination_right:
+    present: false
+  breach_notification:
+    present: false
+  sla_commitment:
+    present: false
+  quotes_not_found: []
+  dropped: []
+  reference:
+    cap_layer_class: fees-paid-total
+    cap_layer_ceiling: true
+    cap_layer_lookback_months: null
+    cap_layer_span: In no event (including, but not limited to, Manning's or Pey Dirt's default hereunder) shall
+      Manning or Pey Dirt be liable to Company (or any entity claiming through Company) for any amount in excess
+      of the amounts of royalties actually received by Pey Dirt hereunder, excluding the reimbursement of expenses.
+    expert_cap_on_liability: true
+    expert_uncapped_liability: false
+- title: ZONDWINDSYSTEMPARTNERSLTDSERIES85-B_04_03_2006-EX-10-MANAGEMENT AND MAINTENANCE AGREEMENT
+  supplier: ToyoWest Management Inc.
+  customer: Sagebrush
+  cap:
+    type: none
+  carveouts:
+    present: false
+  supercap:
+    present: false
+  supplier_ip_indemnity:
+    present: false
+  supplier_data_indemnity:
+    present: false
+  supplier_general_indemnity:
+    present: false
+  customer_indemnity:
+    present: false
+  sla_credits:
+    present: false
+  sla_credits_sole_remedy:
+    present: false
+  sla_termination_right:
+    present: false
+  breach_notification:
+    present: false
+  sla_commitment:
+    present: false
+  quotes_not_found: []
+  dropped: []
+  reference:
+    cap_layer_class: not-capped
+    cap_layer_ceiling: false
+    cap_layer_lookback_months: null
+    cap_layer_span: null
+    expert_cap_on_liability: false
+    expert_uncapped_liability: false
+- title: EmeraldHealthBioceuticalsInc_20200218_1-A_EX1A-6 MAT CTRCT_11987205_EX1A-6 MAT CTRCT_Development Agreement
+  supplier: an individual (name withheld)
+  customer: Emerald Health Sciences Inc. and Emerald Health Nutraceuticals Inc.
+  cap:
+    type: none
+  carveouts:
+    present: false
+  supercap:
+    present: false
+  supplier_ip_indemnity:
+    present: false
+  supplier_data_indemnity:
+    present: false
+  supplier_general_indemnity:
+    present: false
+  customer_indemnity:
+    present: false
+  sla_credits:
+    present: false
+  sla_credits_sole_remedy:
+    present: false
+  sla_termination_right:
+    present: false
+  breach_notification:
+    present: false
+  sla_commitment:
+    present: false
+  quotes_not_found: []
+  dropped: []
+  reference:
+    cap_layer_class: not-capped
+    cap_layer_ceiling: false
+    cap_layer_lookback_months: null
+    cap_layer_span: null
+    expert_cap_on_liability: false
+    expert_uncapped_liability: false
+- title: SPIENERGYCO,LTD_03_09_2011-EX-99.5-OPERATIONS AND MAINTENANCE AGREEMENT
+  supplier: Solar Power, Inc.
+  customer: Solar Tax Partners 1, LLC
+  cap:
+    type: none
+  carveouts:
+    present: false
+  supercap:
+    present: false
+  supplier_ip_indemnity:
+    present: false
+  supplier_data_indemnity:
+    present: false
+  supplier_general_indemnity:
+    present: true
+    quote: harmless from and against any claim, demand, suits, cause of action, losses, penalties, obligations,
+      liabilities, damages, and expenses (including court costs, reasonable attorneys' fees, interest expenses and
+      amounts paid in compromise or settlement) ("Loss") arising out of personal injury or third party property
+      damages to the extent caused by or arising out of the fault of or negligent acts or omissions of the Indemnifying
+      Party.
+  customer_indemnity:
+    present: true
+    quote: To the fullest extent permitted by law, Owner shall indemnify, defend and hold harmless Service Provider,
+      and its officers, directors, employees and agents, from and against any and all claims, losses, damages, liabilities
+      and expenses, including reasonable attorneys' fees and expenses, arising out of or resulting from the presence,
+      removal or remediation of Hazardous Conditions at the Premises
+  sla_credits:
+    present: false
+  sla_credits_sole_remedy:
+    present: false
+  sla_termination_right:
+    present: false
+  breach_notification:
+    present: false
+  sla_commitment:
+    present: false
+  quotes_not_found: []
+  dropped: []
+  reference:
+    cap_layer_class: not-capped
+    cap_layer_ceiling: false
+    cap_layer_lookback_months: null
+    cap_layer_span: null
+    expert_cap_on_liability: false
+    expert_uncapped_liability: false
+- title: ABILITYINC_06_15_2020-EX-4.25-SERVICES AGREEMENT
+  supplier: null
+  customer: TELCOSTAR PTE, LTD. and Ability Computer & Software Industries Ltd
+  cap:
+    type: none
+  carveouts:
+    present: false
+  supercap:
+    present: false
+  supplier_ip_indemnity:
+    present: false
+  supplier_data_indemnity:
+    present: false
+  supplier_general_indemnity:
+    present: true
+    quote: relating to/arising out of or resulting from any claim of a third party or Recipient arising out of or
+      occurring in connection with Provider's negligence, willful misconduct, or breach of this Agreement.
+  customer_indemnity:
+    present: false
+  sla_credits:
+    present: false
+  sla_credits_sole_remedy:
+    present: false
+  sla_termination_right:
+    present: false
+  breach_notification:
+    present: false
+  sla_commitment:
+    present: false
+  quotes_not_found: []
+  dropped: []
+  reference:
+    cap_layer_class: not-capped
+    cap_layer_ceiling: false
+    cap_layer_lookback_months: null
+    cap_layer_span: null
+    expert_cap_on_liability: false
+    expert_uncapped_liability: false
+- title: DYNAMEXINC_06_06_1996-EX-10.4-TRANSPORTATION SERVICES AGREEMENT
+  supplier: null
+  customer: null
+  cap:
+    type: ceiling
+    quote: forthwith pay to the other Party the actual damages suffered by such other Party. Such liability shall
+      not exceed the other Party's contractual liability to its customers.
+    general: false
+    basis: other
+    period_months: null
+    multiple: null
+    fixed_amount_usd: null
+    figure_redacted: false
+    protects: both
+  carveouts:
+    present: false
+  supercap:
+    present: false
+  supplier_ip_indemnity:
+    present: false
+  supplier_data_indemnity:
+    present: false
+  supplier_general_indemnity:
+    present: true
+    quote: arising out of or in any way connected with the indemnifying Party provision of Services under this Agreement
+      and whether or not caused by the indemnifying Party's negligence.
+  customer_indemnity:
+    present: true
+    quote: Each Party shall at all times indemnify and hold harmless the other, its directors, officers, employees
+      and any others for whom it may be responsible in law, from and against all claims
+  sla_credits:
+    present: true
+    quote: For each Default Month, the Party in default shall pay a penalty equal to five (5) times the Party not
+      in default's corporate average yield during the Default Month for each shipment below the performance
+  sla_credits_sole_remedy:
+    present: false
+  sla_termination_right:
+    present: true
+    quote: In the event that Monthly Performance Failures occur more than three (3) times in any twelve (12) month
+      period, an Event of Default shall have occurred.
+  breach_notification:
+    present: false
+  sla_commitment:
+    present: true
+    quote: Each Party agrees to provide the services outlined above at an on time performance level of no less than
+      ninety percent (90%) of the scheduled delivery time
+    kind: other
+    uptime_percent: null
+    figure_redacted: false
+  quotes_not_found: []
+  dropped: []
+  reference:
+    cap_layer_class: fixed-amount
+    cap_layer_ceiling: true
+    cap_layer_lookback_months: null
+    cap_layer_span: The Parties acknowledge that their contract of carriage with their customers provides that liability
+      for loss, damage or delay, including liability for consequential loss, is limited to Four Dollars and Forty
+      One Cents ($4.41) per kilogram or Two Dollars ($2.00) per pound unless a higher value has been declared for
+      insurance purposes.
+    expert_cap_on_liability: true
+    expert_uncapped_liability: false
+- title: DYNTEKINC_07_30_1999-EX-10-ONLINE HOSTING AGREEMENT
+  supplier: Tadeo E-Commerce Corp.
+  customer: Diplomat Direct Marketing Corporation
+  cap:
+    type: none
+  carveouts:
+    present: false
+  supercap:
+    present: false
+  supplier_ip_indemnity:
+    present: false
+  supplier_data_indemnity:
+    present: false
+  supplier_general_indemnity:
+    present: false
+  customer_indemnity:
+    present: false
+  sla_credits:
+    present: false
+  sla_credits_sole_remedy:
+    present: false
+  sla_termination_right:
+    present: false
+  breach_notification:
+    present: false
+  sla_commitment:
+    present: false
+  quotes_not_found: []
+  dropped: []
+  reference:
+    cap_layer_class: not-capped
+    cap_layer_ceiling: false
+    cap_layer_lookback_months: null
+    cap_layer_span: null
+    expert_cap_on_liability: false
+    expert_uncapped_liability: false
+- title: BEYONDCOMCORP_08_03_2000-EX-10.2-CO-HOSTING AGREEMENT
+  supplier: NETWORKS ASSOCIATES, INC.
+  customer: SOFTWARE.NET CORPORATION
+  cap:
+    type: ceiling
+    quote: THE LIABILITY OF A PARTY TO THE OTHER FOR DIRECT DAMAGES SHALL NOT EXCEED FIFTEEN MILLION DOLLARS.
+    general: true
+    basis: fixed-amount
+    period_months: null
+    multiple: null
+    fixed_amount_usd: 15000000
+    figure_redacted: false
+    protects: both
+  carveouts:
+    present: true
+    quote: EXCEPT FOR CLAIMS UNDER SECTION 9 HEREOF, THE LIABILITY OF A PARTY TO THE OTHER FOR DIRECT DAMAGES SHALL
+      NOT EXCEED FIFTEEN MILLION DOLLARS.
+    categories: []
+  supercap:
+    present: false
+  supplier_ip_indemnity:
+    present: true
+    quote: NAI agrees that, if notified promptly in writing and given sole control of the defense and all related
+      settlement negotiations, it will defend Co-Host, its employees, officers and agents against any claim based
+      on an allegation that (i) a Product supplied hereunder infringes a Covered Country patent, copyright, trademark
+      or trade secret right
+  supplier_data_indemnity:
+    present: false
+  supplier_general_indemnity:
+    present: true
+    quote: will defend Co-Host, its employees, officers and agents against any claim based on an allegation that
+      (i) a Product supplied hereunder infringes a Covered Country patent, copyright, trademark or trade secret
+      right, or (ii) NAI violated any law, statute or ordinance or any governmental or administrative order, rule
+      or regulation with regard to a Product
+  customer_indemnity:
+    present: true
+    quote: Co-Host agrees that, if notified promptly in writing and given sole control of the defense and all related
+      settlement negotiations, it will defend NAI, its employees, officers and agents, against any claim based on
+      an allegation that (i) advertising materials supplied hereunder infringes a Covered Country patent, copyright,
+      trademark or state trade secret right
+  sla_credits:
+    present: false
+  sla_credits_sole_remedy:
+    present: false
+  sla_termination_right:
+    present: false
+  breach_notification:
+    present: false
+  sla_commitment:
+    present: elsewhere
+    quote: provided that the Originating Locations will comply with the same "Uptime Requirements" specified with
+      respect to the "Managed Site" in the Web Site Services Agreement.
+  quotes_not_found: []
+  dropped:
+  - carveouts.indemnification
+  reference:
+    cap_layer_class: fixed-amount
+    cap_layer_ceiling: true
+    cap_layer_lookback_months: null
+    cap_layer_span: EXCEPT FOR CLAIMS UNDER SECTION 9 HEREOF, THE LIABILITY OF A PARTY TO THE OTHER FOR DIRECT DAMAGES
+      SHALL NOT EXCEED FIFTEEN MILLION DOLLARS.
+    expert_cap_on_liability: true
+    expert_uncapped_liability: true
+- title: FEDERATEDGOVERNMENTINCOMESECURITIESINC_04_28_2020-EX-99.SERV AGREE-SERVICES AGREEMENT_SECONDAMENDMENT
+  supplier: FEDERATED ADVISORY SERVICES COMPANY
+  customer: FEDERATED INVESTMENT MANAGEMENT COMPANY
+  cap:
+    type: none
+  carveouts:
+    present: false
+  supercap:
+    present: false
+  supplier_ip_indemnity:
+    present: false
+  supplier_data_indemnity:
+    present: false
+  supplier_general_indemnity:
+    present: false
+  customer_indemnity:
+    present: false
+  sla_credits:
+    present: false
+  sla_credits_sole_remedy:
+    present: false
+  sla_termination_right:
+    present: false
+  breach_notification:
+    present: false
+  sla_commitment:
+    present: false
+  quotes_not_found: []
+  dropped: []
+  reference:
+    cap_layer_class: not-capped
+    cap_layer_ceiling: false
+    cap_layer_lookback_months: null
+    cap_layer_span: null
+    expert_cap_on_liability: false
+    expert_uncapped_liability: false
+- title: BLACKSTONEGSOLONG-SHORTCREDITINCOMEFUND_05_11_2020-EX-99.(K)(1)-SERVICE AGREEMENT
+  supplier: Mellon Investor Services LLC
+  customer: Blackstone / GSO Long-Short Credit Income Fund
+  cap:
+    type: ceiling
+    quote: Any liability of Agent will be limited in the aggregate to an amount equal to twenty four (24) times
+      the monthly administrative fee to be paid by Client as set forth in Exhibit B hereto.
+    general: true
+    basis: fees-period
+    period_months: 1
+    multiple: 24
+    fixed_amount_usd: null
+    figure_redacted: false
+    protects: supplier
+  carveouts:
+    present: false
+  supercap:
+    present: false
+  supplier_ip_indemnity:
+    present: false
+  supplier_data_indemnity:
+    present: false
+  supplier_general_indemnity:
+    present: false
+  customer_indemnity:
+    present: true
+    quote: Client shall indemnify Agent for, and hold it harmless from and against, any loss, liability, claim (whether
+      with or without basis in fact or law), demand, cost or expense (collectively, "Loss") arising out of or in
+      connection with Agent's duties under this Agreement or this appointment
+  sla_credits:
+    present: false
+  sla_credits_sole_remedy:
+    present: false
+  sla_termination_right:
+    present: false
+  breach_notification:
+    present: false
+  sla_commitment:
+    present: false
+  quotes_not_found: []
+  dropped: []
+  reference:
+    cap_layer_class: multiple-of-fees
+    cap_layer_ceiling: true
+    cap_layer_lookback_months: null
+    cap_layer_span: Any liability of Agent will be limited in the aggregate to an amount equal to twenty four (24)
+      times the monthly administrative fee to be paid by Client as set forth in Exhibit B hereto.
+    expert_cap_on_liability: true
+    expert_uncapped_liability: false
+- title: ElPolloLocoHoldingsInc_20200306_10-K_EX-10.16_12041700_EX-10.16_Development Agreement
+  supplier: EL POLLO LOCO, INC.
+  customer: null
+  cap:
+    type: none
+  carveouts:
+    present: false
+  supercap:
+    present: false
+  supplier_ip_indemnity:
+    present: false
+  supplier_data_indemnity:
+    present: false
+  supplier_general_indemnity:
+    present: false
+  customer_indemnity:
+    present: true
+    quote: Developer shall defend immediately upon tender of defense, at its own cost, the Franchisor, its subsidiaries,
+      parent and affiliates, shareholders, directors, officers, employees and agents (collectively for this section
+      only known as "Franchisor"), from and against any and all claims, lawsuits, complaints,
+  sla_credits:
+    present: false
+  sla_credits_sole_remedy:
+    present: false
+  sla_termination_right:
+    present: false
+  breach_notification:
+    present: false
+  sla_commitment:
+    present: false
+  quotes_not_found: []
+  dropped: []
+  reference:
+    cap_layer_class: not-capped
+    cap_layer_ceiling: false
+    cap_layer_lookback_months: null
+    cap_layer_span: null
+    expert_cap_on_liability: false
+    expert_uncapped_liability: false
+- title: VARIABLESEPARATEACCOUNT_04_30_2014-EX-13.C-UNCONDITIONAL CAPITAL MAINTENANCE AGREEMENT
+  supplier: null
+  customer: null
+  cap:
+    type: none
+  carveouts:
+    present: false
+  supercap:
+    present: false
+  supplier_ip_indemnity:
+    present: false
+  supplier_data_indemnity:
+    present: false
+  supplier_general_indemnity:
+    present: false
+  customer_indemnity:
+    present: false
+  sla_credits:
+    present: false
+  sla_credits_sole_remedy:
+    present: false
+  sla_termination_right:
+    present: false
+  breach_notification:
+    present: false
+  sla_commitment:
+    present: false
+  quotes_not_found: []
+  dropped: []
+  reference:
+    cap_layer_class: not-capped
+    cap_layer_ceiling: false
+    cap_layer_lookback_months: null
+    cap_layer_span: null
+    expert_cap_on_liability: false
+    expert_uncapped_liability: false
+- title: ConformisInc_20191101_10-Q_EX-10.6_11861402_EX-10.6_Development Agreement
+  supplier: Conformis, Inc.
+  customer: Howmedica Osteonics Corp.
+  cap:
+    type: ceiling
+    quote: CONFORMIS' LIABILITY ON A PER OCCURRENCE BASIS UNDER SECTION 7.3(A)(IV) SHALL NOT EXCEED THE GREATER
+      OF (I) $[**] AND (II) THE AMOUNT OF INSURANCE COVERAGE ACTUALLY PAID TO CONFORMIS
+    general: false
+    basis: greater-of
+    period_months: null
+    multiple: null
+    fixed_amount_usd: null
+    figure_redacted: true
+    protects: supplier
+  carveouts:
+    present: false
+  supercap:
+    present: false
+  supplier_ip_indemnity:
+    present: false
+  supplier_data_indemnity:
+    present: false
+  supplier_general_indemnity:
+    present: true
+    quote: to the extent arising from or related to (i) any breach of Conformis' representations, warranties or
+      obligations under this Agreement, (ii) any alleged violation of any Applicable Laws by Conformis, (iii) the
+      negligence (excluding any product liability Claim), gross negligence or intentionally
+  customer_indemnity:
+    present: true
+    quote: Stryker shall indemnify and hold harmless Conformis, its directors, officers, employees, Agents
+  sla_credits:
+    present: false
+  sla_credits_sole_remedy:
+    present: false
+  sla_termination_right:
+    present: false
+  breach_notification:
+    present: false
+  sla_commitment:
+    present: false
+  quotes_not_found: []
+  dropped: []
+  reference:
+    cap_layer_class: redacted-amount
+    cap_layer_ceiling: true
+    cap_layer_lookback_months: null
+    cap_layer_span: CONFORMIS' LIABILITY ON A PER OCCURRENCE BASIS UNDER SECTION 7.3(A)(IV) SHALL NOT EXCEED THE
+      GREATER OF (I) $[**] AND (II) THE AMOUNT OF INSURANCE COVERAGE ACTUALLY PAID TO CONFORMIS UNDER THEN-CURRENT
+      INSURANCE POLICIES OF CONFORMIS IN RESPECT OF SUCH DAMAGES.
+    expert_cap_on_liability: true
+    expert_uncapped_liability: true
+- title: BLUEFLYINC_03_27_2002-EX-10.27-e-business Hosting Agreement
+  supplier: International Business Machines Corporation
+  customer: Bluefly, Inc.
+  cap:
+    type: ceiling
+    quote: the amount of any other actual direct damages, up to the greater of $100,000 or the charges paid by Customer
+      to IBM for the Services in the twelve (12) months immediately preceding the accrual of the first claim related
+      to the Services.
+    general: true
+    basis: greater-of
+    period_months: 12
+    multiple: 1
+    fixed_amount_usd: 100000
+    figure_redacted: false
+    protects: both
+  carveouts:
+    present: true
+    quote: 'IBM is liable for no more than: a. indemnification payments as provided in Section 8.1; b. damages for
+      bodily injury (including death) and damage to real property and tangible personal property; and'
+    categories:
+    - death-injury-property
+    - indemnification
+  supercap:
+    present: false
+  supplier_ip_indemnity:
+    present: true
+    quote: Services infringe that party's patent, trademark, copyright, or trade secret, then IBM will indemnify,
+      defend and hold harmless the Customer, its Enterprise and their respective employees, officers, agents and
+      directors against that claim or threatened claim at IBM's expense
+  supplier_data_indemnity:
+    present: false
+  supplier_general_indemnity:
+    present: false
+  customer_indemnity:
+    present: true
+    quote: Customer will defend IBM and its Enterprise and their employees, officers, and directors against any
+      third party claim (and pay all damages that a court of competent jurisdiction awards
+  sla_credits:
+    present: false
+  sla_credits_sole_remedy:
+    present: false
+  sla_termination_right:
+    present: false
+  breach_notification:
+    present: false
+  sla_commitment:
+    present: elsewhere
+    quote: Call back response times for Base Component failures through issue resolution is designated in the relevant
+      Service Option Attachment.
+  quotes_not_found: []
+  dropped: []
+  reference:
+    cap_layer_class: fees-lookback
+    cap_layer_ceiling: true
+    cap_layer_lookback_months: 12
+    cap_layer_span: 'Regardless of the basis on which Customer is entitled to claim damages from IBM (including
+      fundamental breach, negligence, misrepresentation, or other contract or tort claim), IBM is liable for no
+      more than: a. indemnification payments as provided in Section 8.1; b. damages for bodily injury (including
+      death) and damage to real property and tangible personal property; and c. the amount of any othe'
+    expert_cap_on_liability: true
+    expert_uncapped_liability: true
+- title: HarpoonTherapeuticsInc_20200312_10-K_EX-10.18_12051356_EX-10.18_Development Agreement
+  supplier: Harpoon Therapeutics, Inc.
+  customer: AbbVie Biotechnology Ltd
+  cap:
+    type: exclusion-only
+    quote: NEITHER PARTY NOR ANY OF ITS AFFILIATES SHALL BE LIABLE FOR INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY,
+      PUNITIVE OR CONSEQUENTIAL DAMAGES, INCLUDING LOSS OF PROFITS OR BUSINESS INTERRUPTION
+  carveouts:
+    present: false
+  supercap:
+    present: false
+  supplier_ip_indemnity:
+    present: false
+  supplier_data_indemnity:
+    present: false
+  supplier_general_indemnity:
+    present: false
+  customer_indemnity:
+    present: true
+    quote: AbbVie shall indemnify Harpoon, its Affiliates and its and their respective directors, officers, employees,
+      and agents (the "Harpoon Indemnitees") and defend and save each of them harmless
+  sla_credits:
+    present: false
+  sla_credits_sole_remedy:
+    present: false
+  sla_termination_right:
+    present: false
+  breach_notification:
+    present: false
+  sla_commitment:
+    present: false
+  quotes_not_found: []
+  dropped: []
+  reference:
+    cap_layer_class: damages-exclusion-only
+    cap_layer_ceiling: false
+    cap_layer_lookback_months: null
+    cap_layer_span: EXCEPT (A) FOR FRAUD, WILLFUL MISCONDUCT OR GROSS NEGLIGENCE, (B) FOR A PARTY'S BREACH OF ITS
+      OBLIGATIONS UNDER [ARTICLE 9 OR SECTION 5.8], (C) AS PROVIDED UNDER [***] AND (D) TO THE EXTENT ANY SUCH DAMAGES
+      ARE REQUIRED TO BE PAID TO A THIRD PARTY AS PART OF A CLAIM FOR WHICH A PARTY PROVIDES INDEMNIFICATION UNDER
+      THIS ARTICLE 11, NEITHER PARTY NOR ANY OF ITS AFFILIATES SHALL BE LIABLE FOR INDIREC
+    expert_cap_on_liability: true
+    expert_uncapped_liability: true
+- title: LECLANCHÉ S.A. - JOINT DEVELOPMENT AND MARKETING AGREEMENT
+  supplier: LECLANCHÉ S.A.
+  customer: OAK RIDGE ENERGY TECHNOLOGIES INC
+  cap:
+    type: none
+  carveouts:
+    present: false
+  supercap:
+    present: false
+  supplier_ip_indemnity:
+    present: false
+  supplier_data_indemnity:
+    present: false
+  supplier_general_indemnity:
+    present: false
+  customer_indemnity:
+    present: false
+  sla_credits:
+    present: false
+  sla_credits_sole_remedy:
+    present: false
+  sla_termination_right:
+    present: false
+  breach_notification:
+    present: false
+  sla_commitment:
+    present: false
+  quotes_not_found: []
+  dropped: []
+  reference:
+    cap_layer_class: not-capped
+    cap_layer_ceiling: false
+    cap_layer_lookback_months: null
+    cap_layer_span: null
+    expert_cap_on_liability: false
+    expert_uncapped_liability: false
+- title: AzulSa_20170303_F-1A_EX-10.3_9943903_EX-10.3_Maintenance Agreement1
+  supplier: AVIONS DE TRANSPORT REGIONAL, G.I.E.
+  customer: AZUL LINHAS AÉREAS BRASILEIRAS S/A
+  cap:
+    type: exclusion-only
+    quote: SUBJECT TO CLAUSE 15.2 BELOW, THE REPAIRER, SHALL NOT BE LIABLE TO THE COMPANY FOR ANY OF THE FOLLOWING
+      TYPES OF LOSS OR DAMAGE ARISING UNDER OR IN RELATION TO THIS AGREEMENT
+  carveouts:
+    present: false
+  supercap:
+    present: false
+  supplier_ip_indemnity:
+    present: false
+  supplier_data_indemnity:
+    present: false
+  supplier_general_indemnity:
+    present: true
+    quote: 'c) Termination for Default: in addition to the provisions of Clause 16.6.1.a) and b) here above, the
+      defaulting Party shallindemnify and/or pay any Loss the other Party may sustain and/or incur as a result of
+      such Default.'
+  customer_indemnity:
+    present: true
+    quote: THE COMPANY SHALL, EXCEPT IN CASE OF GROSS NEGLIGENCE OR WILFUL MISCONDUCT OF THE REPAIRER, BE LIABLE
+      FOR AND SHALL INDEMNIFY AND HOLD HARMLESS THE REPAIRER INDEMNIFIED PARTIES FROM AND AGAINST ALL LIABILITIES,
+      CLAIMS, DAMAGES, LOSSES, SUITS, ACTIONS, PROCEEDINGS
+  sla_credits:
+    present: false
+  sla_credits_sole_remedy:
+    present: true
+    quote: The Provider shall not under any circumstances have any liability whatsoever (including liability of
+      any consequential loss or damage) in respect of any late delivery of any part other than the liability set
+      forth in this Clause 3.2(iii) .
+  sla_termination_right:
+    present: false
+  breach_notification:
+    present: true
+    quote: upon discovery of any disclosure of Confidential Information, regardless of whether such discovery is
+      intentional or inadvertent, the Receiving Party shall promptly notify the Disclosing Party
+    deadline_unit: no-number
+    deadline_number: null
+  sla_commitment:
+    present: true
+    quote: Any LRU from the Pool shall be delivered to the Company pursuant to Clause 6.1 of the Agreement within
+      [*****] for routine orders, within [*****] for critical orders or within [*****] for AOG orders
+    kind: other
+    uptime_percent: null
+    figure_redacted: false
+  quotes_not_found: []
+  dropped: []
+  reference:
+    cap_layer_class: redacted-amount
+    cap_layer_ceiling: true
+    cap_layer_lookback_months: null
+    cap_layer_span: 'SUBJECT TO CLAUSE 15.2 BELOW, THE REPAIRER, SHALL NOT BE LIABLE TO THE COMPANY FOR ANY OF THE
+      FOLLOWING TYPES OF LOSS OR DAMAGE ARISING UNDER OR IN RELATION TO THIS AGREEMENT (WHETHER ARISING FOR BREACH
+      OF CONTRACT, TORT (INCLUDING NEGLIGENCE), BREACH OF STATUTORY DUTY, MISREPRESENTATION OR OTHERWISE): [*****]
+      [*****]'
+    expert_cap_on_liability: true
+    expert_uncapped_liability: false
+- title: AimmuneTherapeuticsInc_20200205_8-K_EX-10.3_11967170_EX-10.3_Development Agreement
+  supplier: Xencor, Inc.
+  customer: Aimmune Therapeutics, Inc.
+  cap:
+    type: exclusion-only
+    quote: NEITHER PARTY SHALL BE LIABLE TO THE OTHER PARTY FOR ANY LOST PROFITS, OR ANY SPECIAL, CONSEQUENTIAL,
+      INCIDENTAL, OR INDIRECT DAMAGES ARISING FROM OR RELATING TO ANY BREACH OF THIS AGREEMENT, REGARDLESS OF ANY
+      NOTICE OF THE POSSIBILITY OF SUCH DAMAGES.
+  carveouts:
+    present: false
+  supercap:
+    present: false
+  supplier_ip_indemnity:
+    present: false
+  supplier_data_indemnity:
+    present: false
+  supplier_general_indemnity:
+    present: true
+    quote: (collectively, "Losses") arising in connection with any and all charges, complaints, actions, suits,
+      proceedings, hearings, investigations, claims, demands, judgments, orders, decrees, stipulations or injunctions
+      by a Third Party (each a "Claim") resulting or otherwise arising from (i) any breach by Xencor of any of its
+      representations, warranties, covenants or obligations pursuant to this Agreement
+  customer_indemnity:
+    present: true
+    quote: Aimmune hereby agrees to save, indemnify, defend and hold Xencor, its Affiliates, and their respective
+      directors, agents and employees harmless from and against any and all Losses arising in connection with any
+      and all Claims resulting or otherwise arising from (i) any breach by Aimmune of any of its representations,
+      warranties, covenants or obligations pursuant to this Agreement
+  sla_credits:
+    present: false
+  sla_credits_sole_remedy:
+    present: false
+  sla_termination_right:
+    present: false
+  breach_notification:
+    present: true
+    quote: In the event that a Party becomes aware of an unauthorized disclosure of Confidential Information, then
+      such Party shall notify the other Party promptly in writing.
+    deadline_unit: no-number
+    deadline_number: null
+  sla_commitment:
+    present: false
+  quotes_not_found: []
+  dropped: []
+  reference:
+    cap_layer_class: damages-exclusion-only
+    cap_layer_ceiling: false
+    cap_layer_lookback_months: null
+    cap_layer_span: NEITHER PARTY SHALL BE LIABLE TO THE OTHER PARTY FOR ANY LOST PROFITS, OR ANY SPECIAL, CONSEQUENTIAL,
+      INCIDENTAL, OR INDIRECT DAMAGES ARISING FROM OR RELATING TO ANY BREACH OF THIS AGREEMENT, REGARDLESS OF ANY
+      NOTICE OF THE POSSIBILITY OF SUCH DAMAGES. NOTWITHSTANDING THE FOREGOING,
+    expert_cap_on_liability: true
+    expert_uncapped_liability: true
+- title: TRUENORTHENERGYCORP_02_08_2007-EX-10.1-DEVELOPMENT AGREEMENT
+  supplier: null
+  customer: null
+  cap:
+    type: exclusion-only
+    quote: Each of the Parties expressly waives and agrees not to seek indirect, consequential, punitive or exemplary
+      damages of any kind with respect to any dispute arising out of or relating to this Agreement or breach hereof.
+  carveouts:
+    present: false
+  supercap:
+    present: false
+  supplier_ip_indemnity:
+    present: false
+  supplier_data_indemnity:
+    present: false
+  supplier_general_indemnity:
+    present: false
+  customer_indemnity:
+    present: false
+  sla_credits:
+    present: false
+  sla_credits_sole_remedy:
+    present: false
+  sla_termination_right:
+    present: false
+  breach_notification:
+    present: false
+  sla_commitment:
+    present: false
+  quotes_not_found: []
+  dropped: []
+  reference:
+    cap_layer_class: damages-exclusion-only
+    cap_layer_ceiling: false
+    cap_layer_lookback_months: null
+    cap_layer_span: Each of the Parties expressly waives and agrees not to seek indirect, consequential, punitive
+      or exemplary damages of any kind with respect to any dispute arising out of or relating to this Agreement
+      or breach hereof.
+    expert_cap_on_liability: true
+    expert_uncapped_liability: false
+- title: VerizonAbsLlc_20200123_8-K_EX-10.4_11952335_EX-10.4_Service Agreement
+  supplier: Cellco Partnership d/b/a Verizon Wireless
+  customer: Verizon Owner Trust 2020-A
+  cap:
+    type: exclusion-only
+    quote: All other liability is expressly waived and released as a condition of, and consideration for, the execution
+      of this Agreement by the Servicer or the Marketing Agent, as applicable. Each of the Servicer and the Marketing
+      Agent, severally and not jointly, will be liable only for its own willful misconduct, bad faith or gross negligence
+      in performing its obligations under this Agreement.
+  carveouts:
+    present: false
+  supercap:
+    present: false
+  supplier_ip_indemnity:
+    present: false
+  supplier_data_indemnity:
+    present: false
+  supplier_general_indemnity:
+    present: true
+    quote: The Servicer will indemnify the Issuer, the Owner Trustee and the Indenture Trustee (including in its
+      capacity as Note Paying Agent), and their officers, directors, employees and agents (each, an "Indemnified
+      Person") for all fees, expenses, losses, claims, actions, suits, damages and liabilities (including reasonable
+      legal fees and expenses) resulting from the Servicer's (including in its capacity as Custodian) willful misconduct,
+      bad faith or gross negligence
+  customer_indemnity:
+    present: false
+  sla_credits:
+    present: false
+  sla_credits_sole_remedy:
+    present: false
+  sla_termination_right:
+    present: false
+  breach_notification:
+    present: false
+  sla_commitment:
+    present: false
+  quotes_not_found: []
+  dropped: []
+  reference:
+    cap_layer_class: sole-remedy-only
+    cap_layer_ceiling: false
+    cap_layer_lookback_months: null
+    cap_layer_span: The sole remedy of the Issuer, the Indenture Trustee, the Owner Trustee, and the Secured Parties
+      for any extension, modification, amendment, cancellation or waiver of a Receivable or any terms thereof under
+      Section 3.2(b) or a breach of the covenants made by the Servicer in Section 3.2(c) or (d) is the Servicer's
+      acquisition of the Receivables, as described under this Section 3.3.
+    expert_cap_on_liability: true
+    expert_uncapped_liability: false
+- title: SLOVAKWIRELESSFINANCECOBV_03_28_2001-EX-4.(B)(II).3-Maintenance and support contract for SICAP(R) modules
+  supplier: Sicap Ltd
+  customer: EuroTel Bratislava a.s.
+  cap:
+    type: exclusion-only
+    quote: Sicap Ltd's liability for indirect loss, including consequential loss, loss of profit, lost savings and
+      loss caused by interruption of operations is excluded.
+  carveouts:
+    present: false
+  supercap:
+    present: false
+  supplier_ip_indemnity:
+    present: false
+  supplier_data_indemnity:
+    present: false
+  supplier_general_indemnity:
+    present: false
+  customer_indemnity:
+    present: false
+  sla_credits:
+    present: false
+  sla_credits_sole_remedy:
+    present: false
+  sla_termination_right:
+    present: false
+  breach_notification:
+    present: false
+  sla_commitment:
+    present: true
+    quote: '+ 4 hours: Response from ISC + 10 hours: SICAP(R) application SW problem detected + 10 hours: SICAP(R)
+      application SW problem solved.'
+    kind: other
+    uptime_percent: null
+    figure_redacted: false
+  quotes_not_found: []
+  dropped: []
+  reference:
+    cap_layer_class: damages-exclusion-only
+    cap_layer_ceiling: false
+    cap_layer_lookback_months: null
+    cap_layer_span: Sicap Ltd's liability for indirect loss, including consequential loss, loss of profit, lost
+      savings and loss caused by interruption of operations is excluded.
+    expert_cap_on_liability: true
+    expert_uncapped_liability: false
+- title: SECURIANFUNDSTRUST_05_01_2012-EX-99.28.H.9-NET INVESTMENT INCOME MAINTENANCE AGREEMENT
+  supplier: Advantus Capital Management, Inc.
+  customer: Securian Funds Trust
+  cap:
+    type: none
+  carveouts:
+    present: false
+  supercap:
+    present: false
+  supplier_ip_indemnity:
+    present: false
+  supplier_data_indemnity:
+    present: false
+  supplier_general_indemnity:
+    present: false
+  customer_indemnity:
+    present: false
+  sla_credits:
+    present: false
+  sla_credits_sole_remedy:
+    present: false
+  sla_termination_right:
+    present: false
+  breach_notification:
+    present: false
+  sla_commitment:
+    present: false
+  quotes_not_found: []
+  dropped: []
+  reference:
+    cap_layer_class: not-capped
+    cap_layer_ceiling: false
+    cap_layer_lookback_months: null
+    cap_layer_span: null
+    expert_cap_on_liability: false
+    expert_uncapped_liability: false
+- title: VgrabCommunicationsInc_20200129_10-K_EX-10.33_11958828_EX-10.33_Development Agreement
+  supplier: three individuals (names withheld)
+  customer: VGrab Asia Ltd.
+  cap:
+    type: none
+  carveouts:
+    present: false
+  supercap:
+    present: false
+  supplier_ip_indemnity:
+    present: false
+  supplier_data_indemnity:
+    present: false
+  supplier_general_indemnity:
+    present: false
+  customer_indemnity:
+    present: false
+  sla_credits:
+    present: false
+  sla_credits_sole_remedy:
+    present: false
+  sla_termination_right:
+    present: false
+  breach_notification:
+    present: false
+  sla_commitment:
+    present: false
+  quotes_not_found: []
+  dropped: []
+  reference:
+    cap_layer_class: not-capped
+    cap_layer_ceiling: false
+    cap_layer_lookback_months: null
+    cap_layer_span: null
+    expert_cap_on_liability: false
+    expert_uncapped_liability: false
+- title: GpaqAcquisitionHoldingsInc_20200123_S-4A_EX-10.8_11951679_EX-10.8_Service Agreement
+  supplier: Constellation NewEnergy, Inc.
+  customer: HOF Village, LLC and National Football Museum, Inc., d/b/a Pro Football Hall of Fame (the "HOF Entities")
+  cap:
+    type: none
+  carveouts:
+    present: false
+  supercap:
+    present: false
+  supplier_ip_indemnity:
+    present: true
+    quote: (iv) the subject matter, content or copy contained in any advertising material, promotional material,
+      signage or intellectual property furnished by Constellation in accordance with this Agreement, including any
+      and all claims for infringement of trademark rights, copyrights
+  supplier_data_indemnity:
+    present: false
+  supplier_general_indemnity:
+    present: true
+    quote: arising out of (i) the use or display by the HOF Entities (or either of them) of Constellation's Marks
+      or the Co-Branded Center for Excellence Logos (in each case, as permitted by this Agreement); (ii) the promotion,
+      advertising, distribution and/or sale of any Products & Services by Constellation pursuant to any license
+      granted by the HOF Entities (or either of them) herein; (iii) any breach by Constellation of its representations,
+      warranties and/or obligations under this Agreement
+  customer_indemnity:
+    present: true
+    quote: Each HOF Entity agrees, on a several but not joint basis, to defend, indemnify and hold harmless Constellation,
+      and its shareholders, partners, officers, directors, employees, successors, assigns, representatives, servants
+      and agents
+  sla_credits:
+    present: false
+  sla_credits_sole_remedy:
+    present: false
+  sla_termination_right:
+    present: false
+  breach_notification:
+    present: false
+  sla_commitment:
+    present: false
+  quotes_not_found: []
+  dropped: []
+  reference:
+    cap_layer_class: not-capped
+    cap_layer_ceiling: false
+    cap_layer_lookback_months: null
+    cap_layer_span: null
+    expert_cap_on_liability: false
+    expert_uncapped_liability: false
+- title: PhasebioPharmaceuticalsInc_20200330_10-K_EX-10.21_12086810_EX-10.21_Development Agreement
+  supplier: SFJ Pharmaceuticals X, Ltd.
+  customer: PhaseBio Pharmaceuticals Inc.
+  cap:
+    type: exclusion-only
+    quote: NEITHER PARTY WILL BE LIABLE TO THE OTHER PARTY FOR ANY INDIRECT, INCIDENTAL, CONSEQUENTIAL, SPECIAL,
+      RELIANCE OR PUNITIVE DAMAGES OR LOST OR IMPUTED PROFITS OR ROYALTIES OR COST OF PROCUREMENT OF SUBSTITUTE
+      GOODS OR SERVICES
+  carveouts:
+    present: false
+  supercap:
+    present: false
+  supplier_ip_indemnity:
+    present: false
+  supplier_data_indemnity:
+    present: false
+  supplier_general_indemnity:
+    present: true
+    quote: arising or resulting from any Claims by a Third Party against any PB Indemnified Parties to the extent
+      arising from (a) the gross negligence or willful misconduct of SFJ or any of its Affiliates or any of its
+      or their respective Permitted Third Parties in performing SFJ's obligations under this Agreement or, if applicable,
+      the Program Transfer Agreement; (b) SFJ's material breach of this Agreement or, if applicable, the Program
+      Transfer Agreement;
+  customer_indemnity:
+    present: true
+    quote: PB will indemnify and hold SFJ, its Affiliates, SFJ's investors and their respective officers, directors,
+      employees and agents (the "SFJ Indemnified Parties"), harmless from any and all Losses, net of any related
+      tax benefit actually realized in the same year as the payment or incurrence of such Losses or any prior year,
+      arising or resulting from any Claims by a Third Party against any SFJ Indemnified Parties
+  sla_credits:
+    present: false
+  sla_credits_sole_remedy:
+    present: false
+  sla_termination_right:
+    present: false
+  breach_notification:
+    present: true
+    quote: 'Each Party shall notify the other Party of: (a) any unauthorized use or disclosure or breach of any
+      Personally Identifiable Information promptly upon discovery of such occurrence'
+    deadline_unit: no-number
+    deadline_number: null
+  sla_commitment:
+    present: false
+  quotes_not_found: []
+  dropped: []
+  reference:
+    cap_layer_class: damages-exclusion-only
+    cap_layer_ceiling: false
+    cap_layer_lookback_months: null
+    cap_layer_span: 'THE PARTIES AGREE THAT THE LIMITATIONS SPECIFIED IN THIS SECTION 15.11 WILL APPLY EVEN IF ANY
+      LIMITED REMEDY SPECIFIED IN THIS AGREEMENT IS FOUND TO HAVE FAILED OF ITS ESSENTIAL PURPOSE. WITHOUT LIMITING
+      THE GENERALITY OF THE FOREGOING, "CONSEQUENTIAL DAMAGES" WILL BE DEEMED TO INCLUDE, AND NEITHER PARTY WILL
+      BE LIABLE TO THE OTHER PARTY OR ANY OF SUCH OTHER PARTY''S AFFILIATES, REPRESENTATIVES OR '
+    expert_cap_on_liability: true
+    expert_uncapped_liability: false
+- title: VitalibisInc_20180316_8-K_EX-10.2_11100168_EX-10.2_Hosting Agreement
+  supplier: VOTOCAST, Inc.
+  customer: VITALIBIS INC
+  cap:
+    type: ceiling
+    quote: VOTOCAST'S AGGREGATE LIABILITY ARISING FROM OR RELATING TO THIS AGREEMENT OR THE USE OR INABILITY TO
+      USE THE SERVICES SHALL BE LIMITED TO THE AMOUNT OF ALL FEES ACTUALLY RECEIVED BY VOTOCAST FROM LICENSEE UNDER
+      THIS AGREEMENT.
+    general: true
+    basis: fees-total
+    period_months: null
+    multiple: 1
+    fixed_amount_usd: null
+    figure_redacted: false
+    protects: supplier
+  carveouts:
+    present: false
+  supercap:
+    present: false
+  supplier_ip_indemnity:
+    present: true
+    quote: VOTOCAST agrees to defend any action brought against Licensee with respect to any claim, demand, cause
+      of action, debt or liability, including reasonable attorneys' fees, to the extent that such action arises
+      from the negligence or willful misconduct of VOTOCAST or is based upon a claim that any of the VOTOCAST Materials
+      provided by VOTOCAST on the Mobile Apps infringes or violates any rights of third parties
+  supplier_data_indemnity:
+    present: false
+  supplier_general_indemnity:
+    present: true
+    quote: VOTOCAST agrees to defend any action brought against Licensee with respect to any claim, demand, cause
+      of action, debt or liability, including reasonable attorneys' fees, to the extent that such action arises
+      from the negligence or willful misconduct of VOTOCAST
+  customer_indemnity:
+    present: true
+    quote: Licensee agrees to defend any action brought against VOTOCAST with respect to any claim, demand, cause
+      of action, debt or liability, including reasonable outside attorneys' fees, to the extent that such action
+      arises from the negligence or willful misconduct of Licensee
+  sla_credits:
+    present: true
+    quote: Licensee shall receive a credit against future Services equal to one-thirtieth (1/30) of the monthly
+      fees for the Services for each cumulative hour, up to a maximum total of the fees charged for Services for
+      the applicable month of the affected Services.
+  sla_credits_sole_remedy:
+    present: true
+    quote: Licensee's sole and exclusive remedy and VOTOCAST'S sole and exclusive liability for any loss or interruption
+      of Services shall be as follows.
+  sla_termination_right:
+    present: false
+  breach_notification:
+    present: false
+  sla_commitment:
+    present: true
+    quote: Severity Response Time Severity 1 Every Two Hours (24x7) Severity 2 Every 8 Hours (9AM-5PM PST) Severity
+      3 Every 48 Hours (9A1V1-5PM PST) Severity 4 Every 72 Hours (9AM-5PM PST)
+    kind: other
+    uptime_percent: null
+    figure_redacted: false
+  quotes_not_found: []
+  dropped: []
+  reference:
+    cap_layer_class: fees-paid-total
+    cap_layer_ceiling: true
+    cap_layer_lookback_months: null
+    cap_layer_span: TO THE MAXIMUM EXTENT PERMITTED BY LAW, VOTOCAST'S AGGREGATE LIABILITY ARISING FROM OR RELATING
+      TO THIS AGREEMENT OR THE USE OR INABILITY TO USE THE SERVICES SHALL BE LIMITED TO THE AMOUNT OF ALL FEES ACTUALLY
+      RECEIVED BY VOTOCAST FROM LICENSEE UNDER THIS AGREEMENT.
+    expert_cap_on_liability: true
+    expert_uncapped_liability: false
+- title: TRANSMONTAIGNEPARTNERSLLC_03_13_2020-EX-10.9-SERVICES AGREEMENT
+  supplier: TransMontaigne Management Company, LLC
+  customer: TLP Management Services, LLC
+  cap:
+    type: none
+  carveouts:
+    present: false
+  supercap:
+    present: false
+  supplier_ip_indemnity:
+    present: false
+  supplier_data_indemnity:
+    present: false
+  supplier_general_indemnity:
+    present: false
+  customer_indemnity:
+    present: false
+  sla_credits:
+    present: false
+  sla_credits_sole_remedy:
+    present: false
+  sla_termination_right:
+    present: false
+  breach_notification:
+    present: false
+  sla_commitment:
+    present: false
+  quotes_not_found: []
+  dropped: []
+  reference:
+    cap_layer_class: not-capped
+    cap_layer_ceiling: false
+    cap_layer_lookback_months: null
+    cap_layer_span: null
+    expert_cap_on_liability: false
+    expert_uncapped_liability: false
+- title: FEDERATEDGOVERNMENTINCOMESECURITIESINC_04_28_2020-EX-99.SERV AGREE-SERVICES AGREEMENT_AMENDMENT
+  supplier: FEDERATED ADVISORY SERVICES COMPANY
+  customer: FEDERATED INVESTMENT MANAGEMENT COMPANY
+  cap:
+    type: none
+  carveouts:
+    present: false
+  supercap:
+    present: false
+  supplier_ip_indemnity:
+    present: false
+  supplier_data_indemnity:
+    present: false
+  supplier_general_indemnity:
+    present: false
+  customer_indemnity:
+    present: false
+  sla_credits:
+    present: false
+  sla_credits_sole_remedy:
+    present: false
+  sla_termination_right:
+    present: false
+  breach_notification:
+    present: false
+  sla_commitment:
+    present: false
+  quotes_not_found: []
+  dropped: []
+  reference:
+    cap_layer_class: not-capped
+    cap_layer_ceiling: false
+    cap_layer_lookback_months: null
+    cap_layer_span: null
+    expert_cap_on_liability: false
+    expert_uncapped_liability: false
+- title: TALCOTTRESOLUTIONLIFEINSURANCECO-SEPARATEACCOUNTTWELVE_04_30_2020-EX-99.8(L)-SERVICE AGREEMENT
+  supplier: Hartford Life Insurance Co., Inc.
+  customer: The Victory Portfolios
+  cap:
+    type: exclusion-only
+    quote: In any event, neither party shall be liable for any special, consequential or incidental damages.
+  carveouts:
+    present: false
+  supercap:
+    present: false
+  supplier_ip_indemnity:
+    present: false
+  supplier_data_indemnity:
+    present: false
+  supplier_general_indemnity:
+    present: true
+    quote: (ii) Administrator's negligence or willful misconduct in performing the Services; (iii) any breach by
+      Administrator of any material representation, warranty or covenant made in this Agreement;
+  customer_indemnity:
+    present: true
+    quote: Trust agrees to indemnify and hold harmless the Administrator and its affiliates and their respective
+      directors, officers, employees and agents (hereinafter "Administrator Indemnified Parties"), against any and
+      all losses, claims, damages and liabilities
+  sla_credits:
+    present: false
+  sla_credits_sole_remedy:
+    present: false
+  sla_termination_right:
+    present: false
+  breach_notification:
+    present: false
+  sla_commitment:
+    present: false
+  quotes_not_found: []
+  dropped: []
+  reference:
+    cap_layer_class: damages-exclusion-only
+    cap_layer_ceiling: false
+    cap_layer_lookback_months: null
+    cap_layer_span: In any event, neither party shall be liable for any special, consequential or incidental damages.
+    expert_cap_on_liability: true
+    expert_uncapped_liability: false
+- title: CCAINDUSTRIESINC_04_14_2014-EX-10.1-OUTSOURCING AGREEMENT
+  supplier: Emerson HealthCare, LLC
+  customer: CCA Industries, Inc.
+  cap:
+    type: none
+  carveouts:
+    present: false
+  supercap:
+    present: false
+  supplier_ip_indemnity:
+    present: false
+  supplier_data_indemnity:
+    present: false
+  supplier_general_indemnity:
+    present: true
+    quote: Contractor hereby agrees to indemnify and hold the Company, including its Affiliates and its and their
+      respective officers, directors, partners, members, employees and agents, harmless from and against any and
+      all Claims brought in connection with or arising out of or related to Contractor's or its Affiliates' fraud,
+      willful misconduct, negligence or material breach of this Agreement.
+  customer_indemnity:
+    present: true
+    quote: The Company hereby agrees to indemnify and hold Contractor, including its Affiliates and its and their
+      respective officers, directors, partners, members, employees and agents, harmless from and against any and
+      all claims, actions, suits, losses, demands, damages, costs and expenses
+  sla_credits:
+    present: false
+  sla_credits_sole_remedy:
+    present: false
+  sla_termination_right:
+    present: false
+  breach_notification:
+    present: false
+  sla_commitment:
+    present: false
+  quotes_not_found: []
+  dropped: []
+  reference:
+    cap_layer_class: not-capped
+    cap_layer_ceiling: false
+    cap_layer_lookback_months: null
+    cap_layer_span: null
+    expert_cap_on_liability: false
+    expert_uncapped_liability: false
+- title: CENTRACKINTERNATIONALINC_10_29_1999-EX-10.3-WEB SITE HOSTING AGREEMENT
+  supplier: i-on interactive
+  customer: Centrack International
+  cap:
+    type: ceiling
+    quote: i-on's liability for damages to the Customer for any cause whatsoever, regardless of the form of action,
+      and whether in contract or in tort, including negligence, shall be limited to one (1) month's fees and the
+      remaining portion of any prepaid fees.
+    general: true
+    basis: fees-period
+    period_months: 1
+    multiple: 1
+    fixed_amount_usd: null
+    figure_redacted: false
+    protects: supplier
+  carveouts:
+    present: false
+  supercap:
+    present: false
+  supplier_ip_indemnity:
+    present: false
+  supplier_data_indemnity:
+    present: false
+  supplier_general_indemnity:
+    present: false
+  customer_indemnity:
+    present: true
+    quote: The Customer agrees to indemnify and hold harmless i-on, against any lawsuits, claims, damages, or liabilities
+      (or actions or proceedings in respect thereof) to which i-on may become subject related to or arising out
+      of Customer's use of i-on's services
+  sla_credits:
+    present: false
+  sla_credits_sole_remedy:
+    present: false
+  sla_termination_right:
+    present: false
+  breach_notification:
+    present: false
+  sla_commitment:
+    present: false
+  quotes_not_found: []
+  dropped: []
+  reference:
+    cap_layer_class: fees-paid-total
+    cap_layer_ceiling: true
+    cap_layer_lookback_months: null
+    cap_layer_span: 'i-on will not be liable under any circumstances for any lost profits or other consequential
+      damages, even if i-on has been advised as to the possibility of such damages. i-on''s liability for damages
+      to the Customer for any cause whatsoever, regardless of the form of action, and whether in contract or in
+      tort, including negligence, shall be limited to one (1) month''s fees and the remaining portion '
+    expert_cap_on_liability: true
+    expert_uncapped_liability: false
+- title: MANAKOASERVICESCORP_11_21_2007-EX-7.5-STRATEGIC ALLIANCE AGREEMENT
+  supplier: UTEK Corporation
+  customer: Manakoa Services Corporation
+  cap:
+    type: none
+  carveouts:
+    present: false
+  supercap:
+    present: false
+  supplier_ip_indemnity:
+    present: false
+  supplier_data_indemnity:
+    present: false
+  supplier_general_indemnity:
+    present: true
+    quote: UTEK shall indemnify, defend and hold harmless MKOS from and against any and all losses incurred by MKOS
+      which arise out of or result from misrepresentation, breach of warranty or breach or non- fulfillment of any
+      covenant contained herein
+  customer_indemnity:
+    present: true
+    quote: MKOS shall indemnify, defend and hold harmless UTEK from and against any and all losses incurred by UTEK
+      which arise out of or result from misrepresentation, breach of warranty or breach or non-fulfillment of any
+      covenant contained herein
+  sla_credits:
+    present: false
+  sla_credits_sole_remedy:
+    present: false
+  sla_termination_right:
+    present: false
+  breach_notification:
+    present: false
+  sla_commitment:
+    present: false
+  quotes_not_found: []
+  dropped: []
+  reference:
+    cap_layer_class: not-capped
+    cap_layer_ceiling: false
+    cap_layer_lookback_months: null
+    cap_layer_span: null
+    expert_cap_on_liability: false
+    expert_uncapped_liability: false
+- title: BIOAMBERINC_04_10_2013-EX-10.34-DEVELOPMENT AGREEMENT - First Amendment
+  supplier: Cargill, Incorporated
+  customer: BioAmber S.A.S.
+  cap:
+    type: none
+  carveouts:
+    present: false
+  supercap:
+    present: false
+  supplier_ip_indemnity:
+    present: false
+  supplier_data_indemnity:
+    present: false
+  supplier_general_indemnity:
+    present: false
+  customer_indemnity:
+    present: false
+  sla_credits:
+    present: false
+  sla_credits_sole_remedy:
+    present: false
+  sla_termination_right:
+    present: false
+  breach_notification:
+    present: false
+  sla_commitment:
+    present: false
+  quotes_not_found: []
+  dropped: []
+  reference:
+    cap_layer_class: not-capped
+    cap_layer_ceiling: false
+    cap_layer_lookback_months: null
+    cap_layer_span: null
+    expert_cap_on_liability: false
+    expert_uncapped_liability: false

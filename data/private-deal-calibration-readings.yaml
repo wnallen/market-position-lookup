@@ -1,0 +1,1646 @@
+corpus_candidate: edgar-private-deals-2022
+manifest: edgar-private-manifest.yaml
+rubric: references/private-deal-reading-rubric.md
+read: '2026-12-06'
+sample: 36 agreements drawn at random (seed 20261206) from the half of the 975 equity and asset purchase agreements
+  kept out of the pattern reader's tuning (odd SHA-1 of the exhibit id)
+blind_readers: six model readers, six agreements each, each agreement read in full under the rubric without sight
+  of the pattern reader or its answers; 179 quotes, every one found verbatim in the filed text
+pass_rule: a pattern-read question is reported only at 95% agreement or better with the blind reading
+pattern_reader_check:
+  earn-out:
+    compared: 36
+    agree: 34
+    reader_yes_blind_no: 0
+    reader_no_blind_yes: 2
+    agreement: 0.9444
+    passed: false
+  escrow-or-holdback:
+    compared: 36
+    agree: 30
+    reader_yes_blind_no: 5
+    reader_no_blind_yes: 1
+    agreement: 0.8333
+    passed: false
+  indemnity-escrow:
+    compared: 36
+    agree: 33
+    reader_yes_blind_no: 0
+    reader_no_blind_yes: 3
+    agreement: 0.9167
+    passed: false
+  rw-insurance:
+    compared: 36
+    agree: 35
+    reader_yes_blind_no: 1
+    reader_no_blind_yes: 0
+    agreement: 0.9722
+    passed: true
+  working-capital-adjustment:
+    compared: 36
+    agree: 31
+    reader_yes_blind_no: 1
+    reader_no_blind_yes: 4
+    agreement: 0.8611
+    passed: false
+  seller-non-compete:
+    compared: 36
+    agree: 27
+    reader_yes_blind_no: 8
+    reader_no_blind_yes: 1
+    agreement: 0.75
+    passed: false
+  indemnity-basket:
+    compared: 36
+    agree: 27
+    reader_yes_blind_no: 1
+    reader_no_blind_yes: 8
+    agreement: 0.75
+    passed: false
+  indemnity-cap:
+    compared: 36
+    agree: 19
+    reader_yes_blind_no: 1
+    reader_no_blind_yes: 16
+    agreement: 0.5278
+    passed: false
+  survival:
+    compared: 36
+    agree: 9
+    agreement: 0.25
+    passed: false
+result: Only rw-insurance reaches 95% (35 of 36), on a sample too small to carry a rate by itself. The pattern reader
+  is not used for any figure; nothing from this population is in the index.
+readings:
+- id: 0001213900-26-097862:ea030415201ex2-1.htm
+  filer: Elmet Group Co.  (ELMT)
+  filed: '2026-09-08'
+  url: https://www.sec.gov/Archives/edgar/data/2101698/000121390026097862/ea030415201ex2-1.htm
+  sha1: f45f390138ea062e21ebb866b46df7299053b386
+  family: asset-purchase
+  blind_reading:
+    earn_out: false
+    escrow_or_holdback: false
+    indemnity_escrow: false
+    rw_insurance: false
+    working_capital_adjustment: true
+    seller_non_compete: false
+    indemnity_basket: false
+    indemnity_cap: true
+    survival: period
+    survival_months: 12
+    doc_type: asset-purchase
+  quotes:
+    working_capital_adjustment: plus the amount, if any, by which the Working Capital (as defined below) of the
+      Business on the Effective Date on the basis of the Effective Date Statement exceeds EUR 3,875,000
+    indemnity_cap: Seller’s aggregate liability under the Representations shall, together with any other liability
+      of Seller under or in connection with this Agreement, be limited to an amount equal to EUR 1,800,000
+    survival: Claims of Purchaser under the Representations shall be time-barred upon the expiration of twelve (12)
+      months after the Closing Date.
+  notes: Negative purchase price (seller pays buyer); only a per-claim EUR 50,000 minimum, although clause 4.11.10
+    loosely mentions 'thresholds'; escrow appears only as optional security for pre-closing tax arrears, not a holdback
+    of consideration.
+  pattern_reader:
+    earn-out: false
+    escrow-or-holdback: false
+    indemnity-escrow: false
+    rw-insurance: false
+    working-capital-adjustment: false
+    seller-non-compete: false
+    indemnity-basket: false
+    indemnity-cap: false
+    survival: null
+    survival-months: null
+- id: 0001641172-25-018092:ex2-2.htm
+  filer: Xtant Medical Holdings, Inc.  (XTNT)
+  filed: '2025-07-08'
+  url: https://www.sec.gov/Archives/edgar/data/1453593/000164117225018092/ex2-2.htm
+  sha1: e98a522e8fbead9ef578a40a4b91da6e0130276b
+  family: equity-purchase
+  blind_reading:
+    earn_out: false
+    escrow_or_holdback: false
+    indemnity_escrow: false
+    rw_insurance: false
+    working_capital_adjustment: true
+    seller_non_compete: true
+    indemnity_basket: true
+    indemnity_cap: true
+    survival: period
+    survival_months: 15
+    doc_type: equity-purchase
+  quotes:
+    working_capital_adjustment: plus (d) to the extent the Net Working Capital exceeds the Target Net Working Capital,
+      the Net Working Capital Adjustment, minus (e) to the extent the Target Net Working Capital exceeds the Net
+      Working Capital, the Net Working Capital Adjustment
+    seller_non_compete: during the three-year period beginning on the Closing Date, the Seller shall not, and shall
+      cause its Affiliates not to, directly or indirectly, engage in any business that is directly competitive with
+      the Coflex Business
+    indemnity_basket: unless and until the aggregate amount of all such Losses exceeds $250,000 (the “Deductible”),
+      in which event the Indemnified Party shall be entitled to indemnification for only such Losses in excess of
+      the Deductible
+    indemnity_cap: or (ii) for any Losses in excess of an aggregate amount equal to $2,000,000 (the “Cap”).
+    survival: shall survive the Closing and will remain operative and in full force and effect after the execution
+      and delivery of this Agreement and the consummation of the transactions contemplated herby for a period of
+      15 months after the Closing Date
+  notes: No escrow or holdback; buyer's first recourse for indemnity is set-off against a seller Note issued under
+    the companion US Purchase Agreement (deferred consideration of that deal), which I did not count as a holdback
+    here.
+  pattern_reader:
+    earn-out: false
+    escrow-or-holdback: false
+    indemnity-escrow: false
+    rw-insurance: false
+    working-capital-adjustment: true
+    seller-non-compete: true
+    indemnity-basket: true
+    indemnity-cap: true
+    survival: period
+    survival-months: 15
+- id: 0000950142-25-000762:eh250603725_ex0201.htm
+  filer: CROWN CASTLE INC.  (CCI)
+  filed: '2025-03-17'
+  url: https://www.sec.gov/Archives/edgar/data/1051470/000095014225000762/eh250603725_ex0201.htm
+  sha1: 2845f3d98d36e52b19f0cea7c5ca2f3b1b74df25
+  family: equity-purchase
+  blind_reading:
+    earn_out: false
+    escrow_or_holdback: false
+    indemnity_escrow: false
+    rw_insurance: true
+    working_capital_adjustment: true
+    seller_non_compete: true
+    indemnity_basket: false
+    indemnity_cap: false
+    survival: none
+    survival_months: null
+    doc_type: equity-purchase
+  quotes:
+    rw_insurance: Each Purchaser agrees that any representations and warranties insurance policy it obtains related
+      to this Agreement (“R&W Insurance Policy”) shall include an express waiver by the R&W Insurer of rights of
+      or via subrogation
+    working_capital_adjustment: an aggregate amount equal to (i) $4,250,000,000 plus (ii) the Fiber Closing Working
+      Capital Adjustment Amount, minus (iii) the Fiber Net Indebtedness
+    seller_non_compete: For a period of two and one-half (2½) years from the Closing Date (i) without the prior
+      written consent of Zayo Purchaser, Parent shall not (and shall cause its Affiliates not to) (A) lease, sublease,
+      license,
+    survival: All representations and warranties, and all other covenants and agreements in this Agreement shall
+      terminate at and not survive the Closing, and there shall be no Liability after the Closing in respect thereof,
+      except in the case of Fraud.
+  notes: Stock purchase with an ancillary asset sale; no seller indemnity for reps (only post-closing covenants,
+    Retained Liabilities, taxes), so basket/cap false; Section 10.5 escrow is only for a termination fee; the non-compete
+    (6.15(c)) is a restriction on Parent's fiber/small-cell dealings rather than a classic non-compete clause.
+  pattern_reader:
+    earn-out: false
+    escrow-or-holdback: true
+    indemnity-escrow: false
+    rw-insurance: true
+    working-capital-adjustment: true
+    seller-non-compete: true
+    indemnity-basket: false
+    indemnity-cap: false
+    survival: null
+    survival-months: null
+- id: 0001493152-26-042486:ex2-1.htm
+  filer: Nomadar Corp.  (NOMA)
+  filed: '2026-09-14'
+  url: https://www.sec.gov/Archives/edgar/data/1994214/000149315226042486/ex2-1.htm
+  sha1: 47aed57f7f38f509d9e6b2530bc28e3592bfdc0d
+  family: equity-purchase
+  blind_reading:
+    earn_out: true
+    escrow_or_holdback: true
+    indemnity_escrow: true
+    rw_insurance: false
+    working_capital_adjustment: true
+    seller_non_compete: true
+    indemnity_basket: true
+    indemnity_cap: true
+    survival: period
+    survival_months: 24
+    doc_type: equity-purchase
+  quotes:
+    earn_out: The Sellers shall be eligible to receive a potential earnout payment equal to the lesser of (i) $1,500,000,
+      and (ii) the amount by which the cumulative net income of the Companies over the Base Period exceeds $10,903,434.05
+    escrow_or_holdback: as a deferred payment, an amount in cash equal to (i) the then-remaining Holdback Amount,
+      minus (ii) the aggregate amount (if any) by which the Holdback Amount was reduced in satisfaction of any Negative
+      Adjustment Amount pursuant to Section 2.9(f)
+    indemnity_escrow: The obligation of the Sellers to indemnify the Purchaser Indemnified Parties with respect
+      to any Claim for indemnification arising out of or relating to matters described in Section 12.2 shall be
+      satisfied first out of the Holdback Amount.
+    working_capital_adjustment: “Working Capital Deficiency” means the amount (if any) by which Net Working Capital
+      is less than the Target Net Working Capital.
+    seller_non_compete: Each Seller agrees that, from the Closing Date until the fifth (5th) anniversary of the
+      Closing Date (the “Restricted Period”), such Seller shall not, and shall cause such Seller’s Affiliates not
+      to, directly or indirectly, own, manage, promote, assist
+    indemnity_basket: unless and until the aggregate amount of all Losses for such matters exceed, in the aggregate,
+      $40,000.
+    indemnity_cap: The maximum aggregate liability of the Sellers to the Purchaser Indemnified Parties with respect
+      to all Claims for indemnification shall not exceed the aggregate amount of the Closing Purchase Price, the
+      First Additional Payment Amount, the Second Additional Payment Amount
+    survival: shall survive until 5:00 P.M. (Eastern time) on the first Business Day after the date that is the
+      two (2) year anniversary of the Closing Date.
+  notes: The cap equals the full purchase price (closing price plus additional and earnout payments) rather than
+    a lower amount; the $600,000 holdback is retained by the buyer, not placed with an escrow agent; the basket
+    is a $40,000 tipping basket.
+  pattern_reader:
+    earn-out: true
+    escrow-or-holdback: true
+    indemnity-escrow: true
+    rw-insurance: false
+    working-capital-adjustment: true
+    seller-non-compete: true
+    indemnity-basket: false
+    indemnity-cap: true
+    survival: null
+    survival-months: null
+- id: 0001104659-26-049906:pbfs-20260424xex2d1.htm
+  filer: Pioneer Bancorp, Inc./MD  (PBFS)
+  filed: '2026-04-28'
+  url: https://www.sec.gov/Archives/edgar/data/1769663/000110465926049906/pbfs-20260424xex2d1.htm
+  sha1: fb6fea49b5a9b9a2cd6c3c52909f664b74c28c20
+  family: equity-purchase
+  blind_reading:
+    earn_out: true
+    escrow_or_holdback: false
+    indemnity_escrow: false
+    rw_insurance: true
+    working_capital_adjustment: false
+    seller_non_compete: true
+    indemnity_basket: false
+    indemnity_cap: false
+    survival: none
+    survival_months: null
+    doc_type: equity-purchase
+  quotes:
+    earn_out: the Key Employees shall be eligible to receive their respective Earn-Out Pro Rata Shares of one additional
+      payment from Purchaser in an amount equal to $1,000,000 (the “First Earn-Out Payment”)
+    rw_insurance: “R&W Insurance Policy” means that certain Buyer-Side Representations and Warranties Insurance
+      Policy (policy number [***]) issued by Fusion Specialty Americas Insurance Services LLC.
+    seller_non_compete: own any interest in, manage, control, actively engage or participate in (whether as an owner,
+      operator, manager, consultant, officer, director, employee, investor, agent or representative), consult with,
+      render services for or otherwise engage in any business
+    survival: The representations and warranties of the Sellers and Purchaser contained in this Agreement shall
+      not survive the Closing Date; provided, however, that the Fundamental Representations shall survive for 60
+      days following the expiration of any applicable statute of limitations
+  notes: Cap answered false because sellers give no indemnity for general reps (the R&W policy is the sole remedy);
+    the only cap (purchase price plus earn-out, Section 7.2(a)) covers fundamental reps, covenants, taxes and debt,
+    so true is arguable; earn-out is paid to the three seller Key Employees and can be offset for indemnity claims;
+    price adjusts for debt and expenses only.
+  pattern_reader:
+    earn-out: true
+    escrow-or-holdback: false
+    indemnity-escrow: false
+    rw-insurance: true
+    working-capital-adjustment: true
+    seller-non-compete: true
+    indemnity-basket: false
+    indemnity-cap: true
+    survival: none
+    survival-months: null
+- id: 0001437749-26-022282:ex_983214.htm
+  filer: RADNOSTIX INC  (INIS)
+  filed: '2026-07-01'
+  url: https://www.sec.gov/Archives/edgar/data/1038277/000143774926022282/ex_983214.htm
+  sha1: 09a3b65cd2f43391919ab947f2af16976f2fe278
+  family: asset-purchase
+  blind_reading:
+    earn_out: true
+    escrow_or_holdback: false
+    indemnity_escrow: false
+    rw_insurance: false
+    working_capital_adjustment: false
+    seller_non_compete: true
+    indemnity_basket: true
+    indemnity_cap: true
+    survival: period
+    survival_months: 24
+    doc_type: asset-purchase
+  quotes:
+    earn_out: The Sales Milestone Stock Consideration shall vest and become issuable upon Buyer’s successful placement
+      with customers of nine (9) 140 keV Lara Systems and ten (10) 511 keV Lara Systems.
+    seller_non_compete: Seller shall not, directly or indirectly, for its own account or as agent for another, carry
+      on or participate in the ownership, management or control of, or consult for, or license or provide know-how
+      to, or otherwise render services to
+    indemnity_basket: Seller shall not be liable to the Buyer Indemnified Parties for indemnification under Section
+      8.2(a) until the aggregate amount of all Damages in respect of indemnification under Section 8.2(a) exceeds
+      [***] (the “Basket”)
+    indemnity_cap: the aggregate amount of all Damages for which Seller shall be liable pursuant to Section 8.2(a)
+      shall not exceed [***] (the “Cap”).
+    survival: shall survive the Closing until the second anniversary of the Closing Date
+  notes: Basket and cap amounts are redacted; no escrow, but the $750,000 closing stock consideration vests up to
+    90 days after closing and buyer may set off Excluded Liabilities against future earnout and milestone payments,
+    which I did not count as a holdback.
+  pattern_reader:
+    earn-out: true
+    escrow-or-holdback: false
+    indemnity-escrow: false
+    rw-insurance: false
+    working-capital-adjustment: false
+    seller-non-compete: true
+    indemnity-basket: true
+    indemnity-cap: false
+    survival: null
+    survival-months: null
+- id: 0001660280-25-000007:ex21sharepurchaseagreeme.htm
+  filer: Tenable Holdings, Inc.  (TENB)
+  filed: '2025-01-29'
+  url: https://www.sec.gov/Archives/edgar/data/1660280/000166028025000007/ex21sharepurchaseagreeme.htm
+  sha1: e7c26a56baab78cdf4672ac0e9324ba1d87a73bf
+  family: equity-purchase
+  blind_reading:
+    earn_out: false
+    escrow_or_holdback: true
+    indemnity_escrow: true
+    rw_insurance: false
+    working_capital_adjustment: true
+    seller_non_compete: false
+    indemnity_basket: true
+    indemnity_cap: true
+    survival: period
+    survival_months: null
+    doc_type: equity-purchase
+  quotes:
+    escrow_or_holdback: At the Closing, Purchaser shall withhold from the consideration that would otherwise be
+      payable to each Indemnitor pursuant to Section 1.3 or Section 1.4 and deposit or cause to be deposited to
+      the Escrow Agent
+    indemnity_escrow: partially secure the indemnification obligations of the Indemnitors to the Indemnitees pursuant
+      to Section 11
+    working_capital_adjustment: the Closing Cash Amount; plus (d) any Working Capital Surplus Amount; minus (e)
+      any Working Capital Shortfall Amount; minus (f) the Company Transaction Expense Amount
+    indemnity_basket: exceeds [*] (the “Threshold Amount”) in the aggregate
+    indemnity_cap: such Indemnitor’s Pro Rata Share of the Escrow Amount, which shall be deemed sole and exclusive
+      means of recourse for all such representations and warranties
+    survival: shall survive the Closing until 11:59 p.m. (Eastern Time) on the date that is [*] after the Closing
+      Date
+  notes: General survival is a stated period but its length is redacted ([*]), so months are null; the sellers'
+    non-compete sits only in Restrictive Covenant Agreements (Exhibits B-1/B-2) that are not filed with the text.
+  pattern_reader:
+    earn-out: false
+    escrow-or-holdback: true
+    indemnity-escrow: true
+    rw-insurance: false
+    working-capital-adjustment: true
+    seller-non-compete: true
+    indemnity-basket: true
+    indemnity-cap: false
+    survival: none
+    survival-months: null
+- id: 0001171843-22-006140:exh_21.htm
+  filer: OXFORD INDUSTRIES INC  (OXM)
+  filed: '2022-09-19'
+  url: https://www.sec.gov/Archives/edgar/data/75288/000117184322006140/exh_21.htm
+  sha1: bff474c4199a1cac7098b8f0de56ea2a21390fd1
+  family: equity-purchase
+  blind_reading:
+    earn_out: false
+    escrow_or_holdback: true
+    indemnity_escrow: true
+    rw_insurance: true
+    working_capital_adjustment: true
+    seller_non_compete: false
+    indemnity_basket: false
+    indemnity_cap: true
+    survival: period
+    survival_months: 12
+    doc_type: equity-purchase
+  quotes:
+    escrow_or_holdback: to the Escrow Agent an aggregate amount equal to (A) the Adjustment Escrow Amount into a
+      segregated escrow account (the “Adjustment Escrow Account”) and (B) the Indemnity Escrow Amount
+    indemnity_escrow: such Losses shall be recovered (1) first, until the retention amount under the R&W Insurance
+      is satisfied, from the Indemnity Escrow Account
+    rw_insurance: Buyer has entered into a binding agreement with respect to that certain Buy-Side Representation
+      and Warranty Insurance Policy (the “R&W Policy”), the cost of which shall be borne by the Buyer
+    working_capital_adjustment: minus (e) the amount, if any, by which the Net Working Capital is less than the
+      Target Net Working Capital, plus (f) the amount, if any, by which the Net Working Capital is greater than
+      the Target Net Working Capital
+    indemnity_cap: collectively, shall be an amount equal to the Indemnity Escrow Amount (the “Cap”)
+    survival: shall survive for a period of twelve (12) months following the Closing Date (“General Survival Period”)
+  notes: 'Basket is doubtful: Section 9.3(a) has Sellers and Buyer split Losses 50/50 until they exceed $2,700,000
+    (a shared retention, not a minimum before any recovery), so answered false; the non-compete is only in Restrictive
+    Covenant Agreements (Exhibits E/F) not filed with the text.'
+  pattern_reader:
+    earn-out: false
+    escrow-or-holdback: true
+    indemnity-escrow: true
+    rw-insurance: true
+    working-capital-adjustment: true
+    seller-non-compete: true
+    indemnity-basket: false
+    indemnity-cap: true
+    survival: period
+    survival-months: 12
+- id: 0001213900-24-066351:ea021068001ex2-1_sound.htm
+  filer: SOUNDHOUND AI, INC.  (SOUN, SOUNW)
+  filed: '2024-08-08'
+  url: https://www.sec.gov/Archives/edgar/data/1840856/000121390024066351/ea021068001ex2-1_sound.htm
+  sha1: 371dd11178237d8f2cc8df2c09d5116020a9a38e
+  family: equity-purchase
+  blind_reading:
+    earn_out: true
+    escrow_or_holdback: true
+    indemnity_escrow: true
+    rw_insurance: true
+    working_capital_adjustment: true
+    seller_non_compete: false
+    indemnity_basket: true
+    indemnity_cap: true
+    survival: period
+    survival_months: 18
+    doc_type: equity-purchase
+  quotes:
+    earn_out: the Sellers shall be eligible to receive from Purchaser up to 16,822,429 shares of Purchaser Common
+      Stock (the “Maximum Earnout Amount”), contingent upon the achievement of certain revenue metrics
+    escrow_or_holdback: At the Closing, Purchaser shall withhold the Adjustment Escrow Amount, the Indemnity Escrow
+      Amount, the Tax Escrow Amount, and the Special Escrow Amount from the Upfront Stock Consideration issuable
+      pursuant to Section 1.1(a)
+    indemnity_escrow: The Indemnity Escrow Fund shall be available to compensate Purchaser (on behalf of itself
+      or any other Indemnified Person) for any Upfront Consideration Shortfall determined pursuant to Section 1.6
+      and Indemnifiable Damages pursuant to this Article IX.
+    rw_insurance: Purchaser has entered into a binder agreement providing for the issuance of an insurance policy
+      with respect to the representations and warranties of the Sellers under this Agreement
+    working_capital_adjustment: “Adjustment Amount” means (i) the Closing Net Working Capital Shortfall, if any,
+      plus (ii) the Closing Net Working Capital Surplus, if any, plus (iii) the Company Cash, minus (iv) any Transaction
+      Expenses, minus (v) any Company Debt.
+    indemnity_basket: unless and until the aggregate Indemnification Obligations for Indemnifiable Damages arising
+      out of, resulting from or in connection with all General Representation Matters and General Seller Representation
+      Matters exceed $510,000 in the aggregate (the “Deductible”)
+    indemnity_cap: will be capped at, and no Seller will have any liability under Section 9.2(a)(i) or (b)(i) in
+      excess of, such Seller’s Pro Rata Share of the Indemnity Escrow Amount
+    survival: General Representations and the General Seller Representations shall survive the Closing only until,
+      and shall expire on, and no claim shall be made in respect thereof as of and following, the end of the Indemnity
+      Escrow Period
+  notes: Survival months come from the definition of Indemnity Escrow Period (18 months following the Closing Date);
+    the stock purchase is followed by a merger of the Company into Purchaser Sub.
+  pattern_reader:
+    earn-out: true
+    escrow-or-holdback: true
+    indemnity-escrow: true
+    rw-insurance: true
+    working-capital-adjustment: true
+    seller-non-compete: true
+    indemnity-basket: true
+    indemnity-cap: false
+    survival: none
+    survival-months: null
+- id: 0001628280-24-008758:exhibit21-assetpurchasea.htm
+  filer: Troika Media Group, Inc.
+  filed: '2024-03-05'
+  url: https://www.sec.gov/Archives/edgar/data/1021096/000162828024008758/exhibit21-assetpurchasea.htm
+  sha1: 7dcfcda06122db1457bdbf32735bb098f4a0e129
+  family: asset-purchase
+  blind_reading:
+    earn_out: false
+    escrow_or_holdback: false
+    indemnity_escrow: false
+    rw_insurance: false
+    working_capital_adjustment: false
+    seller_non_compete: false
+    indemnity_basket: false
+    indemnity_cap: false
+    survival: none
+    survival_months: null
+    doc_type: asset-purchase
+  quotes:
+    survival: all representations and warranties and covenants of Buyer and the Sellers, respectively, contained
+      in this Agreement or in any document delivered pursuant hereto shall not survive the Closing Date and thereafter
+      shall be of no further force and effect
+  notes: Section 363 bankruptcy credit-bid sale with no seller indemnity; the Escrow Funds in Section 10.22 are
+    a pre-existing escrow from an earlier deal, not consideration held back in this sale.
+  pattern_reader:
+    earn-out: false
+    escrow-or-holdback: true
+    indemnity-escrow: false
+    rw-insurance: false
+    working-capital-adjustment: false
+    seller-non-compete: true
+    indemnity-basket: false
+    indemnity-cap: false
+    survival: none
+    survival-months: null
+- id: 0001674335-24-000183:exhibit21toformassetpurc.htm
+  filer: JELD-WEN Holding, Inc.  (JELD)
+  filed: '2024-12-19'
+  url: https://www.sec.gov/Archives/edgar/data/1674335/000167433524000183/exhibit21toformassetpurc.htm
+  sha1: 78893414429454cbd27ddcf3428905a6ed39d8a9
+  family: asset-purchase
+  blind_reading:
+    earn_out: false
+    escrow_or_holdback: false
+    indemnity_escrow: false
+    rw_insurance: true
+    working_capital_adjustment: true
+    seller_non_compete: false
+    indemnity_basket: false
+    indemnity_cap: false
+    survival: none
+    survival_months: null
+    doc_type: asset-purchase
+  quotes:
+    rw_insurance: The Parties acknowledge that Purchaser or any Affiliate thereof may obtain, at Purchaser’s sole
+      expense, a representation and warranty insurance policy (a “RWI Policy”).
+    working_capital_adjustment: “Estimated Purchase Price” means an amount equal to (A) $115,000,000 minus (B) the
+      Retention Bonus Amount plus (C) the Estimated Net Working Capital Adjustment.
+    survival: The representations and warranties of the Parties contained in this Agreement and in any certificate
+      delivered pursuant to this Agreement shall terminate upon the Closing (and there shall be no liability after
+      the Closing in respect thereof).
+  notes: 'RWI is doubtful: Section 5.14 only says Purchaser may obtain a policy and it is not a closing condition;
+    the Purchase Price cap in Section 9.7 covers post-closing covenant breaches only, and there is no seller indemnity
+    for representations.'
+  pattern_reader:
+    earn-out: false
+    escrow-or-holdback: false
+    indemnity-escrow: false
+    rw-insurance: true
+    working-capital-adjustment: true
+    seller-non-compete: false
+    indemnity-basket: false
+    indemnity-cap: false
+    survival: none
+    survival-months: null
+- id: 0001818383-22-000025:ex21-assetpurchaseagreement.htm
+  filer: MediaAlpha, Inc.  (MAX)
+  filed: '2022-03-02'
+  url: https://www.sec.gov/Archives/edgar/data/1818383/000181838322000025/ex21-assetpurchaseagreement.htm
+  sha1: 823c43853c27cac0d278401758e2af22167ce6ae
+  family: asset-purchase
+  blind_reading:
+    earn_out: true
+    escrow_or_holdback: true
+    indemnity_escrow: true
+    rw_insurance: false
+    working_capital_adjustment: true
+    seller_non_compete: true
+    indemnity_basket: true
+    indemnity_cap: true
+    survival: period
+    survival_months: 24
+    doc_type: asset-purchase
+  quotes:
+    earn_out: then, subject in all cases to Section 2.9(e) and Section 8.7(a), the Buyer will pay to the Seller
+      the applicable Earn-Out Payment in accordance with Section 2.9(d)
+    escrow_or_holdback: (b) retain the Adjustment Holdback Amount, (c) deposit the Indemnity Escrow Amount by wire
+      transfer with the Escrow Agent
+    indemnity_escrow: the Buyer Indemnified Parties shall seek a remedy from the Indemnity Escrow Fund before seeking
+      to recover any Losses directly from the Seller Parties
+    working_capital_adjustment: “Estimated Closing Consideration” means (i) the Closing Value, plus (ii) the Working
+      Capital Overage, if any, minus (iii) the Working Capital Underage, if any
+    seller_non_compete: (x) establish or engage in the Restricted Business anywhere in the Restricted Territory
+    indemnity_basket: unless and until the aggregate amount of indemnifiable Losses which may be recovered from
+      Seller and Parent pursuant to Section 8.2(a) equals or exceeds $[***] (the “Basket Amount”)
+    indemnity_cap: shall be an amount equal to $[***] (the “Cap”)
+    survival: shall survive the Closing until the second anniversary of the Closing Date
+  notes: Basket and Cap dollar amounts are redacted ([***]) but both limits are operative in Section 8.5; the basket
+    reads as a deductible (liable for Losses in excess of the Basket Amount).
+  pattern_reader:
+    earn-out: true
+    escrow-or-holdback: true
+    indemnity-escrow: true
+    rw-insurance: false
+    working-capital-adjustment: true
+    seller-non-compete: true
+    indemnity-basket: true
+    indemnity-cap: true
+    survival: null
+    survival-months: null
+- id: 0001193125-22-186331:d371097dex21.htm
+  filer: Heritage-Crystal Clean, Inc.
+  filed: '2022-06-30'
+  url: https://www.sec.gov/Archives/edgar/data/1403431/000119312522186331/d371097dex21.htm
+  sha1: 55241aa1d8e0539647b44f47e08172450e4e65e8
+  family: equity-purchase
+  blind_reading:
+    earn_out: false
+    escrow_or_holdback: true
+    indemnity_escrow: true
+    rw_insurance: true
+    working_capital_adjustment: true
+    seller_non_compete: false
+    indemnity_basket: true
+    indemnity_cap: true
+    survival: period
+    survival_months: 12
+    doc_type: equity-purchase
+  quotes:
+    escrow_or_holdback: to the Escrow Agent, (A) an amount in cash equal to the Adjustment Escrow Amount to the
+      Adjustment Escrow Account and (B) an amount in cash equal to the Indemnity Escrow Amount to the Indemnity
+      Escrow Account
+    indemnity_escrow: shall be satisfied (a) first, from the Indemnity Escrow Account
+    rw_insurance: “R&W Policy” means that certain Representations and Warranties Insurance Policy (Policy Number
+      CSR-10198-22) issued to Buyer, and bound and effective as of the date hereof, by Concord Specialty Risk
+    working_capital_adjustment: minus (iv) the Working Capital Decrease (or plus the Working Capital Increase)
+    indemnity_basket: Seller shall not be liable to the Buyer Indemnified Parties for indemnification under Section
+      8.2(a) until the aggregate amount of all Losses in respect of indemnification under Section 8.2(a) exceeds
+      $780,000 (the “Deductible”)
+    indemnity_cap: Seller shall not be liable to the Buyer Indemnified Parties for indemnification under Section
+      8.2 for any Losses in excess of the amount then remaining in the Indemnity Escrow Account (the “Cap”)
+    survival: shall survive the Closing and shall remain in full force and effect until the date that is twelve
+      (12) months from the Closing Date
+  notes: Section 7.8 is an employee non-solicit only; survival of 12 months applies to all representations, with
+    no longer period for Fundamental Representations.
+  pattern_reader:
+    earn-out: false
+    escrow-or-holdback: true
+    indemnity-escrow: true
+    rw-insurance: true
+    working-capital-adjustment: true
+    seller-non-compete: true
+    indemnity-basket: true
+    indemnity-cap: true
+    survival: null
+    survival-months: null
+- id: 0001193125-23-151081:d512841dex21.htm
+  filer: RENAISSANCERE HOLDINGS LTD  (RNR, RNR-PF, RNR-PG)
+  filed: '2023-05-23'
+  url: https://www.sec.gov/Archives/edgar/data/913144/000119312523151081/d512841dex21.htm
+  sha1: c966930596408bb164f9d6c2573a14c67511ef6d
+  family: equity-purchase
+  blind_reading:
+    earn_out: true
+    escrow_or_holdback: false
+    indemnity_escrow: false
+    rw_insurance: false
+    working_capital_adjustment: false
+    seller_non_compete: true
+    indemnity_basket: true
+    indemnity_cap: true
+    survival: period
+    survival_months: 18
+    doc_type: equity-purchase
+  quotes:
+    earn_out: is positive, then within thirty (30) days following the final determination of the Reserve Cover Amount,
+      the Acquiror shall pay to Parent an amount equal to the Reserve Settlement Amount
+    seller_non_compete: publicly disclose a principal strategy to compete with the business of the Company Group
+      Entities as of the date hereof
+    indemnity_basket: exceeds 1% of the Indemnity Base (the “Deductible”), after which Parent shall be obligated
+      for all Acquiror Indemnified Parties’ Losses
+    indemnity_cap: in a cumulative aggregate amount exceeding 10% of the Indemnity Base (the “Cap”)
+    survival: shall survive in full force and effect until the date that is eighteen (18) months after the Closing
+      Date, at which time they shall terminate
+  notes: 'Doubtful: earn_out rests on the Section 2.09 reserve-development true-up, which is two-way (Parent pays
+    if reserves develop adversely) and not a classic earn-out; the Section 5.14 non-compete is narrow (no announced
+    competing strategy, no acquiring a majority-reinsurance competitor, 2 years); price adjusts on tangible book
+    value, not working capital; the Deferred Payment Amount is a fixed deferred payment, not a holdback.'
+  pattern_reader:
+    earn-out: false
+    escrow-or-holdback: false
+    indemnity-escrow: false
+    rw-insurance: false
+    working-capital-adjustment: false
+    seller-non-compete: true
+    indemnity-basket: true
+    indemnity-cap: true
+    survival: null
+    survival-months: null
+- id: 0001493152-24-037026:ex2-1.htm
+  filer: Powerfleet, Inc.  (AIOT)
+  filed: '2024-09-18'
+  url: https://www.sec.gov/Archives/edgar/data/1774170/000149315224037026/ex2-1.htm
+  sha1: 5f4923cc7b59c7a1c55d4ebb39ed84e40a422c1f
+  family: equity-purchase
+  blind_reading:
+    earn_out: false
+    escrow_or_holdback: true
+    indemnity_escrow: false
+    rw_insurance: true
+    working_capital_adjustment: true
+    seller_non_compete: false
+    indemnity_basket: false
+    indemnity_cap: false
+    survival: none
+    survival_months: null
+    doc_type: equity-purchase
+  quotes:
+    escrow_or_holdback: an amount equal to the Adjustment Escrow Amount and the Sales Tax Escrow Amount
+    rw_insurance: “Representation and Warranty Policy” means the buyer side representation and warranty insurance
+      policy obtained and paid for by Powerfleet.
+    working_capital_adjustment: “Working Capital Adjustment Amount” means the amount, positive or negative, equal
+      to the difference between (a) the Actual Closing Working Capital, less (b) the Target Closing Working Capital.
+    survival: The representations and warranties contained in this Agreement, Powerfleet’s Closing Certificate and
+      Sellers’ Closing Certificates shall terminate at, and not survive, the Closing.
+  notes: 'Doubtful: the Sales Tax Escrow (Section 10.3(b)) lets the buyer recover specified US sales tax liabilities
+    and costs from escrow, a special-indemnity-like recourse, but there is no seller indemnification as such (Section
+    11.2 no recourse), so indemnity_escrow is answered false.'
+  pattern_reader:
+    earn-out: false
+    escrow-or-holdback: true
+    indemnity-escrow: false
+    rw-insurance: true
+    working-capital-adjustment: true
+    seller-non-compete: true
+    indemnity-basket: false
+    indemnity-cap: false
+    survival: null
+    survival-months: null
+- id: 0001104659-25-061438:tm2518613d1_ex2-1.htm
+  filer: STANDARD BIOTOOLS INC.  (LAB)
+  filed: '2025-06-23'
+  url: https://www.sec.gov/Archives/edgar/data/1162194/000110465925061438/tm2518613d1_ex2-1.htm
+  sha1: d131e519a582044047c0bc474fc6b3ae775be27f
+  family: equity-purchase
+  blind_reading:
+    earn_out: true
+    escrow_or_holdback: false
+    indemnity_escrow: false
+    rw_insurance: true
+    working_capital_adjustment: true
+    seller_non_compete: true
+    indemnity_basket: true
+    indemnity_cap: true
+    survival: none
+    survival_months: null
+    doc_type: equity-purchase
+  quotes:
+    earn_out: Seller shall be entitled to receive earnout payments from Purchaser to the extent earned in accordance
+      with the terms of Exhibit A attached to this Agreement.
+    rw_insurance: that conditionally binds a buyer-side representation and warranty insurance policy (the “Representation
+      and Warranty Insurance Policy”)
+    working_capital_adjustment: plus (iv) the amount, if any, by which the Net Working Capital Amount as finally
+      determined pursuant to Section 2.2 is greater than the Target Net Working Capital Amount
+    seller_non_compete: for a period of three years following the Closing Date, Seller shall not, and shall cause
+      its controlled Affiliates not to, directly or indirectly, invest in, acquire, own, manage, operate or otherwise
+      engage in any Competing Business
+    indemnity_basket: Seller agrees to reimburse Purchaser promptly, upon demand and presentation of documentation
+      evidencing the claim and the application of the Retention, for the amount of such Damages that are in excess
+      of 50% of the Retention
+    indemnity_cap: Seller’s aggregate liability under this Section 9.7(b) shall not exceed 50% of the Retention
+    survival: the representations and warranties of Seller and Purchaser set forth in this Agreement shall terminate
+      effective as of the Closing and shall not survive the Closing
+  notes: 'Doubtful: general reps do not survive and Section 9.2 indemnity covers only Seller Fundamental Representations
+    (uncapped, no basket); basket and cap are answered true only on the Section 9.7(b) RWI retention-sharing reimbursement
+    (seller pays losses above 50% of the Retention, up to 50% of it); Exhibit A earnout terms are not in the text.'
+  pattern_reader:
+    earn-out: true
+    escrow-or-holdback: true
+    indemnity-escrow: false
+    rw-insurance: true
+    working-capital-adjustment: true
+    seller-non-compete: true
+    indemnity-basket: false
+    indemnity-cap: false
+    survival: none
+    survival-months: null
+- id: 0000716643-22-000033:assetpurchaseagreement.htm
+  filer: REGIS CORP  (RGS)
+  filed: '2022-06-10'
+  url: https://www.sec.gov/Archives/edgar/data/716643/000071664322000033/assetpurchaseagreement.htm
+  sha1: ccd7c1baf596a7ab705d2943effd5ff8d54dd36d
+  family: asset-purchase
+  blind_reading:
+    earn_out: true
+    escrow_or_holdback: true
+    indemnity_escrow: true
+    rw_insurance: false
+    working_capital_adjustment: true
+    seller_non_compete: true
+    indemnity_basket: true
+    indemnity_cap: true
+    survival: period
+    survival_months: 18
+    doc_type: asset-purchase
+  quotes:
+    earn_out: plus (b) the Migration Payment Amount, if any, when due and payable pursuant to this Section 2.05
+      up to a maximum amount of Nineteen Million Dollars ($19,000,000)
+    escrow_or_holdback: Buyer shall withhold the General Indemnity Holdback Amount and the ProPoint Indemnity Holdback
+      Amount from the amount of the Purchase Price paid to Sellers at the Closing
+    indemnity_escrow: 'shall be satisfied: (i) first, via deduction from the General Indemnity Holdback Amount or
+      the Debt Refinancing Escrow Amount, at Buyer’s discretion'
+    working_capital_adjustment: '“Net Assets” means: (a) Current Assets, less (b) Current Liabilities, determined
+      as of the open of business on the Closing Date'
+    seller_non_compete: Seller Parties shall not, and shall not permit any of their Affiliates to, directly or indirectly,
+      (i) engage in or assist others in engaging in the Restricted Business in the Territory
+    indemnity_basket: exceeds fifty thousand dollars ($50,000) (the “Tipping Basket”), in which event Seller Indemnitors
+      shall be required to pay or be liable for all such Losses from the first dollar
+    indemnity_cap: other than with respect to a breach of the Fundamental Representations, shall not exceed eight
+      million dollars ($8,000,000) (the “Cap”)
+    survival: the representations and warranties contained herein shall survive the Closing and shall remain in
+      full force and effect until the date that is eighteen (18) months from the Closing Date
+  notes: The price adjustment is on 'Net Assets' (current assets less current liabilities), treated as a working
+    capital adjustment; the earn-out is the Migration Payment Amount tied to salon locations migrating to the buyer's
+    software.
+  pattern_reader:
+    earn-out: false
+    escrow-or-holdback: true
+    indemnity-escrow: true
+    rw-insurance: false
+    working-capital-adjustment: false
+    seller-non-compete: true
+    indemnity-basket: false
+    indemnity-cap: true
+    survival: null
+    survival-months: null
+- id: 0001193125-25-159374:d15462dex21.htm
+  filer: BOYD GAMING CORP  (BYD)
+  filed: '2025-07-15'
+  url: https://www.sec.gov/Archives/edgar/data/906553/000119312525159374/d15462dex21.htm
+  sha1: fc106e919d9a22b4ecf1719d16b333ffd111ef7f
+  family: equity-purchase
+  blind_reading:
+    earn_out: false
+    escrow_or_holdback: false
+    indemnity_escrow: false
+    rw_insurance: false
+    working_capital_adjustment: false
+    seller_non_compete: false
+    indemnity_basket: false
+    indemnity_cap: false
+    survival: period
+    survival_months: 12
+    doc_type: equity-purchase
+  quotes:
+    survival: shall remain in full force and effect until the date that is the first (1st) anniversary of the Closing
+      Date
+  notes: Purchase of a minority stake (units and warrants) by the existing majority owner; the seller's only representations
+    are about itself and title, there is no indemnification article, and the price steps up only with the passage
+    of time to closing.
+  pattern_reader:
+    earn-out: false
+    escrow-or-holdback: false
+    indemnity-escrow: false
+    rw-insurance: false
+    working-capital-adjustment: false
+    seller-non-compete: false
+    indemnity-basket: false
+    indemnity-cap: false
+    survival: null
+    survival-months: null
+- id: 0001437749-23-018768:ex_539060.htm
+  filer: RiceBran Technologies  (RIBT)
+  filed: '2023-06-28'
+  url: https://www.sec.gov/Archives/edgar/data/1063537/000143774923018768/ex_539060.htm
+  sha1: c3ce2a8ba300b8caba617b777760d49933ac9d59
+  family: asset-purchase
+  blind_reading:
+    earn_out: false
+    escrow_or_holdback: false
+    indemnity_escrow: false
+    rw_insurance: false
+    working_capital_adjustment: false
+    seller_non_compete: false
+    indemnity_basket: false
+    indemnity_cap: false
+    survival: none
+    survival_months: null
+    doc_type: asset-purchase
+  quotes:
+    survival: no representation or warranty in this Agreement shall survive the Closing and each such representation
+      and warranty shall terminate at the Closing.
+  notes: Seller indemnity covers only covenants and Retained Liabilities (no rep indemnity); Section 6.2(b) caps
+    each Party's aggregate liability at the Purchase Price, which I did not count as a cap on rep indemnity; the
+    $360,000 was a pre-signing deposit, not an escrow.
+  pattern_reader:
+    earn-out: false
+    escrow-or-holdback: false
+    indemnity-escrow: false
+    rw-insurance: false
+    working-capital-adjustment: false
+    seller-non-compete: false
+    indemnity-basket: false
+    indemnity-cap: false
+    survival: null
+    survival-months: null
+- id: 0001628280-24-050147:ideanomicsassetpurchasea.htm
+  filer: IDEANOMICS, INC.  (IDEX)
+  filed: '2024-12-06'
+  url: https://www.sec.gov/Archives/edgar/data/837852/000162828024050147/ideanomicsassetpurchasea.htm
+  sha1: 12b5a67d59bc3bfbb5cd8593f2206cd1a6c129cb
+  family: asset-purchase
+  blind_reading:
+    earn_out: false
+    escrow_or_holdback: false
+    indemnity_escrow: false
+    rw_insurance: false
+    working_capital_adjustment: false
+    seller_non_compete: false
+    indemnity_basket: false
+    indemnity_cap: false
+    survival: none
+    survival_months: null
+    doc_type: asset-purchase
+  quotes:
+    survival: The Parties agree that the representations and warranties contained in this Agreement shall expire
+      upon the Closing Date.
+  notes: Bankruptcy section 363 sale by credit bid; no seller indemnity, no escrow (the only escrow mentioned is
+    the Professional Fee Escrow under the DIP Order, an excluded asset), exhibits listed but not included in the
+    text.
+  pattern_reader:
+    earn-out: false
+    escrow-or-holdback: false
+    indemnity-escrow: false
+    rw-insurance: false
+    working-capital-adjustment: false
+    seller-non-compete: false
+    indemnity-basket: false
+    indemnity-cap: false
+    survival: none
+    survival-months: null
+- id: 0001140361-24-035951:ny20030749x1_ex2-1.htm
+  filer: Seres Therapeutics, Inc.  (MCRB)
+  filed: '2024-08-06'
+  url: https://www.sec.gov/Archives/edgar/data/1609809/000114036124035951/ny20030749x1_ex2-1.htm
+  sha1: f8b1061a7bd38a82b636738997800c305476e3cf
+  family: asset-purchase
+  blind_reading:
+    earn_out: true
+    escrow_or_holdback: false
+    indemnity_escrow: false
+    rw_insurance: false
+    working_capital_adjustment: false
+    seller_non_compete: true
+    indemnity_basket: true
+    indemnity_cap: true
+    survival: period
+    survival_months: 12
+    doc_type: asset-purchase
+  quotes:
+    earn_out: Purchaser shall pay to Seller each of the following one-time contingent milestone payments (each,
+      a “Milestone Payment” and each corresponding milestone event, a “Milestone”) set out below following the first
+      time that the Net Sales of Product in the entire world reach the following thresholds
+    seller_non_compete: for the period beginning on the Closing Date and ending on the fifth (5th) anniversary of
+      the Closing Date, own, manage, engage in, operate, control, participate in, consult or perform services for,
+      sell materials to
+    indemnity_basket: exceeds an aggregate amount equal to one percent (1.0%) of the sum of the Closing Date Payment
+      and Installment Payments (the “Basket”), in which case Seller shall indemnify the Purchaser Indemnified Parties
+      for all such Damages which are in excess of the Basket
+    indemnity_cap: shall not exceed an amount equal to twelve and one half percent (12.5%) of the sum of the Closing
+      Date Payment and Installment Payments
+    survival: The representations and warranties made by the Parties in this Agreement (other than the Fundamental
+      Representations and the representations and warranties in Section 4.10) shall survive the Closing until the
+      first anniversary of the Closing Date.
+  notes: No escrow or closing holdback, but fixed post-closing Installment Payments (conditioned on TSA compliance)
+    and Milestone Payments are subject to a buyer right of offset for indemnifiable Damages (Section 9.7), which
+    I did not count as a holdback; basket/cap text cross-refers to 'Section 9.1(a)' (apparently meaning 9.2(a));
+    no working capital adjustment (only an intercompany account settlement and a 50/50 profit share).
+  pattern_reader:
+    earn-out: true
+    escrow-or-holdback: false
+    indemnity-escrow: false
+    rw-insurance: false
+    working-capital-adjustment: false
+    seller-non-compete: true
+    indemnity-basket: true
+    indemnity-cap: false
+    survival: null
+    survival-months: null
+- id: 0000915913-25-000153:a10-27x20258xkexhibit21.htm
+  filer: ALBEMARLE CORP  (ALB, ALB-PA)
+  filed: '2025-10-27'
+  url: https://www.sec.gov/Archives/edgar/data/915913/000091591325000153/a10-27x20258xkexhibit21.htm
+  sha1: e8fe96dd148acee1974645d4e8c465bb50c7c7f7
+  family: equity-purchase
+  blind_reading:
+    earn_out: false
+    escrow_or_holdback: false
+    indemnity_escrow: false
+    rw_insurance: true
+    working_capital_adjustment: true
+    seller_non_compete: false
+    indemnity_basket: false
+    indemnity_cap: false
+    survival: none
+    survival_months: null
+    doc_type: equity-purchase
+  quotes:
+    rw_insurance: nothing in this Agreement is intended to limit the rights of the Purchaser (or any Affiliate thereof)
+      under R&W Insurance Policy
+    working_capital_adjustment: either plus the Closing Date Working Capital Excess or minus the Closing Date Working
+      Capital Shortfall, as the case may be
+    survival: The representations and warranties of the Parties contained herein or in any closing certificate or
+      other document delivered hereunder or in connection herewith, as the case may be, shall not survive (and shall
+      terminate effective immediately as of) the Closing
+  notes: 'No seller indemnity for rep breaches: the $1,000,000 Deductible and the Purchase-Price-plus-Rollover cap
+    in 9.02(a)(ii) apply only to covenant (IOC) claims, so basket and cap are false; the R&W policy is conditional
+    (''If an Affiliate of the Purchaser purchases''); any non-compete would be in the Additional Covenants Agreement
+    (Exhibit B), whose text is not included in the file.'
+  pattern_reader:
+    earn-out: false
+    escrow-or-holdback: false
+    indemnity-escrow: false
+    rw-insurance: true
+    working-capital-adjustment: true
+    seller-non-compete: false
+    indemnity-basket: true
+    indemnity-cap: false
+    survival: none
+    survival-months: null
+- id: 0001193125-25-303103:d16081dex21.htm
+  filer: USA Compression Partners, LP  (USAC)
+  filed: '2025-12-01'
+  url: https://www.sec.gov/Archives/edgar/data/1522727/000119312525303103/d16081dex21.htm
+  sha1: 58f8313c22b94a6f2e78db6f4f869a2f8b6c7e11
+  family: equity-purchase
+  blind_reading:
+    earn_out: false
+    escrow_or_holdback: false
+    indemnity_escrow: false
+    rw_insurance: false
+    working_capital_adjustment: true
+    seller_non_compete: false
+    indemnity_basket: true
+    indemnity_cap: true
+    survival: period
+    survival_months: 15
+    doc_type: equity-purchase
+  quotes:
+    working_capital_adjustment: the amount, if any, by which the Final Effective Time Working Capital is greater
+      than the Working Capital Top Collar
+    indemnity_basket: unless and until the aggregate Losses for which Claim Notices for claims meeting the Individual
+      Claim Threshold that are timely delivered by Buyer to Seller exceed one percent (1%) of the Purchase Price
+    indemnity_cap: in no event will Seller be liable for Losses indemnified under Section 11.1(a) to the extent
+      such Losses exceed ten percent (10%) of the Purchase Price
+    survival: shall survive for fifteen (15) months after the Closing
+  notes: 'Doubtful on escrow/holdback: no escrow and nothing retained by Buyer, but $60,000,000 of the unit consideration
+    (''Indemnification Reserve Common Units'') and $20,000,000 of ''Adjustment Common Units'' are issued to Seller
+    subject to a transfer lock-up and must be surrendered to satisfy indemnity claims / price adjustments (Sections
+    8.10, 11.10, 2.4(d)); I answered false because the units are delivered to Seller at closing, but they function
+    like an indemnity and adjustment holdback.'
+  pattern_reader:
+    earn-out: false
+    escrow-or-holdback: false
+    indemnity-escrow: false
+    rw-insurance: false
+    working-capital-adjustment: false
+    seller-non-compete: false
+    indemnity-basket: false
+    indemnity-cap: false
+    survival: null
+    survival-months: null
+- id: 0001193125-26-376721:mye-ex2_1.htm
+  filer: MYERS INDUSTRIES INC  (MYE)
+  filed: '2026-08-31'
+  url: https://www.sec.gov/Archives/edgar/data/69488/000119312526376721/mye-ex2_1.htm
+  sha1: ba9d580be3c1032a6f6bf499dc75fd9d95295530
+  family: equity-purchase
+  blind_reading:
+    earn_out: false
+    escrow_or_holdback: false
+    indemnity_escrow: false
+    rw_insurance: true
+    working_capital_adjustment: true
+    seller_non_compete: true
+    indemnity_basket: true
+    indemnity_cap: true
+    survival: period
+    survival_months: 18
+    doc_type: equity-purchase
+  quotes:
+    rw_insurance: Buyer will, at its sole cost and expense, obtain the RWI Policy, effective as of the Closing
+    working_capital_adjustment: plus the amount, if any, by which the Closing Net Working Capital Amount exceeds
+      the Target Net Working Capital Amount
+    seller_non_compete: Seller and its Affiliates will not, directly or indirectly, either for itself or for any
+      other Person, participate in any business, entity or enterprise which engages anywhere within the world in
+      the Business Activities.
+    indemnity_basket: until the aggregate amount of all Losses in respect of indemnification under clause (a) of
+      Section 9.2 exceeds $67,500
+    indemnity_cap: Seller’s aggregate liability for indemnification pursuant to clause (a) of Section 9.2 (other
+      than for breaches of Seller Fundamental Representations) shall not exceed $67,500.
+    survival: will survive the Closing and will remain in full force and effect until the date that is 18 months
+      from the Closing Date
+  notes: Basket and cap are the same figure ($67,500, Sections 9.4.1(a) and (b)), which sits awkwardly with 9.4.3
+    (Seller bears 50% of the RWI retention, then recourse is to the RWI Policy), so the basket's practical effect
+    is doubtful; Exhibits A-D are marked '[Attached]' but their text is not in the file.
+  pattern_reader:
+    earn-out: false
+    escrow-or-holdback: true
+    indemnity-escrow: false
+    rw-insurance: true
+    working-capital-adjustment: true
+    seller-non-compete: true
+    indemnity-basket: false
+    indemnity-cap: false
+    survival: period
+    survival-months: 72
+- id: 0001437749-24-029839:ex_726348.htm
+  filer: URANIUM ENERGY CORP  (UEC)
+  filed: '2024-09-23'
+  url: https://www.sec.gov/Archives/edgar/data/1334933/000143774924029839/ex_726348.htm
+  sha1: 7da1e83cd8ce0b7cf03633927db53a391e59da3a
+  family: equity-purchase
+  blind_reading:
+    earn_out: false
+    escrow_or_holdback: false
+    indemnity_escrow: false
+    rw_insurance: false
+    working_capital_adjustment: true
+    seller_non_compete: false
+    indemnity_basket: true
+    indemnity_cap: true
+    survival: period
+    survival_months: 18
+    doc_type: equity-purchase
+  quotes:
+    working_capital_adjustment: plus (d) the Working Capital Assets, less (e) the Working Capital Liabilities, less
+      (f) the Transaction Expenses, in each case, as of the Effective Time as calculated in accordance with the
+      Accounting Principles
+    indemnity_basket: until the aggregate amount of all Losses in respect of indemnification under Section 8.3(a)
+      and Section 8.4(a) exceeds one-half percent (0.5%) of the Base Purchase Price (the “Deductible”)
+    indemnity_cap: The aggregate amount of all Losses for which an Indemnifying Party shall be liable pursuant to
+      Section 8.3(a) or Section 8.4(a), as the case may be, shall not exceed ten percent (10%) of the Base Purchase
+      Price.
+    survival: shall survive the Closing and shall remain in full force and effect until the date that is eighteen
+      (18) months from the Closing Date
+  notes: Stock purchase of two companies; the full Purchase Price is paid at closing with a post-closing true-up
+    paid directly between the parties (no escrow), and Taxes reps survive to the statute of limitations.
+  pattern_reader:
+    earn-out: false
+    escrow-or-holdback: false
+    indemnity-escrow: false
+    rw-insurance: false
+    working-capital-adjustment: false
+    seller-non-compete: true
+    indemnity-basket: true
+    indemnity-cap: false
+    survival: null
+    survival-months: null
+- id: 0001178913-26-000132:exhibit_2-1.htm
+  filer: Lifeward Ltd.  (LFWD)
+  filed: '2026-01-13'
+  url: https://www.sec.gov/Archives/edgar/data/1607962/000117891326000132/exhibit_2-1.htm
+  sha1: 0a79fbd4dba67cc697e1e70fac8f2285142bf607
+  family: equity-purchase
+  blind_reading:
+    earn_out: false
+    escrow_or_holdback: true
+    indemnity_escrow: true
+    rw_insurance: false
+    working_capital_adjustment: false
+    seller_non_compete: false
+    indemnity_basket: true
+    indemnity_cap: true
+    survival: period
+    survival_months: 12
+    doc_type: equity-purchase
+  quotes:
+    escrow_or_holdback: provided, that the number of Pre-Funded Warrants to be issued at the Closing shall be reduced
+      by the number of Indemnity Holdback Warrants, which shall be released if, when and as provided for in Section
+      12
+    indemnity_escrow: solely by reducing the number of Remaining Available Indemnity Holdback Warrants by a number
+      of Pre-Funded Warrants having an aggregate value equal to (A) the amount of Damages suffered by Parent
+    indemnity_basket: until such time as the total amount of all Damages that have been suffered or incurred by
+      Parent pursuant to Section 12.2(a)(i) exceeds $150,000 (the “Basket”) in the aggregate
+    indemnity_cap: shall be limited to the forfeiture of the Indemnity Holdback Warrants
+    survival: shall survive the Effective Time until 11:59 pm (Eastern Time) on the date that is twelve (12) months
+      following the Closing Date (the “Survival Date”)
+  notes: 'Doubtful on earn_out: the Purchase Price includes a post-closing 4% Revenue Sharing Payment, but it is
+    a royalty on the buyer''s own existing products (not the acquired business) with no target, so answered false;
+    the price also varies with Company Net Cash (cash less all liabilities), which I did not treat as a working-capital
+    adjustment.'
+  pattern_reader:
+    earn-out: false
+    escrow-or-holdback: true
+    indemnity-escrow: true
+    rw-insurance: false
+    working-capital-adjustment: false
+    seller-non-compete: false
+    indemnity-basket: true
+    indemnity-cap: true
+    survival: none
+    survival-months: null
+- id: 0001654954-24-002175:ldwy_ex21.htm
+  filer: LENDWAY, INC.  (LDWY)
+  filed: '2024-02-26'
+  url: https://www.sec.gov/Archives/edgar/data/875355/000165495424002175/ldwy_ex21.htm
+  sha1: b54ce6e8efdf457cb3e7eb98fa9c55672d52998b
+  family: equity-purchase
+  blind_reading:
+    earn_out: false
+    escrow_or_holdback: true
+    indemnity_escrow: true
+    rw_insurance: false
+    working_capital_adjustment: false
+    seller_non_compete: true
+    indemnity_basket: true
+    indemnity_cap: true
+    survival: period
+    survival_months: 18
+    doc_type: equity-purchase
+  quotes:
+    escrow_or_holdback: Part of the Purchase Price due to Sellers, equal to an aggregate amount of USD 12,750,275
+      (the Bridge Loan Amount), shall remain due and outstanding and shall be converted into a bridge loan made
+      available by the Sellers
+    indemnity_escrow: the Purchaser shall be entitled to set-off (verrekenen) claims under this Agreement against
+      any of the Sellers with any amount outstanding to such Seller under the Bridge Loan Agreement
+    seller_non_compete: be concerned in any business carrying on business which is competitive with any of the businesses
+      carried on by the Group Companies at Closing in the geographic region(s) in which the Group Companies are
+      active
+    indemnity_basket: exceeds an aggregate amount equal to 1% of the Purchase Price
+    indemnity_cap: shall be limited to an amount equal to 20% of the Purchase Price
+    survival: in respect of other Warranties on the date which is 18 months after the Closing Date
+  notes: 'Doubtful on escrow_or_holdback/indemnity_escrow: there is no escrow, but part of the price stays unpaid
+    as a seller bridge loan against which clause 14 lets the Purchaser set off claims "as security", which I treated
+    as a holdback; price is locked-box (leakage only), so no working-capital adjustment.'
+  pattern_reader:
+    earn-out: false
+    escrow-or-holdback: false
+    indemnity-escrow: false
+    rw-insurance: false
+    working-capital-adjustment: false
+    seller-non-compete: false
+    indemnity-basket: false
+    indemnity-cap: false
+    survival: null
+    survival-months: null
+- id: 0001437749-23-018000:ex_536325.htm
+  filer: AMERINST INSURANCE GROUP LTD
+  filed: '2023-06-21'
+  url: https://www.sec.gov/Archives/edgar/data/1065201/000143774923018000/ex_536325.htm
+  sha1: 92b76bf7578e2f476e2317473d0063983c9d50dc
+  family: asset-purchase
+  blind_reading:
+    earn_out: false
+    escrow_or_holdback: false
+    indemnity_escrow: false
+    rw_insurance: false
+    working_capital_adjustment: false
+    seller_non_compete: true
+    indemnity_basket: true
+    indemnity_cap: true
+    survival: period
+    survival_months: 3
+    doc_type: asset-purchase
+  quotes:
+    seller_non_compete: the Seller, the Special Shareholder, and/or the Shareholder shall not directly or indirectly
+      compete with the Purchaser or its Affiliates with regards the Transferred Assets
+    indemnity_basket: exceed $25,000 (Twenty-Five Thousand U.S. Dollars) in the aggregate
+    indemnity_cap: The aggregate amount of all Damages for which the Seller shall be liable for indemnification
+      under Section 9.2 shall not exceed $150,000 (the “Cap”).
+    survival: shall survive for three (3) months after the Closing Date (the “End Date”)
+  notes: Section 8.5(b)(iii) lets the Purchaser pay any future payments into a court escrow on a non-compete breach,
+    but the whole $1,500,000 price is paid at Closing, so I did not treat that as an escrow or holdback.
+  pattern_reader:
+    earn-out: false
+    escrow-or-holdback: true
+    indemnity-escrow: false
+    rw-insurance: false
+    working-capital-adjustment: false
+    seller-non-compete: true
+    indemnity-basket: false
+    indemnity-cap: false
+    survival: period
+    survival-months: 3
+- id: 0001437749-24-029642:ex_725605.htm
+  filer: NovaBay Pharmaceuticals, Inc.  (NBY)
+  filed: '2024-09-20'
+  url: https://www.sec.gov/Archives/edgar/data/1389545/000143774924029642/ex_725605.htm
+  sha1: 29f0cbb979ab60ed67c4dfdc143232c3348f45dd
+  family: asset-purchase
+  blind_reading:
+    earn_out: false
+    escrow_or_holdback: true
+    indemnity_escrow: true
+    rw_insurance: false
+    working_capital_adjustment: true
+    seller_non_compete: true
+    indemnity_basket: true
+    indemnity_cap: true
+    survival: period
+    survival_months: 12
+    doc_type: asset-purchase
+  quotes:
+    escrow_or_holdback: At the Closing, Buyer shall also pay the Escrow Amount, by wire transfer of immediately
+      available funds, to the account designated by the Escrow Agent.
+    indemnity_escrow: The first source of recovery and recourse for satisfying the indemnification rights of the
+      Buyer Indemnitees under this Article VIII shall be from any then-remaining funds in the Escrow Account.
+    working_capital_adjustment: shall be the Base Purchase Price, plus the Working Capital Excess amount (if any)
+      or minus the Working Capital Deficit amount (if any)
+    seller_non_compete: from and after the Closing Date and for a period ending on the fifth (5th) anniversary of
+      the Closing Date, Seller shall not and shall cause its Affiliates not to
+    indemnity_basket: unless and until the aggregate amount of all such Losses for which Seller is liable is in
+      excess of $50,000 (the “Deductible”), and then only to the extent such amount exceeds the Deductible
+    indemnity_cap: Seller’s aggregate liability for the Losses described in Section 8.01(a)(i) will not exceed $500,000
+      (the “Cap”)
+    survival: shall expire on that date that is the twelve (12) month anniversary of the Closing Date, other than
+      with respect to the Fundamental Representations
+  notes: The same $500,000 escrow backs both the working-capital deficit and indemnity claims and is released at
+    six months, while general reps survive twelve months (IP, tax and Fundamental reps run to the statute of limitations
+    plus 60 days).
+  pattern_reader:
+    earn-out: false
+    escrow-or-holdback: true
+    indemnity-escrow: true
+    rw-insurance: false
+    working-capital-adjustment: true
+    seller-non-compete: true
+    indemnity-basket: true
+    indemnity-cap: true
+    survival: null
+    survival-months: null
+- id: 0001104659-22-029750:tm228066d1_ex2-1.htm
+  filer: Chicken Soup for the Soul Entertainment, Inc.  (CSSEQ, CSSLQ, CSSNQ, CSSPQ)
+  filed: '2022-03-03'
+  url: https://www.sec.gov/Archives/edgar/data/1679063/000110465922029750/tm228066d1_ex2-1.htm
+  sha1: 0ac391657f64a1424f8ea6e6724e252e4dba18da
+  family: asset-purchase
+  blind_reading:
+    earn_out: false
+    escrow_or_holdback: true
+    indemnity_escrow: true
+    rw_insurance: false
+    working_capital_adjustment: false
+    seller_non_compete: true
+    indemnity_basket: true
+    indemnity_cap: true
+    survival: period
+    survival_months: 13
+    doc_type: asset-purchase
+  quotes:
+    escrow_or_holdback: shall be placed into escrow (the “Escrow Amount”) under the terms of the escrow agreement
+      (“Escrow Agreement”) attached hereto as Exhibit B
+    indemnity_escrow: in order to secure the indemnification obligations of the Seller under Article VIII hereof
+    seller_non_compete: Seller shall not (and shall cause its controlled Affiliates to not) directly or indirectly,
+      anywhere in the world, (a) act as a third-party distributor of film and/or television content in exchange
+      for a distribution fee
+    indemnity_basket: No claim for indemnification shall be made against Seller under this Article VIII until such
+      time as the aggregate Losses for which indemnification is sought are at least equal in the aggregate to $300,000.
+    indemnity_cap: Thereafter any and all claims against Seller for indemnification in excess of such amount shall
+      be limited to the Escrow Amount.
+    survival: The representations and warranties of Seller in Article IV and Buyer in Article V shall survive until
+      April 30, 2023
+  notes: Survival runs to a fixed date (April 30, 2023) rather than a stated number of months; 13 is my estimate
+    from an expected closing in March-April 2022 (14 from the March 1, 2022 signing), and the deal is titled an
+    asset purchase though it includes 100% of the operating subsidiary's interests.
+  pattern_reader:
+    earn-out: false
+    escrow-or-holdback: true
+    indemnity-escrow: true
+    rw-insurance: false
+    working-capital-adjustment: false
+    seller-non-compete: true
+    indemnity-basket: false
+    indemnity-cap: false
+    survival: null
+    survival-months: null
+- id: 0001493152-24-022919:ex2-2.htm
+  filer: GameSquare Holdings, Inc.  (GAME)
+  filed: '2024-06-06'
+  url: https://www.sec.gov/Archives/edgar/data/1714562/000149315224022919/ex2-2.htm
+  sha1: 4528821caf2f029f81a48b589c50e548ab85575a
+  family: asset-purchase
+  blind_reading:
+    earn_out: false
+    escrow_or_holdback: false
+    indemnity_escrow: false
+    rw_insurance: false
+    working_capital_adjustment: false
+    seller_non_compete: false
+    indemnity_basket: false
+    indemnity_cap: true
+    survival: period
+    survival_months: 36
+    doc_type: asset-purchase
+  quotes:
+    indemnity_cap: Indemnification Cap. No party can recover under paragraphs 6.1 or 6.2 an aggregate amount in
+      excess of the Purchase Price.
+    survival: Each and every such representation and warranty will survive the Closing Date and will not be terminated
+      or extinguished for a period of thirty-six months after the Closing Date.
+  notes: Section 8.2 says 36 months survival while 6.3.1 allows indemnity claim notices within 38 months; price
+    is paid in instalments under a secured note (fixed deferred payments, not an earn-out or holdback).
+  pattern_reader:
+    earn-out: false
+    escrow-or-holdback: false
+    indemnity-escrow: false
+    rw-insurance: false
+    working-capital-adjustment: false
+    seller-non-compete: false
+    indemnity-basket: false
+    indemnity-cap: false
+    survival: null
+    survival-months: null
+- id: 0001193125-23-235641:d528250dex21.htm
+  filer: Playtika Holding Corp.  (PLTK)
+  filed: '2023-09-15'
+  url: https://www.sec.gov/Archives/edgar/data/1828016/000119312523235641/d528250dex21.htm
+  sha1: e060cc4e9779e109127118bcfc279c636ae8731c
+  family: equity-purchase
+  blind_reading:
+    earn_out: true
+    escrow_or_holdback: true
+    indemnity_escrow: false
+    rw_insurance: true
+    working_capital_adjustment: true
+    seller_non_compete: true
+    indemnity_basket: true
+    indemnity_cap: true
+    survival: period
+    survival_months: 24
+    doc_type: equity-purchase
+  quotes:
+    earn_out: an additional aggregate amount of up to Two Hundred and Twenty Million Dollars ($220,000,000) will
+      be paid to the Equityholders as follows (the “Earnout Consideration”).
+    escrow_or_holdback: Purchaser shall pay to the Sellers an amount equal to (i) the Closing Date Purchase Price
+      less (ii) the Retained Closing Amount less (iii) the Adjustment Holdback Amount, the Expense Fund and the
+      Closing Date Option Consideration
+    rw_insurance: Prior to the Closing, Purchaser shall have obtained and bound for coverage the R&W Insurance Policy
+      in connection with this Agreement, with an aggregate coverage limit of $24,000,000.
+    working_capital_adjustment: increased by the amount, if any, by which the Closing Date Working Capital, as finally
+      determined pursuant to Section 2.8(b) (the “Final Working Capital”), is greater than the Estimated Closing
+      Date Working Capital
+    seller_non_compete: During the Restricted Period, no Founder or Specified Employee shall, and each Founder and
+      Specified Employee shall cause its respective Affiliates not to, without the prior written consent of Purchaser,
+      directly or indirectly, (i) engage in or assist others in engaging in the Restricted Business
+    indemnity_basket: unless and until the aggregate amount of all Losses suffered by such Purchaser Indemnified
+      Party exceeds $200,000 (the “Deductible”), whereupon the Purchaser Indemnified Parties shall be indemnified
+      from the first dollar of Losses.
+    indemnity_cap: with respect to breaches of all other representations and warranties set forth in Article 3,
+      an amount equal to $30,000,000.
+    survival: all other representations and warranties contained in Article 3 shall survive the Closing and shall
+      terminate at 11:59 p.m. Israel Time on the date that is the 24-month anniversary of the Closing Date.
+  notes: The $750,000 Adjustment Holdback secures only the price adjustment; indemnity recovery is from the R&W
+    policy, then set-off against earn-out payments, then the equityholders directly, so indemnity_escrow is false;
+    the non-compete binds the Founders (who are Sellers) and Specified Employees, not all Sellers.
+  pattern_reader:
+    earn-out: true
+    escrow-or-holdback: true
+    indemnity-escrow: false
+    rw-insurance: true
+    working-capital-adjustment: true
+    seller-non-compete: true
+    indemnity-basket: true
+    indemnity-cap: false
+    survival: none
+    survival-months: null
+- id: 0001861449-23-000204:a21projectswirl-stockpur.htm
+  filer: Bird Global, Inc.  (BRDSQ)
+  filed: '2023-09-29'
+  url: https://www.sec.gov/Archives/edgar/data/1861449/000186144923000204/a21projectswirl-stockpur.htm
+  sha1: b1fcdea394f895c10e066cf86ae88a83ea4b4143
+  family: equity-purchase
+  blind_reading:
+    earn_out: false
+    escrow_or_holdback: true
+    indemnity_escrow: true
+    rw_insurance: false
+    working_capital_adjustment: true
+    seller_non_compete: false
+    indemnity_basket: true
+    indemnity_cap: true
+    survival: period
+    survival_months: 18
+    doc_type: equity-purchase
+  quotes:
+    escrow_or_holdback: Parent and Acquiror shall withhold from the Total Consideration the Total Cash Holdback
+      Amount and the Total Stock Holdback Amount as partial security for the Adjustment Amount and the indemnification
+      obligations of Seller set forth in this Agreement.
+    indemnity_escrow: The Total Holdback Amount shall be available to compensate the Parent Indemnified Persons
+      for any claims by such Parent Indemnified Persons for any Indemnifiable Damages suffered or incurred by them
+      and for which they are entitled to recovery under this Article VII
+    working_capital_adjustment: if the Target Working Capital Amount is greater than the Closing Working Capital,
+      then, the principal amount outstanding under the VTB Note shall be decreased by an amount equal to the absolute
+      value of the Adjustment Amount
+    indemnity_basket: until the cumulative aggregate amount of the Parent Indemnified Persons’ Indemnifiable Damages
+      exceeds USD $175,000 (such amount, the “Deductible”), in which case, Seller shall be required to indemnify
+      only the aggregate amount of the Indemnifiable Damages in excess of the amount of the Deductible
+    indemnity_cap: except in the case of fraud, the cumulative aggregate indemnification obligations of Seller pursuant
+      to Section 7.02 shall in no event exceed the Total Holdback Amount
+    survival: shall survive the Closing and remain in full force and effect until 11:59 p.m. Pacific time on the
+      date that is eighteen (18) months following the Closing Date
+  notes: An R&W Insurance Policy is defined and is the first source of recovery (Section 7.05(e)), but it is a buyer-side
+    policy dated March 1, 2022 from the Seller's own earlier purchase of the Company (the Ford deal), not one obtained
+    by this buyer for this deal, so rw_insurance is answered false; a reader counting any reference would say true.
+  pattern_reader:
+    earn-out: false
+    escrow-or-holdback: true
+    indemnity-escrow: true
+    rw-insurance: true
+    working-capital-adjustment: true
+    seller-non-compete: true
+    indemnity-basket: true
+    indemnity-cap: false
+    survival: null
+    survival-months: null
+- id: 0001493152-23-035743:ex2-1.htm
+  filer: ORAGENICS INC  (OGEN)
+  filed: '2023-10-05'
+  url: https://www.sec.gov/Archives/edgar/data/1174940/000149315223035743/ex2-1.htm
+  sha1: 3de12ab4fb5f883541fc8b7c49e66451964d76e6
+  family: asset-purchase
+  blind_reading:
+    earn_out: false
+    escrow_or_holdback: false
+    indemnity_escrow: false
+    rw_insurance: false
+    working_capital_adjustment: false
+    seller_non_compete: true
+    indemnity_basket: false
+    indemnity_cap: false
+    survival: period
+    survival_months: 24
+    doc_type: asset-purchase
+  quotes:
+    seller_non_compete: the Company shall not, directly or indirectly, including through an Affiliate (i) engage
+      in or assist others in engaging in the Restricted Business
+    survival: shall survive the consummation of the Contemplated Transactions (and any examination or investigation
+      by or on behalf of any party hereto) until the date that is two years following the Closing Date
+  notes: Seller indemnity (8.2) covers excluded/pre-closing liabilities rather than listing rep breaches and has
+    no basket or cap; a long list of named reps survives indefinitely or to the statute of limitations, and the
+    two $500,000 cash payments are signing/closing payments, not a holdback.
+  pattern_reader:
+    earn-out: false
+    escrow-or-holdback: false
+    indemnity-escrow: false
+    rw-insurance: false
+    working-capital-adjustment: false
+    seller-non-compete: true
+    indemnity-basket: false
+    indemnity-cap: false
+    survival: null
+    survival-months: null
+- id: 0001564590-22-009476:txmd-ex21_221.htm
+  filer: TherapeuticsMD, Inc.  (TXMD)
+  filed: '2022-03-10'
+  url: https://www.sec.gov/Archives/edgar/data/25743/000156459022009476/txmd-ex21_221.htm
+  sha1: 0075974b92811c141debba8ac0b2b43ad61d87d8
+  family: equity-purchase
+  blind_reading:
+    earn_out: true
+    escrow_or_holdback: true
+    indemnity_escrow: true
+    rw_insurance: false
+    working_capital_adjustment: true
+    seller_non_compete: true
+    indemnity_basket: true
+    indemnity_cap: true
+    survival: period
+    survival_months: null
+    doc_type: equity-purchase
+  quotes:
+    earn_out: If the Adjusted Revenue for an Earn-Out Period is ninety percent or more of the Earn-Out Target for
+      such Earn-Out Period, the Buyer shall pay to an account designated by the Seller
+    escrow_or_holdback: the Buyer shall deposit the Escrow Fund with the Escrow Agent by wire transfer of immediately
+      available funds in accordance with Section 1.3(b)
+    indemnity_escrow: At the Closing, an amount in cash shall be deposited by the Buyer with the Escrow Agent which
+      is equal to $[***] for the purpose of securing the indemnification obligations of the Seller
+    working_capital_adjustment: minus (v) the amount by which the Target Working Capital Amount exceeds the Estimated
+      Working Capital (if any), plus (vi) the amount by which the Estimated Working Capital exceeds the Target Working
+      Capital Amount (if any)
+    seller_non_compete: 4.10Non-Solicitation; Non-Competition.
+    indemnity_basket: no Indemnified Party shall be entitled to indemnification pursuant to Section 5.1(a)(i), for
+      aggregate Damages equal to less than [***] (the “Threshold Amount”)
+    indemnity_cap: the aggregate liability of the Seller under Section 5.1(a)(i) (excluding Fraud) shall not exceed
+      the Escrow Fund
+    survival: shall (a) survive the Closing and (b) shall expire at 5:00 p.m. Eastern Time on the [***] anniversary
+      of the Closing Date
+  notes: The survival period length is redacted ([***] anniversary), so survival_months is null; the text of Section
+    4.10 (Non-Solicitation; Non-Competition) is entirely redacted, so seller_non_compete is inferred from the heading
+    and the 'Prohibited Business'/'Restricted Period' definitions pointing to it.
+  pattern_reader:
+    earn-out: true
+    escrow-or-holdback: true
+    indemnity-escrow: false
+    rw-insurance: false
+    working-capital-adjustment: true
+    seller-non-compete: true
+    indemnity-basket: true
+    indemnity-cap: false
+    survival: null
+    survival-months: null
+- id: 0001213900-22-000601:ea153490ex2-1_agrifycorp.htm
+  filer: Agrify Corp  (AGFY)
+  filed: '2022-01-05'
+  url: https://www.sec.gov/Archives/edgar/data/1800637/000121390022000601/ea153490ex2-1_agrifycorp.htm
+  sha1: de198fadb2bce2534f50fe68b811829eb77107bb
+  family: equity-purchase
+  blind_reading:
+    earn_out: true
+    escrow_or_holdback: true
+    indemnity_escrow: true
+    rw_insurance: false
+    working_capital_adjustment: true
+    seller_non_compete: true
+    indemnity_basket: true
+    indemnity_cap: true
+    survival: period
+    survival_months: 12
+    doc_type: equity-purchase
+  quotes:
+    earn_out: the Members may be entitled to an amount up to $3,000,000.00 from the Buyer in accordance with this
+      Section 2.5 (the “Earn-Out Consideration”)
+    escrow_or_holdback: the Holdback Buyer Shares to be withheld from the Key Members by Buyer on the Closing Date
+    indemnity_escrow: indemnification payments with respect to Section 8.2(a) shall be made (a) first, by deducting
+      a number of Holdback Buyer Shares due to the Key Members equal to the Loss pursuant to Section 2.8
+    working_capital_adjustment: If the Estimated Working Capital is greater than the Actual Working Capital (the
+      amount of such excess, the “Proceeds Excess”), then, the Members shall pay an amount equal to the Proceeds
+      Excess to Buyer.
+    seller_non_compete: each Key Member shall not, and shall not permit any of its Affiliates to, directly or indirectly,
+      (i) engage in or assist others in engaging in the Business in the Territory
+    indemnity_basket: The Members shall have no liability with respect to claims under Section 8.2(a)(i) until the
+      aggregate of all Losses suffered by the Buyer Indemnified Parties with respect to such claims exceed $90,000.00
+      (the “Basket”)
+    indemnity_cap: arising solely under Section 8.2(a)(i) shall not exceed $1,350,000.00 (the “Cap”)
+    survival: shall survive the Closing and shall remain in full force and effect until the date that is twelve
+      (12) months from the Closing Date
+  notes: The holdback is of buyer shares (not cash, no escrow agent) and secures both the price true-up and indemnity;
+    the non-compete binds only the two Key Members, not all selling Members; the Fundamental Representations list
+    is unusually broad (tax, IP, employment, environmental, compliance) and survives to the statute of limitations
+    plus 60 days.
+  pattern_reader:
+    earn-out: true
+    escrow-or-holdback: true
+    indemnity-escrow: false
+    rw-insurance: false
+    working-capital-adjustment: true
+    seller-non-compete: true
+    indemnity-basket: true
+    indemnity-cap: true
+    survival: null
+    survival-months: null

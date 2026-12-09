@@ -1,0 +1,490 @@
+{
+ "what": "checks on the second reading of the signed technology agreements (references/ex10-terms-rubric.md)",
+ "rules": "fixed 2026-12-03 before reading; see the docstring of scripts/build_index_ex10_terms.py",
+ "cuad_cap_check": {
+  "compared": 50,
+  "agree": 49,
+  "agreement": 0.98,
+  "wilson95": [
+   0.895,
+   0.9965
+  ],
+  "reader_ceiling_layer_ceiling": 14,
+  "reader_none_layer_none": 35,
+  "reader_ceiling_layer_none": 0,
+  "reader_none_layer_ceiling": 1,
+  "quote_not_found": 0,
+  "disagreements": [
+   {
+    "title": "AzulSa_20170303_F-1A_EX-10.3_9943903_EX-10.3_Maintenance Agreement1",
+    "reader": "exclusion-only",
+    "reader_quote": "SUBJECT TO CLAUSE 15.2 BELOW, THE REPAIRER, SHALL NOT BE LIABLE TO THE COMPANY FOR ANY OF THE FOLLOWING TYPES OF LOSS OR DAMAGE ARISING UNDER OR IN RELATION TO THIS AGREEMENT",
+    "layer_class": "redacted-amount",
+    "layer_span": "SUBJECT TO CLAUSE 15.2 BELOW, THE REPAIRER, SHALL NOT BE LIABLE TO THE COMPANY FOR ANY OF THE FOLLOWING TYPES OF LOSS OR DAMAGE ARISING UNDER OR IN RELATION TO THIS AGREEMENT (WHETHER ARISING FOR BREACH OF CONTRACT, TORT (INCLUDING NEGLIGENCE), BREACH OF STATUTORY DUTY, MISREPRESENTATION OR OTHERWISE): [*****] [*****]",
+    "verdict": null,
+    "note": null
+   }
+  ],
+  "passed": true,
+  "passed_on": "raw agreement",
+  "both_ceiling": {
+   "n": 14,
+   "reader_basis_by_layer_class": {
+    "fees-period / ceiling-unclassified": 1,
+    "fees-period / fees-lookback": 1,
+    "fees-period / fees-paid-total": 1,
+    "fees-period / multiple-of-fees": 1,
+    "fees-total / fees-paid-total": 4,
+    "fixed-amount / ceiling-unclassified": 1,
+    "fixed-amount / fixed-amount": 1,
+    "greater-of / fees-lookback": 1,
+    "greater-of / redacted-amount": 1,
+    "lesser-of / fees-lookback": 1,
+    "other / fixed-amount": 1
+   },
+   "same_structure": 6,
+   "period_pairs": 3,
+   "period_same": 3
+  },
+  "uncapped_label": {
+   "compared": 50,
+   "agree": 43,
+   "agreement": 0.86,
+   "wilson95": [
+    0.7381,
+    0.9305
+   ],
+   "reader_carveout_expert_uncapped": 3,
+   "neither": 40,
+   "reader_carveout_expert_not": 1,
+   "reader_none_expert_uncapped": 6,
+   "note": "published only; CUAD's label also covers agreements with no cap"
+  }
+ },
+ "second_reader": {
+  "exhibits_read_twice": 30,
+  "fields": {
+   "cap_type": {
+    "compared": 30,
+    "agree": 30,
+    "agreement": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ],
+    "passed": true
+   },
+   "cap_ceiling": {
+    "compared": 30,
+    "agree": 30,
+    "agreement": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ],
+    "passed": true
+   },
+   "cap_general": {
+    "compared": 23,
+    "agree": 23,
+    "agreement": 1.0,
+    "wilson95": [
+     0.8569,
+     1.0
+    ],
+    "passed": true
+   },
+   "cap_basis": {
+    "compared": 23,
+    "agree": 23,
+    "agreement": 1.0,
+    "wilson95": [
+     0.8569,
+     1.0
+    ],
+    "passed": true
+   },
+   "cap_period_months": {
+    "compared": 16,
+    "agree": 16,
+    "agreement": 1.0,
+    "wilson95": [
+     0.8064,
+     1.0
+    ],
+    "passed": true
+   },
+   "cap_multiple": {
+    "compared": 19,
+    "agree": 19,
+    "agreement": 1.0,
+    "wilson95": [
+     0.8318,
+     1.0
+    ],
+    "passed": true
+   },
+   "carveouts": {
+    "compared": 23,
+    "agree": 23,
+    "agreement": 1.0,
+    "wilson95": [
+     0.8569,
+     1.0
+    ],
+    "passed": true
+   },
+   "carveout:indemnification": {
+    "compared": 23,
+    "agree": 23,
+    "agreement": 1.0,
+    "wilson95": [
+     0.8569,
+     1.0
+    ],
+    "passed": true
+   },
+   "carveout:confidentiality": {
+    "compared": 23,
+    "agree": 22,
+    "agreement": 0.9565,
+    "wilson95": [
+     0.7901,
+     0.9923
+    ],
+    "passed": true
+   },
+   "carveout:data-protection-security": {
+    "compared": 23,
+    "agree": 23,
+    "agreement": 1.0,
+    "wilson95": [
+     0.8569,
+     1.0
+    ],
+    "passed": true
+   },
+   "carveout:gross-negligence-wilful-misconduct": {
+    "compared": 23,
+    "agree": 23,
+    "agreement": 1.0,
+    "wilson95": [
+     0.8569,
+     1.0
+    ],
+    "passed": true
+   },
+   "carveout:ip": {
+    "compared": 23,
+    "agree": 23,
+    "agreement": 1.0,
+    "wilson95": [
+     0.8569,
+     1.0
+    ],
+    "passed": true
+   },
+   "carveout:payment-obligations": {
+    "compared": 23,
+    "agree": 22,
+    "agreement": 0.9565,
+    "wilson95": [
+     0.7901,
+     0.9923
+    ],
+    "passed": true
+   },
+   "carveout:death-injury-property": {
+    "compared": 23,
+    "agree": 21,
+    "agreement": 0.913,
+    "wilson95": [
+     0.732,
+     0.9758
+    ],
+    "passed": true
+   },
+   "supercap": {
+    "compared": 23,
+    "agree": 23,
+    "agreement": 1.0,
+    "wilson95": [
+     0.8569,
+     1.0
+    ],
+    "passed": true
+   },
+   "supplier_ip_indemnity": {
+    "compared": 30,
+    "agree": 30,
+    "agreement": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ],
+    "passed": true
+   },
+   "supplier_data_indemnity": {
+    "compared": 30,
+    "agree": 30,
+    "agreement": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ],
+    "passed": true
+   },
+   "supplier_general_indemnity": {
+    "compared": 30,
+    "agree": 30,
+    "agreement": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ],
+    "passed": true
+   },
+   "customer_indemnity": {
+    "compared": 30,
+    "agree": 30,
+    "agreement": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ],
+    "passed": true
+   },
+   "breach_notification": {
+    "compared": 30,
+    "agree": 30,
+    "agreement": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ],
+    "passed": true
+   },
+   "breach_deadline_hours": {
+    "compared": 6,
+    "agree": 6,
+    "agreement": 1.0,
+    "wilson95": [
+     0.6097,
+     1.0
+    ],
+    "passed": true
+   },
+   "sla_commitment": {
+    "compared": 30,
+    "agree": 30,
+    "agreement": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ],
+    "passed": true
+   },
+   "sla_availability": {
+    "compared": 30,
+    "agree": 30,
+    "agreement": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ],
+    "passed": true
+   },
+   "sla_uptime_percent": {
+    "compared": 7,
+    "agree": 7,
+    "agreement": 1.0,
+    "wilson95": [
+     0.6457,
+     1.0
+    ],
+    "passed": true
+   },
+   "sla_credits": {
+    "compared": 13,
+    "agree": 13,
+    "agreement": 1.0,
+    "wilson95": [
+     0.7719,
+     1.0
+    ],
+    "passed": true
+   },
+   "sla_credits_sole_remedy": {
+    "compared": 13,
+    "agree": 13,
+    "agreement": 1.0,
+    "wilson95": [
+     0.7719,
+     1.0
+    ],
+    "passed": true
+   },
+   "sla_termination_right": {
+    "compared": 13,
+    "agree": 12,
+    "agreement": 0.9231,
+    "wilson95": [
+     0.6669,
+     0.9863
+    ],
+    "passed": true
+   }
+  }
+ },
+ "first_reading_cap_on_liability": {
+  "compared": 170,
+  "agree": 165,
+  "agreement": 0.9706,
+  "wilson95": [
+   0.933,
+   0.9874
+  ],
+  "note": "this reading's 'any limitation' beside the first rubric's cap-on-liability answer, exhibit by exhibit"
+ },
+ "corpus": {
+  "exhibits_read": 170,
+  "relationships": 155,
+  "quotes_not_found": 0,
+  "numbers_or_categories_dropped": {
+   "carveouts.confidentiality": 12,
+   "carveouts.indemnification": 6,
+   "carveouts.ip": 5,
+   "supercap.data-protection-security": 4,
+   "carveouts.non-excludable-by-law": 3,
+   "carveouts.data-protection-security": 2,
+   "supercap.indemnification": 2,
+   "cap.fixed_amount_usd": 1,
+   "cap.multiple": 1,
+   "supercap.confidentiality": 1
+  }
+ },
+ "limits": [
+  "The CUAD cap layer is pattern-read from expert spans, not expert-labelled structure.",
+  "Second-reader agreement shows two readers of the same kind read alike. It cannot show that either is right, and a shared habit of misreading would not appear.",
+  "30 exhibits read twice: each agreement rate carries a wide interval, and conditional fields are compared on fewer."
+ ],
+ "data_terms": {
+  "what": "a third reading of the same exhibits for four data terms (references/ex10-data-terms-rubric.md)",
+  "rules": "fixed 2026-12-05 before reading; see the docstring of scripts/build_index_ex10_data_terms.py",
+  "exhibits_read": 170,
+  "quotes_not_found": 0,
+  "numbers_dropped": 0,
+  "second_reader": {
+   "exhibits_read_twice": 30,
+   "fields": {
+    "subprocessor_control": {
+     "compared": 30,
+     "agree": 28,
+     "agreement": 0.9333,
+     "wilson95": [
+      0.7868,
+      0.9815
+     ],
+     "passed": true
+    },
+    "data_return_deletion": {
+     "compared": 30,
+     "agree": 29,
+     "agreement": 0.9667,
+     "wilson95": [
+      0.8333,
+      0.9941
+     ],
+     "passed": true,
+     "rubric": "references/ex10-data-return-rubric.md",
+     "exhibits_read_twice": 30,
+     "first_attempt_not_counted": {
+      "compared": 30,
+      "agree": 26,
+      "agreement": 0.8667,
+      "wilson95": [
+       0.7032,
+       0.9469
+      ],
+      "passed": false
+     }
+    },
+    "security_audit_right": {
+     "compared": 30,
+     "agree": 27,
+     "agreement": 0.9,
+     "wilson95": [
+      0.7438,
+      0.9654
+     ],
+     "passed": true
+    },
+    "audit_reports": {
+     "compared": 30,
+     "agree": 28,
+     "agreement": 0.9333,
+     "wilson95": [
+      0.7868,
+      0.9815
+     ],
+     "passed": true
+    },
+    "data_deletion_days": {
+     "compared": 5,
+     "agree": 5,
+     "agreement": 1.0,
+     "wilson95": [
+      0.5655,
+      1.0
+     ],
+     "passed": true,
+     "rubric": "references/ex10-data-return-rubric.md",
+     "exhibits_read_twice": 30,
+     "first_attempt_not_counted": {
+      "compared": 3,
+      "agree": 3,
+      "agreement": 1.0,
+      "wilson95": [
+       0.4385,
+       1.0
+      ],
+      "passed": null
+     }
+    }
+   }
+  }
+ },
+ "indexed": [
+  "edgar-tech-audit-reports",
+  "edgar-tech-breach-notification",
+  "edgar-tech-breach-notification-magnitude",
+  "edgar-tech-cap-basis",
+  "edgar-tech-cap-carveout-confidentiality",
+  "edgar-tech-cap-carveout-data-protection-security",
+  "edgar-tech-cap-carveout-death-injury-property",
+  "edgar-tech-cap-carveout-gross-negligence-wilful-misconduct",
+  "edgar-tech-cap-carveout-indemnification",
+  "edgar-tech-cap-carveout-ip",
+  "edgar-tech-cap-carveout-payment-obligations",
+  "edgar-tech-cap-carveouts",
+  "edgar-tech-cap-lookback-magnitude",
+  "edgar-tech-cap-multiple",
+  "edgar-tech-cap-structure",
+  "edgar-tech-customer-indemnity",
+  "edgar-tech-data-deletion-magnitude",
+  "edgar-tech-data-return-deletion",
+  "edgar-tech-security-audit-right",
+  "edgar-tech-sla-availability",
+  "edgar-tech-sla-commitment",
+  "edgar-tech-sla-credits",
+  "edgar-tech-sla-credits-sole-remedy",
+  "edgar-tech-sla-termination-right",
+  "edgar-tech-sla-uptime-magnitude",
+  "edgar-tech-subprocessor-control",
+  "edgar-tech-supercap",
+  "edgar-tech-supplier-data-indemnity",
+  "edgar-tech-supplier-general-indemnity",
+  "edgar-tech-supplier-ip-indemnity"
+ ],
+ "withheld": {}
+}

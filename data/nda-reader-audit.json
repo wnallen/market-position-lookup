@@ -1,0 +1,2277 @@
+{
+ "what": "model reader compared with ContractNLI's annotators on calibration documents read blind in the same batches as the EDGAR agreements",
+ "documents": 50,
+ "pass_rule": "the same one of three labels as the annotators on at least 90% of the documents, and at least 5 documents the annotators marked Entailment or Contradiction; both set before the readings were scored",
+ "limits": [
+  "Fifty documents: each agreement rate carries the interval shown, roughly plus or minus 8 points near 90%.",
+  "ContractNLI's SEC-filed documents are older than the corpus and include employee and commercial confidentiality agreements; the corpus is deal agreements only.",
+  "A disagreement can be a reader error or an annotation the reader would dispute. Each was read again by two model adjudicators working apart; they are models of the reader's family, not experts, and their siding with the reader is weaker evidence than an expert's would be.",
+  "Standstill, employee non-solicit period and term are not labelled by ContractNLI and are not covered by this check."
+ ],
+ "reader_type_call_on_calibration": {
+  "deal-nda": 33,
+  "other-nda": 14,
+  "employee-or-individual": 3
+ },
+ "passed": [
+  "nda-3",
+  "nda-8",
+  "nda-10",
+  "nda-11",
+  "nda-12",
+  "nda-13",
+  "nda-15",
+  "nda-18"
+ ],
+ "failed": [
+  "nda-1",
+  "nda-2",
+  "nda-4",
+  "nda-5",
+  "nda-7",
+  "nda-16",
+  "nda-17",
+  "nda-19",
+  "nda-20"
+ ],
+ "adjudication": {
+  "what": "every reader-annotator disagreement read again against ContractNLI's text by two adjudicators working apart (data/reader-adjudication.yaml; rules in scripts/adjudicate_readers.py)",
+  "cells": 108,
+  "for_reader": 57,
+  "for_expert": 18,
+  "unclear": 33,
+  "gate": "a hypothesis that passed stays only if sensitivity and specificity on the adjudicated reference are each at least 0.8, for 'entailed' and for 'addressed'; adjudication admits nothing",
+  "withheld": [],
+  "would_pass_but_not_admitted": [
+   "nda-1",
+   "nda-19",
+   "nda-4",
+   "nda-5",
+   "nda-7"
+  ]
+ },
+ "hypotheses": {
+  "nda-1": {
+   "hypothesis": "All Confidential Information shall be expressly identified by the Disclosing Party.",
+   "compared": 50,
+   "agreement": 0.78,
+   "agreement_wilson95": [
+    0.6476,
+    0.8725
+   ],
+   "disagreements": {
+    "expert: Contradiction | reader: NotMentioned": 1,
+    "expert: Entailment | reader: Contradiction": 4,
+    "expert: Entailment | reader: NotMentioned": 1,
+    "expert: NotMentioned | reader: Contradiction": 4,
+    "expert: NotMentioned | reader: Entailment": 1
+   },
+   "expert_addressed_total": 18,
+   "quote_not_found": 0,
+   "passed": false,
+   "confusion_on_expert_reference": {
+    "entailed": {
+     "tp": 5,
+     "tn": 39,
+     "fp": 1,
+     "fn": 5
+    },
+    "addressed": {
+     "tp": 16,
+     "tn": 27,
+     "fp": 5,
+     "fn": 2
+    }
+   },
+   "on_expert_reference": {
+    "entailed": {
+     "reference_yes": 10,
+     "reference_no": 40,
+     "found": 5,
+     "missed": 5,
+     "left": 39,
+     "false_finds": 1,
+     "sensitivity": 0.5,
+     "sensitivity_wilson95": [
+      0.2366,
+      0.7634
+     ],
+     "specificity": 0.975,
+     "specificity_wilson95": [
+      0.8712,
+      0.9956
+     ]
+    },
+    "addressed": {
+     "reference_yes": 18,
+     "reference_no": 32,
+     "found": 16,
+     "missed": 2,
+     "left": 27,
+     "false_finds": 5,
+     "sensitivity": 0.8889,
+     "sensitivity_wilson95": [
+      0.672,
+      0.969
+     ],
+     "specificity": 0.8438,
+     "specificity_wilson95": [
+      0.6825,
+      0.9314
+     ]
+    }
+   },
+   "adjudication": {
+    "cells": 11,
+    "for_reader": 9,
+    "for_expert": 1,
+    "unclear": 1
+   },
+   "confusion_on_adjudicated_reference": {
+    "entailed": {
+     "tp": 6,
+     "tn": 44,
+     "fp": 0,
+     "fn": 0
+    },
+    "addressed": {
+     "tp": 20,
+     "tn": 28,
+     "fp": 1,
+     "fn": 1
+    }
+   },
+   "on_adjudicated_reference": {
+    "entailed": {
+     "reference_yes": 6,
+     "reference_no": 44,
+     "found": 6,
+     "missed": 0,
+     "left": 44,
+     "false_finds": 0,
+     "sensitivity": 1.0,
+     "sensitivity_wilson95": [
+      0.6097,
+      1.0
+     ],
+     "specificity": 1.0,
+     "specificity_wilson95": [
+      0.9197,
+      1.0
+     ]
+    },
+    "addressed": {
+     "reference_yes": 21,
+     "reference_no": 29,
+     "found": 20,
+     "missed": 1,
+     "left": 28,
+     "false_finds": 1,
+     "sensitivity": 0.9524,
+     "sensitivity_wilson95": [
+      0.7733,
+      0.9915
+     ],
+     "specificity": 0.9655,
+     "specificity_wilson95": [
+      0.8282,
+      0.9939
+     ]
+    }
+   },
+   "agreement_on_adjudicated_reference": 0.96,
+   "passed_agreement_rule": false,
+   "would_pass_on_adjudicated_reference": true
+  },
+  "nda-2": {
+   "hypothesis": "Confidential Information shall only include technical information.",
+   "compared": 50,
+   "agreement": 0.86,
+   "agreement_wilson95": [
+    0.7381,
+    0.9305
+   ],
+   "disagreements": {
+    "expert: NotMentioned | reader: Contradiction": 7
+   },
+   "expert_addressed_total": 42,
+   "quote_not_found": 0,
+   "passed": false,
+   "confusion_on_expert_reference": {
+    "entailed": {
+     "tp": 0,
+     "tn": 50,
+     "fp": 0,
+     "fn": 0
+    },
+    "addressed": {
+     "tp": 42,
+     "tn": 1,
+     "fp": 7,
+     "fn": 0
+    }
+   },
+   "on_expert_reference": {
+    "entailed": {
+     "reference_yes": 0,
+     "reference_no": 50,
+     "found": 0,
+     "missed": 0,
+     "left": 50,
+     "false_finds": 0,
+     "sensitivity": null,
+     "sensitivity_wilson95": null,
+     "specificity": 1.0,
+     "specificity_wilson95": [
+      0.9287,
+      1.0
+     ]
+    },
+    "addressed": {
+     "reference_yes": 42,
+     "reference_no": 8,
+     "found": 42,
+     "missed": 0,
+     "left": 1,
+     "false_finds": 7,
+     "sensitivity": 1.0,
+     "sensitivity_wilson95": [
+      0.9162,
+      1.0
+     ],
+     "specificity": 0.125,
+     "specificity_wilson95": [
+      0.0224,
+      0.4709
+     ]
+    }
+   },
+   "adjudication": {
+    "cells": 7,
+    "for_reader": 7,
+    "for_expert": 0,
+    "unclear": 0
+   },
+   "confusion_on_adjudicated_reference": {
+    "entailed": {
+     "tp": 0,
+     "tn": 50,
+     "fp": 0,
+     "fn": 0
+    },
+    "addressed": {
+     "tp": 49,
+     "tn": 1,
+     "fp": 0,
+     "fn": 0
+    }
+   },
+   "on_adjudicated_reference": {
+    "entailed": {
+     "reference_yes": 0,
+     "reference_no": 50,
+     "found": 0,
+     "missed": 0,
+     "left": 50,
+     "false_finds": 0,
+     "sensitivity": null,
+     "sensitivity_wilson95": null,
+     "specificity": 1.0,
+     "specificity_wilson95": [
+      0.9287,
+      1.0
+     ]
+    },
+    "addressed": {
+     "reference_yes": 49,
+     "reference_no": 1,
+     "found": 49,
+     "missed": 0,
+     "left": 1,
+     "false_finds": 0,
+     "sensitivity": 1.0,
+     "sensitivity_wilson95": [
+      0.9273,
+      1.0
+     ],
+     "specificity": 1.0,
+     "specificity_wilson95": [
+      0.2065,
+      1.0
+     ]
+    }
+   },
+   "agreement_on_adjudicated_reference": 1.0,
+   "passed_agreement_rule": false,
+   "would_pass_on_adjudicated_reference": false
+  },
+  "nda-3": {
+   "hypothesis": "Confidential Information may include verbally conveyed information.",
+   "compared": 50,
+   "agreement": 0.92,
+   "agreement_wilson95": [
+    0.8116,
+    0.9685
+   ],
+   "disagreements": {
+    "expert: Entailment | reader: NotMentioned": 1,
+    "expert: NotMentioned | reader: Entailment": 3
+   },
+   "expert_addressed_total": 29,
+   "quote_not_found": 0,
+   "passed": true,
+   "confusion_on_expert_reference": {
+    "entailed": {
+     "tp": 27,
+     "tn": 19,
+     "fp": 3,
+     "fn": 1
+    },
+    "addressed": {
+     "tp": 28,
+     "tn": 18,
+     "fp": 3,
+     "fn": 1
+    }
+   },
+   "on_expert_reference": {
+    "entailed": {
+     "reference_yes": 28,
+     "reference_no": 22,
+     "found": 27,
+     "missed": 1,
+     "left": 19,
+     "false_finds": 3,
+     "sensitivity": 0.9643,
+     "sensitivity_wilson95": [
+      0.8229,
+      0.9937
+     ],
+     "specificity": 0.8636,
+     "specificity_wilson95": [
+      0.6667,
+      0.9525
+     ]
+    },
+    "addressed": {
+     "reference_yes": 29,
+     "reference_no": 21,
+     "found": 28,
+     "missed": 1,
+     "left": 18,
+     "false_finds": 3,
+     "sensitivity": 0.9655,
+     "sensitivity_wilson95": [
+      0.8282,
+      0.9939
+     ],
+     "specificity": 0.8571,
+     "specificity_wilson95": [
+      0.6536,
+      0.9502
+     ]
+    }
+   },
+   "adjudication": {
+    "cells": 4,
+    "for_reader": 3,
+    "for_expert": 1,
+    "unclear": 0
+   },
+   "confusion_on_adjudicated_reference": {
+    "entailed": {
+     "tp": 30,
+     "tn": 19,
+     "fp": 0,
+     "fn": 1
+    },
+    "addressed": {
+     "tp": 31,
+     "tn": 18,
+     "fp": 0,
+     "fn": 1
+    }
+   },
+   "on_adjudicated_reference": {
+    "entailed": {
+     "reference_yes": 31,
+     "reference_no": 19,
+     "found": 30,
+     "missed": 1,
+     "left": 19,
+     "false_finds": 0,
+     "sensitivity": 0.9677,
+     "sensitivity_wilson95": [
+      0.8381,
+      0.9943
+     ],
+     "specificity": 1.0,
+     "specificity_wilson95": [
+      0.8318,
+      1.0
+     ]
+    },
+    "addressed": {
+     "reference_yes": 32,
+     "reference_no": 18,
+     "found": 31,
+     "missed": 1,
+     "left": 18,
+     "false_finds": 0,
+     "sensitivity": 0.9688,
+     "sensitivity_wilson95": [
+      0.8426,
+      0.9945
+     ],
+     "specificity": 1.0,
+     "specificity_wilson95": [
+      0.8241,
+      1.0
+     ]
+    }
+   },
+   "agreement_on_adjudicated_reference": 0.98,
+   "passed_agreement_rule": true
+  },
+  "nda-4": {
+   "hypothesis": "Receiving Party shall not use any Confidential Information for any purpose other than the purposes stated in Agreement.",
+   "compared": 50,
+   "agreement": 0.86,
+   "agreement_wilson95": [
+    0.7381,
+    0.9305
+   ],
+   "disagreements": {
+    "expert: Contradiction | reader: Entailment": 2,
+    "expert: Entailment | reader: Contradiction": 1,
+    "expert: Entailment | reader: NotMentioned": 1,
+    "expert: NotMentioned | reader: Entailment": 3
+   },
+   "expert_addressed_total": 40,
+   "quote_not_found": 0,
+   "passed": false,
+   "confusion_on_expert_reference": {
+    "entailed": {
+     "tp": 36,
+     "tn": 7,
+     "fp": 5,
+     "fn": 2
+    },
+    "addressed": {
+     "tp": 39,
+     "tn": 7,
+     "fp": 3,
+     "fn": 1
+    }
+   },
+   "on_expert_reference": {
+    "entailed": {
+     "reference_yes": 38,
+     "reference_no": 12,
+     "found": 36,
+     "missed": 2,
+     "left": 7,
+     "false_finds": 5,
+     "sensitivity": 0.9474,
+     "sensitivity_wilson95": [
+      0.8271,
+      0.9854
+     ],
+     "specificity": 0.5833,
+     "specificity_wilson95": [
+      0.3195,
+      0.8067
+     ]
+    },
+    "addressed": {
+     "reference_yes": 40,
+     "reference_no": 10,
+     "found": 39,
+     "missed": 1,
+     "left": 7,
+     "false_finds": 3,
+     "sensitivity": 0.975,
+     "sensitivity_wilson95": [
+      0.8712,
+      0.9956
+     ],
+     "specificity": 0.7,
+     "specificity_wilson95": [
+      0.3968,
+      0.8922
+     ]
+    }
+   },
+   "adjudication": {
+    "cells": 7,
+    "for_reader": 5,
+    "for_expert": 1,
+    "unclear": 1
+   },
+   "confusion_on_adjudicated_reference": {
+    "entailed": {
+     "tp": 39,
+     "tn": 9,
+     "fp": 2,
+     "fn": 0
+    },
+    "addressed": {
+     "tp": 41,
+     "tn": 8,
+     "fp": 1,
+     "fn": 0
+    }
+   },
+   "on_adjudicated_reference": {
+    "entailed": {
+     "reference_yes": 39,
+     "reference_no": 11,
+     "found": 39,
+     "missed": 0,
+     "left": 9,
+     "false_finds": 2,
+     "sensitivity": 1.0,
+     "sensitivity_wilson95": [
+      0.9103,
+      1.0
+     ],
+     "specificity": 0.8182,
+     "specificity_wilson95": [
+      0.523,
+      0.9486
+     ]
+    },
+    "addressed": {
+     "reference_yes": 41,
+     "reference_no": 9,
+     "found": 41,
+     "missed": 0,
+     "left": 8,
+     "false_finds": 1,
+     "sensitivity": 1.0,
+     "sensitivity_wilson95": [
+      0.9143,
+      1.0
+     ],
+     "specificity": 0.8889,
+     "specificity_wilson95": [
+      0.565,
+      0.9801
+     ]
+    }
+   },
+   "agreement_on_adjudicated_reference": 0.96,
+   "passed_agreement_rule": false,
+   "would_pass_on_adjudicated_reference": true
+  },
+  "nda-5": {
+   "hypothesis": "Receiving Party may share some Confidential Information with some of Receiving Party's employees.",
+   "compared": 50,
+   "agreement": 0.86,
+   "agreement_wilson95": [
+    0.7381,
+    0.9305
+   ],
+   "disagreements": {
+    "expert: Contradiction | reader: NotMentioned": 1,
+    "expert: Entailment | reader: NotMentioned": 3,
+    "expert: NotMentioned | reader: Entailment": 3
+   },
+   "expert_addressed_total": 34,
+   "quote_not_found": 0,
+   "passed": false,
+   "confusion_on_expert_reference": {
+    "entailed": {
+     "tp": 30,
+     "tn": 14,
+     "fp": 3,
+     "fn": 3
+    },
+    "addressed": {
+     "tp": 30,
+     "tn": 13,
+     "fp": 3,
+     "fn": 4
+    }
+   },
+   "on_expert_reference": {
+    "entailed": {
+     "reference_yes": 33,
+     "reference_no": 17,
+     "found": 30,
+     "missed": 3,
+     "left": 14,
+     "false_finds": 3,
+     "sensitivity": 0.9091,
+     "sensitivity_wilson95": [
+      0.7643,
+      0.9686
+     ],
+     "specificity": 0.8235,
+     "specificity_wilson95": [
+      0.5897,
+      0.9381
+     ]
+    },
+    "addressed": {
+     "reference_yes": 34,
+     "reference_no": 16,
+     "found": 30,
+     "missed": 4,
+     "left": 13,
+     "false_finds": 3,
+     "sensitivity": 0.8824,
+     "sensitivity_wilson95": [
+      0.7338,
+      0.9533
+     ],
+     "specificity": 0.8125,
+     "specificity_wilson95": [
+      0.5699,
+      0.9341
+     ]
+    }
+   },
+   "adjudication": {
+    "cells": 7,
+    "for_reader": 5,
+    "for_expert": 0,
+    "unclear": 2
+   },
+   "confusion_on_adjudicated_reference": {
+    "entailed": {
+     "tp": 33,
+     "tn": 16,
+     "fp": 0,
+     "fn": 1
+    },
+    "addressed": {
+     "tp": 33,
+     "tn": 15,
+     "fp": 0,
+     "fn": 2
+    }
+   },
+   "on_adjudicated_reference": {
+    "entailed": {
+     "reference_yes": 34,
+     "reference_no": 16,
+     "found": 33,
+     "missed": 1,
+     "left": 16,
+     "false_finds": 0,
+     "sensitivity": 0.9706,
+     "sensitivity_wilson95": [
+      0.8508,
+      0.9948
+     ],
+     "specificity": 1.0,
+     "specificity_wilson95": [
+      0.8064,
+      1.0
+     ]
+    },
+    "addressed": {
+     "reference_yes": 35,
+     "reference_no": 15,
+     "found": 33,
+     "missed": 2,
+     "left": 15,
+     "false_finds": 0,
+     "sensitivity": 0.9429,
+     "sensitivity_wilson95": [
+      0.8139,
+      0.9842
+     ],
+     "specificity": 1.0,
+     "specificity_wilson95": [
+      0.7961,
+      1.0
+     ]
+    }
+   },
+   "agreement_on_adjudicated_reference": 0.96,
+   "passed_agreement_rule": false,
+   "would_pass_on_adjudicated_reference": true
+  },
+  "nda-7": {
+   "hypothesis": "Receiving Party may share some Confidential Information with some third-parties (including consultants, agents and professional advisors).",
+   "compared": 50,
+   "agreement": 0.84,
+   "agreement_wilson95": [
+    0.7149,
+    0.9166
+   ],
+   "disagreements": {
+    "expert: Contradiction | reader: Entailment": 2,
+    "expert: Contradiction | reader: NotMentioned": 1,
+    "expert: Entailment | reader: NotMentioned": 2,
+    "expert: NotMentioned | reader: Contradiction": 1,
+    "expert: NotMentioned | reader: Entailment": 2
+   },
+   "expert_addressed_total": 43,
+   "quote_not_found": 0,
+   "passed": false,
+   "confusion_on_expert_reference": {
+    "entailed": {
+     "tp": 26,
+     "tn": 18,
+     "fp": 4,
+     "fn": 2
+    },
+    "addressed": {
+     "tp": 40,
+     "tn": 4,
+     "fp": 3,
+     "fn": 3
+    }
+   },
+   "on_expert_reference": {
+    "entailed": {
+     "reference_yes": 28,
+     "reference_no": 22,
+     "found": 26,
+     "missed": 2,
+     "left": 18,
+     "false_finds": 4,
+     "sensitivity": 0.9286,
+     "sensitivity_wilson95": [
+      0.7735,
+      0.9802
+     ],
+     "specificity": 0.8182,
+     "specificity_wilson95": [
+      0.6148,
+      0.9269
+     ]
+    },
+    "addressed": {
+     "reference_yes": 43,
+     "reference_no": 7,
+     "found": 40,
+     "missed": 3,
+     "left": 4,
+     "false_finds": 3,
+     "sensitivity": 0.9302,
+     "sensitivity_wilson95": [
+      0.8139,
+      0.976
+     ],
+     "specificity": 0.5714,
+     "specificity_wilson95": [
+      0.2505,
+      0.8418
+     ]
+    }
+   },
+   "adjudication": {
+    "cells": 8,
+    "for_reader": 5,
+    "for_expert": 1,
+    "unclear": 2
+   },
+   "confusion_on_adjudicated_reference": {
+    "entailed": {
+     "tp": 30,
+     "tn": 18,
+     "fp": 0,
+     "fn": 2
+    },
+    "addressed": {
+     "tp": 43,
+     "tn": 4,
+     "fp": 0,
+     "fn": 3
+    }
+   },
+   "on_adjudicated_reference": {
+    "entailed": {
+     "reference_yes": 32,
+     "reference_no": 18,
+     "found": 30,
+     "missed": 2,
+     "left": 18,
+     "false_finds": 0,
+     "sensitivity": 0.9375,
+     "sensitivity_wilson95": [
+      0.7985,
+      0.9827
+     ],
+     "specificity": 1.0,
+     "specificity_wilson95": [
+      0.8241,
+      1.0
+     ]
+    },
+    "addressed": {
+     "reference_yes": 46,
+     "reference_no": 4,
+     "found": 43,
+     "missed": 3,
+     "left": 4,
+     "false_finds": 0,
+     "sensitivity": 0.9348,
+     "sensitivity_wilson95": [
+      0.825,
+      0.9776
+     ],
+     "specificity": 1.0,
+     "specificity_wilson95": [
+      0.5101,
+      1.0
+     ]
+    }
+   },
+   "agreement_on_adjudicated_reference": 0.94,
+   "passed_agreement_rule": false,
+   "would_pass_on_adjudicated_reference": true
+  },
+  "nda-8": {
+   "hypothesis": "Receiving Party shall notify Disclosing Party in case Receiving Party is required by law, regulation or judicial process to disclose any Confidential Information.",
+   "compared": 50,
+   "agreement": 1.0,
+   "agreement_wilson95": [
+    0.9287,
+    1.0
+   ],
+   "disagreements": {},
+   "expert_addressed_total": 35,
+   "quote_not_found": 0,
+   "passed": true,
+   "confusion_on_expert_reference": {
+    "entailed": {
+     "tp": 35,
+     "tn": 15,
+     "fp": 0,
+     "fn": 0
+    },
+    "addressed": {
+     "tp": 35,
+     "tn": 15,
+     "fp": 0,
+     "fn": 0
+    }
+   },
+   "on_expert_reference": {
+    "entailed": {
+     "reference_yes": 35,
+     "reference_no": 15,
+     "found": 35,
+     "missed": 0,
+     "left": 15,
+     "false_finds": 0,
+     "sensitivity": 1.0,
+     "sensitivity_wilson95": [
+      0.9011,
+      1.0
+     ],
+     "specificity": 1.0,
+     "specificity_wilson95": [
+      0.7961,
+      1.0
+     ]
+    },
+    "addressed": {
+     "reference_yes": 35,
+     "reference_no": 15,
+     "found": 35,
+     "missed": 0,
+     "left": 15,
+     "false_finds": 0,
+     "sensitivity": 1.0,
+     "sensitivity_wilson95": [
+      0.9011,
+      1.0
+     ],
+     "specificity": 1.0,
+     "specificity_wilson95": [
+      0.7961,
+      1.0
+     ]
+    }
+   },
+   "adjudication": {
+    "cells": 0,
+    "for_reader": 0,
+    "for_expert": 0,
+    "unclear": 0
+   },
+   "confusion_on_adjudicated_reference": {
+    "entailed": {
+     "tp": 35,
+     "tn": 15,
+     "fp": 0,
+     "fn": 0
+    },
+    "addressed": {
+     "tp": 35,
+     "tn": 15,
+     "fp": 0,
+     "fn": 0
+    }
+   },
+   "on_adjudicated_reference": {
+    "entailed": {
+     "reference_yes": 35,
+     "reference_no": 15,
+     "found": 35,
+     "missed": 0,
+     "left": 15,
+     "false_finds": 0,
+     "sensitivity": 1.0,
+     "sensitivity_wilson95": [
+      0.9011,
+      1.0
+     ],
+     "specificity": 1.0,
+     "specificity_wilson95": [
+      0.7961,
+      1.0
+     ]
+    },
+    "addressed": {
+     "reference_yes": 35,
+     "reference_no": 15,
+     "found": 35,
+     "missed": 0,
+     "left": 15,
+     "false_finds": 0,
+     "sensitivity": 1.0,
+     "sensitivity_wilson95": [
+      0.9011,
+      1.0
+     ],
+     "specificity": 1.0,
+     "specificity_wilson95": [
+      0.7961,
+      1.0
+     ]
+    }
+   },
+   "agreement_on_adjudicated_reference": 1.0,
+   "passed_agreement_rule": true
+  },
+  "nda-10": {
+   "hypothesis": "Receiving Party shall not disclose the fact that Agreement was agreed or negotiated.",
+   "compared": 50,
+   "agreement": 0.98,
+   "agreement_wilson95": [
+    0.895,
+    0.9965
+   ],
+   "disagreements": {
+    "expert: NotMentioned | reader: Entailment": 1
+   },
+   "expert_addressed_total": 23,
+   "quote_not_found": 0,
+   "passed": true,
+   "confusion_on_expert_reference": {
+    "entailed": {
+     "tp": 23,
+     "tn": 26,
+     "fp": 1,
+     "fn": 0
+    },
+    "addressed": {
+     "tp": 23,
+     "tn": 26,
+     "fp": 1,
+     "fn": 0
+    }
+   },
+   "on_expert_reference": {
+    "entailed": {
+     "reference_yes": 23,
+     "reference_no": 27,
+     "found": 23,
+     "missed": 0,
+     "left": 26,
+     "false_finds": 1,
+     "sensitivity": 1.0,
+     "sensitivity_wilson95": [
+      0.8569,
+      1.0
+     ],
+     "specificity": 0.963,
+     "specificity_wilson95": [
+      0.8172,
+      0.9934
+     ]
+    },
+    "addressed": {
+     "reference_yes": 23,
+     "reference_no": 27,
+     "found": 23,
+     "missed": 0,
+     "left": 26,
+     "false_finds": 1,
+     "sensitivity": 1.0,
+     "sensitivity_wilson95": [
+      0.8569,
+      1.0
+     ],
+     "specificity": 0.963,
+     "specificity_wilson95": [
+      0.8172,
+      0.9934
+     ]
+    }
+   },
+   "adjudication": {
+    "cells": 1,
+    "for_reader": 1,
+    "for_expert": 0,
+    "unclear": 0
+   },
+   "confusion_on_adjudicated_reference": {
+    "entailed": {
+     "tp": 24,
+     "tn": 26,
+     "fp": 0,
+     "fn": 0
+    },
+    "addressed": {
+     "tp": 24,
+     "tn": 26,
+     "fp": 0,
+     "fn": 0
+    }
+   },
+   "on_adjudicated_reference": {
+    "entailed": {
+     "reference_yes": 24,
+     "reference_no": 26,
+     "found": 24,
+     "missed": 0,
+     "left": 26,
+     "false_finds": 0,
+     "sensitivity": 1.0,
+     "sensitivity_wilson95": [
+      0.862,
+      1.0
+     ],
+     "specificity": 1.0,
+     "specificity_wilson95": [
+      0.8713,
+      1.0
+     ]
+    },
+    "addressed": {
+     "reference_yes": 24,
+     "reference_no": 26,
+     "found": 24,
+     "missed": 0,
+     "left": 26,
+     "false_finds": 0,
+     "sensitivity": 1.0,
+     "sensitivity_wilson95": [
+      0.862,
+      1.0
+     ],
+     "specificity": 1.0,
+     "specificity_wilson95": [
+      0.8713,
+      1.0
+     ]
+    }
+   },
+   "agreement_on_adjudicated_reference": 1.0,
+   "passed_agreement_rule": true
+  },
+  "nda-11": {
+   "hypothesis": "Receiving Party shall not reverse engineer any objects which embody Disclosing Party's Confidential Information.",
+   "compared": 50,
+   "agreement": 0.98,
+   "agreement_wilson95": [
+    0.895,
+    0.9965
+   ],
+   "disagreements": {
+    "expert: NotMentioned | reader: Entailment": 1
+   },
+   "expert_addressed_total": 6,
+   "quote_not_found": 0,
+   "passed": true,
+   "confusion_on_expert_reference": {
+    "entailed": {
+     "tp": 6,
+     "tn": 43,
+     "fp": 1,
+     "fn": 0
+    },
+    "addressed": {
+     "tp": 6,
+     "tn": 43,
+     "fp": 1,
+     "fn": 0
+    }
+   },
+   "on_expert_reference": {
+    "entailed": {
+     "reference_yes": 6,
+     "reference_no": 44,
+     "found": 6,
+     "missed": 0,
+     "left": 43,
+     "false_finds": 1,
+     "sensitivity": 1.0,
+     "sensitivity_wilson95": [
+      0.6097,
+      1.0
+     ],
+     "specificity": 0.9773,
+     "specificity_wilson95": [
+      0.8819,
+      0.996
+     ]
+    },
+    "addressed": {
+     "reference_yes": 6,
+     "reference_no": 44,
+     "found": 6,
+     "missed": 0,
+     "left": 43,
+     "false_finds": 1,
+     "sensitivity": 1.0,
+     "sensitivity_wilson95": [
+      0.6097,
+      1.0
+     ],
+     "specificity": 0.9773,
+     "specificity_wilson95": [
+      0.8819,
+      0.996
+     ]
+    }
+   },
+   "adjudication": {
+    "cells": 1,
+    "for_reader": 1,
+    "for_expert": 0,
+    "unclear": 0
+   },
+   "confusion_on_adjudicated_reference": {
+    "entailed": {
+     "tp": 7,
+     "tn": 43,
+     "fp": 0,
+     "fn": 0
+    },
+    "addressed": {
+     "tp": 7,
+     "tn": 43,
+     "fp": 0,
+     "fn": 0
+    }
+   },
+   "on_adjudicated_reference": {
+    "entailed": {
+     "reference_yes": 7,
+     "reference_no": 43,
+     "found": 7,
+     "missed": 0,
+     "left": 43,
+     "false_finds": 0,
+     "sensitivity": 1.0,
+     "sensitivity_wilson95": [
+      0.6457,
+      1.0
+     ],
+     "specificity": 1.0,
+     "specificity_wilson95": [
+      0.918,
+      1.0
+     ]
+    },
+    "addressed": {
+     "reference_yes": 7,
+     "reference_no": 43,
+     "found": 7,
+     "missed": 0,
+     "left": 43,
+     "false_finds": 0,
+     "sensitivity": 1.0,
+     "sensitivity_wilson95": [
+      0.6457,
+      1.0
+     ],
+     "specificity": 1.0,
+     "specificity_wilson95": [
+      0.918,
+      1.0
+     ]
+    }
+   },
+   "agreement_on_adjudicated_reference": 1.0,
+   "passed_agreement_rule": true
+  },
+  "nda-12": {
+   "hypothesis": "Receiving Party may independently develop information similar to Confidential Information.",
+   "compared": 50,
+   "agreement": 0.98,
+   "agreement_wilson95": [
+    0.895,
+    0.9965
+   ],
+   "disagreements": {
+    "expert: NotMentioned | reader: Entailment": 1
+   },
+   "expert_addressed_total": 27,
+   "quote_not_found": 0,
+   "passed": true,
+   "confusion_on_expert_reference": {
+    "entailed": {
+     "tp": 27,
+     "tn": 22,
+     "fp": 1,
+     "fn": 0
+    },
+    "addressed": {
+     "tp": 27,
+     "tn": 22,
+     "fp": 1,
+     "fn": 0
+    }
+   },
+   "on_expert_reference": {
+    "entailed": {
+     "reference_yes": 27,
+     "reference_no": 23,
+     "found": 27,
+     "missed": 0,
+     "left": 22,
+     "false_finds": 1,
+     "sensitivity": 1.0,
+     "sensitivity_wilson95": [
+      0.8754,
+      1.0
+     ],
+     "specificity": 0.9565,
+     "specificity_wilson95": [
+      0.7901,
+      0.9923
+     ]
+    },
+    "addressed": {
+     "reference_yes": 27,
+     "reference_no": 23,
+     "found": 27,
+     "missed": 0,
+     "left": 22,
+     "false_finds": 1,
+     "sensitivity": 1.0,
+     "sensitivity_wilson95": [
+      0.8754,
+      1.0
+     ],
+     "specificity": 0.9565,
+     "specificity_wilson95": [
+      0.7901,
+      0.9923
+     ]
+    }
+   },
+   "adjudication": {
+    "cells": 1,
+    "for_reader": 1,
+    "for_expert": 0,
+    "unclear": 0
+   },
+   "confusion_on_adjudicated_reference": {
+    "entailed": {
+     "tp": 28,
+     "tn": 22,
+     "fp": 0,
+     "fn": 0
+    },
+    "addressed": {
+     "tp": 28,
+     "tn": 22,
+     "fp": 0,
+     "fn": 0
+    }
+   },
+   "on_adjudicated_reference": {
+    "entailed": {
+     "reference_yes": 28,
+     "reference_no": 22,
+     "found": 28,
+     "missed": 0,
+     "left": 22,
+     "false_finds": 0,
+     "sensitivity": 1.0,
+     "sensitivity_wilson95": [
+      0.8794,
+      1.0
+     ],
+     "specificity": 1.0,
+     "specificity_wilson95": [
+      0.8513,
+      1.0
+     ]
+    },
+    "addressed": {
+     "reference_yes": 28,
+     "reference_no": 22,
+     "found": 28,
+     "missed": 0,
+     "left": 22,
+     "false_finds": 0,
+     "sensitivity": 1.0,
+     "sensitivity_wilson95": [
+      0.8794,
+      1.0
+     ],
+     "specificity": 1.0,
+     "specificity_wilson95": [
+      0.8513,
+      1.0
+     ]
+    }
+   },
+   "agreement_on_adjudicated_reference": 1.0,
+   "passed_agreement_rule": true
+  },
+  "nda-13": {
+   "hypothesis": "Receiving Party may acquire information similar to Confidential Information from a third party.",
+   "compared": 50,
+   "agreement": 0.96,
+   "agreement_wilson95": [
+    0.8654,
+    0.989
+   ],
+   "disagreements": {
+    "expert: Entailment | reader: NotMentioned": 1,
+    "expert: NotMentioned | reader: Entailment": 1
+   },
+   "expert_addressed_total": 37,
+   "quote_not_found": 0,
+   "passed": true,
+   "confusion_on_expert_reference": {
+    "entailed": {
+     "tp": 36,
+     "tn": 12,
+     "fp": 1,
+     "fn": 1
+    },
+    "addressed": {
+     "tp": 36,
+     "tn": 12,
+     "fp": 1,
+     "fn": 1
+    }
+   },
+   "on_expert_reference": {
+    "entailed": {
+     "reference_yes": 37,
+     "reference_no": 13,
+     "found": 36,
+     "missed": 1,
+     "left": 12,
+     "false_finds": 1,
+     "sensitivity": 0.973,
+     "sensitivity_wilson95": [
+      0.8618,
+      0.9952
+     ],
+     "specificity": 0.9231,
+     "specificity_wilson95": [
+      0.6669,
+      0.9863
+     ]
+    },
+    "addressed": {
+     "reference_yes": 37,
+     "reference_no": 13,
+     "found": 36,
+     "missed": 1,
+     "left": 12,
+     "false_finds": 1,
+     "sensitivity": 0.973,
+     "sensitivity_wilson95": [
+      0.8618,
+      0.9952
+     ],
+     "specificity": 0.9231,
+     "specificity_wilson95": [
+      0.6669,
+      0.9863
+     ]
+    }
+   },
+   "adjudication": {
+    "cells": 2,
+    "for_reader": 2,
+    "for_expert": 0,
+    "unclear": 0
+   },
+   "confusion_on_adjudicated_reference": {
+    "entailed": {
+     "tp": 37,
+     "tn": 13,
+     "fp": 0,
+     "fn": 0
+    },
+    "addressed": {
+     "tp": 37,
+     "tn": 13,
+     "fp": 0,
+     "fn": 0
+    }
+   },
+   "on_adjudicated_reference": {
+    "entailed": {
+     "reference_yes": 37,
+     "reference_no": 13,
+     "found": 37,
+     "missed": 0,
+     "left": 13,
+     "false_finds": 0,
+     "sensitivity": 1.0,
+     "sensitivity_wilson95": [
+      0.9059,
+      1.0
+     ],
+     "specificity": 1.0,
+     "specificity_wilson95": [
+      0.7719,
+      1.0
+     ]
+    },
+    "addressed": {
+     "reference_yes": 37,
+     "reference_no": 13,
+     "found": 37,
+     "missed": 0,
+     "left": 13,
+     "false_finds": 0,
+     "sensitivity": 1.0,
+     "sensitivity_wilson95": [
+      0.9059,
+      1.0
+     ],
+     "specificity": 1.0,
+     "specificity_wilson95": [
+      0.7719,
+      1.0
+     ]
+    }
+   },
+   "agreement_on_adjudicated_reference": 1.0,
+   "passed_agreement_rule": true
+  },
+  "nda-15": {
+   "hypothesis": "Agreement shall not grant Receiving Party any right to Confidential Information.",
+   "compared": 50,
+   "agreement": 0.92,
+   "agreement_wilson95": [
+    0.8116,
+    0.9685
+   ],
+   "disagreements": {
+    "expert: Entailment | reader: Contradiction": 1,
+    "expert: Entailment | reader: NotMentioned": 3
+   },
+   "expert_addressed_total": 30,
+   "quote_not_found": 0,
+   "passed": true,
+   "confusion_on_expert_reference": {
+    "entailed": {
+     "tp": 26,
+     "tn": 20,
+     "fp": 0,
+     "fn": 4
+    },
+    "addressed": {
+     "tp": 27,
+     "tn": 20,
+     "fp": 0,
+     "fn": 3
+    }
+   },
+   "on_expert_reference": {
+    "entailed": {
+     "reference_yes": 30,
+     "reference_no": 20,
+     "found": 26,
+     "missed": 4,
+     "left": 20,
+     "false_finds": 0,
+     "sensitivity": 0.8667,
+     "sensitivity_wilson95": [
+      0.7032,
+      0.9469
+     ],
+     "specificity": 1.0,
+     "specificity_wilson95": [
+      0.8389,
+      1.0
+     ]
+    },
+    "addressed": {
+     "reference_yes": 30,
+     "reference_no": 20,
+     "found": 27,
+     "missed": 3,
+     "left": 20,
+     "false_finds": 0,
+     "sensitivity": 0.9,
+     "sensitivity_wilson95": [
+      0.7438,
+      0.9654
+     ],
+     "specificity": 1.0,
+     "specificity_wilson95": [
+      0.8389,
+      1.0
+     ]
+    }
+   },
+   "adjudication": {
+    "cells": 4,
+    "for_reader": 4,
+    "for_expert": 0,
+    "unclear": 0
+   },
+   "confusion_on_adjudicated_reference": {
+    "entailed": {
+     "tp": 26,
+     "tn": 24,
+     "fp": 0,
+     "fn": 0
+    },
+    "addressed": {
+     "tp": 27,
+     "tn": 23,
+     "fp": 0,
+     "fn": 0
+    }
+   },
+   "on_adjudicated_reference": {
+    "entailed": {
+     "reference_yes": 26,
+     "reference_no": 24,
+     "found": 26,
+     "missed": 0,
+     "left": 24,
+     "false_finds": 0,
+     "sensitivity": 1.0,
+     "sensitivity_wilson95": [
+      0.8713,
+      1.0
+     ],
+     "specificity": 1.0,
+     "specificity_wilson95": [
+      0.862,
+      1.0
+     ]
+    },
+    "addressed": {
+     "reference_yes": 27,
+     "reference_no": 23,
+     "found": 27,
+     "missed": 0,
+     "left": 23,
+     "false_finds": 0,
+     "sensitivity": 1.0,
+     "sensitivity_wilson95": [
+      0.8754,
+      1.0
+     ],
+     "specificity": 1.0,
+     "specificity_wilson95": [
+      0.8569,
+      1.0
+     ]
+    }
+   },
+   "agreement_on_adjudicated_reference": 1.0,
+   "passed_agreement_rule": true
+  },
+  "nda-16": {
+   "hypothesis": "Receiving Party shall destroy or return some Confidential Information upon the termination of Agreement.",
+   "compared": 50,
+   "agreement": 0.58,
+   "agreement_wilson95": [
+    0.4423,
+    0.7062
+   ],
+   "disagreements": {
+    "expert: Contradiction | reader: Entailment": 1,
+    "expert: Entailment | reader: NotMentioned": 1,
+    "expert: NotMentioned | reader: Entailment": 19
+   },
+   "expert_addressed_total": 20,
+   "quote_not_found": 0,
+   "passed": false,
+   "confusion_on_expert_reference": {
+    "entailed": {
+     "tp": 18,
+     "tn": 11,
+     "fp": 20,
+     "fn": 1
+    },
+    "addressed": {
+     "tp": 19,
+     "tn": 11,
+     "fp": 19,
+     "fn": 1
+    }
+   },
+   "on_expert_reference": {
+    "entailed": {
+     "reference_yes": 19,
+     "reference_no": 31,
+     "found": 18,
+     "missed": 1,
+     "left": 11,
+     "false_finds": 20,
+     "sensitivity": 0.9474,
+     "sensitivity_wilson95": [
+      0.7536,
+      0.9906
+     ],
+     "specificity": 0.3548,
+     "specificity_wilson95": [
+      0.2112,
+      0.5305
+     ]
+    },
+    "addressed": {
+     "reference_yes": 20,
+     "reference_no": 30,
+     "found": 19,
+     "missed": 1,
+     "left": 11,
+     "false_finds": 19,
+     "sensitivity": 0.95,
+     "sensitivity_wilson95": [
+      0.7639,
+      0.9911
+     ],
+     "specificity": 0.3667,
+     "specificity_wilson95": [
+      0.2187,
+      0.5449
+     ]
+    }
+   },
+   "adjudication": {
+    "cells": 21,
+    "for_reader": 1,
+    "for_expert": 0,
+    "unclear": 20
+   },
+   "confusion_on_adjudicated_reference": {
+    "entailed": {
+     "tp": 18,
+     "tn": 12,
+     "fp": 20,
+     "fn": 0
+    },
+    "addressed": {
+     "tp": 19,
+     "tn": 12,
+     "fp": 19,
+     "fn": 0
+    }
+   },
+   "on_adjudicated_reference": {
+    "entailed": {
+     "reference_yes": 18,
+     "reference_no": 32,
+     "found": 18,
+     "missed": 0,
+     "left": 12,
+     "false_finds": 20,
+     "sensitivity": 1.0,
+     "sensitivity_wilson95": [
+      0.8241,
+      1.0
+     ],
+     "specificity": 0.375,
+     "specificity_wilson95": [
+      0.2293,
+      0.5475
+     ]
+    },
+    "addressed": {
+     "reference_yes": 19,
+     "reference_no": 31,
+     "found": 19,
+     "missed": 0,
+     "left": 12,
+     "false_finds": 19,
+     "sensitivity": 1.0,
+     "sensitivity_wilson95": [
+      0.8318,
+      1.0
+     ],
+     "specificity": 0.3871,
+     "specificity_wilson95": [
+      0.2373,
+      0.5618
+     ]
+    }
+   },
+   "agreement_on_adjudicated_reference": 0.6,
+   "passed_agreement_rule": false,
+   "would_pass_on_adjudicated_reference": false
+  },
+  "nda-17": {
+   "hypothesis": "Receiving Party may create a copy of some Confidential Information in some circumstances.",
+   "compared": 50,
+   "agreement": 0.86,
+   "agreement_wilson95": [
+    0.7381,
+    0.9305
+   ],
+   "disagreements": {
+    "expert: Contradiction | reader: Entailment": 1,
+    "expert: Entailment | reader: Contradiction": 2,
+    "expert: NotMentioned | reader: Entailment": 4
+   },
+   "expert_addressed_total": 16,
+   "quote_not_found": 0,
+   "passed": false,
+   "confusion_on_expert_reference": {
+    "entailed": {
+     "tp": 10,
+     "tn": 33,
+     "fp": 5,
+     "fn": 2
+    },
+    "addressed": {
+     "tp": 16,
+     "tn": 30,
+     "fp": 4,
+     "fn": 0
+    }
+   },
+   "on_expert_reference": {
+    "entailed": {
+     "reference_yes": 12,
+     "reference_no": 38,
+     "found": 10,
+     "missed": 2,
+     "left": 33,
+     "false_finds": 5,
+     "sensitivity": 0.8333,
+     "sensitivity_wilson95": [
+      0.552,
+      0.953
+     ],
+     "specificity": 0.8684,
+     "specificity_wilson95": [
+      0.7267,
+      0.9425
+     ]
+    },
+    "addressed": {
+     "reference_yes": 16,
+     "reference_no": 34,
+     "found": 16,
+     "missed": 0,
+     "left": 30,
+     "false_finds": 4,
+     "sensitivity": 1.0,
+     "sensitivity_wilson95": [
+      0.8064,
+      1.0
+     ],
+     "specificity": 0.8824,
+     "specificity_wilson95": [
+      0.7338,
+      0.9533
+     ]
+    }
+   },
+   "adjudication": {
+    "cells": 7,
+    "for_reader": 1,
+    "for_expert": 2,
+    "unclear": 4
+   },
+   "confusion_on_adjudicated_reference": {
+    "entailed": {
+     "tp": 11,
+     "tn": 33,
+     "fp": 4,
+     "fn": 2
+    },
+    "addressed": {
+     "tp": 17,
+     "tn": 30,
+     "fp": 3,
+     "fn": 0
+    }
+   },
+   "on_adjudicated_reference": {
+    "entailed": {
+     "reference_yes": 13,
+     "reference_no": 37,
+     "found": 11,
+     "missed": 2,
+     "left": 33,
+     "false_finds": 4,
+     "sensitivity": 0.8462,
+     "sensitivity_wilson95": [
+      0.5777,
+      0.9567
+     ],
+     "specificity": 0.8919,
+     "specificity_wilson95": [
+      0.7529,
+      0.9571
+     ]
+    },
+    "addressed": {
+     "reference_yes": 17,
+     "reference_no": 33,
+     "found": 17,
+     "missed": 0,
+     "left": 30,
+     "false_finds": 3,
+     "sensitivity": 1.0,
+     "sensitivity_wilson95": [
+      0.8157,
+      1.0
+     ],
+     "specificity": 0.9091,
+     "specificity_wilson95": [
+      0.7643,
+      0.9686
+     ]
+    }
+   },
+   "agreement_on_adjudicated_reference": 0.88,
+   "passed_agreement_rule": false,
+   "would_pass_on_adjudicated_reference": false
+  },
+  "nda-18": {
+   "hypothesis": "Receiving Party shall not solicit some of Disclosing Party's representatives.",
+   "compared": 50,
+   "agreement": 0.98,
+   "agreement_wilson95": [
+    0.895,
+    0.9965
+   ],
+   "disagreements": {
+    "expert: Entailment | reader: NotMentioned": 1
+   },
+   "expert_addressed_total": 23,
+   "quote_not_found": 0,
+   "passed": true,
+   "confusion_on_expert_reference": {
+    "entailed": {
+     "tp": 22,
+     "tn": 27,
+     "fp": 0,
+     "fn": 1
+    },
+    "addressed": {
+     "tp": 22,
+     "tn": 27,
+     "fp": 0,
+     "fn": 1
+    }
+   },
+   "on_expert_reference": {
+    "entailed": {
+     "reference_yes": 23,
+     "reference_no": 27,
+     "found": 22,
+     "missed": 1,
+     "left": 27,
+     "false_finds": 0,
+     "sensitivity": 0.9565,
+     "sensitivity_wilson95": [
+      0.7901,
+      0.9923
+     ],
+     "specificity": 1.0,
+     "specificity_wilson95": [
+      0.8754,
+      1.0
+     ]
+    },
+    "addressed": {
+     "reference_yes": 23,
+     "reference_no": 27,
+     "found": 22,
+     "missed": 1,
+     "left": 27,
+     "false_finds": 0,
+     "sensitivity": 0.9565,
+     "sensitivity_wilson95": [
+      0.7901,
+      0.9923
+     ],
+     "specificity": 1.0,
+     "specificity_wilson95": [
+      0.8754,
+      1.0
+     ]
+    }
+   },
+   "adjudication": {
+    "cells": 1,
+    "for_reader": 1,
+    "for_expert": 0,
+    "unclear": 0
+   },
+   "confusion_on_adjudicated_reference": {
+    "entailed": {
+     "tp": 22,
+     "tn": 28,
+     "fp": 0,
+     "fn": 0
+    },
+    "addressed": {
+     "tp": 22,
+     "tn": 28,
+     "fp": 0,
+     "fn": 0
+    }
+   },
+   "on_adjudicated_reference": {
+    "entailed": {
+     "reference_yes": 22,
+     "reference_no": 28,
+     "found": 22,
+     "missed": 0,
+     "left": 28,
+     "false_finds": 0,
+     "sensitivity": 1.0,
+     "sensitivity_wilson95": [
+      0.8513,
+      1.0
+     ],
+     "specificity": 1.0,
+     "specificity_wilson95": [
+      0.8794,
+      1.0
+     ]
+    },
+    "addressed": {
+     "reference_yes": 22,
+     "reference_no": 28,
+     "found": 22,
+     "missed": 0,
+     "left": 28,
+     "false_finds": 0,
+     "sensitivity": 1.0,
+     "sensitivity_wilson95": [
+      0.8513,
+      1.0
+     ],
+     "specificity": 1.0,
+     "specificity_wilson95": [
+      0.8794,
+      1.0
+     ]
+    }
+   },
+   "agreement_on_adjudicated_reference": 1.0,
+   "passed_agreement_rule": true
+  },
+  "nda-19": {
+   "hypothesis": "Some obligations of Agreement may survive termination of Agreement.",
+   "compared": 50,
+   "agreement": 0.8,
+   "agreement_wilson95": [
+    0.6696,
+    0.8876
+   ],
+   "disagreements": {
+    "expert: Contradiction | reader: Entailment": 1,
+    "expert: Contradiction | reader: NotMentioned": 1,
+    "expert: Entailment | reader: Contradiction": 1,
+    "expert: Entailment | reader: NotMentioned": 7
+   },
+   "expert_addressed_total": 36,
+   "quote_not_found": 0,
+   "passed": false,
+   "confusion_on_expert_reference": {
+    "entailed": {
+     "tp": 26,
+     "tn": 15,
+     "fp": 1,
+     "fn": 8
+    },
+    "addressed": {
+     "tp": 28,
+     "tn": 14,
+     "fp": 0,
+     "fn": 8
+    }
+   },
+   "on_expert_reference": {
+    "entailed": {
+     "reference_yes": 34,
+     "reference_no": 16,
+     "found": 26,
+     "missed": 8,
+     "left": 15,
+     "false_finds": 1,
+     "sensitivity": 0.7647,
+     "sensitivity_wilson95": [
+      0.6,
+      0.8756
+     ],
+     "specificity": 0.9375,
+     "specificity_wilson95": [
+      0.7167,
+      0.9889
+     ]
+    },
+    "addressed": {
+     "reference_yes": 36,
+     "reference_no": 14,
+     "found": 28,
+     "missed": 8,
+     "left": 14,
+     "false_finds": 0,
+     "sensitivity": 0.7778,
+     "sensitivity_wilson95": [
+      0.6192,
+      0.8828
+     ],
+     "specificity": 1.0,
+     "specificity_wilson95": [
+      0.7847,
+      1.0
+     ]
+    }
+   },
+   "adjudication": {
+    "cells": 10,
+    "for_reader": 8,
+    "for_expert": 1,
+    "unclear": 1
+   },
+   "confusion_on_adjudicated_reference": {
+    "entailed": {
+     "tp": 27,
+     "tn": 22,
+     "fp": 0,
+     "fn": 1
+    },
+    "addressed": {
+     "tp": 28,
+     "tn": 20,
+     "fp": 0,
+     "fn": 2
+    }
+   },
+   "on_adjudicated_reference": {
+    "entailed": {
+     "reference_yes": 28,
+     "reference_no": 22,
+     "found": 27,
+     "missed": 1,
+     "left": 22,
+     "false_finds": 0,
+     "sensitivity": 0.9643,
+     "sensitivity_wilson95": [
+      0.8229,
+      0.9937
+     ],
+     "specificity": 1.0,
+     "specificity_wilson95": [
+      0.8513,
+      1.0
+     ]
+    },
+    "addressed": {
+     "reference_yes": 30,
+     "reference_no": 20,
+     "found": 28,
+     "missed": 2,
+     "left": 20,
+     "false_finds": 0,
+     "sensitivity": 0.9333,
+     "sensitivity_wilson95": [
+      0.7868,
+      0.9815
+     ],
+     "specificity": 1.0,
+     "specificity_wilson95": [
+      0.8389,
+      1.0
+     ]
+    }
+   },
+   "agreement_on_adjudicated_reference": 0.96,
+   "passed_agreement_rule": false,
+   "would_pass_on_adjudicated_reference": true
+  },
+  "nda-20": {
+   "hypothesis": "Receiving Party may retain some Confidential Information even after the return or destruction of Confidential Information.",
+   "compared": 50,
+   "agreement": 0.68,
+   "agreement_wilson95": [
+    0.5419,
+    0.7924
+   ],
+   "disagreements": {
+    "expert: Contradiction | reader: Entailment": 1,
+    "expert: Contradiction | reader: NotMentioned": 13,
+    "expert: Entailment | reader: Contradiction": 1,
+    "expert: NotMentioned | reader: Contradiction": 1
+   },
+   "expert_addressed_total": 34,
+   "quote_not_found": 0,
+   "passed": false,
+   "confusion_on_expert_reference": {
+    "entailed": {
+     "tp": 12,
+     "tn": 36,
+     "fp": 1,
+     "fn": 1
+    },
+    "addressed": {
+     "tp": 21,
+     "tn": 15,
+     "fp": 1,
+     "fn": 13
+    }
+   },
+   "on_expert_reference": {
+    "entailed": {
+     "reference_yes": 13,
+     "reference_no": 37,
+     "found": 12,
+     "missed": 1,
+     "left": 36,
+     "false_finds": 1,
+     "sensitivity": 0.9231,
+     "sensitivity_wilson95": [
+      0.6669,
+      0.9863
+     ],
+     "specificity": 0.973,
+     "specificity_wilson95": [
+      0.8618,
+      0.9952
+     ]
+    },
+    "addressed": {
+     "reference_yes": 34,
+     "reference_no": 16,
+     "found": 21,
+     "missed": 13,
+     "left": 15,
+     "false_finds": 1,
+     "sensitivity": 0.6176,
+     "sensitivity_wilson95": [
+      0.4504,
+      0.761
+     ],
+     "specificity": 0.9375,
+     "specificity_wilson95": [
+      0.7167,
+      0.9889
+     ]
+    }
+   },
+   "adjudication": {
+    "cells": 16,
+    "for_reader": 3,
+    "for_expert": 11,
+    "unclear": 2
+   },
+   "confusion_on_adjudicated_reference": {
+    "entailed": {
+     "tp": 13,
+     "tn": 37,
+     "fp": 0,
+     "fn": 0
+    },
+    "addressed": {
+     "tp": 22,
+     "tn": 15,
+     "fp": 0,
+     "fn": 13
+    }
+   },
+   "on_adjudicated_reference": {
+    "entailed": {
+     "reference_yes": 13,
+     "reference_no": 37,
+     "found": 13,
+     "missed": 0,
+     "left": 37,
+     "false_finds": 0,
+     "sensitivity": 1.0,
+     "sensitivity_wilson95": [
+      0.7719,
+      1.0
+     ],
+     "specificity": 1.0,
+     "specificity_wilson95": [
+      0.9059,
+      1.0
+     ]
+    },
+    "addressed": {
+     "reference_yes": 35,
+     "reference_no": 15,
+     "found": 22,
+     "missed": 13,
+     "left": 15,
+     "false_finds": 0,
+     "sensitivity": 0.6286,
+     "sensitivity_wilson95": [
+      0.4634,
+      0.7683
+     ],
+     "specificity": 1.0,
+     "specificity_wilson95": [
+      0.7961,
+      1.0
+     ]
+    }
+   },
+   "agreement_on_adjudicated_reference": 0.74,
+   "passed_agreement_rule": false,
+   "would_pass_on_adjudicated_reference": false
+  }
+ },
+ "corpus": {
+  "exhibits_read": 145,
+  "by_reader_type": {
+   "deal-nda": 143,
+   "not-an-nda": 1,
+   "employee-or-individual": 1
+  },
+  "deal_ndas": 143,
+  "mutuality": {
+   "one-way": 57,
+   "mutual": 86
+  },
+  "answers_quote_not_found": 0
+ },
+ "residuals": {
+  "what": "a second reading of the deal NDAs for residuals (references/nda-residuals-rubric.md)",
+  "rules": "fixed 2026-12-07 before reading; see the docstring of scripts/build_index_nda_residuals.py",
+  "agreements_read": 143,
+  "quotes_not_found": 0,
+  "second_reader": {
+   "compared": 30,
+   "agree": 30,
+   "agreement": 1.0,
+   "wilson95": [
+    0.8865,
+    1.0
+   ],
+   "passed": true,
+   "both_not_silent": 1,
+   "pairs": {
+    "silent/silent": 29,
+    "excludes/excludes": 1
+   }
+  },
+  "indexed": true
+ }
+}

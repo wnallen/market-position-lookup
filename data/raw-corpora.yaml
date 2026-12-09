@@ -1,0 +1,34 @@
+what: 'where the published expert corpora are fetched from for a from-source rebuild, and the SHA-256 each
+  download must have. A download whose hash differs is refused: the corpus upstream has changed and the
+  shipped figures can no longer be said to follow from it until someone looks.'
+corpora:
+  contract-nli:
+    repository: stanfordnlp/contract-nli
+    ref: gh-pages
+    path: resources/contract-nli.zip
+    commit: eced6528dd3c1d14d73f9a87df8f7bdbc03126f9
+    sha256: e03fc77bbf8b53e2976a250e81d8a294bc3d5e5fb014521e477dee9340d6287b
+    env: MPL_CNLI_DIR
+    member: train.json        # the variable points at the directory holding this file
+    use: directory
+  cuad:
+    repository: TheAtticusProject/cuad
+    ref: main
+    path: data.zip
+    commit: 67faa0e6023b04fcaae6cc09497ab00e5d63a2a2
+    sha256: f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a
+    env: MPL_CUAD_JSON
+    member: CUADv1.json
+    use: file
+  maud:
+    repository: TheAtticusProject/maud
+    ref: main
+    path: data.zip
+    commit: 4640316078dcd370debb877f350c39a28b181ffe
+    sha256: 75af5a33d038e9254864f043da38072490ffe11e8488d58d0a2dd39c8f554519
+    env: MPL_MAUD_CSV
+    member: raw/main.csv
+    use: file
+not_fetched:
+  ledgar: 'sec_corpus_2016-2019.jsonl (1.4 GB, the authors'' pre-deduplication file) is supplied by hand as
+    MPL_LEDGAR_JSONL; scripts/rebuild_check.py --require-ledgar and the LedgarFromSource test use it when given.'

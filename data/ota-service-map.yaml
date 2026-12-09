@@ -1,0 +1,76 @@
+# Curated map: vendor-corpus.yaml `vendor` names -> Open Terms Archive locations.
+# Consumed by scripts/ota_sync.py (pin / verify / changes). CURATED, never swept: an entry
+# asserts only that OTA tracks *a* terms document for this vendor — whether it is the SAME
+# agreement the record harvested is decided by quote verification at pin time, never assumed
+# (e.g. the corpus holds Grammarly's business terms; OTA tracks both its consumer ToS and
+# Commercial Terms — the pin status says which, if either, carries the record's language).
+# Vendors absent here are simply not tracked by the archive (2026-08 screen of the contrib
+# collection): 37signals, Datadog, HubSpot, Plausible Analytics, Sourcegraph, Supabase,
+# Zendesk. Atlassian is tracked for Privacy Policy only (no terms doc to pin).
+# A record re-read from the vendor's live documents by scripts/vendor_reharvest.py carries no
+# pin (its old `ota` block is removed and kept in data/vendor-reharvest.yaml): its entry stays
+# here, and `pin` re-anchors it at the version in force on the new harvest date, its status
+# saying whether the archive holds the text that was read.
+repo: OpenTermsArchive/contrib-versions
+clone: git clone --filter=blob:none --no-checkout https://github.com/OpenTermsArchive/contrib-versions.git
+# Further collections (one version repository each). A service entry names its collection;
+# entries without one live in the default `repo` above. Clone each the same way and pass
+# --ota-clone once per clone. `supplements` are documents read alongside the main terms (a
+# DPA, an SLA): they are pinned with the record and its quotes are verified against all of them.
+collections:
+  genai: {repo: OpenTermsArchive/genai-versions}
+services:
+  Better Stack:                      {service: Better Stack}
+  Bitwarden:                         {service: Bitwarden}
+  Cloudflare:                        {service: Cloudflare}
+  Evernote:                          {service: Evernote}
+  GitHub:                            {service: GitHub}
+  GitLab:                            {service: GitLab}
+  Google Cloud Platform:             {service: Google Cloud Platform}
+  HackerOne:                         {service: HackerOne}
+  Hugging Face:                      {service: Hugging Face}
+  Hygraph:                           {service: Hygraph}
+  IPinfo:                            {service: IPinfo}
+  Linear:                            {service: Linear}
+  Miro:                              {service: Miro}
+  OVHcloud:                          {service: OVHcloud, supplements: {dpa: Data Processor Agreement.md}}
+  Overleaf:                          {service: Overleaf}
+  SurveyMonkey:                      {service: SurveyMonkey}
+  Tresorit:                          {service: Tresorit}
+  Vimeo:                             {service: Vimeo}
+  WeTransfer:                        {service: WeTransfer, supplements: {dpa: Data Processor Agreement.md}}
+  Zoom:                              {service: Zoom}
+  Automattic (WordPress.com):        {service: WordPress.com}
+  Brevo:                             {service: Sendinblue}   # tracked under its pre-2023 name
+  Sinch Email (Mailjet/Mailgun):     {service: Mailjet, supplements: {dpa: Data Processor Agreement.md}}
+  Superhuman (formerly Grammarly):   {service: Grammarly, doc: Commercial Terms.md}
+  WP Engine:                         {service: WPEngine}   # tracked without the space
+  sourcehut:                         {service: sourcehut}  # record harvested FROM the archive snapshot
+  # --- GenAI collection (v0.15.0 tranche: records harvested FROM the archive snapshot).
+  # The archive files documents under its own service names and document types: OpenAI's
+  # Services Agreement is 'ChatGPT/Commercial Terms', Mistral's Terms of Service (La
+  # Plateforme + Le Chat) is 'Le Chat/Terms of Service', Cognition's Windsurf terms are 'Codeium'.
+  OpenAI:                  {collection: genai, service: ChatGPT, doc: Commercial Terms.md, supplements: {dpa: Data Processor Agreement.md}}
+  Anthropic:               {collection: genai, service: Claude.ai, doc: Commercial Terms.md, supplements: {dpa: Data Processor Agreement.md}}
+  xAI:                     {collection: genai, service: Grok, doc: Commercial Terms.md}
+  Mistral AI:              {collection: genai, service: Le Chat, supplements: {dpa: Data Processor Agreement.md}}
+  Perplexity:              {collection: genai, service: Perplexity, doc: Developer Terms.md, supplements: {dpa: Data Processor Agreement.md}}
+  DeepSeek:                {collection: genai, service: DeepSeek, doc: Developer Terms.md}
+  Meta (Llama API):        {collection: genai, service: Llama API}
+  Fireworks AI:            {collection: genai, service: Fireworks AI}
+  Together AI:             {collection: genai, service: Together AI}
+  Replicate:               {collection: genai, service: Replicate}
+  OpenRouter:              {collection: genai, service: OpenRouter}
+  fal:                     {collection: genai, service: fal}
+  Berget AI:               {collection: genai, service: Berget AI, supplements: {sla: Service Level Agreement.md, dpa: Data Processor Agreement.md}}
+  Sana:                    {collection: genai, service: Sana, supplements: {sla: Service Level Agreement.md, dpa: Data Processor Agreement.md}}
+  Jasper:                  {collection: genai, service: Jasper, supplements: {dpa: Data Processor Agreement.md}}
+  Cursor (Anysphere):      {collection: genai, service: Cursor}
+  Cognition (Windsurf):    {collection: genai, service: Codeium}
+  Lovable:                 {collection: genai, service: Lovable}
+  Bolt.new (StackBlitz):   {collection: genai, service: Bolt.new}
+  Bardeen:                 {collection: genai, service: Bardeen}
+  Copy.ai:                 {collection: genai, service: Copy.AI}
+  Scribe:                  {collection: genai, service: Scribe}
+  Intric:                  {collection: genai, service: Intric}
+  Stability AI:            {collection: genai, service: Stability AI}

@@ -1,0 +1,551 @@
+# Standard-form agreements used as CALIBRATION REFERENCES for the vendor corpus.
+# Committee-drafted templates published under CC BY 4.0 (Common Paper; Bonterms), read at the
+# pinned commit. One document each: they are NEVER vendor records and never enter a numerator,
+# a denominator or a stratum. build_index_vendor.py attaches the in-scope positions to vendor
+# positions as `reference_forms`, and the query engine prints them under REFERENCE FORMS.
+# Statuses add `out-of-scope` (the form is not the kind of document that carries the clause);
+# `cover_page_variable: true` marks a mechanism whose value the parties set on the Cover Page.
+# Quotes are verbatim against the source with inline HTML tags stripped.
+forms:
+- form: Common Paper Cloud Service Agreement
+  publisher: Common Paper
+  scope: Cloud/SaaS subscription standard terms (Common Paper Cloud Service Agreement Standard Terms Version 3.0), used with
+    a Cover Page (Order Form and Key Terms).
+  license: CC BY 4.0
+  source: github.com/CommonPaper/CSA, CSA.md
+  commit: 3efceb01e3c8bfb7b302a5f34975aa2b084026a3
+  commit_date: '2026-09-30'
+  fields:
+    liability_cap:
+      status: present
+      quote: each party’s total cumulative liability for all claims arising out of or relating to this Agreement will not
+        be more than the General Cap Amount
+      cover_page_variable: true
+    cap_basis: other
+    auto_renewal:
+      status: present
+      quote: automatically renew for additional Subscription Periods unless one party gives notice of non-renewal to the other
+        party before the Non-Renewal Notice Date
+      cover_page_variable: true
+    customer_tfc:
+      status: absent
+    unilateral_amendment:
+      status: absent
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: Provider will indemnify, defend, and hold harmless Customer from and against all Provider Covered Claims made
+        by someone other than Customer
+      cover_page_variable: true
+    warranty_disclaimer:
+      status: present
+      quote: disclaim all other warranties and conditions, whether express or implied, including the implied warranties and
+        conditions of merchantability, fitness for a particular purpose, title, and non-infringement
+    dpa_available:
+      status: present
+      quote: If the parties have a DPA, each party will comply with its obligations in the DPA, the terms of the DPA will
+        control each party’s rights and obligations as to Personal Data
+      cover_page_variable: true
+    publicity_rights:
+      status: present
+      quote: Provider may identify Customer and use Customer’s name and logo in marketing to identify Customer as a user of
+        Provider’s products and services
+    customer_data_training:
+      value: not-addressed
+    output_ownership:
+      status: out-of-scope
+    output_ip_indemnity:
+      status: out-of-scope
+    liability_supercap:
+      status: unclear
+      cover_page_variable: true
+    sla_commitment:
+      status: absent
+    sla_credits_sole_remedy:
+      status: not-applicable
+    breach_notification:
+      status: unclear
+    suspension_right:
+      status: present
+      quote: Provider may temporarily suspend Customer’s access to the Product with or without notice
+    renewal_price_increase_cap:
+      status: absent
+    model_deprecation_notice:
+      status: out-of-scope
+    beta_carveout:
+      status: present
+      quote: the Beta Product is provided "AS IS" and Section 6.3 (Representations & Warranty From Provider) does not apply
+        to any Beta Products
+  notes: 'Version 3.0 (no date printed). Governing Law and Chosen Courts are Cover Page variables. liability_cap: General
+    Cap Amount is a Cover Page variable, so cap_basis is ''other''. liability_supercap: unclear - the standard terms contain
+    no distinct elevated cap; section 8.1 only says ''Except as provided in the Cover Page'', so any super-cap lives on the
+    Cover Page, which was not provided. vendor_ip_indemnity: the indemnity mechanism is present but Provider Covered Claims
+    are defined on the Cover Page and section 9.1(c) removes the obligation if none are defined; the standard terms do not
+    themselves say the claims are IP claims (sections 9.3 and 9.4 are written for infringement-type claims). customer_data_training:
+    not-addressed - the terms never mention training; section 1.5 limits use of Customer Content (''only as needed to provide
+    and maintain the Product and related offerings'') and section 1.4 lets Provider use Usage Data to improve its products.
+    Borderline against no-training. auto_renewal: Non-Renewal Notice Date is an Order Form variable, no day count in the standard
+    terms. customer_tfc: termination only for uncured/incurable breach, insolvency or 30-day force majeure. unilateral_amendment:
+    absent - section 12.2 requires changes to be in writing and signed or electronically accepted by each party. sla_commitment:
+    absent from these terms (support ''as described in the Order Form''); Common Paper publishes a separate SLA form. breach_notification:
+    these terms are silent; a DPA applies only ''if the parties have a DPA'' and is a separate document (the Common Paper
+    DPA form carries a 72-hour commitment). dpa_available: DPA is a Key Terms variable; section 3.1 also requires a data processing
+    agreement before GDPR Personal Data is submitted. AI-only fields out of scope: the form does not address AI; Common Paper
+    publishes a separate AI Addendum.'
+- form: Common Paper Data Processing Agreement
+  publisher: Common Paper
+  scope: 'DPA only: data processing standard terms that supplement a separate main Agreement, used with a Cover Page.'
+  license: CC BY 4.0
+  source: github.com/CommonPaper/DPA, DPA.md
+  commit: 9f1c40d3fb0bb900397a919d058a9c0870f6b0f0
+  commit_date: '2025-05-09'
+  fields:
+    liability_cap:
+      status: out-of-scope
+    auto_renewal:
+      status: out-of-scope
+    customer_tfc:
+      status: out-of-scope
+    unilateral_amendment:
+      status: out-of-scope
+    arbitration:
+      status: out-of-scope
+    class_action_waiver:
+      status: out-of-scope
+    vendor_ip_indemnity:
+      status: out-of-scope
+    warranty_disclaimer:
+      status: out-of-scope
+    dpa_available:
+      status: out-of-scope
+    publicity_rights:
+      status: out-of-scope
+    customer_data_training:
+      value: not-addressed
+    output_ownership:
+      status: out-of-scope
+    output_ip_indemnity:
+      status: out-of-scope
+    liability_supercap:
+      status: out-of-scope
+    sla_commitment:
+      status: out-of-scope
+    sla_credits_sole_remedy:
+      status: out-of-scope
+    breach_notification:
+      status: present
+      quote: notify Customer without undue delay when feasible, but no later than 72 hours after becoming aware of the Security
+        Incident
+    breach_notification_hours: 72
+    suspension_right:
+      status: out-of-scope
+    renewal_price_increase_cap:
+      status: out-of-scope
+    model_deprecation_notice:
+      status: out-of-scope
+    beta_carveout:
+      status: out-of-scope
+  notes: 'No version or date printed in the text. No governing law for the DPA itself; the EEA SCCs are governed by the ''Governing
+    Member State'' Cover Page variable. liability_cap: out-of-scope - section 8.1 creates no cap of its own and defers to
+    ''the waivers, exclusions, and limitations of liability stated in the Agreement''; section 8.3 leaves liability to individuals
+    and for violations of the EEA SCCs or UK Addendum unlimited by the DPA. unilateral_amendment: recorded out-of-scope (no
+    general amendment clause), but section 2.3 lets Provider change the Cover Page processing details (categories of data
+    subjects and personal data, nature, purpose, duration, frequency) by notifying Customer when it updates the Service -
+    borderline. customer_data_training: not-addressed - training is never mentioned; processing is limited to Customer''s
+    instructions (section 2.2: to provide and maintain the Service, as specified through use of the Service, as documented
+    in the Agreement). dpa_available: out-of-scope because this form is itself the DPA. breach_notification: ''Security Incident''
+    means a Personal Data Breach as defined in Article 4 of the GDPR. Term follows the main Agreement (section 10), so renewal
+    and termination fields are out of scope.'
+- form: Common Paper AI Addendum
+  publisher: Common Paper
+  scope: 'AI addendum to a cloud agreement (Common Paper AI Addendum Standard Terms Version 1.0): supplements the underlying
+    Agreement for the AI components of the Product.'
+  license: CC BY 4.0
+  source: github.com/CommonPaper/AI-Addendum, AI-Addendum.md
+  commit: 6d9b044df73a2477c177e5989fca7f8d27df9387
+  commit_date: '2025-08-07'
+  fields:
+    liability_cap:
+      status: out-of-scope
+    auto_renewal:
+      status: out-of-scope
+    customer_tfc:
+      status: out-of-scope
+    unilateral_amendment:
+      status: out-of-scope
+    arbitration:
+      status: out-of-scope
+    class_action_waiver:
+      status: out-of-scope
+    vendor_ip_indemnity:
+      status: out-of-scope
+    warranty_disclaimer:
+      status: present
+      quote: Provider does not provide any representation or warranty that Output (a) does not and will not incorporate or
+        reflect the data, information, prompts, or materials of others
+    dpa_available:
+      status: out-of-scope
+    publicity_rights:
+      status: out-of-scope
+    customer_data_training:
+      value: no-training
+      quote: Unless the Cover Page identifies Training Data and Training Purposes, Provider may not use Customer's Inputs
+        or Outputs to Train any Model
+      cover_page_variable: true
+    output_ownership:
+      status: present
+      quote: As between the parties, Customer (a) retains all right, title, and interest in and to all Input, and (b) owns
+        all Output
+    output_ip_indemnity:
+      status: absent
+    liability_supercap:
+      status: out-of-scope
+    sla_commitment:
+      status: out-of-scope
+    sla_credits_sole_remedy:
+      status: out-of-scope
+    breach_notification:
+      status: out-of-scope
+    suspension_right:
+      status: out-of-scope
+    renewal_price_increase_cap:
+      status: out-of-scope
+    model_deprecation_notice:
+      status: absent
+    beta_carveout:
+      status: out-of-scope
+  notes: 'Version 1.0 (no date printed). Governing law, liability, indemnity, term, suspension and the other core fields are
+    left to the underlying Agreement (section 1.1: the AI Services are ''subject to the Agreement as supplemented by this
+    AI Addendum''). customer_data_training: default with nothing elected is no-training; the Cover Page can permit Training
+    by identifying Training Data and Training Purposes (subject to Training Restrictions). Separately, section 1.4 lets Provider
+    use Input and Output to ''provide, maintain, develop, and improve the AI System'' provided that use is not Training (subject
+    to Cover Page Improvement Restrictions). output_ownership: section 2.1 also assigns to Customer any Provider rights in
+    Output. output_ip_indemnity: absent - the addendum contains no indemnity language at all and section 3.2 disclaims any
+    warranty that Output will not infringe; any indemnity sits in the underlying Agreement. warranty_disclaimer: borderline
+    - present only as an AI-specific disclaimer (accuracy of Output, similarity and non-infringement of Output); it is not
+    a general AS-IS or implied-warranty disclaimer. model_deprecation_notice: absent - nothing on retiring or changing Models.'
+- form: Common Paper Service Level Agreement
+  publisher: Common Paper
+  scope: 'SLA only (Common Paper Service Level Agreement Standard Terms Version 2.0): uptime and support response targets
+    and service credits, incorporated into an Order Form.'
+  license: CC BY 4.0
+  source: github.com/CommonPaper/SLA, sla.md
+  commit: 5b0e6336f058a66c4976d70ecabf1f5fb9ef3af4
+  commit_date: '2025-05-20'
+  fields:
+    liability_cap:
+      status: out-of-scope
+    auto_renewal:
+      status: out-of-scope
+    customer_tfc:
+      status: out-of-scope
+    unilateral_amendment:
+      status: out-of-scope
+    arbitration:
+      status: out-of-scope
+    class_action_waiver:
+      status: out-of-scope
+    vendor_ip_indemnity:
+      status: out-of-scope
+    warranty_disclaimer:
+      status: out-of-scope
+    dpa_available:
+      status: out-of-scope
+    publicity_rights:
+      status: out-of-scope
+    customer_data_training:
+      status: out-of-scope
+    output_ownership:
+      status: out-of-scope
+    output_ip_indemnity:
+      status: out-of-scope
+    liability_supercap:
+      status: out-of-scope
+    sla_commitment:
+      status: present
+      quote: Provider will use commercially reasonable efforts to make the Cloud Service available for at least the Target
+        Uptime as calculated each calendar month
+      cover_page_variable: true
+    sla_credits_sole_remedy:
+      status: present
+      quote: This SLA describes Customer’s exclusive remedy and Provider’s entire liability for any failure of the Cloud Service
+        to meet the Target Uptime
+    breach_notification:
+      status: out-of-scope
+    suspension_right:
+      status: out-of-scope
+    renewal_price_increase_cap:
+      status: out-of-scope
+    model_deprecation_notice:
+      status: out-of-scope
+    beta_carveout:
+      status: out-of-scope
+  notes: 'Version 2.0 (no date printed). sla_commitment: Target Uptime is an Order Form variable and applies only ''If there
+    is a Target Uptime''; the obligation is framed as commercially reasonable efforts but is quantified and backed by Uptime
+    Credits - borderline. A Target Response Time for support works the same way. sla_credits_sole_remedy: the exclusive remedy
+    is ''This SLA'', i.e. service credits plus the section 3.4 right to terminate with a prorated refund when Target Uptime
+    is missed in two of any three consecutive months; credits are not the only remedy inside the SLA. Service Credits are
+    capped at 8% of Cloud Service Fees per Subscription Period, apply only to future fees and must be requested within 7 days
+    of month end; that is a credit ceiling, not an aggregate liability cap, so liability_cap is out-of-scope. customer_tfc:
+    out-of-scope - the section 3.4 termination right is for chronic SLA failure, not convenience.'
+- form: Common Paper Software License Agreement
+  publisher: Common Paper
+  scope: Customer-installed (on-premises) software licence standard terms with support and maintenance (Common Paper Software
+    License Standard Terms Version 1.1), used with a Cover Page.
+  license: CC BY 4.0
+  source: github.com/CommonPaper/Software-License-Agreement, Software-License-Agreement.md
+  commit: 8ea7de38148a8a0c235b7aaf31487028c2e519ca
+  commit_date: '2025-05-20'
+  fields:
+    liability_cap:
+      status: present
+      quote: each party’s total cumulative liability for all claims arising out of or relating to this Agreement will not
+        be more than the General Cap Amount
+      cover_page_variable: true
+    cap_basis: other
+    auto_renewal:
+      status: present
+      quote: automatically renew for additional Subscription Periods unless one party gives notice of non-renewal to the other
+        party before the Non-Renewal Notice Date
+      cover_page_variable: true
+    customer_tfc:
+      status: absent
+    unilateral_amendment:
+      status: absent
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: Provider will indemnify, defend, and hold harmless Customer from and against all Provider Covered Claims made
+        by someone other than Customer
+      cover_page_variable: true
+    warranty_disclaimer:
+      status: present
+      quote: disclaim all other warranties and conditions, whether express or implied, including the implied warranties and
+        conditions of merchantability, fitness for a particular purpose, title, and non-infringement
+    dpa_available:
+      status: out-of-scope
+    publicity_rights:
+      status: present
+      quote: Provider may identify Customer and use Customer's name and logo in marketing to identify Customer as a user of
+        Provider's products and services
+    customer_data_training:
+      value: not-addressed
+    output_ownership:
+      status: out-of-scope
+    output_ip_indemnity:
+      status: out-of-scope
+    liability_supercap:
+      status: present
+      quote: If there are Increased Claims, each party’s total cumulative liability for all Increased Claims arising out of
+        or relating to this Agreement will not be more than the Increased Cap Amount
+      cover_page_variable: true
+    sla_commitment:
+      status: out-of-scope
+    sla_credits_sole_remedy:
+      status: out-of-scope
+    breach_notification:
+      status: out-of-scope
+    suspension_right:
+      status: present
+      quote: Provider may temporarily suspend Customer's access to the Product or Services with or without notice
+    renewal_price_increase_cap:
+      status: absent
+    model_deprecation_notice:
+      status: out-of-scope
+    beta_carveout:
+      status: present
+      quote: the Beta Product is provided "AS IS" and Section 5.2 (Provider Warranty) does not apply to any Beta Products
+  notes: 'Version 1.1 (no date printed). Governing Law and Chosen Courts are Cover Page variables. Section 11.1: a Variable
+    the Cover Page leaves undefined defaults to ''none'' or ''not applicable'' and its clause does not apply - so the cap,
+    super-cap and indemnity mechanisms only bite when filled in. liability_cap / liability_supercap: General Cap Amount, Increased
+    Claims and Increased Cap Amount are Cover Page variables; Unlimited Claims (also a variable) sit outside both caps. vendor_ip_indemnity:
+    Provider Covered Claims are defined on the Cover Page; the standard terms do not themselves say they are IP claims (sections
+    8.4 and 8.5 are written for infringement-type claims). customer_data_training: not-addressed as to customer content (the
+    form has no Customer Content concept). Section 1.4 (Machine Learning) lets Usage Data be used to develop, train or enhance
+    AI/ML models, but only once aggregated and with commercially reasonable efforts to de-identify; under the rubric aggregated
+    or de-identified usage data alone is not training. Borderline against permitted. publicity_rights: logo use allowed, but
+    section 10.8 bars other public announcements referencing Customer without approval. dpa_available, breach_notification,
+    sla_commitment: out-of-scope - the software runs on Customer''s own systems; the form has no DPA hook, no hosted service
+    and no service levels. customer_tfc: termination only for breach, insolvency or 30-day force majeure. unilateral_amendment:
+    absent - section 10.2 requires changes signed or electronically accepted by each party. suspension_right: applies to access
+    to the Product or the support Services.'
+- form: Common Paper Professional Services Agreement
+  publisher: Common Paper
+  scope: 'Professional services standard terms (Common Paper Professional Services Agreement): services and deliverables under
+    SOWs, used with a Cover Page (Key Terms and SOW).'
+  license: CC BY 4.0
+  source: github.com/CommonPaper/PSA, psa.md
+  commit: 3fb650a72d229f6d6e6d64abebae5e83c6699535
+  commit_date: '2025-05-23'
+  fields:
+    liability_cap:
+      status: present
+      quote: Each party’s total cumulative liability for all other claims arising out of or relating to this Agreement will
+        not be more than the General Cap Amount
+      cover_page_variable: true
+    cap_basis: other
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: absent
+    unilateral_amendment:
+      status: absent
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: Provider will indemnify, defend, and hold harmless Customer from and against all Provider Covered Claims made
+        by someone other than Customer or its Affiliates
+      cover_page_variable: true
+    warranty_disclaimer:
+      status: present
+      quote: disclaim all other warranties, whether express or implied, including the implied warranties of merchantability,
+        fitness for a particular purpose, title, and non-infringement
+    dpa_available:
+      status: present
+      quote: If the parties have a DPA, each party will comply with its obligations in the DPA, the terms of the DPA will
+        control each party’s rights and obligations as to Personal Data
+      cover_page_variable: true
+    publicity_rights:
+      status: absent
+    customer_data_training:
+      value: not-addressed
+    output_ownership:
+      status: out-of-scope
+    output_ip_indemnity:
+      status: out-of-scope
+    liability_supercap:
+      status: present
+      quote: If there are Increased Claims, each party’s total cumulative liability for the Increased Claims arising out of
+        or relating to this Agreement will not be more than the Increased Cap Amount
+      cover_page_variable: true
+    sla_commitment:
+      status: out-of-scope
+    sla_credits_sole_remedy:
+      status: out-of-scope
+    breach_notification:
+      status: unclear
+    suspension_right:
+      status: absent
+    renewal_price_increase_cap:
+      status: out-of-scope
+    model_deprecation_notice:
+      status: out-of-scope
+    beta_carveout:
+      status: out-of-scope
+  notes: 'No version or date printed in the text. Governing Law and Chosen Courts are Cover Page variables. liability_cap
+    / liability_supercap: General Cap Amount, Increased Claims, Increased Cap Amount and Unlimited Claims are Cover Page variables.
+    auto_renewal: absent - the Agreement runs until 12 months after the latest SOW Term end date; nothing renews. customer_tfc:
+    absent, borderline - either party may terminate the Agreement ''for any or no reason if there are no active SOWs'', but
+    there is no convenience termination of a running SOW in the standard terms (section 5.3(a) refers to termination ''pursuant
+    to ... the Key Terms'', so a Cover Page may add one). vendor_ip_indemnity: Provider Covered Claims are defined on the
+    Cover Page; separately section 6.3(b) warrants that Deliverables will not infringe copyright, trademark, trade secret
+    or right of publicity. publicity_rights: absent - section 12.7 ''No Publicity'' requires prior written approval to announce
+    the Agreement. customer_data_training: not-addressed - training never mentioned; section 2.2 limits use of Customer Materials
+    (''only as needed to provide the Services'') and section 2.5 lets Provider use Usage Data to improve its products. breach_notification:
+    these terms are silent; a DPA and a Security Policy apply only if the Cover Page names them, and neither is part of this
+    form. suspension_right: absent - no suspension clause. SLA, renewal pricing and beta fields are out of scope for a services
+    form.'
+- form: Bonterms Cloud Terms
+  publisher: Bonterms
+  scope: Cloud/SaaS subscription standard terms (with ancillary support and professional services), used with a Cover Page
+    that sets Key Terms, Attachments and Additional Terms.
+  license: CC BY 4.0
+  source: github.com/Bonterms/Cloud-Terms, Cloud-Terms.md
+  commit: df13f512c3bd923cc09cc2dae918812f876ea6e9
+  commit_date: '2025-02-13'
+  fields:
+    liability_cap:
+      status: present
+      quote: Each party’s entire liability arising out of or related to this Agreement will not exceed the General Cap. ...
+        “General Cap” means amounts paid or payable by Customer to Provider under this Agreement in the 12 months immediately
+        preceding the first incident giving rise to liability
+    cap_basis: fees-lookback
+    cap_lookback_months: 12
+    auto_renewal:
+      status: present
+      quote: Each Subscription Term will renew for successive periods unless (a) the parties agree on a different renewal
+        Order or (b) either party notifies the other of non-renewal at least 30 days prior to the end of the current Subscription
+        Term
+    renewal_notice_days: 30
+    customer_tfc:
+      status: absent
+    unilateral_amendment:
+      status: absent
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: “Provider-Covered Claim” means a third-party claim that the Cloud Service, when used by Customer as authorized
+        in this Agreement, infringes or misappropriates a third party’s intellectual property rights
+    warranty_disclaimer:
+      status: present
+      quote: each party disclaims all warranties, whether express, implied, statutory or otherwise, including warranties of
+        merchantability, fitness for a particular purpose, title and noninfringement
+    dpa_available:
+      status: present
+      quote: The parties will adhere to the Data Protection Addendum (DPA), if any, identified on the Cover Page
+      cover_page_variable: true
+    publicity_rights:
+      status: absent
+    customer_data_training:
+      value: not-addressed
+    output_ownership:
+      status: out-of-scope
+    output_ip_indemnity:
+      status: out-of-scope
+    liability_supercap:
+      status: present
+      quote: For all Enhanced Claims, each party’s entire liability will not exceed the Enhanced Cap. ... “Enhanced Cap” means
+        three times (3x) the General Cap
+    sla_commitment:
+      status: present
+      quote: If no SLA is identified, Provider will use commercially reasonable efforts to make the Cloud Service available
+        for Customer’s use 99.9% of the time in each month
+      cover_page_variable: true
+    sla_credits_sole_remedy:
+      status: absent
+    breach_notification:
+      status: unclear
+    suspension_right:
+      status: present
+      quote: Provider is not required to give prior notice in exigent circumstances or for a suspension made to avoid material
+        harm or violation of Law
+    renewal_price_increase_cap:
+      status: absent
+    model_deprecation_notice:
+      status: out-of-scope
+    beta_carveout:
+      status: present
+      quote: Provider offers no warranty, indemnity, SLA or Support for Trials and Betas and its liability for Trials and
+        Betas will not exceed US$1,000
+  notes: 'Version 1.0; no effective date printed (footer reads ''© 2022 Bonterms''). Governing Law and Courts are Cover Page
+    Key Terms. Unlike the Common Paper forms, the standard terms state default values: the liability and indemnity definitions
+    ''apply unless modified on the Cover Page'', so the positions recorded here are defaults, not fill-in variables. liability_cap:
+    default General Cap is fees paid or payable in the prior 12 months. liability_supercap: default Enhanced Cap is 3x the
+    General Cap for Enhanced Claims (Provider''s breach of Section 5.2 Security or either party''s breach of Section 5.3 DPA);
+    Uncapped Claims include indemnification obligations, IP infringement and confidentiality breaches other than those related
+    to Customer Data. auto_renewal: default initial term 12 months; the renewal period length is not stated (''successive
+    periods''). customer_tfc: absent, borderline - either party may terminate ''for any or no reason'' only when no Subscription
+    Term is in effect. unilateral_amendment: absent, borderline - section 22.6 requires signed amendments, but section 22.7
+    lets Provider, with notice, modify the Support Policy, SLA or Security Measures provided the change is not retroactive
+    and does not materially decrease its overall obligations during a Subscription Term. publicity_rights: absent - section
+    20 requires the other party''s prior approval to announce the Agreement. customer_data_training: not-addressed - training
+    never mentioned; section 5.1 limits Provider to using Customer Data ''solely to provide and maintain the Cloud Service,
+    Support and Professional Services'', and section 5.4 allows Usage Data (defined to exclude Customer Data) to be used to
+    improve the Cloud Service. Borderline against no-training. sla_commitment: the Cover Page may identify an SLA; the fallback
+    is a 99.9% monthly availability target on commercially reasonable efforts - quantified, so recorded present. sla_credits_sole_remedy:
+    absent in the standard terms (the fallback has no credits and no exclusive-remedy wording); a Cover Page SLA could differ.
+    breach_notification: these terms are silent; the DPA and Security Measures are optional Cover Page attachments not included
+    in this form. suspension_right: prior notice ''where practicable''; none required in exigent circumstances. beta_carveout:
+    covers free trials as well as betas, with liability limited to US$1,000.'

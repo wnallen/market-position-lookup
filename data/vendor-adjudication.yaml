@@ -1,0 +1,363 @@
+what: every compared call on which the two readings of a sampled vendor differ, answered again against the text
+  by two adjudicators working apart
+rules: scripts/vendor_second_reading.py (docstring), fixed 2026-12-04
+adjudicators:
+  a: claude-fable-5-2
+  b: claude-sonnet (Agent model "sonnet")
+  c: claude-opus (Agent model "opus")
+calls:
+- vendor: Confluent
+  field: segment
+  a:
+    answer: self-serve
+    quote: by clicking an appropriate button to create a Cloud Service account, or by accessing or using the Cloud
+      Service, you are agreeing to and accepting the terms of this Agreement
+    reason: Click-through terms for a business cloud service activated online with fees per the web interface, billed
+      monthly in arrears; a signed agreement, if any, displaces these terms.
+  b:
+    answer: self-serve
+    quote: by clicking an appropriate button to create a Cloud Service account, or by accessing or using the
+    reason: Click-through terms for an online cloud service, with website orders deemed accepted on provisioning;
+      orders and resellers are an alternative route.
+- vendor: Confluent
+  field: unilateral_amendment
+  a:
+    answer: absent
+    reason: Main agreement s.12.6 requires any amendment to be in writing signed by both parties; SLA updates bind
+      only later Orders and the DPA right is confined to legal-compliance changes.
+  b:
+    answer: present
+    quote: jurisdiction over Confluent, Confluent may modify, amend, or supplement the terms of this DPA.
+    reason: The DPA lets Confluent modify its terms with notice posted on its website or portal, though the main
+      agreement otherwise requires signed amendments.
+  c:
+    answer: present
+    quote: Confluent may modify, amend, or supplement the terms of this DPA. Confluent will endeavour to provide
+      prior written notice of any such changes to Customer by posting a notice on Confluent’s website
+    reason: MSA 12.6 requires signed amendments, but the incorporated DPA (which prevails on conflict) lets Confluent
+      modify its terms by website/portal notice, albeit limited to legal-compliance changes; SLA also updatable
+      for future Orders.
+- vendor: Datadog
+  field: data_deletion_days
+  a:
+    answer: 120
+    quote: Commencing 30 days after the effective date of termination of the Agreement, Datadog will initiate a
+      process on Customer’s written request that deletes Customer Personal Data retained in production within 90
+      days and in backups within 180 days.
+    reason: The 90-day production (live-data) window starts only 30 days after termination, so deletion is to be
+      complete 120 days after termination; the 180-day backup period is not the one recorded.
+  b:
+    answer: 120
+    quote: Commencing 30 days after the effective date of termination of the Agreement, Datadog will initiate a
+      process on Customer’s written request that deletes Customer Personal Data retained in production within 90
+      days
+    reason: The process starts 30 days after termination and deletes production data within 90 days of that, so
+      completion is due 120 days after termination; backups (180 days) are the longer period and are not used.
+- vendor: Fastly
+  field: suspension_right
+  a:
+    answer: absent
+    reason: Paid Accounts can be suspended only after a Service Notice period or 10 days' overdue notice; at-will
+      suspension applies to Free Accounts only, and the tiered-terms convention records the paid position.
+  b:
+    answer: absent
+    reason: For paid accounts, suspension follows a Service Notice and failure to comply, or 10 days' notice for
+      non-payment; only free accounts can be suspended at any time, so the paid position is absent.
+- vendor: Intric
+  field: beta_carveout
+  a:
+    answer: present
+    quote: 'Exceptions to the SLA Areas where this SLA does not apply are: a) Use of Beta features'
+    reason: The SLA supplement expressly excludes use of Beta features from its coverage.
+  b:
+    answer: present
+    quote: 'Areas where this SLA does not apply are: a) Use of Beta features'
+    reason: The SLA expressly excludes use of Beta features from its scope.
+- vendor: Intric
+  field: customer_data_training
+  a:
+    answer: opt-in
+    quote: Intric shall not use Customer Data for the purpose of training, fine-tuning, or improving AI models,
+      nor permit any sub-processor to do so, unless explicitly agreed otherwise in writing by the Customer.
+    reason: Training is barred unless the Customer explicitly agrees in writing, which matches the rule's 'only
+      with the customer's opt-in or consent' rather than an unqualified commitment.
+  b:
+    answer: no-training
+    quote: Intric shall not use Customer Data for the purpose of training, fine-tuning, or improving AI models,
+      nor permit any sub-processor to do so, unless explicitly
+    reason: Intric commits not to train on Customer Data; the written-agreement exception is a carve-out, not a
+      default consent mechanism.
+  c:
+    answer: opt-in
+    quote: Intric shall not use Customer Data for the purpose of training, fine-tuning, or improving AI models,
+      nor permit any sub-processor to do so, unless explicitly agreed otherwise in writing by the Customer.
+    reason: Training is barred by default but expressly allowed where the Customer explicitly agrees in writing,
+      which is the rule's opt-in category (only with customer consent) rather than an unconditional no-training
+      commitment.
+- vendor: LaunchDarkly
+  field: unilateral_amendment
+  a:
+    answer: present
+    quote: LaunchDarkly reserves the right to modify this policy at LaunchDarkly’s sole discretion, upon reasonable
+      prior notice.
+    reason: Main terms need a signed amendment, but the SLA Terms are modifiable at sole discretion on notice and
+      the Product-Specific Terms, which form part of and override the Agreement, may be updated from time to time.
+  b:
+    answer: present
+    quote: LaunchDarkly reserves the right to modify this policy at LaunchDarkly’s sole discretion, upon reasonable
+      prior notice.
+    reason: Incorporated SLA and support policies, and product-specific terms, may be modified by LaunchDarkly on
+      notice, despite the main terms requiring signed amendments.
+- vendor: OpenRouter
+  field: segment
+  a:
+    answer: prosumer
+    quote: 'The Service allows creation of two account types: organizational accounts and individual accounts.'
+    reason: One click-through document covers individuals (age 13+, minors with parental permission, consumer arbitration
+      rules) and organizations alike.
+  b:
+    answer: prosumer
+    quote: 'The Service allows creation of two account types: organizational accounts and individual accounts.'
+    reason: One click-through set of terms covers individuals aged 13+ (with consumer arbitration rules) and organizations
+      alike.
+- vendor: Overleaf
+  field: cap_basis
+  a:
+    answer: greater-of
+    quote: AN AMOUNT IN AGGREGATE THAT IS MORE THAN THE GREATER OF £0.01 OR THE AMOUNTS PAID BY YOU TO OVERLEAF
+      FOR THE PAST THREE MONTHS OF THE SERVICES IN QUESTION
+    reason: Cap is framed as the greater of a fixed sum and three months' fees; the lookback convention expressly
+      contemplates a greater-of cap with a windowed fee limb.
+  b:
+    answer: greater-of
+    quote: AN AMOUNT IN AGGREGATE THAT IS MORE THAN THE GREATER OF £0.01 OR THE AMOUNTS PAID BY YOU TO OVERLEAF
+      FOR THE PAST THREE MONTHS
+    reason: The cap is the greater of £0.01 or fees paid in the past three months.
+- vendor: Overleaf
+  field: renewal_notice_days
+  a:
+    answer: 30
+    quote: All licenses will auto-renew for additional 12 month periods (each a “Renewal Period”) on an annual basis
+      unless canceled by you in your accounts settings or in writing not less than thirty (30) days in advance of
+      the date of renewal
+    reason: The only stated auto-renewal notice is 30 days for organizational bulk licences; the one-working-day
+      rule governs individual cancellations, and the tiered convention records the paid business position.
+  b:
+    answer: 30
+    quote: unless canceled by you in your accounts settings or in writing not less than thirty (30) days in advance
+      of the date of renewal
+    reason: The only stated number of days' notice to prevent auto-renewal is 30; the one working day figure is
+      a cancel-before-period-end rule, not a stated renewal notice.
+- vendor: Replicate
+  field: segment
+  a:
+    answer: prosumer
+    quote: shall either mean you, the end user in your personal capacity who is utilizing the Services (as defined),
+      or in case you are acting as a duly authorized Representative (as defined) of an entity, the reference shall
+      mean such entity
+    reason: One set of click-through terms expressly covers end users in a personal capacity (including minors via
+      a parent) and entities alike.
+  b:
+    answer: prosumer
+    quote: the end user in your personal capacity who is utilizing the Services (as defined), or in case you are
+      acting as a duly authorized Representative (as defined) of an entity
+    reason: One click-through set of terms expressly covers individuals in a personal capacity and entities alike.
+- vendor: Runway
+  field: audit_reports
+  a:
+    answer: absent
+    quote: which Vendor may make available to Customer as Vendor’s
+    reason: Vendor only 'may' make its certifications and audits available, which is no commitment; the sole 'will
+      provide' in Annex II covers summaries of penetration and vulnerability tests, not audit reports or certifications.
+  b:
+    answer: absent
+    reason: Section 9 says only that Vendor 'may' make certifications and audits available, which is discretionary,
+      not a commitment; the only 'will provide' is for pen-test summary details, which is not an audit report or
+      certification.
+- vendor: Smartsheet
+  field: vendor_termination_for_convenience
+  b:
+    answer: absent
+    quote: 'Either party may terminate this Agreement in its entirety: (a) on thirty (30) days’ prior written notice
+      to the other party if at the time of such notice there are no Orders in effect;'
+    reason: The only no-cause exit applies when no Orders are in effect, so it cannot end any live service. Other
+      rights are for uncured breach, or discontinuing Free Services (excluded by the rule).
+  c:
+    answer: absent
+    quote: 'Either party may terminate this Agreement in its entirety: (a) on thirty (30) days’ prior written notice
+      to the other party if at the time of such notice there are no Orders in effect'
+    reason: The only no-cause notice right (s.10.2(a)) applies only when no Orders are in effect, so it never ends
+      a paying customer's service; other vendor exits are limited to Free Services or stated causes (breach, IP
+      claims).
+- vendor: Vercel
+  field: sla_plan_scope
+  a:
+    answer: plan-gated
+    quote: Enterprise Service Level Agreement Copy for LLM View Markdown Last Updated July 18, 2024 1. Services
+      Availability
+    reason: The only SLA in the file is the Enterprise Service Level Agreement, named for the Enterprise plan, which
+      the file's DPA shows is distinct from the paid Pro plan; nothing extends it to all paid plans.
+  b:
+    answer: plan-gated
+    quote: executed between Vercel and Customer for Vercel's provision of Services on an Enterprise plan (the "Agreement")
+    reason: The only SLA is titled Enterprise Service Level Agreement and the related terms tie it to Services on
+      an Enterprise plan, while Pro and other plans exist, so only a named plan is covered.
+- vendor: Vimeo
+  field: publicity_rights
+  a:
+    answer: present
+    quote: Vimeo shall have the right to identify public profiles in its marketing and investor materials.
+    reason: Section 6.3 lets Vimeo display the customer's name, trademarks and logos and identify public profiles
+      in marketing materials without any separate consent.
+  b:
+    answer: present
+    quote: Vimeo shall have the right to identify public profiles in its marketing and investor materials.
+    reason: Vimeo may identify customers' public profiles in marketing and investor materials without separate consent.
+- vendor: Weights & Biases
+  field: customer_data_training
+  a:
+    answer: not-addressed
+    reason: The licence covers providing and improving W&B Assets and AI Features but never speaks of training,
+      models or machine learning, so the scoring convention makes it not-addressed.
+  b:
+    answer: permitted
+    quote: Customer grants W&B the right to use Customer Data to (i) provide and support the W&B Assets (including
+      the AI Features), (ii) develop new product offerings, and (iii) improve the W&B Assets (including the AI Features)
+    reason: The AI Terms license Input and Output (Customer Data) to improve AI Features with no opt-out stated,
+      only 'subject to any Customer configured settings, if applicable'.
+  c:
+    answer: not-addressed
+    reason: MSA 4(a) and AI Terms only license Customer Data to provide, improve and develop the W&B Assets/AI Features;
+      no text mentions training, models or machine learning for customer data, so the convention gives not-addressed.
+- vendor: Weights & Biases
+  field: customer_tfc
+  a:
+    answer: absent
+    reason: Fees are non-cancellable and only W&B has a general convenience termination right; the customer's any-time
+      termination applies solely where the EU Data Act applies, a statutory carve-out rather than a general right.
+  b:
+    answer: present
+    quote: Where the EU Data Act (Regulation (EU) 2023/2854) applies, Customer may exercise its right to terminate
+      this Agreement at any time by providing W&B two months prior written notice
+    reason: Customer may terminate at any time on two months' notice where the EU Data Act applies, a conditional
+      but real convenience right, though fees stay payable.
+  c:
+    answer: present
+    quote: Where the EU Data Act (Regulation (EU) 2023/2854) applies, Customer may exercise its right to terminate
+      this Agreement at any time by providing W&B two months prior written notice
+    reason: MSA 6(c) gives the customer an at-any-time termination right on two months' notice (no refund; fees
+      remain owed), though only where the EU Data Act applies; otherwise only W&B has convenience termination.
+- vendor: WeTransfer
+  field: data_deletion_days
+  a:
+    answer: 1080
+    quote: Three years after the last use of the Service or the expiration of the subscription, as defined in the
+    reason: Three years is 36 months, and the rubric converts a period in months at 30 days each, giving 1080 rather
+      than a 365-day-year 1095.
+  b:
+    answer: 1095
+    quote: Three years after the last use of the Service or the expiration of the subscription, as defined in the
+      Agreement, whichever occurs later, the Provider shall delete the Personal Data
+    reason: Clause 10.1 sets deletion three years after last use or expiry; the rubric's x30 rule covers months
+      only, so three years is 3 x 365 = 1095. The 48-hour Annex figure concerns transfer expiry, not termination.
+- vendor: xAI
+  field: segment
+  a:
+    answer: self-serve
+    quote: This Agreement and is effective as of the date Customer makes the applicable purchase memorialized by
+      an xAI online purchase confirmation
+    reason: Despite its title, the document is click-through terms for a business API product purchased online and
+      confirmed by an online purchase confirmation, not an order form or signed agreement.
+  b:
+    answer: enterprise
+    quote: these terms are for enterprise (business) users of the xAI API and related xAI Services who are at least
+      18 years old.
+    reason: Titled and written for business customers purchasing under applicable purchase terms, with affiliates,
+      invoices and purchase orders; consumers use separate terms.
+corrections:
+- vendor: Datadog
+  field: data_deletion_days
+  first_reading_was: 90
+  corrected_to: 120
+  applied: '2026-12-05'
+- vendor: Fastly
+  field: suspension_right
+  first_reading_was: present
+  corrected_to: absent
+  applied: '2026-12-04'
+- vendor: Intric
+  field: beta_carveout
+  first_reading_was: absent
+  corrected_to: present
+  applied: '2026-12-04'
+- vendor: LaunchDarkly
+  field: unilateral_amendment
+  first_reading_was: absent
+  corrected_to: present
+  applied: '2026-12-04'
+- vendor: OpenRouter
+  field: segment
+  first_reading_was: self-serve
+  corrected_to: prosumer
+  applied: '2026-12-04'
+- vendor: Overleaf
+  field: cap_basis
+  first_reading_was: fees-lookback
+  corrected_to: greater-of
+  applied: '2026-12-04'
+- vendor: Overleaf
+  field: renewal_notice_days
+  first_reading_was: 1
+  corrected_to: 30
+  applied: '2026-12-04'
+- vendor: Replicate
+  field: segment
+  first_reading_was: self-serve
+  corrected_to: prosumer
+  applied: '2026-12-04'
+- vendor: Runway
+  field: audit_reports
+  first_reading_was: present
+  corrected_to: absent
+  applied: '2026-12-05'
+- vendor: Vercel
+  field: sla_plan_scope
+  first_reading_was: all-paid
+  corrected_to: plan-gated
+  applied: '2026-12-05'
+- vendor: Vimeo
+  field: publicity_rights
+  first_reading_was: absent
+  corrected_to: present
+  applied: '2026-12-04'
+settled_by_third_reading:
+- vendor: Confluent
+  field: unilateral_amendment
+  first_reading_was: absent
+  corrected_to: present
+  basis: 'third reading: two of three adjudicators'
+  applied: '2026-12-05'
+- vendor: Intric
+  field: customer_data_training
+  first_reading_was: no-training
+  corrected_to: opt-in
+  basis: 'third reading: two of three adjudicators'
+  applied: '2026-12-05'
+- vendor: Smartsheet
+  field: vendor_termination_for_convenience
+  first_reading_was: present
+  corrected_to: absent
+  basis: 'third reading: two of three adjudicators'
+  applied: '2026-12-06'
+- vendor: Weights & Biases
+  field: customer_data_training
+  first_reading_was: permitted
+  corrected_to: not-addressed
+  basis: 'third reading: two of three adjudicators'
+  applied: '2026-12-05'
+- vendor: Weights & Biases
+  field: customer_tfc
+  first_reading_was: absent
+  corrected_to: present
+  basis: 'third reading: two of three adjudicators'
+  applied: '2026-12-05'

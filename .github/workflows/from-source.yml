@@ -1,0 +1,49 @@
+name: from-source
+
+# The shipped index, rebuilt from the published corpora and compared with what is committed.
+# The ordinary tests rebuild what follows from files in this repository; the four
+# expert-annotated corpora follow from raw corpora that are not, so they are fetched here, each
+# held to a pinned commit and SHA-256 (data/raw-corpora.yaml), and rebuilt.
+on:
+  schedule:
+    - cron: "17 5 * * 1"        # weekly: an upstream corpus that moved is noticed within days
+  workflow_dispatch:
+  push:
+    paths:
+      - "data/market-index.yaml"
+      - "data/raw-corpora.yaml"
+      - "scripts/build_index_*.py"
+      - "scripts/merge_indexes.py"
+      - "scripts/rebuild_check.py"
+      - "scripts/fetch_raw_corpora.py"
+      - ".github/workflows/from-source.yml"
+  pull_request:
+    paths:
+      - "data/market-index.yaml"
+      - "data/raw-corpora.yaml"
+      - "scripts/build_index_*.py"
+      - "scripts/merge_indexes.py"
+      - "scripts/rebuild_check.py"
+      - "scripts/fetch_raw_corpora.py"
+
+permissions:
+  contents: read
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      # what is upstream now, pinned or not (informational; the next step is the gate)
+      - run: python scripts/fetch_raw_corpora.py --dir "$RUNNER_TEMP/report" --report
+        continue-on-error: true
+      - run: python scripts/fetch_raw_corpora.py --dir "$RUNNER_TEMP/raw" --github-env
+      # every corpus and audit file, rebuilt in a scratch copy; an expert corpus that was not rebuilt fails
+      - run: python scripts/rebuild_check.py --require-source
+      # the per-corpus from-source test, which is skipped everywhere the raw files are absent
+      - run: python -m unittest -v tests.test_data.FromSource

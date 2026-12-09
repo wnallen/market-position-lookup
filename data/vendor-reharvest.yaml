@@ -1,0 +1,3694 @@
+what: vendor records re-read in full from the documents their vendors publish now (2026-12-06), each by two readers
+  apart; every difference adjudicated twice against the text
+rules: scripts/vendor_reharvest.py (docstring), fixed on 2026-12-06 before any of these documents was read; references/vendor-harvest-protocol.md
+  step 6
+date: '2026-12-06'
+texts:
+  Fireworks AI:
+  - role: main
+    document: Terms of Service
+    url: https://fireworks.ai/terms-of-service
+    source: vendor page as it stood on 2026-12-06 (http, pdf)
+    words: 10966
+    sha256: ffed5bde3e285a0c9a598fbecce627fcb3cf4f30d07ab588c71092da77f0bd32
+  - role: dpa
+    document: Data Processing Addendum
+    url: https://fireworks.ai/dpa
+    source: vendor page as it stood on 2026-12-06 (http, pdf)
+    words: 6788
+    sha256: f3b7cac5d096ccd454151a5577e0cdf1b55ae25c250c500a06294fb63154b4de
+  Meta (Llama API):
+  - role: main
+    document: Terms of Service
+    url: https://dev.meta.ai/legal/terms-of-service
+    source: vendor page as it stood on 2026-12-06 (http, html)
+    words: 10536
+    sha256: 1d940c08c3a919b6bb175ddfd6517afd953a4f5fcc43bf6dec82116f538e6ac3
+  37signals:
+  - role: main
+    document: Terms of Service
+    url: https://37signals.com/policies/terms
+    source: vendor page as it stood on 2026-12-06 (http, html)
+    words: 2270
+    sha256: 07e5895ba5ad7c891a660d1a49815cb8b11d6155b397fccf4b43823a4ea63d21
+  - role: dpa
+    document: Data Processing Addendum
+    url: https://37signals.com/policies/privacy/regulations/dpa/Data_Processing_Addendum_current.pdf
+    source: vendor page as it stood on 2026-12-06 (http, pdf)
+    words: 5584
+    sha256: e8fd6558005cac56cab0223aba7dde715966dc66d75c26b0d6cbbbade5a4f0f9
+  Sana:
+  - role: main
+    document: Master Services Agreement
+    url: https://sanalabs.com/download/legal/master-services-agreement.pdf
+    source: vendor page as it stood on 2026-12-05 (http, pdf); unchanged on 2026-12-06
+    words: 10473
+    sha256: 8c7f8a6935cfbcc395b4384daf5b7e2ed364b25927ff14d641c2fbb6cb162d03
+  - role: sla
+    document: Service Level Agreement
+    url: https://sanalabs.com/download/legal/Sana-Labs-Service-Level.pdf
+    source: vendor page as it stood on 2026-12-05 (http, pdf); unchanged on 2026-12-06
+    words: 1772
+    sha256: 98b0f643cf6d0ea7f200de66b7e63330b0d8fada86e81ae6f627cf755268c26c
+  - role: dpa
+    document: Data Processing Agreement
+    url: https://sanalabs.com/download/legal/data-processing-agreement.pdf
+    source: vendor page as it stood on 2026-12-05 (http, pdf); unchanged on 2026-12-06
+    words: 9358
+    sha256: c404652b9a20dc58b575554857d92568a76efe9f82f78ac7458e450867cd5afc
+  Microsoft:
+  - role: main
+    document: Microsoft Customer Agreement (United States sample, March 2023)
+    url: https://www.microsoft.com/licensing/docs/documents/download/MCASample_United%20States_March2023_en-us.docx
+    source: vendor page as it stood on 2026-12-06 (browser download, docx)
+    words: 5967
+    sha256: 77274cedc8ec5ffdeb4fa2ca0d1672867aab3fa7710b67f4c744231eb0b2ff02
+  - role: dpa
+    document: Microsoft Products and Services Data Protection Addendum (WW, November 2026)
+    url: https://www.microsoft.com/licensing/docs/documents/download/MicrosoftProductandServicesDPA(WW)(English)(November_2026)(CR).docx
+    source: vendor page as it stood on 2026-12-06 (browser download, docx)
+    words: 12286
+    sha256: 5382f82a4a67442e272d20a91c42d563e1c56fd7c4342c35516685fc03306049
+  - role: sla
+    document: Service Level Agreement for Microsoft Online Services (WW, December 2026)
+    url: https://www.microsoft.com/licensing/docs/documents/download/OnlineSvcsConsolidatedSLA(WW)(English)(December_2026)(CR).docx
+    source: vendor page as it stood on 2026-12-06 (browser download, docx)
+    words: 59222
+    sha256: f075ab3fb345b156f556ab8bd46e8307188c39a35f3ed3f08d085266256b4c45
+  Scribe:
+  - role: main
+    document: Terms of Use
+    url: https://scribe.com/legal/terms
+    source: vendor page as it stood on 2026-12-06 (http, html)
+    words: 9893
+    sha256: 12862f1d10fe37c18bef5db5843caa701da990d959f31fc697e64a2dbc26a9d5
+  Mistral AI:
+  - role: main
+    document: Commercial Terms of Service
+    url: https://legal.mistral.ai/terms/commercial-terms-of-service
+    source: vendor page as it stood on 2026-12-06 (http, html)
+    words: 6766
+    sha256: 77fe0cb665c407b7e52fbf73029ddaca0f30a29264efebf0608aa7cc0237b18e
+  - role: dpa
+    document: Data Processing Addendum
+    url: https://legal.mistral.ai/terms/data-processing-addendum
+    source: vendor page as it stood on 2026-12-06 (http, html)
+    words: 3447
+    sha256: 874625c26860424041b8796a88dd4df2b37b4243c84d34cac4f4f68e333cb8f6
+  - role: other1
+    document: Additional Product Terms
+    url: https://legal.mistral.ai/terms/additional-terms
+    source: vendor page as it stood on 2026-12-06 (http, html)
+    words: 5798
+    sha256: e75d0595ea05a2887299d9adaec11d276ed51b943350289e135fb47240a26638
+first:
+- vendor: 37signals
+  read: '2026-12-06'
+  reader_model: claude-opus (Agent model "opus")
+  documents_read:
+  - main
+  - dpa
+  segment: prosumer
+  segment_reason: One click-through Terms of Service governs all 37signals products for 'the people or organizations
+    that own an account', covering free and paid plans of individual (HEY) and business (Basecamp) products alike.
+  ai_product: false
+  governing_law: not stated
+  document_date: 'Last updated: November 24, 2026'
+  sla_document: null
+  notes: 'Liability clause disclaims all liability rather than capping it: liability_cap absent. auto_renewal scored
+    present on the recurring paid-in-advance billing that continues until the customer cancels (no express renewal
+    term; Cancellation and Refund Policies referred to but not supplied). Terms state ''We do not offer service-level
+    agreements''. Price changes need 30 days'' notice, no cap. DPA: subprocessor notice by posting at a subscribable
+    privacy-updates page, no day count (objection window 10 business days). Deletion: DPA defers timeframes to Security
+    documentation (main terms say 30 days active, 60 backups, but DPA read alone). Customer audit: DPA 6.2 gives
+    reports only; 9.3.2 mentions customer on-site audits but grants no right (SCC audit clauses only by reference),
+    scored absent. Termination: customer exit is cancellation at will; vendor may terminate for violation at discretion
+    with no cure, and for any reason at any time.'
+  fields:
+    liability_cap:
+      status: absent
+    auto_renewal:
+      status: present
+      quote: If you cancel the Service before the end of your current paid up month, your cancellation will take
+        effect immediately, and you will not be charged again.
+    customer_tfc:
+      status: present
+      quote: You are solely responsible for properly canceling your account. You can find instructions for how to
+        cancel your account in our Cancellation Policy.
+    unilateral_amendment:
+      status: present
+      quote: We may update these Terms of Service at any time. If we make significant changes, we will refresh the
+        date at the top of this page and notify users who have signed up to our policy updates (by email or feed).
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: absent
+    warranty_disclaimer:
+      status: present
+      quote: Your use of the Services is at your sole risk. We provide these Services on an “as is” and “as available”
+        basis.
+    dpa_available:
+      status: present
+      quote: These Terms incorporate the 37signals Data Processing Addendum (“DPA”) whenever you use 37signals Services
+        to process Customer Data as defined in the DPA, wherever you are located.
+    publicity_rights:
+      status: absent
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: absent
+    sla_credits_sole_remedy:
+      status: not-applicable
+    breach_notification:
+      status: present
+      quote: 37signals will tell Customer’s account owner as soon as it can, and never later than 72 hours after
+        it learns of a Personal Data Incident or has good reason to think one has happened.
+      quote_source: dpa
+    suspension_right:
+      status: present
+      quote: We reserve the right to suspend or terminate your account and refuse any and all current or future
+        use of our Services for any reason at any time.
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: absent
+    subprocessor_notice:
+      status: present
+      quote: 37signals shall provide notification to the Customer of a new Subprocessor(s) before authorizing any
+        new Subprocessor(s) to Process Personal Data in connection with the provision of the applicable Services.
+      quote_source: dpa
+    subprocessor_objection:
+      status: present
+      quote: Customer may object to 37signals’s use of a new Subprocessor by notifying 37signals promptly in writing
+        within ten (10) business days after receipt of 37signals’s notice of a new Subprocessor
+      quote_source: dpa
+    data_deletion_at_exit:
+      status: present
+      quote: Upon termination of the Agreement, 37signals shall return Personal Data to Customer and, to the extent
+        allowed by applicable law, delete Personal Data in accordance with the procedures and timeframes specified
+        in the Security, Privacy and Architecture Documentation.
+      quote_source: dpa
+    customer_audit_right:
+      status: absent
+    audit_reports:
+      status: present
+      quote: 37signals shall make available to Customer a copy of 37signals’s then most recent third-party audits
+        or certifications, as applicable
+      quote_source: dpa
+    customer_termination_for_cause:
+      status: absent
+    cure_period:
+      status: absent
+    refund_on_termination_for_cause:
+      status: not-applicable
+    vendor_termination_for_convenience:
+      status: present
+      quote: We reserve the right to suspend or terminate your account and refuse any and all current or future
+        use of our Services for any reason at any time.
+      quote_source: main
+    customer_data_training:
+      value: not-addressed
+    breach_notification_hours: 72
+  instruction_like_text: []
+  quotes_not_found_recorded_unclear: []
+  rule_changes: []
+- vendor: Fireworks AI
+  read: '2026-12-06'
+  reader_model: claude-opus (Agent model "opus")
+  documents_read:
+  - main
+  - dpa
+  segment: prosumer
+  segment_reason: One click-through Terms of Service applies to all visitors and users, covering personal use and
+    internal business use alike, with separate provisions for individuals using the Service for non-commercial purposes.
+  ai_product: true
+  governing_law: Delaware
+  document_date: 'Last Updated: July 10, 2026'
+  sla_document: null
+  notes: 'Termination: main has no termination-for-breach clause for the customer (only de-activation at any time,
+    no refund); vendor may terminate or suspend with or without cause, with or without prior notice, including for
+    violations in its sole determination, with no cure opportunity, so cure_period scored absent rather than not-applicable.
+    Output ownership via Content definition (Input and Output). No vendor IP indemnity; customer indemnifies. Price
+    lock only for an agreed Subscription Term: renewal price cap absent. No SLA supplied or referenced; no beta
+    carve-out. DPA deletion: copy on request within 30-day Retention Period, deletion on its expiry (30). Referred
+    to but not supplied: Pricing and Payment Terms, Nexus Addendum, Privacy Notice, Zero Data Retention documentation,
+    sub-processor list.'
+  fields:
+    liability_cap:
+      status: present
+      quote: IN AN AMOUNT EXCEEDING THE GREATER OF (I) THE TOTAL AMOUNT YOU ACTUALLY PAID TO US IN FEES FOR THE
+        SERVICE DURING THE SIX (6) MONTHS IMMEDIATELY PRIOR TO THE ACCRUAL OF THE FIRST CLAIM; OR (II) ONE HUNDRED
+        DOLLARS ($100).
+    auto_renewal:
+      status: present
+      quote: YOU ACKNOWLEDGE AND AGREE THAT YOUR SUBSCRIPTION WILL AUTOMATICALLY RENEW AT THE END OF EACH SUBSCRIPTION
+        TERM IDENTIFIED IN YOUR SUBSCRIPTION ORDER
+    customer_tfc:
+      status: present
+      quote: You may de-activate your User Account or any Subscription at any time, in your sole discretion
+    unilateral_amendment:
+      status: present
+      quote: We reserve the right to change or modify these Terms, or any of our other policies or guidelines (including,
+        without limitation, our Privacy Notice), at any time upon notice to you.
+    arbitration:
+      status: present
+      quote: we each agree to resolve such Claim exclusively through binding arbitration by JAMS before a single
+        arbitrator
+    class_action_waiver:
+      status: present
+      quote: EACH WAIVING THE RIGHT TO A TRIAL BY JURY OR TO BRING, JOIN, OR PARTICIPATE IN ANY PURPORTED CLASS
+        ACTION, COLLECTIVE ACTION, PRIVATE ATTORNEY GENERAL ACTION
+    vendor_ip_indemnity:
+      status: absent
+    warranty_disclaimer:
+      status: present
+      quote: The Service is provided on an “as is” and “as available” basis, without warranty of any kind, whether
+        express or implied.
+    dpa_available:
+      status: present
+      quote: The Data Processing Addendum located at www.fireworks.ai/dpa (the “DPA”) applies to these Terms, and
+        is hereby incorporated in these Terms by this reference.
+    publicity_rights:
+      status: present
+      quote: You grant us the right to use your company name and logo as a reference for marketing or promotional
+        purposes on our website
+    output_ownership:
+      status: present
+      quote: As between the parties, you own all right, title and interest in and to your Content.
+    output_ip_indemnity:
+      status: absent
+    model_deprecation_notice:
+      status: absent
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: absent
+    sla_credits_sole_remedy:
+      status: not-applicable
+    breach_notification:
+      status: present
+      quote: Company shall notify Customer in writing without undue delay, and in any event within forty-eight (48)
+        hours, after confirmation of any Security Incident.
+      quote_source: dpa
+    suspension_right:
+      status: present
+      quote: We may, with or without prior notice, permanently terminate or temporarily suspend your access to your
+        User Account and/or the Service without liability
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: absent
+    subprocessor_notice:
+      status: present
+      quote: Company will provide Customer with at least thirty (30) days' prior written notice of any proposed
+        changes to the Authorised Sub-processors.
+      quote_source: dpa
+    subprocessor_objection:
+      status: present
+      quote: If Customer wishes to object to a proposed change to the Authorised Sub-processors (including, where
+        applicable, when exercising its right to object under clause 9(a) of the SCCs), Customer must provide Company
+        with written notice of such objection
+      quote_source: dpa
+    data_deletion_at_exit:
+      status: present
+      quote: on expiry of the Retention Period, delete all copies of Covered Data Processed by Company or any Authorised
+        Sub-processors
+      quote_source: dpa
+    customer_audit_right:
+      status: present
+      quote: Customer may engage an independent third party auditor, at Customer’s expense, to audit Company’s compliance
+        with this DPA (no more often than once annually, except in the event of a Security Incident).
+      quote_source: dpa
+    audit_reports:
+      status: present
+      quote: data protection compliance certifications issued by a commonly accepted certification issuer which
+        has been audited by a data security expert, or by a publicly certified auditing company
+      quote_source: dpa
+    customer_termination_for_cause:
+      status: absent
+    cure_period:
+      status: absent
+    refund_on_termination_for_cause:
+      status: not-applicable
+    vendor_termination_for_convenience:
+      status: present
+      quote: permanently terminate or temporarily suspend your access to your User Account and/or the Service without
+        liability, with or without cause, and for any or no reason
+      quote_source: main
+    customer_data_training:
+      value: no-training
+      quote: We will not use your Content to train our own models or to improve the Service.
+    cap_basis: greater-of
+    renewal_notice_days: 3
+    cap_lookback_months: 6
+    breach_notification_hours: 48
+    subprocessor_notice_days: 30
+    data_deletion_days: 30
+  instruction_like_text: []
+  quotes_not_found_recorded_unclear: []
+  rule_changes: []
+- vendor: Meta (Llama API)
+  read: '2026-12-06'
+  reader_model: claude-opus (Agent model "opus")
+  documents_read:
+  - main
+  segment: self-serve
+  segment_reason: Click-through API terms of service accepted by clicking or by using the Meta Model API online,
+    with no order form or signed agreement.
+  ai_product: true
+  governing_law: California (Republic of Ireland where the contracting party is Meta Platforms Ireland Limited)
+  document_date: 'Last updated: December 2, 2026'
+  sla_document: null
+  notes: 'Training is tiered by model, not by price: Standard Services commit not to train on request Content (s.5.1);
+    Contributor Services permit training with no in-tier opt-out (s.6.1); Coding Harness Subscriptions default to
+    Contributor unless the account setting is changed (s.3.3). Scored opt-out because the customer can avoid training
+    by using Standard Services; no-training is arguable. IP indemnity (incl. training data and unmodified Outputs)
+    covers only Standard Services not paid with promotional credits. MGPT, Data Security Terms, Supplemental Managed
+    Accounts Terms, Model API AUP, Subscription Terms and Community Payment Terms are incorporated but not supplied,
+    so the DPA fields and breach notification are unclear. No SLA is referenced. Customer exit is termination for
+    convenience only; the only explicit termination-for-violation clause (Exhibit B s.8, EU/UK consumers) is immediate,
+    so cure_period scored absent rather than not-applicable. Governing law differs for EU/UK consumers (country
+    of residence).'
+  fields:
+    liability_cap:
+      status: present
+      quote: TOTAL AGGREGATE LIABILITY TO YOU AND YOUR AFFILIATES FOR ANY CLAIMS ARISING IN CONNECTION WITH THESE
+        TERMS OR THE SERVICES WILL NOT EXCEED THE GREATER OF EITHER THE AMOUNTS PAID BY YOU TO META FOR USE OF THE
+        SERVICES IN THE TWELVE (12) MONTH PERIOD PRECEDING THE CLAIM
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: present
+      quote: You may terminate these Terms at any time, for any reason, by deleting your Account in accordance with
+        the Supplemental Managed Accounts Terms and/or these Terms.
+    unilateral_amendment:
+      status: present
+      quote: We may modify these Terms from time to time, in which case we will update the “Last Updated” date at
+        the top of these Terms. Your continued access to or use of the Services after the modifications have become
+        effective will be deemed your acceptance of the modified Terms.
+    arbitration:
+      status: present
+      quote: You agree to arbitrate Claims between you and Meta Platforms, Inc. This provision does not cover any
+        claims relating to violations of your or our intellectual property rights
+    class_action_waiver:
+      status: present
+      quote: THE PARTIES AGREE THAT EACH MAY BRING CLAIMS AGAINST THE OTHER ONLY IN ITS INDIVIDUAL CAPACITY, AND
+        NOT AS A PLAINTIFF OR CLASS MEMBER IN ANY PURPORTED CLASS, REPRESENTATIVE, OR PRIVATE ATTORNEY GENERAL PROCEEDING.
+    vendor_ip_indemnity:
+      status: present
+      quote: 'arising out of any claim by a third party (excluding any of your End Users) that any of the following
+        infringes any intellectual property rights owned by that third party: (i) your use of the Standard Services'
+    warranty_disclaimer:
+      status: present
+      quote: THE SERVICES, INCLUDING ANY OUTPUTS, ARE PROVIDED UNDER THESE TERMS ON AN “AS IS” BASIS, AND META DISCLAIMS
+        ALL WARRANTIES OF ANY KIND, BOTH EXPRESS AND IMPLIED
+    dpa_available:
+      status: present
+      quote: These Terms incorporate by reference the Supplemental Managed Accounts Terms, Meta Global Processor
+        Terms (“MGPT”), Data Security Terms
+    publicity_rights:
+      status: absent
+    output_ownership:
+      status: present
+      quote: as between the parties, you own all rights, title, and interests in and to your Inputs and Outputs,
+        each as defined below (collectively, “Content”), and Meta does not claim any ownership of your Content.
+    output_ip_indemnity:
+      status: present
+      quote: (ii) Meta’s use of training data used to train the relevant Standard Services, or (iii) unmodified
+        Outputs generated using the Standard Services
+    model_deprecation_notice:
+      status: absent
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: absent
+    sla_credits_sole_remedy:
+      status: not-applicable
+    breach_notification:
+      status: unclear
+    suspension_right:
+      status: present
+      quote: throttle, limit, suspend, or terminate your access to the Services at any time without notice to you,
+        including as Meta may deem necessary to promote the security, stability, availability, or integrity of the
+        Services.
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: absent
+    subprocessor_notice:
+      status: unclear
+    subprocessor_objection:
+      status: unclear
+    data_deletion_at_exit:
+      status: unclear
+    customer_audit_right:
+      status: unclear
+    audit_reports:
+      status: unclear
+    customer_termination_for_cause:
+      status: absent
+    cure_period:
+      status: absent
+    refund_on_termination_for_cause:
+      status: not-applicable
+    vendor_termination_for_convenience:
+      status: present
+      quote: 'Meta may immediately terminate these Terms at any time, for any reason, by: (i) deleting or removing
+        access to your Account; (ii) removing your access to the Services; or (iii) giving notice to you'
+      quote_source: main
+    customer_data_training:
+      value: opt-out
+      quote: If your End Users are located in a jurisdiction that is excluded from eligibility for Contributor Services
+        under the Meta Model API Model Designation and Geographic Use Policy, or if you otherwise require that Content
+        not be used for training, you must use the Standard Services for that traffic.
+    cap_basis: greater-of
+    cap_lookback_months: 12
+  instruction_like_text: []
+  quotes_not_found_recorded_unclear: []
+  rule_changes: []
+- vendor: Microsoft
+  read: '2026-12-06'
+  reader_model: claude-opus (Agent model "opus")
+  documents_read:
+  - main
+  - dpa
+  - sla
+  segment: enterprise
+  segment_reason: The Microsoft Customer Agreement is a business agreement under which Products are ordered (directly
+    or through Partners) with invoicing, Statements of Services and subscription orders, not consumer click-through
+    terms.
+  ai_product: false
+  governing_law: State of Washington and federal laws of the United States
+  document_date: null
+  sla_document: Service Level Agreement for Microsoft Online Services (December 1, 2026), Virtual Machines section
+  notes: 'Main terms state no date in their text (document title says March 2023 US sample). Core service = Azure
+    Virtual Machines: 99.99% for VMs across two or more Availability Zones (recorded); 99.95% Availability Set/Dedicated
+    Host Group; single-instance 99.9%/99.5%/95% by disk type; credits 10/25/100%. Previews and free tiers excluded
+    from SLA. Subprocessor notice: 6 months (180 days) for Customer Data; 30 days for AI-functionality subprocessors
+    and for Professional Services/other Personal Data. Deletion: 90-day retention after termination plus deletion
+    within an additional 90 days (180 total). Refund on cause scored present though worded as a ''credit'' for subscription
+    fees and prepaid unused consumption. Customer and vendor termination without cause on 60 days'' notice ends
+    the Agreement but subscriptions run to the end of their period. Product Terms, Use Rights and order terms referenced
+    but not supplied; arbitration mentioned only for individual users'' supplemental terms (not supplied).'
+  fields:
+    liability_cap:
+      status: present
+      quote: For each Product licensed on a subscription basis, each party’s maximum, aggregate liability is the
+        total amount of subscription fees Customer paid to use the Product during the 12 months preceding the most
+        recent incident giving rise to the claim(s).
+    auto_renewal:
+      status: present
+      quote: Subscriptions expire at the end of the applicable subscription period unless renewed. Some Subscriptions
+        renew automatically until canceled.
+    customer_tfc:
+      status: present
+      quote: Either party may terminate this Agreement without cause on 60 days’ notice. Termination without cause
+        will not affect Customer’s perpetual licenses.
+    unilateral_amendment:
+      status: present
+      quote: Microsoft may update this Agreement from time to time. No changes will apply to perpetual Software
+        licenses previously acquired.
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: Microsoft will defend Customer against any third-party claim to the extent it alleges that a Product
+        or Services Deliverable made available by Microsoft for a fee
+    warranty_disclaimer:
+      status: present
+      quote: Microsoft provides no other warranties or conditions and disclaims any other express, implied, or statutory
+        warranties and conditions, including warranties and conditions of quality, title, non-infringement, merchantability,
+        and fitness for a particular purpose.
+    dpa_available:
+      status: present
+      quote: will process Customer Data, Personal Data, and Professional Services Data as provided in this Agreement
+        and the DPA, which is incorporated by reference.
+    publicity_rights:
+      status: absent
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: present
+      quote: 'The following Service Levels and Service Credits are applicable to Customer’s use of Virtual Machines
+        deployed across two or more Availability Zones in the same region: Uptime Percentage | Service Credit |
+        < 99.99%'
+      quote_source: sla
+    sla_credits_sole_remedy:
+      status: present
+      quote: Service Credits are your sole and exclusive remedy for any performance or availability issues for any
+        Service under the Agreement and this SLA.
+      quote_source: sla
+    breach_notification:
+      status: present
+      quote: For each security breach that is a Security Incident, notification by Microsoft (as described in the
+        “Security Incident Notification” section above) will be made without undue delay and, in any event, within
+        72 hours.
+      quote_source: dpa
+    suspension_right:
+      status: present
+      quote: Microsoft will give Customer 30 days’ notice before such suspension unless Microsoft’s charge against
+        Customer’s payment method is declined or Microsoft reasonably believes immediate suspension is required
+        to prevent unauthorized access to Customer Data
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: present
+      quote: These warranties do not apply to free, trial, preview, or prerelease products, or to components of
+        Products that Customer is permitted to redistribute.
+    sla_termination_right:
+      status: absent
+    subprocessor_notice:
+      status: present
+      quote: Microsoft will give Customer notice and, as applicable, update the website and provide Customer with
+        a mechanism to obtain notice of that update of any new Subprocessor at least 6 months in advance of providing
+        that Subprocessor with access to Customer Data
+      quote_source: dpa
+    subprocessor_objection:
+      status: present
+      quote: If Customer does not approve of a new Subprocessor for an Online Service or Professional Services,
+        then Customer may terminate any subscription for the affected Online Service
+      quote_source: dpa
+    data_deletion_at_exit:
+      status: present
+      quote: After the 90-day retention period ends, Microsoft will disable Customer’s account and delete the Customer
+        Data and Personal Data stored in Online Services within an additional 90 days, unless authorized under this
+        DPA to retain such data.
+      quote_source: dpa
+    customer_audit_right:
+      status: present
+      quote: allow for and contribute to audits, including inspections, conducted by Customer or another auditor
+        mandated by Customer.
+      quote_source: dpa
+    audit_reports:
+      status: present
+      quote: Each audit will result in the generation of an audit report (“Microsoft Audit Report”), which Microsoft
+        will make available at https://servicetrust.microsoft.com/ or another location identified by Microsoft.
+      quote_source: dpa
+    customer_termination_for_cause:
+      status: present
+      quote: Without limiting other remedies it may have, either party may terminate this Agreement on 30 days’
+        notice for material breach if the other party fails to cure the breach within the 30-day notice period.
+      quote_source: main
+    cure_period:
+      status: present
+      quote: either party may terminate this Agreement on 30 days’ notice for material breach if the other party
+        fails to cure the breach within the 30-day notice period.
+      quote_source: main
+    refund_on_termination_for_cause:
+      status: present
+      quote: If Microsoft is in breach, Customer will receive a credit for any Subscription fees, including amounts
+        paid in advance for unused consumption for any usage period after the termination date.
+      quote_source: main
+    vendor_termination_for_convenience:
+      status: present
+      quote: Either party may terminate this Agreement without cause on 60 days’ notice. Termination without cause
+        will not affect Customer’s perpetual licenses.
+      quote_source: main
+    customer_data_training:
+      value: not-addressed
+    cap_basis: fees-lookback
+    sla_plan_scope: all-paid
+    cap_lookback_months: 12
+    breach_notification_hours: 72
+    sla_uptime_pct: 99.99
+    sla_max_credit_pct: 100
+    subprocessor_notice_days: 180
+    data_deletion_days: 180
+    cure_period_days: 30
+  instruction_like_text: []
+  quotes_not_found_recorded_unclear: []
+  rule_changes: []
+- vendor: Mistral AI
+  read: '2026-12-06'
+  reader_model: claude-opus (Agent model "opus")
+  documents_read:
+  - main
+  - dpa
+  - other1
+  segment: self-serve
+  segment_reason: Click-through commercial terms accepted by clicking 'I agree' at sign-up for an online business/developer
+    AI product, priced from the public pricing page unless an Order Form is signed.
+  ai_product: true
+  governing_law: California (Americas customers); Republic of Singapore (APAC customers); France (all others)
+  document_date: 'Effective: September 25, 2026'
+  sla_document: null
+  notes: 'Term runs for the Order Form term (not supplied) or until terminated; no renewal language in the terms,
+    so auto_renewal unclear. Training: main s.4.2 makes default product-dependent (opt-in or opt-out by product);
+    DPA s.2.3 states training unless customer opted out; Labs/Preview models always train; scored opt-out. Model
+    deprecation notice only for withdrawal of systemic-risk GPAI models (other1) - narrow. IP indemnity covers Mistral
+    AI Products, not Output (output modification excluded). No SLA supplied or referenced; support per Documentation/Order
+    Form. Customer has no for-cause termination right in main (only convenience exit when no Order Form); vendor
+    may terminate immediately for breach with no cure. Subprocessor notice ''reasonable'', no day count; objection
+    window 10 days. Deletion days 30 from statement that data inaccessible 30 days after termination. DPA document
+    audit gives documents/information, not third-party reports.'
+  fields:
+    liability_cap:
+      status: present
+      quote: EACH PARTY’S TOTAL AGGREGATE LIABILITY ARISING OUT OF OR RELATING TO THESE TERMS OR THE MISTRAL AI
+        PRODUCTS WILL NOT EXCEED THE TOTAL AMOUNTS PAID BY CUSTOMER TO MISTRAL AI IN THE TWELVE (12) MONTHS PRECEDING
+        THE EVENT(S) GIVING RISE TO THE CLAIM.
+    auto_renewal:
+      status: unclear
+    customer_tfc:
+      status: present
+      quote: If there are no Order Forms then in effect between Customer and Mistral AI, Customer may cease its
+        use of the Mistral AI Products at any time and terminate these Terms
+    unilateral_amendment:
+      status: present
+      quote: Mistral AI may update these Terms (including all applicable Additional Terms, our Usage Policy, and
+        other terms posted at https://legal.mistral.ai/terms) at any time in accordance with the following procedures.
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: Mistral AI will indemnify, defend, and hold Customer harmless against any liabilities, damages, and
+        costs (including reasonable attorneys’ fees) in a third-party claim to the extent that the Mistral AI Products
+        provided by Mistral AI to Customer
+    warranty_disclaimer:
+      status: present
+      quote: THE MISTRAL AI PRODUCTS, DOCUMENTATION, AND CONFIGURATION RECOMMENDATIONS ARE PROVIDED 'AS IS,' WITHOUT
+        ANY WARRANTIES, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE
+        OR USE-CASE
+    dpa_available:
+      status: present
+      quote: In such case, the Data Processing Agreement available at https://legal.mistral.ai/terms/data-processing-addendum
+        (or such other URL as Mistral AI may provide from time to time) will apply between the Parties.
+    publicity_rights:
+      status: absent
+    output_ownership:
+      status: present
+      quote: To the extent permitted by applicable law, Customer (i) retains all ownership rights in Customer Data
+        and (ii) owns all Output. Mistral AI hereby assigns to Customer all right, title, and interest, if any,
+        in and to Output that Mistral AI may have.
+    output_ip_indemnity:
+      status: absent
+    model_deprecation_notice:
+      status: present
+      quote: Mistral AI will give Customer reasonable prior notice before discontinuing the Covered Mistral AI Product,
+        unless a Competent Authority requires expedited action.
+      quote_source: other1
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: absent
+    sla_credits_sole_remedy:
+      status: not-applicable
+    breach_notification:
+      status: present
+      quote: Mistral AI shall notify Customer of any Personal Data Breach without undue delay after becoming aware
+        of such Personal Data Breach.
+      quote_source: dpa
+    suspension_right:
+      status: present
+      quote: 'Mistral AI reserves the right to immediately suspend or terminate Customer’s Mistral AI account or
+        Customer’s access to all or part of the Mistral AI Products (including any End User) if: (a) Customer breaches
+        these Terms'
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: present
+      quote: Customer acknowledges that any Beta Products are not a finished product, are provided solely on an
+        “as-is” basis without any warranties of any kind
+    subprocessor_notice:
+      status: present
+      quote: Mistral AI will provide reasonable notice to the Customer of any changes to the list of Subprocessors
+        prior to engaging such Subprocessor.
+      quote_source: dpa
+    subprocessor_objection:
+      status: present
+      quote: The Customer may only object in writing to Mistral AI’s appointment of a new Subprocessor within ten
+        (10) days of such notice by providing a written objection to privacy@mistral.ai
+      quote_source: dpa
+    data_deletion_at_exit:
+      status: present
+      quote: After the end of the provision of the Mistral AI Products, Mistral AI will delete or return to Customer
+        all Personal Data Processed on Customer’s behalf, in accordance with Mistral AI’s deletion policies and
+        procedures.
+      quote_source: dpa
+    customer_audit_right:
+      status: present
+      quote: 'Customer may conduct up to one (1) on-site audit per year to verify Mistral AI’s compliance with this
+        DPA, under the conditions defined below:'
+      quote_source: dpa
+    audit_reports:
+      status: absent
+    customer_termination_for_cause:
+      status: absent
+    cure_period:
+      status: absent
+    refund_on_termination_for_cause:
+      status: not-applicable
+    vendor_termination_for_convenience:
+      status: absent
+    customer_data_training:
+      value: opt-out
+      quote: Training its artificial intelligence models in accordance with its Privacy Policy, unless Customer
+        is or has opted-out of training.
+      quote_source: dpa
+    cap_basis: fees-lookback
+    cap_lookback_months: 12
+    data_deletion_days: 30
+  instruction_like_text: []
+  quotes_not_found_recorded_unclear: []
+  rule_changes: []
+- vendor: Sana
+  read: '2026-12-06'
+  reader_model: claude-opus (Agent model "opus")
+  documents_read:
+  - main
+  - sla
+  - dpa
+  segment: enterprise
+  segment_reason: A master services agreement formed by executing a signed Service Order Form with business Subscribers.
+  ai_product: true
+  governing_law: Sweden
+  document_date: 'Last updated: 1 December 2026'
+  sla_document: Standard Service Level Agreement (Sana Platform, single SLA), last updated 14 February 2025
+  notes: 'ai_product true: Sana is an AI-native platform (Input/Output generated by the Services, AI Code of Conduct).
+    customer_tfc borderline: no express grant, but 5.3.1(a) contemplates Subscriber terminating without cause (all
+    fees payable) and 5.4 allows termination via an EU Data Act switching request on two months'' notice. model_deprecation_notice
+    borderline: only reasonable endeavours to notify before integrations are removed (4.5.4); 9.2.2 lets Sana deprecate
+    Non-Sana integration endpoints with six months to migrate. Price cap: list price increases capped at 7.5% annually
+    and renewals use list price. Supercap is the lower of 10x 12-month fees or SEK 25m. Output is Subscriber Data,
+    which the IP indemnity excludes. SLA credits: 10%/30%, total capped at 30% of monthly License Fee. DPA objection
+    only for processing moved outside EU/EEA; notice only if subscribed. Referenced but not supplied: Service Order
+    Form, Policies/Workday AUP, Workday Security Exhibit, sub-processor list.'
+  fields:
+    liability_cap:
+      status: present
+      quote: exceed the total amount actually paid by Subscriber hereunder for the Services giving rise to the liability
+        in the twelve (12) months preceding the first incident out of which the liability arose.
+    auto_renewal:
+      status: present
+      quote: the Agreement shall automatically renew for a Renewal Term, unless terminated by either Party with
+        at least ninety (90) days written notice before the expiry of the relevant subscription term.
+    customer_tfc:
+      status: present
+      quote: If Subscriber terminates this Agreement without cause prior to the end of the Service Term or Renewal
+        Term, Subscriber shall pay all charges valid and due from the Subscriber under Clause 6 (Fees and Payment);
+    unilateral_amendment:
+      status: present
+      quote: The changes will become effective thirty (30) days after posting. Subscriber is deemed to accept and
+        agree to be bound by any changes to the agreement when Subscriber uses the Service after the effective date
+        of those changes.
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: (ii) the Services infringe or misappropriate any third-party’s Intellectual Property Rights, subject
+        to section 10.3.
+    warranty_disclaimer:
+      status: present
+      quote: Except as expressly provided in this Section 9, the Services are provided on an "as is" and "as available"
+        basis.
+    dpa_available:
+      status: present
+      quote: The terms of the DPA, available here, posted as of the Effective Date are hereby incorporated to this
+        Agreement by reference.
+    publicity_rights:
+      status: present
+      quote: Unless stated otherwise in the Service Order Form, each Party consents to the other Party’s use of
+        its company logo, company name, trademarks, quotes, and general description of the Parties relationship
+    output_ownership:
+      status: present
+      quote: As between the Parties and to the extent permitted by applicable law, Subscriber retains all Intellectual
+        Property Rights to the Input and owns all Output.
+    output_ip_indemnity:
+      status: absent
+    model_deprecation_notice:
+      status: present
+      quote: Sana will use reasonable endeavors to notify Subscriber before any integrations are removed by Sana
+        pursuant to this section 4.5.4.
+    liability_supercap:
+      status: present
+      quote: each party’s aggregate liability shall be subject to a liability super cap which shall not exceed the
+        lower of (i) ten times (10x) the amount actually paid or payable to Sana for the Services giving rise to
+        the Claim
+    sla_commitment:
+      status: present
+      quote: ‭Monthly‬ ‭Uptime‬ ‭Percentage‬ ‭of‬ ‭at‬ ‭least‬ ‭99.95%‬ ‭during‬ ‭any‬ ‭monthly‬ ‭cycle‬
+      quote_source: sla
+    sla_credits_sole_remedy:
+      status: present
+      quote: ‭your‬‭sole‬‭and‬‭exclusive‬‭remedy‬‭for‬‭any‬‭unavailability,‬
+      quote_source: sla
+    breach_notification:
+      status: present
+      quote: If either Party becomes aware of a Security Breach, that Party must promptly notify the other Party,
+        unless legally prohibited from doing so, within 48 hours or any shorter period required by law
+    suspension_right:
+      status: present
+      quote: If Subscriber fails to comply with a Service Notice within the time period set forth in the Service
+        Notice or if the violations require immediate action by Sana, Sana may suspend Subscriber’s access to the
+        Services
+    renewal_price_increase_cap:
+      status: present
+      quote: Sana reserves the right to annually increase its list price for the Services, however, in no event
+        shall such annual fee increase exceed 7.5%.
+    beta_carveout:
+      status: absent
+    sla_termination_right:
+      status: absent
+    subprocessor_notice:
+      status: present
+      quote: if Subscriber subscribes, Sana shall provide notification of any change of or new Sub-processor(s)
+        at least thirty (30) days prior to authorizing any new Sub-processor to Process Personal Data.
+      quote_source: dpa
+    subprocessor_objection:
+      status: present
+      quote: Subscriber may object to the Processing of Subscriber’s Personal Data, based on grounds regarding a
+        new Sub-processor’s ability to comply with Applicable Data Protection Laws
+      quote_source: dpa
+    data_deletion_at_exit:
+      status: present
+      quote: The Processor shall in any event delete all copies of Personal Data in its systems within 3 months
+        of the effective date of termination of the Agreement
+      quote_source: dpa
+    customer_audit_right:
+      status: present
+      quote: 'Sana will allow Subscriber or an independent auditor appointed by Subscriber to conduct an audit,
+        subject to the following:'
+      quote_source: dpa
+    audit_reports:
+      status: present
+      quote: (“Audit Reports and Certifications”), Sana will make them available to Subscriber for the applicable
+        Service through the Workday Trust Center
+      quote_source: dpa
+    customer_termination_for_cause:
+      status: present
+      quote: 'either Party may terminate the entire Agreement for cause with immediate effect if one or more of
+        the following events occurs:'
+      quote_source: main
+    cure_period:
+      status: present
+      quote: is capable of being cured but, upon thirty (30) days written notice to the other Party is not cured,
+        at the expiration of the notice period; or
+      quote_source: main
+    refund_on_termination_for_cause:
+      status: present
+      quote: If Subscriber terminates the Agreement in accordance with Section 5.2 (Termination for Cause), Sana
+        will refund any prepaid fees covering the remainder of the Service Term or Renewal Term
+      quote_source: main
+    vendor_termination_for_convenience:
+      status: absent
+    customer_data_training:
+      value: no-training
+      quote: For the avoidance of doubt, Interaction Data is not Subscriber Data and Sana does not use Subscriber
+        Data to train algorithms or generative AI models.
+    cap_basis: fees-lookback
+    sla_plan_scope: all-paid
+    renewal_notice_days: 90
+    cap_lookback_months: 12
+    breach_notification_hours: 48
+    sla_uptime_pct: 99.95
+    sla_max_credit_pct: 30
+    subprocessor_notice_days: 30
+    data_deletion_days: 90
+    cure_period_days: 30
+  instruction_like_text: []
+  quotes_not_found_recorded_unclear: []
+  rule_changes: []
+- vendor: Scribe
+  read: '2026-12-06'
+  reader_model: claude-opus (Agent model "opus")
+  documents_read:
+  - main
+  segment: self-serve
+  segment_reason: Click-through Terms of Use for a business workplace tool accepted by using the Services, with
+    Orders placed via the pricing page or self-serve checkout as well as order forms.
+  ai_product: false
+  governing_law: California
+  document_date: 'Last modified: August 7, 2026'
+  sla_document: null
+  notes: 'Only the main Terms of Use was supplied; no DPA or SLA. The terms say Customer Personal Data is processed
+    under a separate Customer Agreement whose processing terms were not supplied, so dpa_available, breach_notification
+    and the five DPA fields are unclear. ai_product false: Scribe is a process-documentation tool with AI features,
+    not a model or AI-native product (borderline). customer_tfc absent: the customer may close its Account but remains
+    liable for the full Subscription Term; exit otherwise only by non-renewal. Liability cap is greater of fees
+    paid in the 12 months preceding the event or $1,000. Training licence covers User Content, which the terms distinguish
+    from Customer Personal Data under a Customer Agreement. No refund stated on customer termination for breach
+    (refund only in the IP-indemnity remedy). Line 2 is a stray HTML-comment fragment (web template artefact), not
+    treated as instruction-like.'
+  fields:
+    liability_cap:
+      status: present
+      quote: IN NO EVENT SHALL SCRIBE’S AGGREGATE LIABILITY TO YOU IN CONNECTION WITH OR ARISING FROM THESE TERMS
+        AND THE PRIVACY POLICY OR YOUR USE OF ANY COMPANY PROPERTIES FOR ALL DAMAGES, LOSSES, AND CAUSES OF ACTION
+    auto_renewal:
+      status: present
+      quote: your subscription will automatically renew for successive periods of equivalent duration (or the maximum
+        period that is permitted under applicable law), unless either you or Company gives the other written notice
+        of its intent not to renew the subscription at least thirty (30) days prior
+    customer_tfc:
+      status: absent
+    unilateral_amendment:
+      status: present
+      quote: These Terms may be amended or updated from time-to-time without notice and with immediate effect upon
+        publishing the update Terms of Use
+    arbitration:
+      status: present
+      quote: will be resolved by binding arbitration before a neutral arbitrator subject to the rules and procedures
+        of an arbitral body, rather than in court before a judge and jury
+    class_action_waiver:
+      status: present
+      quote: MUST BE ARBITRATED ON AN INDIVIDUAL BASIS AND NOT ON A CLASS, JOINT, COORDINATED OR COLLECTIVE BASIS,
+        ONLY INDIVIDUAL RELIEF IS AVAILABLE
+    vendor_ip_indemnity:
+      status: present
+      quote: Company agrees to defend and hold you harmless from any losses, costs, liabilities and expenses (including
+        reasonable and documented out-of-pocket attorneys’ fees and mandatory court or arbitral costs) relating
+        to or arising out of third-party claims
+    warranty_disclaimer:
+      status: present
+      quote: EXPRESSLY DISCLAIM ALL IMPLIED WARRANTIES, INCLUDING WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
+        PURPOSE, TITLE AND NON-INFRINGEMENT
+    dpa_available:
+      status: unclear
+    publicity_rights:
+      status: absent
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: absent
+    sla_credits_sole_remedy:
+      status: not-applicable
+    breach_notification:
+      status: unclear
+    suspension_right:
+      status: present
+      quote: Company has the right to, immediately and without notice, suspend or terminate these Terms, your Account
+        and any Services provided to you
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: present
+      quote: SUCH FEATURES OR TOOLS ARE OFFERED SOLELY FOR EXPERIMENTAL PURPOSES AND WITHOUT ANY WARRANTY OF ANY
+        KIND
+    subprocessor_notice:
+      status: unclear
+    subprocessor_objection:
+      status: unclear
+    data_deletion_at_exit:
+      status: unclear
+    customer_audit_right:
+      status: unclear
+    audit_reports:
+      status: unclear
+    customer_termination_for_cause:
+      status: present
+      quote: In the event that Scribe materially breaches a material provision of these Terms and fails to cure
+        such material breach within thirty (30) days of receiving notice of such breach
+      quote_source: main
+    cure_period:
+      status: present
+      quote: fails to cure such material breach within thirty (30) days of receiving notice of such breach with
+        a demand to cure
+      quote_source: main
+    refund_on_termination_for_cause:
+      status: absent
+    vendor_termination_for_convenience:
+      status: absent
+    customer_data_training:
+      value: permitted
+      quote: including to train, fine-tune, validate, test, improve or deploy artificial intelligence and machine
+        learning models and algorithms
+    cap_basis: greater-of
+    renewal_notice_days: 30
+    cap_lookback_months: 12
+    cure_period_days: 30
+  instruction_like_text: []
+  quotes_not_found_recorded_unclear: []
+  rule_changes: []
+second:
+- vendor: 37signals
+  read: '2026-12-06'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  documents_read:
+  - main
+  - dpa
+  segment: prosumer
+  segment_reason: One set of terms covers free and paid users, individuals and businesses, across all 37signals
+    products.
+  ai_product: false
+  governing_law: not stated
+  document_date: 'Last updated: November 24, 2026'
+  sla_document: null
+  notes: 'Main terms exclude all liability (no aggregate cap), so liability_cap is absent. No governing law in main;
+    DPA SCCs select Ireland only for transfers. Customer audit right scored absent: DPA 6.2 gives reports only,
+    and 9.3.2 mentions on-site audits only in passing. Deletion period is in the Security documentation, not supplied;
+    no days. Vendor may terminate for violation without cure; cure_period absent. Monthly paid plans; no renewal
+    wording.'
+  fields:
+    liability_cap:
+      status: absent
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: present
+      quote: If you cancel the Service before the end of your current paid up month, your cancellation will take
+        effect immediately, and you will not be charged again.
+    unilateral_amendment:
+      status: present
+      quote: We may update these Terms of Service at any time. If we make significant changes, we will refresh the
+        date at the top of this page and notify users who have signed up to our policy updates
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: absent
+    warranty_disclaimer:
+      status: present
+      quote: Your use of the Services is at your sole risk. We provide these Services on an “as is” and “as available”
+        basis.
+    dpa_available:
+      status: present
+      quote: These Terms incorporate the 37signals Data Processing Addendum (“DPA”) whenever you use 37signals Services
+        to process Customer Data as defined in the DPA, wherever you are located.
+    publicity_rights:
+      status: absent
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: absent
+    sla_credits_sole_remedy:
+      status: not-applicable
+    breach_notification:
+      status: present
+      quote: 37signals will tell Customer’s account owner as soon as it can, and never later than 72 hours after
+        it learns of a Personal Data Incident or has good reason to think one has happened.
+      quote_source: dpa
+    suspension_right:
+      status: present
+      quote: We reserve the right to suspend or terminate your account and refuse any and all current or future
+        use of our Services for any reason at any time.
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: absent
+    subprocessor_notice:
+      status: present
+      quote: 37signals shall provide notification to the Customer of a new Subprocessor(s) before authorizing any
+        new Subprocessor(s) to Process Personal Data in connection with the provision of the applicable Services.
+      quote_source: dpa
+    subprocessor_objection:
+      status: present
+      quote: Customer may object to 37signals’s use of a new Subprocessor by notifying 37signals promptly in writing
+        within ten (10) business days after receipt of 37signals’s notice of a new Subprocessor
+      quote_source: dpa
+    data_deletion_at_exit:
+      status: present
+      quote: Upon termination of the Agreement, 37signals shall return Personal Data to Customer and, to the extent
+        allowed by applicable law, delete Personal Data in accordance with the procedures and timeframes
+      quote_source: dpa
+    customer_audit_right:
+      status: absent
+    audit_reports:
+      status: present
+      quote: Upon Customer’s written request at reasonable intervals, and subject to the confidentiality obligations
+        set forth in the Agreement, 37signals shall make available to Customer a copy of 37signals’s then most recent
+        third-party audits or certifications
+      quote_source: dpa
+    customer_termination_for_cause:
+      status: absent
+    cure_period:
+      status: absent
+    refund_on_termination_for_cause:
+      status: not-applicable
+    vendor_termination_for_convenience:
+      status: present
+      quote: We reserve the right to suspend or terminate your account and refuse any and all current or future
+        use of our Services for any reason at any time.
+      quote_source: main
+    customer_data_training:
+      value: not-addressed
+    breach_notification_hours: 72
+  instruction_like_text: []
+  quotes_not_found_recorded_unclear: []
+  rule_changes: []
+- vendor: Fireworks AI
+  read: '2026-12-06'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  documents_read:
+  - main
+  - dpa
+  segment: prosumer
+  segment_reason: One click-through set of terms for all visitors and users, covering personal use, minors and consumers
+    as well as organizations, with a separate business DPA.
+  ai_product: true
+  governing_law: Delaware
+  document_date: 'Last Updated: July 10, 2026'
+  sla_document: null
+  notes: 'No SLA supplied and terms contain no uptime number: sla_commitment absent. Section 20 refers to a Nexus
+    Addendum that was not supplied (optional service). Terms contain no termination-for-breach clause for either
+    party, so cure/refund not-applicable. Customer may cancel subscriptions anytime (no refund): scored customer_tfc
+    present. Deletion days: 30-day retention period then deletion. Renewal notice is 3 days before next term.'
+  fields:
+    liability_cap:
+      status: present
+      quote: EXCEEDING THE GREATER OF (I) THE TOTAL AMOUNT YOU ACTUALLY PAID TO US IN FEES FOR THE SERVICE DURING
+        THE SIX (6) MONTHS IMMEDIATELY PRIOR TO THE ACCRUAL OF THE FIRST CLAIM
+    auto_renewal:
+      status: present
+      quote: YOU ACKNOWLEDGE AND AGREE THAT YOUR SUBSCRIPTION WILL AUTOMATICALLY RENEW AT THE END OF EACH SUBSCRIPTION
+        TERM IDENTIFIED IN YOUR SUBSCRIPTION ORDER
+    customer_tfc:
+      status: present
+      quote: You may de-activate your User Account or any Subscription at any time, in your sole discretion, and
+        we may, subject to Section 9.1 (Billing Policies; Taxes), suspend or terminate your Subscription,
+    unilateral_amendment:
+      status: present
+      quote: We reserve the right to change or modify these Terms, or any of our other policies or guidelines (including,
+        without limitation, our Privacy Notice), at any time upon notice to you.
+    arbitration:
+      status: present
+      quote: we each agree to resolve such Claim exclusively through binding arbitration by JAMS before a single
+        arbitrator
+    class_action_waiver:
+      status: present
+      quote: YOU AND FIREWORKS ARE EACH WAIVING THE RIGHT TO A TRIAL BY JURY OR TO BRING, JOIN, OR PARTICIPATE IN
+        ANY PURPORTED CLASS ACTION, COLLECTIVE ACTION
+    vendor_ip_indemnity:
+      status: absent
+    warranty_disclaimer:
+      status: present
+      quote: The Service is provided on an “as is” and “as available” basis, without warranty of any kind, whether
+        express or implied.
+    dpa_available:
+      status: present
+      quote: The Data Processing Addendum located at www.fireworks.ai/dpa (the “DPA”) applies to these Terms, and
+        is hereby incorporated in these Terms by this reference.
+    publicity_rights:
+      status: present
+      quote: You grant us the right to use your company name and logo as a reference for marketing or promotional
+        purposes on our website
+    output_ownership:
+      status: present
+      quote: As between the parties, you own all right, title and interest in and to your Content.
+    output_ip_indemnity:
+      status: absent
+    model_deprecation_notice:
+      status: absent
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: absent
+    sla_credits_sole_remedy:
+      status: not-applicable
+    breach_notification:
+      status: present
+      quote: Company shall notify Customer in writing without undue delay, and in any event within forty-eight (48)
+        hours, after confirmation of any Security Incident.
+      quote_source: dpa
+    suspension_right:
+      status: present
+      quote: We may, with or without prior notice, permanently terminate or temporarily suspend your access to your
+        User Account and/or the Service without liability
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: absent
+    subprocessor_notice:
+      status: present
+      quote: Company will provide Customer with at least thirty (30) days' prior written notice of any proposed
+        changes to the Authorised Sub-processors.
+      quote_source: dpa
+    subprocessor_objection:
+      status: present
+      quote: If Customer wishes to object to a proposed change to the Authorised Sub-processors
+      quote_source: dpa
+    data_deletion_at_exit:
+      status: present
+      quote: on expiry of the Retention Period, delete all copies of Covered Data Processed by Company or any Authorised
+        Sub-processors, other than any Administration Data and Usage Data
+      quote_source: dpa
+    customer_audit_right:
+      status: present
+      quote: Customer may engage an independent third party auditor, at Customer’s expense, to audit Company’s compliance
+        with this DPA
+      quote_source: dpa
+    audit_reports:
+      status: present
+      quote: 'Company shall provide to Customer upon request, or may provide to Customer in response to any audit
+        request submitted by Customer to Company, either of the following:'
+      quote_source: dpa
+    customer_termination_for_cause:
+      status: absent
+    cure_period:
+      status: not-applicable
+    refund_on_termination_for_cause:
+      status: not-applicable
+    vendor_termination_for_convenience:
+      status: present
+      quote: may, with or without prior notice, permanently terminate or temporarily suspend your access to your
+        User Account and/or the Service without liability, with or without cause, and for any or no reason
+      quote_source: main
+    customer_data_training:
+      value: no-training
+      quote: We will not use your Content to train our own models or to improve the Service.
+    cap_basis: greater-of
+    renewal_notice_days: 3
+    cap_lookback_months: 6
+    breach_notification_hours: 48
+    subprocessor_notice_days: 30
+    data_deletion_days: 30
+  instruction_like_text: []
+  quotes_not_found_recorded_unclear: []
+  rule_changes: []
+- vendor: Meta (Llama API)
+  read: '2026-12-06'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  documents_read:
+  - main
+  segment: self-serve
+  segment_reason: Click-through API terms for developers and businesses buying programmatic model access online,
+    accepted by clicking or by use.
+  ai_product: true
+  governing_law: California
+  document_date: 'Last updated: December 2, 2026'
+  sla_document: null
+  notes: 'Only the main terms were supplied. MGPT, Data Security Terms, Supplemental Managed Accounts Terms and
+    the Model API AUP are incorporated but not supplied, so DPA fields and breach_notification are unclear. Training
+    is tiered: Standard Services commit not to train (5.1); Contributor Services permit training with no per-request
+    exclusion (6.1); recorded opt-out because the customer chooses the tier, but routing may default to Contributor.
+    No SLA referenced. No refund-for-cause or for-cause termination clause; cure_period not-applicable.'
+  fields:
+    liability_cap:
+      status: present
+      quote: TOTAL AGGREGATE LIABILITY TO YOU AND YOUR AFFILIATES FOR ANY CLAIMS ARISING IN CONNECTION WITH THESE
+        TERMS OR THE SERVICES WILL NOT EXCEED THE GREATER OF EITHER THE AMOUNTS PAID BY YOU TO META FOR USE OF THE
+        SERVICES IN THE TWELVE (12) MONTH PERIOD
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: present
+      quote: You may terminate these Terms at any time, for any reason, by deleting your Account in accordance with
+        the Supplemental Managed Accounts Terms and/or these Terms.
+    unilateral_amendment:
+      status: present
+      quote: We may modify these Terms from time to time, in which case we will update the “Last Updated” date at
+        the top of these Terms. Your continued access to or use of the Services after the modifications
+    arbitration:
+      status: present
+      quote: You agree to arbitrate Claims between you and Meta Platforms, Inc. This provision does not cover any
+        claims relating to violations of your or our intellectual property rights
+    class_action_waiver:
+      status: present
+      quote: THE PARTIES AGREE THAT EACH MAY BRING CLAIMS AGAINST THE OTHER ONLY IN ITS INDIVIDUAL CAPACITY, AND
+        NOT AS A PLAINTIFF OR CLASS MEMBER IN ANY PURPORTED CLASS, REPRESENTATIVE, OR PRIVATE ATTORNEY GENERAL PROCEEDING.
+    vendor_ip_indemnity:
+      status: present
+      quote: If you are using the Standard Services (not through promotional credits), Meta will indemnify you against
+        all damages that are finally awarded by a court of competent jurisdiction
+    warranty_disclaimer:
+      status: present
+      quote: THE SERVICES, INCLUDING ANY OUTPUTS, ARE PROVIDED UNDER THESE TERMS ON AN “AS IS” BASIS, AND META DISCLAIMS
+        ALL WARRANTIES OF ANY KIND, BOTH EXPRESS AND IMPLIED
+    dpa_available:
+      status: present
+      quote: These Terms incorporate by reference the Supplemental Managed Accounts Terms, Meta Global Processor
+        Terms (“MGPT”), Data Security Terms, and any other applicable written terms
+    publicity_rights:
+      status: absent
+    output_ownership:
+      status: present
+      quote: To the extent permitted by applicable law, and as between the parties, you own all rights, title, and
+        interests in and to your Inputs and Outputs, each as defined below
+    output_ip_indemnity:
+      status: present
+      quote: (ii) Meta’s use of training data used to train the relevant Standard Services, or (iii) unmodified
+        Outputs generated using the Standard Services; provided that, in each case, you
+    model_deprecation_notice:
+      status: absent
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: absent
+    sla_credits_sole_remedy:
+      status: not-applicable
+    breach_notification:
+      status: unclear
+    suspension_right:
+      status: present
+      quote: throttle, limit, suspend, or terminate your access to the Services at any time without notice to you,
+        including as Meta may deem necessary to promote the security, stability, availability
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: absent
+    subprocessor_notice:
+      status: unclear
+    subprocessor_objection:
+      status: unclear
+    data_deletion_at_exit:
+      status: unclear
+    customer_audit_right:
+      status: unclear
+    audit_reports:
+      status: unclear
+    customer_termination_for_cause:
+      status: absent
+    cure_period:
+      status: not-applicable
+    refund_on_termination_for_cause:
+      status: not-applicable
+    vendor_termination_for_convenience:
+      status: present
+      quote: 'Meta may immediately terminate these Terms at any time, for any reason, by: (i) deleting or removing
+        access to your Account; (ii) removing your access to the Services; or (iii) giving notice to you'
+      quote_source: main
+    customer_data_training:
+      value: opt-out
+      quote: You agree that Meta may use your Content to train, develop, evaluate, and improve Meta’s artificial
+        intelligence models, products, and services.
+    cap_basis: greater-of
+    cap_lookback_months: 12
+  instruction_like_text: []
+  quotes_not_found_recorded_unclear: []
+  rule_changes: []
+- vendor: Microsoft
+  read: '2026-12-06'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  documents_read:
+  - main
+  - dpa
+  - sla
+  segment: enterprise
+  segment_reason: The Microsoft Customer Agreement is written for business customers ordering Products under an
+    agreement, with invoicing, partners and volume licensing terms.
+  ai_product: false
+  governing_law: Washington
+  document_date: March 2023
+  sla_document: Service Level Agreement for Microsoft Online Services (December 1, 2026), Virtual Machines section
+    (Availability Zones tier)
+  notes: 'SLA scored on Azure Virtual Machines, multi-zone tier: 99.99% (credits 10/25/100%); other tiers: availability
+    set 99.95%, single-instance 99.9%. SLA states no explicit percentage beyond credit thresholds. Subprocessor
+    notice: 6 months (x30=180) for Customer Data; 30 days for AI subprocessors and for Professional Services Data.
+    Deletion: 90-day limited-function period plus a further 90 days (180). Refund on for-cause termination is worded
+    as a credit for prepaid fees; scored present. Arbitration only referenced for individual-user supplemental terms,
+    not supplied; scored absent for business customers (courts specified).'
+  fields:
+    liability_cap:
+      status: present
+      quote: each party’s maximum, aggregate liability is the total amount of subscription fees Customer paid to
+        use the Product during the 12 months preceding the most recent incident giving rise to the claim(s).
+    auto_renewal:
+      status: present
+      quote: Subscriptions expire at the end of the applicable subscription period unless renewed. Some Subscriptions
+        renew automatically until canceled.
+    customer_tfc:
+      status: present
+      quote: Either party may terminate this Agreement without cause on 60 days’ notice.
+    unilateral_amendment:
+      status: present
+      quote: All other changes will apply when they are published on the Product Terms site.
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: Microsoft will defend Customer against any third-party claim to the extent it alleges that a Product
+        or Services Deliverable made available by Microsoft for a fee and used within the scope of the license granted
+        under this Agreement
+    warranty_disclaimer:
+      status: present
+      quote: Microsoft provides no other warranties or conditions and disclaims any other express, implied, or statutory
+        warranties and conditions, including warranties and conditions of quality, title, non-infringement, merchantability,
+        and fitness for a particular purpose.
+    dpa_available:
+      status: present
+      quote: will process Customer Data, Personal Data, and Professional Services Data as provided in this Agreement
+        and the DPA, which is incorporated by reference.
+    publicity_rights:
+      status: absent
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: present
+      quote: Uptime Percentage | Service Credit | < 99.99% | 10% | < 99% | 25% | < 95% | 100%
+      quote_source: sla
+    sla_credits_sole_remedy:
+      status: present
+      quote: Service Credits are your sole and exclusive remedy for any performance or availability issues for any
+        Service under the Agreement and this SLA.
+      quote_source: sla
+    breach_notification:
+      status: present
+      quote: For each security breach that is a Security Incident, notification by Microsoft (as described in the
+        “Security Incident Notification” section above) will be made without undue delay and, in any event, within
+        72 hours.
+      quote_source: dpa
+    suspension_right:
+      status: present
+      quote: Microsoft will give Customer 30 days’ notice before such suspension unless Microsoft’s charge against
+        Customer’s payment method is declined or Microsoft reasonably believes immediate suspension is required
+        to prevent unauthorized access to Customer Data
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: present
+      quote: These warranties do not apply to free, trial, preview, or prerelease products, or to components of
+        Products that Customer is permitted to redistribute.
+    sla_termination_right:
+      status: absent
+    subprocessor_notice:
+      status: present
+      quote: Microsoft will give Customer notice and, as applicable, update the website and provide Customer with
+        a mechanism to obtain notice of that update of any new Subprocessor at least 6 months in advance
+      quote_source: dpa
+    subprocessor_objection:
+      status: present
+      quote: If Customer does not approve of a new Subprocessor for an Online Service or Professional Services,
+        then Customer may terminate any subscription for the affected Online Service
+      quote_source: dpa
+    data_deletion_at_exit:
+      status: present
+      quote: After the 90-day retention period ends, Microsoft will disable Customer’s account and delete the Customer
+        Data and Personal Data stored in Online Services within an additional 90 days
+      quote_source: dpa
+    customer_audit_right:
+      status: present
+      quote: make available to Customer all information necessary to demonstrate compliance with the obligations
+        laid down in Article 28 of the GDPR and allow for and contribute to audits, including inspections, conducted
+        by Customer or another auditor mandated by Customer.
+      quote_source: dpa
+    audit_reports:
+      status: present
+      quote: Each audit will result in the generation of an audit report (“Microsoft Audit Report”), which Microsoft
+        will make available at https://servicetrust.microsoft.com/ or another location identified by Microsoft.
+      quote_source: dpa
+    customer_termination_for_cause:
+      status: present
+      quote: either party may terminate this Agreement on 30 days’ notice for material breach if the other party
+        fails to cure the breach within the 30-day notice period.
+      quote_source: main
+    cure_period:
+      status: present
+      quote: either party may terminate this Agreement on 30 days’ notice for material breach if the other party
+        fails to cure the breach within the 30-day notice period.
+      quote_source: main
+    refund_on_termination_for_cause:
+      status: present
+      quote: If Microsoft is in breach, Customer will receive a credit for any Subscription fees, including amounts
+        paid in advance for unused consumption for any usage period after the termination date.
+      quote_source: main
+    vendor_termination_for_convenience:
+      status: present
+      quote: Either party may terminate this Agreement without cause on 60 days’ notice.
+      quote_source: main
+    customer_data_training:
+      value: not-addressed
+    cap_basis: fees-lookback
+    sla_plan_scope: all-paid
+    cap_lookback_months: 12
+    breach_notification_hours: 72
+    sla_uptime_pct: 99.99
+    sla_max_credit_pct: 100
+    subprocessor_notice_days: 180
+    data_deletion_days: 180
+    cure_period_days: 30
+  instruction_like_text: []
+  quotes_not_found_recorded_unclear: []
+  rule_changes: []
+- vendor: Mistral AI
+  read: '2026-12-06'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  documents_read:
+  - main
+  - dpa
+  - other1
+  segment: enterprise
+  segment_reason: Commercial terms for organizations, accepted by click-through or an Order Form, with Order Form
+    precedence and separate consumer terms.
+  ai_product: true
+  governing_law: California (Americas); Singapore (APAC); France (all other customers)
+  document_date: 'Effective: September 25, 2026'
+  sla_document: null
+  notes: 'Governing law is by customer HQ region. Auto-renewal unclear: term is set by Order Form (not supplied).
+    Training: clause 4.2 mixes opt-in/opt-out defaults per product; DPA 2.3 says training unless opted out. Model
+    deprecation notice applies only to systemic-risk GPAI models (other1). No SLA document supplied or linked. Subprocessor
+    notice ''reasonable'', no days; deletion: 30 days is inaccessibility, not completion, so omitted. Termination
+    for cause: main gives customer none (Order Form may).'
+  fields:
+    liability_cap:
+      status: present
+      quote: EACH PARTY’S TOTAL AGGREGATE LIABILITY ARISING OUT OF OR RELATING TO THESE TERMS OR THE MISTRAL AI
+        PRODUCTS WILL NOT EXCEED THE TOTAL AMOUNTS PAID BY CUSTOMER TO MISTRAL AI IN THE TWELVE (12) MONTHS PRECEDING
+        THE EVENT(S) GIVING RISE TO THE CLAIM.
+    auto_renewal:
+      status: unclear
+    customer_tfc:
+      status: present
+      quote: If there are no Order Forms then in effect between Customer and Mistral AI, Customer may cease its
+        use of the Mistral AI Products at any time and terminate these Terms
+    unilateral_amendment:
+      status: present
+      quote: Mistral AI may update these Terms (including all applicable Additional Terms, our Usage Policy, and
+        other terms posted at https://legal.mistral.ai/terms) at any time
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: Mistral AI will indemnify, defend, and hold Customer harmless against any liabilities, damages, and
+        costs (including reasonable attorneys’ fees) in a third-party claim to the extent that the Mistral AI Products
+        provided by Mistral AI to Customer
+    warranty_disclaimer:
+      status: present
+      quote: THE MISTRAL AI PRODUCTS, DOCUMENTATION, AND CONFIGURATION RECOMMENDATIONS ARE PROVIDED 'AS IS,' WITHOUT
+        ANY WARRANTIES, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY
+    dpa_available:
+      status: present
+      quote: the Data Processing Agreement available at https://legal.mistral.ai/terms/data-processing-addendum
+        (or such other URL as Mistral AI may provide from time to time) will apply between the Parties.
+    publicity_rights:
+      status: absent
+    output_ownership:
+      status: present
+      quote: To the extent permitted by applicable law, Customer (i) retains all ownership rights in Customer Data
+        and (ii) owns all Output.
+    output_ip_indemnity:
+      status: absent
+    model_deprecation_notice:
+      status: present
+      quote: Mistral AI will give Customer reasonable prior notice before discontinuing the Covered Mistral AI Product,
+        unless a Competent Authority requires expedited action.
+      quote_source: other1
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: absent
+    sla_credits_sole_remedy:
+      status: not-applicable
+    breach_notification:
+      status: present
+      quote: Mistral AI shall notify Customer of any Personal Data Breach without undue delay after becoming aware
+        of such Personal Data Breach.
+      quote_source: dpa
+    suspension_right:
+      status: present
+      quote: Mistral AI reserves the right to immediately suspend or terminate Customer’s Mistral AI account or
+        Customer’s access to all or part of the Mistral AI Products
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: present
+      quote: any Beta Products are not a finished product, are provided solely on an “as-is” basis without any warranties
+        of any kind
+    subprocessor_notice:
+      status: present
+      quote: Mistral AI will provide reasonable notice to the Customer of any changes to the list of Subprocessors
+        prior to engaging such Subprocessor.
+      quote_source: dpa
+    subprocessor_objection:
+      status: present
+      quote: The Customer may only object in writing to Mistral AI’s appointment of a new Subprocessor within ten
+        (10) days of such notice
+      quote_source: dpa
+    data_deletion_at_exit:
+      status: present
+      quote: After the end of the provision of the Mistral AI Products, Mistral AI will delete or return to Customer
+        all Personal Data Processed on Customer’s behalf
+      quote_source: dpa
+    customer_audit_right:
+      status: present
+      quote: Customer may conduct up to one (1) on-site audit per year to verify Mistral AI’s compliance with this
+        DPA
+      quote_source: dpa
+    audit_reports:
+      status: absent
+    customer_termination_for_cause:
+      status: absent
+    cure_period:
+      status: absent
+    refund_on_termination_for_cause:
+      status: not-applicable
+    vendor_termination_for_convenience:
+      status: absent
+    customer_data_training:
+      value: opt-out
+      quote: Mistral AI will not use Customer Data or Outputs to train its artificial intelligence models except
+        (a) when you (i) opted-in to training on a Mistral AI Product set to opt-out by default
+    cap_basis: fees-lookback
+    cap_lookback_months: 12
+  instruction_like_text: []
+  quotes_not_found_recorded_unclear: []
+  rule_changes: []
+- vendor: Sana
+  read: '2026-12-06'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  documents_read:
+  - main
+  - sla
+  - dpa
+  segment: enterprise
+  segment_reason: Master Services Agreement entered by signed Service Order Form, for business subscribers.
+  ai_product: true
+  governing_law: Sweden
+  document_date: 'Last updated: 1 December 2026'
+  sla_document: 'Standard Service Level Agreement (Last updated: 14 February 2025), section 12 (Sana Platform)'
+  notes: 'Customer TFC absent: 6.1.1 fees non-cancelable; 5.3.1(a) only addresses payment on termination without
+    cause; EU Data Act switching (5.4) still leaves fees payable. SLA 99.95% is ''commercially reasonable efforts''
+    backed by credits (10% / 30%). Output IP indemnity absent: IP indemnity excludes claims arising from Subscriber
+    Data, and Output is Subscriber Data. Subprocessor notice is via subscribing to list. Publicity 13.3.1 consent
+    by default, 13.3.2 needs approval for reference use. No beta/preview clause found. Security Exhibit (Workday)
+    referenced, not supplied.'
+  fields:
+    liability_cap:
+      status: present
+      quote: will in no event either Party’s aggregate liability (together with all of its Affiliates) arising out
+        of or related to the Agreement (regardless of the number of individual incidents giving rise to liability)
+        exceed the total amount actually paid by Subscriber hereunder
+    auto_renewal:
+      status: present
+      quote: the Agreement shall automatically renew for a Renewal Term, unless terminated by either Party with
+        at least ninety (90) days written notice before the expiry of the relevant subscription term.
+    customer_tfc:
+      status: absent
+    unilateral_amendment:
+      status: present
+      quote: Any and all changes to the Agreement or Policies will be posted at www.sanalabs.com/legal
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: Sana will indemnify and defend Subscriber and its Affiliates, including its Affiliates’ officers, directors,
+        and employees, against any and all losses
+    warranty_disclaimer:
+      status: present
+      quote: Except as expressly provided in this Section 9, the Services are provided on an "as is" and "as available"
+        basis.
+    dpa_available:
+      status: present
+      quote: The terms of the DPA, available here, posted as of the Effective Date are hereby incorporated to this
+        Agreement by reference.
+    publicity_rights:
+      status: present
+      quote: Unless stated otherwise in the Service Order Form, each Party consents to the other Party’s use of
+        its company logo, company name, trademarks, quotes
+    output_ownership:
+      status: present
+      quote: As between the Parties and to the extent permitted by applicable law, Subscriber retains all Intellectual
+        Property Rights to the Input and owns all Output.
+    output_ip_indemnity:
+      status: absent
+    model_deprecation_notice:
+      status: unclear
+    liability_supercap:
+      status: present
+      quote: For any breach of Section 3.3 (Security and Data Protection), each party’s aggregate liability shall
+        be subject to a liability super cap which shall not exceed the lower of (i) ten times (10x)
+    sla_commitment:
+      status: present
+      quote: ‭ ‬‭Monthly‬‭Uptime‬‭Percentage‬‭of‬‭99.95%‬‭means‬‭that‬‭we‬‭will‬‭do‬‭our‬‭best‬‭efforts‬‭to‬‭ensure‬‭that‬
+        ‭you will experience no more than 21.54 minutes per month of Unavailability.‬
+      quote_source: sla
+    sla_credits_sole_remedy:
+      status: present
+      quote: ‭ nless‬ ‭otherwise‬ ‭provided‬ ‭in‬ ‭the‬ ‭Agreement,‬‭your‬‭sole‬‭and‬‭exclusive‬‭remedy‬‭for‬‭any‬‭unavailability,‬
+        U ‭non-performance,‬‭or‬‭other‬‭failure‬‭by‬‭us‬‭to‬‭provide‬‭the‬‭Services‬‭is‬‭the‬‭receipt‬‭of‬‭a‬‭Service‬‭Credit‬‭(if‬
+        ‭eligible) in accordance with the terms of this SLA.‬
+      quote_source: sla
+    breach_notification:
+      status: present
+      quote: If either Party becomes aware of a Security Breach, that Party must promptly notify the other Party,
+        unless legally prohibited from doing so, within 48 hours or any shorter period required by law
+    suspension_right:
+      status: present
+      quote: or if the violations require immediate action by Sana, Sana may suspend Subscriber’s access to the
+        Services until the requested action is taken or the violation has been remedied.
+    renewal_price_increase_cap:
+      status: present
+      quote: Sana reserves the right to annually increase its list price for the Services, however, in no event
+        shall such annual fee increase exceed 7.5%.
+    beta_carveout:
+      status: absent
+    sla_termination_right:
+      status: absent
+    subprocessor_notice:
+      status: present
+      quote: if Subscriber subscribes, Sana shall provide notification of any change of or new Sub-processor(s)
+        at least thirty (30) days prior to authorizing any new Sub-processor to Process Personal Data.
+      quote_source: dpa
+    subprocessor_objection:
+      status: present
+      quote: Subscriber may object to the Processing of Subscriber’s Personal Data, based on grounds regarding a
+        new Sub-processor’s ability to comply with Applicable Data Protection Laws
+      quote_source: dpa
+    data_deletion_at_exit:
+      status: present
+      quote: The Processor shall in any event delete all copies of Personal Data in its systems within 3 months
+        of the effective date of termination of the Agreement
+      quote_source: dpa
+    customer_audit_right:
+      status: present
+      quote: Sana will allow Subscriber or an independent auditor appointed by Subscriber to conduct an audit, subject
+        to the following
+      quote_source: dpa
+    audit_reports:
+      status: present
+      quote: Sana will make them available to Subscriber for the applicable Service through the Workday Trust Center
+      quote_source: dpa
+    customer_termination_for_cause:
+      status: present
+      quote: 'either Party may terminate the entire Agreement for cause with immediate effect if one or more of
+        the following events occurs:'
+      quote_source: main
+    cure_period:
+      status: present
+      quote: is capable of being cured but, upon thirty (30) days written notice to the other Party is not cured,
+        at the expiration of the notice period
+      quote_source: main
+    refund_on_termination_for_cause:
+      status: present
+      quote: If Subscriber terminates the Agreement in accordance with Section 5.2 (Termination for Cause), Sana
+        will refund any prepaid fees covering the remainder of the Service Term or Renewal Term
+      quote_source: main
+    vendor_termination_for_convenience:
+      status: absent
+    customer_data_training:
+      value: no-training
+      quote: For the avoidance of doubt, Interaction Data is not Subscriber Data and Sana does not use Subscriber
+        Data to train algorithms or generative AI models.
+    cap_basis: fees-lookback
+    sla_plan_scope: all-paid
+    renewal_notice_days: 90
+    cap_lookback_months: 12
+    breach_notification_hours: 48
+    sla_uptime_pct: 99.95
+    sla_max_credit_pct: 30
+    subprocessor_notice_days: 30
+    data_deletion_days: 90
+    cure_period_days: 30
+  instruction_like_text: []
+  quotes_not_found_recorded_unclear:
+  - model_deprecation_notice
+  rule_changes: []
+- vendor: Scribe
+  read: '2026-12-06'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  documents_read:
+  - main
+  segment: self-serve
+  segment_reason: Click-through Terms of Use for a workplace product bought via pricing page or self-serve checkout,
+    with orders and a separate Customer Agreement referenced but not supplied.
+  ai_product: false
+  governing_law: California
+  document_date: 'Last modified: August 7, 2026'
+  sla_document: null
+  notes: Only the main Terms of Use were supplied. They defer to a separate Customer Agreement/Order and Supplemental
+    Terms (not supplied) for customer data processing; no DPA or SLA is linked, so dpa_available, breach_notification
+    and the five DPA fields are unclear. Section 4.2 licence covers User Content (individual users' input); Customer
+    Agreement content is governed elsewhere. Subprocessors may be changed without notice (14.3). Liability cap is
+    greatest of 12-month fees or $1,000. Scribe is treated as a non-AI workflow documentation product (ai_product
+    false).
+  fields:
+    liability_cap:
+      status: present
+      quote: EXCEED THE AMOUNT THAT YOU HAVE ACTUALLY PAID TO SCRIBE IN IMMEDIATELY AVAILABLE FUNDS FOR THE SERVICES
+        IN THE TWELVE MONTHS PRECEDING THE EVENT THAT GAVE RISE TO LIABILITY, OR ONE THOUSAND DOLLARS ($1,000.00),
+        WHICHEVER IS GREATEST.
+    auto_renewal:
+      status: present
+      quote: your subscription will automatically renew for successive periods of equivalent duration (or the maximum
+        period that is permitted under applicable law), unless either you or Company gives the other written notice
+        of its intent not to renew
+    customer_tfc:
+      status: absent
+    unilateral_amendment:
+      status: present
+      quote: These Terms may be amended or updated from time-to-time without notice and with immediate effect upon
+        publishing the update Terms of Use
+    arbitration:
+      status: present
+      quote: will be resolved by binding arbitration before a neutral arbitrator subject to the rules and procedures
+        of an arbitral body, rather than in court before a judge and jury
+    class_action_waiver:
+      status: present
+      quote: ALL CLAIMS AND DISPUTES WITHIN THE SCOPE OF THIS ARBITRATION AGREEMENT MUST BE ARBITRATED AND MUST
+        BE ARBITRATED ON AN INDIVIDUAL BASIS AND NOT ON A CLASS, JOINT, COORDINATED OR COLLECTIVE BASIS
+    vendor_ip_indemnity:
+      status: present
+      quote: relating to or arising out of third-party claims to the extent resulting from or alleged to have resulted
+        from the Services’ infringement of a third party’s intellectual property rights
+    warranty_disclaimer:
+      status: present
+      quote: THE SERVICES AND OTHER COMPANY PROPERTIES ARE PROVIDED “AS IS”, “WHERE IS” AND “AS AVAILABLE”.
+    dpa_available:
+      status: unclear
+    publicity_rights:
+      status: absent
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: absent
+    sla_credits_sole_remedy:
+      status: not-applicable
+    breach_notification:
+      status: unclear
+    suspension_right:
+      status: present
+      quote: Immediately suspend your Account or any access to any of the Company Properties;
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: present
+      quote: SUCH FEATURES OR TOOLS ARE OFFERED SOLELY FOR EXPERIMENTAL PURPOSES AND WITHOUT ANY WARRANTY OF ANY
+        KIND, AND MAY BE MODIFIED OR DISCONTINUED AT COMPANY’S SOLE DISCRETION.
+    subprocessor_notice:
+      status: unclear
+    subprocessor_objection:
+      status: unclear
+    data_deletion_at_exit:
+      status: unclear
+    customer_audit_right:
+      status: unclear
+    audit_reports:
+      status: unclear
+    customer_termination_for_cause:
+      status: present
+      quote: In the event that Scribe materially breaches a material provision of these Terms and fails to cure
+        such material breach within thirty (30) days of receiving notice of such breach
+      quote_source: main
+    cure_period:
+      status: present
+      quote: In the event that Scribe materially breaches a material provision of these Terms and fails to cure
+        such material breach within thirty (30) days of receiving notice of such breach
+      quote_source: main
+    refund_on_termination_for_cause:
+      status: absent
+    vendor_termination_for_convenience:
+      status: absent
+    customer_data_training:
+      value: permitted
+      quote: including to train, fine-tune, validate, test, improve or deploy artificial intelligence and machine
+        learning models and algorithms,
+    cap_basis: greater-of
+    renewal_notice_days: 30
+    cap_lookback_months: 12
+    cure_period_days: 30
+  instruction_like_text: []
+  quotes_not_found_recorded_unclear: []
+  rule_changes: []
+adjudicators: &id001
+  a: claude-opus (Agent model "opus")
+  b: claude-sonnet (Agent model "sonnet")
+calls:
+- vendor: 37signals
+  field: auto_renewal
+  a:
+    answer: absent
+    reason: No clause states a term that renews automatically absent notice; the terms only imply recurring monthly
+      billing until cancellation and defer details to a Cancellation Policy not in the file.
+  b:
+    answer: absent
+    reason: The Terms of Service contain no renewal language; they only describe pay-in-advance billing cycles and
+      cancellation, with no statement that a term auto-renews.
+- vendor: Mistral AI
+  field: segment
+  a:
+    answer: self-serve
+    quote: Pricing for Customer’s use of the Mistral AI Products may be found on the Mistral AI pricing page unless
+      otherwise agreed upon by the Parties, including in a written ordering document executed by Customer and Mistral
+      AI (each, an “Order Form”).
+    reason: Business-only click-through terms accepted by clicking “I agree” at sign-up, priced from the public
+      pricing page with Order Forms optional (“if any”), so the document is primarily online developer/business
+      terms rather than order-form enterprise paper.
+  b:
+    answer: self-serve
+    quote: By (a) clicking on “I agree” (or any similar button or checkbox) at the time you sign up for a Mistral
+      AI Product, (b) executing an Order Form referencing these
+    reason: Business-only terms accepted mainly by click-through, with online pricing page and automatic monthly
+      charging for Customer Accounts; Order Forms are optional ('if any'), so not an order-form-based enterprise
+      document.
+- vendor: Sana
+  field: customer_tfc
+  a:
+    answer: present
+    quote: If Subscriber terminates this Agreement without cause prior to the end of the
+    reason: MSA §5.3.1(a) expressly contemplates Subscriber terminating without cause mid-term, owing remaining
+      charges (no refund); §5.4 Data Act switching likewise lets Subscriber end the Agreement on two months' notice
+      with fees payable.
+  b:
+    answer: present
+    quote: If Subscriber terminates this Agreement without cause prior to the end of the
+    reason: Section 5.3.1(a) expressly contemplates Subscriber terminating without cause mid-term with fees remaining
+      payable (no refund), i.e. termination for convenience without refund.
+applied:
+  'on': '2026-12-06'
+  vendors:
+    37signals:
+      base_quotes_found_in_new_texts: 2/8
+      base_confirmed: false
+      supplements_dropped:
+      - name: sla
+        source: 'vendor repository github.com/basecamp/policies at commit 05fb1f9d (2026-10-05), read 2026-11-29:
+          sla/index.md'
+        read: '2026-11-29'
+        reason: no longer published on 2026-12-06 (the vendor publishes no SLA page)
+      unresolved_recorded_unclear: []
+      unresolved_kept_first_reading: []
+      resolved_for_second:
+      - auto_renewal
+      refreshed: 16
+    Fireworks AI:
+      base_quotes_found_in_new_texts: 5/9
+      base_confirmed: false
+      ota_pin_removed:
+        repo: OpenTermsArchive/genai-versions
+        service: Fireworks AI
+        path: Fireworks AI/Terms of Service.md
+        commit: 4468e70a7deccd43e065c8ac489c77448020df45
+        version_date: '2026-06-30'
+        pinned: '2026-11-29'
+        quotes_verified: 9/9
+        status: verified
+      unresolved_recorded_unclear: []
+      unresolved_kept_first_reading: []
+      resolved_for_second: []
+      refreshed: 16
+    Meta (Llama API):
+      base_quotes_found_in_new_texts: 6/13
+      base_confirmed: false
+      ota_pin_removed:
+        repo: OpenTermsArchive/genai-versions
+        service: Llama API
+        path: Llama API/Terms of Service.md
+        commit: 3b31ba64badfc31e676c9819e36a5abede675220
+        version_date: '2026-09-23'
+        pinned: '2026-11-29'
+        quotes_verified: 13/13
+        status: verified
+      unresolved_recorded_unclear: []
+      unresolved_kept_first_reading: []
+      resolved_for_second: []
+      refreshed: 6
+    Microsoft:
+      base_quotes_found_in_new_texts: 12/12
+      base_confirmed: true
+      base_compared_with_new_readings:
+        calls: 30
+        first_reading_agrees: 27
+        second_reading_agrees: 27
+        differing:
+        - field: renewal_price_increase_cap
+          record: unclear
+          first: absent
+          second: absent
+        - field: customer_data_training
+          record: null
+          first: not-addressed
+          second: not-addressed
+        - field: breach_notification_hours
+          record: null
+          first: 72
+          second: 72
+      unresolved_recorded_unclear: []
+      unresolved_kept_first_reading: []
+      resolved_for_second: []
+      refreshed: 12
+    Mistral AI:
+      base_quotes_found_in_new_texts: 1/11
+      base_confirmed: false
+      ota_pin_removed:
+        repo: OpenTermsArchive/genai-versions
+        service: Le Chat
+        path: Le Chat/Terms of Service.md
+        commit: 2e78945323af0b5dd465b8c27790bf3bccee4035
+        version_date: '2025-10-28'
+        pinned: '2026-11-29'
+        quotes_verified: 11/11
+        status: verified
+        supplements:
+        - name: dpa
+          path: Le Chat/Data Processor Agreement.md
+          commit: 8349abf637ba45dde5a1b2093b2a88f9c09f76bc
+          version_date: '2025-11-28'
+      unresolved_recorded_unclear: []
+      unresolved_kept_first_reading: []
+      resolved_for_second: []
+      refreshed: 14
+    Sana:
+      base_quotes_found_in_new_texts: 3/16
+      base_confirmed: false
+      dpa_terms_confirmed: 'the block was read from the text read now (same SHA-256): kept; the new readings are
+        compared with it'
+      dpa_terms_compared_with_new_readings:
+        calls: 7
+        first_reading_agrees: 7
+        second_reading_agrees: 7
+        differing: []
+      termination_terms_confirmed: 'the block was read from the text read now (same SHA-256): kept; the new readings
+        are compared with it'
+      termination_terms_compared_with_new_readings:
+        calls: 5
+        first_reading_agrees: 5
+        second_reading_agrees: 5
+        differing: []
+      ota_pin_removed:
+        repo: OpenTermsArchive/genai-versions
+        service: Sana
+        path: Sana/Terms of Service.md
+        commit: 141f50ce04d906a31ae8809f2ef1b5f24948b321
+        version_date: '2025-12-20'
+        pinned: '2026-11-29'
+        quotes_verified: 16/16
+        status: verified
+        supplements:
+        - name: sla
+          path: Sana/Service Level Agreement.md
+          commit: cdc16eb693fb30d5eb380f3206ca0ac47ecf147c
+          version_date: '2025-12-20'
+        - name: dpa
+          path: Sana/Data Processor Agreement.md
+          commit: 71ec182a68ba17a54ea6d23b2eabc84a45835ea8
+          version_date: '2025-12-20'
+      unresolved_recorded_unclear: []
+      unresolved_kept_first_reading: []
+      resolved_for_second: []
+      refreshed: 5
+    Scribe:
+      base_quotes_found_in_new_texts: 2/10
+      base_confirmed: false
+      ota_pin_removed:
+        repo: OpenTermsArchive/genai-versions
+        service: Scribe
+        path: Scribe/Terms of Service.md
+        commit: c592787aaa2cd2ddb6c3eabec5591796899bccfd
+        version_date: '2025-12-10'
+        pinned: '2026-11-29'
+        quotes_verified: 10/10
+        status: verified
+      unresolved_recorded_unclear: []
+      unresolved_kept_first_reading: []
+      resolved_for_second: []
+      refreshed: 7
+census:
+  what: 'the two new readings of each re-harvested vendor compared, every difference adjudicated twice: a census
+    of the vendors re-read on 2026-12-06, not a draw. It never enters the per-field accuracy of the seeded audits.'
+  first_reader:
+  - claude-opus (Agent model "opus")
+  second_reader:
+  - claude-sonnet (Agent model "sonnet")
+  adjudicators: *id001
+  vendors:
+    37signals:
+      compared: 28
+      agreed: 27
+      resolved_for_first: 0
+      resolved_for_second: 1
+      unresolved: 0
+    Fireworks AI:
+      compared: 35
+      agreed: 35
+      resolved_for_first: 0
+      resolved_for_second: 0
+      unresolved: 0
+    Meta (Llama API):
+      compared: 25
+      agreed: 25
+      resolved_for_first: 0
+      resolved_for_second: 0
+      unresolved: 0
+    Microsoft:
+      compared: 39
+      agreed: 39
+      resolved_for_first: 0
+      resolved_for_second: 0
+      unresolved: 0
+    Mistral AI:
+      compared: 31
+      agreed: 30
+      resolved_for_first: 1
+      resolved_for_second: 0
+      unresolved: 0
+    Sana:
+      compared: 42
+      agreed: 41
+      resolved_for_first: 1
+      resolved_for_second: 0
+      unresolved: 0
+    Scribe:
+      compared: 25
+      agreed: 25
+      resolved_for_first: 0
+      resolved_for_second: 0
+      unresolved: 0
+  total:
+    compared: 225
+    agreed: 222
+    resolved_for_first: 2
+    resolved_for_second: 1
+    unresolved: 0
+batches:
+  2:
+    date: '2026-12-06'
+    texts:
+      Glean:
+      - role: main
+        document: Glean Terms of Service (Jun 5 2026)
+        url: https://www.glean.com/legal/terms
+        source: vendor page as it stood on 2026-12-06 (http, pdf)
+        words: 5324
+        sha256: f563755849ea7d697dfcfd0219f128df3ab9334b608df0d1470bc762f0a93d4e
+      - role: sla
+        document: Glean Customer Support SLA (Mar 6 2026)
+        url: https://www.glean.com/legal/sla
+        source: vendor page as it stood on 2026-12-06 (http, pdf)
+        words: 1484
+        sha256: bbbe262d3cc31fe76de4e32fac64e8e60dd9166c48bcfed1fb92bacc4d7edad0
+      - role: dpa
+        document: Glean Data Processing Addendum (Online, Mar 6 2026)
+        url: https://www.glean.com/legal/dpa
+        source: vendor page as it stood on 2026-12-06 (http, pdf)
+        words: 4552
+        sha256: 780cdabac1d6ec3ad71adde4f1266fa6cb9525a8851b06c2bdd8901b9d1d0a4d
+      - role: other1
+        document: Glean AI Addendum (Jun 5 2026)
+        url: https://www.glean.com/legal/ai-addendum
+        source: vendor page as it stood on 2026-12-06 (http, pdf)
+        words: 1167
+        sha256: 33162a87f45714657e8612638e43cf6e50bf89d233596853d3e7c51b0662e549
+      - role: other2
+        document: Glean Security and Privacy Standard (Aug 2026)
+        url: https://www.glean.com/legal/security-standard
+        source: vendor page as it stood on 2026-12-06 (http, pdf)
+        words: 4787
+        sha256: 3ad7597edda349a2c33d71afc1ba29a1c0ea28adac6739d0cb8ced5a483578e1
+      Cursor (Anysphere):
+      - role: main
+        document: Terms of Service
+        url: https://cursor.com/terms-of-service
+        source: vendor page as it stood on 2026-12-06 (http, html)
+        words: 5037
+        sha256: af1fb202b5b4a8f50568dc52dc0358e744851aa222cba594120348734077571f
+      Splunk:
+      - role: main
+        document: Splunk General Terms
+        url: https://www.splunk.com/en_us/legal/splunk-general-terms.html
+        source: vendor page as it stood on 2026-12-06 (http, html)
+        words: 9777
+        sha256: 7fe194e6a4d74e2f616fe60510be393f11f55dc3984b20bd8cb007a70c93769a
+      - role: sla
+        document: Splunk Cloud Platform Service Level Schedule
+        url: https://www.splunk.com/en_us/legal/splunk-cloud-service-level-schedule.html
+        source: vendor page as it stood on 2026-12-06 (http, html)
+        words: 1109
+        sha256: 45b23e99399f6b4ea8d29eb5be5a7919ccf60ea9591cdf474393dbd757e5bd23
+      - role: other1
+        document: Splunk Specific Terms
+        url: https://www.splunk.com/en_us/legal/splunk-specific-terms.html
+        source: vendor page as it stood on 2026-12-06 (http, html)
+        words: 8226
+        sha256: 1c9fb39d67e3e15dceb575916a12f90efc90af4e5013a15d613a3623a4f9419c
+    first:
+    - vendor: Cursor (Anysphere)
+      read: '2026-12-06'
+      reader_model: claude-opus (Agent model "opus")
+      documents_read:
+      - main
+      segment: self-serve
+      segment_reason: Click-through online terms for a developer coding tool bought via self-service subscription
+        plans, with MSA customers expressly carved out to their own agreement.
+      ai_product: true
+      governing_law: Texas
+      document_date: Last updated September 3, 2026
+      sla_document: null
+      notes: 'Only the main Terms were supplied; no DPA or SLA, and the Terms neither link nor incorporate a DPA
+        (only a Privacy Policy and AUP), so dpa_available is absent and the DPA fields not-applicable. Customers
+        with an MSA are governed by it instead (not supplied). Renewal cancellation must be made at least 24 hours
+        before renewal, so no day count recorded. customer_tfc is borderline: the customer may stop using the Service
+        and cancel at any time, without refund. No customer termination-for-breach right; the vendor may terminate
+        for violation of the Terms with no cure period, so cure_period is absent. Disputes go to Texas courts, not
+        arbitration. Vendor ''will strive'' to give advance notice before stopping a Service: not scored as a deprecation
+        commitment. Price changes need only advance notice.'
+      fields:
+        liability_cap:
+          status: present
+          quote: 'IS LIMITED TO THE GREATER OF: (A) THE AMOUNT YOU HAVE PAID TO ANYSPHERE FOR ACCESS TO AND USE
+            OF THE SERVICE IN THE SIX (6) MONTHS PRIOR TO THE EVENT OR CIRCUMSTANCE GIVING RISE TO THE CLAIM OR,
+            IF GREATER, (B) $100.'
+        auto_renewal:
+          status: present
+          quote: will automatically renew for successive periods of the same duration as the Initial Subscription
+            Period (the Initial Subscription Period and each such renewal period, each a “Subscription Period”)
+            unless you cancel the Subscription Service or we terminate it.
+        customer_tfc:
+          status: present
+          quote: 9. Termination. You may stop accessing the Services at any time. We reserve the right to modify,
+            suspend, or discontinue the Services
+        unilateral_amendment:
+          status: present
+          quote: All modifications will be effective when they are posted, and your continued accessing or use of
+            the Service will serve as confirmation of your acceptance of those modifications.
+        arbitration:
+          status: absent
+        class_action_waiver:
+          status: present
+          quote: YOU AND ANYSPHERE AGREE THAT EACH OF US MAY BRING CLAIMS AGAINST THE OTHER ONLY ON AN INDIVIDUAL
+            BASIS AND NOT AS A PLAINTIFF OR CLASS MEMBER IN ANY PURPORTED CLASS OR REPRESENTATIVE ACTION OR PROCEEDING.
+        vendor_ip_indemnity:
+          status: absent
+        warranty_disclaimer:
+          status: present
+          quote: THE SERVICE AND SUGGESTIONS ARE PROVIDED “AS IS” AND ON AN “AS AVAILABLE” BASIS. ANYSPHERE DISCLAIMS
+            ALL WARRANTIES OF ANY KIND, WHETHER EXPRESS OR IMPLIED,
+        dpa_available:
+          status: absent
+        publicity_rights:
+          status: absent
+        output_ownership:
+          status: present
+          quote: You retain all of your right, title, and interest that you have in Inputs, and Anysphere hereby
+            assigns to you all of our right, title, and interest if any in and to any Suggestions.
+        output_ip_indemnity:
+          status: absent
+        model_deprecation_notice:
+          status: absent
+        liability_supercap:
+          status: absent
+        sla_commitment:
+          status: absent
+        sla_credits_sole_remedy:
+          status: not-applicable
+        breach_notification:
+          status: absent
+        suspension_right:
+          status: present
+          quote: We reserve the right to modify, suspend, or discontinue the Services or your access to the Services,
+            in whole or in part, at any time without notice to you.
+        renewal_price_increase_cap:
+          status: absent
+        beta_carveout:
+          status: present
+          quote: Beta Services are provided on an "as-is" and "as available" basis without any warranty, support,
+            maintenance, or storage of any kind.
+        subprocessor_notice:
+          status: not-applicable
+        subprocessor_objection:
+          status: not-applicable
+        data_deletion_at_exit:
+          status: not-applicable
+        customer_audit_right:
+          status: not-applicable
+        audit_reports:
+          status: not-applicable
+        customer_termination_for_cause:
+          status: absent
+        cure_period:
+          status: absent
+        refund_on_termination_for_cause:
+          status: not-applicable
+        vendor_termination_for_convenience:
+          status: present
+          quote: If you have a Subscription Service, we may terminate the Subscription Service at any time for any
+            other reason. If we exercise this right, we will refund you on a pro rata basis
+          quote_source: main
+        customer_data_training:
+          value: opt-in
+          quote: ANYSPHERE WILL NOT USE CONTENT TO TRAIN, OR ALLOW ANY THIRD PARTY TO TRAIN, ANY AI MODELS, UNLESS
+            YOU’VE EXPLICITLY AGREED TO THE USE OF CONTENT FOR TRAINING.
+        cap_basis: greater-of
+        cap_lookback_months: 6
+      instruction_like_text: []
+      quotes_not_found_recorded_unclear: []
+      rule_changes: []
+    - vendor: Glean
+      read: '2026-12-06'
+      reader_model: claude-opus (Agent model "opus")
+      documents_read:
+      - main
+      - sla
+      - dpa
+      - other1
+      - other2
+      segment: enterprise
+      segment_reason: The Terms of Service govern business customers buying the Service on an Order Form (directly
+        or via a Reseller), with Subscription Terms, fees and support tiers set in the Order Form.
+      ai_product: true
+      governing_law: New York
+      document_date: Glean Terms of Service v5Jun2026
+      sla_document: Glean Customer Support SLA (Mar 6 2026), Section 7 Service Levels (single SLA for the Glean
+        Service)
+      notes: 'Main terms are two-column; quotes are single-column line fragments. Cap: 12-month fees; Data Protection
+        Claims Cap is greater of 2x fees, $250k, or $1M/$5M by fee level (super-cap). Order Forms terminate at term
+        end unless the Order Form says otherwise, so no auto-renewal in the terms. Output ownership via s.3.1 (Customer
+        Data ''including Input and Output''). Output indemnity (AI Addendum) only for Glean''s Model key. SLA uptime/credits
+        apply only to Premium Support (plan-gated); credits 10%/20%. Suspension only after 30 days'' uncured non-payment;
+        SLA exclusion mentions security-risk suspension but grants no right. s.12.1 lets either party terminate
+        on notice only when no Order Form is in effect: not scored as vendor TFC. DPA audit is by reports only;
+        SCCs incorporated by reference not counted. Order Form, Technical Services Addendum, AUP, BAA and subprocessor
+        list not supplied.'
+      fields:
+        liability_cap:
+          status: present
+          quote: LIABILITY UNDER THIS AGREEMENT SHALL NOT EXCEED
+        auto_renewal:
+          status: absent
+        customer_tfc:
+          status: absent
+        unilateral_amendment:
+          status: present
+          quote: subject matter hereof. From time to time, Glean may modify
+        arbitration:
+          status: absent
+        class_action_waiver:
+          status: absent
+        vendor_ip_indemnity:
+          status: present
+          quote: to any claim brought by a third party alleging that the Service
+        warranty_disclaimer:
+          status: present
+          quote: OUTPUT IS PROVIDED “AS IS,” AND GLEAN DISCLAIMS ALL
+        dpa_available:
+          status: present
+          quote: This Agreement includes any exhibits referenced in this Agreement, any Order Forms, DPA, BAA (as
+            applicable), or other agreement related to the Service and executed by the parties.
+        publicity_rights:
+          status: absent
+        output_ownership:
+          status: present
+          quote: parties, Customer or its licensors retain all right, title, and
+        output_ip_indemnity:
+          status: present
+          quote: against third-party intellectual property claims under the Agreement also applies to each Output
+          quote_source: other1
+        model_deprecation_notice:
+          status: absent
+        liability_supercap:
+          status: present
+          quote: TWO TIMES (2X) THE TOTAL FEES; (II) TWO HUNDRED
+        sla_commitment:
+          status: present
+          quote: exceed 99.9% uptime availability for every calendar month during the Subscription Term (the “Uptime
+            Commitment”)
+          quote_source: sla
+        sla_credits_sole_remedy:
+          status: present
+          quote: the remedies set forth in this section shall be Glean’s sole
+          quote_source: sla
+        breach_notification:
+          status: present
+          quote: without undue delay, but in no event more than seventy-two (72) hours after becoming aware of and
+            investigating any
+          quote_source: dpa
+        suspension_right:
+          status: absent
+        renewal_price_increase_cap:
+          status: absent
+        beta_carveout:
+          status: present
+          quote: (i) Trials are provided “as is” without Support,
+        sla_termination_right:
+          status: absent
+        subprocessor_notice:
+          status: present
+          quote: notify Customer in writing with at least thirty (30) days’ written notice including via the Services
+            or by updating our
+          quote_source: dpa
+        subprocessor_objection:
+          status: present
+          quote: Should Customer object (acting reasonably) to a new Subprocessor, upon prior written notice, Glean
+            will
+          quote_source: dpa
+        data_deletion_at_exit:
+          status: present
+          quote: Glean will delete Customer Personal Data following the termination of the Agreement, unless such
+          quote_source: dpa
+        customer_audit_right:
+          status: absent
+        audit_reports:
+          status: present
+          quote: and subject to the confidentiality obligations set forth in the Agreement, Glean agrees to make
+            available the Report and
+          quote_source: dpa
+        customer_termination_for_cause:
+          status: present
+          quote: 12.2 Termination for Cause. Either party may
+          quote_source: main
+        cure_period:
+          status: present
+          quote: Agreement and fails to cure such breach within 30 days from
+          quote_source: main
+        refund_on_termination_for_cause:
+          status: present
+          quote: 12.2(i), Customer shall be entitled to a refund of any prepaid
+          quote_source: main
+        vendor_termination_for_convenience:
+          status: absent
+        customer_data_training:
+          value: no-training
+          quote: Glean will not use Customer Data to train, re-train, improve, or fine-tune any AI
+          quote_source: other1
+        cap_basis: fees-lookback
+        sla_plan_scope: plan-gated
+        cap_lookback_months: 12
+        breach_notification_hours: 72
+        sla_uptime_pct: 99.9
+        sla_max_credit_pct: 20
+        subprocessor_notice_days: 30
+        cure_period_days: 30
+      instruction_like_text: []
+      quotes_not_found_recorded_unclear: []
+      rule_changes: []
+    - vendor: Splunk
+      read: '2026-12-06'
+      reader_model: claude-opus (Agent model "opus")
+      documents_read:
+      - main
+      - sla
+      - other1
+      segment: enterprise
+      segment_reason: The General Terms govern Offerings bought on an Order (quote or ordering document) through
+        Splunk, its distributors or resellers, written for business customers' Internal Business Purpose.
+      ai_product: false
+      governing_law: California
+      document_date: 'Last Updated: May 2026'
+      sla_document: Splunk Cloud Platform Service Level Schedule (Splunk Cloud Service), core service Splunk Cloud
+        Platform
+      notes: 'ai_product false: Splunk is a data/security platform; AI Offerings are features (other1), so AI-only
+        fields not-applicable, though other1 assigns Outputs to the customer and indemnifies Output IP claims. Training:
+        AI Service Data is opt-in, but Enterprise Security Threat Data may train models with no opt-out stated (other1).
+        Suspension: main allows it only on 5 days'' notice; immediate suspension applies to AI Offerings (other1).
+        Unilateral amendment rests on prospective changes to incorporated Specific Offering Terms. SLA: 100% quarterly;
+        max credit one month''s fees per quarter (recorded 100%). DPA, Security Exhibits, Support Terms, Offer Disclosures
+        and other services'' SLAs not supplied; DPA fields and breach_notification unclear. Main 4.3 deletes Customer
+        Content 30 days after termination (not scored as DPA).'
+      fields:
+        liability_cap:
+          status: present
+          quote: Each party’s aggregate liability, together with any of its Affiliates, arising out of or related
+            to these General Terms will not, in any event, exceed the total amount paid by you for the affected
+            Offering in the 12 months preceding the first incident out of which the liability arose.
+        auto_renewal:
+          status: present
+          quote: will automatically renew for an additional period of time equal to the length of the preceding
+            Term, unless one party notifies the other of its intent not to renew at least 1 day before the expiration
+            of the then current Term.
+        customer_tfc:
+          status: absent
+        unilateral_amendment:
+          status: present
+          quote: We may change the Specific Offering Terms at any time and without notice, provided these changes
+            will only apply to the Offerings ordered or renewed after the date of the change.
+        arbitration:
+          status: absent
+        class_action_waiver:
+          status: absent
+        vendor_ip_indemnity:
+          status: present
+          quote: We will defend and indemnify you, and pay all damages (including reasonable attorneys’ fees and
+            costs) awarded against you, or that are agreed to in a settlement, to the extent a claim, demand, suit
+            or proceeding is made or brought against you
+        warranty_disclaimer:
+          status: present
+          quote: the Offerings are provided “AS IS” with no other warranties or representations whatsoever express
+            or implied. We and our suppliers and licensors disclaim all warranties and representations not expressly
+            set out above
+        dpa_available:
+          status: present
+          quote: as described in the data protection agreement at https://www.splunk.com/en_us/legal/splunk-dpa.html
+            (which is incorporated by reference)
+        publicity_rights:
+          status: absent
+        output_ownership:
+          status: not-applicable
+        output_ip_indemnity:
+          status: not-applicable
+        model_deprecation_notice:
+          status: not-applicable
+        liability_supercap:
+          status: absent
+        sla_commitment:
+          status: present
+          quote: The Splunk Cloud Services will be available 100% of the time, as measured by Splunk over each calendar
+            quarter of the Subscription Term, and subject to the exclusions set forth below
+          quote_source: sla
+        sla_credits_sole_remedy:
+          status: present
+          quote: The service credit remedy set forth in this Service Level Schedule is the Customer's sole and exclusive
+            remedy for the unavailability of any applicable Splunk Cloud Service.
+          quote_source: sla
+        breach_notification:
+          status: unclear
+        suspension_right:
+          status: present
+          quote: believes your use of an AI Offering or Agentic AI Features may be in breach of the applicable terms
+            or could result in a potential harm to Splunk, Splunk customers, Splunk vendors, or the general public,
+            Splunk may immediately suspend your use of the AI Offering
+          quote_source: other1
+        renewal_price_increase_cap:
+          status: absent
+        beta_carveout:
+          status: present
+          quote: Trial Offerings, Beta Offerings, Test and Development and any free Offerings are provided "AS-IS"
+            without any indemnification, warranties, maintenance, support or service level commitments.
+        sla_termination_right:
+          status: absent
+        subprocessor_notice:
+          status: unclear
+        subprocessor_objection:
+          status: unclear
+        data_deletion_at_exit:
+          status: unclear
+        customer_audit_right:
+          status: unclear
+        audit_reports:
+          status: unclear
+        customer_termination_for_cause:
+          status: present
+          quote: Either party may terminate these General Terms, or any Offering, by written notice to the other
+            party in the event of a material breach of these General Terms, or the specific terms associated with
+            that Offering, that is not cured within 30 days of receipt of the notice.
+          quote_source: main
+        cure_period:
+          status: present
+          quote: in the event of a material breach of these General Terms, or the specific terms associated with
+            that Offering, that is not cured within 30 days of receipt of the notice.
+          quote_source: main
+        refund_on_termination_for_cause:
+          status: present
+          quote: If an Offering is terminated by you for our uncured material breach, we will refund you any prepaid
+            but unused Fees covering the remainder of the Term after the effective date of termination.
+          quote_source: main
+        vendor_termination_for_convenience:
+          status: absent
+        customer_data_training:
+          value: opt-in
+          quote: Splunk will not use your AI Service Data for Training and Fine-Tuning AI Models unless you affirmatively
+            opt in to such use through settings in the AI Offering controlled by your authorized administrator.
+          quote_source: other1
+        cap_basis: fees-lookback
+        sla_plan_scope: all-paid
+        renewal_notice_days: 1
+        cap_lookback_months: 12
+        sla_uptime_pct: 100
+        sla_max_credit_pct: 100
+        cure_period_days: 30
+      instruction_like_text: []
+      quotes_not_found_recorded_unclear: []
+      rule_changes: []
+    second:
+    - vendor: Cursor (Anysphere)
+      read: '2026-12-06'
+      reader_model: claude-sonnet (Agent model "sonnet")
+      documents_read:
+      - main
+      segment: self-serve
+      segment_reason: Click-through online terms of service for a developer coding product, with subscription plans
+        bought online and an MSA only for companies that have one.
+      ai_product: true
+      governing_law: Texas
+      document_date: Last updated September 3, 2026
+      sla_document: null
+      notes: 'Single document supplied (main); no DPA or SLA, so the five DPA fields are not-applicable because
+        dpa_available is absent. Privacy Policy and any MSA are referenced but not supplied; terms are silent on
+        breach notification (scored absent). customer_tfc scored absent: customer may only stop using the Service
+        or cancel before renewal (24 hours before renewal), no stated termination right. Renewal notice is 24 hours,
+        so no day count. cure_period scored absent: vendor may terminate for violation with no cure opportunity;
+        no customer for-cause right. Governing law Texas, courts only, no arbitration.'
+      fields:
+        liability_cap:
+          status: present
+          quote: 'IS LIMITED TO THE GREATER OF: (A) THE AMOUNT YOU HAVE PAID TO ANYSPHERE FOR ACCESS TO AND USE
+            OF THE SERVICE IN THE SIX (6) MONTHS PRIOR TO THE EVENT OR CIRCUMSTANCE GIVING RISE TO THE CLAIM OR,
+            IF GREATER, (B) $100.'
+        auto_renewal:
+          status: present
+          quote: will automatically renew for successive periods of the same duration as the Initial Subscription
+            Period
+        customer_tfc:
+          status: absent
+        unilateral_amendment:
+          status: present
+          quote: All modifications will be effective when they are posted, and your continued accessing or use of
+            the Service will serve as confirmation of your acceptance of those modifications.
+        arbitration:
+          status: absent
+        class_action_waiver:
+          status: present
+          quote: YOU AND ANYSPHERE AGREE THAT EACH OF US MAY BRING CLAIMS AGAINST THE OTHER ONLY ON AN INDIVIDUAL
+            BASIS AND NOT AS A PLAINTIFF OR CLASS MEMBER IN ANY PURPORTED CLASS OR REPRESENTATIVE ACTION OR PROCEEDING.
+        vendor_ip_indemnity:
+          status: absent
+        warranty_disclaimer:
+          status: present
+          quote: THE SERVICE AND SUGGESTIONS ARE PROVIDED “AS IS” AND ON AN “AS AVAILABLE” BASIS. ANYSPHERE DISCLAIMS
+            ALL WARRANTIES OF ANY KIND, WHETHER EXPRESS OR IMPLIED
+        dpa_available:
+          status: absent
+        publicity_rights:
+          status: absent
+        output_ownership:
+          status: present
+          quote: You retain all of your right, title, and interest that you have in Inputs, and Anysphere hereby
+            assigns to you all of our right, title, and interest if any in and to any Suggestions.
+        output_ip_indemnity:
+          status: absent
+        model_deprecation_notice:
+          status: absent
+        liability_supercap:
+          status: absent
+        sla_commitment:
+          status: absent
+        sla_credits_sole_remedy:
+          status: not-applicable
+        breach_notification:
+          status: absent
+        suspension_right:
+          status: present
+          quote: We reserve the right to modify, suspend, or discontinue the Services or your access to the Services,
+            in whole or in part, at any time without notice to you.
+        renewal_price_increase_cap:
+          status: absent
+        beta_carveout:
+          status: present
+          quote: Beta Services are provided on an "as-is" and "as available" basis without any warranty, support,
+            maintenance, or storage of any kind.
+        subprocessor_notice:
+          status: not-applicable
+        subprocessor_objection:
+          status: not-applicable
+        data_deletion_at_exit:
+          status: not-applicable
+        customer_audit_right:
+          status: not-applicable
+        audit_reports:
+          status: not-applicable
+        customer_termination_for_cause:
+          status: absent
+        cure_period:
+          status: absent
+        refund_on_termination_for_cause:
+          status: not-applicable
+        vendor_termination_for_convenience:
+          status: present
+          quote: If you have a Subscription Service, we may terminate the Subscription Service at any time for any
+            other reason.
+          quote_source: main
+        customer_data_training:
+          value: opt-in
+          quote: ANYSPHERE WILL NOT USE CONTENT TO TRAIN, OR ALLOW ANY THIRD PARTY TO TRAIN, ANY AI MODELS, UNLESS
+            YOU’VE EXPLICITLY AGREED TO THE USE OF CONTENT FOR TRAINING.
+        cap_basis: greater-of
+        cap_lookback_months: 6
+      instruction_like_text: []
+      quotes_not_found_recorded_unclear: []
+      rule_changes: []
+    - vendor: Glean
+      read: '2026-12-06'
+      reader_model: claude-sonnet (Agent model "sonnet")
+      documents_read:
+      - main
+      - sla
+      - dpa
+      - other1
+      - other2
+      segment: enterprise
+      segment_reason: Enterprise Terms of Service for business customers buying via Order Forms or resellers.
+      ai_product: true
+      governing_law: New York
+      document_date: Glean Terms of Service v5Jun2026
+      sla_document: Glean Customer Support SLA, sections 7-8 (Service Levels, Service Credits; Premium Support tier)
+      notes: Main terms are two-column in the file, so quotes are single-line fragments. General cap is fees paid
+        or payable in prior 12 months; data protection claims get a higher cap (11(C)). SLA 99.9% applies only to
+        Premium Support purchasers (plan-gated); credits 10% or 20%. Auto-renewal, renewal pricing and renewal notice
+        are not in the main terms (Order Form not supplied); scored absent. Section 12.1 lets either party end the
+        agreement on notice only when no Order Form is in effect; scored vendor TfC absent. Training commitment
+        and output indemnity are in the AI Addendum; output indemnity applies only with Glean's model key. Suspension
+        is only after nonpayment notice and cure.
+      fields:
+        liability_cap:
+          status: present
+          quote: LIABILITY UNDER THIS AGREEMENT SHALL NOT EXCEED
+        auto_renewal:
+          status: absent
+        customer_tfc:
+          status: absent
+        unilateral_amendment:
+          status: present
+          quote: subject matter hereof. From time to time, Glean may modify
+        arbitration:
+          status: absent
+        class_action_waiver:
+          status: absent
+        vendor_ip_indemnity:
+          status: present
+          quote: infringes a copyright, trademark, or U.S. patent, or
+        warranty_disclaimer:
+          status: present
+          quote: OUTPUT IS PROVIDED “AS IS,” AND GLEAN DISCLAIMS ALL
+        dpa_available:
+          status: present
+          quote: Forms, DPA, BAA (as applicable), or other agreement related to the Service and executed by the
+            parties.
+        publicity_rights:
+          status: absent
+        output_ownership:
+          status: present
+          quote: in the course of operation of the Service, including Input and
+        output_ip_indemnity:
+          status: present
+          quote: against third-party intellectual property claims under the Agreement also applies to each Output,
+            subject to the
+          quote_source: other1
+        model_deprecation_notice:
+          status: absent
+        liability_supercap:
+          status: present
+          quote: TWO TIMES (2X) THE TOTAL FEES; (II) TWO HUNDRED
+        sla_commitment:
+          status: present
+          quote: exceed 99.9% uptime availability for every calendar month during the Subscription Term (the “Uptime
+            Commitment”); and (ii)
+          quote_source: sla
+        sla_credits_sole_remedy:
+          status: present
+          quote: obligation and Customer’s exclusive remedy with respect to any failure by Glean to meet the Service
+            Levels.
+          quote_source: sla
+        breach_notification:
+          status: present
+          quote: without undue delay, but in no event more than seventy-two (72) hours after becoming aware of and
+            investigating any
+          quote_source: dpa
+        suspension_right:
+          status: absent
+        renewal_price_increase_cap:
+          status: absent
+        beta_carveout:
+          status: present
+          quote: 'Agreement: (i) Trials are provided “as is” without Support,'
+        sla_termination_right:
+          status: absent
+        subprocessor_notice:
+          status: present
+          quote: notify Customer in writing with at least thirty (30) days’ written notice including via the Services
+            or by updating our
+          quote_source: dpa
+        subprocessor_objection:
+          status: present
+          quote: appointment. Should Customer object (acting reasonably) to a new Subprocessor, upon prior written
+            notice, Glean will
+          quote_source: dpa
+        data_deletion_at_exit:
+          status: present
+          quote: DATA ERASURE. Glean will delete Customer Personal Data following the termination of the Agreement,
+            unless such
+          quote_source: dpa
+        customer_audit_right:
+          status: absent
+        audit_reports:
+          status: present
+          quote: and subject to the confidentiality obligations set forth in the Agreement, Glean agrees to make
+            available the Report and
+          quote_source: dpa
+        customer_termination_for_cause:
+          status: present
+          quote: the other party (i) materially breaches any provision of this
+          quote_source: main
+        cure_period:
+          status: present
+          quote: Agreement and fails to cure such breach within 30 days from
+          quote_source: main
+        refund_on_termination_for_cause:
+          status: present
+          quote: 12.2(i), Customer shall be entitled to a refund of any prepaid
+          quote_source: main
+        vendor_termination_for_convenience:
+          status: absent
+        customer_data_training:
+          value: no-training
+          quote: Glean will not use Customer Data to train, re-train, improve, or fine-tune any AI
+          quote_source: other1
+        cap_basis: fees-lookback
+        sla_plan_scope: plan-gated
+        cap_lookback_months: 12
+        breach_notification_hours: 72
+        sla_uptime_pct: 99.9
+        sla_max_credit_pct: 20
+        subprocessor_notice_days: 30
+        cure_period_days: 30
+      instruction_like_text: []
+      quotes_not_found_recorded_unclear: []
+      rule_changes: []
+    - vendor: Splunk
+      read: '2026-12-06'
+      reader_model: claude-sonnet (Agent model "sonnet")
+      documents_read:
+      - main
+      - sla
+      - other1
+      segment: enterprise
+      segment_reason: Splunk General Terms govern Offerings bought via Orders from Splunk or approved resellers
+        by business customers.
+      ai_product: false
+      governing_law: California
+      document_date: 'Last Updated: May 2026'
+      sla_document: 'Splunk Cloud Platform Service Level Schedule (core service: Splunk Cloud Platform)'
+      notes: 'No dpa document supplied: DPA fields and breach_notification are unclear (terms only say breach notification
+        procedures exist). Core product is not an AI model, so ai_product false. Training: opt-in applies to AI
+        Offerings; Enterprise Security Threat Data may be used for training models with no opt-out stated (other1).
+        Suspension: main needs 5 days'' notice; immediate suspension only for AI Offerings. SLA credit cap is one
+        month''s fees per quarter. Publicity needs prior approval.'
+      fields:
+        liability_cap:
+          status: present
+          quote: will not, in any event, exceed the total amount paid by you for the affected Offering in the 12
+            months preceding the first incident out of which the liability arose.
+        auto_renewal:
+          status: present
+          quote: will automatically renew for an additional period of time equal to the length of the preceding
+            Term, unless one party notifies the other of its intent not to renew at least 1 day before the expiration
+            of the then current Term.
+        customer_tfc:
+          status: absent
+        unilateral_amendment:
+          status: present
+          quote: We may change the Specific Offering Terms at any time and without notice, provided these changes
+            will only apply to the Offerings ordered or renewed after the date of the change.
+        arbitration:
+          status: absent
+        class_action_waiver:
+          status: absent
+        vendor_ip_indemnity:
+          status: present
+          quote: We will defend and indemnify you, and pay all damages (including reasonable attorneys’ fees and
+            costs) awarded against you, or that are agreed to in a settlement,
+        warranty_disclaimer:
+          status: present
+          quote: the Offerings are provided “AS IS” with no other warranties or representations whatsoever express
+            or implied.
+        dpa_available:
+          status: present
+          quote: as described in the data protection agreement at https://www.splunk.com/en_us/legal/splunk-dpa.html
+            (which is incorporated by reference).
+        publicity_rights:
+          status: absent
+        output_ownership:
+          status: not-applicable
+        output_ip_indemnity:
+          status: not-applicable
+        model_deprecation_notice:
+          status: not-applicable
+        liability_supercap:
+          status: absent
+        sla_commitment:
+          status: present
+          quote: The Splunk Cloud Services will be available 100% of the time, as measured by Splunk over each calendar
+            quarter of the Subscription Term,
+          quote_source: sla
+        sla_credits_sole_remedy:
+          status: present
+          quote: The service credit remedy set forth in this Service Level Schedule is the Customer's sole and exclusive
+            remedy for the unavailability of any applicable Splunk Cloud Service.
+          quote_source: sla
+        breach_notification:
+          status: unclear
+        suspension_right:
+          status: present
+          quote: Splunk may immediately suspend your use of the AI Offering or Agentic AI Features.
+          quote_source: other1
+        renewal_price_increase_cap:
+          status: absent
+        beta_carveout:
+          status: present
+          quote: Trial Offerings, Beta Offerings, Test and Development and any free Offerings are provided "AS-IS"
+            without any indemnification, warranties, maintenance, support or service level commitments.
+        sla_termination_right:
+          status: absent
+        subprocessor_notice:
+          status: unclear
+        subprocessor_objection:
+          status: unclear
+        data_deletion_at_exit:
+          status: unclear
+        customer_audit_right:
+          status: unclear
+        audit_reports:
+          status: unclear
+        customer_termination_for_cause:
+          status: present
+          quote: Either party may terminate these General Terms, or any Offering, by written notice to the other
+            party in the event of a material breach of these General Terms,
+          quote_source: main
+        cure_period:
+          status: present
+          quote: in the event of a material breach of these General Terms, or the specific terms associated with
+            that Offering, that is not cured within 30 days of receipt of the notice.
+          quote_source: main
+        refund_on_termination_for_cause:
+          status: present
+          quote: If an Offering is terminated by you for our uncured material breach, we will refund you any prepaid
+            but unused Fees covering the remainder of the Term after the effective date of termination.
+          quote_source: main
+        vendor_termination_for_convenience:
+          status: absent
+        customer_data_training:
+          value: opt-in
+          quote: Splunk will not use your AI Service Data for Training and Fine-Tuning AI Models unless you affirmatively
+            opt in to such use through settings in the AI Offering
+          quote_source: other1
+        cap_basis: fees-lookback
+        sla_plan_scope: all-paid
+        renewal_notice_days: 1
+        cap_lookback_months: 12
+        sla_uptime_pct: 100
+        sla_max_credit_pct: 100
+        cure_period_days: 30
+      instruction_like_text: []
+      quotes_not_found_recorded_unclear: []
+      rule_changes: []
+    adjudicators: &id002
+      a: claude-opus (Agent model "opus")
+      b: claude-sonnet (Agent model "sonnet")
+    calls:
+    - vendor: Cursor (Anysphere)
+      field: customer_tfc
+      a:
+        answer: present
+        quote: You may cancel the Subscription Service by using the cancellation functionality made available in
+          your billing menu or by contacting us at
+        reason: Main ToS lets the customer cancel the subscription at any time via billing menu or email (effective
+          before next renewal, no cause needed), and section 9 says the customer may stop using the Services at
+          any time.
+      b:
+        answer: present
+        quote: You may cancel the Subscription Service by using the cancellation functionality made available in
+          your billing menu or by contacting us at hi@cursor.com.
+        reason: Customer may cancel a subscription at any time without cause (no refund promised); the rule counts
+          convenience termination with or without refund, though effect is stopping renewal.
+    not_fetchable:
+      Splunk:
+      - role: dpa
+        document: Splunk Data Processing Addendum (US-based, Dec 2024)
+        url: https://www.splunk.com/en_us/pdfs/legal/splunk-us-based-dpa-dec-2024.pdf
+        reason: HTTP 403 from the site on 2026-12-05 and 2026-12-06
+    applied:
+      'on': '2026-12-06'
+      vendors:
+        Cursor (Anysphere):
+          base_quotes_found_in_new_texts: 10/11
+          base_confirmed: false
+          ota_pin_removed:
+            repo: OpenTermsArchive/genai-versions
+            service: Cursor
+            path: Cursor/Terms of Service.md
+            commit: dcd180d489fd87f255d9c6365fc4de729f148c0c
+            version_date: '2025-09-18'
+            pinned: '2026-11-29'
+            quotes_verified: 11/11
+            status: verified
+          unresolved_recorded_unclear: []
+          unresolved_kept_first_reading: []
+          resolved_for_second: []
+          refreshed: 6
+        Glean:
+          base_quotes_found_in_new_texts: 13/13
+          base_confirmed: true
+          base_compared_with_new_readings:
+            calls: 30
+            first_reading_agrees: 30
+            second_reading_agrees: 30
+            differing: []
+          unresolved_recorded_unclear: []
+          unresolved_kept_first_reading: []
+          resolved_for_second: []
+          refreshed: 11
+        Splunk:
+          base_quotes_found_in_new_texts: 11/11
+          base_confirmed: true
+          not_fetchable:
+            documents:
+            - role: dpa
+              document: Splunk Data Processing Addendum (US-based, Dec 2024)
+              url: https://www.splunk.com/en_us/pdfs/legal/splunk-us-based-dpa-dec-2024.pdf
+              reason: HTTP 403 from the site on 2026-12-05 and 2026-12-06
+            kept_as_they_stand:
+            - audit_reports
+            - breach_notification
+            - customer_audit_right
+            - data_deletion_at_exit
+            - subprocessor_notice
+            - subprocessor_objection
+            rule: 'protocol step 6: a supplement that could not be fetched again keeps its own read date and source;
+              the calls taken from it are kept whatever the new readings say, and its quotes are left out of the
+              base-confirmation test and the manifest''s quote count'
+          base_compared_with_new_readings:
+            calls: 30
+            first_reading_agrees: 28
+            second_reading_agrees: 28
+            differing:
+            - field: breach_notification
+              record: present
+              first: unclear
+              second: unclear
+            - field: sla_max_credit_pct
+              record: null
+              first: 100
+              second: 100
+          dpa_terms_kept: 'read from a document that cannot be fetched again: kept as it stands'
+          termination_terms_confirmed: 'the block was read from the text read now (same SHA-256): kept; the new
+            readings are compared with it'
+          termination_terms_compared_with_new_readings:
+            calls: 5
+            first_reading_agrees: 5
+            second_reading_agrees: 5
+            differing: []
+          unresolved_recorded_unclear: []
+          unresolved_kept_first_reading: []
+          resolved_for_second: []
+          refreshed: 0
+    census:
+      what: 'the two new readings of each re-harvested vendor compared, every difference adjudicated twice: a census
+        of the vendors re-read on 2026-12-06, not a draw. It never enters the per-field accuracy of the seeded audits.'
+      first_reader:
+      - claude-opus (Agent model "opus")
+      second_reader:
+      - claude-sonnet (Agent model "sonnet")
+      adjudicators: *id002
+      vendors:
+        Cursor (Anysphere):
+          compared: 27
+          agreed: 26
+          resolved_for_first: 1
+          resolved_for_second: 0
+          unresolved: 0
+        Glean:
+          compared: 41
+          agreed: 41
+          resolved_for_first: 0
+          resolved_for_second: 0
+          unresolved: 0
+        Splunk:
+          compared: 31
+          agreed: 31
+          resolved_for_first: 0
+          resolved_for_second: 0
+          unresolved: 0
+      total:
+        compared: 99
+        agreed: 98
+        resolved_for_first: 1
+        resolved_for_second: 0
+        unresolved: 0
+  3:
+    date: '2026-12-06'
+    texts:
+      Splunk:
+      - role: main
+        document: Splunk General Terms
+        url: https://www.splunk.com/en_us/legal/splunk-general-terms.html
+        source: vendor page as it stood on 2026-12-06 (http, html)
+        words: 9777
+        sha256: 7fe194e6a4d74e2f616fe60510be393f11f55dc3984b20bd8cb007a70c93769a
+      - role: sla
+        document: Splunk Cloud Platform Service Level Schedule
+        url: https://www.splunk.com/en_us/legal/splunk-cloud-service-level-schedule.html
+        source: vendor page as it stood on 2026-12-06 (http, html)
+        words: 1109
+        sha256: 45b23e99399f6b4ea8d29eb5be5a7919ccf60ea9591cdf474393dbd757e5bd23
+      - role: other1
+        document: Splunk Specific Terms
+        url: https://www.splunk.com/en_us/legal/splunk-specific-terms.html
+        source: vendor page as it stood on 2026-12-06 (http, html)
+        words: 8226
+        sha256: 1c9fb39d67e3e15dceb575916a12f90efc90af4e5013a15d613a3623a4f9419c
+      - role: dpa
+        document: Splunk Data Protection Agreement
+        url: https://www.splunk.com/en_us/pdfs/legal/splunk-data-protection-agreeement.pdf
+        source: vendor page as it stood on 2026-12-06 (http, pdf)
+        words: 2545
+        sha256: 62419d34a336a700b6110713050fc6821911193b3963664fcf8a655f457b651f
+    first:
+    - vendor: Splunk
+      read: '2026-12-06'
+      reader_model: claude-opus (Agent model "opus")
+      documents_read:
+      - main
+      - sla
+      - other1
+      - dpa
+      segment: enterprise
+      segment_reason: The General Terms govern Offerings bought on Orders (quotes or ordering documents) from Splunk
+        or Approved Sources by business customers for Internal Business Purpose, with an order-based Term.
+      ai_product: false
+      governing_law: California
+      document_date: 'Last Updated: May 2026'
+      sla_document: Splunk Cloud Platform Service Level Schedule (Splunk Cloud Service), the core Splunk Cloud Platform
+        service
+      notes: 'ai_product false: Splunk is a data platform; AI Offerings are features (Specific Terms, other1), which
+        grant output ownership and an output IP indemnity. Training: AI Service Data is opt-in (other1), but Enterprise
+        Security Threat Data may be used for training models with no opt-out stated in the text; Attack Analyzer
+        content is used for product improvement. SLA max credit is one month''s fees per quarter (no percentage
+        stated, so omitted). Suspension in main requires 5 days'' notice; immediate suspension only for AI Offerings
+        (other1). Unilateral amendment rests on the right to change incorporated Specific Offering Terms without
+        notice (prospective orders/renewals only). DPA: deletion/return on request ''without undue delay'' (main
+        gives 30 days retrieval then deletion); audit clause gives information and reports only. DPA refers to an
+        Information Security Exhibit, Offer Disclosures and Cisco DPA Portal transfer mechanisms not supplied.'
+      fields:
+        liability_cap:
+          status: present
+          quote: Each party’s aggregate liability, together with any of its Affiliates, arising out of or related
+            to these General Terms will not, in any event, exceed the total amount paid by you for the affected
+            Offering in the 12 months preceding the first incident
+        auto_renewal:
+          status: present
+          quote: will automatically renew for an additional period of time equal to the length of the preceding
+            Term, unless one party notifies the other of its intent not to renew at least 1 day before the expiration
+            of the then current Term
+        customer_tfc:
+          status: absent
+        unilateral_amendment:
+          status: present
+          quote: We may change the Specific Offering Terms at any time and without notice, provided these changes
+            will only apply to the Offerings ordered or renewed after the date of the change.
+        arbitration:
+          status: absent
+        class_action_waiver:
+          status: absent
+        vendor_ip_indemnity:
+          status: present
+          quote: by a third party (including those brought by a government entity) alleging that your use of an
+            Offering infringes or misappropriates such third party’s patent, copyright, trademark or trade secret
+            (a “Customer Claim”)
+        warranty_disclaimer:
+          status: present
+          quote: the Offerings are provided “AS IS” with no other warranties or representations whatsoever express
+            or implied. We and our suppliers and licensors disclaim all warranties and representations not expressly
+            set out above
+        dpa_available:
+          status: present
+          quote: We will follow globally recognized data protection principles for the processing of personal data
+            as described in the data protection agreement at https://www.splunk.com/en_us/legal/splunk-dpa.html
+            (which is incorporated by reference).
+        publicity_rights:
+          status: absent
+        output_ownership:
+          status: not-applicable
+        output_ip_indemnity:
+          status: not-applicable
+        model_deprecation_notice:
+          status: not-applicable
+        liability_supercap:
+          status: absent
+        sla_commitment:
+          status: present
+          quote: The Splunk Cloud Services will be available 100% of the time, as measured by Splunk over each calendar
+            quarter of the Subscription Term, and subject to the exclusions set forth below (the “Service Level
+            Commitment”).
+          quote_source: sla
+        sla_credits_sole_remedy:
+          status: present
+          quote: The service credit remedy set forth in this Service Level Schedule is the Customer's sole and exclusive
+            remedy for the unavailability of any applicable Splunk Cloud Service.
+          quote_source: sla
+        breach_notification:
+          status: present
+          quote: Splunk will notify You within 48 hours of confirmation of a Data Breach under applicable law relating
+            to Your Personal Data.
+          quote_source: dpa
+        suspension_right:
+          status: present
+          quote: believes your use of an AI Offering or Agentic AI Features may be in breach of the applicable terms
+            or could result in a potential harm to Splunk, Splunk customers, Splunk vendors, or the general public,
+            Splunk may immediately suspend your use
+          quote_source: other1
+        renewal_price_increase_cap:
+          status: absent
+        beta_carveout:
+          status: present
+          quote: Trial Offerings, Beta Offerings, Test and Development and any free Offerings are provided "AS-IS"
+            without any indemnification, warranties, maintenance, support or service level commitments.
+        sla_termination_right:
+          status: absent
+        subprocessor_notice:
+          status: present
+          quote: Splunk will not subcontract its obligations under this DPA to new Subprocessors, in whole or in
+            part, without providing You with at least 30 days advance notice
+          quote_source: dpa
+        subprocessor_objection:
+          status: present
+          quote: If within 10 days of Splunk’s notice, You object to the proposed sub- contracting by providing
+            reasonable grounds related to the protection of the Personal Data
+          quote_source: dpa
+        data_deletion_at_exit:
+          status: present
+          quote: on termination of the DPA for whatever reason, cease to Process Personal Data, and upon your written
+            request and without undue delay, (i) return, or make available for return, Personal Data in its possession
+            or control, or (ii) securely delete
+          quote_source: dpa
+        customer_audit_right:
+          status: absent
+        audit_reports:
+          status: present
+          quote: including copies of third-party audit reports or certifications it maintains in the ordinary course
+            of business (such as SOC1, SOC2, SOC3 attestations, or ISO 27001:2013 certifications
+          quote_source: dpa
+        customer_termination_for_cause:
+          status: present
+          quote: Either party may terminate these General Terms, or any Offering, by written notice to the other
+            party in the event of a material breach of these General Terms
+          quote_source: main
+        cure_period:
+          status: present
+          quote: in the event of a material breach of these General Terms, or the specific terms associated with
+            that Offering, that is not cured within 30 days of receipt of the notice
+          quote_source: main
+        refund_on_termination_for_cause:
+          status: present
+          quote: If an Offering is terminated by you for our uncured material breach, we will refund you any prepaid
+            but unused Fees covering the remainder of the Term after the effective date of termination.
+          quote_source: main
+        vendor_termination_for_convenience:
+          status: absent
+        customer_data_training:
+          value: opt-in
+          quote: Splunk will not use your AI Service Data for Training and Fine-Tuning AI Models unless you affirmatively
+            opt in to such use through settings in the AI Offering controlled by your authorized administrator.
+          quote_source: other1
+        cap_basis: fees-lookback
+        sla_plan_scope: all-paid
+        renewal_notice_days: 1
+        cap_lookback_months: 12
+        breach_notification_hours: 48
+        sla_uptime_pct: 100
+        subprocessor_notice_days: 30
+        cure_period_days: 30
+      instruction_like_text: []
+      quotes_not_found_recorded_unclear: []
+      rule_changes: []
+    second:
+    - vendor: Splunk
+      read: '2026-12-06'
+      reader_model: claude-sonnet (Agent model "sonnet")
+      documents_read:
+      - main
+      - sla
+      - other1
+      - dpa
+      segment: enterprise
+      segment_reason: Splunk General Terms govern Offerings bought on Orders from Splunk or Approved Sources, written
+        for business customers.
+      ai_product: false
+      governing_law: California
+      document_date: 'Last Updated: May 2026'
+      sla_document: 'Splunk Cloud Platform Service Level Schedule (core service: Splunk Cloud Platform)'
+      notes: 'Splunk is a data platform; AI is an add-on, so ai_product false. Training: Enterprise Security Threat
+        Data may be used to train models with no opt-out (scored permitted); separate AI Offerings terms are opt-in
+        for Training and Fine-Tuning. SLA: 100% quarterly commitment with credits in hours/days up to one month
+        of fees. Suspension: main terms need 5 days notice, but AI Offerings terms allow immediate suspension. Publicity
+        requires prior approval. cure_period quote is the general 30-day cure.'
+      fields:
+        liability_cap:
+          status: present
+          quote: Each party’s aggregate liability, together with any of its Affiliates, arising out of or related
+            to these General Terms will not, in any event, exceed the total amount paid by you for the affected
+            Offering in the 12 months preceding the first incident out of which the liability arose.
+        auto_renewal:
+          status: present
+          quote: will automatically renew for an additional period of time equal to the length of the preceding
+            Term, unless one party notifies the other of its intent not to renew at least 1 day before the expiration
+            of the then current Term.
+        customer_tfc:
+          status: absent
+        unilateral_amendment:
+          status: present
+          quote: We may change the Specific Offering Terms at any time and without notice, provided these changes
+            will only apply to the Offerings ordered or renewed after the date of the change.
+        arbitration:
+          status: absent
+        class_action_waiver:
+          status: absent
+        vendor_ip_indemnity:
+          status: present
+          quote: We will defend and indemnify you, and pay all damages (including reasonable attorneys’ fees and
+            costs) awarded against you, or that are agreed to in a settlement, to the extent a claim, demand, suit
+            or proceeding is made or brought against you or your Affiliates by a third party
+        warranty_disclaimer:
+          status: present
+          quote: Except as expressly set out above, and to the extent allowed by law, the Offerings are provided
+            “AS IS” with no other warranties or representations whatsoever express or implied.
+        dpa_available:
+          status: present
+          quote: as described in the data protection agreement at https://www.splunk.com/en_us/legal/splunk-dpa.html
+            (which is incorporated by reference)
+        publicity_rights:
+          status: absent
+        output_ownership:
+          status: not-applicable
+        output_ip_indemnity:
+          status: not-applicable
+        model_deprecation_notice:
+          status: not-applicable
+        liability_supercap:
+          status: absent
+        sla_commitment:
+          status: present
+          quote: The Splunk Cloud Services will be available 100% of the time, as measured by Splunk over each calendar
+            quarter of the Subscription Term
+          quote_source: sla
+        sla_credits_sole_remedy:
+          status: present
+          quote: The service credit remedy set forth in this Service Level Schedule is the Customer's sole and exclusive
+            remedy for the unavailability of any applicable Splunk Cloud Service.
+          quote_source: sla
+        breach_notification:
+          status: present
+          quote: Splunk will notify You within 48 hours of confirmation of a Data Breach under applicable law relating
+            to Your Personal Data.
+          quote_source: dpa
+        suspension_right:
+          status: present
+          quote: Splunk may immediately suspend your use of the AI Offering or Agentic AI Features.
+          quote_source: other1
+        renewal_price_increase_cap:
+          status: absent
+        beta_carveout:
+          status: present
+          quote: Trial Offerings, Beta Offerings, Test and Development and any free Offerings are provided "AS-IS"
+            without any indemnification, warranties, maintenance, support or service level commitments.
+        sla_termination_right:
+          status: absent
+        subprocessor_notice:
+          status: present
+          quote: Splunk will not subcontract its obligations under this DPA to new Subprocessors, in whole or in
+            part, without providing You with at least 30 days advance notice
+          quote_source: dpa
+        subprocessor_objection:
+          status: present
+          quote: and an opportunity to object. If within 10 days of Splunk’s notice, You object to the proposed
+          quote_source: dpa
+        data_deletion_at_exit:
+          status: present
+          quote: on termination of the DPA for whatever reason, cease to Process Personal Data, and upon your written
+            request and without undue delay, (i) return, or make available for return, Personal Data in its possession
+            or control
+          quote_source: dpa
+        customer_audit_right:
+          status: absent
+        audit_reports:
+          status: present
+          quote: including copies of third-party audit reports or certifications it maintains in the ordinary course
+            of business (such as SOC1, SOC2, SOC3 attestations, or ISO 27001:2013 certifications
+          quote_source: dpa
+        customer_termination_for_cause:
+          status: present
+          quote: Either party may terminate these General Terms, or any Offering, by written notice to the other
+            party in the event of a material breach of these General Terms, or the specific terms associated with
+            that Offering
+          quote_source: main
+        cure_period:
+          status: present
+          quote: that is not cured within 30 days of receipt of the notice.
+          quote_source: main
+        refund_on_termination_for_cause:
+          status: present
+          quote: If an Offering is terminated by you for our uncured material breach, we will refund you any prepaid
+            but unused Fees covering the remainder of the Term after the effective date of termination.
+          quote_source: main
+        vendor_termination_for_convenience:
+          status: absent
+        customer_data_training:
+          value: permitted
+          quote: Customer instructs and grants Splunk the right to extract a copy of Threat Data and use Threat
+            Data in connection with providing, creating, and improving our Offerings, which includes training and
+            improving algorithms, detections, and models,
+          quote_source: other1
+        cap_basis: fees-lookback
+        sla_plan_scope: all-paid
+        renewal_notice_days: 1
+        cap_lookback_months: 12
+        breach_notification_hours: 48
+        sla_uptime_pct: 100
+        sla_max_credit_pct: 100
+        subprocessor_notice_days: 30
+        cure_period_days: 30
+      instruction_like_text: []
+      quotes_not_found_recorded_unclear: []
+      rule_changes: []
+    adjudicators: &id003
+      a: claude-opus (Agent model "opus")
+      b: claude-sonnet (Agent model "sonnet")
+    calls:
+    - vendor: Splunk
+      field: customer_data_training
+      a:
+        answer: permitted
+        quote: Customer instructs and grants Splunk the right to extract a copy of Threat Data and use Threat Data
+          in connection with providing, creating, and improving our Offerings, which includes training and improving
+          algorithms, detections, and models
+        reason: Enterprise Security Threat Data (derived from customer-submitted data) may be used to train models
+          with no opt-out stated; the opt-in clause covers only AI Offering Service Data, so it does not govern
+          all customer content.
+      b:
+        answer: permitted
+        quote: Customer instructs and grants Splunk the right to extract a copy of Threat Data and use Threat Data
+          in connection with providing, creating, and improving our Offerings, which includes training and improving
+          algorithms, detections, and models
+        reason: Enterprise Security and Attack Analyzer terms let Splunk train on customer-submitted data with no
+          opt-out; only the separate AI Offerings terms are opt-in, so the file overall is permitted.
+    applied:
+      'on': '2026-12-06'
+      vendors:
+        Splunk:
+          reentry:
+            earlier_batch: 2
+            documents_fetched:
+            - dpa
+            documents_kept_by_earlier_batch:
+            - role: dpa
+              document: Splunk Data Processing Addendum (US-based, Dec 2024)
+              url: https://www.splunk.com/en_us/pdfs/legal/splunk-us-based-dpa-dec-2024.pdf
+              reason: HTTP 403 from the site on 2026-12-05 and 2026-12-06
+            fields_written:
+            - audit_reports
+            - breach_notification
+            - breach_notification_hours
+            - customer_audit_right
+            - data_deletion_at_exit
+            - data_deletion_days
+            - subprocessor_notice
+            - subprocessor_notice_days
+            - subprocessor_objection
+            blocks:
+              dpa_terms: new; marked reharvest with nothing replaced, so it stays out of the seeded draw pools
+            rule: 'added on 2026-12-06 after batch 2 was applied, before the document was read: a vendor whose earlier
+              batch kept calls under not_fetchable re-enters once that supplement (or the document published in
+              its place) is fetched; the readers answer every field, but only the calls kept on that ground (with
+              what hangs on them, and the DPA terms when it is the DPA) are written'
+          untouched_compared_with_new_readings:
+            calls: 34
+            first_reading_agrees: 34
+            second_reading_agrees: 32
+            differing:
+            - field: customer_data_training
+              record: opt-in
+              first: opt-in
+              second: permitted
+            - field: sla_max_credit_pct
+              record: null
+              first: null
+              second: 100
+          unresolved_recorded_unclear: []
+          unresolved_kept_first_reading: []
+          resolved_for_second: []
+          refreshed: 7
+          manifest_before:
+            quotes_found: 14/14
+            quotes_not_checked:
+              fields:
+              - breach_notification
+              reason: 'taken from a supplement that cannot be fetched again: dpa (HTTP 403 from the site on 2026-12-05
+                and 2026-12-06)'
+    census:
+      what: 'the two new readings of each re-harvested vendor compared, every difference adjudicated twice: a census
+        of the vendors re-read on 2026-12-06, not a draw. It never enters the per-field accuracy of the seeded audits.'
+      first_reader:
+      - claude-opus (Agent model "opus")
+      second_reader:
+      - claude-sonnet (Agent model "sonnet")
+      adjudicators: *id003
+      vendors:
+        Splunk:
+          compared: 38
+          agreed: 37
+          resolved_for_first: 0
+          resolved_for_second: 1
+          unresolved: 0
+      total:
+        compared: 38
+        agreed: 37
+        resolved_for_first: 0
+        resolved_for_second: 1
+        unresolved: 0
+census_by_batch:
+  what: 'the two new readings of each re-harvested vendor compared, every difference adjudicated twice: a census
+    of the vendors re-read, batch by batch, not a draw. It never enters the per-field accuracy of the seeded audits.'
+  batches:
+    1:
+      what: 'the two new readings of each re-harvested vendor compared, every difference adjudicated twice: a census
+        of the vendors re-read on 2026-12-06, not a draw. It never enters the per-field accuracy of the seeded audits.'
+      first_reader:
+      - claude-opus (Agent model "opus")
+      second_reader:
+      - claude-sonnet (Agent model "sonnet")
+      adjudicators: *id001
+      vendors:
+        37signals:
+          compared: 28
+          agreed: 27
+          resolved_for_first: 0
+          resolved_for_second: 1
+          unresolved: 0
+        Fireworks AI:
+          compared: 35
+          agreed: 35
+          resolved_for_first: 0
+          resolved_for_second: 0
+          unresolved: 0
+        Meta (Llama API):
+          compared: 25
+          agreed: 25
+          resolved_for_first: 0
+          resolved_for_second: 0
+          unresolved: 0
+        Microsoft:
+          compared: 39
+          agreed: 39
+          resolved_for_first: 0
+          resolved_for_second: 0
+          unresolved: 0
+        Mistral AI:
+          compared: 31
+          agreed: 30
+          resolved_for_first: 1
+          resolved_for_second: 0
+          unresolved: 0
+        Sana:
+          compared: 42
+          agreed: 41
+          resolved_for_first: 1
+          resolved_for_second: 0
+          unresolved: 0
+        Scribe:
+          compared: 25
+          agreed: 25
+          resolved_for_first: 0
+          resolved_for_second: 0
+          unresolved: 0
+      total:
+        compared: 225
+        agreed: 222
+        resolved_for_first: 2
+        resolved_for_second: 1
+        unresolved: 0
+    2:
+      what: 'the two new readings of each re-harvested vendor compared, every difference adjudicated twice: a census
+        of the vendors re-read on 2026-12-06, not a draw. It never enters the per-field accuracy of the seeded audits.'
+      first_reader:
+      - claude-opus (Agent model "opus")
+      second_reader:
+      - claude-sonnet (Agent model "sonnet")
+      adjudicators: *id002
+      vendors:
+        Cursor (Anysphere):
+          compared: 27
+          agreed: 26
+          resolved_for_first: 1
+          resolved_for_second: 0
+          unresolved: 0
+        Glean:
+          compared: 41
+          agreed: 41
+          resolved_for_first: 0
+          resolved_for_second: 0
+          unresolved: 0
+        Splunk:
+          compared: 31
+          agreed: 31
+          resolved_for_first: 0
+          resolved_for_second: 0
+          unresolved: 0
+      total:
+        compared: 99
+        agreed: 98
+        resolved_for_first: 1
+        resolved_for_second: 0
+        unresolved: 0
+    3:
+      what: 'the two new readings of each re-harvested vendor compared, every difference adjudicated twice: a census
+        of the vendors re-read on 2026-12-06, not a draw. It never enters the per-field accuracy of the seeded audits.'
+      first_reader:
+      - claude-opus (Agent model "opus")
+      second_reader:
+      - claude-sonnet (Agent model "sonnet")
+      adjudicators: *id003
+      vendors:
+        Splunk:
+          compared: 38
+          agreed: 37
+          resolved_for_first: 0
+          resolved_for_second: 1
+          unresolved: 0
+      total:
+        compared: 38
+        agreed: 37
+        resolved_for_first: 0
+        resolved_for_second: 1
+        unresolved: 0
+  vendors: 11
+  total:
+    compared: 362
+    agreed: 357
+    resolved_for_first: 3
+    resolved_for_second: 2
+    unresolved: 0

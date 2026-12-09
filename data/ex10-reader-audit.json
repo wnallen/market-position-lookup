@@ -1,0 +1,1416 @@
+{
+ "what": "model reader compared with CUAD expert labels on calibration contracts read blind in the same batches as the EDGAR agreements",
+ "adjudication": {
+  "what": "every reader-expert disagreement read again against CUAD's text by two adjudicators working apart (data/reader-adjudication.yaml; rules in scripts/adjudicate_readers.py)",
+  "cells": 183,
+  "for_reader": 158,
+  "for_expert": 6,
+  "unclear": 19,
+  "gate": "a field that passed stays only if sensitivity and specificity on the adjudicated reference are each at least 0.8; adjudication admits nothing",
+  "withheld": [],
+  "would_pass_but_not_admitted": [
+   "change_of_control",
+   "exclusivity",
+   "most_favored_nation",
+   "post_termination_services",
+   "price_restrictions",
+   "termination_for_convenience",
+   "uncapped_liability"
+  ]
+ },
+ "contracts": 100,
+ "draws": {
+  "1": 50,
+  "2": 50
+ },
+ "pass_rule": "agreement of at least 0.9 over the calibration contracts of every draw together, set before the first readings were scored; at least 5 contracts in which CUAD's experts marked the term, a condition added after the first scoring because agreement on a term that rare is agreement about absence; and, set before the second run was read, at least 0.85 on a later draw taken alone. The last two can only withhold a field",
+ "limits": [
+  "100 contracts: each agreement rate carries the interval shown, roughly plus or minus 6 points near 90%.",
+  "CUAD's contracts are older than the corpus and were labelled span by span; a 'reader yes, expert no' can be a reader error or a clause the annotators did not mark. Each was read again by two model adjudicators (see adjudication); they are not experts, and a cell they split on keeps CUAD's label.",
+  "The calibration draws are from services, software and support titles, the nearest CUAD has to the corpus."
+ ],
+ "quotes": {
+  "present_answers_with_quote_found": 648,
+  "present_answers_quote_not_found": 0
+ },
+ "governing_law": {
+  "both none": 16,
+  "same": 75,
+  "different": 3,
+  "reader none or multiple, expert named": 6
+ },
+ "passed": [
+  "anti_assignment",
+  "audit_rights",
+  "cap_on_liability",
+  "insurance",
+  "ip_ownership_assignment",
+  "liquidated_damages",
+  "minimum_commitment",
+  "no_solicit_of_employees",
+  "non_compete",
+  "renewal_term",
+  "source_code_escrow",
+  "warranty_duration"
+ ],
+ "failed": [
+  "change_of_control",
+  "exclusivity",
+  "most_favored_nation",
+  "post_termination_services",
+  "price_restrictions",
+  "termination_for_convenience",
+  "uncapped_liability"
+ ],
+ "fields": {
+  "cap_on_liability": {
+   "cuad_category": "Cap On Liability",
+   "compared": 100,
+   "agreement": 0.94,
+   "agreement_wilson95": [
+    0.8752,
+    0.9722
+   ],
+   "by_draw": {
+    "1": {
+     "compared": 50,
+     "agreement": 0.94
+    },
+    "2": {
+     "compared": 50,
+     "agreement": 0.94
+    }
+   },
+   "reader_yes_expert_yes": 60,
+   "reader_no_expert_no": 34,
+   "reader_yes_expert_no": 4,
+   "reader_no_expert_yes": 2,
+   "expert_yes_total": 62,
+   "quote_not_found": 0,
+   "passed": true,
+   "on_expert_reference": {
+    "reference_yes": 62,
+    "reference_no": 38,
+    "found": 60,
+    "missed": 2,
+    "left": 34,
+    "false_finds": 4,
+    "sensitivity": 0.9677,
+    "sensitivity_wilson95": [
+     0.8898,
+     0.9911
+    ],
+    "specificity": 0.8947,
+    "specificity_wilson95": [
+     0.7587,
+     0.9583
+    ]
+   },
+   "adjudication": {
+    "cells": 6,
+    "for_reader": 4,
+    "for_expert": 0,
+    "unclear": 2
+   },
+   "on_adjudicated_reference": {
+    "reference_yes": 62,
+    "reference_no": 38,
+    "found": 62,
+    "missed": 0,
+    "left": 36,
+    "false_finds": 2,
+    "sensitivity": 1.0,
+    "sensitivity_wilson95": [
+     0.9417,
+     1.0
+    ],
+    "specificity": 0.9474,
+    "specificity_wilson95": [
+     0.8271,
+     0.9854
+    ]
+   },
+   "agreement_on_adjudicated_reference": 0.98,
+   "passed_agreement_rule": true
+  },
+  "uncapped_liability": {
+   "cuad_category": "Uncapped Liability",
+   "compared": 100,
+   "agreement": 0.8,
+   "agreement_wilson95": [
+    0.7112,
+    0.8666
+   ],
+   "by_draw": {
+    "1": {
+     "compared": 50,
+     "agreement": 0.76
+    },
+    "2": {
+     "compared": 50,
+     "agreement": 0.84
+    }
+   },
+   "reader_yes_expert_yes": 21,
+   "reader_no_expert_no": 59,
+   "reader_yes_expert_no": 18,
+   "reader_no_expert_yes": 2,
+   "expert_yes_total": 23,
+   "quote_not_found": 0,
+   "passed": false,
+   "on_expert_reference": {
+    "reference_yes": 23,
+    "reference_no": 77,
+    "found": 21,
+    "missed": 2,
+    "left": 59,
+    "false_finds": 18,
+    "sensitivity": 0.913,
+    "sensitivity_wilson95": [
+     0.732,
+     0.9758
+    ],
+    "specificity": 0.7662,
+    "specificity_wilson95": [
+     0.6605,
+     0.8467
+    ]
+   },
+   "adjudication": {
+    "cells": 20,
+    "for_reader": 16,
+    "for_expert": 1,
+    "unclear": 3
+   },
+   "on_adjudicated_reference": {
+    "reference_yes": 37,
+    "reference_no": 63,
+    "found": 36,
+    "missed": 1,
+    "left": 60,
+    "false_finds": 3,
+    "sensitivity": 0.973,
+    "sensitivity_wilson95": [
+     0.8618,
+     0.9952
+    ],
+    "specificity": 0.9524,
+    "specificity_wilson95": [
+     0.8691,
+     0.9837
+    ]
+   },
+   "agreement_on_adjudicated_reference": 0.96,
+   "passed_agreement_rule": false,
+   "would_pass_on_adjudicated_reference": true
+  },
+  "audit_rights": {
+   "cuad_category": "Audit Rights",
+   "compared": 100,
+   "agreement": 0.95,
+   "agreement_wilson95": [
+    0.8882,
+    0.9785
+   ],
+   "by_draw": {
+    "1": {
+     "compared": 50,
+     "agreement": 0.92
+    },
+    "2": {
+     "compared": 50,
+     "agreement": 0.98
+    }
+   },
+   "reader_yes_expert_yes": 40,
+   "reader_no_expert_no": 55,
+   "reader_yes_expert_no": 4,
+   "reader_no_expert_yes": 1,
+   "expert_yes_total": 41,
+   "quote_not_found": 0,
+   "passed": true,
+   "on_expert_reference": {
+    "reference_yes": 41,
+    "reference_no": 59,
+    "found": 40,
+    "missed": 1,
+    "left": 55,
+    "false_finds": 4,
+    "sensitivity": 0.9756,
+    "sensitivity_wilson95": [
+     0.874,
+     0.9957
+    ],
+    "specificity": 0.9322,
+    "specificity_wilson95": [
+     0.8382,
+     0.9733
+    ]
+   },
+   "adjudication": {
+    "cells": 5,
+    "for_reader": 3,
+    "for_expert": 0,
+    "unclear": 2
+   },
+   "on_adjudicated_reference": {
+    "reference_yes": 44,
+    "reference_no": 56,
+    "found": 43,
+    "missed": 1,
+    "left": 55,
+    "false_finds": 1,
+    "sensitivity": 0.9773,
+    "sensitivity_wilson95": [
+     0.8819,
+     0.996
+    ],
+    "specificity": 0.9821,
+    "specificity_wilson95": [
+     0.9055,
+     0.9968
+    ]
+   },
+   "agreement_on_adjudicated_reference": 0.98,
+   "passed_agreement_rule": true
+  },
+  "anti_assignment": {
+   "cuad_category": "Anti-Assignment",
+   "compared": 100,
+   "agreement": 0.98,
+   "agreement_wilson95": [
+    0.93,
+    0.9945
+   ],
+   "by_draw": {
+    "1": {
+     "compared": 50,
+     "agreement": 1.0
+    },
+    "2": {
+     "compared": 50,
+     "agreement": 0.96
+    }
+   },
+   "reader_yes_expert_yes": 69,
+   "reader_no_expert_no": 29,
+   "reader_yes_expert_no": 0,
+   "reader_no_expert_yes": 2,
+   "expert_yes_total": 71,
+   "quote_not_found": 0,
+   "passed": true,
+   "on_expert_reference": {
+    "reference_yes": 71,
+    "reference_no": 29,
+    "found": 69,
+    "missed": 2,
+    "left": 29,
+    "false_finds": 0,
+    "sensitivity": 0.9718,
+    "sensitivity_wilson95": [
+     0.903,
+     0.9922
+    ],
+    "specificity": 1.0,
+    "specificity_wilson95": [
+     0.883,
+     1.0
+    ]
+   },
+   "adjudication": {
+    "cells": 2,
+    "for_reader": 1,
+    "for_expert": 0,
+    "unclear": 1
+   },
+   "on_adjudicated_reference": {
+    "reference_yes": 70,
+    "reference_no": 30,
+    "found": 69,
+    "missed": 1,
+    "left": 30,
+    "false_finds": 0,
+    "sensitivity": 0.9857,
+    "sensitivity_wilson95": [
+     0.9234,
+     0.9975
+    ],
+    "specificity": 1.0,
+    "specificity_wilson95": [
+     0.8865,
+     1.0
+    ]
+   },
+   "agreement_on_adjudicated_reference": 0.99,
+   "passed_agreement_rule": true
+  },
+  "change_of_control": {
+   "cuad_category": "Change Of Control",
+   "compared": 100,
+   "agreement": 0.84,
+   "agreement_wilson95": [
+    0.7558,
+    0.899
+   ],
+   "by_draw": {
+    "1": {
+     "compared": 50,
+     "agreement": 0.88
+    },
+    "2": {
+     "compared": 50,
+     "agreement": 0.8
+    }
+   },
+   "reader_yes_expert_yes": 19,
+   "reader_no_expert_no": 65,
+   "reader_yes_expert_no": 14,
+   "reader_no_expert_yes": 2,
+   "expert_yes_total": 21,
+   "quote_not_found": 0,
+   "passed": false,
+   "on_expert_reference": {
+    "reference_yes": 21,
+    "reference_no": 79,
+    "found": 19,
+    "missed": 2,
+    "left": 65,
+    "false_finds": 14,
+    "sensitivity": 0.9048,
+    "sensitivity_wilson95": [
+     0.7109,
+     0.9735
+    ],
+    "specificity": 0.8228,
+    "specificity_wilson95": [
+     0.7242,
+     0.8914
+    ]
+   },
+   "adjudication": {
+    "cells": 16,
+    "for_reader": 14,
+    "for_expert": 2,
+    "unclear": 0
+   },
+   "on_adjudicated_reference": {
+    "reference_yes": 33,
+    "reference_no": 67,
+    "found": 32,
+    "missed": 1,
+    "left": 66,
+    "false_finds": 1,
+    "sensitivity": 0.9697,
+    "sensitivity_wilson95": [
+     0.8468,
+     0.9946
+    ],
+    "specificity": 0.9851,
+    "specificity_wilson95": [
+     0.9202,
+     0.9974
+    ]
+   },
+   "agreement_on_adjudicated_reference": 0.98,
+   "passed_agreement_rule": false,
+   "would_pass_on_adjudicated_reference": true
+  },
+  "termination_for_convenience": {
+   "cuad_category": "Termination For Convenience",
+   "compared": 100,
+   "agreement": 0.89,
+   "agreement_wilson95": [
+    0.8137,
+    0.9375
+   ],
+   "by_draw": {
+    "1": {
+     "compared": 50,
+     "agreement": 0.9
+    },
+    "2": {
+     "compared": 50,
+     "agreement": 0.88
+    }
+   },
+   "reader_yes_expert_yes": 45,
+   "reader_no_expert_no": 44,
+   "reader_yes_expert_no": 8,
+   "reader_no_expert_yes": 3,
+   "expert_yes_total": 48,
+   "quote_not_found": 0,
+   "passed": false,
+   "on_expert_reference": {
+    "reference_yes": 48,
+    "reference_no": 52,
+    "found": 45,
+    "missed": 3,
+    "left": 44,
+    "false_finds": 8,
+    "sensitivity": 0.9375,
+    "sensitivity_wilson95": [
+     0.8316,
+     0.9785
+    ],
+    "specificity": 0.8462,
+    "specificity_wilson95": [
+     0.7248,
+     0.9199
+    ]
+   },
+   "adjudication": {
+    "cells": 11,
+    "for_reader": 6,
+    "for_expert": 2,
+    "unclear": 3
+   },
+   "on_adjudicated_reference": {
+    "reference_yes": 50,
+    "reference_no": 50,
+    "found": 49,
+    "missed": 1,
+    "left": 46,
+    "false_finds": 4,
+    "sensitivity": 0.98,
+    "sensitivity_wilson95": [
+     0.895,
+     0.9965
+    ],
+    "specificity": 0.92,
+    "specificity_wilson95": [
+     0.8116,
+     0.9685
+    ]
+   },
+   "agreement_on_adjudicated_reference": 0.95,
+   "passed_agreement_rule": false,
+   "would_pass_on_adjudicated_reference": true
+  },
+  "renewal_term": {
+   "cuad_category": "Renewal Term",
+   "compared": 100,
+   "agreement": 0.93,
+   "agreement_wilson95": [
+    0.8625,
+    0.9657
+   ],
+   "by_draw": {
+    "1": {
+     "compared": 50,
+     "agreement": 0.92
+    },
+    "2": {
+     "compared": 50,
+     "agreement": 0.94
+    }
+   },
+   "reader_yes_expert_yes": 36,
+   "reader_no_expert_no": 57,
+   "reader_yes_expert_no": 6,
+   "reader_no_expert_yes": 1,
+   "expert_yes_total": 37,
+   "quote_not_found": 0,
+   "passed": true,
+   "on_expert_reference": {
+    "reference_yes": 37,
+    "reference_no": 63,
+    "found": 36,
+    "missed": 1,
+    "left": 57,
+    "false_finds": 6,
+    "sensitivity": 0.973,
+    "sensitivity_wilson95": [
+     0.8618,
+     0.9952
+    ],
+    "specificity": 0.9048,
+    "specificity_wilson95": [
+     0.8074,
+     0.9556
+    ]
+   },
+   "adjudication": {
+    "cells": 7,
+    "for_reader": 6,
+    "for_expert": 1,
+    "unclear": 0
+   },
+   "on_adjudicated_reference": {
+    "reference_yes": 41,
+    "reference_no": 59,
+    "found": 41,
+    "missed": 0,
+    "left": 58,
+    "false_finds": 1,
+    "sensitivity": 1.0,
+    "sensitivity_wilson95": [
+     0.9143,
+     1.0
+    ],
+    "specificity": 0.9831,
+    "specificity_wilson95": [
+     0.91,
+     0.997
+    ]
+   },
+   "agreement_on_adjudicated_reference": 0.99,
+   "passed_agreement_rule": true
+  },
+  "insurance": {
+   "cuad_category": "Insurance",
+   "compared": 100,
+   "agreement": 1.0,
+   "agreement_wilson95": [
+    0.963,
+    1.0
+   ],
+   "by_draw": {
+    "1": {
+     "compared": 50,
+     "agreement": 1.0
+    },
+    "2": {
+     "compared": 50,
+     "agreement": 1.0
+    }
+   },
+   "reader_yes_expert_yes": 30,
+   "reader_no_expert_no": 70,
+   "reader_yes_expert_no": 0,
+   "reader_no_expert_yes": 0,
+   "expert_yes_total": 30,
+   "quote_not_found": 0,
+   "passed": true,
+   "on_expert_reference": {
+    "reference_yes": 30,
+    "reference_no": 70,
+    "found": 30,
+    "missed": 0,
+    "left": 70,
+    "false_finds": 0,
+    "sensitivity": 1.0,
+    "sensitivity_wilson95": [
+     0.8865,
+     1.0
+    ],
+    "specificity": 1.0,
+    "specificity_wilson95": [
+     0.948,
+     1.0
+    ]
+   },
+   "adjudication": {
+    "cells": 0,
+    "for_reader": 0,
+    "for_expert": 0,
+    "unclear": 0
+   },
+   "on_adjudicated_reference": {
+    "reference_yes": 30,
+    "reference_no": 70,
+    "found": 30,
+    "missed": 0,
+    "left": 70,
+    "false_finds": 0,
+    "sensitivity": 1.0,
+    "sensitivity_wilson95": [
+     0.8865,
+     1.0
+    ],
+    "specificity": 1.0,
+    "specificity_wilson95": [
+     0.948,
+     1.0
+    ]
+   },
+   "agreement_on_adjudicated_reference": 1.0,
+   "passed_agreement_rule": true
+  },
+  "exclusivity": {
+   "cuad_category": "Exclusivity",
+   "compared": 100,
+   "agreement": 0.84,
+   "agreement_wilson95": [
+    0.7558,
+    0.899
+   ],
+   "by_draw": {
+    "1": {
+     "compared": 50,
+     "agreement": 0.84
+    },
+    "2": {
+     "compared": 50,
+     "agreement": 0.84
+    }
+   },
+   "reader_yes_expert_yes": 19,
+   "reader_no_expert_no": 65,
+   "reader_yes_expert_no": 16,
+   "reader_no_expert_yes": 0,
+   "expert_yes_total": 19,
+   "quote_not_found": 0,
+   "passed": false,
+   "on_expert_reference": {
+    "reference_yes": 19,
+    "reference_no": 81,
+    "found": 19,
+    "missed": 0,
+    "left": 65,
+    "false_finds": 16,
+    "sensitivity": 1.0,
+    "sensitivity_wilson95": [
+     0.8318,
+     1.0
+    ],
+    "specificity": 0.8025,
+    "specificity_wilson95": [
+     0.703,
+     0.8746
+    ]
+   },
+   "adjudication": {
+    "cells": 16,
+    "for_reader": 13,
+    "for_expert": 0,
+    "unclear": 3
+   },
+   "on_adjudicated_reference": {
+    "reference_yes": 32,
+    "reference_no": 68,
+    "found": 32,
+    "missed": 0,
+    "left": 65,
+    "false_finds": 3,
+    "sensitivity": 1.0,
+    "sensitivity_wilson95": [
+     0.8928,
+     1.0
+    ],
+    "specificity": 0.9559,
+    "specificity_wilson95": [
+     0.8781,
+     0.9849
+    ]
+   },
+   "agreement_on_adjudicated_reference": 0.97,
+   "passed_agreement_rule": false,
+   "would_pass_on_adjudicated_reference": true
+  },
+  "non_compete": {
+   "cuad_category": "Non-Compete",
+   "compared": 100,
+   "agreement": 0.96,
+   "agreement_wilson95": [
+    0.9016,
+    0.9843
+   ],
+   "by_draw": {
+    "1": {
+     "compared": 50,
+     "agreement": 0.96
+    },
+    "2": {
+     "compared": 50,
+     "agreement": 0.96
+    }
+   },
+   "reader_yes_expert_yes": 15,
+   "reader_no_expert_no": 81,
+   "reader_yes_expert_no": 2,
+   "reader_no_expert_yes": 2,
+   "expert_yes_total": 17,
+   "quote_not_found": 0,
+   "passed": true,
+   "on_expert_reference": {
+    "reference_yes": 17,
+    "reference_no": 83,
+    "found": 15,
+    "missed": 2,
+    "left": 81,
+    "false_finds": 2,
+    "sensitivity": 0.8824,
+    "sensitivity_wilson95": [
+     0.6566,
+     0.9671
+    ],
+    "specificity": 0.9759,
+    "specificity_wilson95": [
+     0.9163,
+     0.9934
+    ]
+   },
+   "adjudication": {
+    "cells": 4,
+    "for_reader": 3,
+    "for_expert": 0,
+    "unclear": 1
+   },
+   "on_adjudicated_reference": {
+    "reference_yes": 16,
+    "reference_no": 84,
+    "found": 16,
+    "missed": 0,
+    "left": 83,
+    "false_finds": 1,
+    "sensitivity": 1.0,
+    "sensitivity_wilson95": [
+     0.8064,
+     1.0
+    ],
+    "specificity": 0.9881,
+    "specificity_wilson95": [
+     0.9356,
+     0.9979
+    ]
+   },
+   "agreement_on_adjudicated_reference": 0.99,
+   "passed_agreement_rule": true
+  },
+  "no_solicit_of_employees": {
+   "cuad_category": "No-Solicit Of Employees",
+   "compared": 100,
+   "agreement": 0.98,
+   "agreement_wilson95": [
+    0.93,
+    0.9945
+   ],
+   "by_draw": {
+    "1": {
+     "compared": 50,
+     "agreement": 0.96
+    },
+    "2": {
+     "compared": 50,
+     "agreement": 1.0
+    }
+   },
+   "reader_yes_expert_yes": 12,
+   "reader_no_expert_no": 86,
+   "reader_yes_expert_no": 2,
+   "reader_no_expert_yes": 0,
+   "expert_yes_total": 12,
+   "quote_not_found": 0,
+   "passed": true,
+   "on_expert_reference": {
+    "reference_yes": 12,
+    "reference_no": 88,
+    "found": 12,
+    "missed": 0,
+    "left": 86,
+    "false_finds": 2,
+    "sensitivity": 1.0,
+    "sensitivity_wilson95": [
+     0.7575,
+     1.0
+    ],
+    "specificity": 0.9773,
+    "specificity_wilson95": [
+     0.9209,
+     0.9937
+    ]
+   },
+   "adjudication": {
+    "cells": 2,
+    "for_reader": 2,
+    "for_expert": 0,
+    "unclear": 0
+   },
+   "on_adjudicated_reference": {
+    "reference_yes": 14,
+    "reference_no": 86,
+    "found": 14,
+    "missed": 0,
+    "left": 86,
+    "false_finds": 0,
+    "sensitivity": 1.0,
+    "sensitivity_wilson95": [
+     0.7847,
+     1.0
+    ],
+    "specificity": 1.0,
+    "specificity_wilson95": [
+     0.9572,
+     1.0
+    ]
+   },
+   "agreement_on_adjudicated_reference": 1.0,
+   "passed_agreement_rule": true
+  },
+  "most_favored_nation": {
+   "cuad_category": "Most Favored Nation",
+   "compared": 100,
+   "agreement": 0.93,
+   "agreement_wilson95": [
+    0.8625,
+    0.9657
+   ],
+   "by_draw": {
+    "1": {
+     "compared": 50,
+     "agreement": 0.9
+    },
+    "2": {
+     "compared": 50,
+     "agreement": 0.96
+    }
+   },
+   "reader_yes_expert_yes": 1,
+   "reader_no_expert_no": 92,
+   "reader_yes_expert_no": 6,
+   "reader_no_expert_yes": 1,
+   "expert_yes_total": 2,
+   "quote_not_found": 0,
+   "passed": false,
+   "on_expert_reference": {
+    "reference_yes": 2,
+    "reference_no": 98,
+    "found": 1,
+    "missed": 1,
+    "left": 92,
+    "false_finds": 6,
+    "sensitivity": 0.5,
+    "sensitivity_wilson95": [
+     0.0945,
+     0.9055
+    ],
+    "specificity": 0.9388,
+    "specificity_wilson95": [
+     0.8728,
+     0.9716
+    ]
+   },
+   "adjudication": {
+    "cells": 7,
+    "for_reader": 6,
+    "for_expert": 0,
+    "unclear": 1
+   },
+   "on_adjudicated_reference": {
+    "reference_yes": 6,
+    "reference_no": 94,
+    "found": 6,
+    "missed": 0,
+    "left": 93,
+    "false_finds": 1,
+    "sensitivity": 1.0,
+    "sensitivity_wilson95": [
+     0.6097,
+     1.0
+    ],
+    "specificity": 0.9894,
+    "specificity_wilson95": [
+     0.9422,
+     0.9981
+    ]
+   },
+   "agreement_on_adjudicated_reference": 0.99,
+   "passed_agreement_rule": false,
+   "would_pass_on_adjudicated_reference": true
+  },
+  "liquidated_damages": {
+   "cuad_category": "Liquidated Damages",
+   "compared": 100,
+   "agreement": 0.94,
+   "agreement_wilson95": [
+    0.8752,
+    0.9722
+   ],
+   "by_draw": {
+    "1": {
+     "compared": 50,
+     "agreement": 0.92
+    },
+    "2": {
+     "compared": 50,
+     "agreement": 0.96
+    }
+   },
+   "reader_yes_expert_yes": 18,
+   "reader_no_expert_no": 76,
+   "reader_yes_expert_no": 5,
+   "reader_no_expert_yes": 1,
+   "expert_yes_total": 19,
+   "quote_not_found": 0,
+   "passed": true,
+   "on_expert_reference": {
+    "reference_yes": 19,
+    "reference_no": 81,
+    "found": 18,
+    "missed": 1,
+    "left": 76,
+    "false_finds": 5,
+    "sensitivity": 0.9474,
+    "sensitivity_wilson95": [
+     0.7536,
+     0.9906
+    ],
+    "specificity": 0.9383,
+    "specificity_wilson95": [
+     0.8635,
+     0.9733
+    ]
+   },
+   "adjudication": {
+    "cells": 6,
+    "for_reader": 6,
+    "for_expert": 0,
+    "unclear": 0
+   },
+   "on_adjudicated_reference": {
+    "reference_yes": 23,
+    "reference_no": 77,
+    "found": 23,
+    "missed": 0,
+    "left": 77,
+    "false_finds": 0,
+    "sensitivity": 1.0,
+    "sensitivity_wilson95": [
+     0.8569,
+     1.0
+    ],
+    "specificity": 1.0,
+    "specificity_wilson95": [
+     0.9525,
+     1.0
+    ]
+   },
+   "agreement_on_adjudicated_reference": 1.0,
+   "passed_agreement_rule": true
+  },
+  "minimum_commitment": {
+   "cuad_category": "Minimum Commitment",
+   "compared": 100,
+   "agreement": 0.9,
+   "agreement_wilson95": [
+    0.8256,
+    0.9448
+   ],
+   "by_draw": {
+    "1": {
+     "compared": 50,
+     "agreement": 0.86
+    },
+    "2": {
+     "compared": 50,
+     "agreement": 0.94
+    }
+   },
+   "reader_yes_expert_yes": 16,
+   "reader_no_expert_no": 74,
+   "reader_yes_expert_no": 1,
+   "reader_no_expert_yes": 9,
+   "expert_yes_total": 25,
+   "quote_not_found": 0,
+   "passed": true,
+   "on_expert_reference": {
+    "reference_yes": 25,
+    "reference_no": 75,
+    "found": 16,
+    "missed": 9,
+    "left": 74,
+    "false_finds": 1,
+    "sensitivity": 0.64,
+    "sensitivity_wilson95": [
+     0.4452,
+     0.7975
+    ],
+    "specificity": 0.9867,
+    "specificity_wilson95": [
+     0.9283,
+     0.9976
+    ]
+   },
+   "adjudication": {
+    "cells": 10,
+    "for_reader": 10,
+    "for_expert": 0,
+    "unclear": 0
+   },
+   "on_adjudicated_reference": {
+    "reference_yes": 17,
+    "reference_no": 83,
+    "found": 17,
+    "missed": 0,
+    "left": 83,
+    "false_finds": 0,
+    "sensitivity": 1.0,
+    "sensitivity_wilson95": [
+     0.8157,
+     1.0
+    ],
+    "specificity": 1.0,
+    "specificity_wilson95": [
+     0.9558,
+     1.0
+    ]
+   },
+   "agreement_on_adjudicated_reference": 1.0,
+   "passed_agreement_rule": true
+  },
+  "ip_ownership_assignment": {
+   "cuad_category": "Ip Ownership Assignment",
+   "compared": 100,
+   "agreement": 0.93,
+   "agreement_wilson95": [
+    0.8625,
+    0.9657
+   ],
+   "by_draw": {
+    "1": {
+     "compared": 50,
+     "agreement": 0.98
+    },
+    "2": {
+     "compared": 50,
+     "agreement": 0.88
+    }
+   },
+   "reader_yes_expert_yes": 28,
+   "reader_no_expert_no": 65,
+   "reader_yes_expert_no": 7,
+   "reader_no_expert_yes": 0,
+   "expert_yes_total": 28,
+   "quote_not_found": 0,
+   "passed": true,
+   "on_expert_reference": {
+    "reference_yes": 28,
+    "reference_no": 72,
+    "found": 28,
+    "missed": 0,
+    "left": 65,
+    "false_finds": 7,
+    "sensitivity": 1.0,
+    "sensitivity_wilson95": [
+     0.8794,
+     1.0
+    ],
+    "specificity": 0.9028,
+    "specificity_wilson95": [
+     0.8126,
+     0.9521
+    ]
+   },
+   "adjudication": {
+    "cells": 7,
+    "for_reader": 6,
+    "for_expert": 0,
+    "unclear": 1
+   },
+   "on_adjudicated_reference": {
+    "reference_yes": 34,
+    "reference_no": 66,
+    "found": 34,
+    "missed": 0,
+    "left": 65,
+    "false_finds": 1,
+    "sensitivity": 1.0,
+    "sensitivity_wilson95": [
+     0.8985,
+     1.0
+    ],
+    "specificity": 0.9848,
+    "specificity_wilson95": [
+     0.919,
+     0.9973
+    ]
+   },
+   "agreement_on_adjudicated_reference": 0.99,
+   "passed_agreement_rule": true
+  },
+  "post_termination_services": {
+   "cuad_category": "Post-Termination Services",
+   "compared": 100,
+   "agreement": 0.64,
+   "agreement_wilson95": [
+    0.5424,
+    0.7273
+   ],
+   "by_draw": {
+    "1": {
+     "compared": 50,
+     "agreement": 0.68
+    },
+    "2": {
+     "compared": 50,
+     "agreement": 0.6
+    }
+   },
+   "reader_yes_expert_yes": 34,
+   "reader_no_expert_no": 30,
+   "reader_yes_expert_no": 36,
+   "reader_no_expert_yes": 0,
+   "expert_yes_total": 34,
+   "quote_not_found": 0,
+   "passed": false,
+   "on_expert_reference": {
+    "reference_yes": 34,
+    "reference_no": 66,
+    "found": 34,
+    "missed": 0,
+    "left": 30,
+    "false_finds": 36,
+    "sensitivity": 1.0,
+    "sensitivity_wilson95": [
+     0.8985,
+     1.0
+    ],
+    "specificity": 0.4545,
+    "specificity_wilson95": [
+     0.3402,
+     0.5738
+    ]
+   },
+   "adjudication": {
+    "cells": 36,
+    "for_reader": 36,
+    "for_expert": 0,
+    "unclear": 0
+   },
+   "on_adjudicated_reference": {
+    "reference_yes": 70,
+    "reference_no": 30,
+    "found": 70,
+    "missed": 0,
+    "left": 30,
+    "false_finds": 0,
+    "sensitivity": 1.0,
+    "sensitivity_wilson95": [
+     0.948,
+     1.0
+    ],
+    "specificity": 1.0,
+    "specificity_wilson95": [
+     0.8865,
+     1.0
+    ]
+   },
+   "agreement_on_adjudicated_reference": 1.0,
+   "passed_agreement_rule": false,
+   "would_pass_on_adjudicated_reference": true
+  },
+  "warranty_duration": {
+   "cuad_category": "Warranty Duration",
+   "compared": 100,
+   "agreement": 0.95,
+   "agreement_wilson95": [
+    0.8882,
+    0.9785
+   ],
+   "by_draw": {
+    "1": {
+     "compared": 50,
+     "agreement": 0.92
+    },
+    "2": {
+     "compared": 50,
+     "agreement": 0.98
+    }
+   },
+   "reader_yes_expert_yes": 18,
+   "reader_no_expert_no": 77,
+   "reader_yes_expert_no": 3,
+   "reader_no_expert_yes": 2,
+   "expert_yes_total": 20,
+   "quote_not_found": 0,
+   "passed": true,
+   "on_expert_reference": {
+    "reference_yes": 20,
+    "reference_no": 80,
+    "found": 18,
+    "missed": 2,
+    "left": 77,
+    "false_finds": 3,
+    "sensitivity": 0.9,
+    "sensitivity_wilson95": [
+     0.699,
+     0.9721
+    ],
+    "specificity": 0.9625,
+    "specificity_wilson95": [
+     0.8955,
+     0.9872
+    ]
+   },
+   "adjudication": {
+    "cells": 5,
+    "for_reader": 4,
+    "for_expert": 0,
+    "unclear": 1
+   },
+   "on_adjudicated_reference": {
+    "reference_yes": 22,
+    "reference_no": 78,
+    "found": 21,
+    "missed": 1,
+    "left": 78,
+    "false_finds": 0,
+    "sensitivity": 0.9545,
+    "sensitivity_wilson95": [
+     0.782,
+     0.9919
+    ],
+    "specificity": 1.0,
+    "specificity_wilson95": [
+     0.9531,
+     1.0
+    ]
+   },
+   "agreement_on_adjudicated_reference": 0.99,
+   "passed_agreement_rule": true
+  },
+  "source_code_escrow": {
+   "cuad_category": "Source Code Escrow",
+   "compared": 100,
+   "agreement": 0.98,
+   "agreement_wilson95": [
+    0.93,
+    0.9945
+   ],
+   "by_draw": {
+    "1": {
+     "compared": 50,
+     "agreement": 0.96
+    },
+    "2": {
+     "compared": 50,
+     "agreement": 1.0
+    }
+   },
+   "reader_yes_expert_yes": 8,
+   "reader_no_expert_no": 90,
+   "reader_yes_expert_no": 0,
+   "reader_no_expert_yes": 2,
+   "expert_yes_total": 10,
+   "quote_not_found": 0,
+   "passed": true,
+   "on_expert_reference": {
+    "reference_yes": 10,
+    "reference_no": 90,
+    "found": 8,
+    "missed": 2,
+    "left": 90,
+    "false_finds": 0,
+    "sensitivity": 0.8,
+    "sensitivity_wilson95": [
+     0.4902,
+     0.9433
+    ],
+    "specificity": 1.0,
+    "specificity_wilson95": [
+     0.9591,
+     1.0
+    ]
+   },
+   "adjudication": {
+    "cells": 2,
+    "for_reader": 2,
+    "for_expert": 0,
+    "unclear": 0
+   },
+   "on_adjudicated_reference": {
+    "reference_yes": 8,
+    "reference_no": 92,
+    "found": 8,
+    "missed": 0,
+    "left": 92,
+    "false_finds": 0,
+    "sensitivity": 1.0,
+    "sensitivity_wilson95": [
+     0.6756,
+     1.0
+    ],
+    "specificity": 1.0,
+    "specificity_wilson95": [
+     0.9599,
+     1.0
+    ]
+   },
+   "agreement_on_adjudicated_reference": 1.0,
+   "passed_agreement_rule": true
+  },
+  "price_restrictions": {
+   "cuad_category": "Price Restrictions",
+   "compared": 100,
+   "agreement": 0.79,
+   "agreement_wilson95": [
+    0.7002,
+    0.8583
+   ],
+   "by_draw": {
+    "1": {
+     "compared": 50,
+     "agreement": 0.78
+    },
+    "2": {
+     "compared": 50,
+     "agreement": 0.8
+    }
+   },
+   "reader_yes_expert_yes": 6,
+   "reader_no_expert_no": 73,
+   "reader_yes_expert_no": 21,
+   "reader_no_expert_yes": 0,
+   "expert_yes_total": 6,
+   "quote_not_found": 0,
+   "passed": false,
+   "on_expert_reference": {
+    "reference_yes": 6,
+    "reference_no": 94,
+    "found": 6,
+    "missed": 0,
+    "left": 73,
+    "false_finds": 21,
+    "sensitivity": 1.0,
+    "sensitivity_wilson95": [
+     0.6097,
+     1.0
+    ],
+    "specificity": 0.7766,
+    "specificity_wilson95": [
+     0.6825,
+     0.849
+    ]
+   },
+   "adjudication": {
+    "cells": 21,
+    "for_reader": 20,
+    "for_expert": 0,
+    "unclear": 1
+   },
+   "on_adjudicated_reference": {
+    "reference_yes": 26,
+    "reference_no": 74,
+    "found": 26,
+    "missed": 0,
+    "left": 73,
+    "false_finds": 1,
+    "sensitivity": 1.0,
+    "sensitivity_wilson95": [
+     0.8713,
+     1.0
+    ],
+    "specificity": 0.9865,
+    "specificity_wilson95": [
+     0.9273,
+     0.9976
+    ]
+   },
+   "agreement_on_adjudicated_reference": 0.99,
+   "passed_agreement_rule": false,
+   "would_pass_on_adjudicated_reference": true
+  }
+ },
+ "corpus": {
+  "exhibits_read": 377,
+  "by_reader_type": {
+   "technology": 184,
+   "other-services": 142,
+   "not-commercial": 36,
+   "goods-licence-other-commercial": 15
+  },
+  "services_exhibits": 326,
+  "relationships_with_governing_terms": 275,
+  "present_answers_quote_not_found": 0
+ }
+}

@@ -1,0 +1,125 @@
+# SYNTHETIC example estate-index.yaml — smoke-test fixture for build_index_estate.py only.
+# Conforms to contract-estate-interrogator's extraction spec. Not real contract data.
+schema_version: 1
+generated: 2026-07-26
+contracts:
+  - id: acme-msa-2024
+    file: Acme_MSA_2024.docx
+    gold_title: null
+    counterparty: Acme Corp
+    contract_type: msa
+    status: active
+    amendments: []
+    clauses:
+      cap_on_liability: {present: "yes", value: "12 months' fees", excerpt: "shall not exceed the fees paid in the twelve (12) months preceding", location: "§11.2", confidence: high}
+      uncapped_liability: {present: "yes", value: null, excerpt: "limitations shall not apply to indemnification obligations", location: "§11.3", confidence: high}
+      audit_rights: {present: "yes", value: null, excerpt: "may audit no more than once annually", location: "§7.4", confidence: high}
+      anti_assignment: {present: "yes", value: null, excerpt: "shall not assign without prior written consent", location: "§14.1", confidence: high}
+      change_of_control: {present: "no", value: null, excerpt: null, location: null, confidence: high}
+      termination_for_convenience: {present: "yes", value: null, excerpt: "may terminate for convenience upon sixty (60) days", location: "§12.2", confidence: medium}
+      non_compete: {present: "no", value: null, excerpt: null, location: null, confidence: high}
+      exclusivity: {present: "no", value: null, excerpt: null, location: null, confidence: high}
+      no_solicit_of_employees: {present: "yes", value: null, excerpt: "shall not solicit for employment", location: "§13", confidence: high}
+      no_solicit_of_customers: {present: "no", value: null, excerpt: null, location: null, confidence: high}
+      post_termination_services: {present: "yes", value: null, excerpt: "transition assistance for ninety (90) days", location: "§12.5", confidence: high}
+      ip_ownership_assignment: {present: "no", value: null, excerpt: null, location: null, confidence: high}
+      liquidated_damages: {present: "no", value: null, excerpt: null, location: null, confidence: high}
+      insurance: {present: "yes", value: null, excerpt: "maintain commercial general liability insurance", location: "§9", confidence: high}
+      most_favored_nation: {present: "no", value: null, excerpt: null, location: null, confidence: high}
+      source_code_escrow: {present: "no", value: null, excerpt: null, location: null, confidence: high}
+      renewal_term: {present: "yes", value: "1 year", excerpt: "renew for successive one (1) year periods", location: "§2.1", confidence: high}
+      notice_period_to_terminate_renewal: {present: "yes", value: "60 days", excerpt: "sixty (60) days prior written notice", location: "§2.1", confidence: high}
+      warranty_duration: {present: "unknown", value: null, excerpt: null, location: null, confidence: medium}
+      minimum_commitment: {present: "no", value: null, excerpt: null, location: null, confidence: high}
+    extra: {}
+    extraction: {method: docx, ocr_grade: null, overall_confidence: high}
+  - id: globex-msa-2023
+    file: Globex_MSA_2023.pdf
+    gold_title: null
+    counterparty: Globex
+    contract_type: msa
+    status: active
+    amendments: []
+    clauses:
+      cap_on_liability: {present: "yes", value: "fees paid in prior 12 months", excerpt: "aggregate liability shall not exceed amounts paid in the preceding twelve months", location: "§10", confidence: high}
+      uncapped_liability: {present: "no", value: null, excerpt: null, location: null, confidence: medium}
+      audit_rights: {present: "no", value: null, excerpt: null, location: null, confidence: high}
+      anti_assignment: {present: "yes", value: null, excerpt: "no assignment without consent, not unreasonably withheld", location: "§15", confidence: high}
+      change_of_control: {present: "yes", value: null, excerpt: "may terminate upon a change of control of Vendor", location: "§12.3", confidence: high}
+      termination_for_convenience: {present: "no", value: null, excerpt: null, location: null, confidence: high}
+      non_compete: {present: "no", value: null, excerpt: null, location: null, confidence: high}
+      exclusivity: {present: "no", value: null, excerpt: null, location: null, confidence: high}
+      no_solicit_of_employees: {present: "yes", value: null, excerpt: "no solicitation during term and one year after", location: "§13.2", confidence: low}
+      no_solicit_of_customers: {present: "no", value: null, excerpt: null, location: null, confidence: high}
+      post_termination_services: {present: "no", value: null, excerpt: null, location: null, confidence: high}
+      ip_ownership_assignment: {present: "no", value: null, excerpt: null, location: null, confidence: high}
+      liquidated_damages: {present: "no", value: null, excerpt: null, location: null, confidence: high}
+      insurance: {present: "yes", value: null, excerpt: "cyber liability coverage of not less than", location: "§9.1", confidence: high}
+      most_favored_nation: {present: "no", value: null, excerpt: null, location: null, confidence: high}
+      source_code_escrow: {present: "no", value: null, excerpt: null, location: null, confidence: high}
+      renewal_term: {present: "yes", value: "2 years", excerpt: "successive two (2) year renewal terms", location: "§2", confidence: high}
+      notice_period_to_terminate_renewal: {present: "yes", value: "90 days", excerpt: "ninety (90) days before the end of the then-current term", location: "§2", confidence: high}
+      warranty_duration: {present: "yes", value: "90 days", excerpt: "warrants for ninety (90) days following delivery", location: "§8.1", confidence: high}
+      minimum_commitment: {present: "yes", value: null, excerpt: "minimum annual commitment set forth in the Order", location: "§4.2", confidence: high}
+    extra: {}
+    extraction: {method: pdf-text, ocr_grade: null, overall_confidence: high}
+  - id: initech-nda-2022
+    file: Initech_NDA_2022.docx
+    gold_title: null
+    counterparty: Initech
+    contract_type: nda
+    status: active
+    amendments: []
+    clauses:
+      cap_on_liability: {present: "no", value: null, excerpt: null, location: null, confidence: high}
+      uncapped_liability: {present: "no", value: null, excerpt: null, location: null, confidence: high}
+      audit_rights: {present: "no", value: null, excerpt: null, location: null, confidence: high}
+      anti_assignment: {present: "yes", value: null, excerpt: "may not assign this Agreement", location: "§9", confidence: high}
+      change_of_control: {present: "no", value: null, excerpt: null, location: null, confidence: high}
+      termination_for_convenience: {present: "yes", value: null, excerpt: "either party may terminate on thirty (30) days notice", location: "§7", confidence: high}
+      non_compete: {present: "no", value: null, excerpt: null, location: null, confidence: high}
+      exclusivity: {present: "no", value: null, excerpt: null, location: null, confidence: high}
+      no_solicit_of_employees: {present: "no", value: null, excerpt: null, location: null, confidence: high}
+      no_solicit_of_customers: {present: "no", value: null, excerpt: null, location: null, confidence: high}
+      post_termination_services: {present: "no", value: null, excerpt: null, location: null, confidence: high}
+      ip_ownership_assignment: {present: "no", value: null, excerpt: null, location: null, confidence: high}
+      liquidated_damages: {present: "no", value: null, excerpt: null, location: null, confidence: high}
+      insurance: {present: "no", value: null, excerpt: null, location: null, confidence: high}
+      most_favored_nation: {present: "no", value: null, excerpt: null, location: null, confidence: high}
+      source_code_escrow: {present: "no", value: null, excerpt: null, location: null, confidence: high}
+      renewal_term: {present: "no", value: null, excerpt: null, location: null, confidence: high}
+      notice_period_to_terminate_renewal: {present: "no", value: null, excerpt: null, location: null, confidence: high}
+      warranty_duration: {present: "no", value: null, excerpt: null, location: null, confidence: high}
+      minimum_commitment: {present: "no", value: null, excerpt: null, location: null, confidence: high}
+    extra: {}
+    extraction: {method: docx, ocr_grade: null, overall_confidence: high}
+  - id: acme-msa-2021
+    file: Acme_MSA_2021.docx
+    gold_title: null
+    counterparty: Acme Corp
+    contract_type: msa
+    status: superseded
+    amendments: [acme-msa-2024]
+    clauses:
+      cap_on_liability: {present: "no", value: null, excerpt: null, location: null, confidence: high}
+      uncapped_liability: {present: "no", value: null, excerpt: null, location: null, confidence: high}
+      audit_rights: {present: "no", value: null, excerpt: null, location: null, confidence: high}
+      anti_assignment: {present: "no", value: null, excerpt: null, location: null, confidence: high}
+      change_of_control: {present: "no", value: null, excerpt: null, location: null, confidence: high}
+      termination_for_convenience: {present: "no", value: null, excerpt: null, location: null, confidence: high}
+      non_compete: {present: "no", value: null, excerpt: null, location: null, confidence: high}
+      exclusivity: {present: "no", value: null, excerpt: null, location: null, confidence: high}
+      no_solicit_of_employees: {present: "no", value: null, excerpt: null, location: null, confidence: high}
+      no_solicit_of_customers: {present: "no", value: null, excerpt: null, location: null, confidence: high}
+      post_termination_services: {present: "no", value: null, excerpt: null, location: null, confidence: high}
+      ip_ownership_assignment: {present: "no", value: null, excerpt: null, location: null, confidence: high}
+      liquidated_damages: {present: "no", value: null, excerpt: null, location: null, confidence: high}
+      insurance: {present: "no", value: null, excerpt: null, location: null, confidence: high}
+      most_favored_nation: {present: "no", value: null, excerpt: null, location: null, confidence: high}
+      source_code_escrow: {present: "no", value: null, excerpt: null, location: null, confidence: high}
+      renewal_term: {present: "no", value: null, excerpt: null, location: null, confidence: high}
+      notice_period_to_terminate_renewal: {present: "no", value: null, excerpt: null, location: null, confidence: high}
+      warranty_duration: {present: "no", value: null, excerpt: null, location: null, confidence: high}
+      minimum_commitment: {present: "no", value: null, excerpt: null, location: null, confidence: high}
+    extra: {}
+    extraction: {method: docx, ocr_grade: null, overall_confidence: high}

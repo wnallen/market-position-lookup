@@ -1,0 +1,415 @@
+# Retrieval vocabulary for query_market.py — maps position ids to the phrasings lawyers
+# actually type ("limitation of liability", "non-solicit", "evergreen"), so a vocabulary miss
+# is not reported as out-of-corpus. Aliases affect ONLY resolution: statistics, gates, and
+# strata are untouched. Aliases referencing positions absent from the loaded index are ignored
+# (expected for user-supplied indexes). Deliberately curated, not generated: an over-broad
+# alias silently reroutes a question to the wrong position, which is worse than an honest
+# AMBIGUOUS or NO MATCH. Multiple positions may share an alias — that yields the AMBIGUOUS
+# path, which doubles as cross-corpus discovery (NDA vs EDGAR vs vendor lenses).
+aliases:
+  # --- liability ---
+  cuad-cap-on-liability: [limitation of liability, limitations of liability, liability cap,
+    lol, limit of liability, liability limitation, damages cap, consequential damages,
+    indirect damages, exclusion of damages, damages waiver]
+  cuad-uncapped-liability: [unlimited liability, no cap, carve-outs from cap, cap exclusions]
+  cuad-cap-structure: [cap basis, cap formula, fees-based cap, cap carve-outs,
+    consequential damages, indirect damages, exclusion of damages, damages waiver]
+  vendor-liability-cap: [limitation of liability, liability limitation]
+  cuad-cap-lookback-magnitude: [twelve month cap, trailing fees cap, lookback period]
+  # --- restrictive covenants ---
+  nda-18: [non-solicit, non-solicitation, no-poach, anti-poaching, employee poaching,
+    hiring restriction]
+  cuad-no-solicit-of-employees: [non-solicit, non-solicitation, no-poach, anti-poaching,
+    employee poaching, hiring restriction]
+  cuad-no-solicit-of-customers: [customer non-solicit, non-solicitation of customers,
+    client solicitation]
+  cuad-non-compete: [noncompete, covenant not to compete, competitive restriction]
+  cuad-exclusivity: [exclusive dealing, exclusive rights, sole supplier]
+  # --- assignment / control ---
+  cuad-anti-assignment: [assignment consent, no assignment, consent to assignment,
+    assignment restriction, successors and assigns]
+  cuad-change-of-control: [coc, change in control, merger trigger, acquisition trigger]
+  # --- term / renewal ---
+  cuad-renewal-term: [auto-renewal, automatic renewal, evergreen, renewal period]
+  cuad-renewal-term-magnitude: [renewal length, renewal period length]
+  cuad-notice-period-to-terminate-renewal: [renewal notice, non-renewal notice,
+    notice of non-renewal, cancellation notice, opt-out notice]
+  cuad-renewal-notice-magnitude: [renewal notice period, non-renewal notice period,
+    days notice to terminate, cancellation window]
+  cuad-initial-term-magnitude: [initial term, term length, contract length, term of agreement,
+    contract duration]
+  vendor-auto-renewal: [evergreen, automatic renewal]
+  vendor-renewal-notice-magnitude: [cancellation notice, opt-out notice]
+  # --- termination ---
+  cuad-termination-for-convenience: [tfc, termination without cause, convenience termination,
+    termination at will, right to terminate for convenience]
+  vendor-customer-tfc: [tfc, termination without cause, cancel anytime]
+  vendor-customer-termination-for-cause: [termination for cause, terminate for cause, termination for breach,
+    termination for material breach, material breach, customer termination for breach]
+  vendor-cure-period: [cure period, right to cure, cure right, opportunity to cure, notice and cure]
+  vendor-cure-period-magnitude: [cure period length, days to cure, cure period days]
+  vendor-breach-termination-refund: [refund on termination for cause, refund of prepaid fees, prepaid fee refund]
+  vendor-vendor-tfc: [vendor termination for convenience, vendor termination without cause,
+    vendor may terminate at any time]
+  cuad-post-termination-services: [transition services, transition assistance, wind-down,
+    off-boarding assistance]
+  # --- commercial terms ---
+  cuad-audit-rights: [right to audit, inspection rights, books and records]
+  cuad-most-favored-nation: [mfn, most favored customer, best pricing, price parity,
+    most favoured nation, most favoured customer]
+  cuad-minimum-commitment: [minimum purchase, minimum spend, volume commitment,
+    purchase commitment, take or pay, take-or-pay]
+  cuad-liquidated-damages: [lds, penalty clause, agreed damages]
+  cuad-insurance: [insurance requirements, certificate of insurance]
+  cuad-source-code-escrow: [escrow, software escrow]
+  cuad-ip-ownership-assignment: [ip assignment, work product ownership, work made for hire,
+    ownership of deliverables]
+  cuad-warranty-duration: [warranty period]
+  cuad-warranty-duration-magnitude: [warranty period length, length of warranty]
+  # --- NDA positions ---
+  nda-1: [marking requirement, marked confidential, written designation]
+  nda-2: [technical information only, scope of confidential information]
+  nda-3: [oral disclosure, verbal disclosure, orally disclosed information]
+  nda-4: [use restriction, purpose limitation, permitted purpose]
+  nda-5: [disclosure to employees, need to know, representatives]
+  nda-7: [third-party disclosure, disclosure to advisors, disclosure to affiliates]
+  nda-8: [compelled disclosure, subpoena, legal process, required by law]
+  nda-10: [existence of agreement, existence of discussions, no publicity of talks]
+  nda-11: [reverse engineering, decompile, disassemble]
+  nda-12: [independent development, independently developed]
+  nda-13: [third-party source, rightfully received, prior knowledge exception]
+  nda-15: [no license, no license granted, reservation of rights]
+  nda-16: [return or destroy, return of materials, destruction of information,
+    certification of destruction]
+  nda-17: [copies, right to copy, reproduction of materials]
+  nda-19: [survival, survival period, confidentiality period, term of confidentiality,
+    duration of obligations]
+  nda-20: [retention, retained copies, archival copy, backup copy]
+  # --- M&A deal points (MAUD) ---
+  maud-back-door-mae: [back-door mae, backdoor mae, standalone mae condition, no-mae closing condition]
+  # the MAE by name reaches the positions about the definition itself (AMBIGUOUS across
+  # them); 'mac' used to reach the macro-conditions carve-out alone
+  maud-mae-forward-looking: [forward-looking mae, would reasonably be expected to have, material adverse effect,
+    material adverse change, mac, mac clause, mae definition]
+  maud-mae-pandemic-carveout: [pandemic carveout, pandemic carve-out, covid carveout, public health carve-out]
+  maud-mae-projections-carveout: [projections carveout, failure to meet projections]
+  maud-mae-change-in-law-carveout: [change in law carveout]
+  maud-mae-taken-as-whole: [taken as a whole, material adverse effect,
+    material adverse change, mac, mac clause, mae definition]
+  maud-cor-intervening-event: [intervening event, change of recommendation, fiduciary out, board recommendation change]
+  maud-no-shop-rep-liability: [no-shop, no shop, no-shop breach]
+  maud-ordinary-course-past-practice: [interim operating covenant, ordinary course covenant, consistent with past practice]
+  maud-ordinary-course-pandemic-carveout: [interim covenant pandemic carveout]
+  maud-consideration-type: [deal consideration, cash versus stock, all-cash deal]
+  maud-specific-performance: [specific performance, entitled to seek]
+  maud-rw-bringdown-standard: [bringdown, bring-down, bringdown standard, mae bringdown]
+  maud-covenant-compliance-standard: [covenant compliance condition]
+  maud-knowledge-definition: [knowledge qualifier, actual knowledge, constructive knowledge]
+  maud-tail-period: [tail period, termination fee tail, break fee tail, break-up fee tail]
+  edgar-ma-tail-period: [tail period, termination fee tail, break fee tail, break-up fee tail]
+  edgar-ma-specific-performance: [specific performance, entitled to seek]
+  edgar-ma-knowledge-definition: [knowledge qualifier, actual knowledge, constructive knowledge]
+  # --- private-target purchase agreements (a model-read sample, 2022 onward) ---
+  edgar-pd-earn-out: [earn-out, earnout, earn out, contingent consideration, milestone payment]
+  edgar-pd-escrow-or-holdback: [escrow, holdback, purchase price escrow, purchase price holdback]
+  edgar-pd-indemnity-escrow: [indemnity escrow, indemnification escrow, indemnity holdback]
+  edgar-pd-rw-insurance: [r&w insurance, rwi, rep and warranty insurance,
+    representations and warranties insurance, w&i insurance, warranty and indemnity insurance]
+  edgar-pd-working-capital-adjustment: [working capital adjustment, purchase price adjustment,
+    net working capital]
+  edgar-pd-seller-non-compete: [seller non-compete, seller noncompete, non-compete in purchase agreement,
+    seller covenant not to compete]
+  edgar-pd-basket-on-seller-claims: [basket on seller indemnity, deal basket, deductible in purchase agreement,
+    tipping basket, basket in purchase agreement]
+  edgar-pd-cap-on-seller-indemnity: [cap on seller indemnity, ceiling on seller indemnity, cap in purchase agreement]
+  edgar-pd-reps-survive: [survival of representations, reps survive closing, survival of reps,
+    non-survival of representations, survival clause]
+  edgar-pd-survival-magnitude: [survival period, reps survival period, how long do reps survive,
+    general survival period]
+  # --- deal NDAs (tender-offer confidentiality agreements, 2022 onward) ---
+  edgar-nda-18: [non-solicit, non-solicitation, no-poach, anti-poaching, employee poaching,
+    hiring restriction]
+  edgar-nda-standstill: [standstill, standstill agreement, standstill provision]
+  edgar-nda-standstill-magnitude: [standstill period, standstill length, standstill duration]
+  edgar-nda-employee-non-solicit-magnitude: [non-solicit period, non-solicit duration,
+    no-poach period, employee non-solicit term]
+  edgar-nda-term-magnitude: [nda term, nda duration, confidentiality term, confidentiality period,
+    how long does an nda last]
+  edgar-nda-term-stated: [nda expiry, nda sunset, confidentiality obligations end]
+  maud-matching-rights-period: [matching rights, match rights, matching right period]
+  maud-antitrust-efforts-standard: [antitrust efforts, regulatory efforts standard]
+  maud-antitrust-limitations: [hell or high water, hohw, divestiture cap, burdensome condition]
+  maud-ftr-triggers: [fiduciary termination right, ftr]
+  maud-superior-offer-stock-threshold: [superior proposal, superior offer definition]
+  # --- CUAD P5a additions ---
+  cuad-rofr-rofo-rofn: [rofr, rofo, rofn, right of first refusal, right of first offer,
+    right of first negotiation, preemptive right, pre-emptive right]
+  cuad-non-disparagement: [non-disparagement, nondisparagement, disparagement clause,
+    no disparagement]
+  cuad-competitive-restriction-exception: [competitive restriction exception,
+    non-compete exception, noncompete carve-out, competition carve-out]
+  cuad-revenue-profit-sharing: [revenue share, revenue sharing, profit share, profit sharing,
+    rev share, royalty split]
+  cuad-price-restrictions: [price restriction, pricing restriction, price cap, price control,
+    resale price maintenance, price floor]
+  cuad-volume-restriction: [volume restriction, volume cap, quantity restriction,
+    purchase volume limit, quantity cap]
+  cuad-joint-ip-ownership: [joint ip, joint ownership of ip, jointly owned ip,
+    joint intellectual property, co-ownership of ip]
+  cuad-license-grant: [license grant, licence grant, grant of license, grant of rights]
+  cuad-non-transferable-license: [non-transferable license, nontransferable license,
+    no sublicense, non-sublicensable]
+  cuad-affiliate-license-licensor: [affiliate license, licensor affiliates]
+  cuad-affiliate-license-licensee: [affiliate license, licensee affiliates, affiliate use]
+  cuad-unlimited-all-you-can-eat-license: [unlimited license, all you can eat license,
+    enterprise-wide license, unlimited usage]
+  cuad-irrevocable-or-perpetual-license: [perpetual license, irrevocable license,
+    perpetual rights]
+  cuad-covenant-not-to-sue: [covenant not to sue, non-assert, non-assertion, nonassert]
+  cuad-third-party-beneficiary: [third party beneficiary, third-party beneficiaries,
+    no third party beneficiaries, tpb]
+  cuad-governing-law: [governing law, choice of law, applicable law, law of the contract,
+    which law governs]
+  # --- MAUD P5b additions ---
+  maud-mae-carveout-economic: [economic conditions carve-out, market conditions carveout,
+    macro carve-out, general economic conditions]
+  maud-mae-carveout-industry: [industry carve-out, industry-wide changes]
+  maud-mae-carveout-war-fm: [force majeure carve-out, war carve-out, terrorism carveout,
+    natural disaster carve-out, act of god]
+  maud-mae-carveout-announcement: [announcement carve-out, deal announcement effects,
+    pendency carve-out]
+  maud-mae-carveout-market-price: [stock price carve-out, trading volume carveout,
+    stock drop carve-out]
+  maud-mae-dispro-economic: [disproportionate impact, disproportionate effect,
+    disproportionately affects]
+  maud-mae-fls-standard: [forward-looking standard, would reasonably be expected,
+    could reasonably be expected]
+  maud-mae-relational-carveout: [relational carve-out, relative to industry peers]
+  maud-ftr-matching-rights-period: [ftr matching rights, matching period before termination]
+  maud-ftr-limitations: [ftr limitations, termination right limitation]
+  maud-no-shop-board-trigger: [fiduciary out trigger, board determination, window shop]
+  maud-knowledge-constructive-basis: [knowledge after inquiry, due inquiry, knowledge basis]
+  maud-ordinary-course-consent: [ordinary course consent, interim operating consent]
+  maud-ordinary-course-efforts: [ordinary course efforts, commercially reasonable operation]
+  maud-negative-covenant-consent: [negative covenant consent, unreasonably withheld,
+    interim covenant consent]
+  maud-negative-covenant-pandemic-carveout: [interim covenant pandemic carve-out]
+  # --- vendor terms ---
+  vendor-unilateral-amendment: [change of terms, modify terms, unilateral modification,
+    right to change terms, unilateral changes, changes to terms]
+  vendor-warranty-disclaimer: [as-is, disclaimer of warranties, implied warranties]
+  vendor-dpa-available: [data processing agreement, data processing addendum, gdpr addendum]
+  vendor-publicity-rights: [logo rights, name and logo, customer reference, publicity,
+    logo use, use of logo, use of name]
+  vendor-arbitration: [binding arbitration, mandatory arbitration, aaa, jams,
+    dispute resolution]
+  vendor-class-action-waiver: [class waiver, collective action waiver]
+  vendor-vendor-ip-indemnity: [ip indemnity, ip indemnification, infringement indemnity,
+    indemnity]
+  vendor-governing-law: [choice of law, governing jurisdiction, venue]
+  vendor-cap-basis: [cap formula, basis of cap]
+  # --- field set v2 (AI-era and operational terms; vendor lens only) ---
+  vendor-customer-data-training: [ai training, model training, training on customer data,
+    train on our data, use of data for training, training data, generative ai, genai]
+  vendor-output-ownership: [output ownership, ownership of outputs, who owns the output,
+    ai output, generative ai, genai]
+  vendor-output-ip-indemnity: [output indemnity, ai indemnity, copyright indemnity for outputs,
+    copyright shield, generative ai, genai]
+  vendor-model-deprecation-notice: [model deprecation, deprecation notice, model retirement,
+    api deprecation]
+  vendor-liability-supercap: [super cap, supercap, super-cap, enhanced cap, data breach cap,
+    elevated cap]
+  vendor-sla-commitment: [sla, service level agreement, uptime commitment, uptime, availability
+    commitment, service levels, service level]
+  vendor-sla-credits-sole-remedy: [service credits, sla credits, sole remedy, exclusive remedy]
+  vendor-sla-uptime-magnitude: [uptime percentage, sla uptime, uptime sla, availability percentage,
+    how much uptime, sla percentage]
+  vendor-sla-max-credit-magnitude: [maximum service credit, service credit cap, sla credit cap,
+    max sla credit, service credit percentage]
+  vendor-sla-termination-right: [sla termination right, terminate for sla failure, chronic sla failure,
+    termination for repeated downtime, chronic failure termination]
+  vendor-sla-plan-scope: [sla plan coverage, sla enterprise only, which plans have an sla, sla scope]
+  vendor-breach-notification: [data breach notification, breach notification, security incident
+    notification, incident notification]
+  vendor-breach-notification-magnitude: [breach notification deadline, breach notice period,
+    72 hours]
+  vendor-subprocessor-notice: [subprocessor notice, sub-processor notice, notice of new subprocessors,
+    subprocessor, sub-processor, subprocessor changes]
+  vendor-subprocessor-notice-magnitude: [subprocessor notice period, days notice of new subprocessor,
+    subprocessor notice days]
+  vendor-subprocessor-objection: [subprocessor objection, object to subprocessor, sub-processor objection,
+    right to object to a new subprocessor]
+  vendor-data-deletion-at-exit: [data deletion, deletion of data, return of data, data return,
+    delete customer data at termination]
+  vendor-data-deletion-magnitude: [data deletion period, deletion deadline, days to delete data,
+    data deletion days]
+  vendor-customer-audit-right: [dpa audit right, customer audit right, audit of the processor,
+    security audit, on-site audit, inspection right]
+  vendor-audit-reports: [soc 2 report, soc 2, soc2, iso 27001, audit reports, third-party audit report,
+    security certifications]
+  vendor-suspension-right: [suspension, suspend service, right to suspend]
+  vendor-renewal-price-increase-cap: [price increase cap, renewal price cap, price escalator,
+    uplift cap, renewal uplift]
+  vendor-beta-carveout: [beta features, preview features, beta services, experimental features]
+  # --- LEDGAR (declared prevalence — floors). Aliases ONLY for provisions with no expert
+  # lens: where CUAD measures the concept, the LEDGAR twin is withheld, and a shared alias
+  # would make every such query ambiguous.
+  ledgar-counterparts: [counterparts, execution in counterparts]
+  ledgar-severability: [severability, severability clause, severance clause]
+  ledgar-entire-agreement: [entire agreement, integration clause, merger clause, whole agreement]
+  ledgar-notices: [notices, notice clause, notices clause]
+  ledgar-amendment: [amendment clause, amendments, modification clause, no oral modification]
+  ledgar-waiver: [no waiver, non-waiver, waiver clause]
+  ledgar-jury-trial-waiver: [jury trial waiver, waiver of jury trial, jury waiver]
+  ledgar-jurisdiction-venue: [jurisdiction clause, forum selection, submission to jurisdiction, exclusive jurisdiction,
+    dispute resolution]
+  ledgar-further-assurances: [further assurances]
+  ledgar-expenses: [costs and expenses, expenses clause, each party bears its own costs]
+  ledgar-attorneys-fees: [attorneys fees, attorney's fees, prevailing party fees, legal fees clause]
+  ledgar-survival: [survival, survival clause]
+  ledgar-headings: [headings, captions]
+  ledgar-specific-performance: [specific performance, injunctive relief, equitable relief]
+  ledgar-cumulative-remedies: [cumulative remedies, remedies cumulative]
+  ledgar-third-party-beneficiaries: [no third party beneficiaries, third party rights clause]
+  ledgar-confidentiality: [confidentiality clause, confidentiality in commercial contracts]
+  ledgar-indemnification: [indemnification, indemnity, indemnification clause, hold harmless]
+  ledgar-force-majeure: [force majeure]
+  ledgar-compliance-with-laws: [compliance with laws, compliance with law]
+  ledgar-publicity: [public announcements, press release clause, announcements clause]
+  ledgar-relationship-of-parties: [independent contractor, relationship of the parties, no partnership]
+  ledgar-setoff: [set-off, setoff, right of set-off]
+  ledgar-time-of-essence: [time is of the essence, time of the essence]
+  # --- 2022-onward EDGAR lenses: each carries its twin's vocabulary, so a phrasing that finds
+  # the older expert-annotated lens finds the newer one too. A shared alias resolves AMBIGUOUS
+  # with both figures in view; that is the point. (A term that is word for word the older
+  # position's description still resolves to it alone, and the LENS DIVERGENCE line names
+  # the newer lens when the two land in different bands.)
+  edgar-ex10-cap-on-liability: [limitation of liability, limitations of liability, liability cap,
+    lol, limit of liability, liability limitation, damages cap, consequential damages,
+    indirect damages, exclusion of damages, damages waiver]
+  edgar-ex10-anti-assignment: [assignment consent, no assignment, consent to assignment,
+    assignment restriction, successors and assigns]
+  edgar-ex10-audit-rights: [right to audit, inspection rights, books and records]
+  edgar-ex10-minimum-commitment: [minimum purchase, minimum spend, volume commitment,
+    take or pay, take-or-pay]
+  edgar-ex10-renewal-term: [auto-renewal, automatic renewal, evergreen, renewal period]
+  edgar-ex10-insurance: [insurance requirements, certificate of insurance]
+  edgar-ex10-ip-ownership-assignment: [ip assignment, work product ownership, work made for hire,
+    ownership of deliverables]
+  edgar-ex10-liquidated-damages: [lds, penalty clause, agreed damages]
+  edgar-ex10-no-solicit-of-employees: [non-solicit, non-solicitation, no-poach, anti-poaching,
+    employee poaching, hiring restriction]
+  edgar-ex10-non-compete: [noncompete, covenant not to compete, competitive restriction]
+  edgar-ex10-source-code-escrow: [escrow, software escrow]
+  edgar-ex10-warranty-duration: [warranty period]
+  # --- the same relationships read a third time for termination, assignment exceptions,
+  # disputes, insurance, personnel and residuals (edgar-ex10-clauses-2022). Signed-agreement
+  # twins of vendor positions share their vocabulary, so a query lists both lenses.
+  edgar-ex10-termination-for-breach: [termination for cause, terminate for cause, termination for breach,
+    termination for material breach, material breach, signed termination for cause]
+  edgar-ex10-cure-period-magnitude: [cure period length, days to cure, cure period days,
+    negotiated cure period]
+  edgar-ex10-termination-for-insolvency: [termination for insolvency, insolvency termination,
+    bankruptcy termination, termination for bankruptcy, ipso facto]
+  edgar-ex10-assignment-to-affiliate: [assignment to affiliates, affiliate assignment,
+    assignment to an affiliate, permitted assignment]
+  edgar-ex10-assignment-on-merger: [assignment on merger, assignment to a successor,
+    successor assignment, assignment on sale of business, permitted assignment]
+  edgar-ex10-limitation-period: [limitation period, limitations period, time bar,
+    time limit for claims, contractual limitation, claims period]
+  edgar-ex10-limitation-period-magnitude: [limitation period length]
+  edgar-ex10-dispute-escalation: [escalation, escalation clause, executive escalation,
+    tiered dispute resolution, dispute escalation]
+  edgar-ex10-mediation: [mediation, mediate before litigation]
+  edgar-ex10-insurance-cgl: [commercial general liability, cgl insurance, general liability insurance,
+    public liability insurance]
+  edgar-ex10-insurance-cgl-limit-magnitude: [cgl limit, general liability limit, insurance limits]
+  edgar-ex10-insurance-eo: [e&o insurance, errors and omissions insurance, professional liability insurance,
+    professional indemnity insurance]
+  edgar-ex10-insurance-eo-limit-magnitude: [e&o limit, professional liability limit, insurance limits]
+  edgar-ex10-insurance-cyber: [cyber insurance, cyber liability insurance]
+  edgar-ex10-insurance-cyber-limit-magnitude: [cyber insurance limit, cyber limit, insurance limits]
+  edgar-ex10-key-personnel: [key personnel, key person, key employees]
+  edgar-ex10-residuals: [residuals, residual, residual knowledge, residuals clause, unaided memory]
+  edgar-nda-residuals: [residuals, residual, residual knowledge, residuals clause, unaided memory]
+  # --- the technology relationships read a second time for negotiated terms. Each carries its
+  # twin's vocabulary (see the note above), plus the terms no older lens measured.
+  edgar-tech-cap-structure: [cap basis, cap formula, fees-based cap, exclusion of damages,
+    signed cap structure]
+  edgar-tech-cap-basis: [cap formula, basis of cap, cap basis]
+  edgar-tech-cap-multiple: [cap multiple, cap multiplier, multiple of fees, times fees,
+    2x fees, 12 months fees, twelve months fees, cap amount, how big is the cap]
+  edgar-tech-cap-lookback-magnitude: [cap lookback, fee lookback, lookback period]
+  edgar-tech-cap-carveouts: [carve-outs from cap, cap carve-outs, cap carveouts, cap exclusions,
+    unlimited liability, exceptions to the cap, uncapped liability]
+  edgar-tech-cap-carveout-indemnification: [indemnity carve-out, indemnification carve-out,
+    uncapped indemnity, indemnity outside the cap, indemnification outside the cap]
+  edgar-tech-cap-carveout-confidentiality: [confidentiality carve-out, uncapped confidentiality,
+    confidentiality outside the cap]
+  edgar-tech-cap-carveout-data-protection-security: [data breach carve-out, uncapped data breach,
+    data breach outside the cap, security breach carve-out]
+  edgar-tech-cap-carveout-gross-negligence-wilful-misconduct: [gross negligence, wilful misconduct,
+    willful misconduct, intentional misconduct, fraud carve-out, fraud carveout]
+  edgar-tech-cap-carveout-ip: [ip carve-out, infringement carve-out, uncapped ip infringement]
+  edgar-tech-cap-carveout-payment-obligations: [payment carve-out, fees carve-out,
+    payment obligations outside the cap]
+  edgar-tech-cap-carveout-death-injury-property: [personal injury carve-out, death or personal injury,
+    bodily injury carve-out, property damage carve-out]
+  edgar-tech-supercap: [super cap, supercap, super-cap, enhanced cap, data breach cap, elevated cap]
+  edgar-tech-subprocessor-control: [subcontractor consent, subprocessor consent, consent to subcontract,
+    subcontracting, subcontractor, subprocessors, sub-processors]
+  edgar-tech-security-audit-right: [security audit right, customer audit right, audit of the supplier,
+    security audit rights]
+  edgar-tech-audit-reports: [soc 2 report, soc 2, iso 27001, audit reports, third-party audit report]
+  edgar-tech-data-return-deletion: [data deletion, deletion of data, return of data, data return,
+    return or deletion of customer data, deletion at exit]
+  edgar-tech-data-deletion-magnitude: [data deletion period, deletion deadline, days to delete data]
+  edgar-tech-supplier-ip-indemnity: [ip indemnity, ip indemnification, infringement indemnity,
+    indemnity]
+  edgar-tech-supplier-data-indemnity: [data breach indemnity, security breach indemnity,
+    confidentiality indemnity, indemnity]
+  edgar-tech-supplier-general-indemnity: [general indemnity, breach indemnity, negligence indemnity,
+    indemnity for breach, indemnity]
+  edgar-tech-customer-indemnity: [customer indemnity, customer indemnification, mutual indemnity,
+    mutual indemnification, indemnity]
+  edgar-tech-breach-notification: [data breach notification, breach notification, security incident
+    notification, incident notification]
+  edgar-tech-breach-notification-magnitude: [breach notification deadline, breach notice period,
+    72 hours]
+  edgar-tech-sla-commitment: [service levels, service level, service level agreement, sla,
+    response time commitment]
+  edgar-tech-sla-availability: [sla, uptime commitment, uptime, availability commitment]
+  edgar-tech-sla-uptime-magnitude: [uptime percentage, sla uptime, uptime sla, availability percentage,
+    how much uptime, sla percentage]
+  edgar-tech-sla-credits: [service credits, sla credits, fee credits]
+  edgar-tech-sla-credits-sole-remedy: [sole remedy, exclusive remedy, service credits sole remedy]
+  edgar-tech-sla-termination-right: [sla termination right, terminate for sla failure, chronic sla failure,
+    termination for repeated downtime, chronic failure termination]
+  edgar-nda-3: [oral disclosure, verbal disclosure, orally disclosed information]
+  edgar-nda-8: [compelled disclosure, subpoena, legal process, required by law]
+  edgar-nda-10: [existence of agreement, existence of discussions, no publicity of talks]
+  edgar-nda-11: [reverse engineering, decompile, disassemble]
+  edgar-nda-12: [independent development, independently developed]
+  edgar-nda-13: [third-party source, rightfully received, prior knowledge exception]
+  edgar-nda-15: [no license, no license granted, reservation of rights]
+  edgar-ma-mae-pandemic-carveout: [pandemic carveout, pandemic carve-out, covid carveout,
+    public health carve-out]
+  edgar-ma-mae-covid-reference: [covid reference, names covid, covid-19 reference]
+  edgar-ma-mae-projections-carveout: [projections carveout, failure to meet projections]
+  edgar-ma-mae-change-in-law-carveout: [change in law carveout]
+  edgar-ma-mae-carveout-industry: [industry carve-out, industry-wide changes]
+  edgar-ma-mae-carveout-announcement: [announcement carve-out, deal announcement effects,
+    pendency carve-out]
+  edgar-ma-mae-carveout-market-price: [stock price carve-out, trading volume carveout,
+    stock drop carve-out]
+  edgar-ma-mae-carveout-gaap: [gaap carve-out, accounting changes carve-out]
+  edgar-ma-mae-carveout-political: [political conditions carve-out, social conditions carve-out]
+  edgar-ma-mae-forward-looking: [forward-looking mae, would reasonably be expected to have, material adverse effect,
+    material adverse change, mac, mac clause, mae definition]
+  edgar-ma-mae-prospects: [prospects in mae, mae prospects]
+  edgar-ma-mae-taken-as-whole: [taken as a whole, material adverse effect,
+    material adverse change, mac, mac clause, mae definition]
+  maud-mae-covid-reference: [covid reference, names covid, covid-19 reference]
+  maud-mae-carveout-gaap: [gaap carve-out, accounting changes carve-out]
+  maud-mae-carveout-political: [political conditions carve-out, social conditions carve-out]
+  maud-mae-prospects: [prospects in mae, mae prospects]

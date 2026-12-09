@@ -1,0 +1,245 @@
+# Workbench-only navigation and labels. Nothing here is a figure, and nothing here feeds the
+# query engine: build_workbench.py reads this file to lay the page out.
+#
+# vintage: when each corpus's documents were written or collected, as its own calibration notes
+#   state it. `end` is the last year the documents speak to; the page marks a corpus as dated
+#   from it. A corpus with harvest dates in the index (oldest_record / newest_record) takes its
+#   vintage from those and needs no entry.
+#
+# corpus_short: a short name for each corpus, for the jump chips in the market map only. The
+#   full name stays on every group heading and beside every figure.
+#
+# topics: positions an attorney would read together when working one issue. A topic is a
+#   reading list, NOT a concept grouping: its positions come from different corpora, measure
+#   different things and are never averaged or compared as estimates. (Positions that measure
+#   the same provision through different lenses are in concepts.yaml, which the engine uses.)
+#   Ids absent from the loaded index are ignored.
+#
+# field_groups: how the signed-agreement fields are grouped in the agreement pages and the
+#   comparison grid.
+vintage:
+  contractnli-v1: {label: "NDAs collected about 2021", end: 2021}
+  cuad-v1: {label: "contracts collected 2020 to 2021, many signed years earlier", end: 2021}
+  cuad-v1-caps: {label: "contracts collected 2020 to 2021, many signed years earlier", end: 2021}
+  maud-v1: {label: "deals from 2020 to 2021", end: 2021}
+  ledgar-2016-2019: {label: "filings from 2016 to 2019", end: 2019}
+  edgar-ex10-2022: {label: "agreements filed 2022 to November 2026", end: 2026}
+  edgar-ex10-tech-terms-2022: {label: "agreements filed 2022 to November 2026", end: 2026}
+  edgar-mergers-2022: {label: "agreements filed 2022 to November 2026", end: 2026}
+  edgar-nda-tender-2022: {label: "agreements filed 2022 to November 2026", end: 2026}
+  edgar-private-deals-2022: {label: "agreements filed 2022 to November 2026", end: 2026}
+  edgar-ex10-clauses-2022: {label: "agreements filed 2022 to November 2026", end: 2026}
+
+corpus_short:
+  contractnli-v1: ContractNLI
+  cuad-v1: CUAD
+  cuad-v1-caps: CUAD cap structure
+  maud-v1: MAUD
+  ledgar-2016-2019: LEDGAR
+  vendor-terms-v1: Vendor terms
+  edgar-ex10-2022: EDGAR 2022+ services and technology
+  edgar-ex10-tech-terms-2022: EDGAR 2022+ technology terms
+  edgar-mergers-2022: EDGAR 2022+ mergers
+  edgar-nda-tender-2022: EDGAR 2022+ deal NDAs
+  edgar-private-deals-2022: EDGAR 2022+ private-target deals
+  edgar-ex10-clauses-2022: EDGAR 2022+ termination, assignment, disputes, insurance
+
+topics:
+  - id: liability
+    title: Liability caps and exclusions
+    also: [limitation of liability, cap, damages, super-cap, consequential]
+    positions: [vendor-liability-cap, vendor-cap-basis, vendor-cap-lookback-magnitude,
+                vendor-liability-supercap, cuad-cap-on-liability, edgar-ex10-cap-on-liability, cuad-cap-structure,
+                cuad-cap-lookback-magnitude, cuad-uncapped-liability, cuad-liquidated-damages, edgar-ex10-liquidated-damages,
+                edgar-tech-cap-structure, edgar-tech-cap-basis, edgar-tech-cap-multiple,
+                edgar-tech-cap-lookback-magnitude, edgar-tech-cap-carveouts,
+                edgar-tech-cap-carveout-indemnification, edgar-tech-cap-carveout-confidentiality,
+                edgar-tech-cap-carveout-data-protection-security,
+                edgar-tech-cap-carveout-gross-negligence-wilful-misconduct, edgar-tech-cap-carveout-ip,
+                edgar-tech-cap-carveout-payment-obligations, edgar-tech-cap-carveout-death-injury-property,
+                edgar-tech-supercap]
+  - id: indemnity
+    title: Indemnities and insurance
+    also: [indemnification, infringement, hold harmless]
+    positions: [vendor-vendor-ip-indemnity, vendor-output-ip-indemnity, ledgar-indemnification,
+                cuad-covenant-not-to-sue, cuad-insurance, edgar-ex10-insurance,
+                edgar-ex10-insurance-cgl, edgar-ex10-insurance-cgl-limit-magnitude, edgar-ex10-insurance-eo,
+                edgar-ex10-insurance-eo-limit-magnitude, edgar-ex10-insurance-cyber,
+                edgar-ex10-insurance-cyber-limit-magnitude,
+                edgar-tech-supplier-ip-indemnity, edgar-tech-supplier-data-indemnity,
+                edgar-tech-supplier-general-indemnity, edgar-tech-customer-indemnity,
+                edgar-tech-cap-carveout-indemnification]
+  - id: term-renewal
+    title: Term, renewal and price
+    also: [auto-renewal, evergreen, notice of non-renewal, price increase, uplift]
+    positions: [vendor-auto-renewal, vendor-renewal-notice-magnitude,
+                vendor-renewal-price-increase-cap, cuad-renewal-term, edgar-ex10-renewal-term, cuad-renewal-term-magnitude,
+                cuad-initial-term-magnitude, cuad-notice-period-to-terminate-renewal,
+                cuad-renewal-notice-magnitude]
+  - id: termination
+    title: Termination and exit
+    also: [terminate for convenience, suspension, transition, wind-down, survival]
+    positions: [vendor-customer-tfc, vendor-customer-termination-for-cause, vendor-cure-period,
+                vendor-cure-period-magnitude, edgar-ex10-termination-for-breach, edgar-ex10-cure-period-magnitude,
+                edgar-ex10-termination-for-insolvency, vendor-breach-termination-refund, vendor-vendor-tfc,
+                vendor-suspension-right, vendor-sla-termination-right,
+                cuad-termination-for-convenience, cuad-post-termination-services,
+                ledgar-survival, nda-19, nda-16, nda-20]
+  - id: service-levels
+    title: Service levels and warranties
+    also: [SLA, uptime, availability, service credits, warranty, beta]
+    positions: [vendor-sla-commitment, vendor-sla-uptime-magnitude,
+                vendor-sla-credits-sole-remedy, vendor-sla-max-credit-magnitude,
+                vendor-sla-termination-right, vendor-sla-plan-scope, vendor-warranty-disclaimer,
+                vendor-beta-carveout, cuad-warranty-duration, edgar-ex10-warranty-duration, cuad-warranty-duration-magnitude,
+                edgar-tech-sla-commitment, edgar-tech-sla-availability, edgar-tech-sla-uptime-magnitude,
+                edgar-tech-sla-credits, edgar-tech-sla-credits-sole-remedy, edgar-tech-sla-termination-right,
+                edgar-ex10-key-personnel]
+  - id: data-ai
+    title: Data, security and AI terms
+    also: [training, model, outputs, DPA, breach notice, privacy, security incident,
+           subprocessor, data deletion, audit, SOC 2]
+    positions: [vendor-customer-data-training, vendor-output-ownership,
+                vendor-output-ip-indemnity, vendor-model-deprecation-notice,
+                vendor-dpa-available, vendor-breach-notification,
+                vendor-breach-notification-magnitude, vendor-subprocessor-notice,
+                vendor-subprocessor-notice-magnitude, vendor-subprocessor-objection,
+                vendor-data-deletion-at-exit, vendor-data-deletion-magnitude,
+                vendor-customer-audit-right, vendor-audit-reports, edgar-tech-breach-notification,
+                edgar-tech-breach-notification-magnitude, edgar-tech-supplier-data-indemnity,
+                edgar-tech-cap-carveout-data-protection-security,
+                edgar-tech-subprocessor-control, edgar-tech-security-audit-right,
+                edgar-tech-audit-reports, edgar-tech-data-return-deletion,
+                edgar-tech-data-deletion-magnitude]
+  - id: confidentiality
+    title: Confidentiality and publicity
+    also: [NDA, non-disclosure, confidential information, publicity, logo]
+    positions: [nda-1, nda-3, nda-2, nda-4, nda-5, nda-7, nda-8, nda-10, nda-12, nda-13,
+                nda-17, nda-16, nda-20, nda-19, edgar-nda-residuals, edgar-ex10-residuals, edgar-nda-3, edgar-nda-8, edgar-nda-10, edgar-nda-12,
+                edgar-nda-13, edgar-nda-term-stated, edgar-nda-term-magnitude,
+                ledgar-confidentiality, ledgar-publicity,
+                vendor-publicity-rights]
+  - id: restrictive-covenants
+    title: Non-solicit, non-compete and exclusivity
+    also: [restrictive covenants, no-hire, most favoured nation, MFN, right of first refusal]
+    positions: [nda-18, edgar-nda-18, edgar-nda-employee-non-solicit-magnitude, edgar-nda-standstill,
+                edgar-nda-standstill-magnitude, cuad-no-solicit-of-employees, edgar-ex10-no-solicit-of-employees, cuad-no-solicit-of-customers,
+                cuad-non-compete, edgar-ex10-non-compete, cuad-exclusivity, cuad-competitive-restriction-exception,
+                cuad-non-disparagement, cuad-most-favored-nation, cuad-rofr-rofo-rofn]
+  - id: disputes
+    title: Governing law and disputes
+    also: [choice of law, venue, forum, arbitration, jury waiver, class action]
+    positions: [vendor-governing-law, vendor-arbitration, vendor-class-action-waiver,
+                cuad-governing-law, ledgar-jurisdiction-venue, ledgar-arbitration,
+                ledgar-jury-trial-waiver, ledgar-attorneys-fees, ledgar-specific-performance,
+                ledgar-cumulative-remedies, maud-specific-performance, edgar-ex10-dispute-escalation,
+                edgar-ex10-mediation, edgar-ex10-limitation-period, edgar-ex10-limitation-period-magnitude]
+  - id: assignment
+    title: Assignment and change of control
+    also: [anti-assignment, transfer, third-party beneficiaries]
+    positions: [cuad-anti-assignment, edgar-ex10-anti-assignment, edgar-ex10-assignment-to-affiliate,
+                edgar-ex10-assignment-on-merger, cuad-change-of-control, cuad-third-party-beneficiary,
+                ledgar-third-party-beneficiaries]
+  - id: ip-licence
+    title: IP ownership and licence scope
+    also: [license grant, work product, source code escrow, reverse engineering]
+    positions: [cuad-ip-ownership-assignment, edgar-ex10-ip-ownership-assignment, cuad-joint-ip-ownership, cuad-license-grant,
+                cuad-non-transferable-license, cuad-affiliate-license-licensor,
+                cuad-affiliate-license-licensee, cuad-unlimited-all-you-can-eat-license,
+                cuad-irrevocable-or-perpetual-license, cuad-source-code-escrow, edgar-ex10-source-code-escrow, nda-15, nda-11,
+                edgar-nda-15, edgar-nda-11]
+  - id: commercial
+    title: Commitments, pricing and audit
+    also: [minimum commitment, revenue share, volume, audit]
+    positions: [cuad-minimum-commitment, edgar-ex10-minimum-commitment, cuad-revenue-profit-sharing, cuad-price-restrictions,
+                cuad-volume-restriction, cuad-audit-rights, edgar-ex10-audit-rights, vendor-renewal-price-increase-cap]
+  - id: boilerplate
+    title: Amendment and boilerplate
+    also: [unilateral amendment, entire agreement, severability, notices, force majeure, waiver]
+    positions: [vendor-unilateral-amendment, ledgar-amendment, ledgar-waiver,
+                ledgar-entire-agreement, ledgar-severability, ledgar-notices,
+                ledgar-force-majeure, ledgar-compliance-with-laws, ledgar-counterparts,
+                ledgar-further-assurances, ledgar-expenses, ledgar-headings,
+                ledgar-relationship-of-parties, ledgar-setoff, ledgar-time-of-essence]
+  - id: mae
+    title: "M&A: material adverse effect"
+    also: [MAE, MAC, carve-out, disproportionate impact]
+    prefixes: [maud-mae-, maud-back-door-mae, edgar-ma-mae-]
+  - id: deal-protection
+    title: "M&A: deal protection"
+    also: [no-shop, fiduciary out, matching rights, superior proposal, termination fee tail]
+    positions: [maud-no-shop-board-trigger, maud-no-shop-rep-liability,
+                maud-cor-intervening-event, maud-matching-rights-period,
+                maud-cor-matching-rights-modifications, maud-ftr-triggers,
+                maud-ftr-limitations, maud-ftr-matching-rights-period,
+                maud-ftr-matching-rights-modifications, maud-superior-offer-stock-threshold,
+                maud-tail-period, edgar-ma-tail-period]
+  - id: covenants-closing
+    title: "M&A: covenants and closing conditions"
+    also: [ordinary course, interim covenants, bringdown, antitrust efforts, knowledge]
+    positions: [maud-ordinary-course-past-practice, maud-ordinary-course-efforts,
+                maud-ordinary-course-consent, maud-ordinary-course-pandemic-carveout,
+                maud-negative-covenant-consent, maud-negative-covenant-consent-application,
+                maud-negative-covenant-pandemic-carveout, maud-rw-bringdown-standard,
+                maud-covenant-compliance-standard, maud-antitrust-efforts-standard,
+                maud-antitrust-limitations, maud-knowledge-definition,
+                maud-knowledge-constructive-basis, maud-consideration-type,
+                maud-specific-performance, edgar-ma-knowledge-definition,
+                edgar-ma-specific-performance]
+  - id: private-deals
+    title: "M&A: private-target price and indemnity terms"
+    also: [earn-out, escrow, holdback, r&w insurance, basket, cap, survival, working capital]
+    positions: [edgar-pd-earn-out, edgar-pd-working-capital-adjustment,
+                edgar-pd-escrow-or-holdback, edgar-pd-indemnity-escrow, edgar-pd-rw-insurance,
+                edgar-pd-basket-on-seller-claims, edgar-pd-cap-on-seller-indemnity, edgar-pd-reps-survive,
+                edgar-pd-survival-magnitude, edgar-pd-seller-non-compete]
+
+field_groups:
+  - title: Liability
+    fields: [liability_cap, cap_basis, cap_lookback_months, liability_supercap,
+             vendor_ip_indemnity]
+  - title: Term and exit
+    fields: [auto_renewal, renewal_notice_days, renewal_price_increase_cap, customer_tfc,
+             suspension_right, unilateral_amendment]
+  - title: Service and warranty
+    fields: [sla_commitment, sla_credits_sole_remedy, warranty_disclaimer, beta_carveout]
+  - title: Data and AI
+    fields: [dpa_available, breach_notification, breach_notification_hours,
+             customer_data_training, output_ownership, output_ip_indemnity,
+             model_deprecation_notice]
+  - title: Disputes and publicity
+    fields: [arbitration, class_action_waiver, publicity_rights]
+
+# signed-agreement field -> the position that measures it in vendor opening paper, where the
+# name is not simply vendor-<field>.
+field_positions:
+  cap_lookback_months: vendor-cap-lookback-magnitude
+  breach_notification_hours: vendor-breach-notification-magnitude
+  renewal_notice_days: vendor-renewal-notice-magnitude
+
+field_labels:
+  liability_cap: Liability cap
+  cap_basis: Cap basis
+  cap_lookback_months: Cap lookback (months)
+  liability_supercap: Super-cap for data or security
+  vendor_ip_indemnity: Vendor IP indemnity
+  auto_renewal: Auto-renewal
+  renewal_notice_days: Renewal notice (days)
+  renewal_price_increase_cap: Limit on renewal price increase
+  customer_tfc: Customer may terminate for convenience
+  suspension_right: Vendor may suspend
+  unilateral_amendment: Vendor may amend unilaterally
+  sla_commitment: Service-level commitment
+  sla_credits_sole_remedy: Credits are the sole remedy
+  warranty_disclaimer: Warranty disclaimer
+  beta_carveout: Beta features carved out
+  dpa_available: Data processing addendum
+  breach_notification: Breach notification
+  breach_notification_hours: Breach notice (hours)
+  customer_data_training: Training on customer data
+  output_ownership: Customer owns outputs
+  output_ip_indemnity: IP indemnity for outputs
+  model_deprecation_notice: Model deprecation notice
+  arbitration: Binding arbitration
+  class_action_waiver: Class action waiver
+  publicity_rights: Vendor publicity rights

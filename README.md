@@ -1,0 +1,512 @@
+# market-lookup
+
+Empirical "what's market?" engine for contract provisions. Answers prevalence questions from a
+bundled, reproducible index with Wilson 95% confidence intervals, strata, verbatim exemplar
+language, and a hard insufficiency gate — so a market claim quoted in a negotiation traces to a
+dataset run, not to model recall. It ships as a Claude Skill named `market-position-lookup`.
+
+> **Disclaimer**
+>
+> This tool is provided for informational and workflow-support purposes only and does not
+> constitute legal advice. Its outputs are statistical summaries of public corpora and may be
+> incomplete, outdated, or inapplicable to any particular transaction. No attorney–client
+> relationship is created by its use. Outputs must be reviewed by a qualified attorney before
+> being relied upon or communicated to any counterparty. Empirical prevalence is not a legal
+> standard and does not establish reasonableness, enforceability, or fitness of any provision.
+
+## Install
+
+Needs Python 3 (CI runs 3.12) and two packages:
+
+```bash
+git clone https://github.com/wnallen/market-position-lookup
+cd market-position-lookup
+pip install -r requirements.txt    # PyYAML; ruamel.yaml only for scripts/annotate_playbook.py
+python3 scripts/query_market.py validate
+```
+
+The index is bundled, so queries and the workbench need no network access. Only the harvest
+and rebuild scripts fetch anything, and the EDGAR ones refuse to run until `EDGAR_USER_AGENT`
+is set to your own name and contact email.
+
+To use it as a Claude Skill, keep the folder whole (`SKILL.md` at its root, with `data/`,
+`scripts/` and `references/` beside it) and add it wherever your Claude product loads skills
+from; for Claude Code that is a `market-position-lookup/` folder under `.claude/skills/`. The
+folder should carry the skill's name, `market-position-lookup`, not the repository's: where
+skills are mounted under `/mnt/skills` the skill finds its own scripts by that name, which is
+why the clone above names it so. Elsewhere it falls back to looking for
+`scripts/query_market.py` under the working directory and `~/.claude/skills`.
+
+## Quick start
+
+```bash
+Q=scripts/query_market.py
+python3 $Q query "non-solicit"                       # ambiguous by design: lists each lens with its figure
+python3 $Q query nda-18 --stratum sec-filed          # the full market read
+python3 $Q query cuad-most-favored-nation --posture resist   # read it from the resisting side
+python3 $Q check cuad-renewal-notice-magnitude "45 days"     # is THIS number market?
+python3 $Q query "indemnity cap"                     # KNOWN GAP: not measured, why, and the nearest positions
+python3 $Q gaps                                      # everything the index knows it does not measure
+python3 $Q vendor "Salesforce"                       # the paper across the table: where to push, what they signed
+python3 $Q moves                                     # signed deals beside the same vendor's opening paper
+python3 $Q brief --ask "audit rights" --resist cuad-most-favored-nation \
+                 --ask "cuad-renewal-notice-magnitude=45"    # the whole issues list, ranked by leverage
+python3 -m unittest discover tests                   # the gates, pinned
+```
+
+To review one contract against the index (a services or technology agreement, or an NDA):
+
+```bash
+R=scripts/review_contract.py
+python3 $R prepare contract.docx --run /tmp/run      # .docx .pdf .txt .html -> text, and a brief per rubric (prompts/<key>.md)
+# a model follows each brief: reads /tmp/run/docs/contract.txt under that rubric, writes /tmp/run/out/<key>.json
+python3 $R status --run /tmp/run                     # what is read, what is stale, the next step
+python3 $R review --run /tmp/run                     # quotes re-checked, then each answer beside its market figure
+python3 $R review --run /tmp/run --md --brief        # for a narrow screen: off-market in full, the rest as counts
+```
+
+The reading uses the rubrics the index itself was read under, and each answer goes through the
+same quote check: a "present" whose quote is not in the text is compared with nothing. A term
+is called off-market only when the whole 95% interval is past a line (present and under 25%;
+absent and at or above 60%; a number outside p25 to p75). Terms on which the reader failed its
+calibration are shown but never flagged, and every "unusual to lack" is screened by keyword
+because an absence has no quote behind it. The first rubric says what the document is: read it
+first, since nothing is compared without it and a document outside the lenses is refused on it
+alone. An NDA is read against deal NDAs where the reading finds a standstill, otherwise against
+NDAs at large, unless `--nda-lens` says which. Text and markdown carry the same caveats. Each quote names the clause it sits in (and the page
+of a PDF); a .docx's automatic clause numbers, which Word keeps out of the text, are rebuilt
+from its numbering. The report is in plain words, with the index's ids under `--ids`. A run
+folder is for one text: a reading older than the text is reported as stale. It is a report, not a redline: it says what is
+unusual, never which side a term favours. The contract and its reading stay in the run folder.
+
+Or open **`workbench/market-workbench.html`** in a browser: the whole index as one offline
+page. Search any provision, pick the slice of the market and your side of the table, and read
+the figure with its interval, a leverage call, a line you can say across the table (framing
+words only, no figures), a box to test a specific number, and verbatim market language. Pin
+issues to a deal sheet that sorts them into strong ground, contested, and uphill, with your
+number, theirs and your notes on each, kept as named deals and exported for Word or as
+Markdown. Work an issue from a topic page (every position that bears on it, lens by lens),
+and read what was actually signed: a grid of the executed agreements, a page for each, and a
+side-by-side comparison of up to four. Each figure shows how old its documents are. The page
+makes no network requests (its content security policy forbids them) and the deal sheet never
+leaves the browser. The sheet is kept unencrypted in that browser's local storage, which other
+HTML files opened from disk in the same browser profile may be able to read; delete a deal on
+the sheet, or clear the browser's site data, to remove it. The page is generated by
+`scripts/build_workbench.py` from the same payload builder as `query --json`, so the
+insufficiency gate is applied before the data reaches the page; `--check` verifies the shipped
+page still matches the index.
+
+## Methodology
+
+- **Corpora:** (1) ContractNLI (Koreeda & Manning, Findings of EMNLP 2021), CC BY 4.0 — 607 real
+  NDAs, each annotated against 17 fixed hypotheses as Entailment (provision present),
+  Contradiction (opposite position), or NotMentioned. (2) CUAD v1 (Hendrycks et al., NeurIPS 2021
+  Datasets & Benchmarks), CC BY 4.0 — 510 EDGAR-filed commercial contracts with 41 expert-labeled
+  categories; 35 negotiation-relevant categories indexed for presence, a governing-law
+  jurisdiction categorical (dictionary-classified from gold spans, split/unparsable/absent
+  excluded and counted), and 4 numeric magnitudes
+  (renewal term, renewal-notice period, initial term, warranty duration) parsed from gold spans
+  with context-keyword selection, plausibility bounds, per-stratum parse coverage, and a manual
+  spot-audit recorded in the index.
+  (3) MAUD (Wang et al. 2023, arXiv:2301.00876), CC BY 4.0 (Atticus Project) — 153
+  public-target US merger agreements expert-annotated for the 2021 ABA Public Target Deal
+  Points Study; 29 presence and 26 categorical deal-point positions with deal-consideration
+  strata, including the MAE carve-out taxonomy with per-carve-out disproportionate-impact
+  qualifiers as conditional positions (denominator = deals carrying that carve-out). (4) A vendor public-terms corpus (113 SaaS and AI vendors: 49 enterprise agreements, 39 self-serve and 25 prosumer terms; 44 AI providers, model-extracted with mandatory
+  evidentiary quotes — see the harvest protocol), with document-segment and AI-provider
+  strata and a second field set for AI-era terms (model training on customer content, output
+  ownership and indemnity, super-caps, SLAs, breach notification, price caps).
+  (5) LEDGAR (Tuggener et al., LREC 2020; MIT licence in the authors' corpus folder) — 51,633
+  EDGAR EX-10 exhibits filed 2016-2019, each paragraph labelled by its own heading: 25
+  boilerplate and general-clause positions as DECLARED prevalence, a floor, never an
+  estimate (see Measurement kinds), with filing-year and contract-family strata.
+  (6) EDGAR merger agreements, 2022 onward — 612 agreements and plans of merger filed as `EX-2`
+  exhibits to Form 8-K between 2022-01-01 and 2026-11-30, PATTERN-READ: eleven of MAUD's
+  yes/no questions about the Material Adverse Effect definition, each answered by fixed
+  wording patterns that agreed with MAUD's experts on at least 95% of MAUD's own agreements,
+  with filing-year strata. It is the 2022-2026 continuation of the MAUD lens, in a different
+  measurement kind.
+  (7) EDGAR negotiated services and technology agreements, 2022 onward — 275 commercial
+  relationships (155 technology, 120 other services) from 377 `EX-10` exhibits found by three
+  full-text searches (a data processing addendum; the name of a technology agreement; wider
+  technology wording), MODEL-READ under a fixed rubric using CUAD's own category definitions:
+  twelve CUAD categories, each indexed only because the readers, reading 100 CUAD contracts
+  blind in two draws, agreed with CUAD's experts on at least 90% of them. Every "present" rests on a quote
+  found verbatim in the filed text. The first rate-bearing lens on signed technology paper.
+  (8) EDGAR tender-offer confidentiality agreements, 2022 onward — 143 deal NDAs filed as
+  exhibits (d) and (e) to Schedule TO-T and Schedule 14D-9, MODEL-READ under a fixed rubric
+  using ContractNLI's own hypotheses: eight of the seventeen are indexed, each only because the
+  same reader, reading 50 ContractNLI documents blind, gave the annotators' label on at least
+  90% of them. Standstill, employee non-solicit period and term are also recorded; ContractNLI
+  does not label them, so they are quote-audited extraction with no agreement rate and say so.
+  The only dated NDA lens, and a narrow one: public-company M&A.
+  (9) EDGAR private-target purchase agreements, 2022 onward — 150 drawn at random from 975
+  stock, equity and asset purchase agreements filed as `EX-2` exhibits to 8-Ks, each MODEL-READ
+  whole under a fixed rubric (139 are purchase agreements and indexed): earn-out, escrow or
+  holdback, indemnity escrow, R&W insurance, working-capital adjustment, seller non-compete,
+  indemnity basket and cap, survival of the representations and its period. No open corpus
+  labels private deals, so there is NO expert check: every "present" rests on a quote found
+  verbatim in the filed text, and a second model reader re-read 15 for consistency. A sample,
+  so each figure carries sampling error; and the deals are ones a public company found
+  material enough to file, as buyer or seller. A pattern reader was tried first, failed its
+  check on eight of nine questions, and feeds nothing.
+- **Statistics:** per position × stratum: present-share and addressed-either-way share, each with
+  a Wilson 95% score interval. Contradiction is reported separately from silence — an active
+  counter-position in market drafts is negotiation-relevant information that a bare presence rate
+  destroys.
+- **Strata:** corpus-specific. ContractNLI: `all` (607), `web-form` (375), `sec-filed` (232) —
+  no-solicitation is the canonical divergence (≈7% web vs ≈46% SEC-filed). CUAD: `all` (510) plus
+  contract-type families with n≥30 (`marketing-alliance`, `services-outsourcing`,
+  `distribution-reseller`, `licensing`, `supply-manufacturing`), keyword-classified from titles,
+  plus agreement-vintage strata (`vintage-pre-2010` n=174, `vintage-2010-2015` n=86,
+  `vintage-2016-plus` n=175) classified from Agreement Date gold spans (~85% of docs dated;
+  undated docs appear only in non-vintage strata — non-random missingness; vintage divergence
+  mixes drafting-era drift with contract-type mix shifts). Cross-stratum divergence ≥15pp is
+  flagged at query time.
+- **Gates:** any stratum with n < 30 (presence) or parsed-n < 30 (distribution) returns
+  INSUFFICIENT and no figure; distribution parse coverage < 50% triggers a mandatory non-random-
+  missingness caveat (date-form terms, redacted values, and bespoke formulations do not parse,
+  and their absence is not random).
+- **Focal values:** distribution strata additionally carry a `top_values` frequency table
+  (recurring magnitudes with counts, singletons excluded) — negotiators anchor on focal
+  numbers (30/60/90 days) that percentiles alone hide.
+- **Exemplars:** up to 3 clause-shaped evidence spans per position (verb-bearing, sentence-
+  bounded, one per source document), quotable under CC BY 4.0 with attribution. Spans are
+  relevance-scored against the position's hypothesis (operative clauses preferred over
+  consequence sentences and oblique entailments), stratum-tagged, and selected for
+  per-stratum coverage; the query engine lists the active stratum's exemplar first.
+- **Individuals:** company names identify the documents read and stay; people's names do not
+  belong in a market read. No exemplar that names an individual is selected and no exhibit
+  title keeps a signature block (`scripts/personal_data.py`, pinned by the tests). It is a
+  pattern check (courtesy titles, signature marks, phone and social security numbers), not
+  name recognition. Where an individual is a party to a filed agreement, the readings files
+  still carry that name as the party.
+- **Retrieval aliases:** `data/aliases.yaml` maps common lawyer phrasings ("limitation of
+  liability", "non-solicit", "evergreen") to position ids so a vocabulary miss is not
+  reported as out-of-corpus. Aliases affect resolution only, never statistics.
+- **Known gaps:** `data/coverage-gaps.yaml` lists provisions negotiators ask about that no
+  position measures (payment terms, data residency, indemnity
+  caps, step-in rights, the sizes of earn-outs, escrows and caps in private deals, and others; `gaps` lists all of them). A term naming one returns KNOWN GAP
+  — the reason, and the nearest positions with a note on how they differ — instead of a bare
+  NO MATCH, so "no figure exists" is told apart from "phrase not recognised". A gap never
+  carries a figure; exit code 2 and the JSON gate `NO_MATCH` are unchanged, with a
+  `known_gap` object added. Resolution matches whole words, and a gap outranks a weaker
+  match: the longer of the gap phrase and the alias found in the term wins, so "indemnity
+  cap" is a gap while "personal data breach notification" still reaches breach notification.
+  The tests fail if a gap phrase also reaches a position.
+- **Stale vendor records:** a vendor's terms are read on one day and change without notice.
+  The counterparty view prints each record's harvest date, and flags any record read more
+  than 90 days ago as STALE (the text view and the workbench count to the day you read them;
+  `--json` carries `age_days_at_build` and `stale_at_build`, counted to the index build date).
+- **Counterparty view:** `vendor NAME` turns the vendor corpus around: instead of one
+  provision across 113 vendors, one vendor across every provision. Read from the customer's
+  seat, their public terms sort into PUSH (a vendor-side term they have or a customer-side
+  term they lack, with the leverage call and framing line the deal sheet would give),
+  ALREADY ON YOUR SIDE, and their numbers and formulations placed against the market. Each
+  figure is for the vendor's own segment where that slice clears the gate, otherwise the
+  whole corpus, through the same gated payload as `query`. Which side a term favours is
+  curated in `data/vendor-view.yaml` (a reading, not a measurement). WHAT THEY SIGNED sets
+  each executed agreement with that vendor beside its opening paper, field by field: MOVED
+  (with direction where the field has a side), SAME, or not comparable (unread, not
+  applicable, or a figure the filer omitted). `moves` gives the same comparison across all
+  vendors, grouped by field. These are named cases: no count of them is offered as a share,
+  and the opening paper is the vendor's current terms, so a difference is a pointer to read
+  the signed text. A counterparty with no public terms in the corpus (Palantir, CoreWeave)
+  prints its signed cases only. The workbench has a page per vendor, reached from the home
+  page or by typing the name.
+- **Cross-corpus lenses:** `data/concepts.yaml` groups positions measuring the same concept
+  in different corpora; queries print the sibling lenses' gated one-line figures (never
+  blended — the lenses answer different questions), so an INSUFFICIENT lens still points at
+  the corpus with a citable figure.
+- **Measurement kinds (schema 1.2):** every corpus declares how its numbers were measured —
+  `expert-annotated` (ContractNLI, CUAD, cap layer, MAUD), `model-extracted` (vendor corpus),
+  `census` (estate), `declared` (LEDGAR: a contract counts only when it HEADS a paragraph
+  with the provision, so the figure is a floor — a high floor supports "standard", a low one
+  supports nothing, and the engine reads it that way), `pattern-read` (EDGAR merger
+  agreements: fixed regular expressions over a located passage, shipped only for questions
+  where the reader matched MAUD's expert labels on at least 95% of agreements, on the whole
+  set and on a half kept out of tuning; the agreement rate prints in every figure's caveat
+  and the interval beside it is sampling error only); `change-event` is reserved. The kind prints on every figure; cross-corpus siblings of a
+  different kind are listed under a separate OTHER MEASUREMENT KINDS label (a different sort
+  of number, never a second estimate); the merger and `validate` hard-fail on undeclared or
+  inconsistent kinds, so a future non-expert layer cannot masquerade as expert prevalence.
+- **Provenance pins (vendor corpus):** records are pinned to immutable snapshots of the
+  Open Terms Archive's verbatim terms mirror (commit SHA + version date), with every
+  evidentiary quote re-verified against the pinned snapshot where the archive tracks the
+  harvested document (`scripts/ota_sync.py`; 50/113 pinned (the 45 records harvested live on 2026-12-02 are not in the archive), 44 fully verified (five records re-harvested live on 2026-12-04 now post-date the archive's last version of their document), across the archive's general and
+  GenAI collections). `verify`
+  re-checks all pins (reproducibility); `changes` detects, per vendor and per quoted field,
+  the first archived version where the cited language moved — dated, quote-anchored,
+  per-vendor facts, never aggregated into a change rate (the archive's version panel is
+  unbalanced by orders of magnitude).
+- **Named vendors:** every vendor-corpus stratum carries the names behind each count
+  (`vendors`: present / absent / unclear, or per category or magnitude) and the position
+  carries each named vendor's evidentiary quote (`vendor_quotes`). Queries print them as
+  VENDORS and VENDOR LANGUAGE and the workbench as "Named vendors", so "6 of 64" opens into
+  which six. On a gated stratum every surface shows only the vendors that have the term (or
+  the value each states), as NAMED CASES — anecdote, never a share or a percentile; the
+  absent and unclear lists, and so the denominator, stay withheld.
+- **SLA detail:** where a vendor commits to a quantified SLA, the record also holds the
+  uptime percentage, the maximum service credit, whether repeated failure gives a
+  termination right, and whether the SLA covers all paid plans. A vendor with one SLA per
+  service is scored on its core service's SLA, named in the record. Forty-three vendors carry
+  an SLA, so all four positions report on `all` (the maximum credit from the 30 that state
+  one); every segment and AI-provider slice is below the gate and answers as named cases.
+- **Reference forms:** seven CC BY 4.0 standard-form agreements (Common Paper, Bonterms) are
+  recorded in `data/reference-forms.yaml` at pinned commits and printed beside vendor figures
+  as REFERENCE FORMS — a committee default to compare the market against, never a record and
+  never in a denominator.
+- **Signed agreements:** `data/signed-agreements.yaml` holds executed agreements from two
+  sources: public procurement records (Texas DIR with AWS and Oracle; the NASPO ValuePoint
+  master agreements signed by 24 and 55 suppliers) and thirty-five exhibits filed on SEC EDGAR
+  (Google Cloud with Block.one, Snap, Planet Labs and Workiva; Google Maps with Uber; an AWS
+  pricing addendum with VTEX; Salesforce reseller agreements with nCino and Veeva; Palantir
+  with Wejo, Energy Vault and Voyager; Castlight with Anthem, Relativity with KLDiscovery,
+  Marqeta with Square, Backblaze with CoreWeave; Tavus with Earlens, NTT DATA with Graphic
+  Packaging, Navitaire with Spirit Airlines; eight AI-compute agreements in which OpenAI,
+  Anthropic, Microsoft or Meta is the buyer; and nine more found by searching for the fields with
+  fewest readable cases, listed under v0.22.0 in Status). Negotiated outcomes printed beside the opening-paper
+  figures as SIGNED AGREEMENTS. Named cases, never counted and never a rate. SEC filers may
+  omit figures, so a cap can be recorded as present with its amount unreadable.
+- **Drafting precedents:** `data/acord-exemplars.yaml` holds clauses attorneys rated 4-5
+  stars for a drafting query (ACORD, CC BY 4.0), printed as DRAFTING PRECEDENTS — language to
+  draft from, never evidence of prevalence.
+- **Machine-readable output:** `--json` on `query`/`compare` emits structured payloads with
+  identical gates and exit codes; gated figures are absent from the payload rather than
+  flagged, so downstream consumers cannot quote what a gate withheld.
+- **Reader error, stated beside the figure:** a model-read EX-10 figure prints a
+  READER-ADJUSTED line: the figure corrected for the reader's misses and false finds on the
+  calibration contracts, its interval the envelope of two views of who was right where reader
+  and experts differ (the experts' labels as published; those labels changed only where two
+  adjudicators, apart, both sided with the reader). The raw figure, its Wilson interval, the
+  bands and the leverage call are unchanged. The vendor corpus has no expert labels; its
+  accuracy comes from a blind second reading of 36 vendors with every difference adjudicated
+  twice (plus, since 2026-12-05, a second reading of 33 more vendors for the SLA details and
+  the breach deadline alone, and of 36 of the 69 DPAs read for their terms), and each vendor
+  position's caveat gives the result. In both cases the second
+  opinions are models, not experts.
+- **Known calibration limits:** each corpus prints its own calibration notes, and they differ.
+  The NDA corpus skews toward short, simple forms and mixes one-way and mutual NDAs; the
+  expert-annotated corpora (ContractNLI, CUAD, MAUD) were collected by about 2021, so newer
+  provision types are absent from them by construction — AI-era terms exist only in the
+  vendor corpus, which describes opening paper and over-represents AI and self-serve vendors;
+  LEDGAR figures are floors on 2016-2019 filings.
+
+## Layout
+
+```
+market-position-lookup/               # the repository, named for the skill
+├── SKILL.md
+├── README.md
+├── CHANGELOG.md                      # every release, with the figures that moved
+├── LICENSE                           # AGPL-3.0-only for the original work; no rights claimed in third-party content
+├── NOTICE                            # third-party sources: attribution, licence, changes made
+├── SECURITY.md                       # how to report a vulnerability privately
+├── CONTRIBUTING.md                   # issues welcome; fork freely; outside pull requests are not merged here
+├── data/
+│   ├── market-index.yaml             # shipped merged index (portable, user-held)
+│   ├── vendor-corpus.yaml            # vendor harvest records (user-held, grows by tranche)
+│   ├── aliases.yaml                  # retrieval vocabulary (lawyer phrasings -> position ids)
+│   ├── coverage-gaps.yaml            # known gaps: provisions no position measures, with the nearest positions
+│   ├── vendor-view.yaml              # counterparty view: which side each vendor term favours (curated, no figures)
+│   ├── concepts.yaml                 # cross-corpus concept map (same concept, other lenses)
+│   ├── reference-forms.yaml          # standard forms (Common Paper, Bonterms): context, never counted
+│   ├── signed-agreements.yaml        # executed agreements (procurement records, SEC exhibits): cases, never counted
+│   ├── workbench.yaml                # workbench layout: topics, agreement field groups, corpus vintage (no figures)
+│   ├── acord-query-map.yaml          # curated position -> ACORD drafting queries
+│   ├── acord-exemplars.yaml          # generated: attorney-rated drafting precedents
+│   ├── ledgar-label-map.yaml         # curated LEDGAR heading -> concept and family roll-up
+│   ├── ledgar-audit.json             # LEDGAR audit: labels, K sensitivity, CUAD calibration, review
+│   ├── ota-service-map.yaml          # curated vendor -> Open Terms Archive service map
+│   ├── edgar-private-manifest.yaml   # 1,601 EX-2 purchase-agreement exhibits listed on EDGAR, 2022 on: title, family, duplicates
+│   ├── edgar-private-readings.yaml   # the model reader's answers, quotes and survival period for the 150 sampled agreements, with reader model
+│   ├── private-deal-calibration-readings.yaml # 36 blind model readings beside the failed pattern reader's answers
+│   ├── edgar-merger-manifest.yaml    # 820 EX-2 merger exhibits listed on EDGAR, 2022 on: title, family, duplicates, restatements
+│   ├── edgar-merger-readings.yaml    # the pattern reader's answer for each of 612 agreements, with evidence
+│   ├── merger-reader-audit.json      # the reader against MAUD's expert labels: which questions passed
+│   ├── edgar-nda-manifest.yaml       # 325 tender-offer exhibits (d)/(e): title, family, duplicates
+│   ├── edgar-nda-readings.yaml       # the model reader's labels, quotes and deal terms for 145 confidentiality agreements read (143 are deal NDAs and indexed)
+│   ├── nda-calibration-readings.yaml # the same reader on 50 ContractNLI documents, beside the annotators' labels
+│   ├── nda-reader-audit.json         # per-hypothesis agreement with ContractNLI: which hypotheses passed
+│   ├── edgar-dpa-manifest.yaml       # 397 DPA-marked EX-10 exhibits: title, family, duplicates, same-form groups
+│   ├── edgar-tech-manifest.yaml      # 334 EX-10 exhibits found by the name of a technology agreement
+│   ├── edgar-tech2-manifest.yaml     # 871 EX-10 exhibits found by wider technology wording
+│   ├── dpa-keyword-pilot.json        # keyword reading against CUAD: why that corpus needs a model reader
+│   ├── edgar-ex10-readings.yaml      # the model readers' answers and quotes for 377 EX-10 exhibits, each with its search frame
+│   ├── ex10-calibration-readings.yaml # the readers on 100 CUAD contracts (two blind draws), beside CUAD's expert labels
+│   ├── ex10-reader-audit.json        # per-field agreement with CUAD: which fields passed
+│   ├── reader-adjudication.yaml      # every reader-vs-expert disagreement, read again by two adjudicators apart
+│   ├── raw-corpora.yaml              # where the published raw corpora come from: commit and SHA-256 of each archive
+│   ├── vendor-text-manifest.yaml     # the text behind each vendor record: source, date, SHA-256, quotes found
+│   ├── vendor-second-readings.yaml   # 36 sampled vendors read a second time, blind
+│   ├── vendor-adjudication.yaml      # the 14 differing calls, adjudicated twice; the corrections applied
+│   ├── vendor-reader-audit.json      # first-reading accuracy per vendor term: passed, not checked
+│   ├── vendor-absent-screen.yaml     # keyword hits on `absent` calls, listed for reading
+│   ├── edgar-ex10-data-terms-readings.yaml # the technology exhibits read for subcontracting, security audits, audit reports and data return at exit
+│   ├── edgar-ex10-clauses-readings.yaml # the 275 relationships read for termination, assignment exceptions, disputes, insurance, key personnel and residuals
+│   ├── ex10-clauses-audit.json       # second-reader agreement on that reading, field by field; what was indexed
+│   ├── edgar-nda-residuals-readings.yaml # the 143 deal NDAs read again for residuals, with 30 blind second readings
+│   ├── vendor-reharvest.yaml         # vendors re-read from their current documents: batches, readings and what moved
+│   ├── edgar-ex10-terms-readings.yaml # the technology exhibits read again for negotiated terms: 170 readings, 30 second readings
+│   ├── ex10-terms-calibration-readings.yaml # the same readers on 50 CUAD contracts, beside the CUAD cap layer's class
+│   ├── ex10-terms-audit.json         # cap check against the CUAD cap layer; second-reader agreement, field by field
+│   ├── cuad-parse-audit.json         # sampled magnitude parses for manual re-audit
+│   └── cap-class-audit.json          # sampled cap-structure classifications for re-audit
+├── references/
+│   ├── private-deal-reading-rubric.md # the fixed rubric for the private-deal readers
+│   ├── nda-reading-rubric.md         # the fixed rubric for the NDA readers (ContractNLI hypotheses verbatim)
+│   ├── ex10-reading-rubric.md        # the fixed rubric the model readers followed (CUAD definitions verbatim)
+│   ├── ex10-terms-rubric.md          # the fixed rubric for the second reading: cap, carve-outs, super-cap, indemnities, breach notice, service levels
+│   ├── ex10-data-terms-rubric.md     # the fixed rubric for the four data terms in signed technology agreements
+│   ├── ex10-data-return-rubric.md    # the tightened rubric for return or deletion at exit
+│   ├── ex10-clauses-rubric.md        # the fixed rubric for termination, assignment, disputes, insurance, personnel and residuals
+│   ├── nda-residuals-rubric.md       # the fixed rubric for residuals in the deal NDAs
+│   ├── adjudication-rubric.md        # the rubric the two adjudicators followed on reader-vs-expert disagreements
+│   ├── vendor-harvest-protocol.md    # per-vendor harvest + extraction rubric
+│   ├── vendor-second-reading-rubric.md  # the blind second reading of sampled vendors
+│   ├── vendor-sla-supplement-rubric.md  # SLA details and the breach deadline
+│   ├── vendor-dpa-terms-rubric.md    # the vendors' DPAs: subprocessors, deletion at exit, audit right, audit reports
+│   ├── vendor-termination-rubric.md  # termination for cause, cure period, refund, the vendor's no-cause right
+│   ├── example-estate-index.yaml     # synthetic fixture for estate-join smoke tests
+│   └── playbook-writeback-guide.md   # write-back workflow, block schema, citation rules
+└── scripts/
+    ├── build_index_contractnli.py    # ContractNLI fragment builder (hard-fails on wrong corpus)
+    ├── build_index_cuad.py           # CUAD fragment builder (presence + magnitudes + audit log)
+    ├── build_index_vendor.py         # vendor corpus builder (quote-gated, unclear-excluded)
+    ├── vendor_second_reading.py      # vendor corpus check: texts, blind second reading, adjudication, corrections
+    ├── vendor_termination_terms.py   # the vendors' terms read for termination for cause, cure, refund and the no-cause right
+    ├── vendor_reharvest.py           # vendors whose published terms changed, re-read from their current documents
+    ├── build_index_ex10_data_terms.py # the data-terms reading of the technology relationships: prepare | collect | build
+    ├── build_index_ex10_clauses.py   # the clause reading of the 275 relationships: prepare | collect | build
+    ├── build_index_nda_residuals.py  # the residuals reading of the deal NDAs: prepare | collect (build_index_nda_edgar.py builds it)
+    ├── vendor_dpa_terms.py           # the vendors' DPAs read for their terms: prepare | collect (first reading, and the seeded second)
+    ├── rebuild_check.py              # the whole rebuild recipe in a scratch copy, compared with the shipped index and audits
+    ├── fetch_raw_corpora.py          # ContractNLI, CUAD and MAUD fetched at the commits and hashes pinned in data/raw-corpora.yaml
+    ├── adjudicate_readers.py         # reader-vs-expert disagreements laid out for and taken from two adjudicators
+    ├── human_review_sheet.py         # blind sheet for a person to check the adjudicators on withheld fields (review/)
+    ├── reader_error.py               # prevalence corrected for a reader's measured error (Rogan-Gladen, Lang-Reiczigel)
+    ├── build_index_estate.py         # estate join builder (census mode, market_twin links)
+    ├── annotate_playbook.py          # playbook market: write-back (suggest | apply | strip)
+    ├── build_index_cap_classes.py    # P1.1 cap structure layer (classes + lookback magnitudes)
+    ├── build_index_maud.py           # MAUD M&A deal-point fragment (presence + categorical)
+    ├── build_index_ledgar.py         # LEDGAR declared-prevalence fragment + CUAD calibration
+    ├── personal_data.py              # keeps individuals out of exemplars and exhibit titles (pattern check)
+    ├── edgar_client.py               # throttled, cached SEC EDGAR client (declared contact required)
+    ├── harvest_edgar.py              # lists, downloads, titles and de-duplicates an EDGAR exhibit population (network)
+    ├── merger_reader.py              # pattern reader: MAE definition, interim covenants, tail period, specific performance, knowledge
+    ├── build_index_nda_edgar.py      # prepare (lay out a reading run) | collect (check quotes) | build (score vs ContractNLI, write positions)
+    ├── build_index_private_edgar.py  # collect (check quotes, record reader models) | build (private-deal positions from the sample)
+    ├── private_deal_reader.py        # pattern reader for purchase agreements: failed its check, kept as a record, feeds nothing
+    ├── merger_fee_reader.py          # unchecked draft: termination fees, go-shop, equity value; feeds nothing
+    ├── build_index_merger_edgar.py   # validate (reader vs MAUD) | build (pattern-read corpus from the manifest)
+    ├── check_keyword_reader_cuad.py  # keyword reading against CUAD's expert labels (the DPA-corpus pilot)
+    ├── build_index_ex10_edgar.py     # prepare (lay out a reading run) | collect (check quotes) | build (score vs CUAD, write positions)
+    ├── build_index_ex10_terms.py     # the second reading of the technology relationships: prepare | collect | build (pass rules in its docstring)
+    ├── verify_signed_quotes.py       # re-checks every SEC-record quote against its filed exhibit (network)
+    ├── build_exemplars_acord.py      # ACORD attorney-rated drafting precedents (side file)
+    ├── ota_sync.py                   # OTA provenance layer: pin | verify | changes
+    ├── screen_absent_calls.py        # keyword screen of quote-less `absent` calls against pinned text
+    ├── merge_indexes.py              # fragment merger (collision-checked)
+    ├── query_market.py               # list | stats | validate | query | check | brief | compare [--json]
+    ├── review_contract.py            # one contract against the index: prepare (text, briefs) | status | review (quote check, findings)
+    ├── build_workbench.py            # offline workbench builder (deterministic; --check)
+    └── workbench_template.html       # the workbench page (markup, styles, script; data slot)
+├── workbench/
+│   └── market-workbench.html         # generated: the whole index as one offline page
+├── review/                           # a blind sheet for a person to check the adjudicators (scripts/human_review_sheet.py)
+│   ├── spot-check-sheet.csv          # the sheet: two answers per cell, unlabelled; fill `your_answer`
+│   ├── spot-check-key.csv            # which answer is the reader's; open it only after the sheet is filled
+│   ├── spot-check-model-read.csv     # a model's pass over the same sheet, for comparison
+│   └── cuad-clauses.md               # the full CUAD clause behind each EX-10 row
+├── requirements.txt                  # runtime and test dependencies
+├── .github/workflows/
+│   ├── tests.yml                     # CI: validate, tests, workbench check, rebuild check
+│   └── from-source.yml               # weekly: the expert corpora fetched at pinned hashes and rebuilt
+└── tests/
+    ├── test_engine.py                # gate invariants across engine, CLI and workbench
+    ├── test_data.py                  # data audit: arithmetic, denominators, vendor records
+    ├── test_reader_error.py          # the reader-error correction and its intervals
+    ├── test_reharvest.py             # the vendor re-harvest: what is kept, replaced and listed
+    ├── test_review.py                # the single-contract review: quote check, gate, flags, lenses
+    └── fixtures/review/              # a synthetic agreement and NDA with their blind model readings
+```
+
+## Status
+
+Everything on the original roadmap has shipped; `CHANGELOG.md` is the record. Each row gives
+the counts as they stood at that release; later releases moved some (617 merger agreements
+are now 612, 31 known gaps are now 29, 40 vendors with an SLA are now 43). Methodology above
+has the current figures.
+
+| Item | Shipped | What it is |
+|---|---|---|
+| P0 | v0.1.0 | ContractNLI NDA index, Wilson intervals, insufficiency gate |
+| P1, P1.1 | v0.2.0, v0.6.0 | CUAD presence + magnitudes; liability-cap structure layer |
+| P2 | v0.3.0 | Vendor public-terms corpus and harvest protocol |
+| P3 | v0.4.0 | Estate join: your book versus market (`compare`) |
+| P4 | v0.5.0 | Playbook `market:` write-back |
+| MAUD | v0.10.0 | Public-target M&A deal points |
+| P5 | v0.11.0 | CUAD and MAUD deepened (all negotiation-relevant categories) |
+| P6 | v0.12.0 | Measurement-kind guard (index schema 1.2) |
+| P7 | v0.13.0 | Open Terms Archive provenance and time layer |
+| Negotiation surface | v0.14.0 | Posture reads, `check`, `brief`, offline workbench |
+| Vendor field set v2 | v0.15.0 | AI providers, enterprise vendors, AI-era fields, segments, reference forms |
+| P8 and side layers | v0.16.0 | LEDGAR as a floor corpus; ACORD precedents; signed agreements |
+| SLA detail, named vendors | v0.17.0 | Vendors named behind every figure; DPAs and SLAs read; four SLA detail positions |
+| SEC-filed signed agreements | v0.18.0 | Ten EDGAR exhibits read as signed-agreement cases; EDGAR survey and client |
+| Single-contract review | Unreleased | `review_contract.py`: one services, technology or confidentiality agreement read under the index's own rubrics and set beside its figures; off-market by the whole interval only; a report, not a redline |
+| Private-target deal terms, 2022 on | Unreleased | 150 of 975 stock, equity and asset purchase agreements model-read at random: earn-out, escrows, R&W insurance, working-capital adjustment, seller non-compete, indemnity basket and cap, survival and its period: 10 `edgar-pd-*` positions |
+| Signed technology terms | v0.30.0 | The 155 technology relationships read again for cap structure, basis and multiple, carve-outs, super-cap, indemnities, breach notice and service levels, then (2026-12-06) for subcontracting control, security audit rights, audit reports and return or deletion of the customer's data at exit: 30 `edgar-tech-*` positions |
+| Counterparty view | v0.29.0 | `vendor NAME`: one vendor's public terms against the market from the customer's seat, and its opening paper beside what it signed; `moves` across all vendors; a workbench page per vendor |
+| Known gaps and whole-word retrieval | v0.28.0 | 31 unmeasured provisions answer KNOWN GAP with the reason and the nearest positions; `gaps` lists them; matching by whole words; a gap outranks a weaker match |
+| Vendor and negotiated-agreement lenses past their gates | v0.27.0 | Vendor corpus 68 -> 113 (enterprise 15 -> 49, AI providers 26 -> 44, vendors with an SLA 14 -> 40); negotiated relationships 64 -> 275 (technology 32 -> 155) from two wider EDGAR searches; reader re-checked on a second blind CUAD draw |
+| Negotiated services and technology agreements, 2022 on | v0.25.0 | Twelve CUAD categories model-read from 64 signed relationships filed as `EX-10` exhibits, technology and other-services slices; reader checked blind against CUAD |
+| Deal NDAs and more merger labels, 2022 on | v0.26.0 | 143 tender-offer confidentiality agreements model-read: eight ContractNLI hypotheses (reader checked blind against ContractNLI) plus standstill, non-solicit period and term as quote-audited extraction. Four more MAUD questions pattern-read over the 617 merger agreements: tail period, specific performance, knowledge definition, MAE "taken as a whole" |
+| EDGAR merger agreements, 2022 on | v0.24.0 | Eleven MAE positions pattern-read from 617 merger agreements, with filing-year slices; reader checked against MAUD. The DPA-marked `EX-10` population is harvested and classified, not yet read |
+| Cases chosen for thin fields | v0.22.0 | Nine more, found by searching for the fields with fewest readable cases: XDT × Xpert, QumulusAI, SharonAI × Spochub, Applied Digital × Together.ai, Harell × Adaptive, Brand Engagement Network × AFG, Templum × Netcapital, Fireblocks × NovaBay, Prevail × BriaCell; the Relativity record completed from its order and DPA |
+| AI compute, an AI vendor, outsourcing and hosted software | v0.21.0 | Five more: CoreWeave × Meta, IREN × Microsoft, Tavus × Earlens, NTT DATA × Graphic Packaging, Navitaire × Spirit |
+| Cases chosen for readable liability caps | v0.20.0 | Five more: Google × Uber, Castlight × Anthem, Relativity × KLDiscovery, Marqeta × Square, Backblaze × CoreWeave |
+| More SEC-filed cases | v0.19.0 | Six more: Microsoft as buyer from CoreWeave and Nscale, three Palantir customers, Salesforce × Veeva |
+
+## Corpus candidates and what is still open
+
+Sources considered for the index, and where each one stands.
+
+| Candidate | State | Why |
+|---|---|---|
+| CUAD, MAUD (deepening) | Shipped v0.11.0 | — |
+| Open Terms Archive | Shipped v0.13.0 (provenance), v0.15.0 (GenAI collection) | Used as a pinned source and time layer, never swept as a population |
+| LEDGAR | Shipped v0.16.0 as declared prevalence | Floor only; nine CUAD-twin concepts withheld (overlap with CUAD too small to size the gap) |
+| ACORD | Shipped v0.16.0 as drafting precedents | No document denominator, so never prevalence |
+| Common Paper, Bonterms forms | Shipped v0.15.0 as reference forms | One document each, never counted |
+| Texas DIR, NASPO ValuePoint agreements | Shipped v0.16.0 as signed agreements | Named cases, never a rate |
+| EDGAR EX-10 cloud agreements | Shipped v0.18.0 (signed cases), v0.25.0 and v0.27.0 (negotiated-agreement lens) | Exhibit downloads need a declared contact in the request header (`EDGAR_USER_AGENT`) |
+| Microsoft | Shipped 2026-11-29 (Customer Agreement, DPA, SLA) | Sample agreements are published as files on the licensing documents site |
+| Stale-record refresh of 2026-12-04 | Shipped; one item open | All sixteen queued records were re-harvested live. Automattic's DPA is accepted from account settings and its text is not published, so breach notification stays unclear there. The nine other records older than 90 days were re-harvested the same day: no record is now dated before 2026-11-28. Tresorit's DPA is available only inside its application, so breach notification stays unclear there too |
+| Enterprise vendors tried on 2026-12-02 and not obtained | Open | A plain client was refused or got no document from Snowflake, ServiceNow, SAP, Notion (script-rendered), IBM, Box, Canva, SentinelOne, Wiz, JFrog, CircleCI, Sentry, Contentful, Five9 (agreement page), GitHub Copilot terms; hosts not allowed in the build environment for Qualtrics, Gong, Klaviyo, Freshworks, RingCentral, Intercom. Oracle and Adobe are now in the corpus |
+| Largest enterprise vendors still missing (Oracle public terms, Snowflake, SAP, ServiceNow, Adobe) | Superseded 2026-12-02 by the row above | Tried with a headless browser on 2026-11-29: Snowflake, Adobe and ServiceNow refuse automated clients (bot protection); SAP's index loads but its document downloads are refused; Oracle's agreement list is served by a search service that could not be read |
+| Vendors' DPAs and SLAs | Mostly shipped 2026-11-29 (26 vendors) | Breach notification is still unclear for 7 of those records: Automattic (the DPA is requested through a wordpress.com support page, a host outside the allowed list), Salesforce (site refuses automated clients), Tresorit, Windsurf and Scribe (DPA sits on a host outside the allowed list), HackerOne and Intric (no public DPA found). Superhuman's DPA was read on 2026-12-04. SLAs remain unread for most vendors |
+| Stanford Material Contracts Corpus | Declined | CC BY-NC-SA: non-commercial |
+| CLAUDETTE-ToS | Declined | Consumer population; "unfair" is a normative label |
+| Proprietary deal-point studies | Declined | Citable context only, never bundleable |
+
+Which hosts a build session can reach depends on its network policy; a refusal recorded
+here means "not reachable from that session", not "gone".
+
+## Changelog
+
+Every release, with the figures that moved, is in [`CHANGELOG.md`](CHANGELOG.md).
+
+## Licence and third-party content
+
+Copyright (C) 2026 Warren Allen. The original work in this repository (the code, the skill
+definition, the documentation, the rubrics, the curated maps and the selection and arrangement
+of the data files) is free software under the GNU Affero General Public License, version 3 only
+(`AGPL-3.0-only`): see [`LICENSE`](LICENSE). You may use, modify and redistribute it on those
+terms; if you distribute a modified version, or let others use one over a network, you must
+offer them its source under the same licence. It comes with no warranty.
+
+No rights are claimed in third-party content. The datasets, filed agreements, vendor terms and
+standard forms that the index measures and quotes belong to their own owners and stay under
+their own terms; the AGPL does not cover them, and where an owner has granted no licence this
+repository grants none. [`NOTICE`](NOTICE) lists each source, its licence and what was changed.

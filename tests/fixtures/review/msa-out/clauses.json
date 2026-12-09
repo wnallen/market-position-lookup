@@ -1,0 +1,32 @@
+{
+  "termination_for_breach": {
+    "present": true,
+    "quote": "Either party may terminate this Agreement upon written notice if the other party materially breaches this Agreement and fails to cure the breach within ninety (90) days after receiving written notice of it.",
+    "cure_days": 90
+  },
+  "termination_for_insolvency": {"present": false},
+  "assignment_affiliate": {"present": false},
+  "assignment_merger": {"present": false},
+  "limitation_period": {
+    "present": true,
+    "quote": "No action arising out of this Agreement may be brought by either party more than one (1) year after the cause of action has accrued.",
+    "months": 12
+  },
+  "dispute_escalation": {
+    "present": true,
+    "quote": "Before commencing any legal proceeding, the parties shall refer the dispute to their respective senior executives, who shall meet to attempt to resolve it within thirty (30) days.",
+    "mediation": false
+  },
+  "insurance_cgl": {
+    "present": true,
+    "quote": "During the term Provider shall maintain commercial general liability insurance with a limit of not less than $2,000,000 per occurrence.",
+    "cgl_limit_usd": 2000000
+  },
+  "insurance_eo": {"present": false},
+  "insurance_cyber": {"present": false},
+  "key_personnel": {"present": false},
+  "residuals": {
+    "present": true,
+    "quote": "Nothing in this Agreement restricts either party from using for any purpose the Residuals resulting from access to the other party's Confidential Information"
+  }
+}

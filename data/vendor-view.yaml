@@ -1,0 +1,42 @@
+# Counterparty view (`query_market.py vendor NAME`, and the workbench vendor pages).
+# Nothing here is a figure, and nothing here changes a statistic, gate or stratum.
+#
+# favours: whose side each vendor position is on WHEN THE TERM IS PRESENT in a vendor's public
+#   terms, read from the CUSTOMER's seat. The view uses it to sort a vendor's paper into
+#   terms to push on (a vendor-side term they have; a customer-side term they lack) and
+#   terms already on the customer's side. It is a curated reading, not a measurement:
+#   arbitration, for one, is marked vendor-side because in published vendor terms it is the
+#   vendor's chosen forum and usually travels with a class-action waiver.
+#   A position not listed here is shown with the vendor's value and the market figure, with
+#   no side taken. Ids absent from the loaded index are ignored.
+favours:
+  vendor-liability-cap: vendor
+  vendor-warranty-disclaimer: vendor
+  vendor-suspension-right: vendor
+  vendor-vendor-tfc: vendor
+  vendor-unilateral-amendment: vendor
+  vendor-auto-renewal: vendor
+  vendor-arbitration: vendor
+  vendor-class-action-waiver: vendor
+  vendor-publicity-rights: vendor
+  vendor-beta-carveout: vendor
+  vendor-sla-credits-sole-remedy: vendor
+  vendor-customer-tfc: customer
+  vendor-customer-termination-for-cause: customer
+  vendor-cure-period: customer
+  vendor-breach-termination-refund: customer
+  vendor-vendor-ip-indemnity: customer
+  vendor-liability-supercap: customer
+  vendor-dpa-available: customer
+  vendor-breach-notification: customer
+  vendor-subprocessor-notice: customer
+  vendor-subprocessor-objection: customer
+  vendor-data-deletion-at-exit: customer
+  vendor-customer-audit-right: customer
+  vendor-audit-reports: customer
+  vendor-sla-commitment: customer
+  vendor-sla-termination-right: customer
+  vendor-renewal-price-increase-cap: customer
+  vendor-output-ownership: customer
+  vendor-output-ip-indemnity: customer
+  vendor-model-deprecation-notice: customer

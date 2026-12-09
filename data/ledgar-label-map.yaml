@@ -1,0 +1,175 @@
+# Curated roll-up of LEDGAR heading labels into provision concepts, and of label signatures
+# into contract families. Consumed by scripts/build_index_ledgar.py.
+#
+# LEDGAR labels are the inline headings filers put on paragraphs ("Governing Law."), lower-
+# cased. A label rolls into a concept when, after token lemmatisation (plural -> singular),
+# one of the concept's `heads` is a contiguous token run of the label and none of its
+# `exclude` runs is. `exact` restricts a noisy head to labels that equal it. The builder
+# writes the labels each concept actually consumed (with contract counts) to the audit file,
+# and the highest-frequency labels no concept consumed, so over-reach and gaps stay visible.
+# `cuad_twin` names the CUAD category the concept is calibrated against (document-overlap
+# false-negative rate); `twin_position` is the index position that lens lives at.
+concepts:
+  ledgar-governing-law:
+    desc: Governing-law clause (headed provision)
+    heads: [governing law, applicable law, choice of law, controlling law, law governing]
+    exclude: [compliance with, change in, requirement of]
+    cuad_twin: Governing Law
+    twin_position: cuad-governing-law
+  ledgar-counterparts:
+    desc: Counterparts clause (headed provision)
+    heads: [counterpart]
+  ledgar-severability:
+    desc: Severability clause (headed provision)
+    heads: [severability, severable, partial invalidity, separability]
+  ledgar-entire-agreement:
+    desc: Entire-agreement / integration clause (headed provision)
+    heads: [entire agreement, integration, entire understanding, complete agreement, merger clause, entirety]
+    exclude: [no integrated, integration of offering]
+  ledgar-notices:
+    desc: Notices clause (headed provision)
+    exact: [notice, notice and address, notice etc, notice generally, address for notice, giving of notice, manner of notice, notice and communication, notice in writing]
+  ledgar-amendment:
+    desc: Amendment / modification clause (headed provision)
+    exact: [amendment, modification, amendment and waiver, waiver and amendment, amendment and modification, modification and waiver, amendment waiver, amendment in writing, modification and amendment, amendment etc, amendment or modification, modification or amendment, no oral modification, change and modification, waiver and modification, amendment or waiver, entire agreement amendment]
+  ledgar-waiver:
+    desc: No-waiver clause (headed provision)
+    exact: [waiver, no waiver, non waiver, nonwaiver, amendment and waiver, waiver and amendment, waiver of breach, no implied waiver, no waiver cumulative remedy, modification and waiver, waiver and modification, amendment or waiver, no waiver by conduct, waiver of default, delay not waiver, non waiver of right]
+  ledgar-assignment-successors:
+    desc: Assignment / successors-and-assigns clause (headed provision)
+    heads: [successor and assign, binding effect, assignability, non assignability, nonassignability, no assignment, successor and assignee]
+    exact: [assignment, successor, assign, assignment and delegation, assignment by company, assignment and successor, benefit, binding nature, parties in interest]
+    cuad_twin: Anti-Assignment
+    twin_position: cuad-anti-assignment
+  ledgar-jury-trial-waiver:
+    desc: Jury-trial waiver (headed provision)
+    heads: [jury trial, jury waiver, waiver of jury, trial by jury]
+  ledgar-jurisdiction-venue:
+    desc: Jurisdiction / venue / forum clause (headed provision)
+    heads: [jurisdiction, venue, forum selection, choice of forum, exclusive forum]
+    exclude: [other jurisdiction, foreign jurisdiction, qualification, taxing jurisdiction]
+  ledgar-arbitration:
+    desc: Arbitration clause (headed provision)
+    heads: [arbitration, arbitrate]
+    exclude: [no arbitration]
+  ledgar-further-assurances:
+    desc: Further-assurances clause (headed provision)
+    heads: [further assurance, further action, additional document]
+  ledgar-expenses:
+    desc: Costs-and-expenses allocation clause (headed provision)
+    exact: [expense, cost and expense, fee and expense, cost, expense etc, payment of expense, cost expense, expense and fee, transaction expense, legal fee, expense of the party, fees expense]
+  ledgar-attorneys-fees:
+    desc: Attorneys'-fees clause (headed provision)
+    heads: [attorney fee, attorneys fee, attorney's fee, attorneys' fee, legal fee and expense]
+  ledgar-survival:
+    desc: Survival clause (headed provision)
+    heads: [survival, survive]
+  ledgar-headings:
+    desc: Headings / captions clause (headed provision)
+    heads: [heading, caption]
+  ledgar-specific-performance:
+    desc: Specific-performance / injunctive-relief clause (headed provision)
+    heads: [specific performance, injunctive relief, equitable relief, equitable remedy, specific enforcement]
+  ledgar-cumulative-remedies:
+    desc: Cumulative-remedies clause (headed provision)
+    heads: [cumulative remedy, remedy cumulative, right cumulative, cumulative right, remedy not exclusive]
+  ledgar-third-party-beneficiaries:
+    desc: Third-party-beneficiaries clause (headed provision; usually a disclaimer)
+    heads: [third party beneficiary, third party right, third part beneficiary]
+  ledgar-confidentiality:
+    desc: Confidentiality clause (headed provision)
+    heads: [confidentiality, confidential information, non disclosure, nondisclosure, confidential]
+    exclude: [confidentiality agreement]
+  ledgar-indemnification:
+    desc: Indemnification clause (headed provision)
+    heads: [indemnification, indemnity, indemnify, hold harmless, indemnitie]
+    exclude: [tax indemn, environmental indemn, indemnification agreement, indemnification escrow]
+  ledgar-limitation-of-liability:
+    desc: Limitation-of-liability clause (headed provision)
+    heads: [limitation of liability, limitation on liability, limit of liability, liability limitation, limitation of damage, limitation on damage, limited liability, exclusion of damage, consequential damage, limitation of remedy, no consequential, exculpation]
+    exclude: [limited liability company, limited liability partnership]
+    cuad_twin: Cap On Liability
+    twin_position: cuad-cap-on-liability
+  ledgar-force-majeure:
+    desc: Force-majeure clause (headed provision)
+    heads: [force majeure, excusable delay, act of god]
+  ledgar-insurance:
+    desc: Insurance clause (headed provision)
+    heads: [insurance]
+    exclude: [title insurance, insurance proceed, life insurance, health insurance, insurance benefit, flood insurance, medical insurance, disability insurance, insurance and benefit, group insurance, insurance subsidiary, insurance company, key man]
+    cuad_twin: Insurance
+    twin_position: cuad-insurance
+  ledgar-compliance-with-laws:
+    desc: Compliance-with-laws clause (headed provision)
+    heads: [compliance with law, compliance with applicable law, legal compliance, compliance with legal requirement]
+  ledgar-publicity:
+    desc: Publicity / announcements clause (headed provision)
+    heads: [publicity, public announcement, press release, public disclosure, public statement]
+  ledgar-non-compete:
+    desc: Non-competition covenant (headed provision)
+    heads: [non competition, noncompetition, non compete, noncompete, covenant not to compete, no competition, competitive activity, competitive activitie]
+    cuad_twin: Non-Compete
+    twin_position: cuad-non-compete
+  ledgar-non-solicitation:
+    desc: Non-solicitation covenant (headed provision)
+    heads: [non solicitation, nonsolicitation, no solicitation, non solicit, nonsolicit, no hire, non interference]
+    exclude: [no general solicitation, general solicitation]
+    cuad_twin: No-Solicit Of Employees
+    twin_position: cuad-no-solicit-of-employees
+  ledgar-non-disparagement:
+    desc: Non-disparagement covenant (headed provision)
+    heads: [non disparagement, nondisparagement, no disparagement, mutual non disparagement, disparag]
+    cuad_twin: Non-Disparagement
+    twin_position: cuad-non-disparagement
+  ledgar-change-of-control:
+    desc: Change-of-control provision (headed provision)
+    heads: [change in control, change of control]
+    cuad_twin: Change Of Control
+    twin_position: cuad-change-of-control
+  ledgar-audit-rights:
+    desc: Audit / inspection-of-records right (headed provision)
+    heads: [audit right, right to audit, audit and inspection, inspection right, right of inspection, access to record, book and record]
+    exact: [audit, inspection, record, access to book and record]
+    cuad_twin: Audit Rights
+    twin_position: cuad-audit-rights
+  ledgar-relationship-of-parties:
+    desc: Relationship-of-the-parties / independent-contractor clause (headed provision)
+    heads: [independent contractor, relationship of the party, relationship of party, no partnership, no joint venture, no agency, relationship between the party]
+  ledgar-setoff:
+    desc: Set-off clause (headed provision)
+    heads: [set off, setoff, right of offset, offset]
+  ledgar-time-of-essence:
+    desc: Time-of-the-essence clause (headed provision)
+    heads: [time of the essence, time is of the essence, time of essence]
+
+# Contract families from label signatures. A contract scores one point per DISTINCT signature
+# run found among its lemmatised labels; it joins the family with the highest score at or
+# above `min`, ties broken by the order below. `commercial` is deliberately the hardest to
+# enter (first audit: generic words like "delivery", "price", "order" pulled in warrants,
+# convertible notes, securitisation and asset-purchase paper): it needs `min` signals AND a
+# score strictly above every other family's raw score. Contracts matching no family are
+# `other` (they stay in `all` and form no stratum of their own). Derived from declared
+# headings — the same measurement kind as the figures — and audited by hand (audit file).
+families:
+  equity-award:
+    min: 2
+    signals: [vesting, exercise price, restricted stock, stock option, option, forfeiture, dividend equivalent, award, grant, no right to continued employment, performance share, restricted stock unit, rsu, transferability, nontransferability, shareholder right, stockholder right, exercise of option, performance period, grant of, plan, participant, deferral, distribution, beneficiary designation]
+  employment:
+    min: 2
+    signals: [base salary, employment, vacation, duty, bonus, severance, position, at will, salary, termination for cause, good reason, annual bonus, disability, death, compensation, employment period, term of employment, expense reimbursement, business expense, termination by, executive, release, outplacement, non competition, cause]
+  credit:
+    min: 3
+    signals: [use of proceed, lender, borrower, loan, prepayment, event of default, collateral, lien, solvency, erisa, guarantee, guaranty, guarantor, usa patriot act, patriot act, payment set aside, margin regulation, indebtedness, interest rate, commitment, note, letter of credit, administrative agent, security interest, financial covenant, increased cost, defaulting lender, borrowing, loan document, credit agreement, receivable, certificateholder, noteholder, trustee, servicer, indenture, custodian, issuer, chattel paper, subordination, reaffirmation, usury, maturity, eea financial institution]
+  lease:
+    min: 2
+    signals: [rent, premise, landlord, tenant, sublet, subletting, holding over, holdover, quiet enjoyment, lease term, security deposit, casualty, condemnation, estoppel certificate, common area, operating expense, surrender, base rent, additional rent]
+  securities-transaction:
+    min: 3
+    signals: [capitalization, no integrated offering, registration right, closing, sec report, sec document, private placement, no general solicitation, broker, registration, underwriter, investment company, listing, transfer agent, placement agent, legend, accredited investor, piggyback, shelf registration, merger, condition to closing, closing date, sarbanes, warrant, conversion, common stock, authorized share, exercise price, blue sky, dilution, fractional share, delisting, purchaser]
+  asset-purchase:
+    min: 3
+    signals: [assumed liability, purchase price, closing, bill of sale, earn out, excluded asset, purchased asset, excluded liability, closing deliverable, title, survey, due diligence, escrow, closing cost, proration, seller, buyer, allocation of purchase price, bulk transfer, assumed contract, holdback, deposit]
+  commercial:
+    min: 4
+    strictly_highest: true
+    signals: [grant of license, license grant, license, sublicense, royalty, supply, distribution, distributor, exclusivity, purchase order, shipment, specification, statement of work, deliverable, force majeure, independent contractor, forecast, warranty, territory, quality, manufacturing, manufacture, service level, invoice, pricing, product, product liability, recall, trademark, intellectual property, development, commercialization, milestone, support, maintenance, order, delivery, acceptance, customer, service, limitation of liability, audit, inspection, packaging, regulatory, change order]

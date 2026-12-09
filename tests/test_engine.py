@@ -1,0 +1,659 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Warren Allen. Part of market-lookup; see LICENSE and NOTICE.
+"""Invariants the skill's hard rules depend on. Run: python3 -m unittest discover tests"""
+import html
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import build_workbench as bw  # noqa: E402
+import query_market as qm  # noqa: E402
+
+Q = [sys.executable, os.path.join(ROOT, "scripts", "query_market.py")]
+IX = qm.load_index(qm.DEFAULT_INDEX)
+FIGURE_KEYS = {"stats", "prevalence", "wilson95", "p25", "p50", "p75", "counts", "modal",
+               "negotiation_band", "postures", "base_rate"}
+
+
+def run(*args):
+    r = subprocess.run(Q + list(args), capture_output=True, text=True)
+    return r.returncode, r.stdout
+
+# Appended to a copy of the shipped page. The page script is a closure, so the driver works the
+# page as a reader would: by the address fragment and by pressing its controls. Chrome ignores
+# fragment changes past about 200 in ten seconds, so the steps are split across several runs
+# (PART of PARTS) and every step confirms that its navigation took.
+SMOKE_STEPS_PER_RUN = 120
+SMOKE_DRIVER = """
+<script>
+(function () {
+  var PART = __PART__, PARTS = __PARTS__;
+  var errs = [], fails = [], presses = 0, added = 0;
+  window.addEventListener("error", function (e) { errs.push(e.message); });
+  var pane = document.getElementById("pane");
+  var data = JSON.parse(document.getElementById("mpl-data").textContent);
+  function go(hash) {
+    location.hash = hash;
+    if (decodeURIComponent(location.hash) !== "#" + hash) fails.push(hash + ": navigation ignored by the browser");
+    window.dispatchEvent(new Event("hashchange"));
+  }
+  function check(what) {
+    if (errs.length || pane.textContent.length < 40) fails.push(what + ": " + (errs[0] || "empty pane"));
+    errs = [];
+  }
+  function pressAll(what) {
+    var n = pane.querySelectorAll(".seg button").length, i, b;
+    for (i = 0; i < n; i++) {
+      b = pane.querySelectorAll(".seg button")[i];
+      if (b) { b.click(); presses++; check(what + " / " + b.textContent); }
+    }
+  }
+  var agr = data.agreements || [], steps = [];
+  data.positions.forEach(function (p) { steps.push(["pos", p.id]); });
+  (data.topics || []).forEach(function (t) { steps.push(["view", "t/" + t.id]); });
+  agr.forEach(function (a) { steps.push(["view", "a/" + a.id]); });
+  (data.vendors || []).forEach(function (v) { steps.push(["view", "v/" + v.id]); });
+  steps.push(["view", "vendors"]);
+  if ((data.topics || []).length) steps.push(["view", "topics"]);
+  steps.push(["press", "agreements"]);
+  steps.push(["press", "compare/" + agr.slice(0, 3).map(function (a) { return a.id; }).join(",")]);
+  steps.push(["view", "compare/nothing"]);
+  steps.forEach(function (st, i) {
+    if (i % PARTS !== PART) return;
+    go(st[1]); check(st[1]);
+    if (st[0] !== "view") pressAll(st[1]);
+    if (st[0] !== "pos") return;
+    var r = pane.querySelector(".rung"), b = pane.querySelector(".actions .btn");
+    if (r) { r.click(); check(st[1] + " / ladder rung"); }
+    if (b) { b.click(); added++; check(st[1] + " / add to sheet"); }
+  });
+  go("deal-sheet"); check("deal-sheet");
+  var out = document.createElement("pre"); out.id = "smoke";
+  out.textContent = JSON.stringify({ steps: steps.length, positions: data.positions.length, presses: presses,
+    failures: fails, topics: (data.topics || []).length, agreements: agr.length, added: added,
+    sheet_items: pane.querySelectorAll(".item").length, notes: pane.querySelectorAll(".item textarea").length });
+  document.body.appendChild(out);
+})();
+</script>
+"""
+
+
+class Gates(unittest.TestCase):
+    def test_gated_payloads_carry_no_figures(self):
+        gated = 0
+        for pid, p in IX["positions"].items():
+            for stratum in p["strata"]:
+                d, rc = qm.build_query_payload(IX, pid, p, stratum)
+                if d["gate"] != "OK":
+                    gated += 1
+                    self.assertEqual(rc, 4)
+                    self.assertFalse(FIGURE_KEYS & set(d), f"{pid}/{stratum} leaks a figure")
+                    # a gated payload may name the vendors that carry the term, as anecdote,
+                    # but never the absent or unclear ones: no denominator, so no share
+                    self.assertNotIn("vendor_quotes", d, f"{pid}/{stratum}")
+                    self.assertNotIn("stats", d, f"{pid}/{stratum}")
+                    for g in (d.get("named_cases") or {}).get("groups", []):
+                        self.assertNotIn(g["label"], qm.VENDOR_NO_QUOTE, f"{pid}/{stratum}")
+        self.assertGreater(gated, 0)
+
+    def test_workbench_gated_strata_carry_no_figures(self):
+        with open(qm.DEFAULT_INDEX, "rb") as f:
+            data = bw.build_data(IX, f.read())
+        for p in data["positions"]:
+            for name, s in p["strata"].items():
+                if s["gate"] != "OK":
+                    self.assertLessEqual(set(s), {"gate", "note", "n", "n_parsed", "named_cases"},
+                                         f"{p['id']}/{name}")
+            if not any(s["gate"] == "OK" for s in p["strata"].values()):
+                self.assertNotIn("exemplars", p)
+
+    def test_band_edge_and_conservative_framing(self):
+        self.assertIsNone(qm.band_edge_of([0.30, 0.50]))
+        self.assertEqual(qm.band_edge_of([0.55, 0.65])["lower_band"], "common-not-universal")
+        # point estimate says 'standard', interval reaches below 60%: the asker frames down,
+        # the resister frames up
+        self.assertEqual(qm.conservative_band(0.62, [0.55, 0.69], "ask"), "common-not-universal")
+        self.assertEqual(qm.conservative_band(0.58, [0.52, 0.64], "resist"), "standard-ask")
+        self.assertEqual(qm.posture_block(0.62, [0.55, 0.69], 0, "ask")["leverage"], "contested")
+
+    def test_counterparty_framing_has_no_figures(self):
+        for f in qm.FRAMING.values():
+            self.assertIsNone(re.search(r"\d|%|CUAD|MAUD|ContractNLI|corpus|Wilson", f["say"]), f["say"])
+
+
+class Cli(unittest.TestCase):
+    def test_exit_codes(self):
+        self.assertEqual(run("query", "nda-18")[0], 0)
+        self.assertEqual(run("query", "zzz unindexed widget")[0], 2)
+        self.assertEqual(run("query", "non-solicit")[0], 3)
+        # every vendor position clears the gate on the whole corpus since v0.27.0; a thin slice still gates
+        self.assertEqual(run("query", "vendor-sla-credits-sole-remedy")[0], 0)
+        self.assertEqual(run("query", "vendor-sla-credits-sole-remedy", "--stratum", "segment-prosumer")[0], 4)
+
+    def _edited(self, tmp, edit):
+        import copy
+        import yaml
+        ix = copy.deepcopy(IX)
+        edit(ix["positions"])
+        path = os.path.join(tmp, "edited.yaml")
+        with open(path, "w") as f:
+            yaml.safe_dump(ix, f, sort_keys=False)
+        return path
+
+    def test_validate_rejects_a_figure_its_counts_do_not_give(self):
+        """The engine prints the stored figure beside the counts, so validate must not pass
+        an index where the two disagree: 28 of 510 stored as 91% read STANDARD ASK."""
+        def prevalence(P):
+            P["cuad-most-favored-nation"]["strata"]["all"]["prevalence"] = 0.91
+
+        def interval(P):
+            P["cuad-most-favored-nation"]["strata"]["all"]["wilson95"] = [0.88, 0.93]
+
+        def addressed(P):
+            P["nda-18"]["strata"]["sec-filed"]["prevalence_addressed"] = 0.9
+
+        def text_figure(P):
+            P["cuad-cap-on-liability"]["strata"]["all"]["prevalence"] = "0.5392"
+        self.assertEqual(run("validate")[0], 0)
+        with tempfile.TemporaryDirectory() as tmp:
+            for edit, where in ((prevalence, "cuad-most-favored-nation/all"),
+                                (interval, "cuad-most-favored-nation/all"),
+                                (addressed, "nda-18/sec-filed"),
+                                (text_figure, "cuad-cap-on-liability/all")):
+                rc, out = run("validate", "--index", self._edited(tmp, edit))
+                self.assertEqual(rc, 1, edit.__name__)
+                self.assertIn("VALIDATION FAILED", out)
+                self.assertIn(where, out)
+
+    def test_malformed_index_is_named_not_a_traceback(self):
+        def no_strata(P):
+            del P["nda-18"]["strata"]
+
+        def odd_kind(P):
+            P["nda-18"]["kind"] = "weird"
+
+        def not_a_mapping(P):
+            P["nda-18"] = "hello"
+
+        def text_figure(P):
+            P["nda-18"]["strata"]["all"]["prevalence_entailed"] = "0.2"
+        with tempfile.TemporaryDirectory() as tmp:
+            for edit in (no_strata, odd_kind, not_a_mapping, text_figure):
+                path = self._edited(tmp, edit)
+                for cmd in (["validate"], ["query", "nda-18"], ["list"]):
+                    r = subprocess.run(Q + cmd + ["--index", path], capture_output=True, text=True)
+                    tag = f"{edit.__name__} {cmd[0]}"
+                    self.assertNotIn("Traceback", r.stderr, tag)
+                    if cmd[0] == "validate":
+                        self.assertEqual(r.returncode, 1, tag)
+                    if r.returncode == 1 and cmd[0] != "validate":
+                        self.assertIn("MALFORMED INDEX", r.stderr, tag)
+
+    def test_a_closed_pipe_ends_quietly(self):
+        p = subprocess.Popen(Q + ["query", "a"], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+        p.stdout.readline()
+        p.stdout.close()
+        err = p.stderr.read()
+        p.stderr.close()
+        p.wait()
+        self.assertNotIn("Traceback", err)
+        self.assertNotIn("BrokenPipe", err)
+
+    def test_skill_description_fits_the_limit(self):
+        import yaml
+        with open(os.path.join(ROOT, "SKILL.md")) as f:
+            front = yaml.safe_load(f.read().split("---")[1])
+        self.assertLessEqual(len(front["description"]), 1024)
+
+    def test_exact_description_and_word_order(self):
+        self.assertIn("POSITION  cuad-non-compete", run("query", "non-compete")[1])
+        # the exact description names CUAD's position; reordered words fall back to a search
+        # that lists every lens on the concept (two since the EDGAR EX-10 corpus) for a choice
+        self.assertIn("POSITION  cuad-audit-rights", run("query", "audit rights")[1])
+        rc, out = run("query", "rights audit")
+        self.assertEqual(rc, 3)
+        self.assertIn("cuad-audit-rights", out)
+        self.assertIn("edgar-ex10-audit-rights", out)
+
+    def test_a_lens_that_makes_a_different_call_is_named_up_front(self):
+        """A sibling lens in another framing band is named beside the figure, in the payload,
+        in the brief and in the page's data, and only where both sides clear the gate."""
+        rc, out = run("query", "audit rights")
+        self.assertEqual(rc, 0)
+        lines = out.splitlines()
+        div = [i for i, ln in enumerate(lines) if ln.startswith("LENS DIVERGENCE")]
+        self.assertEqual(len(div), 1)
+        self.assertIn("edgar-ex10-audit-rights", lines[div[0]])
+        self.assertLess(div[0], next(i for i, ln in enumerate(lines)
+                                     if ln.startswith("NEGOTIATION READ")))
+        # the same band on both lenses is not a divergence
+        self.assertNotIn("LENS DIVERGENCE", run("query", "non-compete")[1])
+        self.assertIn("another lens makes a different call",
+                      run("brief", "--ask", "audit rights")[1])
+        floor = {pid for pid, p in IX["positions"].items() if qm.is_floor(IX, p)}
+        fired = 0
+        for pid, p in IX["positions"].items():
+            for stratum, s in p["strata"].items():
+                d, _rc = qm.build_query_payload(IX, pid, p, stratum)
+                ld = d.get("lens_divergence", [])
+                if d["gate"] != "OK" or pid in floor:
+                    self.assertEqual(ld, [], f"{pid}/{stratum}")
+                for x in ld:
+                    fired += 1
+                    self.assertIn(x["position"], qm.concept_siblings(IX, pid))
+                    self.assertNotIn(x["position"], floor)
+                    self.assertEqual(qm.sibling_summary(IX, x["position"])["gate"], "OK")
+                    self.assertNotEqual(x["this_lens"], x["other_lens"])
+        self.assertGreater(fired, 0)
+        with open(qm.DEFAULT_INDEX, "rb") as f:
+            data = bw.build_data(IX, f.read())
+        page = {p["id"]: p for p in data["positions"]}
+        self.assertEqual(page["cuad-audit-rights"]["strata"]["all"]["lens_divergence"][0]["position"],
+                         "edgar-ex10-audit-rights")
+
+    def test_the_2022_lenses_are_reachable_by_their_twins_vocabulary(self):
+        """Every 2022-onward EDGAR position has retrieval vocabulary, and a phrasing that
+        finds the older twin lists the newer lens beside it."""
+        al = qm.load_aliases()
+        for pid in IX["positions"]:
+            if pid.startswith("edgar-"):
+                self.assertTrue(al.get(pid), f"{pid} has no alias")
+        for term, want in (("limitation of liability", "edgar-ex10-cap-on-liability"),
+                           ("right to audit", "edgar-ex10-audit-rights"),
+                           ("reverse engineering", "edgar-nda-11"),
+                           ("pandemic carveout", "edgar-ma-mae-pandemic-carveout")):
+            rc, out = run("query", term)
+            self.assertEqual(rc, 3, term)
+            self.assertIn(want, out, term)
+        self.assertIn("POSITION  cuad-most-favored-nation", run("query", "most favoured nation")[1])
+        # the page files the negotiated agreements with the other commercial paper, under a
+        # tab label short enough to leave the Signed agreements tab on screen
+        with open(qm.DEFAULT_INDEX, "rb") as f:
+            data = bw.build_data(IX, f.read())
+        self.assertEqual(data["corpora"]["edgar-ex10-2022"]["lens"], "Commercial contracts")
+        self.assertLessEqual(max(len(c["lens"]) for c in data["corpora"].values()), 24)
+
+    def test_posture(self):
+        out = run("query", "cuad-most-favored-nation", "--posture", "resist")[1]
+        self.assertIn("LEVERAGE  STRONG", out)
+        out = run("query", "cuad-most-favored-nation")[1]
+        self.assertIn("LEVERAGE  WEAK", out)
+
+    def test_check(self):
+        rc, out = run("check", "cuad-renewal-notice-magnitude", "3 months", "--json")
+        d = json.loads(out)
+        self.assertEqual((rc, d["value_in_unit"], d["placement"]["zone"]), (0, 90.0, "in-band"))
+        self.assertIn("focal", d["placement"])
+        d = json.loads(run("check", "cuad-renewal-notice-magnitude", "400", "--json")[1])
+        self.assertEqual(d["placement"]["zone"], "above-range")
+        rc, out = run("check", "vendor-renewal-notice-magnitude", "30", "--stratum", "segment-prosumer", "--json")
+        d = json.loads(out)
+        self.assertEqual((rc, d["gate"]), (4, "INSUFFICIENT"))
+        self.assertNotIn("placement", d)
+        self.assertNotIn("market", d)
+        d = json.loads(run("check", "cuad-governing-law", "delaware", "--json")[1])
+        self.assertEqual((d["matched_value"], d["rank"]), ("Delaware", 3))
+
+    def test_brief_keeps_holes(self):
+        rc, out = run("brief", "--ask", "cuad-anti-assignment", "--resist",
+                      "cuad-most-favored-nation", "--ask", "vendor-sla-credits-sole-remedy@segment-prosumer",
+                      "--ask", "zzz widget", "--json")
+        d = json.loads(out)
+        self.assertEqual(rc, 5)
+        self.assertEqual(len(d["rows"]), 4)
+        self.assertEqual(d["summary"], {"strong": 2, "contested": 0, "weak": 0, "unsupported": 2})
+        for r in d["rows"]:
+            if r["gate"] != "OK":
+                self.assertFalse(FIGURE_KEYS & set(r))
+        self.assertEqual(run("brief", "--ask", "cuad-anti-assignment")[0], 0)
+
+
+class Workbench(unittest.TestCase):
+    def test_shipped_workbench_matches_index(self):
+        r = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "build_workbench.py"),
+                            "--check"], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout)
+
+    def test_untrusted_text_cannot_leave_the_data_block(self):
+        page = bw.render({"x": "</script><img src=x onerror=alert(1)>& "})
+        blob = page.split('id="mpl-data">', 1)[1].split("</script>", 1)[0]
+        self.assertNotIn("<", blob)
+        self.assertEqual(json.loads(blob)["x"], "</script><img src=x onerror=alert(1)>& ")
+
+    def test_page_makes_no_network_references(self):
+        with open(bw.TEMPLATE, encoding="utf-8") as f:
+            tpl = f.read()
+        self.assertIsNone(re.search(r"""(src|href)\s*=\s*["']https?:|@import|url\(|fetch\(|XMLHttpRequest""", tpl))
+        self.assertNotIn("innerHTML", tpl)
+
+    def test_the_standalone_page_carries_a_policy_that_forbids_network_access(self):
+        """The no-network promise is enforced by the browser, not only by the template check."""
+        page = bw.render({"positions": {}})
+        m = re.search(r'<meta http-equiv="Content-Security-Policy" content="([^"]+)">', page)
+        self.assertIsNotNone(m)
+        self.assertIn("default-src 'none'", m.group(1))
+        self.assertNotRegex(m.group(1), r"https?:|\*|connect-src|img-src")
+        self.assertNotIn("Content-Security-Policy", bw.render({"positions": {}}, fragment=True))
+
+    def test_every_position_renders_in_a_browser(self):
+        """Load the shipped page in headless Chrome, open every position, press every slice and
+        side control, add each to the deal sheet, then open every topic, the agreement grid, every
+        agreement, a comparison and the deal sheet. A script error or empty pane fails."""
+        chrome = os.environ.get("CHROME_BIN") or next(
+            (p for p in map(shutil.which, ("google-chrome", "chromium", "chromium-browser", "chrome"))
+             if p), None)
+        if not chrome:
+            if os.environ.get("CI"):
+                self.fail("no Chrome found; the workbench smoke test must run in CI")
+            self.skipTest("no Chrome found (set CHROME_BIN)")
+        with open(bw.DEFAULT_OUT, encoding="utf-8") as f:
+            page = f.read()
+        data = json.loads(page.split('id="mpl-data">', 1)[1].split("</script>", 1)[0])
+        steps = (len(data["positions"]) + len(data["topics"]) + len(data["agreements"])
+                 + len(data["vendors"]) + 4 + bool(data["topics"]))   # + the topics index
+        parts = -(-steps // SMOKE_STEPS_PER_RUN)
+        seen = {"added": 0, "sheet_items": 0, "notes": 0, "presses": 0}
+        for part in range(parts):
+            driver = SMOKE_DRIVER.replace("__PARTS__", str(parts)).replace("__PART__", str(part))
+            with tempfile.TemporaryDirectory() as tmp:
+                path = os.path.join(tmp, "smoke.html")
+                with open(path, "w", encoding="utf-8") as f:
+                    f.write(page + driver)
+                r = subprocess.run([chrome, "--headless=new", "--no-sandbox", "--disable-gpu",
+                                    "--user-data-dir=" + os.path.join(tmp, "profile"),
+                                    "--virtual-time-budget=20000", "--dump-dom", "file://" + path],
+                                   capture_output=True, text=True, timeout=300)
+            m = re.search(r'<pre id="smoke">(.*?)</pre>', r.stdout, re.S)
+            self.assertIsNotNone(m, "smoke driver did not finish: " + r.stderr[-500:])
+            res = json.loads(html.unescape(m.group(1)))
+            self.assertEqual(res["steps"], steps)
+            self.assertEqual(res["failures"], [], f"run {part}: {len(res['failures'])} failures")
+            for k in seen:
+                seen[k] += res[k]
+        self.assertEqual(res["positions"], len(IX["positions"]))
+        self.assertGreater(res["topics"], 0)
+        self.assertGreater(res["agreements"], 0)
+        self.assertGreater(seen["presses"], res["positions"])
+        self.assertEqual(seen["added"], res["positions"])
+        self.assertEqual(seen["sheet_items"], res["positions"])
+        self.assertEqual(seen["notes"], res["positions"])
+
+    def test_layout_layers_are_navigation_not_figures(self):
+        """Topics, agreement records and vintage labels lay the page out. They must point at
+        real positions, cover the index, and carry no statistic of their own."""
+        with open(qm.DEFAULT_INDEX, "rb") as f:
+            data = bw.build_data(IX, f.read())
+        layout = bw.load_yaml(bw.LAYOUT)
+        listed = [p for t in layout["topics"] for p in t.get("positions", [])]
+        self.assertEqual([p for p in listed if p not in IX["positions"]], [], "unknown topic ids")
+        covered = {p for t in data["topics"] for p in t["positions"]}
+        self.assertEqual(set(IX["positions"]) - covered, set(), "positions in no topic")
+        cited = {r["agreement"] for p in IX["positions"].values()
+                 for r in p.get("signed_agreements") or []}
+        self.assertEqual({a["name"] for a in data["agreements"]}, cited)
+        self.assertEqual(len({a["id"] for a in data["agreements"]}), len(cited))
+
+        def keys(o):
+            if isinstance(o, dict):
+                return set(o) | {k for v in o.values() for k in keys(v)}
+            return {k for v in o for k in keys(v)} if isinstance(o, list) else set()
+        for layer in ("agreements", "topics", "field_groups"):
+            self.assertFalse(FIGURE_KEYS & keys(data[layer]), layer)
+        for a in data["agreements"]:
+            url = (a.get("filing") or {}).get("url") or a.get("page")
+            self.assertTrue(str(url).startswith("https://"), a["name"])
+            for f_, cell in a["fields"].items():
+                self.assertIn(f_, data["field_labels"], f_)
+                if "pid" in cell:
+                    self.assertIn(cell["pid"], IX["positions"])
+        for cid, c in data["corpora"].items():
+            self.assertIn("vintage", c, cid)
+
+    def test_estate_build_refuses_the_shipped_path(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            est, joined = os.path.join(tmp, "e.yaml"), os.path.join(tmp, "j.yaml")
+            py = sys.executable
+            subprocess.run([py, os.path.join(ROOT, "scripts", "build_index_estate.py"), "--estate",
+                            os.path.join(ROOT, "references", "example-estate-index.yaml"),
+                            "--out", est], check=True, capture_output=True)
+            subprocess.run([py, os.path.join(ROOT, "scripts", "merge_indexes.py"),
+                            qm.DEFAULT_INDEX, est, "--out", joined], check=True, capture_output=True)
+            wb = os.path.join(ROOT, "scripts", "build_workbench.py")
+            r = subprocess.run([py, wb, "--index", joined], capture_output=True, text=True)
+            self.assertNotEqual(r.returncode, 0)
+            r = subprocess.run([py, wb, "--index", joined, "--out", os.path.join(tmp, "w.html")],
+                               capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertIn("YOUR BOOK", r.stdout)
+
+
+class KnownGaps(unittest.TestCase):
+    """data/coverage-gaps.yaml: provisions the index knows it does not measure. A gap must be
+    named as one, must never carry a figure, and must never be answered by a neighbour."""
+
+    def test_registry_is_well_formed(self):
+        gaps = qm.load_gaps()
+        self.assertGreater(len(gaps), 20)
+        ids = [g["id"] for g in gaps]
+        self.assertEqual(len(ids), len(set(ids)))
+        phrases = [qm._norm(ph) for g in gaps for ph in g["phrases"]]
+        self.assertEqual(len(phrases), len(set(phrases)), "a phrase belongs to one gap")
+        for g in gaps:
+            self.assertTrue(g.get("title") and g.get("why") and g.get("phrases"), g["id"])
+            for r in g.get("related") or []:
+                self.assertIn(r, IX["positions"], f"{g['id']}: related position not in the index")
+            if g.get("related"):
+                self.assertTrue(g.get("related_note"),
+                                f"{g['id']}: a pointer must say how it differs from the gap")
+
+    def test_every_gap_phrase_reaches_its_gap_and_no_position(self):
+        # a phrase that also resolves to a position is an alias, not a gap: the curator must
+        # pick one, or a figure would be withheld (or shown) by accident
+        for g in qm.load_gaps():
+            for ph in g["phrases"]:
+                self.assertEqual(qm.resolve(IX, ph), [], f"{ph!r} ({g['id']}) reaches a position")
+                self.assertEqual(qm.known_gap(IX, ph)["id"], g["id"], ph)
+
+    def test_a_gap_is_named_and_carries_no_figure(self):
+        rc, out = run("query", "step-in rights")
+        self.assertEqual(rc, 2)
+        self.assertIn("KNOWN GAP", out)
+        self.assertIn("cuad-post-termination-services", out)   # named as a neighbour only
+        self.assertNotIn("%", out)
+        self.assertNotIn("POSITION", out)
+        rc, out = run("query", "net 30", "--json")
+        d = json.loads(out)
+        self.assertEqual((rc, d["gate"], d["known_gap"]["id"]), (2, "NO_MATCH", "payment-terms"))
+        self.assertFalse(FIGURE_KEYS & set(d))
+        rc, out = run("check", "payment terms", "45 days")
+        self.assertEqual(rc, 2)
+        self.assertIn("KNOWN GAP", out)
+        # an unknown phrase is still a plain NO MATCH
+        rc, out = run("query", "zzz widget")
+        self.assertEqual(rc, 2)
+        self.assertIn("NO MATCH", out)
+        self.assertNotIn("KNOWN GAP", out)
+
+    def test_a_gap_outranks_a_weaker_match_and_yields_to_a_stronger_one(self):
+        # 'indemnity' alone is an alias; 'indemnity cap' names a gap and must not be answered
+        # by the indemnification positions
+        self.assertGreater(len(qm.resolve(IX, "indemnity")), 0)
+        self.assertEqual(qm.resolve(IX, "indemnity cap"), [])
+        self.assertEqual(qm.resolve(IX, "penetration test rights"), [])
+        # a customer's security audit right is read in vendor DPAs since 2026-12-05: no longer a gap
+        self.assertEqual(qm.resolve(IX, "security audit rights"),
+                         ["vendor-customer-audit-right", "edgar-tech-security-audit-right"])
+        # the longer alias explains more of the term than the gap phrase 'personal data'
+        # (both lenses carry that alias: opening paper and signed technology agreements)
+        self.assertEqual(qm.resolve(IX, "personal data breach notification"),
+                         ["vendor-breach-notification", "edgar-tech-breach-notification"])
+
+    def test_matching_is_by_whole_words(self):
+        self.assertNotIn("cuad-revenue-profit-sharing", qm.resolve(IX, "venue"))
+        self.assertNotIn("vendor-sla-plan-scope", qm.resolve(IX, "overage"))
+        self.assertLess(len(qm.resolve(IX, "as is")), 5)
+        self.assertNotIn("cuad-change-of-control", qm.resolve(IX, "change control"))
+        self.assertEqual(qm.resolve(IX, "merger clause"), ["ledgar-entire-agreement"])
+        # hyphens read as spaces, and a pid fragment still resolves
+        self.assertIn("vendor-warranty-disclaimer", qm.resolve(IX, "as-is"))
+        self.assertIn("cuad-cap-on-liability", qm.resolve(IX, "cap-on-liability"))
+
+    def test_new_vocabulary_reaches_its_positions(self):
+        for term, pid in (("consequential damages", "cuad-cap-on-liability"),
+                          ("consequential damages", "edgar-ex10-cap-on-liability"),
+                          ("take or pay", "cuad-minimum-commitment"),
+                          ("service levels", "vendor-sla-commitment"),
+                          ("logo use", "vendor-publicity-rights"),
+                          ("unilateral changes", "vendor-unilateral-amendment"),
+                          ("dispute resolution", "vendor-arbitration"),
+                          ("generative ai", "vendor-customer-data-training"),
+                          ("material adverse effect", "edgar-ma-mae-forward-looking"),
+                          ("mac", "maud-mae-taken-as-whole")):
+            self.assertIn(pid, qm.resolve(IX, term), term)
+        self.assertNotIn("maud-mae-carveout-economic", qm.resolve(IX, "mac"))
+
+    def test_alias_file_has_no_repeated_key(self):
+        # YAML keeps the LAST of two equal keys without complaint, silently dropping a
+        # position's earlier vocabulary
+        with open(qm.DEFAULT_ALIASES, encoding="utf-8") as f:
+            keys = re.findall(r"^  ([a-z0-9-]+):", f.read(), re.M)
+        self.assertEqual(sorted(k for k in set(keys) if keys.count(k) > 1), [])
+
+    def test_brief_and_workbench_carry_the_gap(self):
+        rc, out = run("brief", "--ask", "penetration test", "--resist", "cuad-most-favored-nation",
+                      "--json")
+        d = json.loads(out)
+        self.assertEqual(rc, 5)
+        row = next(r for r in d["rows"] if r["input"] == "penetration test")
+        self.assertEqual(row["known_gap"]["id"], "security-audit")
+        self.assertFalse(FIGURE_KEYS & set(row))
+        self.assertIn("KNOWN GAP", run("brief", "--ask", "penetration test")[1])
+        with open(bw.DEFAULT_OUT, encoding="utf-8") as f:
+            page = f.read()
+        data = json.loads(page.split('id="mpl-data">', 1)[1].split("</script>", 1)[0])
+        self.assertEqual(len(data["gaps"]), len(qm.load_gaps()))
+        for g in data["gaps"]:
+            self.assertFalse(FIGURE_KEYS & set(g))
+        self.assertEqual(run("gaps")[0], 0)
+
+
+class VendorView(unittest.TestCase):
+    """`vendor NAME` and `moves`: one counterparty's public terms against the market, and the
+    same vendor's opening paper beside what it signed. A vendor's own record is a named
+    case; every market figure beside it must have come through the gate."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.names = qm.vendor_names(IX)
+        cls.favours = qm.load_favours()
+        cls.payloads = {n: qm.build_vendor_payload(IX, n) for n in cls.names}
+
+    def test_every_corpus_vendor_has_a_view(self):
+        self.assertEqual(len(self.names), IX["corpora"]["vendor-terms-v1"]["n_documents"])
+        for n, v in self.payloads.items():
+            self.assertTrue(v["push"] or v["holds"] or v["terms"], n)
+            self.assertTrue(any(s.startswith("segment-") for s in v["strata"]), n)
+
+    def test_sides_are_curated_for_every_presence_position(self):
+        vp = qm.vendor_positions(IX)
+        for pid, side in self.favours.items():
+            self.assertIn(pid, vp)
+            self.assertIn(side, ("vendor", "customer"))
+        for pid, p in vp.items():
+            if p["kind"] in ("presence", "presence-nli"):
+                self.assertIn(pid, self.favours, f"{pid}: no side in vendor-view.yaml")
+
+    def test_rows_are_sorted_to_the_right_side_and_gated(self):
+        for n, v in self.payloads.items():
+            for r in v["holds"]:
+                self.assertEqual(r["theirs"] == "present", self.favours[r["position"]] == "customer", n)
+            for r in v["push"]:
+                self.assertEqual(r["stance"], "resist" if r["theirs"] == "present" else "ask")
+                self.assertEqual(r["theirs"] == "present", self.favours[r["position"]] == "vendor", n)
+            for r in v["push"] + v["holds"] + v["terms"]:
+                # the vendor's own value must be what the index lists for it
+                s = IX["positions"][r["position"]]["strata"]["all"]
+                self.assertIn(n, s["vendors"][r["theirs"]])
+                q, _ = qm.build_query_payload(IX, r["position"], IX["positions"][r["position"]],
+                                              r["stratum"])
+                self.assertEqual(r["gate"], q["gate"])
+                if r["gate"] != "OK":
+                    self.assertFalse({"prevalence", "wilson95", "n", "leverage", "say", "share",
+                                      "market", "placement", "modal"} & set(r), (n, r["position"]))
+
+    def test_opening_beside_signed_agrees_with_the_index(self):
+        # the index already records `opening` beside each signed case; the view must agree
+        want = {(r["agreement"], pid): r["opening"] for pid, p in IX["positions"].items()
+                for r in p.get("signed_agreements") or [] if r.get("opening")}
+        got = {}
+        for v in self.payloads.values():
+            for g in v["signed"]:
+                for r in g["moved"] + g["same"] + g["not_comparable"]:
+                    if r["opening"]:
+                        got[(g["agreement"], r["position"])] = r["opening"]
+                for r in g["moved"]:
+                    self.assertNotEqual(r["opening"], r["signed"])
+                    if "direction" in r:
+                        gained = r["direction"].split("-")[1]
+                        self.assertEqual((r["signed"] == "present") == (self.favours[r["position"]] == "customer"),
+                                         gained == "customer")
+        self.assertGreater(len(want), 50)
+        for k, o in want.items():
+            self.assertEqual(got.get(k), o, k)
+
+    def test_moves_are_named_cases_with_no_rate(self):
+        rc, out = run("moves", "--json")
+        d = json.loads(out)
+        self.assertEqual(rc, 0)
+        self.assertGreater(len(d["fields"]), 5)
+        for f in d["fields"]:
+            self.assertFalse(FIGURE_KEYS & set(f))
+            self.assertFalse({"share", "rate", "count", "n"} & set(f))
+            for c in f["cases"]:
+                self.assertIn(c["agreement"], d["agreements_read"])
+        self.assertNotIn("%", run("moves")[1])
+
+    def test_cli_resolution(self):
+        rc, out = run("vendor", "salesforce")
+        self.assertEqual(rc, 0)
+        for mark in ("VENDOR  Salesforce", "INTERNAL CALIBRATION ONLY", "PUSH", "ALREADY ON YOUR SIDE",
+                     "WHAT THEY SIGNED", "MOVED"):
+            self.assertIn(mark, out)
+        self.assertIn("VENDOR  Amazon Web Services", run("vendor", "aws")[1])
+        rc, out = run("vendor", "google")
+        self.assertEqual(rc, 3)
+        self.assertIn("Google Cloud Platform", out)
+        self.assertEqual(run("vendor", "no such vendor")[0], 2)
+        # a counterparty with no public terms in the corpus: signed cases only, no market read
+        rc, out = run("vendor", "palantir")
+        self.assertEqual(rc, 0)
+        self.assertIn("not in the vendor corpus", out)
+        self.assertNotIn("%", out)
+        d = json.loads(run("vendor", "salesforce", "--json")[1])
+        self.assertEqual(d["vendor"], "Salesforce")
+
+    def test_workbench_vendor_records_carry_no_ungated_figure(self):
+        with open(bw.DEFAULT_OUT, encoding="utf-8") as f:
+            page = f.read()
+        data = json.loads(page.split('id="mpl-data">', 1)[1].split("</script>", 1)[0])
+        self.assertEqual(len(data["vendors"]), len(self.names))
+        strata = {p["id"]: p["strata"] for p in data["positions"]}
+        for v in data["vendors"]:
+            for r in v.get("push", []) + v.get("holds", []):
+                self.assertLessEqual(set(r), {"p", "t", "s", "st", "lev"})   # no figure travels in the row
+                if strata[r["p"]][r["s"]]["gate"] != "OK":
+                    self.assertNotIn("lev", r)
+            for r in v.get("terms", []):
+                if strata[r["p"]][r["s"]]["gate"] != "OK":
+                    self.assertIn("INSUFFICIENT", r["f"])
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,26 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      # the index must validate, the gates must hold, and the shipped workbench must match the index
+      # and render every position (the smoke test uses the runner's Chrome and fails here without one)
+      - run: python scripts/query_market.py validate
+      - run: python -m unittest discover tests -v
+      - run: python scripts/build_workbench.py --check
+      # the whole recipe in a scratch copy: the index and every audit file must follow from the committed inputs
+      - run: python scripts/rebuild_check.py

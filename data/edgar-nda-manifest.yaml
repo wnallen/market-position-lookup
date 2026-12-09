@@ -1,0 +1,3741 @@
+profile: nda
+queries:
+- '"confidentiality agreement"'
+- '"non-disclosure agreement"'
+- '"nondisclosure agreement"'
+- '"confidential information" "standstill"'
+forms:
+- SC TO-T
+- SC 14D9
+exhibit_type: EX-(?:99\.?)?\(?[DE][\).\d(]
+filed_from: '2022-01-01'
+filed_to: '2026-11-30'
+harvested: '2026-12-01'
+search_documents_total:
+  confidentiality agreement [SC TO-T]: 673
+  confidentiality agreement [SC 14D9]: 267
+  non-disclosure agreement [SC TO-T]: 176
+  non-disclosure agreement [SC 14D9]: 106
+  nondisclosure agreement [SC TO-T]: 63
+  nondisclosure agreement [SC 14D9]: 25
+  confidential information" "standstill [SC TO-T]: 223
+  confidential information" "standstill [SC 14D9]: 141
+exhibits_listed: 325
+exhibits_unreadable: 0
+exhibits_unique: 271
+same_form_as_an_earlier_exhibit: 39
+counted: 'unique agreements: each deal counts, whoever''s form it follows'
+exhibits_counted: 271
+thresholds:
+  duplicate_of: 0.85
+  same_form_as: 0.4
+  measure: estimated Jaccard overlap of 8-word shingles, bottom-400 sketch
+families:
+  confidentiality-agreement: 145
+  other-deal-document: 96
+  amendment-only: 25
+  clean-team-or-common-interest: 5
+by_year:
+  '2022':
+    confidentiality-agreement: 30
+    other-deal-document: 23
+    clean-team-or-common-interest: 2
+    amendment-only: 1
+  '2023':
+    confidentiality-agreement: 29
+    other-deal-document: 19
+    amendment-only: 6
+  '2024':
+    confidentiality-agreement: 27
+    other-deal-document: 14
+    amendment-only: 8
+    clean-team-or-common-interest: 1
+  '2025':
+    confidentiality-agreement: 36
+    other-deal-document: 23
+    amendment-only: 5
+    clean-team-or-common-interest: 2
+  '2026':
+    confidentiality-agreement: 23
+    other-deal-document: 17
+    amendment-only: 5
+exhibits:
+- id: 0001387131-22-000448:ex-d3.htm
+  cik: 1433714
+  filer: CASTLIGHT HEALTH, INC.
+  form: SC TO-T
+  exhibit: EX-99.(D)(3)
+  filed: '2022-01-19'
+  url: https://www.sec.gov/Archives/edgar/data/1433714/000138713122000448/ex-d3.htm
+  sha1: b4e42430723167a3c0e2e061385d41788afc1111
+  words: 5664
+  title: null
+  family: confidentiality-agreement
+- id: 0001193125-22-016479:d298293dex99d2.htm
+  cik: 1129260
+  filer: VOCERA COMMUNICATIONS, INC.
+  form: SC TO-T
+  exhibit: EX-99.(D)(2)
+  filed: '2022-01-25'
+  url: https://www.sec.gov/Archives/edgar/data/1129260/000119312522016479/d298293dex99d2.htm
+  sha1: 1b612a532a3dfb479b516ece13fd6feccb173816
+  words: 5746
+  title: null
+  family: confidentiality-agreement
+- id: 0001193125-22-024082:d84429dex99d3.htm
+  cik: 1375151
+  filer: ZOGENIX, INC.
+  form: SC TO-T
+  exhibit: EX-99.(D)(3)
+  filed: '2022-02-01'
+  url: https://www.sec.gov/Archives/edgar/data/1375151/000119312522024082/d84429dex99d3.htm
+  sha1: 4516b38b7537590ec46d2be7a0cff14926d17121
+  words: 2199
+  title: Parties. The parties to this Agreement and their addresses are
+  family: confidentiality-agreement
+- id: 0001193125-22-024082:d84429dex99d4.htm
+  cik: 1375151
+  filer: ZOGENIX, INC.
+  form: SC TO-T
+  exhibit: EX-99.(D)(4)
+  filed: '2022-02-01'
+  url: https://www.sec.gov/Archives/edgar/data/1375151/000119312522024082/d84429dex99d4.htm
+  sha1: e41173d91db6f6ae28f957c88c54a51083988932
+  words: 444
+  title: AMENDMENT NO. 1
+  family: amendment-only
+- id: 0001104659-22-025213:tm226564d4_exd5.htm
+  cik: 1103021
+  filer: BIODELIVERY SCIENCES INTERNATIONAL INC
+  form: SC TO-T
+  exhibit: EX-99.(D)(5)
+  filed: '2022-02-18'
+  url: https://www.sec.gov/Archives/edgar/data/1103021/000110465922025213/tm226564d4_exd5.htm
+  sha1: 3818d0fffdde742a45a00bdd5f35a9bc98d541f4
+  words: 1167
+  title: null
+  family: other-deal-document
+- id: 0001104659-22-027800:tm226505d5_ex99-d2.htm
+  cik: 1579910
+  filer: Resonant Inc
+  form: SC TO-T
+  exhibit: EX-99.(D)(1)
+  filed: '2022-02-28'
+  url: https://www.sec.gov/Archives/edgar/data/1579910/000110465922027800/tm226505d5_ex99-d2.htm
+  sha1: f262bd1593d264977018857c0e8dec410ddf8bbe
+  words: 3924
+  title: null
+  family: confidentiality-agreement
+- id: 0001104659-22-027804:tm227702d1_ex99-e3.htm
+  cik: 1579910
+  filer: Resonant Inc
+  form: SC 14D9
+  exhibit: EX-99.(E)(3)
+  filed: '2022-02-28'
+  url: https://www.sec.gov/Archives/edgar/data/1579910/000110465922027804/tm227702d1_ex99-e3.htm
+  sha1: ab55cf03ad5caebfb7be64a33549c198168b09ef
+  words: 789
+  title: 'Re: Exclusivity Agreement'
+  family: other-deal-document
+- id: 0001193125-22-067021:d282197dex99d4.htm
+  cik: 1580156
+  filer: Houghton Mifflin Harcourt Co
+  form: SC TO-T
+  exhibit: EX-99.(D)(4)
+  filed: '2022-03-07'
+  url: https://www.sec.gov/Archives/edgar/data/1580156/000119312522067021/d282197dex99d4.htm
+  sha1: d99d3d725dc47d2679e0a24a203123d419f2cb70
+  words: 5514
+  title: null
+  family: confidentiality-agreement
+- id: 0001104659-22-037820:tm229994d2_ex99-d3.htm
+  cik: 103872
+  filer: VOLT INFORMATION SCIENCES, INC.
+  form: SC TO-T
+  exhibit: EX-99.(D)(3)
+  filed: '2022-03-25'
+  url: https://www.sec.gov/Archives/edgar/data/103872/000110465922037820/tm229994d2_ex99-d3.htm
+  sha1: 11b9224dd6f8183fea79910269b3541f2a2c1852
+  words: 3272
+  title: null
+  family: confidentiality-agreement
+- id: 0001104659-22-037820:tm229994d2_ex99-d4.htm
+  cik: 103872
+  filer: VOLT INFORMATION SCIENCES, INC.
+  form: SC TO-T
+  exhibit: EX-99.(D)(4)
+  filed: '2022-03-25'
+  url: https://www.sec.gov/Archives/edgar/data/103872/000110465922037820/tm229994d2_ex99-d4.htm
+  sha1: 71bd3ac678d5a953ecbc00bea19b5ad0af5fd7c9
+  words: 1991
+  title: '[Signature Page to Confidentiality Agreement]'
+  family: confidentiality-agreement
+- id: 0001104659-22-037820:tm229994d2_ex99-d5.htm
+  cik: 103872
+  filer: VOLT INFORMATION SCIENCES, INC.
+  form: SC TO-T
+  exhibit: EX-99.(D)(5)
+  filed: '2022-03-25'
+  url: https://www.sec.gov/Archives/edgar/data/103872/000110465922037820/tm229994d2_ex99-d5.htm
+  sha1: 3c8731a0928cba344b9f601ea625f151ff2b7e16
+  words: 1718
+  title: '[SIGNATURE PAGE TO EXCLUSIVITY AGREEMENT]'
+  family: other-deal-document
+- id: 0001104659-22-037820:tm229994d2_ex99-d6.htm
+  cik: 103872
+  filer: VOLT INFORMATION SCIENCES, INC.
+  form: SC TO-T
+  exhibit: EX-99.(D)(3)
+  filed: '2022-03-25'
+  url: https://www.sec.gov/Archives/edgar/data/103872/000110465922037820/tm229994d2_ex99-d6.htm
+  sha1: 41e14bd675fddab6265356c2a3b4378c68e2e053
+  words: 3193
+  title: null
+  family: other-deal-document
+- id: 0001193125-22-086876:d309526dex99d3.htm
+  cik: 1093082
+  filer: HUTTIG BUILDING PRODUCTS INC
+  form: SC TO-T
+  exhibit: EX-99.(D)(3)
+  filed: '2022-03-28'
+  url: https://www.sec.gov/Archives/edgar/data/1093082/000119312522086876/d309526dex99d3.htm
+  sha1: a292f774d1656b6cb692f7a21476776226f021e1
+  words: 4689
+  title: null
+  family: confidentiality-agreement
+- id: 0001104659-22-047610:tm2212877d2_ex99-e2.htm
+  cik: 781902
+  filer: INTERNATIONAL BALER CORP
+  form: SC 14D9
+  exhibit: EX-99.(E)(2)
+  filed: '2022-04-20'
+  url: https://www.sec.gov/Archives/edgar/data/781902/000110465922047610/tm2212877d2_ex99-e2.htm
+  sha1: 234c32c6daf6c597ca1772e7ff57fe15b414c75d
+  words: 3342
+  title: MUTUAL CONFIDENTIALITY AGREEMENT
+  family: confidentiality-agreement
+- id: 0001104659-22-048935:tm2213233d2_ex99-d2.htm
+  cik: 1609702
+  filer: CDK Global, Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(2)
+  filed: '2022-04-22'
+  url: https://www.sec.gov/Archives/edgar/data/1609702/000110465922048935/tm2213233d2_ex99-d2.htm
+  sha1: ba1f49956f2951c15034b2bcd482a1d5a486a670
+  words: 6099
+  title: (c) For purposes of this Agreement
+  family: confidentiality-agreement
+- id: 0001104659-22-048935:tm2213233d2_ex99-d3.htm
+  cik: 1609702
+  filer: CDK Global, Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(3)
+  filed: '2022-04-22'
+  url: https://www.sec.gov/Archives/edgar/data/1609702/000110465922048935/tm2213233d2_ex99-d3.htm
+  sha1: 1c3d7d382815eda6aab4b73de14adfb1fd967bcb
+  words: 3362
+  title: '[Signature Page to Equity Commitment Letter]'
+  family: other-deal-document
+- id: 0001104659-22-048935:tm2213233d2_ex99-d4.htm
+  cik: 1609702
+  filer: CDK Global, Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(4)
+  filed: '2022-04-22'
+  url: https://www.sec.gov/Archives/edgar/data/1609702/000110465922048935/tm2213233d2_ex99-d4.htm
+  sha1: 21b7011b5298e802d317161eb084b22ac747dabb
+  words: 5241
+  title: null
+  family: other-deal-document
+- id: 0001193125-22-118784:d347764dex99d2.htm
+  cik: 1016169
+  filer: ANTARES PHARMA, INC.
+  form: SC TO-T
+  exhibit: EX-99.(D)(2)
+  filed: '2022-04-26'
+  url: https://www.sec.gov/Archives/edgar/data/1016169/000119312522118784/d347764dex99d2.htm
+  sha1: a7378da90312a89a5fc23e8e7b6770af0667ef0e
+  words: 4528
+  title: 17. This Agreement constitutes the entire agreement between the Parties relating to confidential
+  family: confidentiality-agreement
+- id: 0001193125-22-118784:d347764dex99d3.htm
+  cik: 1016169
+  filer: ANTARES PHARMA, INC.
+  form: SC TO-T
+  exhibit: EX-99.(D)(3)
+  filed: '2022-04-26'
+  url: https://www.sec.gov/Archives/edgar/data/1016169/000119312522118784/d347764dex99d3.htm
+  sha1: 4122c54a85a182e51fe5e28d4387a435955b1624
+  words: 1765
+  title: 'Re: Exclusivity Agreement'
+  family: other-deal-document
+- id: 0001193125-22-121682:d355864dex99d2.htm
+  cik: 830122
+  filer: VIDLER WATER RESOURCES, INC.
+  form: SC TO-T
+  exhibit: EX-99.(D)(2)
+  filed: '2022-04-27'
+  url: https://www.sec.gov/Archives/edgar/data/830122/000119312522121682/d355864dex99d2.htm
+  sha1: 30381a917420b99df3c6984d2daaf54039eb7a89
+  words: 4071
+  title: null
+  family: confidentiality-agreement
+- id: 0001193125-22-121682:d355864dex99d3.htm
+  cik: 830122
+  filer: VIDLER WATER RESOURCES, INC.
+  form: SC TO-T
+  exhibit: EX-99.(D)(3)
+  filed: '2022-04-27'
+  url: https://www.sec.gov/Archives/edgar/data/830122/000119312522121682/d355864dex99d3.htm
+  sha1: 0480e5e9635a1c1dab69bd53b2a55aa35312cf4b
+  words: 858
+  title: 'Re: Exclusivity Agreement'
+  family: other-deal-document
+  same_form_as: 0001104659-22-027804:tm227702d1_ex99-e3.htm
+- id: 0001104659-22-054147:tm2213969d2_ex99-d2.htm
+  cik: 1651431
+  filer: Checkmate Pharmaceuticals, Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(2)
+  filed: '2022-05-02'
+  url: https://www.sec.gov/Archives/edgar/data/1651431/000110465922054147/tm2213969d2_ex99-d2.htm
+  sha1: 1cf61227bc40a7a7788f73372eaca6e634a40efa
+  words: 3844
+  title: '[Signature Page to Confidentiality Letter Agreement]'
+  family: confidentiality-agreement
+- id: 0001104659-22-054147:tm2213969d2_ex99-d4.htm
+  cik: 1651431
+  filer: Checkmate Pharmaceuticals, Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(4)
+  filed: '2022-05-02'
+  url: https://www.sec.gov/Archives/edgar/data/1651431/000110465922054147/tm2213969d2_ex99-d4.htm
+  sha1: 170cb45b044ee04fda840ec2c9e40b99b6bc8bfa
+  words: 824
+  title: '[Signature Page to Exclusivity Agreement]'
+  family: other-deal-document
+- id: 0001193125-22-150775:d332868dex99d.htm
+  cik: 1498710
+  filer: Spirit Airlines, Inc.  (SAVE)
+  form: SC TO-T
+  exhibit: EX-99.(D)
+  filed: '2022-05-16'
+  url: https://www.sec.gov/Archives/edgar/data/1498710/000119312522150775/d332868dex99d.htm
+  sha1: 4fefdf9c53ba50dcb986bcd5cdcb40cbd77dba0f
+  words: 2302
+  title: '[Signature page to Confidentiality Agreement]'
+  family: confidentiality-agreement
+- id: 0001193125-22-159695:d296065dex99d6.htm
+  cik: 7039
+  filer: TRECORA RESOURCES
+  form: SC TO-T
+  exhibit: EX-99.D.6
+  filed: '2022-05-25'
+  url: https://www.sec.gov/Archives/edgar/data/7039/000119312522159695/d296065dex99d6.htm
+  sha1: 2cb165313dbc4a507aa14a9e8422e9f7c80be7db
+  words: 4142
+  title: Terms and Conditions
+  family: confidentiality-agreement
+- id: 0001193125-22-168449:d362217dex99d2.htm
+  cik: 25743
+  filer: TherapeuticsMD, Inc.  (TXMD)
+  form: SC TO-T
+  exhibit: EX-99.(D)(2)
+  filed: '2022-06-06'
+  url: https://www.sec.gov/Archives/edgar/data/25743/000119312522168449/d362217dex99d2.htm
+  sha1: 8e87dc765d8dc122d064723b08b0ae4e953b9738
+  words: 3184
+  title: null
+  family: confidentiality-agreement
+- id: 0001193125-22-168449:d362217dex99d3.htm
+  cik: 25743
+  filer: TherapeuticsMD, Inc.  (TXMD)
+  form: SC TO-T
+  exhibit: EX-99.(D)(3)
+  filed: '2022-06-06'
+  url: https://www.sec.gov/Archives/edgar/data/25743/000119312522168449/d362217dex99d3.htm
+  sha1: d42416a9038243695384dc28ab357b5420d9da96
+  words: 1672
+  title: Exclusivity Agreement
+  family: other-deal-document
+- id: 0001193125-22-172146:d335475dex99e33.htm
+  cik: 25743
+  filer: TherapeuticsMD, Inc.  (TXMD)
+  form: SC 14D9
+  exhibit: EX-99.E.33
+  filed: '2022-06-13'
+  url: https://www.sec.gov/Archives/edgar/data/25743/000119312522172146/d335475dex99e33.htm
+  sha1: 57d70af20e70a47ffeb52f4680c9348bc54858f5
+  words: 10364
+  title: AMENDED AND RESTATED EMPLOYMENT AGREEMENT
+  family: other-deal-document
+- id: 0001140361-22-023484:ny20004554x1_exd2.htm
+  cik: 1595893
+  filer: Turning Point Therapeutics, Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(2)
+  filed: '2022-06-17'
+  url: https://www.sec.gov/Archives/edgar/data/1595893/000114036122023484/ny20004554x1_exd2.htm
+  sha1: 1cb6d0fbe9444fb1777e044ea7c5bd0a0875c699
+  words: 2978
+  title: MUTUAL NON-DISCLOSURE AGREEMENT
+  family: confidentiality-agreement
+- id: 0001140361-22-023489:ny20004535x1_exe-3.htm
+  cik: 1595893
+  filer: Turning Point Therapeutics, Inc.
+  form: SC 14D9
+  exhibit: EX-99.(E)(3)
+  filed: '2022-06-17'
+  url: https://www.sec.gov/Archives/edgar/data/1595893/000114036122023489/ny20004535x1_exe-3.htm
+  sha1: d42ef547a09e5e3c7c762c73b1b492019acf4d8b
+  words: 2995
+  title: MUTUAL NON-DISCLOSURE AGREEMENT
+  family: confidentiality-agreement
+  duplicate_of: 0001140361-22-023484:ny20004554x1_exd2.htm
+- id: 0001104659-22-077854:tm2219411d2_ex99-d2.htm
+  cik: 1566373
+  filer: F-star Therapeutics, Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(2)
+  filed: '2022-07-07'
+  url: https://www.sec.gov/Archives/edgar/data/1566373/000110465922077854/tm2219411d2_ex99-d2.htm
+  sha1: 5f9aca82616da6b39f13a51451896903ab8b54f4
+  words: 13073
+  title: SECURITIES PURCHASE AGREEMENT
+  family: other-deal-document
+- id: 0001104659-22-077854:tm2219411d2_ex99-d4.htm
+  cik: 1566373
+  filer: F-star Therapeutics, Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(4)
+  filed: '2022-07-07'
+  url: https://www.sec.gov/Archives/edgar/data/1566373/000110465922077854/tm2219411d2_ex99-d4.htm
+  sha1: 6504ffcb27b74ef2db6f3c2f133089d0f5b50393
+  words: 2953
+  title: null
+  family: confidentiality-agreement
+- id: 0001193125-22-189234:d252527dex99e3.htm
+  cik: 1566373
+  filer: F-star Therapeutics, Inc.
+  form: SC 14D9
+  exhibit: EX-99.(E)(3)
+  filed: '2022-07-07'
+  url: https://www.sec.gov/Archives/edgar/data/1566373/000119312522189234/d252527dex99e3.htm
+  sha1: beb0efcd06bae5c340275d03486d4ddd4ab99c54
+  words: 2949
+  title: null
+  family: confidentiality-agreement
+  duplicate_of: 0001104659-22-077854:tm2219411d2_ex99-d4.htm
+- id: 0001193125-22-191768:d377026dex99d2.htm
+  cik: 1571498
+  filer: Epizyme, Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(2)
+  filed: '2022-07-12'
+  url: https://www.sec.gov/Archives/edgar/data/1571498/000119312522191768/d377026dex99d2.htm
+  sha1: 8358bd003b1864774b28b34299d89432e4804d26
+  words: 2467
+  title: MUTUAL CONFIDENTIALITY AGREEMENT
+  family: confidentiality-agreement
+- id: 0001193125-22-191768:d377026dex99d6.htm
+  cik: 1571498
+  filer: Epizyme, Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(6)
+  filed: '2022-07-12'
+  url: https://www.sec.gov/Archives/edgar/data/1571498/000119312522191768/d377026dex99d6.htm
+  sha1: 81f7b7176ea5d36cf99dea265a535d499693054e
+  words: 1576
+  title: Exclusivity Agreement
+  family: other-deal-document
+- id: 0001193125-22-191776:d738141dex99e5.htm
+  cik: 1571498
+  filer: Epizyme, Inc.
+  form: SC 14D9
+  exhibit: EX-99.(E)(5)
+  filed: '2022-07-12'
+  url: https://www.sec.gov/Archives/edgar/data/1571498/000119312522191776/d738141dex99e5.htm
+  sha1: 21e7bcf89a24dd7402f21f9dd966825634b5c434
+  words: 5988
+  title: 'Section IV: Severance Agreement and Release'
+  family: other-deal-document
+- id: 0001193125-22-192334:d309275dex99d7.htm
+  cik: 1428522
+  filer: Radius Health, Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(7)
+  filed: '2022-07-13'
+  url: https://www.sec.gov/Archives/edgar/data/1428522/000119312522192334/d309275dex99d7.htm
+  sha1: fc1f03f4750d46e89cf4bcf5581d9fa59e3dc4aa
+  words: 6023
+  title: null
+  family: other-deal-document
+- id: 0001193125-22-192334:d309275dex99d8.htm
+  cik: 1428522
+  filer: Radius Health, Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(8)
+  filed: '2022-07-13'
+  url: https://www.sec.gov/Archives/edgar/data/1428522/000119312522192334/d309275dex99d8.htm
+  sha1: ac3fd5061f841ca22ff399164b1103d47e306032
+  words: 6037
+  title: null
+  family: other-deal-document
+  duplicate_of: 0001193125-22-192334:d309275dex99d7.htm
+- id: 0001140361-22-026878:ny20004756x2_exd3.htm
+  cik: 898770
+  filer: SHARPS COMPLIANCE CORP
+  form: SC TO-T
+  exhibit: EX-99.(D)(3)
+  filed: '2022-07-25'
+  url: https://www.sec.gov/Archives/edgar/data/898770/000114036122026878/ny20004756x2_exd3.htm
+  sha1: 2b39eb502e8dbe17ee42342e44f7b34bc8feede4
+  words: 5762
+  title: 19. EACH PARTY HEREBY IRREVOCABLY WAIVES ANY AND ALL RIGHT TO TRIAL BY JURY IN ANY LEGAL PROCEEDING ARISING
+    OUT OF OR RELATED TO THIS AGREEMENT
+  family: confidentiality-agreement
+- id: 0001140361-22-026878:ny20004756x2_exd6.htm
+  cik: 898770
+  filer: SHARPS COMPLIANCE CORP
+  form: SC TO-T
+  exhibit: EX-99.(D)(6)
+  filed: '2022-07-25'
+  url: https://www.sec.gov/Archives/edgar/data/898770/000114036122026878/ny20004756x2_exd6.htm
+  sha1: 479487c2b1bc85ac8b374ede34e1fdf231bc0bd0
+  words: 4924
+  title: 'Re: Equity Commitment Letter'
+  family: other-deal-document
+- id: 0001140361-22-026878:ny20004756x2_exd7.htm
+  cik: 898770
+  filer: SHARPS COMPLIANCE CORP
+  form: SC TO-T
+  exhibit: EX-99.(D)(7)
+  filed: '2022-07-25'
+  url: https://www.sec.gov/Archives/edgar/data/898770/000114036122026878/ny20004756x2_exd7.htm
+  sha1: d4ce44559e9ce497647525f104f08827e73360bd
+  words: 6921
+  title: AGREEMENT
+  family: other-deal-document
+- id: 0001140361-22-026878:ny20004756x2_exd8.htm
+  cik: 898770
+  filer: SHARPS COMPLIANCE CORP
+  form: SC TO-T
+  exhibit: EX-99.(D)(8)
+  filed: '2022-07-25'
+  url: https://www.sec.gov/Archives/edgar/data/898770/000114036122026878/ny20004756x2_exd8.htm
+  sha1: 219388914a16a2adc8308b346bcd4e1c3a626856
+  words: 1394
+  title: CLEAN TEAM CONFIDENTIALITY AGREEMENT
+  family: clean-team-or-common-interest
+- id: 0001193125-22-200490:d382789dex99d3.htm
+  cik: 920465
+  filer: LA JOLLA PHARMACEUTICAL CO
+  form: SC TO-T
+  exhibit: EX-99.(D)(3)
+  filed: '2022-07-25'
+  url: https://www.sec.gov/Archives/edgar/data/920465/000119312522200490/d382789dex99d3.htm
+  sha1: 527c37b9f2b6e18703b11f6769f7a19aab28b3fb
+  words: 2575
+  title: null
+  family: confidentiality-agreement
+- id: 0001140361-22-027129:ny20004756x3_exd4.htm
+  cik: 898770
+  filer: SHARPS COMPLIANCE CORP
+  form: SC TO-T/A
+  exhibit: EX-99.(D)(4)
+  filed: '2022-07-27'
+  url: https://www.sec.gov/Archives/edgar/data/898770/000114036122027129/ny20004756x3_exd4.htm
+  sha1: 4243714fb70a53a486b79854347c0a3380333da7
+  words: 707
+  title: null
+  family: other-deal-document
+- id: 0001140361-22-027129:ny20004756x3_exd6.htm
+  cik: 898770
+  filer: SHARPS COMPLIANCE CORP
+  form: SC TO-T/A
+  exhibit: EX-99.(D)(6)
+  filed: '2022-07-27'
+  url: https://www.sec.gov/Archives/edgar/data/898770/000114036122027129/ny20004756x3_exd6.htm
+  sha1: 31f032e56f493263a606f4233da24687d7fef97e
+  words: 4946
+  title: 'Re: Equity Commitment Letter'
+  family: other-deal-document
+  duplicate_of: 0001140361-22-026878:ny20004756x2_exd6.htm
+- id: 0001140361-22-027129:ny20004756x3_exd7.htm
+  cik: 898770
+  filer: SHARPS COMPLIANCE CORP
+  form: SC TO-T/A
+  exhibit: EX-99.(D)(7)
+  filed: '2022-07-27'
+  url: https://www.sec.gov/Archives/edgar/data/898770/000114036122027129/ny20004756x3_exd7.htm
+  sha1: 51b44444f233841a07c5a8f7d0bebc9b63c2a1b9
+  words: 6967
+  title: AGREEMENT
+  family: other-deal-document
+  duplicate_of: 0001140361-22-026878:ny20004756x2_exd7.htm
+- id: 0000930413-22-001408:c104276_exd2.htm
+  cik: 1023364
+  filer: AutoWeb, Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(2)
+  filed: '2022-08-03'
+  url: https://www.sec.gov/Archives/edgar/data/1023364/000093041322001408/c104276_exd2.htm
+  sha1: a2029f75cc5596e3c537fe5710e4d33b4868eb00
+  words: 1894
+  title: '[Signature Page to Equity Commitment Letter]'
+  family: other-deal-document
+- id: 0000930413-22-001408:c104276_exd3.htm
+  cik: 1023364
+  filer: AutoWeb, Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(3)
+  filed: '2022-08-03'
+  url: https://www.sec.gov/Archives/edgar/data/1023364/000093041322001408/c104276_exd3.htm
+  sha1: 7e6233298ef5fd4da4691aaab2fa56ec0e745bd0
+  words: 3471
+  title: Mutual Confidentiality and Non-Disclosure Agreement
+  family: confidentiality-agreement
+- id: 0000930413-22-001408:c104276_exd4.htm
+  cik: 1023364
+  filer: AutoWeb, Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(4)
+  filed: '2022-08-03'
+  url: https://www.sec.gov/Archives/edgar/data/1023364/000093041322001408/c104276_exd4.htm
+  sha1: cd8df2a0b1eb79a8738166a99cd27da9c7ca439e
+  words: 5176
+  title: null
+  family: other-deal-document
+- id: 0001140361-22-029489:ny20004756x4_exd10.htm
+  cik: 898770
+  filer: SHARPS COMPLIANCE CORP
+  form: SC TO-T/A
+  exhibit: EX-99.(D)(10)
+  filed: '2022-08-12'
+  url: https://www.sec.gov/Archives/edgar/data/898770/000114036122029489/ny20004756x4_exd10.htm
+  sha1: f34101f0e664801bdafcc204087decc3790c7ca2
+  words: 9378
+  title: Commitment Letter
+  family: other-deal-document
+- id: 0001140361-22-030266:brhc10041040_exd-10.htm
+  cik: 898770
+  filer: SHARPS COMPLIANCE CORP
+  form: SC TO-T/A
+  exhibit: EX-99.(D)(10)
+  filed: '2022-08-18'
+  url: https://www.sec.gov/Archives/edgar/data/898770/000114036122030266/brhc10041040_exd-10.htm
+  sha1: 6e6cf485e370a43d7b8d06cd0b94123b11017ef5
+  words: 9455
+  title: Commitment Letter
+  family: other-deal-document
+  duplicate_of: 0001140361-22-029489:ny20004756x4_exd10.htm
+- id: 0001193125-22-228020:d350188dex99d2.htm
+  cik: 1021270
+  filer: BBQ HOLDINGS, INC.
+  form: SC TO-T
+  exhibit: EX-99.(D)(2)
+  filed: '2022-08-24'
+  url: https://www.sec.gov/Archives/edgar/data/1021270/000119312522228020/d350188dex99d2.htm
+  sha1: af5073991ac7e703ff0a68bbd444b88b17a4a896
+  words: 2551
+  title: Signature Page to Confidentiality Agreement
+  family: confidentiality-agreement
+- id: 0001193125-22-228020:d350188dex99d4.htm
+  cik: 1021270
+  filer: BBQ HOLDINGS, INC.
+  form: SC TO-T
+  exhibit: EX-99.(D)(4)
+  filed: '2022-08-24'
+  url: https://www.sec.gov/Archives/edgar/data/1021270/000119312522228020/d350188dex99d4.htm
+  sha1: 9848cd681c185391fc28e0e65f6d91a21e94643a
+  words: 3457
+  title: null
+  family: other-deal-document
+- id: 0001193125-22-228020:d350188dex99d6.htm
+  cik: 1021270
+  filer: BBQ HOLDINGS, INC.
+  form: SC TO-T
+  exhibit: EX-99.(D)(6)
+  filed: '2022-08-24'
+  url: https://www.sec.gov/Archives/edgar/data/1021270/000119312522228020/d350188dex99d6.htm
+  sha1: 2de6383b23895e0a3cd03cd9a3bc9dea4846d186
+  words: 1589
+  title: Purchase Price
+  family: other-deal-document
+- id: 0001193125-22-228038:d390191dex99e2.htm
+  cik: 1021270
+  filer: BBQ HOLDINGS, INC.
+  form: SC 14D9
+  exhibit: EX-99.(E)(2)
+  filed: '2022-08-24'
+  url: https://www.sec.gov/Archives/edgar/data/1021270/000119312522228038/d390191dex99e2.htm
+  sha1: 5ee19778fc8852ccfdf1f323f37672d9d5e23528
+  words: 3457
+  title: null
+  family: other-deal-document
+  duplicate_of: 0001193125-22-228020:d350188dex99d4.htm
+- id: 0001193125-22-228038:d390191dex99e3.htm
+  cik: 1021270
+  filer: BBQ HOLDINGS, INC.
+  form: SC 14D9
+  exhibit: EX-99.(E)(3)
+  filed: '2022-08-24'
+  url: https://www.sec.gov/Archives/edgar/data/1021270/000119312522228038/d390191dex99e3.htm
+  sha1: 0219506e12939b30421863e28aecdcd5f5089b64
+  words: 2551
+  title: Signature Page to Confidentiality Agreement
+  family: confidentiality-agreement
+  duplicate_of: 0001193125-22-228020:d350188dex99d2.htm
+- id: 0001193125-22-228038:d390191dex99e4.htm
+  cik: 1021270
+  filer: BBQ HOLDINGS, INC.
+  form: SC 14D9
+  exhibit: EX-99.(E)(4)
+  filed: '2022-08-24'
+  url: https://www.sec.gov/Archives/edgar/data/1021270/000119312522228038/d390191dex99e4.htm
+  sha1: 6e3515bf798ead4a6a9c34068eac9ebc9fbf8048
+  words: 1589
+  title: 2. Purchase Price
+  family: other-deal-document
+  duplicate_of: 0001193125-22-228020:d350188dex99d6.htm
+- id: 0001193125-22-245731:d380569dex99d2.htm
+  cik: 1538927
+  filer: Forma Therapeutics Holdings, Inc.
+  form: SC TO-T
+  exhibit: EX-99.D.2
+  filed: '2022-09-15'
+  url: https://www.sec.gov/Archives/edgar/data/1538927/000119312522245731/d380569dex99d2.htm
+  sha1: 0f07594ce2c3aa6a6cabb2a4c3a44e3526397a03
+  words: 4732
+  title: Signature Page to Confidentiality Agreement
+  family: confidentiality-agreement
+- id: 0001193125-22-245731:d380569dex99d3.htm
+  cik: 1538927
+  filer: Forma Therapeutics Holdings, Inc.
+  form: SC TO-T
+  exhibit: EX-99.D.3
+  filed: '2022-09-15'
+  url: https://www.sec.gov/Archives/edgar/data/1538927/000119312522245731/d380569dex99d3.htm
+  sha1: 282bfba219c00ce53652c83bda280b08c083911d
+  words: 1978
+  title: MUTUAL CONFIDENTIALITY AGREEMENT
+  family: confidentiality-agreement
+- id: 0001104659-22-109684:tm2228330d3_ex99-d4.htm
+  cik: 1664106
+  filer: LogicBio Therapeutics, Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(4)
+  filed: '2022-10-18'
+  url: https://www.sec.gov/Archives/edgar/data/1664106/000110465922109684/tm2228330d3_ex99-d4.htm
+  sha1: 896a51877443347e196d5351844a8d1ed044a171
+  words: 5086
+  title: Form BD-Approved Jan 2019
+  family: confidentiality-agreement
+- id: 0001104659-22-111601:tm2228776d3_exd2.htm
+  cik: 1273636
+  filer: APPLIED GENETIC TECHNOLOGIES CORP
+  form: SC TO-T
+  exhibit: EX-99.(D)(2)
+  filed: '2022-10-26'
+  url: https://www.sec.gov/Archives/edgar/data/1273636/000110465922111601/tm2228776d3_exd2.htm
+  sha1: b3d482122a9f1d588d5e98956b86bcc3c73fd423
+  words: 1540
+  title: MUTUAL CONFIDENTIALITY AND NON-DISCLOSURE AGREEMENT
+  family: confidentiality-agreement
+- id: 0001193125-22-273104:d391968dex99d6.htm
+  cik: 1722271
+  filer: Akouos, Inc.
+  form: SC TO-T
+  exhibit: EX-99.D6
+  filed: '2022-10-31'
+  url: https://www.sec.gov/Archives/edgar/data/1722271/000119312522273104/d391968dex99d6.htm
+  sha1: e42f7e9a3b618c95e7f5d60422aaef22dc6cd4d7
+  words: 4985
+  title: Agreement
+  family: confidentiality-agreement
+- id: 0001193125-22-285216:d411777dex99d2.htm
+  cik: 815094
+  filer: ABIOMED INC
+  form: SC TO-T
+  exhibit: EX-99.(D)(2)
+  filed: '2022-11-15'
+  url: https://www.sec.gov/Archives/edgar/data/815094/000119312522285216/d411777dex99d2.htm
+  sha1: 09f3e46b70654787fbff65b1d88b31ff88b54732
+  words: 2816
+  title: '[Signature Page to Confidentiality Agreement]'
+  family: confidentiality-agreement
+- id: 0001193125-22-295820:d342841dex99d4.htm
+  cik: 1720725
+  filer: Oyster Point Pharma, Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(4)
+  filed: '2022-12-01'
+  url: https://www.sec.gov/Archives/edgar/data/1720725/000119312522295820/d342841dex99d4.htm
+  sha1: 58330f08e361c6096ac0e053e6f328c064965d0e
+  words: 2467
+  title: VIII. TERM OF AGREEMENT
+  family: confidentiality-agreement
+- id: 0001193125-22-295820:d342841dex99d5.htm
+  cik: 1720725
+  filer: Oyster Point Pharma, Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(5)
+  filed: '2022-12-01'
+  url: https://www.sec.gov/Archives/edgar/data/1720725/000119312522295820/d342841dex99d5.htm
+  sha1: bfaf45fb3a0352c6b265e200add1fe3262d5ed20
+  words: 1053
+  title: CLEAN TEAM CONFIDENTIALITY AGREEMENT
+  family: clean-team-or-common-interest
+- id: 0001387131-23-000130:ex99-d2.htm
+  cik: 892482
+  filer: Qumu Corp
+  form: SC TO-T
+  exhibit: EX-99.(D)(2)
+  filed: '2023-01-06'
+  url: https://www.sec.gov/Archives/edgar/data/892482/000138713123000130/ex99-d2.htm
+  sha1: 794a8ee8ebdd98ae5964b98a92b717a33cd60552
+  words: 2167
+  title: null
+  family: confidentiality-agreement
+- id: 0001387131-23-000130:ex99-d4.htm
+  cik: 892482
+  filer: Qumu Corp
+  form: SC TO-T
+  exhibit: EX-99.(D)(4)
+  filed: '2023-01-06'
+  url: https://www.sec.gov/Archives/edgar/data/892482/000138713123000130/ex99-d4.htm
+  sha1: 1c166fcff62c49c49c7fd30afcfb7d6759318333
+  words: 2262
+  title: SCHEDULE A
+  family: other-deal-document
+- id: 0001193125-23-004962:d433995dex99d2.htm
+  cik: 1637655
+  filer: Horizon Global Corp
+  form: SC TO-T
+  exhibit: EX-99.(D)(2)
+  filed: '2023-01-10'
+  url: https://www.sec.gov/Archives/edgar/data/1637655/000119312523004962/d433995dex99d2.htm
+  sha1: 9ed17e0d49c8c93bf24cd4d91f9c4f08dd65081f
+  words: 2579
+  title: null
+  family: confidentiality-agreement
+- id: 0001104659-23-005595:tm232683d3_ex99-d4.htm
+  cik: 1868734
+  filer: CinCor Pharma, Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(4)
+  filed: '2023-01-23'
+  url: https://www.sec.gov/Archives/edgar/data/1868734/000110465923005595/tm232683d3_ex99-d4.htm
+  sha1: fbd7a82c3f5cf8d8644b7ca72bc1d730bbefbd58
+  words: 3323
+  title: RECIPROCAL CONFIDENTIALITY AGREEMENT
+  family: confidentiality-agreement
+- id: 0001104659-23-005595:tm232683d3_ex99-d5.htm
+  cik: 1868734
+  filer: CinCor Pharma, Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(5)
+  filed: '2023-01-23'
+  url: https://www.sec.gov/Archives/edgar/data/1868734/000110465923005595/tm232683d3_ex99-d5.htm
+  sha1: eee85854a8c6671fd4e7e737d54195e613a9e961
+  words: 2724
+  title: AMENDMENT NO. 1 TO RECIPROCAL CONFIDENTIALITY AGREEMENT
+  family: amendment-only
+- id: 0001193125-23-012662:d427101dex99d2a.htm
+  cik: 1322505
+  filer: ALBIREO PHARMA, INC.
+  form: SC TO-T
+  exhibit: EX-99.(D)(2)(A)
+  filed: '2023-01-23'
+  url: https://www.sec.gov/Archives/edgar/data/1322505/000119312523012662/d427101dex99d2a.htm
+  sha1: 71c31fb862cb1b5e6d329ba9ec937042b07b2f2a
+  words: 1653
+  title: MUTUAL CONFIDENTIALITY AGREEMENT
+  family: confidentiality-agreement
+- id: 0001193125-23-012662:d427101dex99d2b.htm
+  cik: 1322505
+  filer: ALBIREO PHARMA, INC.
+  form: SC TO-T
+  exhibit: EX-99.(D)(2)(B)
+  filed: '2023-01-23'
+  url: https://www.sec.gov/Archives/edgar/data/1322505/000119312523012662/d427101dex99d2b.htm
+  sha1: 4e140511ba9d91ad4141a91fd5f58cc5a129f0e9
+  words: 1576
+  title: MUTUAL CONFIDENTIALITY AGREEMENT
+  family: confidentiality-agreement
+  same_form_as: 0001193125-23-012662:d427101dex99d2a.htm
+- id: 0001193125-23-012744:d779598dex99e2.htm
+  cik: 1868734
+  filer: CinCor Pharma, Inc.
+  form: SC 14D9
+  exhibit: EX-99.(E)(2)
+  filed: '2023-01-23'
+  url: https://www.sec.gov/Archives/edgar/data/1868734/000119312523012744/d779598dex99e2.htm
+  sha1: 5040ead36c9985f2366f3bf62440a190abd1046f
+  words: 6039
+  title: RECIPROCAL CONFIDENTIALITY AGREEMENT
+  family: confidentiality-agreement
+  same_form_as: 0001104659-23-005595:tm232683d3_ex99-d4.htm
+- id: 0001193125-23-014291:d420917dex99d2.htm
+  cik: 1819881
+  filer: Paya Holdings Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(2)
+  filed: '2023-01-24'
+  url: https://www.sec.gov/Archives/edgar/data/1819881/000119312523014291/d420917dex99d2.htm
+  sha1: 9d806e6d6571db60306c39e40ec595ac7f0c4782
+  words: 4950
+  title: null
+  family: confidentiality-agreement
+- id: 0001193125-23-014291:d420917dex99d3.htm
+  cik: 1819881
+  filer: Paya Holdings Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(3)
+  filed: '2023-01-24'
+  url: https://www.sec.gov/Archives/edgar/data/1819881/000119312523014291/d420917dex99d3.htm
+  sha1: b0f55da49b83d25e5ba5c331232d5361592bf5b0
+  words: 310
+  title: Letter Agreement
+  family: other-deal-document
+- id: 0001193125-23-022120:d419157dex99d2.htm
+  cik: 1367920
+  filer: CONCERT PHARMACEUTICALS, INC.
+  form: SC TO-T
+  exhibit: EX-99.(D)(2)
+  filed: '2023-02-02'
+  url: https://www.sec.gov/Archives/edgar/data/1367920/000119312523022120/d419157dex99d2.htm
+  sha1: 932f26c850e29f4e3ba2d2bb06bfd7a5bfb11c57
+  words: 15599
+  title: FORM OF CONTINGENT VALUE RIGHTS AGREEMENT
+  family: other-deal-document
+- id: 0001193125-23-022120:d419157dex99d4.htm
+  cik: 1367920
+  filer: CONCERT PHARMACEUTICALS, INC.
+  form: SC TO-T
+  exhibit: EX-99.(D)(4)
+  filed: '2023-02-02'
+  url: https://www.sec.gov/Archives/edgar/data/1367920/000119312523022120/d419157dex99d4.htm
+  sha1: 3291222e1f8632b3c7dd488d87565e0c037f4e69
+  words: 3607
+  title: '[Signature Page to Confidentiality Letter Agreement]'
+  family: confidentiality-agreement
+- id: 0001193125-23-022120:d419157dex99d5.htm
+  cik: 1367920
+  filer: CONCERT PHARMACEUTICALS, INC.
+  form: SC TO-T
+  exhibit: EX-99.(D)(5)
+  filed: '2023-02-02'
+  url: https://www.sec.gov/Archives/edgar/data/1367920/000119312523022120/d419157dex99d5.htm
+  sha1: ddff06726d28227cafb02ed1b686f7cb27f768cb
+  words: 885
+  title: null
+  family: other-deal-document
+- id: 0001140361-23-006920:ny20007172x2_exd2.htm
+  cik: 1092662
+  filer: CHEMBIO DIAGNOSTICS, INC.
+  form: SC TO-T
+  exhibit: EX-99.(D)2
+  filed: '2023-02-14'
+  url: https://www.sec.gov/Archives/edgar/data/1092662/000114036123006920/ny20007172x2_exd2.htm
+  sha1: 4dbeb374be8c42cf00e0f371253c2b9a90e157ab
+  words: 4372
+  title: null
+  family: confidentiality-agreement
+- id: 0001193125-23-078521:d438072dex99d2.htm
+  cik: 1695357
+  filer: Provention Bio, Inc.
+  form: SC TO-T
+  exhibit: EX-99.D2
+  filed: '2023-03-24'
+  url: https://www.sec.gov/Archives/edgar/data/1695357/000119312523078521/d438072dex99d2.htm
+  sha1: a4a1e1ddeb62b31d80e189efc77b7ed4965cabee
+  words: 1930
+  title: For the purposes of this Agreement
+  family: confidentiality-agreement
+- id: 0001193125-23-078521:d438072dex99d3.htm
+  cik: 1695357
+  filer: Provention Bio, Inc.
+  form: SC TO-T
+  exhibit: EX-99.D3
+  filed: '2023-03-24'
+  url: https://www.sec.gov/Archives/edgar/data/1695357/000119312523078521/d438072dex99d3.htm
+  sha1: ab9644dff54956a68927d189ca3602abe6e1f7d6
+  words: 484
+  title: FIRST AMENDMENT TO CONFIDENTIALITY AGREEMENT
+  family: amendment-only
+- id: 0001193125-23-078521:d438072dex99d4.htm
+  cik: 1695357
+  filer: Provention Bio, Inc.
+  form: SC TO-T
+  exhibit: EX-99.D4
+  filed: '2023-03-24'
+  url: https://www.sec.gov/Archives/edgar/data/1695357/000119312523078521/d438072dex99d4.htm
+  sha1: 8f49e43b70c8094de63b568631710f5479259111
+  words: 5190
+  title: Accordingly, the parties to this letter agreement agree that
+  family: other-deal-document
+- id: 0001193125-23-078521:d438072dex99d7.htm
+  cik: 1695357
+  filer: Provention Bio, Inc.
+  form: SC TO-T
+  exhibit: EX-99.D7
+  filed: '2023-03-24'
+  url: https://www.sec.gov/Archives/edgar/data/1695357/000119312523078521/d438072dex99d7.htm
+  sha1: 56a637e4bb01bdbff22133edadc5acddd3ccc4e4
+  words: 1499
+  title: Exclusivity Agreement
+  family: other-deal-document
+- id: 0001193125-23-092438:d491253dex99d2.htm
+  cik: 1640455
+  filer: Jounce Therapeutics, Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(2)
+  filed: '2023-04-05'
+  url: https://www.sec.gov/Archives/edgar/data/1640455/000119312523092438/d491253dex99d2.htm
+  sha1: c9c267163d5e760c85afd927b3d01b5e086ab66a
+  words: 2416
+  title: MUTUAL CONFIDENTIALITY AGREEMENT
+  family: confidentiality-agreement
+- id: 0001193125-23-092438:d491253dex99d4.htm
+  cik: 1640455
+  filer: Jounce Therapeutics, Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(4)
+  filed: '2023-04-05'
+  url: https://www.sec.gov/Archives/edgar/data/1640455/000119312523092438/d491253dex99d4.htm
+  sha1: e154f1795a19e3d0524a64c982ac43b52d161acb
+  words: 3789
+  title: Equity Commitment and Guarantee Letter
+  family: other-deal-document
+- id: 0001193125-23-134914:d266358dex99d5.htm
+  cik: 1640455
+  filer: Jounce Therapeutics, Inc.
+  form: SC TO-T/A
+  exhibit: EX-99.(D)(5)
+  filed: '2023-05-04'
+  url: https://www.sec.gov/Archives/edgar/data/1640455/000119312523134914/d266358dex99d5.htm
+  sha1: 0080df4e5ae2be6bb90b47336f0cdd0bace659f9
+  words: 14260
+  title: CONTINGENT VALUE RIGHTS AGREEMENT
+  family: other-deal-document
+- id: 0001193125-23-146109:d480797dex99d2.htm
+  cik: 1324272
+  filer: Ruths Hospitality Group, Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(2)
+  filed: '2023-05-16'
+  url: https://www.sec.gov/Archives/edgar/data/1324272/000119312523146109/d480797dex99d2.htm
+  sha1: 8b25a8eb35da9fa3061bdef937b0dc57cf54842d
+  words: 4254
+  title: '[Signature Page to Confidentiality Agreement]'
+  family: confidentiality-agreement
+- id: 0001193125-23-146169:d491515dex99e3.htm
+  cik: 1324272
+  filer: Ruths Hospitality Group, Inc.
+  form: SC 14D9
+  exhibit: EX-99.(E)(3)
+  filed: '2023-05-16'
+  url: https://www.sec.gov/Archives/edgar/data/1324272/000119312523146169/d491515dex99e3.htm
+  sha1: 4d5446e105664d992d75bb00d2a04f0e5c1caeba
+  words: 4261
+  title: '[Signature Page to Confidentiality Agreement]'
+  family: confidentiality-agreement
+  duplicate_of: 0001193125-23-146109:d480797dex99d2.htm
+- id: 0001193125-23-154780:d507112dex99d2.htm
+  cik: 1830197
+  filer: Home Point Capital Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(2)
+  filed: '2023-05-26'
+  url: https://www.sec.gov/Archives/edgar/data/1830197/000119312523154780/d507112dex99d2.htm
+  sha1: c8cb5dd58d5be01a84bf96e4b7bee701096868e0
+  words: 4918
+  title: null
+  family: confidentiality-agreement
+- id: 0001104659-23-066312:tm2316414d3_ex99-d2.htm
+  cik: 1836379
+  filer: VectivBio Holding AG
+  form: SC TO-T
+  exhibit: EX-99.(D)(2)
+  filed: '2023-05-31'
+  url: https://www.sec.gov/Archives/edgar/data/1836379/000110465923066312/tm2316414d3_ex99-d2.htm
+  sha1: 3c6e1a9ddd537bc5c5436e3f1417109c111ad98c
+  words: 3099
+  title: VECTIVBIO HOLDING AG NON-DISCLOSURE AGREEMENT
+  family: confidentiality-agreement
+- id: 0001104659-23-066312:tm2316414d3_ex99-d4.htm
+  cik: 1836379
+  filer: VectivBio Holding AG
+  form: SC TO-T
+  exhibit: EX-99.(D)(4)
+  filed: '2023-05-31'
+  url: https://www.sec.gov/Archives/edgar/data/1836379/000110465923066312/tm2316414d3_ex99-d4.htm
+  sha1: bad746f5868aa856352320f5f97b4d96c3127732
+  words: 888
+  title: 'Re: Exclusivity Agreement'
+  family: other-deal-document
+- id: 0001193125-23-157211:d490576dex99e11.htm
+  cik: 1836379
+  filer: VectivBio Holding AG
+  form: SC 14D9
+  exhibit: EX-99.(E)(11)
+  filed: '2023-05-31'
+  url: https://www.sec.gov/Archives/edgar/data/1836379/000119312523157211/d490576dex99e11.htm
+  sha1: a808ebc21df884cbbe2c5e283b4a5f946039e2d2
+  words: 887
+  title: Exclusivity Agreement
+  family: other-deal-document
+  duplicate_of: 0001104659-23-066312:tm2316414d3_ex99-d4.htm
+- id: 0001193125-23-157211:d490576dex99e2.htm
+  cik: 1836379
+  filer: VectivBio Holding AG
+  form: SC 14D9
+  exhibit: EX-99.(E)(2)
+  filed: '2023-05-31'
+  url: https://www.sec.gov/Archives/edgar/data/1836379/000119312523157211/d490576dex99e2.htm
+  sha1: da4b730428edb010f0dd4cc72966d77bed8236c4
+  words: 3099
+  title: VECTIVBIO HOLDING AG NON-DISCLOSURE AGREEMENT
+  family: confidentiality-agreement
+  duplicate_of: 0001104659-23-066312:tm2316414d3_ex99-d2.htm
+- id: 0001193125-23-180387:d459740dex99d4.htm
+  cik: 1645569
+  filer: DICE Therapeutics, Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(4)
+  filed: '2023-06-30'
+  url: https://www.sec.gov/Archives/edgar/data/1645569/000119312523180387/d459740dex99d4.htm
+  sha1: 7f8a623d120d176481bc016740cbc93ad280b092
+  words: 2669
+  title: 'Contract No.: ICMConfidentialityAgreement_6334'
+  family: confidentiality-agreement
+- id: 0001193125-23-180387:d459740dex99d5.htm
+  cik: 1645569
+  filer: DICE Therapeutics, Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(5)
+  filed: '2023-06-30'
+  url: https://www.sec.gov/Archives/edgar/data/1645569/000119312523180387/d459740dex99d5.htm
+  sha1: 41a6dc5393c8df520fc2332ed7e4109c0ba041b0
+  words: 216
+  title: FIRST AMENDMENT TO CONFIDENTIALITY AGREEMENT
+  family: amendment-only
+- id: 0001193125-23-186293:d497638dex99d6.htm
+  cik: 1821323
+  filer: Sigilon Therapeutics, Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(6)
+  filed: '2023-07-13'
+  url: https://www.sec.gov/Archives/edgar/data/1821323/000119312523186293/d497638dex99d6.htm
+  sha1: 24e5c90ac0c51df92d7c788426d05581b6e524f8
+  words: 1657
+  title: MUTUAL CONFIDENTIALITY AGREEMENT
+  family: confidentiality-agreement
+- id: 0001140361-23-036805:ny20009838x1_exd2.htm
+  cik: 1822711
+  filer: PARDES BIOSCIENCES, INC.
+  form: SC TO-T
+  exhibit: EX-99.(D)(2)
+  filed: '2023-07-28'
+  url: https://www.sec.gov/Archives/edgar/data/1822711/000114036123036805/ny20009838x1_exd2.htm
+  sha1: 06c7a73affdcef919deb9aa5872077c7f758f8cc
+  words: 4716
+  title: null
+  family: confidentiality-agreement
+- id: 0001193125-23-218490:d531308dex99d2.htm
+  cik: 23111
+  filer: COMPUTER TASK GROUP INC
+  form: SC TO-T
+  exhibit: EX-99.(D)(2)
+  filed: '2023-08-23'
+  url: https://www.sec.gov/Archives/edgar/data/23111/000119312523218490/d531308dex99d2.htm
+  sha1: 5bb93d37b4baf6acdce53257d6f2f658bf3c40d7
+  words: 3440
+  title: null
+  family: confidentiality-agreement
+- id: 0001104659-23-095116:tm2324731d2_ex99-d7.htm
+  cik: 1656536
+  filer: Decibel Therapeutics, Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(7)
+  filed: '2023-08-25'
+  url: https://www.sec.gov/Archives/edgar/data/1656536/000110465923095116/tm2324731d2_ex99-d7.htm
+  sha1: d22eb9255add8b5f17f40bd60f609e681e9cab67
+  words: 4045
+  title: '[Signature Page to Confidentiality Letter Agreement]'
+  family: confidentiality-agreement
+  duplicate_of: 0001104659-22-054147:tm2213969d2_ex99-d2.htm
+- id: 0001104659-23-095116:tm2324731d2_ex99-d8.htm
+  cik: 1656536
+  filer: Decibel Therapeutics, Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(8)
+  filed: '2023-08-25'
+  url: https://www.sec.gov/Archives/edgar/data/1656536/000110465923095116/tm2324731d2_ex99-d8.htm
+  sha1: cf9ba57c4a47471bdc985a57c308da46305d92eb
+  words: 830
+  title: '[Signature Page to Exclusivity Agreement]'
+  family: other-deal-document
+  same_form_as: 0001104659-22-054147:tm2213969d2_ex99-d4.htm
+- id: 0001140361-23-041914:brhc20058262_ex99d11.htm
+  cik: 1822711
+  filer: PARDES BIOSCIENCES, INC.
+  form: SC TO-T/A
+  exhibit: EX-99.(D)(11)
+  filed: '2023-08-31'
+  url: https://www.sec.gov/Archives/edgar/data/1822711/000114036123041914/brhc20058262_ex99d11.htm
+  sha1: ec1cca469be3440f4714c0e654f06aeb62b33697
+  words: 14289
+  title: CONTINGENT VALUE RIGHTS AGREEMENT
+  family: other-deal-document
+- id: 0001193125-23-226363:d357774dex99d3.htm
+  cik: 1689657
+  filer: PhenomeX Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(3)
+  filed: '2023-08-31'
+  url: https://www.sec.gov/Archives/edgar/data/1689657/000119312523226363/d357774dex99d3.htm
+  sha1: 549db13efccdd506f895fb66dfbd0cc7b2f95988
+  words: 5415
+  title: null
+  family: confidentiality-agreement
+- id: 0001193125-23-231944:d543505dex99d10.htm
+  cik: 1383395
+  filer: SEQUANS COMMUNICATIONS  (SQNS)
+  form: SC TO-T
+  exhibit: EX-99.(D)(10)
+  filed: '2023-09-11'
+  url: https://www.sec.gov/Archives/edgar/data/1383395/000119312523231944/d543505dex99d10.htm
+  sha1: 40e1f6a3133df1c41744f24c26164665631463ee
+  words: 2305
+  title: MUTUAL NONDISCLOSURE AGREEMENT
+  family: confidentiality-agreement
+- id: 0001193125-23-231944:d543505dex99d6.htm
+  cik: 1383395
+  filer: SEQUANS COMMUNICATIONS  (SQNS)
+  form: SC TO-T
+  exhibit: EX-99.(D)(6)
+  filed: '2023-09-11'
+  url: https://www.sec.gov/Archives/edgar/data/1383395/000119312523231944/d543505dex99d6.htm
+  sha1: 1e67ff2f09c10a75e6b70ef5b608d5fef1d7dc5c
+  words: 3954
+  title: RIGHT OF FIRST NOTIFICATION AGREEMENT
+  family: other-deal-document
+- id: 0001193125-23-235026:d504119dex99d2.htm
+  cik: 1844280
+  filer: Thorne Healthtech, Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(2)
+  filed: '2023-09-14'
+  url: https://www.sec.gov/Archives/edgar/data/1844280/000119312523235026/d504119dex99d2.htm
+  sha1: 85fbd9f7486d4315b049bcca415b31e17ab00481
+  words: 7207
+  title: For purposes of this letter agreement, the following terms have the following respective meanings
+  family: confidentiality-agreement
+- id: 0001193125-23-235026:d504119dex99d4.htm
+  cik: 1844280
+  filer: Thorne Healthtech, Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(4)
+  filed: '2023-09-14'
+  url: https://www.sec.gov/Archives/edgar/data/1844280/000119312523235026/d504119dex99d4.htm
+  sha1: 0ed4c81b0322a8f00146ab005f917cd8808f66ca
+  words: 5284
+  title: null
+  family: other-deal-document
+- id: 0001193125-23-235026:d504119dex99d5.htm
+  cik: 1844280
+  filer: Thorne Healthtech, Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(5)
+  filed: '2023-09-14'
+  url: https://www.sec.gov/Archives/edgar/data/1844280/000119312523235026/d504119dex99d5.htm
+  sha1: 80dfa5f047861499aa48535b0ed0f042e8787b51
+  words: 7509
+  title: null
+  family: other-deal-document
+- id: 0001140361-23-044684:ny20010619x4_exd3.htm
+  cik: 1095315
+  filer: PFSWEB INC
+  form: SC TO-T
+  exhibit: EX-99.D3
+  filed: '2023-09-21'
+  url: https://www.sec.gov/Archives/edgar/data/1095315/000114036123044684/ny20010619x4_exd3.htm
+  sha1: cd1a553ff86113b306fe29c4122c53235a27b89b
+  words: 272
+  title: Amendment No. 1 to Non-Disclosure Agreement
+  family: amendment-only
+- id: 0001104659-23-108563:tm2327628d2_ex99-d2.htm
+  cik: 1270073
+  filer: INTERCEPT PHARMACEUTICALS, INC.
+  form: SC TO-T
+  exhibit: EX-99.(D)(2)
+  filed: '2023-10-11'
+  url: https://www.sec.gov/Archives/edgar/data/1270073/000110465923108563/tm2327628d2_ex99-d2.htm
+  sha1: 235b0628da1f8ca21dbfb3676d3425e2bd17914b
+  words: 4454
+  title: null
+  family: confidentiality-agreement
+- id: 0001104659-23-109094:tm2328273d2_ex99-d3.htm
+  cik: 1701114
+  filer: Blue Apron Holdings, Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(3)
+  filed: '2023-10-13'
+  url: https://www.sec.gov/Archives/edgar/data/1701114/000110465923109094/tm2328273d2_ex99-d3.htm
+  sha1: 3a5c896c0e8743aa2a6629e63893486f9d0a5192
+  words: 4547
+  title: null
+  family: confidentiality-agreement
+  same_form_as: 0001193125-22-067021:d282197dex99d4.htm
+- id: 0001104659-23-109094:tm2328273d2_ex99-d5.htm
+  cik: 1701114
+  filer: Blue Apron Holdings, Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(5)
+  filed: '2023-10-13'
+  url: https://www.sec.gov/Archives/edgar/data/1701114/000110465923109094/tm2328273d2_ex99-d5.htm
+  sha1: 01a6e4f34236faf8b843cb854da7bf4e55c6ad76
+  words: 1084
+  title: 'Subject: Exclusivity Agreement'
+  family: other-deal-document
+- id: 0001193125-23-255631:d564373dex99d5.htm
+  cik: 1811764
+  filer: POINT Biopharma Global Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(5)
+  filed: '2023-10-13'
+  url: https://www.sec.gov/Archives/edgar/data/1811764/000119312523255631/d564373dex99d5.htm
+  sha1: cb05ff366f5e1fa286729346ea922759dd820730
+  words: 1545
+  title: Signature Page to Confidentiality Agreement
+  family: confidentiality-agreement
+  same_form_as: 0001193125-23-186293:d497638dex99d6.htm
+- id: 0001140361-23-049252:ny20012223x2_exd2.htm
+  cik: 1054721
+  filer: BSQUARE CORP /WA
+  form: SC TO-T
+  exhibit: EX-99.(D)(2)
+  filed: '2023-10-24'
+  url: https://www.sec.gov/Archives/edgar/data/1054721/000114036123049252/ny20012223x2_exd2.htm
+  sha1: b0a7657560ca288ded2a35a5f85bf6c8d72475e8
+  words: 3363
+  title: 1. Definitions. For purposes of this Agreement, the following terms have the following meanings
+  family: confidentiality-agreement
+- id: 0001104659-23-112852:tm2328635d3_ex99-e15.htm
+  cik: 1835539
+  filer: Olink Holding AB (publ)
+  form: SC 14D9
+  exhibit: EX-99.(E)(15)
+  filed: '2023-10-31'
+  url: https://www.sec.gov/Archives/edgar/data/1835539/000110465923112852/tm2328635d3_ex99-e15.htm
+  sha1: 3f1da2027392c83bd846c9aa15608db2d58f75f0
+  words: 5357
+  title: INDEFINITE-TERM EMPLOYMENT CONTRACT
+  family: other-deal-document
+- id: 0001140361-23-050396:ny20013322x1_exd1.htm
+  cik: 1835539
+  filer: Olink Holding AB (publ)
+  form: SC TO-T
+  exhibit: EX-99.(D)(1)
+  filed: '2023-10-31'
+  url: https://www.sec.gov/Archives/edgar/data/1835539/000114036123050396/ny20013322x1_exd1.htm
+  sha1: e31ea79ef83b4463629e5d973c61adfaa9c9e91b
+  words: 42901
+  title: PURCHASE AGREEMENT
+  family: other-deal-document
+- id: 0001140361-23-050396:ny20013322x1_exd4.htm
+  cik: 1835539
+  filer: Olink Holding AB (publ)
+  form: SC TO-T
+  exhibit: EX-99.(D)(4)
+  filed: '2023-10-31'
+  url: https://www.sec.gov/Archives/edgar/data/1835539/000114036123050396/ny20013322x1_exd4.htm
+  sha1: 60721b3e9e65e1e1a40fcc86a7eb35ff4b08aace
+  words: 4333
+  title: '[Confidentiality Agreement]'
+  family: confidentiality-agreement
+  same_form_as: 0001193125-22-086876:d309526dex99d3.htm
+- id: 0001140361-23-050396:ny20013322x1_exd5.htm
+  cik: 1835539
+  filer: Olink Holding AB (publ)
+  form: SC TO-T
+  exhibit: EX-99.(D)(5)
+  filed: '2023-10-31'
+  url: https://www.sec.gov/Archives/edgar/data/1835539/000114036123050396/ny20013322x1_exd5.htm
+  sha1: ba3263393edfeb1ed668ea4d9bf94ff3c80d7890
+  words: 895
+  title: null
+  family: other-deal-document
+- id: 0001104659-23-129493:tm2332933d2_ex99-d4.htm
+  cik: 1786255
+  filer: Icosavax, Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(4)
+  filed: '2023-12-27'
+  url: https://www.sec.gov/Archives/edgar/data/1786255/000110465923129493/tm2332933d2_ex99-d4.htm
+  sha1: 12d996e8973d543d19a53814859b38c16ca40231
+  words: 2295
+  title: MUTUAL NON-DISCLOSURE AGREEMENT
+  family: confidentiality-agreement
+- id: 0001104659-23-129493:tm2332933d2_ex99-d5.htm
+  cik: 1786255
+  filer: Icosavax, Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(5)
+  filed: '2023-12-27'
+  url: https://www.sec.gov/Archives/edgar/data/1786255/000110465923129493/tm2332933d2_ex99-d5.htm
+  sha1: 5020dfe1c6fe90edd5fb6be7797c9249567c5b63
+  words: 2243
+  title: MUTUAL NON-DISCLOSURE AGREEMENT
+  family: confidentiality-agreement
+  same_form_as: 0001104659-23-129493:tm2332933d2_ex99-d4.htm
+- id: 0001104659-23-129493:tm2332933d2_ex99-d6.htm
+  cik: 1786255
+  filer: Icosavax, Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(6)
+  filed: '2023-12-27'
+  url: https://www.sec.gov/Archives/edgar/data/1786255/000110465923129493/tm2332933d2_ex99-d6.htm
+  sha1: b33df3f547f03c701a8514ac71b847248bcfd9cd
+  words: 1180
+  title: FIRST AMENDMENT to MUTUAL NON-DISCLOSURE AGREEMENT
+  family: amendment-only
+- id: 0001104659-23-129493:tm2332933d2_ex99-d7.htm
+  cik: 1786255
+  filer: Icosavax, Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(7)
+  filed: '2023-12-27'
+  url: https://www.sec.gov/Archives/edgar/data/1786255/000110465923129493/tm2332933d2_ex99-d7.htm
+  sha1: b9893244cc6e93d627b0bc26a622832ec7ac4359
+  words: 1078
+  title: Second AMENDMENT to MUTUAL NON-DISCLOSURE AGREEMENT
+  family: amendment-only
+- id: 0001104659-23-129501:tm2332933d8_ex99-e4.htm
+  cik: 1786255
+  filer: Icosavax, Inc.
+  form: SC 14D9
+  exhibit: EX-99.(E)(4)
+  filed: '2023-12-27'
+  url: https://www.sec.gov/Archives/edgar/data/1786255/000110465923129501/tm2332933d8_ex99-e4.htm
+  sha1: e7cf22ff1d7d6f1dbd38519e76e32bfa7a3d2cb3
+  words: 2292
+  title: MUTUAL NON-DISCLOSURE AGREEMENT
+  family: confidentiality-agreement
+  duplicate_of: 0001104659-23-129493:tm2332933d2_ex99-d4.htm
+- id: 0001999371-23-001230:ex99-d2.htm
+  cik: 1724979
+  filer: Rain Oncology Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(2)
+  filed: '2023-12-27'
+  url: https://www.sec.gov/Archives/edgar/data/1724979/000199937123001230/ex99-d2.htm
+  sha1: e5a0c5349428005b32c50b6e67fdcb657bab0fbe
+  words: 1532
+  title: MUTUAL NON-DISCLOSURE AGREEMENT
+  family: confidentiality-agreement
+- id: 0001999371-23-001230:ex99-d5.htm
+  cik: 1724979
+  filer: Rain Oncology Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(5)
+  filed: '2023-12-27'
+  url: https://www.sec.gov/Archives/edgar/data/1724979/000199937123001230/ex99-d5.htm
+  sha1: 3e980343cb033cb24cab0478de2305c9ad8b334c
+  words: 1221
+  title: null
+  family: other-deal-document
+- id: 0001140361-24-001546:ny20018184x1_exd2.htm
+  cik: 1745020
+  filer: Theseus Pharmaceuticals, Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(2)
+  filed: '2024-01-09'
+  url: https://www.sec.gov/Archives/edgar/data/1745020/000114036124001546/ny20018184x1_exd2.htm
+  sha1: 9cb91a7abbe6b77eb826ed88f8ca79743664a310
+  words: 3517
+  title: null
+  family: confidentiality-agreement
+- id: 0001140361-24-001546:ny20018184x1_exd4.htm
+  cik: 1745020
+  filer: Theseus Pharmaceuticals, Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(4)
+  filed: '2024-01-09'
+  url: https://www.sec.gov/Archives/edgar/data/1745020/000114036124001546/ny20018184x1_exd4.htm
+  sha1: d431fc6d058661e4ca54697ccb8b1111783e79c8
+  words: 4485
+  title: Notices to the Guarantor, Parent or Merger Sub
+  family: other-deal-document
+- id: 0001999371-24-000445:ex99-d6.htm
+  cik: 1724979
+  filer: Rain Oncology Inc.
+  form: SC TO-T/A
+  exhibit: EX-99.(D)(6)
+  filed: '2024-01-16'
+  url: https://www.sec.gov/Archives/edgar/data/1724979/000199937124000445/ex99-d6.htm
+  sha1: 17f0da92cc3bd9de96c973ee62bd7f7fbaa5e868
+  words: 3426
+  title: Commitment Letter
+  family: other-deal-document
+  same_form_as: 0001193125-23-092438:d491253dex99d4.htm
+- id: 0001140361-24-003759:ny20019237x1_ex-d3.htm
+  cik: 1825367
+  filer: RayzeBio, Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(3)
+  filed: '2024-01-25'
+  url: https://www.sec.gov/Archives/edgar/data/1825367/000114036124003759/ny20019237x1_ex-d3.htm
+  sha1: a951ea84d65445f83f7c4c6346ae8ad5042d275d
+  words: 5034
+  title: 14. Confidential Information. For purposes of this Agreement, the Provider’s “Confidential Information”
+    means
+  family: confidentiality-agreement
+  same_form_as: 0001193125-22-121682:d355864dex99d2.htm
+- id: 0001140361-24-003763:ny20017656x1_exe8.htm
+  cik: 1825367
+  filer: RayzeBio, Inc.
+  form: SC 14D9
+  exhibit: EX-99.E8
+  filed: '2024-01-25'
+  url: https://www.sec.gov/Archives/edgar/data/1825367/000114036124003763/ny20017656x1_exe8.htm
+  sha1: e703184da552f8097eebb5833d711b831ec6bd49
+  words: 7187
+  title: Section 5. TIME OF PAYMENT AND FORM OF BENEFITS
+  family: other-deal-document
+- id: 0001104659-24-013752:tm244930d2_ex99-d2.htm
+  cik: 1819113
+  filer: Science 37 Holdings, Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(2)
+  filed: '2024-02-12'
+  url: https://www.sec.gov/Archives/edgar/data/1819113/000110465924013752/tm244930d2_ex99-d2.htm
+  sha1: bc85473bb47dd11bebd74bd702d614c0e2abe91b
+  words: 6279
+  title: 'Re: Confidentiality Agreement'
+  family: confidentiality-agreement
+- id: 0001104659-24-013752:tm244930d2_ex99-d3.htm
+  cik: 1819113
+  filer: Science 37 Holdings, Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(3)
+  filed: '2024-02-12'
+  url: https://www.sec.gov/Archives/edgar/data/1819113/000110465924013752/tm244930d2_ex99-d3.htm
+  sha1: 4bb01ff0965dc67578f71f268b5f613dbf3b7e79
+  words: 3179
+  title: 'Re: Amendment to Letter Agreement regarding Proposed Transaction'
+  family: amendment-only
+- id: 0001104659-24-013832:tm245544d4_ex99-e2.htm
+  cik: 1819113
+  filer: Science 37 Holdings, Inc.
+  form: SC 14D9
+  exhibit: EX-99.(E)(2)
+  filed: '2024-02-12'
+  url: https://www.sec.gov/Archives/edgar/data/1819113/000110465924013832/tm245544d4_ex99-e2.htm
+  sha1: 87dbd5cba0d04af58c13b47032a8b2405be8ef48
+  words: 6279
+  title: 'Re: Confidentiality Agreement'
+  family: confidentiality-agreement
+  duplicate_of: 0001104659-24-013752:tm244930d2_ex99-d2.htm
+- id: 0001104659-24-013832:tm245544d4_ex99-e21.htm
+  cik: 1819113
+  filer: Science 37 Holdings, Inc.
+  form: SC 14D9
+  exhibit: EX-99.(E)(21)
+  filed: '2024-02-12'
+  url: https://www.sec.gov/Archives/edgar/data/1819113/000110465924013832/tm245544d4_ex99-e21.htm
+  sha1: 1e0d07e850ec99ce535089b94e2435e24d0f46c1
+  words: 9518
+  title: Second Amended and Restated Executive Severance Policy
+  family: other-deal-document
+- id: 0001104659-24-013832:tm245544d4_ex99-e3.htm
+  cik: 1819113
+  filer: Science 37 Holdings, Inc.
+  form: SC 14D9
+  exhibit: EX-99.(E)(3)
+  filed: '2024-02-12'
+  url: https://www.sec.gov/Archives/edgar/data/1819113/000110465924013832/tm245544d4_ex99-e3.htm
+  sha1: e096e6bd7e2d2767dc68d47645e308eed29e13da
+  words: 3199
+  title: 'Re: Amendment to Letter Agreement regarding Proposed Transaction'
+  family: amendment-only
+  duplicate_of: 0001104659-24-013752:tm244930d2_ex99-d3.htm
+- id: 0001193125-24-043474:d790400dex99e2.htm
+  cik: 1042074
+  filer: CymaBay Therapeutics, Inc.
+  form: SC 14D9
+  exhibit: EX-99.(E)(2)
+  filed: '2024-02-23'
+  url: https://www.sec.gov/Archives/edgar/data/1042074/000119312524043474/d790400dex99e2.htm
+  sha1: 85351d53b001b8a0d9e10ab6094883380dd9b956
+  words: 1799
+  title: MUTUAL NON-DISCLOSURE AGREEMENT
+  family: confidentiality-agreement
+- id: 0001193125-24-058012:d649624dex99d2.htm
+  cik: 1797768
+  filer: Kinnate Biopharma Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(2)
+  filed: '2024-03-04'
+  url: https://www.sec.gov/Archives/edgar/data/1797768/000119312524058012/d649624dex99d2.htm
+  sha1: 8ec152e1507ae392097be0dd23b5563d2965d619
+  words: 3172
+  title: MUTUAL CONFIDENTIAL DISCLOSURE AGREEMENT
+  family: confidentiality-agreement
+- id: 0001140361-24-012376:ny20023132x1_ex-d2.htm
+  cik: 1426332
+  filer: NGM BIOPHARMACEUTICALS INC
+  form: SC TO-T
+  exhibit: EX-99.(D)(2)
+  filed: '2024-03-08'
+  url: https://www.sec.gov/Archives/edgar/data/1426332/000114036124012376/ny20023132x1_ex-d2.htm
+  sha1: 2d44edd1bdf8dfa6a49633cdfa4dc7e1c6053809
+  words: 1708
+  title: NON-DISCLOSURE AGREEMENT
+  family: confidentiality-agreement
+- id: 0001193125-24-064782:d747131dex99d3.htm
+  cik: 1588972
+  filer: Societal CDMO, Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(3)
+  filed: '2024-03-11'
+  url: https://www.sec.gov/Archives/edgar/data/1588972/000119312524064782/d747131dex99d3.htm
+  sha1: c3019eba3765892fb198a93d7f7c3dc192bbd1c4
+  words: 6277
+  title: MUTUAL NON-DISCLOSURE AND CONFIDENTIALITY AGREEMENT
+  family: confidentiality-agreement
+- id: 0001193125-24-064782:d747131dex99d4.htm
+  cik: 1588972
+  filer: Societal CDMO, Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(4)
+  filed: '2024-03-11'
+  url: https://www.sec.gov/Archives/edgar/data/1588972/000119312524064782/d747131dex99d4.htm
+  sha1: 598bc3d80154afe4c2a7ba8963f19a886cf4bef9
+  words: 1562
+  title: null
+  family: other-deal-document
+- id: 0001193125-24-104867:d816533dex99d4.htm
+  cik: 1626199
+  filer: ALPINE IMMUNE SCIENCES, INC.
+  form: SC TO-T
+  exhibit: EX-99.(D)(4)
+  filed: '2024-04-22'
+  url: https://www.sec.gov/Archives/edgar/data/1626199/000119312524104867/d816533dex99d4.htm
+  sha1: dc170a37220c5c033757627626210d58dafe0334
+  words: 2835
+  title: MUTUAL CONFIDENTIALITY AGREEMENT
+  family: confidentiality-agreement
+  same_form_as: 0001104659-23-005595:tm232683d3_ex99-d4.htm
+- id: 0001193125-24-104867:d816533dex99d5.htm
+  cik: 1626199
+  filer: ALPINE IMMUNE SCIENCES, INC.
+  form: SC TO-T
+  exhibit: EX-99.(D)(5)
+  filed: '2024-04-22'
+  url: https://www.sec.gov/Archives/edgar/data/1626199/000119312524104867/d816533dex99d5.htm
+  sha1: f291e6e32d3ee951c6f64633dedd2b1531775b24
+  words: 4937
+  title: MUTUAL CONFIDENTIALITY AGREEMENT
+  family: confidentiality-agreement
+- id: 0001193125-24-136661:d825007dex99d4.htm
+  cik: 1654151
+  filer: Deciphera Pharmaceuticals, Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(4)
+  filed: '2024-05-13'
+  url: https://www.sec.gov/Archives/edgar/data/1654151/000119312524136661/d825007dex99d4.htm
+  sha1: f4feddc89a4cc2020ad5a949d3b308ac2a0affc6
+  words: 4270
+  title: null
+  family: confidentiality-agreement
+  same_form_as: 0001140361-24-001546:ny20018184x1_exd2.htm
+- id: 0001140361-24-027386:ny20029567x2_exd6.htm
+  cik: 1929589
+  filer: MariaDB plc  (MRDB)
+  form: SC TO-T
+  exhibit: EX-99.(D)(6)
+  filed: '2024-05-24'
+  url: https://www.sec.gov/Archives/edgar/data/1929589/000114036124027386/ny20029567x2_exd6.htm
+  sha1: fe9aebe0cac03a6ae328bb7ef65d907aa9258447
+  words: 19902
+  title: LIMITED LIABILITY COMPANY AGREEMENT
+  family: other-deal-document
+- id: 0001174947-24-000769:ea020707501ex99-d4_vienna.htm
+  cik: 98338
+  filer: TSR INC
+  form: SC TO-T
+  exhibit: EX-99.D4
+  filed: '2024-05-30'
+  url: https://www.sec.gov/Archives/edgar/data/98338/000117494724000769/ea020707501ex99-d4_vienna.htm
+  sha1: f17e364c84080190815a5052178b336e893c358f
+  words: 1733
+  title: null
+  family: confidentiality-agreement
+- id: 0001174947-24-000769:ea020707501ex99-d5_vienna.htm
+  cik: 98338
+  filer: TSR INC
+  form: SC TO-T
+  exhibit: EX-99.D5
+  filed: '2024-05-30'
+  url: https://www.sec.gov/Archives/edgar/data/98338/000117494724000769/ea020707501ex99-d5_vienna.htm
+  sha1: 5084c2562b4ce036ca3c11f50103e94e7379c67a
+  words: 1668
+  title: DUE DILIGENCE AND EXCLUSIVITY AGREEMENT
+  family: other-deal-document
+- id: 0001213900-24-047718:ea020700901ex99-e17_tsrinc.htm
+  cik: 98338
+  filer: TSR INC
+  form: SC 14D9
+  exhibit: EX-99.(E)(17)
+  filed: '2024-05-30'
+  url: https://www.sec.gov/Archives/edgar/data/98338/000121390024047718/ea020700901ex99-e17_tsrinc.htm
+  sha1: 5a148d366df3cc4d16aabfe1e0e0d4ef4cf09ba2
+  words: 5101
+  title: Salary Agreement
+  family: confidentiality-agreement
+- id: 0001213900-24-047718:ea020700901ex99-e18_tsrinc.htm
+  cik: 98338
+  filer: TSR INC
+  form: SC 14D9
+  exhibit: EX-99.(E)(18)
+  filed: '2024-05-30'
+  url: https://www.sec.gov/Archives/edgar/data/98338/000121390024047718/ea020700901ex99-e18_tsrinc.htm
+  sha1: 3739f9002243c9b78cc02794c1d80ca5b62cffd6
+  words: 5040
+  title: Salary Agreement
+  family: confidentiality-agreement
+  duplicate_of: 0001213900-24-047718:ea020700901ex99-e17_tsrinc.htm
+- id: 0001213900-24-047718:ea020700901ex99-e4_tsrinc.htm
+  cik: 98338
+  filer: TSR INC
+  form: SC 14D9
+  exhibit: EX-99.(E)(4)
+  filed: '2024-05-30'
+  url: https://www.sec.gov/Archives/edgar/data/98338/000121390024047718/ea020700901ex99-e4_tsrinc.htm
+  sha1: 1eb87bc957c2567ce1f01f265405dd57276f3fbe
+  words: 1747
+  title: null
+  family: confidentiality-agreement
+  duplicate_of: 0001174947-24-000769:ea020707501ex99-d4_vienna.htm
+- id: 0001213900-24-047718:ea020700901ex99-e5_tsrinc.htm
+  cik: 98338
+  filer: TSR INC
+  form: SC 14D9
+  exhibit: EX-99.(E)(5)
+  filed: '2024-05-30'
+  url: https://www.sec.gov/Archives/edgar/data/98338/000121390024047718/ea020700901ex99-e5_tsrinc.htm
+  sha1: 953d91b21ca44f0e0c436fc37e2a6700b246f3c0
+  words: 1674
+  title: DUE DILIGENCE AND EXCLUSIVITY AGREEMENT
+  family: other-deal-document
+  duplicate_of: 0001174947-24-000769:ea020707501ex99-d5_vienna.htm
+- id: 0001140361-24-028638:ny20030212x2_exd2.htm
+  cik: 1850266
+  filer: Akili, Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(2)
+  filed: '2024-06-03'
+  url: https://www.sec.gov/Archives/edgar/data/1850266/000114036124028638/ny20030212x2_exd2.htm
+  sha1: 267beefd09e476bbb4ad33b10bdd64e17156f43a
+  words: 3334
+  title: '[Signature Page to Confidentiality Agreement]'
+  family: confidentiality-agreement
+- id: 0001140361-24-028638:ny20030212x2_exd4.htm
+  cik: 1850266
+  filer: Akili, Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(4)
+  filed: '2024-06-03'
+  url: https://www.sec.gov/Archives/edgar/data/1850266/000114036124028638/ny20030212x2_exd4.htm
+  sha1: 8a0b343ec14080b32d8861b79dbbd5b31b7be650
+  words: 1938
+  title: null
+  family: other-deal-document
+- id: 0001493152-24-023284:exd-7.htm
+  cik: 75208
+  filer: OVERSEAS SHIPHOLDING GROUP INC
+  form: SC TO-T
+  exhibit: EX-99.(D)(7)
+  filed: '2024-06-10'
+  url: https://www.sec.gov/Archives/edgar/data/75208/000149315224023284/exd-7.htm
+  sha1: 0bdcc4156648aff0917ed2507757ab8bee51929c
+  words: 4346
+  title: NON-DISCLOSURE AGREEMENT
+  family: confidentiality-agreement
+- id: 0001193125-24-175105:d663110dex99d2.htm
+  cik: 1874474
+  filer: Allego N.V.  (ALLG, ALLGF)
+  form: SC TO-T
+  exhibit: EX-99.(D)(2)
+  filed: '2024-07-03'
+  url: https://www.sec.gov/Archives/edgar/data/1874474/000119312524175105/d663110dex99d2.htm
+  sha1: ee188626737f20915ea97241bed53cc3b5012456
+  words: 2210
+  title: NON-DISCLOSURE AGREEMENT
+  family: confidentiality-agreement
+- id: 0001193125-24-175105:d663110dex99d3.htm
+  cik: 1874474
+  filer: Allego N.V.  (ALLG, ALLGF)
+  form: SC TO-T
+  exhibit: EX-99.(D)(3)
+  filed: '2024-07-03'
+  url: https://www.sec.gov/Archives/edgar/data/1874474/000119312524175105/d663110dex99d3.htm
+  sha1: f4d545e0f08ff42e7720a83a14f2ee947cbb86f2
+  words: 2289
+  title: null
+  family: other-deal-document
+- id: 0001193125-24-175118:d855607dex99e4.htm
+  cik: 1874474
+  filer: Allego N.V.  (ALLG, ALLGF)
+  form: SC 14D9
+  exhibit: EX-99.(E)(4)
+  filed: '2024-07-03'
+  url: https://www.sec.gov/Archives/edgar/data/1874474/000119312524175118/d855607dex99e4.htm
+  sha1: fdf632dc25e3a7eff5d24f6e6e25cecd58e42ef8
+  words: 2209
+  title: NON-DISCLOSURE AGREEMENT
+  family: confidentiality-agreement
+  duplicate_of: 0001193125-24-175105:d663110dex99d2.htm
+- id: 0001174947-24-000886:sctot0724exd1_asahika.htm
+  cik: 1795579
+  filer: Calliditas Therapeutics AB  (CALT)
+  form: SC TO-T
+  exhibit: EX-99.(D)(1)
+  filed: '2024-07-18'
+  url: https://www.sec.gov/Archives/edgar/data/1795579/000117494724000886/sctot0724exd1_asahika.htm
+  sha1: a26d739e63ad3ccaf0e9359b4af8eb494bc72a15
+  words: 2575
+  title: '[SIGNATURE PAGE TO CONFIDENTIAL DISCLOSURE AGREEMENT]'
+  family: confidentiality-agreement
+- id: 0001193125-24-181268:d843899dex99d5.htm
+  cik: 1679363
+  filer: Morphic Holding, Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(5)
+  filed: '2024-07-19'
+  url: https://www.sec.gov/Archives/edgar/data/1679363/000119312524181268/d843899dex99d5.htm
+  sha1: c7acc922a36ed8e28049723a8e3d883f86fd7d82
+  words: 1892
+  title: MUTUAL AGREEMENT OF CONFIDENTIALITY
+  family: confidentiality-agreement
+- id: 0001193125-24-181268:d843899dex99d6.htm
+  cik: 1679363
+  filer: Morphic Holding, Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(6)
+  filed: '2024-07-19'
+  url: https://www.sec.gov/Archives/edgar/data/1679363/000119312524181268/d843899dex99d6.htm
+  sha1: e40c7445193468006394b0d30b2787dcd979712d
+  words: 189
+  title: FIRST AMENDMENT TO CONFIDENTIALITY AGREEMENT
+  family: amendment-only
+- id: 0001193125-24-181268:d843899dex99d7.htm
+  cik: 1679363
+  filer: Morphic Holding, Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(7)
+  filed: '2024-07-19'
+  url: https://www.sec.gov/Archives/edgar/data/1679363/000119312524181268/d843899dex99d7.htm
+  sha1: 8986e238632b3b940de0e4d5e0617f2b3f81ec4d
+  words: 241
+  title: SECOND AMENDMENT TO MUTUAL CONFIDENTIALITY AGREEMENT
+  family: amendment-only
+- id: 0001193125-24-181268:d843899dex99d8.htm
+  cik: 1679363
+  filer: Morphic Holding, Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(8)
+  filed: '2024-07-19'
+  url: https://www.sec.gov/Archives/edgar/data/1679363/000119312524181268/d843899dex99d8.htm
+  sha1: d92bd97aa3b6059f0c3a4602aa876f755c5a7c3e
+  words: 1161
+  title: THIRD AMENDMENT TO MUTUAL CONFIDENTIALITY AGREEMENT
+  family: amendment-only
+- id: 0001193125-24-181268:d843899dex99d9.htm
+  cik: 1679363
+  filer: Morphic Holding, Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(9)
+  filed: '2024-07-19'
+  url: https://www.sec.gov/Archives/edgar/data/1679363/000119312524181268/d843899dex99d9.htm
+  sha1: 04a7863888d97466793ad027f018672f84c96ae3
+  words: 1092
+  title: FOURTH AMENDMENT TO MUTUAL CONFIDENTIALITY AGREEMENT
+  family: amendment-only
+  same_form_as: 0001193125-24-181268:d843899dex99d8.htm
+- id: 0001193125-24-203495:d886396dex99d2.htm
+  cik: 2032940
+  filer: Pharmacosmos A/S
+  form: SC TO-T
+  exhibit: EX-99.(D)(2)
+  filed: '2024-08-20'
+  url: https://www.sec.gov/Archives/edgar/data/2032940/000119312524203495/d886396dex99d2.htm
+  sha1: 2ce1d4cc89db93a5bd24aafa70dac12fdae811a4
+  words: 1912
+  title: MUTUAL CONFIDENTIALITY AGREEMENT
+  family: confidentiality-agreement
+- id: 0001193125-24-203495:d886396dex99d3.htm
+  cik: 2032940
+  filer: Pharmacosmos A/S
+  form: SC TO-T
+  exhibit: EX-99.(D)(3)
+  filed: '2024-08-20'
+  url: https://www.sec.gov/Archives/edgar/data/2032940/000119312524203495/d886396dex99d3.htm
+  sha1: 7b5e60ac628e9cb8619be465f699b6cb43ce10f8
+  words: 321
+  title: AMENDMENT NO. 1 TO MUTUAL CONFIDENTIALITY AGREEMENT
+  family: amendment-only
+- id: 0001193125-24-203606:d886396dex99d2.htm
+  cik: 1560241
+  filer: G1 Therapeutics, Inc.  (GTHX)
+  form: SC TO-T
+  exhibit: EX-99.(D)(2)
+  filed: '2024-08-20'
+  url: https://www.sec.gov/Archives/edgar/data/1560241/000119312524203606/d886396dex99d2.htm
+  sha1: 2ce1d4cc89db93a5bd24aafa70dac12fdae811a4
+  words: 1912
+  title: MUTUAL CONFIDENTIALITY AGREEMENT
+  family: confidentiality-agreement
+  duplicate_of: 0001193125-24-203495:d886396dex99d2.htm
+- id: 0001193125-24-203606:d886396dex99d3.htm
+  cik: 1560241
+  filer: G1 Therapeutics, Inc.  (GTHX)
+  form: SC TO-T
+  exhibit: EX-99.(D)(3)
+  filed: '2024-08-20'
+  url: https://www.sec.gov/Archives/edgar/data/1560241/000119312524203606/d886396dex99d3.htm
+  sha1: 7b5e60ac628e9cb8619be465f699b6cb43ce10f8
+  words: 321
+  title: AMENDMENT NO. 1 TO MUTUAL CONFIDENTIALITY AGREEMENT
+  family: amendment-only
+  duplicate_of: 0001193125-24-203495:d886396dex99d3.htm
+- id: 0001193125-24-203615:d856692dex99e2.htm
+  cik: 1560241
+  filer: G1 Therapeutics, Inc.  (GTHX)
+  form: SC 14D9
+  exhibit: EX-99.(E)(2)
+  filed: '2024-08-20'
+  url: https://www.sec.gov/Archives/edgar/data/1560241/000119312524203615/d856692dex99e2.htm
+  sha1: 26af09c8840c098940be50ba39318d46fc42c530
+  words: 1913
+  title: MUTUAL CONFIDENTIALITY AGREEMENT
+  family: confidentiality-agreement
+  duplicate_of: 0001193125-24-203495:d886396dex99d2.htm
+- id: 0001193125-24-203615:d856692dex99e3.htm
+  cik: 1560241
+  filer: G1 Therapeutics, Inc.  (GTHX)
+  form: SC 14D9
+  exhibit: EX-99.(E)(3)
+  filed: '2024-08-20'
+  url: https://www.sec.gov/Archives/edgar/data/1560241/000119312524203615/d856692dex99e3.htm
+  sha1: abf07bdefcc47551f926b29c331d95a38acde0d7
+  words: 322
+  title: AMENDMENT NO. 1 TO MUTUAL CONFIDENTIALITY AGREEMENT
+  family: amendment-only
+  duplicate_of: 0001193125-24-203495:d886396dex99d3.htm
+- id: 0001104659-24-096937:tm2422218d2_ex99-d6.htm
+  cik: 59440
+  filer: VECTOR GROUP LTD  (VGR)
+  form: SC TO-T
+  exhibit: EX-99.(D)(6)
+  filed: '2024-09-04'
+  url: https://www.sec.gov/Archives/edgar/data/59440/000110465924096937/tm2422218d2_ex99-d6.htm
+  sha1: 4e3fca739cb38011d2deeec27078a909f64fab2a
+  words: 2883
+  title: Clean Team Confidentiality Agreement
+  family: clean-team-or-common-interest
+- id: 0001104659-24-096937:tm2422218d3_ex99-d4.htm
+  cik: 59440
+  filer: VECTOR GROUP LTD  (VGR)
+  form: SC TO-T
+  exhibit: EX-99.(D)(4)
+  filed: '2024-09-04'
+  url: https://www.sec.gov/Archives/edgar/data/59440/000110465924096937/tm2422218d3_ex99-d4.htm
+  sha1: 09039b586de3edf5de3eb0ae8af5b5a3e5b0c947
+  words: 4137
+  title: (ii) EACH PARTY HERETO IRREVOCABLY WAIVES ANY AND ALL RIGHT TO TRIAL BY JURY IN ANY LEGAL PROCEEDING ARISING
+    OUT OF OR RELATING TO THIS AGREEMENT
+  family: confidentiality-agreement
+- id: 0001104659-24-096937:tm2422218d3_ex99-d5.htm
+  cik: 59440
+  filer: VECTOR GROUP LTD  (VGR)
+  form: SC TO-T
+  exhibit: EX-99.(D)(5)
+  filed: '2024-09-04'
+  url: https://www.sec.gov/Archives/edgar/data/59440/000110465924096937/tm2422218d3_ex99-d5.htm
+  sha1: 90694e108cb1d6ff1301c81c9881ee1ba8dd5929
+  words: 2631
+  title: (ii) EACH PARTY HERETO IRREVOCABLY WAIVES ANY AND ALL RIGHT TO TRIAL BY JURY IN ANY LEGAL PROCEEDING ARISING
+    OUT OF OR RELATING TO THIS AGREEMENT
+  family: confidentiality-agreement
+  same_form_as: 0001104659-24-096937:tm2422218d3_ex99-d4.htm
+- id: 0001140361-24-041970:ny20030653x19_exe3.htm
+  cik: 1496963
+  filer: Squarespace, Inc.  (SQSP)
+  form: SC 14D9/A
+  exhibit: EX-99.(E)(3)
+  filed: '2024-09-26'
+  url: https://www.sec.gov/Archives/edgar/data/1496963/000114036124041970/ny20030653x19_exe3.htm
+  sha1: 39c6ea06a60054800fc9b6bdaee05d1bc39187cd
+  words: 5806
+  title: 'Re: Project Pacific – Confidentiality Agreement Ladies and Gentlemen'
+  family: confidentiality-agreement
+- id: 0001140361-24-044580:ny20037200x5_ex-d2.htm
+  cik: 1832168
+  filer: Longboard Pharmaceuticals, Inc.  (LBPH)
+  form: SC TO-T
+  exhibit: EX-99.(D)(2)
+  filed: '2024-10-30'
+  url: https://www.sec.gov/Archives/edgar/data/1832168/000114036124044580/ny20037200x5_ex-d2.htm
+  sha1: 522aeb23104e1fcb09d4d2f515e25f954420a25d
+  words: 4957
+  title: 'Re: Project X – Confidentiality Agreement'
+  family: confidentiality-agreement
+- id: 0001193125-24-247056:d755396dex99e10.htm
+  cik: 1832168
+  filer: Longboard Pharmaceuticals, Inc.  (LBPH)
+  form: SC 14D9
+  exhibit: EX-99.(E)(10)
+  filed: '2024-10-30'
+  url: https://www.sec.gov/Archives/edgar/data/1832168/000119312524247056/d755396dex99e10.htm
+  sha1: 9597dfe5d0c47ec35f88a5cf713ad64c199bc129
+  words: 5947
+  title: Amended and Restated Offer Letter
+  family: other-deal-document
+- id: 0001193125-24-247056:d755396dex99e3.htm
+  cik: 1832168
+  filer: Longboard Pharmaceuticals, Inc.  (LBPH)
+  form: SC 14D9
+  exhibit: EX-99.(E)(3)
+  filed: '2024-10-30'
+  url: https://www.sec.gov/Archives/edgar/data/1832168/000119312524247056/d755396dex99e3.htm
+  sha1: 2e4cb1a4954b17b571ce670f316a13a442d805e5
+  words: 5016
+  title: Project X – Confidentiality Agreement
+  family: confidentiality-agreement
+  duplicate_of: 0001140361-24-044580:ny20037200x5_ex-d2.htm
+- id: 0001193125-24-247056:d755396dex99e8.htm
+  cik: 1832168
+  filer: Longboard Pharmaceuticals, Inc.  (LBPH)
+  form: SC 14D9
+  exhibit: EX-99.(E)(8)
+  filed: '2024-10-30'
+  url: https://www.sec.gov/Archives/edgar/data/1832168/000119312524247056/d755396dex99e8.htm
+  sha1: f797f8aa10a5ab9f5aabb2c8ed414721b8e57643
+  words: 5884
+  title: Amended and Restated Offer Letter
+  family: other-deal-document
+  duplicate_of: 0001193125-24-247056:d755396dex99e10.htm
+- id: 0001193125-24-247056:d755396dex99e9.htm
+  cik: 1832168
+  filer: Longboard Pharmaceuticals, Inc.  (LBPH)
+  form: SC 14D9
+  exhibit: EX-99.(E)(9)
+  filed: '2024-10-30'
+  url: https://www.sec.gov/Archives/edgar/data/1832168/000119312524247056/d755396dex99e9.htm
+  sha1: b54d6a4dddd376c2c6d094bd59bea27b47f6ee79
+  words: 5991
+  title: Amended and Restated Offer Letter
+  family: other-deal-document
+  duplicate_of: 0001193125-24-247056:d755396dex99e10.htm
+- id: 0001104659-24-117262:tm2426445d2_exhd.htm
+  cik: 1126234
+  filer: LUMOS PHARMA, INC.  (LUMO)
+  form: SC TO-T
+  exhibit: EX-99.(D)(5)
+  filed: '2024-11-13'
+  url: https://www.sec.gov/Archives/edgar/data/1126234/000110465924117262/tm2426445d2_exhd.htm
+  sha1: 0f828cbf8c9c305520ab042a129e3f0bb923309d
+  words: 1071
+  title: null
+  family: confidentiality-agreement
+- id: 0001193125-24-258050:d880311dex99e24.htm
+  cik: 1126234
+  filer: LUMOS PHARMA, INC.  (LUMO)
+  form: SC 14D9
+  exhibit: EX-99.(E)(24)
+  filed: '2024-11-14'
+  url: https://www.sec.gov/Archives/edgar/data/1126234/000119312524258050/d880311dex99e24.htm
+  sha1: a5217e2a493451a2ad280d7aaa9194be3b32d11b
+  words: 12532
+  title: EMPLOYMENT AGREEMENT
+  family: other-deal-document
+- id: 0001193125-24-258050:d880311dex99e25.htm
+  cik: 1126234
+  filer: LUMOS PHARMA, INC.  (LUMO)
+  form: SC 14D9
+  exhibit: EX-99.(E)(25)
+  filed: '2024-11-14'
+  url: https://www.sec.gov/Archives/edgar/data/1126234/000119312524258050/d880311dex99e25.htm
+  sha1: f7d27035d8b6d310bf90111175c7808e3d785000
+  words: 15446
+  title: EMPLOYMENT AGREEMENT
+  family: other-deal-document
+  same_form_as: 0001193125-24-258050:d880311dex99e24.htm
+- id: 0001104659-24-124892:tm2426882d6_ex99-d2.htm
+  cik: 1289636
+  filer: PROFIRE ENERGY INC
+  form: SC TO-T
+  exhibit: EX-99.(D)(2)
+  filed: '2024-12-03'
+  url: https://www.sec.gov/Archives/edgar/data/1289636/000110465924124892/tm2426882d6_ex99-d2.htm
+  sha1: 12c0d7ac9f1e8ef050b2161c83147a8141e3597a
+  words: 4101
+  title: MUTUAL CONFIDENTIALITY AGREEMENT
+  family: confidentiality-agreement
+- id: 0001104659-24-124892:tm2426882d6_ex99-d3.htm
+  cik: 1289636
+  filer: PROFIRE ENERGY INC
+  form: SC TO-T
+  exhibit: EX-99.(D)(3)
+  filed: '2024-12-03'
+  url: https://www.sec.gov/Archives/edgar/data/1289636/000110465924124892/tm2426882d6_ex99-d3.htm
+  sha1: 1253a77879d4879b82790129802a9d42b09e3dc5
+  words: 1528
+  title: '[Signature page to Exclusivity Agreement]'
+  family: other-deal-document
+- id: 0001104659-24-124898:tm2429518d2_ex99-e2.htm
+  cik: 1289636
+  filer: PROFIRE ENERGY INC  (PFIE)
+  form: SC 14D9
+  exhibit: EX-99.(E)(2)
+  filed: '2024-12-03'
+  url: https://www.sec.gov/Archives/edgar/data/1289636/000110465924124898/tm2429518d2_ex99-e2.htm
+  sha1: 878ec6bac0d8e90dd04f7ef1e2aee939a069945b
+  words: 1528
+  title: '[Signature page to Exclusivity Agreement]'
+  family: other-deal-document
+  duplicate_of: 0001104659-24-124892:tm2426882d6_ex99-d3.htm
+- id: 0001104659-24-124898:tm2429518d2_ex99-e6.htm
+  cik: 1289636
+  filer: PROFIRE ENERGY INC  (PFIE)
+  form: SC 14D9
+  exhibit: EX-99.(E)(6)
+  filed: '2024-12-03'
+  url: https://www.sec.gov/Archives/edgar/data/1289636/000110465924124898/tm2429518d2_ex99-e6.htm
+  sha1: fdaf272ac21ed9b3e312f67763203fa95f705568
+  words: 4103
+  title: MUTUAL CONFIDENTIALITY AGREEMENT
+  family: confidentiality-agreement
+  duplicate_of: 0001104659-24-124892:tm2426882d6_ex99-d2.htm
+- id: 0001193125-24-273492:d915110dex99d3.htm
+  cik: 1661460
+  filer: Poseida Therapeutics, Inc.  (PSTX)
+  form: SC TO-T
+  exhibit: EX-99.(D)(3)
+  filed: '2024-12-09'
+  url: https://www.sec.gov/Archives/edgar/data/1661460/000119312524273492/d915110dex99d3.htm
+  sha1: 5b6e290265e8e61dd68bc0db157ce23a6f9e8d95
+  words: 1621
+  title: NON-DISCLOSURE AGREEMENT
+  family: confidentiality-agreement
+- id: 0001193125-24-273492:d915110dex99d4.htm
+  cik: 1661460
+  filer: Poseida Therapeutics, Inc.  (PSTX)
+  form: SC TO-T
+  exhibit: EX-99.(D)(4)
+  filed: '2024-12-09'
+  url: https://www.sec.gov/Archives/edgar/data/1661460/000119312524273492/d915110dex99d4.htm
+  sha1: 9696a5f04eb63e0397e2880626a491464d6bcd2c
+  words: 644
+  title: AMENDMENT NO. 1 TO THE
+  family: amendment-only
+- id: 0001193125-24-273492:d915110dex99d5.htm
+  cik: 1661460
+  filer: Poseida Therapeutics, Inc.  (PSTX)
+  form: SC TO-T
+  exhibit: EX-99.(D)(5)
+  filed: '2024-12-09'
+  url: https://www.sec.gov/Archives/edgar/data/1661460/000119312524273492/d915110dex99d5.htm
+  sha1: bfcc2077acff57ae400de1fba4f5307d307ec8c5
+  words: 577
+  title: AMENDMENT NO. 2 TO THE
+  family: amendment-only
+- id: 0001193125-24-273550:d901928dex99e2.htm
+  cik: 1661460
+  filer: Poseida Therapeutics, Inc.  (PSTX)
+  form: SC 14D9
+  exhibit: EX-99.(E)(2)
+  filed: '2024-12-09'
+  url: https://www.sec.gov/Archives/edgar/data/1661460/000119312524273550/d901928dex99e2.htm
+  sha1: 83a2353a50898759fd3968edbf319aad342b080b
+  words: 2830
+  title: NON-DISCLOSURE AGREEMENT
+  family: confidentiality-agreement
+  same_form_as: 0001193125-24-273492:d915110dex99d3.htm
+- id: 0001193125-24-276366:d771059dex99d5.htm
+  cik: 1479290
+  filer: Revance Therapeutics, Inc.  (RVNC)
+  form: SC TO-T
+  exhibit: EX-99.(D)(5)
+  filed: '2024-12-12'
+  url: https://www.sec.gov/Archives/edgar/data/1479290/000119312524276366/d771059dex99d5.htm
+  sha1: 96ebea0c9cb04671fe266a2d214f6d8b17207384
+  words: 2736
+  title: MUTUAL NONDISCLOSURE AGREEMENT
+  family: confidentiality-agreement
+- id: 0001193125-24-276366:d771059dex99d8.htm
+  cik: 1479290
+  filer: Revance Therapeutics, Inc.  (RVNC)
+  form: SC TO-T
+  exhibit: EX-99.(D)(8)
+  filed: '2024-12-12'
+  url: https://www.sec.gov/Archives/edgar/data/1479290/000119312524276366/d771059dex99d8.htm
+  sha1: e9674a3128a9db5117bbebbe4aa8059ad704099e
+  words: 6730
+  title: null
+  family: other-deal-document
+- id: 0001193125-24-276366:d771059dex99d9.htm
+  cik: 1479290
+  filer: Revance Therapeutics, Inc.  (RVNC)
+  form: SC TO-T
+  exhibit: EX-99.(D)(9)
+  filed: '2024-12-12'
+  url: https://www.sec.gov/Archives/edgar/data/1479290/000119312524276366/d771059dex99d9.htm
+  sha1: 2a09df888635c6f78039f4c8156a660add471858
+  words: 6775
+  title: null
+  family: other-deal-document
+  duplicate_of: 0001193125-24-276366:d771059dex99d8.htm
+- id: 0001104659-25-002063:tm252202d2_exd2.htm
+  cik: 1267813
+  filer: MARINUS PHARMACEUTICALS, INC.
+  form: SC TO-T
+  exhibit: EX-99.(D)(2)
+  filed: '2025-01-08'
+  url: https://www.sec.gov/Archives/edgar/data/1267813/000110465925002063/tm252202d2_exd2.htm
+  sha1: 76e926989c8cea5984ff44edfffee73b1d701a90
+  words: 5041
+  title: 'Re: Non-Disclosure Agreement'
+  family: confidentiality-agreement
+- id: 0001193125-25-008416:d925207dex99d3.htm
+  cik: 1531048
+  filer: Inari Medical, Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(3)
+  filed: '2025-01-17'
+  url: https://www.sec.gov/Archives/edgar/data/1531048/000119312525008416/d925207dex99d3.htm
+  sha1: ba98986090d21b0ccdfc329f754534a6e38dd223
+  words: 5139
+  title: null
+  family: other-deal-document
+- id: 0001193125-25-008416:d925207dex99d4.htm
+  cik: 1531048
+  filer: Inari Medical, Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(4)
+  filed: '2025-01-17'
+  url: https://www.sec.gov/Archives/edgar/data/1531048/000119312525008416/d925207dex99d4.htm
+  sha1: a49f5f9c584ee3d45cd2ad6c3dabd3dac3f0e894
+  words: 1357
+  title: CLEAN TEAM CONFIDENTIALITY AGREEMENT
+  family: clean-team-or-common-interest
+- id: 0001193125-25-008446:d848870dex99e3.htm
+  cik: 1531048
+  filer: Inari Medical, Inc.  (NARI)
+  form: SC 14D9
+  exhibit: EX-99.(E)(3)
+  filed: '2025-01-17'
+  url: https://www.sec.gov/Archives/edgar/data/1531048/000119312525008446/d848870dex99e3.htm
+  sha1: 120cb9edeaff2814a45548518359c7b70151ab8f
+  words: 5138
+  title: null
+  family: other-deal-document
+  duplicate_of: 0001193125-25-008416:d925207dex99d3.htm
+- id: 0001193125-25-008446:d848870dex99e4.htm
+  cik: 1531048
+  filer: Inari Medical, Inc.  (NARI)
+  form: SC 14D9
+  exhibit: EX-99.(E)(4)
+  filed: '2025-01-17'
+  url: https://www.sec.gov/Archives/edgar/data/1531048/000119312525008446/d848870dex99e4.htm
+  sha1: fbe07e1181caa54cf2e5a4c78118ef46a195dbe9
+  words: 1367
+  title: CLEAN TEAM CONFIDENTIALITY AGREEMENT
+  family: clean-team-or-common-interest
+  duplicate_of: 0001193125-25-008416:d925207dex99d4.htm
+- id: 0001193125-25-009130:d771059dex99d13.htm
+  cik: 1479290
+  filer: Revance Therapeutics, Inc.  (RVNC)
+  form: SC TO-T/A
+  exhibit: EX-99.(D)(13)
+  filed: '2025-01-21'
+  url: https://www.sec.gov/Archives/edgar/data/1479290/000119312525009130/d771059dex99d13.htm
+  sha1: 4b00ee996a24bc58adf6496379fc13bbb0ce9c32
+  words: 6668
+  title: null
+  family: other-deal-document
+  duplicate_of: 0001193125-24-276366:d771059dex99d8.htm
+- id: 0001104659-25-006713:tm253288d2_ex99-d2.htm
+  cik: 1339605
+  filer: H&E Equipment Services, Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(2)
+  filed: '2025-01-28'
+  url: https://www.sec.gov/Archives/edgar/data/1339605/000110465925006713/tm253288d2_ex99-d2.htm
+  sha1: 9c85ba3418d88b6f8aa5a69795218c1f25506da2
+  words: 4385
+  title: null
+  family: confidentiality-agreement
+- id: 0001104659-25-006713:tm253288d2_ex99-d3.htm
+  cik: 1339605
+  filer: H&E Equipment Services, Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(3)
+  filed: '2025-01-28'
+  url: https://www.sec.gov/Archives/edgar/data/1339605/000110465925006713/tm253288d2_ex99-d3.htm
+  sha1: e214b65dcfdb44f599ca385faeb95508d5cef1c1
+  words: 683
+  title: FIRST AMENDMENT TO CONFIDENTIALITY AGREEMENT
+  family: amendment-only
+- id: 0001104659-25-006713:tm253288d2_ex99-d4.htm
+  cik: 1339605
+  filer: H&E Equipment Services, Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(4)
+  filed: '2025-01-28'
+  url: https://www.sec.gov/Archives/edgar/data/1339605/000110465925006713/tm253288d2_ex99-d4.htm
+  sha1: 66d7d3af519aeba41108d5be88abbfc1eeab9cbe
+  words: 1393
+  title: Clean Team Confidentiality Agreement
+  family: clean-team-or-common-interest
+- id: 0001140361-25-006617:ny20043489x2_exd4.htm
+  cik: 1001902
+  filer: INTEVAC INC
+  form: SC TO-T
+  exhibit: EX-99.(D)(4)
+  filed: '2025-03-03'
+  url: https://www.sec.gov/Archives/edgar/data/1001902/000114036125006617/ny20043489x2_exd4.htm
+  sha1: 21ec1eadd2879f756790ea87a9da5d2862f9b1f7
+  words: 6222
+  title: 7. Notwithstanding anything to the contrary in this Agreement
+  family: confidentiality-agreement
+- id: 0001193125-25-049127:d922652dex99d3.htm
+  cik: 1293971
+  filer: bluebird bio, Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(3)
+  filed: '2025-03-07'
+  url: https://www.sec.gov/Archives/edgar/data/1293971/000119312525049127/d922652dex99d3.htm
+  sha1: 71d26860474f8107b050cac4921174c5f3a8f50e
+  words: 1751
+  title: MUTUAL CONFIDENTIALITY AGREEMENT
+  family: confidentiality-agreement
+- id: 0001193125-25-049127:d922652dex99d4.htm
+  cik: 1293971
+  filer: bluebird bio, Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(4)
+  filed: '2025-03-07'
+  url: https://www.sec.gov/Archives/edgar/data/1293971/000119312525049127/d922652dex99d4.htm
+  sha1: 6381ca30befd3a0934595c89086964ad98e0f2dc
+  words: 7286
+  title: null
+  family: other-deal-document
+- id: 0001193125-25-049127:d922652dex99d5.htm
+  cik: 1293971
+  filer: bluebird bio, Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(5)
+  filed: '2025-03-07'
+  url: https://www.sec.gov/Archives/edgar/data/1293971/000119312525049127/d922652dex99d5.htm
+  sha1: 96f2f6b6451ad1713f88b8842a3e857def6e387f
+  words: 5819
+  title: Equity Commitment Letter
+  family: other-deal-document
+- id: 0001193125-25-049127:d922652dex99d6.htm
+  cik: 1293971
+  filer: bluebird bio, Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(6)
+  filed: '2025-03-07'
+  url: https://www.sec.gov/Archives/edgar/data/1293971/000119312525049127/d922652dex99d6.htm
+  sha1: bf9250b75aba9af5ad1aa91d8129dbfcd044740b
+  words: 7635
+  title: null
+  family: other-deal-document
+  same_form_as: 0001193125-25-049127:d922652dex99d4.htm
+- id: 0001193125-25-049127:d922652dex99d7.htm
+  cik: 1293971
+  filer: bluebird bio, Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(7)
+  filed: '2025-03-07'
+  url: https://www.sec.gov/Archives/edgar/data/1293971/000119312525049127/d922652dex99d7.htm
+  sha1: 457b319ab5d94f83647c726acbddc4408e011399
+  words: 6065
+  title: Equity Commitment Letter
+  family: other-deal-document
+  same_form_as: 0001193125-25-049127:d922652dex99d5.htm
+- id: 0001140361-25-009592:ny20045603x2_ex-d1.htm
+  cik: 1124941
+  filer: BEACON ROOFING SUPPLY INC  (BECN)
+  form: SC TO-T/A
+  exhibit: EX-99.(D)(1)
+  filed: '2025-03-20'
+  url: https://www.sec.gov/Archives/edgar/data/1124941/000114036125009592/ny20045603x2_ex-d1.htm
+  sha1: 77f3d629151bbe25865d4f53e0fa4cc4c7f15d1a
+  words: 49536
+  title: AGREEMENT AND PLAN OF MERGER
+  family: other-deal-document
+- id: 0001193125-25-059711:d916665dex99d9.htm
+  cik: 1799983
+  filer: Global Blue Group Holding AG  (GB, GBGWF)
+  form: SC TO-T
+  exhibit: EX-99.(D)(9)
+  filed: '2025-03-21'
+  url: https://www.sec.gov/Archives/edgar/data/1799983/000119312525059711/d916665dex99d9.htm
+  sha1: 40b8ae2bfaeba01e094e2622c7c704e71c21b460
+  words: 2448
+  title: null
+  family: confidentiality-agreement
+- id: 0001193125-25-059729:d915018dex99d2.htm
+  cik: 1117480
+  filer: CHIMERIX INC
+  form: SC TO-T
+  exhibit: EX-99.(D)(2)
+  filed: '2025-03-21'
+  url: https://www.sec.gov/Archives/edgar/data/1117480/000119312525059729/d915018dex99d2.htm
+  sha1: 757b86d73debd0288e306abe621f75cebb7f7877
+  words: 2517
+  title: MUTUAL CONFIDENTIAL DISCLOSURE AND NON-USE AGREEMENT
+  family: confidentiality-agreement
+- id: 0001193125-25-059729:d915018dex99d3.htm
+  cik: 1117480
+  filer: CHIMERIX INC
+  form: SC TO-T
+  exhibit: EX-99.(D)(3)
+  filed: '2025-03-21'
+  url: https://www.sec.gov/Archives/edgar/data/1117480/000119312525059729/d915018dex99d3.htm
+  sha1: 34de5e1d72e1a2c46bbddc3e44d19ae8feeae475
+  words: 1305
+  title: null
+  family: other-deal-document
+- id: 0001140361-25-011443:ny20045603x3_exd2.htm
+  cik: 1124941
+  filer: BEACON ROOFING SUPPLY INC  (BECN)
+  form: SC TO-T/A
+  exhibit: EX-99.(D)(2)
+  filed: '2025-04-01'
+  url: https://www.sec.gov/Archives/edgar/data/1124941/000114036125011443/ny20045603x3_exd2.htm
+  sha1: 19fedb31f0326a7b5485ae383049b524a58482a5
+  words: 849
+  title: '[Signature Page to Confidentiality Agreement]'
+  family: confidentiality-agreement
+- id: 0001213900-25-026560:ea023630401ex-e22_beacon.htm
+  cik: 1124941
+  filer: BEACON ROOFING SUPPLY INC  (BECN)
+  form: SC 14D9/A
+  exhibit: EX-99.(E)(22)
+  filed: '2025-04-01'
+  url: https://www.sec.gov/Archives/edgar/data/1124941/000121390025026560/ea023630401ex-e22_beacon.htm
+  sha1: be3086506eeee9c338112b6566d74c9d225fb827
+  words: 861
+  title: '[Signature Page to Confidentiality Agreement]'
+  family: confidentiality-agreement
+  duplicate_of: 0001140361-25-011443:ny20045603x3_exd2.htm
+- id: 0001140361-25-013851:ny20047247x1_exd2.htm
+  cik: 1564824
+  filer: Allakos Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(2)
+  filed: '2025-04-15'
+  url: https://www.sec.gov/Archives/edgar/data/1564824/000114036125013851/ny20047247x1_exd2.htm
+  sha1: 79c4741a5b61622c22c422a1675143eeb4ee963d
+  words: 2150
+  title: Mutual Confidentiality Agreement
+  family: confidentiality-agreement
+- id: 0001140361-25-013851:ny20047247x1_exd3.htm
+  cik: 1564824
+  filer: Allakos Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(3)
+  filed: '2025-04-15'
+  url: https://www.sec.gov/Archives/edgar/data/1564824/000114036125013851/ny20047247x1_exd3.htm
+  sha1: 3b566288b4e2c26e52faa922513b768545b87241
+  words: 3318
+  title: Notices to the Guarantor, Parent or Merger Sub
+  family: other-deal-document
+- id: 0001140361-25-019146:ny20048795x1_exd2.htm
+  cik: 1741830
+  filer: Kronos Bio, Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(2)
+  filed: '2025-05-15'
+  url: https://www.sec.gov/Archives/edgar/data/1741830/000114036125019146/ny20048795x1_exd2.htm
+  sha1: b81634fbe8eb83f0de1132b7f172bae4c5fc8b38
+  words: 3238
+  title: null
+  family: confidentiality-agreement
+- id: 0001140361-25-019146:ny20048795x1_exd3.htm
+  cik: 1741830
+  filer: Kronos Bio, Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(3)
+  filed: '2025-05-15'
+  url: https://www.sec.gov/Archives/edgar/data/1741830/000114036125019146/ny20048795x1_exd3.htm
+  sha1: fdef26accb7fd5bb7c44c85df098bae67493794c
+  words: 4049
+  title: Notices to the Guarantor, Parent or Merger Sub
+  family: other-deal-document
+  same_form_as: 0001140361-25-013851:ny20047247x1_exd3.htm
+- id: 0001104659-25-051793:tm2515587d1_exh-d3.htm
+  cik: 315131
+  filer: PHX MINERALS INC.
+  form: SC TO-T
+  exhibit: EX-99.(D)(3)
+  filed: '2025-05-22'
+  url: https://www.sec.gov/Archives/edgar/data/315131/000110465925051793/tm2515587d1_exh-d3.htm
+  sha1: 20ad1514b532df0e770227a779f4496b032b8ac8
+  words: 3762
+  title: '[Signature Page to Confidentiality Agreement]'
+  family: confidentiality-agreement
+- id: 0001104659-25-051793:tm2515587d1_exh-d4.htm
+  cik: 315131
+  filer: PHX MINERALS INC.
+  form: SC TO-T
+  exhibit: EX-99.(D)(4)
+  filed: '2025-05-22'
+  url: https://www.sec.gov/Archives/edgar/data/315131/000110465925051793/tm2515587d1_exh-d4.htm
+  sha1: 62a7b025c669ed813b2053108b8f8f463969de3d
+  words: 3964
+  title: Equity Commitment Letter
+  family: other-deal-document
+- id: 0001140361-25-020285:ny20049177x1_ex99d4.htm
+  cik: 1721386
+  filer: Landsea Homes Corp
+  form: SC TO-T
+  exhibit: EX-99.(D)(4)
+  filed: '2025-05-23'
+  url: https://www.sec.gov/Archives/edgar/data/1721386/000114036125020285/ny20049177x1_ex99d4.htm
+  sha1: e8e7fab54c6b78743b462e9cf717ad316883819d
+  words: 5023
+  title: 'Re: Confidentiality Agreement'
+  family: confidentiality-agreement
+- id: 0001193125-25-132730:d942767dex99d3.htm
+  cik: 1693011
+  filer: Inozyme Pharma, Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(3)
+  filed: '2025-06-02'
+  url: https://www.sec.gov/Archives/edgar/data/1693011/000119312525132730/d942767dex99d3.htm
+  sha1: 4b7e21fe2599de492d79fd798a4571c64cff40fa
+  words: 2183
+  title: MUTUAL NON-DISCLOSURE AGREEMENT
+  family: confidentiality-agreement
+- id: 0001193125-25-132730:d942767dex99d4.htm
+  cik: 1693011
+  filer: Inozyme Pharma, Inc.
+  form: SC TO-T
+  exhibit: EX-99.(D)(4)
+  filed: '2025-06-02'
+  url: https://www.sec.gov/Archives/edgar/data/1693011/000119312525132730/d942767dex99d4.htm
+  sha1: acb7d333c26e3803672897465daa79910b4fe5c6
+  words: 1406
+  title: For purposes of this letter agreement
+  family: other-deal-document
+- id: 0001193125-25-132796:d949575dex99d4.htm
+  cik: 89140
+  filer: SERVOTRONICS INC /DE/
+  form: SC TO-T
+  exhibit: EX-99.(D)(4)
+  filed: '2025-06-02'
+  url: https://www.sec.gov/Archives/edgar/data/89140/000119312525132796/d949575dex99d4.htm
+  sha1: fd69d5e0298bf1a330578c9e471ab02ed8bf9227
+  words: 2447
+  title: 'Re: CONFIDENTIALITY AGREEMENT'
+  family: confidentiality-agreement
+- id: 0001193125-25-141704:d24097dex99d2.htm
+  cik: 1597264
+  filer: Blueprint Medicines Corp  (BPMC)
+  form: SC TO-T
+  exhibit: EX-99.(D)(2)
+  filed: '2025-06-17'
+  url: https://www.sec.gov/Archives/edgar/data/1597264/000119312525141704/d24097dex99d2.htm
+  sha1: ef6d09bc3b1fba68927b4e348b70f9de389c0d2c
+  words: 2032
+  title: For the purposes of this Agreement
+  family: confidentiality-agreement
+  same_form_as: 0001193125-23-078521:d438072dex99d2.htm
+- id: 0001193125-25-141704:d24097dex99d3.htm
+  cik: 1597264
+  filer: Blueprint Medicines Corp  (BPMC)
+  form: SC TO-T
+  exhibit: EX-99.(D)(3)
+  filed: '2025-06-17'
+  url: https://www.sec.gov/Archives/edgar/data/1597264/000119312525141704/d24097dex99d3.htm
+  sha1: 16e9705ab21c3ef2073970091171e65e1bbed619
+  words: 386
+  title: Amendment No. 1 to Confidentiality Agreement
+  family: amendment-only
+- id: 0001193125-25-141704:d24097dex99d4.htm
+  cik: 1597264
+  filer: Blueprint Medicines Corp  (BPMC)
+  form: SC TO-T
+  exhibit: EX-99.(D)(4)
+  filed: '2025-06-17'
+  url: https://www.sec.gov/Archives/edgar/data/1597264/000119312525141704/d24097dex99d4.htm
+  sha1: fb3c523c2fa86df6875c7b06676c81d2ed3c170d
+  words: 480
+  title: Amendment No. 2 to Confidentiality Agreement
+  family: amendment-only
+- id: 0001193125-25-141704:d24097dex99d5.htm
+  cik: 1597264
+  filer: Blueprint Medicines Corp  (BPMC)
+  form: SC TO-T
+  exhibit: EX-99.(D)(5)
+  filed: '2025-06-17'
+  url: https://www.sec.gov/Archives/edgar/data/1597264/000119312525141704/d24097dex99d5.htm
+  sha1: 437d93c937d7659385f4e787fcc423b255350cf9
+  words: 1409
+  title: 'Re: Project Rothko – Exclusivity Agreement'
+  family: other-deal-document
+- id: 0001140361-25-023228:ny20050730x1_exd2.htm
+  cik: 1783032
+  filer: Elevation Oncology, Inc.  (ELEV)
+  form: SC TO-T
+  exhibit: EX-99.(D)(2)
+  filed: '2025-06-23'
+  url: https://www.sec.gov/Archives/edgar/data/1783032/000114036125023228/ny20050730x1_exd2.htm
+  sha1: 6632da9f33fe0937bf49dc8aa1659260c3d08b06
+  words: 3452
+  title: MUTUAL NON-DISCLOSURE AGREEMENT
+  family: confidentiality-agreement
+- id: 0001140361-25-023228:ny20050730x1_exd3.htm
+  cik: 1783032
+  filer: Elevation Oncology, Inc.  (ELEV)
+  form: SC TO-T
+  exhibit: EX-99.(D)(3)
+  filed: '2025-06-23'
+  url: https://www.sec.gov/Archives/edgar/data/1783032/000114036125023228/ny20050730x1_exd3.htm
+  sha1: 547d087a302e3ed251d3b644189c37825c580c56
+  words: 4073
+  title: Notices to the Guarantor, Parent or Merger Sub
+  family: other-deal-document
+  duplicate_of: 0001140361-25-019146:ny20048795x1_exd3.htm
+- id: 0001193125-25-146107:d948389dex99d6.htm
+  cik: 1840574
+  filer: Verve Therapeutics, Inc.  (VERV)
+  form: SC TO-T
+  exhibit: EX-99.(D)(6)
+  filed: '2025-06-25'
+  url: https://www.sec.gov/Archives/edgar/data/1840574/000119312525146107/d948389dex99d6.htm
+  sha1: 902cade2e1ae31254e615b6947a0158e64fd09a3
+  words: 1517
+  title: null
+  family: confidentiality-agreement
+  same_form_as: 0001193125-23-186293:d497638dex99d6.htm
+- id: 0001140361-25-023733:ny20049478x2_exd3.htm
+  cik: 915358
+  filer: SIGMATRON INTERNATIONAL INC  (SGMA)
+  form: SC TO-T
+  exhibit: EX-99.(D)(3)
+  filed: '2025-06-26'
+  url: https://www.sec.gov/Archives/edgar/data/915358/000114036125023733/ny20049478x2_exd3.htm
+  sha1: 53db50a641df27a0abf68c8649c935bcf7a2bfb2
+  words: 5079
+  title: null
+  family: other-deal-document
+- id: 0001140361-25-023733:ny20049478x2_exd4.htm
+  cik: 915358
+  filer: SIGMATRON INTERNATIONAL INC  (SGMA)
+  form: SC TO-T
+  exhibit: EX-99.(D)(4)
+  filed: '2025-06-26'
+  url: https://www.sec.gov/Archives/edgar/data/915358/000114036125023733/ny20049478x2_exd4.htm
+  sha1: 49aae6caa333839ad0a2e979beb2fecb27c02457
+  words: 1992
+  title: null
+  family: confidentiality-agreement
+- id: 0001140361-25-023733:ny20049478x2_exd5.htm
+  cik: 915358
+  filer: SIGMATRON INTERNATIONAL INC  (SGMA)
+  form: SC TO-T
+  exhibit: EX-99.(D)(5)
+  filed: '2025-06-26'
+  url: https://www.sec.gov/Archives/edgar/data/915358/000114036125023733/ny20049478x2_exd5.htm
+  sha1: 0aef05df358ecfd09092e54e3077aae2a3674f52
+  words: 6534
+  title: null
+  family: other-deal-document
+- id: 0001140361-25-023733:ny20049478x2_exd6.htm
+  cik: 915358
+  filer: SIGMATRON INTERNATIONAL INC  (SGMA)
+  form: SC TO-T
+  exhibit: EX-99.(D)(6)
+  filed: '2025-06-26'
+  url: https://www.sec.gov/Archives/edgar/data/915358/000114036125023733/ny20049478x2_exd6.htm
+  sha1: 94e7efcc62745e36697df0f057a8165611b5e82d
+  words: 2843
+  title: EXCLUSIVITY AGREEMENT
+  family: other-deal-document
+- id: 0001104659-25-065398:tm2519366d2_ex99-d3.htm
+  cik: 1597553
+  filer: Sage Therapeutics, Inc.  (SAGE)
+  form: SC TO-T
+  exhibit: EX-99.(D)(3)
+  filed: '2025-07-02'
+  url: https://www.sec.gov/Archives/edgar/data/1597553/000110465925065398/tm2519366d2_ex99-d3.htm
+  sha1: 276dd4e954a616f280352880cb8a0c462f81b55b
+  words: 1571
+  title: null
+  family: confidentiality-agreement
+- id: 0001104659-25-065398:tm2519366d2_ex99-d4.htm
+  cik: 1597553
+  filer: Sage Therapeutics, Inc.  (SAGE)
+  form: SC TO-T
+  exhibit: EX-99.(D)(4)
+  filed: '2025-07-02'
+  url: https://www.sec.gov/Archives/edgar/data/1597553/000110465925065398/tm2519366d2_ex99-d4.htm
+  sha1: 0bb660125b7a35344e290169c3b761201a0ee30b
+  words: 4169
+  title: null
+  family: confidentiality-agreement
+  same_form_as: 0001193125-22-245731:d380569dex99d2.htm
+- id: 0001193125-25-157812:d886322dex99d2.htm
+  cik: 1764974
+  filer: Turnstone Biologics Corp.  (TSBX)
+  form: SC TO-T
+  exhibit: EX-99.(D)(2)
+  filed: '2025-07-11'
+  url: https://www.sec.gov/Archives/edgar/data/1764974/000119312525157812/d886322dex99d2.htm
+  sha1: 87d3a37c8a383e7b03712bd7010dbe84e7d3f3f0
+  words: 4882
+  title: 15. Confidential Information. For purposes of this Agreement, the Provider’s “Confidential Information”
+    means
+  family: confidentiality-agreement
+  same_form_as: 0001193125-22-121682:d355864dex99d2.htm
+- id: 0001140361-25-025729:ny20051819x1_exd4.htm
+  cik: 1600438
+  filer: GMS Inc.  (GMS)
+  form: SC TO-T
+  exhibit: EX-99.(D)(4)
+  filed: '2025-07-14'
+  url: https://www.sec.gov/Archives/edgar/data/1600438/000114036125025729/ny20051819x1_exd4.htm
+  sha1: 934fd6fdce12501143bb3d901ab798a063c57176
+  words: 6349
+  title: null
+  family: confidentiality-agreement
+- id: 0001140361-25-025957:ny20051934x1_exd2.htm
+  cik: 1496323
+  filer: IGM Biosciences, Inc.  (IGMS)
+  form: SC TO-T
+  exhibit: EX-99.(D)(2)
+  filed: '2025-07-16'
+  url: https://www.sec.gov/Archives/edgar/data/1496323/000114036125025957/ny20051934x1_exd2.htm
+  sha1: f3c39c270fdddaf73677358d3829375a2c36c671
+  words: 7289
+  title: For purposes of this letter agreement, the following terms have the following respective meanings
+  family: confidentiality-agreement
+  same_form_as: 0001193125-23-235026:d504119dex99d2.htm
+- id: 0001140361-25-025957:ny20051934x1_exd3.htm
+  cik: 1496323
+  filer: IGM Biosciences, Inc.  (IGMS)
+  form: SC TO-T
+  exhibit: EX-99.(D)(3)
+  filed: '2025-07-16'
+  url: https://www.sec.gov/Archives/edgar/data/1496323/000114036125025957/ny20051934x1_exd3.htm
+  sha1: b814a7e33e270341530816de5ba30e5a08a70e67
+  words: 4051
+  title: Notices to the Guarantor, Parent or Merger Sub
+  family: other-deal-document
+  duplicate_of: 0001140361-25-019146:ny20048795x1_exd3.htm
+- id: 0001999371-25-009491:ex99-d2.htm
+  cik: 1966494
+  filer: CARGO Therapeutics, Inc.  (CRGX)
+  form: SC TO-T
+  exhibit: EX-99.(D)(2)
+  filed: '2025-07-21'
+  url: https://www.sec.gov/Archives/edgar/data/1966494/000199937125009491/ex99-d2.htm
+  sha1: 64d11e2ad70c07c679f57fdec8df597b900e7548
+  words: 1545
+  title: 'Re: Confidentiality Agreement'
+  family: confidentiality-agreement
+- id: 0001999371-25-009491:ex99-d3.htm
+  cik: 1966494
+  filer: CARGO Therapeutics, Inc.  (CRGX)
+  form: SC TO-T
+  exhibit: EX-99.(D)(3)
+  filed: '2025-07-21'
+  url: https://www.sec.gov/Archives/edgar/data/1966494/000199937125009491/ex99-d3.htm
+  sha1: 26b284043ce9b8dad00b4f55ace15e0eae88a3ea
+  words: 4468
+  title: Notices to the Guarantor, Parent or Merger Sub
+  family: other-deal-document
+  same_form_as: 0001140361-25-013851:ny20047247x1_exd3.htm
+- id: 0001140361-25-028238:ny20052905x1_exd3.htm
+  cik: 1808865
+  filer: iTeos Therapeutics, Inc.  (ITOS)
+  form: SC TO-T
+  exhibit: EX-99.(D)(3)
+  filed: '2025-08-01'
+  url: https://www.sec.gov/Archives/edgar/data/1808865/000114036125028238/ny20052905x1_exd3.htm
+  sha1: 7e41361cf70e855a1ed5c1a119a98eb94550e0e3
+  words: 4594
+  title: Notices to the Guarantor, Parent or Merger Sub
+  family: other-deal-document
+  same_form_as: 0001140361-25-013851:ny20047247x1_exd3.htm
+- id: 0001140361-25-031525:ny20052905x3_exd1.htm
+  cik: 1808865
+  filer: iTeos Therapeutics, Inc.  (ITOS)
+  form: SC TO-T/A
+  exhibit: EX-99.(D)(1)
+  filed: '2025-08-15'
+  url: https://www.sec.gov/Archives/edgar/data/1808865/000114036125031525/ny20052905x3_exd1.htm
+  sha1: abfe7b643ede6e00fc0ee841469a37e352f3acc9
+  words: 47046
+  title: AGREEMENT AND PLAN OF MERGER
+  family: other-deal-document
+- id: 0001193125-25-181352:d14452dex99d2.htm
+  cik: 1840748
+  filer: LAVA Therapeutics NV  (LVTX)
+  form: SC TO-T
+  exhibit: EX-99.(D)(2)
+  filed: '2025-08-15'
+  url: https://www.sec.gov/Archives/edgar/data/1840748/000119312525181352/d14452dex99d2.htm
+  sha1: 3efdbdd08bb34cb1d0c5ee14342f2673bce0413b
+  words: 4741
+  title: 15. Confidential Information. For purposes of this Agreement, the Provider’s “Confidential Information”
+    means
+  family: confidentiality-agreement
+  same_form_as: 0001193125-22-121682:d355864dex99d2.htm
+- id: 0001104659-25-079533:tm2523546d2_ex99-diii.htm
+  cik: 1722964
+  filer: Y-mAbs Therapeutics, Inc.  (YMAB)
+  form: SC TO-T
+  exhibit: EX-99.(D)(III)
+  filed: '2025-08-18'
+  url: https://www.sec.gov/Archives/edgar/data/1722964/000110465925079533/tm2523546d2_ex99-diii.htm
+  sha1: 8d31568c3f3b39f8d5cbc0a694be48d5148c9a8d
+  words: 4905
+  title: null
+  family: confidentiality-agreement
+  same_form_as: 0001193125-25-008416:d925207dex99d3.htm
+- id: 0001104659-25-079582:tm2523645d2_ex99e3.htm
+  cik: 1722964
+  filer: Y-mAbs Therapeutics, Inc.  (YMAB)
+  form: SC 14D9
+  exhibit: EX-99.(E)(3)
+  filed: '2025-08-18'
+  url: https://www.sec.gov/Archives/edgar/data/1722964/000110465925079582/tm2523645d2_ex99e3.htm
+  sha1: a23e23b4838e7faea0bdbca629e4cd4d10056a3d
+  words: 4906
+  title: null
+  family: confidentiality-agreement
+  duplicate_of: 0001104659-25-079533:tm2523546d2_ex99-diii.htm
+- id: 0001104659-25-079582:tm2523645d2_ex99e8.htm
+  cik: 1722964
+  filer: Y-mAbs Therapeutics, Inc.  (YMAB)
+  form: SC 14D9
+  exhibit: EX-99.(E)(8)
+  filed: '2025-08-18'
+  url: https://www.sec.gov/Archives/edgar/data/1722964/000110465925079582/tm2523645d2_ex99e8.htm
+  sha1: 4e59f5b7f08bbd218f3f60cfde5b85861171d9e8
+  words: 4662
+  title: EMPLOYMENT AGREEMENT
+  family: other-deal-document
+- id: 0001104659-25-079582:tm2523645d2_ex99e9.htm
+  cik: 1722964
+  filer: Y-mAbs Therapeutics, Inc.  (YMAB)
+  form: SC 14D9
+  exhibit: EX-99.(E)(9)
+  filed: '2025-08-18'
+  url: https://www.sec.gov/Archives/edgar/data/1722964/000110465925079582/tm2523645d2_ex99e9.htm
+  sha1: 7f281b9d93c4771e04c412f9794a69565cd4a50e
+  words: 6589
+  title: INVENTION AND CONFIDENTIAL INFORMATION AGREEMENT
+  family: confidentiality-agreement
+- id: 0001193125-25-182241:d13490dex99d2.htm
+  cik: 1888012
+  filer: HilleVax, Inc.  (HLVX)
+  form: SC TO-T
+  exhibit: EX-99.(D)(2)
+  filed: '2025-08-18'
+  url: https://www.sec.gov/Archives/edgar/data/1888012/000119312525182241/d13490dex99d2.htm
+  sha1: b9b918052238e31df68db2780bd17b8e97ebf8ba
+  words: 1831
+  title: MUTUAL NONDISCLOSURE AGREEMENT
+  family: confidentiality-agreement
+- id: 0001193125-25-198346:d34139dex99d3.htm
+  cik: 1604950
+  filer: scPharmaceuticals Inc.  (SCPH)
+  form: SC TO-T
+  exhibit: EX-99.(D)(3)
+  filed: '2025-09-08'
+  url: https://www.sec.gov/Archives/edgar/data/1604950/000119312525198346/d34139dex99d3.htm
+  sha1: ca9109bd206c7dc5e769b43958dab5b727c0e902
+  words: 5424
+  title: MUTUAL NONDISCLOSURE AGREEMENT
+  family: confidentiality-agreement
+- id: 0001104659-25-092507:tm2526566d2_ex99-d2.htm
+  cik: 1195734
+  filer: POTBELLY CORP  (PBPB)
+  form: SC TO-T
+  exhibit: EX-99.(D)(2)
+  filed: '2025-09-23'
+  url: https://www.sec.gov/Archives/edgar/data/1195734/000110465925092507/tm2526566d2_ex99-d2.htm
+  sha1: fd6612fd7ff6bc6927afb6802b7fde335945d309
+  words: 5030
+  title: '[Signature Page to Confidentiality Agreement]'
+  family: confidentiality-agreement
+- id: 0001104659-25-094086:tm2527010d2_ex99-d2.htm
+  cik: 1827506
+  filer: Tourmaline Bio, Inc.  (TRML)
+  form: SC TO-T
+  exhibit: EX-99.(D)(2)
+  filed: '2025-09-29'
+  url: https://www.sec.gov/Archives/edgar/data/1827506/000110465925094086/tm2527010d2_ex99-d2.htm
+  sha1: f1d950056d3ffeee3299e8e782917d166ea86a57
+  words: 6630
+  title: null
+  family: confidentiality-agreement
+- id: 0001104659-25-094103:tm2527010d8_ex99-e12.htm
+  cik: 1827506
+  filer: Tourmaline Bio, Inc.  (TRML)
+  form: SC 14D9
+  exhibit: EX-99.(E)(12)
+  filed: '2025-09-29'
+  url: https://www.sec.gov/Archives/edgar/data/1827506/000110465925094103/tm2527010d8_ex99-e12.htm
+  sha1: 0c83b8fe9194db258d29e6a8adc5ac4833e308db
+  words: 2304
+  title: '[Signature Page to Exclusivity Agreement]'
+  family: other-deal-document
+- id: 0001104659-25-094103:tm2527010d8_ex99-e13.htm
+  cik: 1827506
+  filer: Tourmaline Bio, Inc.  (TRML)
+  form: SC 14D9
+  exhibit: EX-99.(E)(13)
+  filed: '2025-09-29'
+  url: https://www.sec.gov/Archives/edgar/data/1827506/000110465925094103/tm2527010d8_ex99-e13.htm
+  sha1: 45d5b1adc8a087b4f02198e346dc1172e196cfa2
+  words: 6629
+  title: null
+  family: confidentiality-agreement
+  duplicate_of: 0001104659-25-094086:tm2527010d2_ex99-d2.htm
+- id: 0001193125-25-226730:d14333dex99d3.htm
+  cik: 1785173
+  filer: 89bio, Inc.  (ETNB)
+  form: SC TO-T
+  exhibit: EX-99.(D)(3)
+  filed: '2025-10-01'
+  url: https://www.sec.gov/Archives/edgar/data/1785173/000119312525226730/d14333dex99d3.htm
+  sha1: bce460ee070f46ff6c46886c6390730c8b74413a
+  words: 1837
+  title: NON-DISCLOSURE AGREEMENT
+  family: confidentiality-agreement
+  same_form_as: 0001193125-24-273492:d915110dex99d3.htm
+- id: 0001193125-25-226730:d14333dex99d4.htm
+  cik: 1785173
+  filer: 89bio, Inc.  (ETNB)
+  form: SC TO-T
+  exhibit: EX-99.(D)(4)
+  filed: '2025-10-01'
+  url: https://www.sec.gov/Archives/edgar/data/1785173/000119312525226730/d14333dex99d4.htm
+  sha1: f56a70ba61c3ebebe08db3c21032f2efaa29e8ff
+  words: 266
+  title: FIRST AMENDMENT TO NON-DISCLOSURE AGREEMENT
+  family: amendment-only
+- id: 0001193125-25-226874:d947997dex99e2.htm
+  cik: 1785173
+  filer: 89bio, Inc.  (ETNB)
+  form: SC 14D9
+  exhibit: EX-99.(E)(2)
+  filed: '2025-10-01'
+  url: https://www.sec.gov/Archives/edgar/data/1785173/000119312525226874/d947997dex99e2.htm
+  sha1: 8cbce099d2a78bf5192ab7a3532a3856480e2917
+  words: 2097
+  title: NON-DISCLOSURE AGREEMENT
+  family: confidentiality-agreement
+  duplicate_of: 0001193125-25-226730:d14333dex99d3.htm
+- id: 0001193125-25-244292:d15006dex99d2.htm
+  cik: 1651311
+  filer: Merus N.V.  (MRUS)
+  form: SC TO-T
+  exhibit: EX-99.(D)(2)
+  filed: '2025-10-21'
+  url: https://www.sec.gov/Archives/edgar/data/1651311/000119312525244292/d15006dex99d2.htm
+  sha1: 645442a67bd8bf12c1fd45c1e3f8d20647b3aaae
+  words: 5194
+  title: 'Re: Confidentiality Agreement'
+  family: confidentiality-agreement
+- id: 0001193125-25-244292:d15006dex99d3.htm
+  cik: 1651311
+  filer: Merus N.V.  (MRUS)
+  form: SC TO-T
+  exhibit: EX-99.(D)(3)
+  filed: '2025-10-21'
+  url: https://www.sec.gov/Archives/edgar/data/1651311/000119312525244292/d15006dex99d3.htm
+  sha1: 61d711e975da07ecd758237568790fa0de4a0401
+  words: 1092
+  title: Exclusivity Agreement
+  family: other-deal-document
+- id: 0001193125-25-248727:d54584dex99d5.htm
+  cik: 1785173
+  filer: 89bio, Inc.  (ETNB)
+  form: SC TO-T/A
+  exhibit: EX-99.(D)(5)
+  filed: '2025-10-23'
+  url: https://www.sec.gov/Archives/edgar/data/1785173/000119312525248727/d54584dex99d5.htm
+  sha1: 2a5a78b909ce3b33baa57d2dba78e60ad9139f5f
+  words: 14473
+  title: FORM OF CONTINGENT VALUE RIGHTS AGREEMENT
+  family: other-deal-document
+- id: 0001193125-25-272330:d67752dex99d4.htm
+  cik: 1501756
+  filer: Adverum Biotechnologies, Inc.  (ADVM)
+  form: SC TO-T
+  exhibit: EX-99.(D)(4)
+  filed: '2025-11-07'
+  url: https://www.sec.gov/Archives/edgar/data/1501756/000119312525272330/d67752dex99d4.htm
+  sha1: 0ea6d85d7160d1706924dfd6e4b6864609f598d2
+  words: 1621
+  title: null
+  family: confidentiality-agreement
+  same_form_as: 0001193125-23-186293:d497638dex99d6.htm
+- id: 0001193125-25-272330:d67752dex99d5.htm
+  cik: 1501756
+  filer: Adverum Biotechnologies, Inc.  (ADVM)
+  form: SC TO-T
+  exhibit: EX-99.(D)(5)
+  filed: '2025-11-07'
+  url: https://www.sec.gov/Archives/edgar/data/1501756/000119312525272330/d67752dex99d5.htm
+  sha1: 8f64bdcad7c2ec399ae61aa359c94c29491d4c89
+  words: 379
+  title: FIRST AMENDMENT TO CONFIDENTIALITY AGREEMENT
+  family: amendment-only
+- id: 0001193125-25-283849:d944241dex99d2.htm
+  cik: 1403708
+  filer: Evoke Pharma Inc  (EVOK)
+  form: SC TO-T
+  exhibit: EX-99.(D)(2)
+  filed: '2025-11-17'
+  url: https://www.sec.gov/Archives/edgar/data/1403708/000119312525283849/d944241dex99d2.htm
+  sha1: 5d392d596592a84a896621209bce2dddd088f097
+  words: 3923
+  title: Mutual Confidentiality Agreement
+  family: confidentiality-agreement
+- id: 0001193125-25-283901:d886981dex99e2.htm
+  cik: 1403708
+  filer: Evoke Pharma Inc  (EVOK)
+  form: SC 14D9
+  exhibit: EX-99.(E)(2)
+  filed: '2025-11-17'
+  url: https://www.sec.gov/Archives/edgar/data/1403708/000119312525283901/d886981dex99e2.htm
+  sha1: 544b3586ac62320132aea10fcd1a1b69e924d586
+  words: 3923
+  title: Mutual Confidentiality Agreement
+  family: confidentiality-agreement
+  duplicate_of: 0001193125-25-283849:d944241dex99d2.htm
+- id: 0001104659-25-118858:tm2532528d1_exd4.htm
+  cik: 1442836
+  filer: Mersana Therapeutics, Inc.  (MRSN)
+  form: SC TO-T
+  exhibit: EX-99.(D)(4)
+  filed: '2025-12-05'
+  url: https://www.sec.gov/Archives/edgar/data/1442836/000110465925118858/tm2532528d1_exd4.htm
+  sha1: 40aaa9cad239387ea20d29e255243a6c7bdb1e33
+  words: 3132
+  title: MUTUAL CONFIDENTIALITY AGREEMENT
+  family: confidentiality-agreement
+- id: 0001193125-25-309877:d78449dex99d1.htm
+  cik: 1610618
+  filer: Cidara Therapeutics, Inc.  (CDTX)
+  form: SC TO-T
+  exhibit: EX-99.(D)(1)
+  filed: '2025-12-05'
+  url: https://www.sec.gov/Archives/edgar/data/1610618/000119312525309877/d78449dex99d1.htm
+  sha1: 979805afbcd9b53fb9dd42b8bd41bd2441736f10
+  words: 52163
+  title: AGREEMENT AND PLAN OF MERGER
+  family: other-deal-document
+- id: 0001193125-25-309970:d59361dex99e1.htm
+  cik: 1610618
+  filer: Cidara Therapeutics, Inc.  (CDTX)
+  form: SC 14D9
+  exhibit: EX-99.(E)(1)
+  filed: '2025-12-05'
+  url: https://www.sec.gov/Archives/edgar/data/1610618/000119312525309970/d59361dex99e1.htm
+  sha1: 704d5ed45147e15f9b8fbf69376d4ce77becd6b4
+  words: 52178
+  title: AGREEMENT AND PLAN OF MERGER
+  family: other-deal-document
+  duplicate_of: 0001193125-25-309877:d78449dex99d1.htm
+- id: 0001193125-25-332153:d34720dex99d4.htm
+  cik: 1697532
+  filer: Applied Therapeutics, Inc.  (APLT)
+  form: SC TO-T
+  exhibit: EX-99.(D)(4)
+  filed: '2025-12-29'
+  url: https://www.sec.gov/Archives/edgar/data/1697532/000119312525332153/d34720dex99d4.htm
+  sha1: 123728e91843ea852d4aa19db9b426f84b1ee93a
+  words: 6086
+  title: null
+  family: confidentiality-agreement
+- id: 0001193125-25-335440:d84762dex99e2.htm
+  cik: 1697532
+  filer: Applied Therapeutics, Inc.  (APLT)
+  form: SC 14D9
+  exhibit: EX-99.(E)(2)
+  filed: '2025-12-29'
+  url: https://www.sec.gov/Archives/edgar/data/1697532/000119312525335440/d84762dex99e2.htm
+  sha1: 3f224f337b5785e80b8427bd6ead2d04fde4b7d7
+  words: 6086
+  title: null
+  family: confidentiality-agreement
+  duplicate_of: 0001193125-25-332153:d34720dex99d4.htm
+- id: 0001193125-26-008905:d95653dex99d2.htm
+  cik: 1733294
+  filer: Generation Bio Co.  (GBIO)
+  form: SC TO-T
+  exhibit: EX-99.(D)(2)
+  filed: '2026-01-09'
+  url: https://www.sec.gov/Archives/edgar/data/1733294/000119312526008905/d95653dex99d2.htm
+  sha1: 7e3b9920dfcba32791f9683e05fb9ccb79ca299c
+  words: 4084
+  title: MUTUAL NONDISCLOSURE AGREEMENT
+  family: confidentiality-agreement
+- id: 0001193125-26-009651:d37469dex99d1.htm
+  cik: 1029142
+  filer: DYNAVAX TECHNOLOGIES CORP  (DVAX)
+  form: SC TO-T
+  exhibit: EX-99.(D)(1)
+  filed: '2026-01-12'
+  url: https://www.sec.gov/Archives/edgar/data/1029142/000119312526009651/d37469dex99d1.htm
+  sha1: 45d44d774a64cac0a933f4e377af0bd15180bb54
+  words: 55740
+  title: AGREEMENT AND PLAN OF MERGER
+  family: other-deal-document
+- id: 0001193125-26-009651:d37469dex99d2.htm
+  cik: 1029142
+  filer: DYNAVAX TECHNOLOGIES CORP  (DVAX)
+  form: SC TO-T
+  exhibit: EX-99.(D)(2)
+  filed: '2026-01-12'
+  url: https://www.sec.gov/Archives/edgar/data/1029142/000119312526009651/d37469dex99d2.htm
+  sha1: 047894e6e7819404b482090c20d8bb4cfdcd8591
+  words: 5309
+  title: null
+  family: confidentiality-agreement
+  same_form_as: 0001193125-22-121682:d355864dex99d2.htm
+- id: 0001193125-26-009651:d37469dex99d3.htm
+  cik: 1029142
+  filer: DYNAVAX TECHNOLOGIES CORP  (DVAX)
+  form: SC TO-T
+  exhibit: EX-99.(D)(3)
+  filed: '2026-01-12'
+  url: https://www.sec.gov/Archives/edgar/data/1029142/000119312526009651/d37469dex99d3.htm
+  sha1: db7282db0c759ae07f9124b1773df544a4c77209
+  words: 440
+  title: AMENDMENT NO. 1 TO CONFIDENTIALITY AGREEMENT
+  family: amendment-only
+- id: 0001193125-26-009651:d37469dex99d4.htm
+  cik: 1029142
+  filer: DYNAVAX TECHNOLOGIES CORP  (DVAX)
+  form: SC TO-T
+  exhibit: EX-99.(D)(4)
+  filed: '2026-01-12'
+  url: https://www.sec.gov/Archives/edgar/data/1029142/000119312526009651/d37469dex99d4.htm
+  sha1: 7fb90e64ae2a5b6ee4fb55af0a32c3bd0c32cb00
+  words: 1435
+  title: Project Samba – Exclusivity Agreement
+  family: other-deal-document
+  same_form_as: 0001193125-25-141704:d24097dex99d5.htm
+- id: 0001193125-26-032610:d35539dex99d4.htm
+  cik: 1673772
+  filer: RAPT Therapeutics, Inc.  (RAPT)
+  form: SC TO-T
+  exhibit: EX-99.(D)(4)
+  filed: '2026-02-02'
+  url: https://www.sec.gov/Archives/edgar/data/1673772/000119312526032610/d35539dex99d4.htm
+  sha1: 0f12c1209359c13ed76345d19d9564905c50da36
+  words: 5608
+  title: null
+  family: confidentiality-agreement
+- id: 0001193125-26-032610:d35539dex99d5.htm
+  cik: 1673772
+  filer: RAPT Therapeutics, Inc.  (RAPT)
+  form: SC TO-T
+  exhibit: EX-99.(D)(5)
+  filed: '2026-02-02'
+  url: https://www.sec.gov/Archives/edgar/data/1673772/000119312526032610/d35539dex99d5.htm
+  sha1: 3d68af0b730b5f49b77bce68b0614706bc75ac60
+  words: 2039
+  title: Agreement
+  family: other-deal-document
+- id: 0001193125-26-032610:d35539dex99d6.htm
+  cik: 1673772
+  filer: RAPT Therapeutics, Inc.  (RAPT)
+  form: SC TO-T
+  exhibit: EX-99.(D)(6)
+  filed: '2026-02-02'
+  url: https://www.sec.gov/Archives/edgar/data/1673772/000119312526032610/d35539dex99d6.htm
+  sha1: 65458213f75e2f13e73f3aebf90a1f7eb3ee7f53
+  words: 1180
+  title: 'RE: Exclusivity Agreement'
+  family: other-deal-document
+- id: 0001193125-26-091662:d94032dex99d5.htm
+  cik: 1372020
+  filer: Great Lakes Dredge & Dock CORP  (GLDD)
+  form: SC TO-T
+  exhibit: EX-99.(D)(5)
+  filed: '2026-03-04'
+  url: https://www.sec.gov/Archives/edgar/data/1372020/000119312526091662/d94032dex99d5.htm
+  sha1: c6311ac15cfe78dc4ea436f03afffb38eb961703
+  words: 5883
+  title: NON-DISCLOSURE AGREEMENT
+  family: confidentiality-agreement
+- id: 0001193125-26-091662:d94032dex99d6.htm
+  cik: 1372020
+  filer: Great Lakes Dredge & Dock CORP  (GLDD)
+  form: SC TO-T
+  exhibit: EX-99.(D)(6)
+  filed: '2026-03-04'
+  url: https://www.sec.gov/Archives/edgar/data/1372020/000119312526091662/d94032dex99d6.htm
+  sha1: dfde8343d762c09669a48a5ddceb39815f7c4166
+  words: 1551
+  title: null
+  family: confidentiality-agreement
+- id: 0001193125-26-091845:d47680dex99e2.htm
+  cik: 1372020
+  filer: Great Lakes Dredge & Dock CORP  (GLDD)
+  form: SC 14D9
+  exhibit: EX-99.(E)(2)
+  filed: '2026-03-04'
+  url: https://www.sec.gov/Archives/edgar/data/1372020/000119312526091845/d47680dex99e2.htm
+  sha1: 33256bc3b029c474970bfc5515f177bb6ded32e8
+  words: 5882
+  title: NON-DISCLOSURE AGREEMENT
+  family: confidentiality-agreement
+  duplicate_of: 0001193125-26-091662:d94032dex99d5.htm
+- id: 0001193125-26-091845:d47680dex99e9.htm
+  cik: 1372020
+  filer: Great Lakes Dredge & Dock CORP  (GLDD)
+  form: SC 14D9
+  exhibit: EX-99.(E)(9)
+  filed: '2026-03-04'
+  url: https://www.sec.gov/Archives/edgar/data/1372020/000119312526091845/d47680dex99e9.htm
+  sha1: 9210a7db2988237cbc95230d24e250605d898ca6
+  words: 1551
+  title: null
+  family: confidentiality-agreement
+  duplicate_of: 0001193125-26-091662:d94032dex99d6.htm
+- id: 0001104659-26-024755:tm267838d1_ex99-d9.htm
+  cik: 1786205
+  filer: Arcellx, Inc.  (ACLX)
+  form: SC TO-T
+  exhibit: EX-99.(D)(9)
+  filed: '2026-03-06'
+  url: https://www.sec.gov/Archives/edgar/data/1786205/000110465926024755/tm267838d1_ex99-d9.htm
+  sha1: 3ab245fc8c95777f9ec3abb829eeec6435967c0b
+  words: 3969
+  title: Accordingly, the parties to this letter agreement agree that
+  family: confidentiality-agreement
+- id: 0001104659-26-024793:tm267961d3_ex99-e2.htm
+  cik: 1786205
+  filer: Arcellx, Inc.  (ACLX)
+  form: SC 14D9
+  exhibit: EX-99.(E)(2)
+  filed: '2026-03-06'
+  url: https://www.sec.gov/Archives/edgar/data/1786205/000110465926024793/tm267961d3_ex99-e2.htm
+  sha1: 1a94f3a22491891b77e9b96cb7971f331960b6d6
+  words: 3999
+  title: Accordingly, the parties to this letter agreement agree that
+  family: confidentiality-agreement
+  duplicate_of: 0001104659-26-024755:tm267838d1_ex99-d9.htm
+- id: 0001193125-26-124957:d79657dex99d2.htm
+  cik: 1845337
+  filer: Day One Biopharmaceuticals, Inc.  (DAWN)
+  form: SC TO-T
+  exhibit: EX-99.(D)(2)
+  filed: '2026-03-26'
+  url: https://www.sec.gov/Archives/edgar/data/1845337/000119312526124957/d79657dex99d2.htm
+  sha1: b4685e1d8a88ff2859fb9617c13f42c27941fe29
+  words: 5415
+  title: MUTUAL CONFIDENTIALITY AGREEMENT
+  family: confidentiality-agreement
+  same_form_as: 0001193125-24-104867:d816533dex99d5.htm
+- id: 0001193125-26-124957:d79657dex99d3.htm
+  cik: 1845337
+  filer: Day One Biopharmaceuticals, Inc.  (DAWN)
+  form: SC TO-T
+  exhibit: EX-99.(D)(3)
+  filed: '2026-03-26'
+  url: https://www.sec.gov/Archives/edgar/data/1845337/000119312526124957/d79657dex99d3.htm
+  sha1: bde9f910e6b416c9394bc79b1930feb3e8d60a66
+  words: 1974
+  title: (Exclusivity Agreement)
+  family: other-deal-document
+- id: 0001193125-26-131754:d132042dex99d3.htm
+  cik: 1603652
+  filer: Urgent.ly Inc.  (ULY, ULYX)
+  form: SC TO-T
+  exhibit: EX-99.(D)(3)
+  filed: '2026-03-30'
+  url: https://www.sec.gov/Archives/edgar/data/1603652/000119312526131754/d132042dex99d3.htm
+  sha1: 743355f8446f4699a7bd8aae787ae27a02cf6f41
+  words: 6867
+  title: Non-Disclosure Agreement
+  family: confidentiality-agreement
+  same_form_as: 0001193125-23-235026:d504119dex99d2.htm
+- id: 0001193125-26-144514:d43298dex99d2.htm
+  cik: 1831363
+  filer: Terns Pharmaceuticals, Inc.  (TERN)
+  form: SC TO-T
+  exhibit: EX-99.(D)(2)
+  filed: '2026-04-07'
+  url: https://www.sec.gov/Archives/edgar/data/1831363/000119312526144514/d43298dex99d2.htm
+  sha1: b392ac44a21db28ab327cbeffa475b0674c5bdfe
+  words: 2123
+  title: MUTUAL CONFIDENTIAL DISCLOSURE AGREEMENT
+  family: confidentiality-agreement
+- id: 0001193125-26-144514:d43298dex99d5.htm
+  cik: 1831363
+  filer: Terns Pharmaceuticals, Inc.  (TERN)
+  form: SC TO-T
+  exhibit: EX-99.(D)(5)
+  filed: '2026-04-07'
+  url: https://www.sec.gov/Archives/edgar/data/1831363/000119312526144514/d43298dex99d5.htm
+  sha1: 4a70e5eb38b69298851c906c6be03f8d965685ca
+  words: 2303
+  title: AMENDMENT NO. 3 TO MUTUAL CONFIDENTIALITY AGREEMENT
+  family: amendment-only
+- id: 0001193125-26-144549:d128161dex99e4.htm
+  cik: 1831363
+  filer: Terns Pharmaceuticals, Inc.  (TERN)
+  form: SC 14D9
+  exhibit: EX-99.(E)(4)
+  filed: '2026-04-07'
+  url: https://www.sec.gov/Archives/edgar/data/1831363/000119312526144549/d128161dex99e4.htm
+  sha1: 2c298b21e2777366631b4135691d2ae9c81e0147
+  words: 2123
+  title: MUTUAL CONFIDENTIAL DISCLOSURE AGREEMENT
+  family: confidentiality-agreement
+  duplicate_of: 0001193125-26-144514:d43298dex99d2.htm
+- id: 0001193125-26-144549:d128161dex99e7.htm
+  cik: 1831363
+  filer: Terns Pharmaceuticals, Inc.  (TERN)
+  form: SC 14D9
+  exhibit: EX-99.(E)(7)
+  filed: '2026-04-07'
+  url: https://www.sec.gov/Archives/edgar/data/1831363/000119312526144549/d128161dex99e7.htm
+  sha1: d87fd4e616bd04d3e3cc5f9809d233e1376cbf28
+  words: 2303
+  title: AMENDMENT NO. 3 TO MUTUAL CONFIDENTIALITY AGREEMENT
+  family: amendment-only
+  duplicate_of: 0001193125-26-144514:d43298dex99d5.htm
+- id: 0001140361-26-014344:ny20070168x1_d2.htm
+  cik: 1645666
+  filer: Kezar Life Sciences, Inc.  (KZR)
+  form: SC TO-T
+  exhibit: EX-99.D2
+  filed: '2026-04-13'
+  url: https://www.sec.gov/Archives/edgar/data/1645666/000114036126014344/ny20070168x1_d2.htm
+  sha1: 7bf13a090e5409cd4882b36f1f45fb3eb209e372
+  words: 5021
+  title: null
+  family: confidentiality-agreement
+  same_form_as: 0001193125-26-032610:d35539dex99d4.htm
+- id: 0001193125-26-153814:d119834dex99d4.htm
+  cik: 1492422
+  filer: Apellis Pharmaceuticals, Inc.  (APLS)
+  form: SC TO-T
+  exhibit: EX-99.(D)(4)
+  filed: '2026-04-14'
+  url: https://www.sec.gov/Archives/edgar/data/1492422/000119312526153814/d119834dex99d4.htm
+  sha1: 55016b36ffd2137f0e61cc3d468bb654cefa28cb
+  words: 5527
+  title: null
+  family: confidentiality-agreement
+- id: 0001193125-26-153814:d119834dex99d5.htm
+  cik: 1492422
+  filer: Apellis Pharmaceuticals, Inc.  (APLS)
+  form: SC TO-T
+  exhibit: EX-99.(D)(5)
+  filed: '2026-04-14'
+  url: https://www.sec.gov/Archives/edgar/data/1492422/000119312526153814/d119834dex99d5.htm
+  sha1: 06c964830ff1605945f51242cafc08f7daa0812b
+  words: 460
+  title: AMENDMENT NO. 1 TO CONFIDENTIALITY AGREEMENT
+  family: amendment-only
+- id: 0001140361-26-015053:ef20070541_ex99-e10.htm
+  cik: 1829280
+  filer: Forian Inc.  (FORA)
+  form: SC 14D9
+  exhibit: EX-99.(E)(10)
+  filed: '2026-04-16'
+  url: https://www.sec.gov/Archives/edgar/data/1829280/000114036126015053/ef20070541_ex99-e10.htm
+  sha1: 2d3eb7398bd701c243988e65eebb405cd836d9de
+  words: 8579
+  title: EMPLOYMENT AGREEMENT
+  family: other-deal-document
+- id: 0001193125-26-162715:d140647dex99d3.htm
+  cik: 1484565
+  filer: SOLENO THERAPEUTICS INC  (SLNO)
+  form: SC TO-T
+  exhibit: EX-99.(D)(3)
+  filed: '2026-04-20'
+  url: https://www.sec.gov/Archives/edgar/data/1484565/000119312526162715/d140647dex99d3.htm
+  sha1: b2e76e2fa3083d327608ad1e5413d9f0ecda5c31
+  words: 6644
+  title: 23. EACH PARTY HERETO HEREBY IRREVOCABLY WAIVES ANY AND ALL RIGHT TO TRIAL BY JURY IN ANY LEGAL PROCEEDING
+    ARISING OUT OF OR RELATING TO THIS LETTER AGREEMENT
+  family: confidentiality-agreement
+- id: 0001140361-26-020397:ef20072576_ex99-d5.htm
+  cik: 1645666
+  filer: Kezar Life Sciences, Inc.  (KZR)
+  form: SC TO-T/A
+  exhibit: EX-99.D5
+  filed: '2026-05-11'
+  url: https://www.sec.gov/Archives/edgar/data/1645666/000114036126020397/ef20072576_ex99-d5.htm
+  sha1: ef5cae2f2498a4b1e11f1dce7b3ef110850e5abb
+  words: 17185
+  title: CONTINGENT VALUE RIGHTS AGREEMENT
+  family: other-deal-document
+- id: 0001140361-26-020935:ny20071872x1_exd2.htm
+  cik: 1348911
+  filer: KalVista Pharmaceuticals, Inc.  (KALV)
+  form: SC TO-T
+  exhibit: EX-99.D2
+  filed: '2026-05-13'
+  url: https://www.sec.gov/Archives/edgar/data/1348911/000114036126020935/ny20071872x1_exd2.htm
+  sha1: 9bd8ced182f4ad63d151a9d31e2b9b0cc4673c8d
+  words: 1950
+  title: Mutual Confidentiality Agreement
+  family: confidentiality-agreement
+- id: 0001140361-26-020935:ny20071872x1_exd3.htm
+  cik: 1348911
+  filer: KalVista Pharmaceuticals, Inc.  (KALV)
+  form: SC TO-T
+  exhibit: EX-99.D3
+  filed: '2026-05-13'
+  url: https://www.sec.gov/Archives/edgar/data/1348911/000114036126020935/ny20071872x1_exd3.htm
+  sha1: 8744a3f99f5d781f43942347fd27ab4bae9aa8a6
+  words: 1302
+  title: FIRST AMENDMENT TO MUTUAL CONFIDENTIALITY AGREEMENT
+  family: amendment-only
+- id: 0001140361-26-024731:ny20068687x1_exd4.htm
+  cik: 320017
+  filer: LISATA THERAPEUTICS, INC.  (LSTA)
+  form: SC TO-T
+  exhibit: EX-99.D4
+  filed: '2026-06-10'
+  url: https://www.sec.gov/Archives/edgar/data/320017/000114036126024731/ny20068687x1_exd4.htm
+  sha1: add1df3fe9b1623edd0ee590c81d0ec46ca82414
+  words: 2445
+  title: MUTUAL NONDISCLOSURE AGREEMENT
+  family: confidentiality-agreement
+- id: 0001140361-26-024731:ny20068687x1_exd7.htm
+  cik: 320017
+  filer: LISATA THERAPEUTICS, INC.  (LSTA)
+  form: SC TO-T
+  exhibit: EX-99.D7
+  filed: '2026-06-10'
+  url: https://www.sec.gov/Archives/edgar/data/320017/000114036126024731/ny20068687x1_exd7.htm
+  sha1: 70f62fa85a183616dd66d92bd7afa76ce93fbaec
+  words: 2272
+  title: (g) WAIVER OF JURY TRIAL. EACH PARTY HEREBY IRREVOCABLY WAIVES ANY AND ALL RIGHT TO TRIAL BY JURY IN ANY
+    LEGAL PROCEEDING ARISING OUT OF OR RELATED TO THIS AGREEMENT
+  family: amendment-only
+- id: 0001140361-26-024737:ny20069664x1_exe2.htm
+  cik: 320017
+  filer: LISATA THERAPEUTICS, INC.  (LSTA)
+  form: SC 14D9
+  exhibit: EX-99.(E)(2)
+  filed: '2026-06-10'
+  url: https://www.sec.gov/Archives/edgar/data/320017/000114036126024737/ny20069664x1_exe2.htm
+  sha1: b3cc0d8cdd3631e449f58eb05ceef30854c88d02
+  words: 2445
+  title: MUTUAL NONDISCLOSURE AGREEMENT
+  family: confidentiality-agreement
+  duplicate_of: 0001140361-26-024731:ny20068687x1_exd4.htm
+- id: 0001140361-26-024737:ny20069664x1_exe5.htm
+  cik: 320017
+  filer: LISATA THERAPEUTICS, INC.  (LSTA)
+  form: SC 14D9
+  exhibit: EX-99.(E)(5)
+  filed: '2026-06-10'
+  url: https://www.sec.gov/Archives/edgar/data/320017/000114036126024737/ny20069664x1_exe5.htm
+  sha1: 5cf68ac629a5349defbbad959c58bce2e6eea4e3
+  words: 2272
+  title: (g) WAIVER OF JURY TRIAL. EACH PARTY HEREBY IRREVOCABLY WAIVES ANY AND ALL RIGHT TO TRIAL BY JURY IN ANY
+    LEGAL PROCEEDING ARISING OUT OF OR RELATED TO THIS AGREEMENT
+  family: amendment-only
+  duplicate_of: 0001140361-26-024731:ny20068687x1_exd7.htm
+- id: 0001104659-26-078510:tm2617977d3_ex99-d5.htm
+  cik: 1806201
+  filer: Open Lending Corp  (LPRO)
+  form: SC TO-T
+  exhibit: EX-99.(D)(5)
+  filed: '2026-06-29'
+  url: https://www.sec.gov/Archives/edgar/data/1806201/000110465926078510/tm2617977d3_ex99-d5.htm
+  sha1: 3e9a787132cb70e33b8bb7495171932bc733e5ae
+  words: 4588
+  title: 'RE: Nondisclosure Agreement'
+  family: confidentiality-agreement
+- id: 0001493152-26-033068:ex-e2.htm
+  cik: 727346
+  filer: SELECTIS HEALTH, INC.
+  form: SC 14D9
+  exhibit: EX-99.(E)(2)
+  filed: '2026-07-13'
+  url: https://www.sec.gov/Archives/edgar/data/727346/000149315226033068/ex-e2.htm
+  sha1: b72ca6d6f17be535ccc08dcf425dc0db0f44d692
+  words: 2051
+  title: MUTUAL CONFIDENTIALITY AGREEMENT
+  family: confidentiality-agreement
+- id: 0001140361-26-031504:ny20079488x1_d3.htm
+  cik: 1419041
+  filer: Forte Biosciences, Inc.  (FBRX)
+  form: SC TO-T
+  exhibit: EX-99.D3
+  filed: '2026-08-06'
+  url: https://www.sec.gov/Archives/edgar/data/1419041/000114036126031504/ny20079488x1_d3.htm
+  sha1: 344c7fcf57ad1624445c3a375d513caff9ef3944
+  words: 1773
+  title: null
+  family: confidentiality-agreement
+- id: 0001140361-26-031507:ny20079529x1_exe2.htm
+  cik: 1419041
+  filer: Forte Biosciences, Inc.  (FBRX)
+  form: SC 14D9
+  exhibit: EX-99.(E)(2)
+  filed: '2026-08-06'
+  url: https://www.sec.gov/Archives/edgar/data/1419041/000114036126031507/ny20079529x1_exe2.htm
+  sha1: c4af691071329070f7ca26c7d40d8445b61f6ed9
+  words: 1776
+  title: null
+  family: confidentiality-agreement
+  duplicate_of: 0001140361-26-031504:ny20079488x1_d3.htm
+- id: 0001193125-26-393827:d160557dex99d3.htm
+  cik: 1637873
+  filer: ACV Auctions Inc.  (ACVA)
+  form: SC TO-T
+  exhibit: EX-99.(D)(3)
+  filed: '2026-09-17'
+  url: https://www.sec.gov/Archives/edgar/data/1637873/000119312526393827/d160557dex99d3.htm
+  sha1: 3c78e85c23f3ae9347f3e9798f348c57bfcb9e0e
+  words: 2313
+  title: null
+  family: confidentiality-agreement
+- id: 0001140361-26-040176:ny20082824x1_exd4.htm
+  cik: 1351636
+  filer: SOUNDTHINKING, INC.  (SSTI)
+  form: SC TO-T
+  exhibit: EX-99.(D)(4)
+  filed: '2026-10-20'
+  url: https://www.sec.gov/Archives/edgar/data/1351636/000114036126040176/ny20082824x1_exd4.htm
+  sha1: 9a78a2b725a733d50f837133d909e20bca9eff5b
+  words: 5376
+  title: null
+  family: other-deal-document
+  same_form_as: 0001140361-25-023733:ny20049478x2_exd3.htm
+- id: 0001140361-26-040176:ny20082824x1_exd6.htm
+  cik: 1351636
+  filer: SOUNDTHINKING, INC.  (SSTI)
+  form: SC TO-T
+  exhibit: EX-99.(D)(6)
+  filed: '2026-10-20'
+  url: https://www.sec.gov/Archives/edgar/data/1351636/000114036126040176/ny20082824x1_exd6.htm
+  sha1: af53408b8a3d480aea76861150c77a248187f34a
+  words: 7119
+  title: null
+  family: other-deal-document
+  same_form_as: 0001140361-25-023733:ny20049478x2_exd5.htm
+- id: 0001140361-26-040176:ny20082824x1_exd7.htm
+  cik: 1351636
+  filer: SOUNDTHINKING, INC.  (SSTI)
+  form: SC TO-T
+  exhibit: EX-99.(D)(7)
+  filed: '2026-10-20'
+  url: https://www.sec.gov/Archives/edgar/data/1351636/000114036126040176/ny20082824x1_exd7.htm
+  sha1: 33639343ee0529d74e0c2defa05ad242d5c8e713
+  words: 1900
+  title: EXCLUSIVITY AGREEMENT
+  family: other-deal-document
+- id: 0001140361-26-040176:ny20082824x1_exd8.htm
+  cik: 1351636
+  filer: SOUNDTHINKING, INC.  (SSTI)
+  form: SC TO-T
+  exhibit: EX-99.(D)(8)
+  filed: '2026-10-20'
+  url: https://www.sec.gov/Archives/edgar/data/1351636/000114036126040176/ny20082824x1_exd8.htm
+  sha1: adcc182969fb89e57c34fd2e6a85d4d6581ff249
+  words: 1577
+  title: EXCLUSIVITY AGREEMENT
+  family: other-deal-document
+  same_form_as: 0001140361-26-040176:ny20082824x1_exd7.htm
+- id: 0001683168-26-007992:brightflixx_exd1.htm
+  cik: 1376793
+  filer: Cavitation Technologies, Inc.  (CVAT)
+  form: SC TO-T
+  exhibit: EX-99.(D)(1)
+  filed: '2026-10-20'
+  url: https://www.sec.gov/Archives/edgar/data/1376793/000168316826007992/brightflixx_exd1.htm
+  sha1: ee34df8836a9324e876146e0573bbff6124d931a
+  words: 26011
+  title: null
+  family: other-deal-document
+- id: 0001683168-26-007992:brightflixx_exd2.htm
+  cik: 1376793
+  filer: Cavitation Technologies, Inc.  (CVAT)
+  form: SC TO-T
+  exhibit: EX-99.(D)(2)
+  filed: '2026-10-20'
+  url: https://www.sec.gov/Archives/edgar/data/1376793/000168316826007992/brightflixx_exd2.htm
+  sha1: da286e2d6e3a1771710ed8af8a85899de91fee12
+  words: 20972
+  title: null
+  family: other-deal-document
+- id: 0001683168-26-007992:brightflixx_exd3.htm
+  cik: 1376793
+  filer: Cavitation Technologies, Inc.  (CVAT)
+  form: SC TO-T
+  exhibit: EX-99.(D)(3)
+  filed: '2026-10-20'
+  url: https://www.sec.gov/Archives/edgar/data/1376793/000168316826007992/brightflixx_exd3.htm
+  sha1: 1267b0c6e9548a750cad9a9e85f4762a03839dc2
+  words: 3080
+  title: 5.01 Governing Law. THIS AGREEMENT SHALL BE GOVERNED BY AND CONSTRUED IN ACCORDANCE WITH LAWS OF THE STATE
+    OF NEVADA (USA) WITHOUT REFERENCE OR REGARD TO ITS CONFLICTS OF LAWS OR CHOICE OF LAWS PRINCI
+  family: confidentiality-agreement
+- id: 0001683168-26-007992:brightflixx_exd4.htm
+  cik: 1376793
+  filer: Cavitation Technologies, Inc.  (CVAT)
+  form: SC TO-T
+  exhibit: EX-99.(D)(4)
+  filed: '2026-10-20'
+  url: https://www.sec.gov/Archives/edgar/data/1376793/000168316826007992/brightflixx_exd4.htm
+  sha1: 75f73501c5305b1622d57253f6be052e33ffbd12
+  words: 3087
+  title: 5.01 Governing Law. THIS AGREEMENT SHALL BE GOVERNED BY AND CONSTRUED IN ACCORDANCE WITH LAWS OF THE STATE
+    OF DELAWARE (USA) WITHOUT REFERENCE OR REGARD TO ITS CONFLICTS OF LAWS OR CHOICE OF LAWS PRIN
+  family: confidentiality-agreement
+  duplicate_of: 0001683168-26-007992:brightflixx_exd3.htm
+- id: 0001193125-26-435071:d153599dex99d3.htm
+  cik: 875657
+  filer: ULTRALIFE CORP  (ULBI)
+  form: SC TO-T
+  exhibit: EX-99.(D)(3)
+  filed: '2026-10-28'
+  url: https://www.sec.gov/Archives/edgar/data/875657/000119312526435071/d153599dex99d3.htm
+  sha1: 81d1de5ff878e359e15c472c59ce2308d15ebfba
+  words: 3660
+  title: Effect of Merger and Merger Consideration
+  family: other-deal-document
+- id: 0001437749-26-033810:ex_1032975.htm
+  cik: 875657
+  filer: ULTRALIFE CORP  (ULBI)
+  form: SC 14D9
+  exhibit: EX-99.E2
+  filed: '2026-10-28'
+  url: https://www.sec.gov/Archives/edgar/data/875657/000143774926033810/ex_1032975.htm
+  sha1: f9b73f2e4eca470316fcfb16f77b5c67dbdd540b
+  words: 3662
+  title: null
+  family: other-deal-document
+  duplicate_of: 0001193125-26-435071:d153599dex99d3.htm
+- id: 0001140361-26-041224:ny20084254x1_exd2.htm
+  cik: 1396814
+  filer: Pacira BioSciences, Inc.  (PCRX)
+  form: SC TO-T
+  exhibit: EX-99.(D)(2)
+  filed: '2026-10-30'
+  url: https://www.sec.gov/Archives/edgar/data/1396814/000114036126041224/ny20084254x1_exd2.htm
+  sha1: 092cfa6a302c26d7acc6c47e58e164fe9a4ef831
+  words: 5443
+  title: AGREEMENT
+  family: confidentiality-agreement
+- id: 0001104659-26-130588:tm2629659d2_ex99-d1.htm
+  cik: 1843586
+  filer: Oatly Group AB  (OTLY)
+  form: SC TO-T
+  exhibit: EX-99.(D)(1)
+  filed: '2026-11-20'
+  url: https://www.sec.gov/Archives/edgar/data/1843586/000110465926130588/tm2629659d2_ex99-d1.htm
+  sha1: 2ba98a992f438a2bb66edaf5e17bf034c2c272ce
+  words: 22359
+  title: TRANSACTION AGREEMENT
+  family: other-deal-document
+- id: 0001104659-26-130588:tm2629659d2_ex99-d4.htm
+  cik: 1843586
+  filer: Oatly Group AB  (OTLY)
+  form: SC TO-T
+  exhibit: EX-99.(D)(4)
+  filed: '2026-11-20'
+  url: https://www.sec.gov/Archives/edgar/data/1843586/000110465926130588/tm2629659d2_ex99-d4.htm
+  sha1: 007a0eafccd42ba1d8ae29f201a83851f5497e77
+  words: 1315
+  title: '[Signature Page to Confidentiality Agreement]'
+  family: confidentiality-agreement
+- id: 0001193125-26-473415:d193896dex99d4.htm
+  cik: 1380106
+  filer: RAPID MICRO BIOSYSTEMS, INC.  (RPID)
+  form: SC TO-T
+  exhibit: EX-99.(D)(4)
+  filed: '2026-11-24'
+  url: https://www.sec.gov/Archives/edgar/data/1380106/000119312526473415/d193896dex99d4.htm
+  sha1: 1b4975add719f13b6567da627e58c611553dae99
+  words: 3233
+  title: null
+  family: confidentiality-agreement
+- id: 0001193125-26-473415:d193896dex99d5.htm
+  cik: 1380106
+  filer: RAPID MICRO BIOSYSTEMS, INC.  (RPID)
+  form: SC TO-T
+  exhibit: EX-99.(D)(5)
+  filed: '2026-11-24'
+  url: https://www.sec.gov/Archives/edgar/data/1380106/000119312526473415/d193896dex99d5.htm
+  sha1: aa96083a79d67f5d865bda385f8a2241718bf395
+  words: 1364
+  title: Exclusivity Agreement
+  family: other-deal-document
+  same_form_as: 0001193125-25-244292:d15006dex99d3.htm
+- id: 0001104659-26-131889:tm2629816d3_ex99-d3.htm
+  cik: 1385818
+  filer: AYTU BIOPHARMA, INC  (AYTU)
+  form: SC TO-T
+  exhibit: EX-99.(D)(3)
+  filed: '2026-11-25'
+  url: https://www.sec.gov/Archives/edgar/data/1385818/000110465926131889/tm2629816d3_ex99-d3.htm
+  sha1: 47d14e2d0df401b8ded49193377aa79f68650a26
+  words: 3811
+  title: null
+  family: confidentiality-agreement
+- id: 0001104659-26-131889:tm2629816d3_ex99-d4.htm
+  cik: 1385818
+  filer: AYTU BIOPHARMA, INC  (AYTU)
+  form: SC TO-T
+  exhibit: EX-99.(D)(4)
+  filed: '2026-11-25'
+  url: https://www.sec.gov/Archives/edgar/data/1385818/000110465926131889/tm2629816d3_ex99-d4.htm
+  sha1: a9847eb4e3b63f0ffa2dd44d370b53e7b6199cb4
+  words: 1069
+  title: EXCLUSIVITY AGREEMENT
+  family: other-deal-document
+- id: 0001437749-26-038257:ex_1050601.htm
+  cik: 1385818
+  filer: AYTU BIOPHARMA, INC  (AYTU)
+  form: SC 14D9
+  exhibit: EX-99.E4
+  filed: '2026-11-25'
+  url: https://www.sec.gov/Archives/edgar/data/1385818/000143774926038257/ex_1050601.htm
+  sha1: 240669ee485ad6af4f0bd8a45e8a5eb59836d0d8
+  words: 3878
+  title: null
+  family: confidentiality-agreement
+  duplicate_of: 0001104659-26-131889:tm2629816d3_ex99-d3.htm
+- id: 0001437749-26-038257:ex_1050602.htm
+  cik: 1385818
+  filer: AYTU BIOPHARMA, INC  (AYTU)
+  form: SC 14D9
+  exhibit: EX-99.E10
+  filed: '2026-11-25'
+  url: https://www.sec.gov/Archives/edgar/data/1385818/000143774926038257/ex_1050602.htm
+  sha1: d83a6b215df7363023c0289c92bedc1e040952d4
+  words: 1068
+  title: EXCLUSIVITY AGREEMENT
+  family: other-deal-document
+  duplicate_of: 0001104659-26-131889:tm2629816d3_ex99-d4.htm

@@ -1,0 +1,1347 @@
+{
+ "what": "the vendor corpus's first reading scored against a blind second reading of a sample, every difference adjudicated twice against the text",
+ "rules": "scripts/vendor_second_reading.py (docstring), fixed 2026-12-04 before the sample was drawn",
+ "sample": {
+  "vendors": 36,
+  "seed": 20261204,
+  "replaced": [
+   {
+    "vendor": "Google (Gemini API)",
+    "cell": "ai/self-serve",
+    "reason": "text not fetched or its quotes not found in the text fetched"
+   },
+   {
+    "vendor": "Cisco",
+    "cell": "not-ai/enterprise",
+    "reason": "text not fetched or its quotes not found in the text fetched"
+   }
+  ],
+  "second_reader": [
+   "claude-opus (Agent model \"opus\")"
+  ],
+  "adjudicators": {
+   "a": "claude-fable-5-2",
+   "b": "claude-sonnet (Agent model \"sonnet\")",
+   "c": "claude-opus (Agent model \"opus\")"
+  }
+ },
+ "supplement": {
+  "what": "vendors outside the sample whose record carries an SLA or a breach-notification deadline, read a second time for those fields only (rules fixed 2026-12-05, before any was read); it scores the fields listed and nothing else",
+  "vendors": 33,
+  "fields": [
+   "breach_notification_hours",
+   "sla_credits_sole_remedy",
+   "sla_max_credit_pct",
+   "sla_plan_scope",
+   "sla_termination_right",
+   "sla_uptime_pct"
+  ],
+  "left_out": [
+   {
+    "vendor": "37signals",
+    "reason": "text not fetched or its quotes not found in the text fetched"
+   },
+   {
+    "vendor": "Adobe",
+    "reason": "text not fetched or its quotes not found in the text fetched"
+   },
+   {
+    "vendor": "Cisco",
+    "reason": "text not fetched or its quotes not found in the text fetched"
+   },
+   {
+    "vendor": "Glean",
+    "reason": "text not fetched or its quotes not found in the text fetched"
+   },
+   {
+    "vendor": "Microsoft",
+    "reason": "text not fetched or its quotes not found in the text fetched"
+   },
+   {
+    "vendor": "Sana",
+    "reason": "text not fetched or its quotes not found in the text fetched"
+   },
+   {
+    "vendor": "Zuora",
+    "reason": "text not fetched or its quotes not found in the text fetched"
+   }
+  ],
+  "second_reader": [
+   "claude-opus (Agent model \"opus\")"
+  ],
+  "limit": "A supplement vendor was chosen because the first reading found an SLA or a deadline: one the first reading missed altogether is not caught here."
+ },
+ "dpa_reading": {
+  "what": "the DPA terms (field set of 2026-12-05) are read from each vendor's DPA alone; a seeded draw of those DPAs was read a second time, blind, under references/vendor-dpa-terms-rubric.md, and scores the fields listed and nothing else",
+  "vendors": 36,
+  "fields": [
+   "subprocessor_notice",
+   "subprocessor_objection",
+   "data_deletion_at_exit",
+   "customer_audit_right",
+   "audit_reports",
+   "subprocessor_notice_days",
+   "data_deletion_days"
+  ],
+  "seed": 20261205,
+  "drawn": 36,
+  "dpas_read": 69,
+  "second_reader": [
+   "claude-opus (Agent model \"opus\")"
+  ]
+ },
+ "termination_reading": {
+  "what": "the termination terms (field set of 2026-12-06) are read from each vendor's main terms alone; a seeded draw of those texts was read a second time, blind, under references/vendor-termination-rubric.md, and scores the fields listed and nothing else",
+  "vendors": 36,
+  "fields": [
+   "customer_termination_for_cause",
+   "cure_period",
+   "refund_on_termination_for_cause",
+   "vendor_termination_for_convenience",
+   "cure_period_days"
+  ],
+  "seed": 20261206,
+  "drawn": 36,
+  "main_terms_read": 100,
+  "second_reader": [
+   "claude-sonnet (Agent model \"sonnet\")"
+  ]
+ },
+ "pass_rule": "first-reading accuracy of at least 0.9 on at least 15 compared calls; unresolved differences count against; a failed field is withheld from rates",
+ "limits": [
+  "Not expert labels. Two model readings that agree in error are not detected, so accuracy is an upper bound.",
+  "36 vendors: an accuracy near 90% carries an interval of roughly 10 points either way.",
+  "The sample is half AI products by design; it is a check on the reading, not a second estimate of any prevalence.",
+  "A page fetched for the check may differ from the page first read; vendors whose quotes were not found in the fetched text were replaced."
+ ],
+ "passed": [
+  "ai_product",
+  "arbitration",
+  "audit_reports",
+  "auto_renewal",
+  "beta_carveout",
+  "breach_notification",
+  "breach_notification_hours",
+  "cap_basis",
+  "cap_lookback_months",
+  "class_action_waiver",
+  "cure_period",
+  "cure_period_days",
+  "customer_audit_right",
+  "customer_data_training",
+  "customer_termination_for_cause",
+  "customer_tfc",
+  "data_deletion_at_exit",
+  "dpa_available",
+  "liability_cap",
+  "liability_supercap",
+  "model_deprecation_notice",
+  "output_ip_indemnity",
+  "output_ownership",
+  "publicity_rights",
+  "refund_on_termination_for_cause",
+  "renewal_notice_days",
+  "renewal_price_increase_cap",
+  "segment",
+  "sla_commitment",
+  "sla_credits_sole_remedy",
+  "sla_max_credit_pct",
+  "sla_plan_scope",
+  "sla_termination_right",
+  "sla_uptime_pct",
+  "subprocessor_notice",
+  "subprocessor_notice_days",
+  "subprocessor_objection",
+  "suspension_right",
+  "unilateral_amendment",
+  "vendor_ip_indemnity",
+  "vendor_termination_for_convenience",
+  "warranty_disclaimer"
+ ],
+ "failed": [],
+ "not_checked": [
+  "data_deletion_days"
+ ],
+ "fields": {
+  "liability_cap": {
+   "compared": 36,
+   "readings_agreed": 36,
+   "agreement": 1.0,
+   "agreement_wilson95": [
+    0.9036,
+    1.0
+   ],
+   "resolved_for_first": 0,
+   "resolved_for_second": 0,
+   "unresolved": 0,
+   "first_reading_accuracy": 1.0,
+   "accuracy_wilson95": [
+    0.9036,
+    1.0
+   ],
+   "both_present": 35,
+   "both_absent": 1,
+   "not_compared_unclear_or_na": 0,
+   "status": "passed"
+  },
+  "auto_renewal": {
+   "compared": 31,
+   "readings_agreed": 31,
+   "agreement": 1.0,
+   "agreement_wilson95": [
+    0.8897,
+    1.0
+   ],
+   "resolved_for_first": 0,
+   "resolved_for_second": 0,
+   "unresolved": 0,
+   "first_reading_accuracy": 1.0,
+   "accuracy_wilson95": [
+    0.8897,
+    1.0
+   ],
+   "both_present": 25,
+   "both_absent": 6,
+   "not_compared_unclear_or_na": 5,
+   "status": "passed"
+  },
+  "customer_tfc": {
+   "compared": 33,
+   "readings_agreed": 32,
+   "agreement": 0.9697,
+   "agreement_wilson95": [
+    0.8468,
+    0.9946
+   ],
+   "resolved_for_first": 0,
+   "resolved_for_second": 0,
+   "unresolved": 1,
+   "first_reading_accuracy": 0.9697,
+   "accuracy_wilson95": [
+    0.8468,
+    0.9946
+   ],
+   "both_present": 16,
+   "both_absent": 16,
+   "not_compared_unclear_or_na": 3,
+   "status": "passed"
+  },
+  "unilateral_amendment": {
+   "compared": 36,
+   "readings_agreed": 34,
+   "agreement": 0.9444,
+   "agreement_wilson95": [
+    0.8186,
+    0.9846
+   ],
+   "resolved_for_first": 0,
+   "resolved_for_second": 1,
+   "unresolved": 1,
+   "first_reading_accuracy": 0.9444,
+   "accuracy_wilson95": [
+    0.8186,
+    0.9846
+   ],
+   "both_present": 33,
+   "both_absent": 1,
+   "not_compared_unclear_or_na": 0,
+   "status": "passed"
+  },
+  "arbitration": {
+   "compared": 36,
+   "readings_agreed": 36,
+   "agreement": 1.0,
+   "agreement_wilson95": [
+    0.9036,
+    1.0
+   ],
+   "resolved_for_first": 0,
+   "resolved_for_second": 0,
+   "unresolved": 0,
+   "first_reading_accuracy": 1.0,
+   "accuracy_wilson95": [
+    0.9036,
+    1.0
+   ],
+   "both_present": 13,
+   "both_absent": 23,
+   "not_compared_unclear_or_na": 0,
+   "status": "passed"
+  },
+  "class_action_waiver": {
+   "compared": 36,
+   "readings_agreed": 36,
+   "agreement": 1.0,
+   "agreement_wilson95": [
+    0.9036,
+    1.0
+   ],
+   "resolved_for_first": 0,
+   "resolved_for_second": 0,
+   "unresolved": 0,
+   "first_reading_accuracy": 1.0,
+   "accuracy_wilson95": [
+    0.9036,
+    1.0
+   ],
+   "both_present": 17,
+   "both_absent": 19,
+   "not_compared_unclear_or_na": 0,
+   "status": "passed"
+  },
+  "vendor_ip_indemnity": {
+   "compared": 36,
+   "readings_agreed": 36,
+   "agreement": 1.0,
+   "agreement_wilson95": [
+    0.9036,
+    1.0
+   ],
+   "resolved_for_first": 0,
+   "resolved_for_second": 0,
+   "unresolved": 0,
+   "first_reading_accuracy": 1.0,
+   "accuracy_wilson95": [
+    0.9036,
+    1.0
+   ],
+   "both_present": 23,
+   "both_absent": 13,
+   "not_compared_unclear_or_na": 0,
+   "status": "passed"
+  },
+  "warranty_disclaimer": {
+   "compared": 36,
+   "readings_agreed": 36,
+   "agreement": 1.0,
+   "agreement_wilson95": [
+    0.9036,
+    1.0
+   ],
+   "resolved_for_first": 0,
+   "resolved_for_second": 0,
+   "unresolved": 0,
+   "first_reading_accuracy": 1.0,
+   "accuracy_wilson95": [
+    0.9036,
+    1.0
+   ],
+   "both_present": 35,
+   "both_absent": 1,
+   "not_compared_unclear_or_na": 0,
+   "status": "passed"
+  },
+  "dpa_available": {
+   "compared": 32,
+   "readings_agreed": 32,
+   "agreement": 1.0,
+   "agreement_wilson95": [
+    0.8928,
+    1.0
+   ],
+   "resolved_for_first": 0,
+   "resolved_for_second": 0,
+   "unresolved": 0,
+   "first_reading_accuracy": 1.0,
+   "accuracy_wilson95": [
+    0.8928,
+    1.0
+   ],
+   "both_present": 24,
+   "both_absent": 8,
+   "not_compared_unclear_or_na": 4,
+   "status": "passed"
+  },
+  "publicity_rights": {
+   "compared": 36,
+   "readings_agreed": 35,
+   "agreement": 0.9722,
+   "agreement_wilson95": [
+    0.8583,
+    0.9951
+   ],
+   "resolved_for_first": 0,
+   "resolved_for_second": 1,
+   "unresolved": 0,
+   "first_reading_accuracy": 0.9722,
+   "accuracy_wilson95": [
+    0.8583,
+    0.9951
+   ],
+   "both_present": 16,
+   "both_absent": 19,
+   "not_compared_unclear_or_na": 0,
+   "status": "passed"
+  },
+  "output_ownership": {
+   "compared": 15,
+   "readings_agreed": 15,
+   "agreement": 1.0,
+   "agreement_wilson95": [
+    0.7961,
+    1.0
+   ],
+   "resolved_for_first": 0,
+   "resolved_for_second": 0,
+   "unresolved": 0,
+   "first_reading_accuracy": 1.0,
+   "accuracy_wilson95": [
+    0.7961,
+    1.0
+   ],
+   "both_present": 13,
+   "both_absent": 2,
+   "not_compared_unclear_or_na": 21,
+   "status": "passed"
+  },
+  "output_ip_indemnity": {
+   "compared": 17,
+   "readings_agreed": 17,
+   "agreement": 1.0,
+   "agreement_wilson95": [
+    0.8157,
+    1.0
+   ],
+   "resolved_for_first": 0,
+   "resolved_for_second": 0,
+   "unresolved": 0,
+   "first_reading_accuracy": 1.0,
+   "accuracy_wilson95": [
+    0.8157,
+    1.0
+   ],
+   "both_present": 3,
+   "both_absent": 14,
+   "not_compared_unclear_or_na": 19,
+   "status": "passed"
+  },
+  "model_deprecation_notice": {
+   "compared": 18,
+   "readings_agreed": 18,
+   "agreement": 1.0,
+   "agreement_wilson95": [
+    0.8241,
+    1.0
+   ],
+   "resolved_for_first": 0,
+   "resolved_for_second": 0,
+   "unresolved": 0,
+   "first_reading_accuracy": 1.0,
+   "accuracy_wilson95": [
+    0.8241,
+    1.0
+   ],
+   "both_present": 0,
+   "both_absent": 18,
+   "not_compared_unclear_or_na": 18,
+   "status": "passed"
+  },
+  "liability_supercap": {
+   "compared": 36,
+   "readings_agreed": 36,
+   "agreement": 1.0,
+   "agreement_wilson95": [
+    0.9036,
+    1.0
+   ],
+   "resolved_for_first": 0,
+   "resolved_for_second": 0,
+   "unresolved": 0,
+   "first_reading_accuracy": 1.0,
+   "accuracy_wilson95": [
+    0.9036,
+    1.0
+   ],
+   "both_present": 4,
+   "both_absent": 32,
+   "not_compared_unclear_or_na": 0,
+   "status": "passed"
+  },
+  "sla_commitment": {
+   "compared": 32,
+   "readings_agreed": 32,
+   "agreement": 1.0,
+   "agreement_wilson95": [
+    0.8928,
+    1.0
+   ],
+   "resolved_for_first": 0,
+   "resolved_for_second": 0,
+   "unresolved": 0,
+   "first_reading_accuracy": 1.0,
+   "accuracy_wilson95": [
+    0.8928,
+    1.0
+   ],
+   "both_present": 11,
+   "both_absent": 21,
+   "not_compared_unclear_or_na": 4,
+   "status": "passed"
+  },
+  "sla_credits_sole_remedy": {
+   "compared": 35,
+   "readings_agreed": 35,
+   "agreement": 1.0,
+   "agreement_wilson95": [
+    0.9011,
+    1.0
+   ],
+   "resolved_for_first": 0,
+   "resolved_for_second": 0,
+   "unresolved": 0,
+   "first_reading_accuracy": 1.0,
+   "accuracy_wilson95": [
+    0.9011,
+    1.0
+   ],
+   "both_present": 29,
+   "both_absent": 6,
+   "not_compared_unclear_or_na": 34,
+   "compared_in_sample": 11,
+   "compared_in_supplement": 24,
+   "status": "passed"
+  },
+  "breach_notification": {
+   "compared": 32,
+   "readings_agreed": 32,
+   "agreement": 1.0,
+   "agreement_wilson95": [
+    0.8928,
+    1.0
+   ],
+   "resolved_for_first": 0,
+   "resolved_for_second": 0,
+   "unresolved": 0,
+   "first_reading_accuracy": 1.0,
+   "accuracy_wilson95": [
+    0.8928,
+    1.0
+   ],
+   "both_present": 25,
+   "both_absent": 7,
+   "not_compared_unclear_or_na": 4,
+   "status": "passed"
+  },
+  "suspension_right": {
+   "compared": 36,
+   "readings_agreed": 35,
+   "agreement": 0.9722,
+   "agreement_wilson95": [
+    0.8583,
+    0.9951
+   ],
+   "resolved_for_first": 0,
+   "resolved_for_second": 1,
+   "unresolved": 0,
+   "first_reading_accuracy": 0.9722,
+   "accuracy_wilson95": [
+    0.8583,
+    0.9951
+   ],
+   "both_present": 34,
+   "both_absent": 1,
+   "not_compared_unclear_or_na": 0,
+   "status": "passed"
+  },
+  "renewal_price_increase_cap": {
+   "compared": 35,
+   "readings_agreed": 35,
+   "agreement": 1.0,
+   "agreement_wilson95": [
+    0.9011,
+    1.0
+   ],
+   "resolved_for_first": 0,
+   "resolved_for_second": 0,
+   "unresolved": 0,
+   "first_reading_accuracy": 1.0,
+   "accuracy_wilson95": [
+    0.9011,
+    1.0
+   ],
+   "both_present": 2,
+   "both_absent": 33,
+   "not_compared_unclear_or_na": 1,
+   "status": "passed"
+  },
+  "beta_carveout": {
+   "compared": 35,
+   "readings_agreed": 34,
+   "agreement": 0.9714,
+   "agreement_wilson95": [
+    0.8547,
+    0.9949
+   ],
+   "resolved_for_first": 0,
+   "resolved_for_second": 1,
+   "unresolved": 0,
+   "first_reading_accuracy": 0.9714,
+   "accuracy_wilson95": [
+    0.8547,
+    0.9949
+   ],
+   "both_present": 23,
+   "both_absent": 11,
+   "not_compared_unclear_or_na": 1,
+   "status": "passed"
+  },
+  "subprocessor_notice": {
+   "compared": 35,
+   "readings_agreed": 35,
+   "agreement": 1.0,
+   "agreement_wilson95": [
+    0.9011,
+    1.0
+   ],
+   "resolved_for_first": 0,
+   "resolved_for_second": 0,
+   "unresolved": 0,
+   "first_reading_accuracy": 1.0,
+   "accuracy_wilson95": [
+    0.9011,
+    1.0
+   ],
+   "both_present": 34,
+   "both_absent": 1,
+   "not_compared_unclear_or_na": 1,
+   "compared_in_dpa_reading": 35,
+   "status": "passed"
+  },
+  "subprocessor_objection": {
+   "compared": 35,
+   "readings_agreed": 35,
+   "agreement": 1.0,
+   "agreement_wilson95": [
+    0.9011,
+    1.0
+   ],
+   "resolved_for_first": 0,
+   "resolved_for_second": 0,
+   "unresolved": 0,
+   "first_reading_accuracy": 1.0,
+   "accuracy_wilson95": [
+    0.9011,
+    1.0
+   ],
+   "both_present": 34,
+   "both_absent": 1,
+   "not_compared_unclear_or_na": 1,
+   "compared_in_dpa_reading": 35,
+   "status": "passed"
+  },
+  "data_deletion_at_exit": {
+   "compared": 33,
+   "readings_agreed": 33,
+   "agreement": 1.0,
+   "agreement_wilson95": [
+    0.8957,
+    1.0
+   ],
+   "resolved_for_first": 0,
+   "resolved_for_second": 0,
+   "unresolved": 0,
+   "first_reading_accuracy": 1.0,
+   "accuracy_wilson95": [
+    0.8957,
+    1.0
+   ],
+   "both_present": 33,
+   "both_absent": 0,
+   "not_compared_unclear_or_na": 3,
+   "compared_in_dpa_reading": 33,
+   "status": "passed"
+  },
+  "customer_audit_right": {
+   "compared": 35,
+   "readings_agreed": 35,
+   "agreement": 1.0,
+   "agreement_wilson95": [
+    0.9011,
+    1.0
+   ],
+   "resolved_for_first": 0,
+   "resolved_for_second": 0,
+   "unresolved": 0,
+   "first_reading_accuracy": 1.0,
+   "accuracy_wilson95": [
+    0.9011,
+    1.0
+   ],
+   "both_present": 31,
+   "both_absent": 4,
+   "not_compared_unclear_or_na": 1,
+   "compared_in_dpa_reading": 35,
+   "status": "passed"
+  },
+  "audit_reports": {
+   "compared": 33,
+   "readings_agreed": 32,
+   "agreement": 0.9697,
+   "agreement_wilson95": [
+    0.8468,
+    0.9946
+   ],
+   "resolved_for_first": 0,
+   "resolved_for_second": 1,
+   "unresolved": 0,
+   "first_reading_accuracy": 0.9697,
+   "accuracy_wilson95": [
+    0.8468,
+    0.9946
+   ],
+   "both_present": 25,
+   "both_absent": 7,
+   "not_compared_unclear_or_na": 3,
+   "compared_in_dpa_reading": 33,
+   "status": "passed"
+  },
+  "customer_termination_for_cause": {
+   "compared": 35,
+   "readings_agreed": 35,
+   "agreement": 1.0,
+   "agreement_wilson95": [
+    0.9011,
+    1.0
+   ],
+   "resolved_for_first": 0,
+   "resolved_for_second": 0,
+   "unresolved": 0,
+   "first_reading_accuracy": 1.0,
+   "accuracy_wilson95": [
+    0.9011,
+    1.0
+   ],
+   "both_present": 23,
+   "both_absent": 12,
+   "not_compared_unclear_or_na": 1,
+   "compared_in_termination_reading": 35,
+   "status": "passed"
+  },
+  "cure_period": {
+   "compared": 32,
+   "readings_agreed": 32,
+   "agreement": 1.0,
+   "agreement_wilson95": [
+    0.8928,
+    1.0
+   ],
+   "resolved_for_first": 0,
+   "resolved_for_second": 0,
+   "unresolved": 0,
+   "first_reading_accuracy": 1.0,
+   "accuracy_wilson95": [
+    0.8928,
+    1.0
+   ],
+   "both_present": 24,
+   "both_absent": 8,
+   "not_compared_unclear_or_na": 4,
+   "compared_in_termination_reading": 32,
+   "status": "passed"
+  },
+  "refund_on_termination_for_cause": {
+   "compared": 18,
+   "readings_agreed": 18,
+   "agreement": 1.0,
+   "agreement_wilson95": [
+    0.8241,
+    1.0
+   ],
+   "resolved_for_first": 0,
+   "resolved_for_second": 0,
+   "unresolved": 0,
+   "first_reading_accuracy": 1.0,
+   "accuracy_wilson95": [
+    0.8241,
+    1.0
+   ],
+   "both_present": 7,
+   "both_absent": 11,
+   "not_compared_unclear_or_na": 18,
+   "compared_in_termination_reading": 18,
+   "status": "passed"
+  },
+  "vendor_termination_for_convenience": {
+   "compared": 36,
+   "readings_agreed": 35,
+   "agreement": 0.9722,
+   "agreement_wilson95": [
+    0.8583,
+    0.9951
+   ],
+   "resolved_for_first": 0,
+   "resolved_for_second": 0,
+   "unresolved": 1,
+   "first_reading_accuracy": 0.9722,
+   "accuracy_wilson95": [
+    0.8583,
+    0.9951
+   ],
+   "both_present": 19,
+   "both_absent": 16,
+   "not_compared_unclear_or_na": 0,
+   "compared_in_termination_reading": 36,
+   "status": "passed"
+  },
+  "sla_termination_right": {
+   "compared": 35,
+   "readings_agreed": 35,
+   "agreement": 1.0,
+   "agreement_wilson95": [
+    0.9011,
+    1.0
+   ],
+   "resolved_for_first": 0,
+   "resolved_for_second": 0,
+   "unresolved": 0,
+   "first_reading_accuracy": 1.0,
+   "accuracy_wilson95": [
+    0.9011,
+    1.0
+   ],
+   "both_present": 4,
+   "both_absent": 31,
+   "not_compared_unclear_or_na": 10,
+   "compared_in_sample": 11,
+   "compared_in_supplement": 24,
+   "status": "passed"
+  },
+  "cap_basis": {
+   "compared": 35,
+   "readings_agreed": 34,
+   "agreement": 0.9714,
+   "agreement_wilson95": [
+    0.8547,
+    0.9949
+   ],
+   "resolved_for_first": 0,
+   "resolved_for_second": 1,
+   "unresolved": 0,
+   "first_reading_accuracy": 0.9714,
+   "accuracy_wilson95": [
+    0.8547,
+    0.9949
+   ],
+   "status": "passed"
+  },
+  "customer_data_training": {
+   "compared": 29,
+   "readings_agreed": 27,
+   "agreement": 0.931,
+   "agreement_wilson95": [
+    0.7804,
+    0.9809
+   ],
+   "resolved_for_first": 0,
+   "resolved_for_second": 0,
+   "unresolved": 2,
+   "first_reading_accuracy": 0.931,
+   "accuracy_wilson95": [
+    0.7804,
+    0.9809
+   ],
+   "status": "passed"
+  },
+  "sla_plan_scope": {
+   "compared": 34,
+   "readings_agreed": 33,
+   "agreement": 0.9706,
+   "agreement_wilson95": [
+    0.8508,
+    0.9948
+   ],
+   "resolved_for_first": 0,
+   "resolved_for_second": 1,
+   "unresolved": 0,
+   "first_reading_accuracy": 0.9706,
+   "accuracy_wilson95": [
+    0.8508,
+    0.9948
+   ],
+   "compared_in_sample": 11,
+   "compared_in_supplement": 23,
+   "status": "passed"
+  },
+  "segment": {
+   "compared": 36,
+   "readings_agreed": 32,
+   "agreement": 0.8889,
+   "agreement_wilson95": [
+    0.7469,
+    0.9559
+   ],
+   "resolved_for_first": 1,
+   "resolved_for_second": 2,
+   "unresolved": 1,
+   "first_reading_accuracy": 0.9167,
+   "accuracy_wilson95": [
+    0.7817,
+    0.9713
+   ],
+   "status": "passed"
+  },
+  "ai_product": {
+   "compared": 36,
+   "readings_agreed": 36,
+   "agreement": 1.0,
+   "agreement_wilson95": [
+    0.9036,
+    1.0
+   ],
+   "resolved_for_first": 0,
+   "resolved_for_second": 0,
+   "unresolved": 0,
+   "first_reading_accuracy": 1.0,
+   "accuracy_wilson95": [
+    0.9036,
+    1.0
+   ],
+   "status": "passed"
+  },
+  "cap_lookback_months": {
+   "compared": 31,
+   "readings_agreed": 31,
+   "agreement": 1.0,
+   "agreement_wilson95": [
+    0.8897,
+    1.0
+   ],
+   "resolved_for_first": 0,
+   "resolved_for_second": 0,
+   "unresolved": 0,
+   "first_reading_accuracy": 1.0,
+   "accuracy_wilson95": [
+    0.8897,
+    1.0
+   ],
+   "status": "passed"
+  },
+  "renewal_notice_days": {
+   "compared": 15,
+   "readings_agreed": 14,
+   "agreement": 0.9333,
+   "agreement_wilson95": [
+    0.7018,
+    0.9881
+   ],
+   "resolved_for_first": 0,
+   "resolved_for_second": 1,
+   "unresolved": 0,
+   "first_reading_accuracy": 0.9333,
+   "accuracy_wilson95": [
+    0.7018,
+    0.9881
+   ],
+   "status": "passed"
+  },
+  "breach_notification_hours": {
+   "compared": 27,
+   "readings_agreed": 27,
+   "agreement": 1.0,
+   "agreement_wilson95": [
+    0.8754,
+    1.0
+   ],
+   "resolved_for_first": 0,
+   "resolved_for_second": 0,
+   "unresolved": 0,
+   "first_reading_accuracy": 1.0,
+   "accuracy_wilson95": [
+    0.8754,
+    1.0
+   ],
+   "compared_in_sample": 9,
+   "compared_in_supplement": 18,
+   "status": "passed"
+  },
+  "sla_uptime_pct": {
+   "compared": 35,
+   "readings_agreed": 35,
+   "agreement": 1.0,
+   "agreement_wilson95": [
+    0.9011,
+    1.0
+   ],
+   "resolved_for_first": 0,
+   "resolved_for_second": 0,
+   "unresolved": 0,
+   "first_reading_accuracy": 1.0,
+   "accuracy_wilson95": [
+    0.9011,
+    1.0
+   ],
+   "compared_in_sample": 11,
+   "compared_in_supplement": 24,
+   "status": "passed"
+  },
+  "sla_max_credit_pct": {
+   "compared": 27,
+   "readings_agreed": 27,
+   "agreement": 1.0,
+   "agreement_wilson95": [
+    0.8754,
+    1.0
+   ],
+   "resolved_for_first": 0,
+   "resolved_for_second": 0,
+   "unresolved": 0,
+   "first_reading_accuracy": 1.0,
+   "accuracy_wilson95": [
+    0.8754,
+    1.0
+   ],
+   "compared_in_sample": 9,
+   "compared_in_supplement": 18,
+   "status": "passed"
+  },
+  "subprocessor_notice_days": {
+   "compared": 25,
+   "readings_agreed": 25,
+   "agreement": 1.0,
+   "agreement_wilson95": [
+    0.8668,
+    1.0
+   ],
+   "resolved_for_first": 0,
+   "resolved_for_second": 0,
+   "unresolved": 0,
+   "first_reading_accuracy": 1.0,
+   "accuracy_wilson95": [
+    0.8668,
+    1.0
+   ],
+   "compared_in_dpa_reading": 25,
+   "status": "passed"
+  },
+  "data_deletion_days": {
+   "compared": 10,
+   "readings_agreed": 8,
+   "agreement": 0.8,
+   "agreement_wilson95": [
+    0.4902,
+    0.9433
+   ],
+   "resolved_for_first": 0,
+   "resolved_for_second": 1,
+   "unresolved": 1,
+   "first_reading_accuracy": 0.8,
+   "accuracy_wilson95": [
+    0.4902,
+    0.9433
+   ],
+   "compared_in_dpa_reading": 10,
+   "status": "not-checked"
+  },
+  "cure_period_days": {
+   "compared": 24,
+   "readings_agreed": 24,
+   "agreement": 1.0,
+   "agreement_wilson95": [
+    0.862,
+    1.0
+   ],
+   "resolved_for_first": 0,
+   "resolved_for_second": 0,
+   "unresolved": 0,
+   "first_reading_accuracy": 1.0,
+   "accuracy_wilson95": [
+    0.862,
+    1.0
+   ],
+   "compared_in_termination_reading": 24,
+   "status": "passed"
+  }
+ },
+ "corrections": [
+  {
+   "vendor": "LaunchDarkly",
+   "field": "unilateral_amendment",
+   "first_reading_was": "absent",
+   "corrected_to": "present"
+  },
+  {
+   "vendor": "Vimeo",
+   "field": "publicity_rights",
+   "first_reading_was": "absent",
+   "corrected_to": "present"
+  },
+  {
+   "vendor": "Fastly",
+   "field": "suspension_right",
+   "first_reading_was": "present",
+   "corrected_to": "absent"
+  },
+  {
+   "vendor": "Intric",
+   "field": "beta_carveout",
+   "first_reading_was": "absent",
+   "corrected_to": "present"
+  },
+  {
+   "vendor": "Runway",
+   "field": "audit_reports",
+   "first_reading_was": "present",
+   "corrected_to": "absent"
+  },
+  {
+   "vendor": "Overleaf",
+   "field": "cap_basis",
+   "first_reading_was": "fees-lookback",
+   "corrected_to": "greater-of"
+  },
+  {
+   "vendor": "Vercel",
+   "field": "sla_plan_scope",
+   "first_reading_was": "all-paid",
+   "corrected_to": "plan-gated"
+  },
+  {
+   "vendor": "OpenRouter",
+   "field": "segment",
+   "first_reading_was": "self-serve",
+   "corrected_to": "prosumer"
+  },
+  {
+   "vendor": "Replicate",
+   "field": "segment",
+   "first_reading_was": "self-serve",
+   "corrected_to": "prosumer"
+  },
+  {
+   "vendor": "Overleaf",
+   "field": "renewal_notice_days",
+   "first_reading_was": 1,
+   "corrected_to": 30
+  },
+  {
+   "vendor": "Datadog",
+   "field": "data_deletion_days",
+   "first_reading_was": 90,
+   "corrected_to": 120
+  }
+ ],
+ "unresolved": [
+  {
+   "vendor": "Weights & Biases",
+   "field": "customer_tfc",
+   "first": "absent",
+   "second": "present",
+   "third_reading": "present",
+   "settled_for": "second"
+  },
+  {
+   "vendor": "Confluent",
+   "field": "unilateral_amendment",
+   "first": "absent",
+   "second": "present",
+   "third_reading": "present",
+   "settled_for": "second"
+  },
+  {
+   "vendor": "Smartsheet",
+   "field": "vendor_termination_for_convenience",
+   "first": "present",
+   "second": "absent",
+   "third_reading": "absent",
+   "settled_for": "second"
+  },
+  {
+   "vendor": "Intric",
+   "field": "customer_data_training",
+   "first": "no-training",
+   "second": "opt-in",
+   "third_reading": "opt-in",
+   "settled_for": "second"
+  },
+  {
+   "vendor": "Weights & Biases",
+   "field": "customer_data_training",
+   "first": "permitted",
+   "second": "not-addressed",
+   "third_reading": "not-addressed",
+   "settled_for": "second"
+  },
+  {
+   "vendor": "xAI",
+   "field": "segment",
+   "first": "self-serve",
+   "second": "enterprise"
+  },
+  {
+   "vendor": "WeTransfer",
+   "field": "data_deletion_days",
+   "first": 1080,
+   "second": 1095
+  }
+ ],
+ "texts": {
+  "records": 113,
+  "text_verified": 113,
+  "quotes_found": 1273,
+  "quotes_checked": 1275
+ },
+ "absent_screen": {
+  "records": 104,
+  "absent_calls_screened": 693,
+  "keyword_hits": 23,
+  "hits_read": 23,
+  "corrected_to_present": 1,
+  "note": "hits and their readings are in data/vendor-absent-screen.yaml"
+ },
+ "reharvest_census": {
+  "what": "the two new readings of each re-harvested vendor compared, every difference adjudicated twice: a census of the vendors re-read, batch by batch, not a draw. It never enters the per-field accuracy of the seeded audits.",
+  "batches": {
+   "1": {
+    "what": "the two new readings of each re-harvested vendor compared, every difference adjudicated twice: a census of the vendors re-read on 2026-12-06, not a draw. It never enters the per-field accuracy of the seeded audits.",
+    "first_reader": [
+     "claude-opus (Agent model \"opus\")"
+    ],
+    "second_reader": [
+     "claude-sonnet (Agent model \"sonnet\")"
+    ],
+    "adjudicators": {
+     "a": "claude-opus (Agent model \"opus\")",
+     "b": "claude-sonnet (Agent model \"sonnet\")"
+    },
+    "vendors": {
+     "37signals": {
+      "compared": 28,
+      "agreed": 27,
+      "resolved_for_first": 0,
+      "resolved_for_second": 1,
+      "unresolved": 0
+     },
+     "Fireworks AI": {
+      "compared": 35,
+      "agreed": 35,
+      "resolved_for_first": 0,
+      "resolved_for_second": 0,
+      "unresolved": 0
+     },
+     "Meta (Llama API)": {
+      "compared": 25,
+      "agreed": 25,
+      "resolved_for_first": 0,
+      "resolved_for_second": 0,
+      "unresolved": 0
+     },
+     "Microsoft": {
+      "compared": 39,
+      "agreed": 39,
+      "resolved_for_first": 0,
+      "resolved_for_second": 0,
+      "unresolved": 0
+     },
+     "Mistral AI": {
+      "compared": 31,
+      "agreed": 30,
+      "resolved_for_first": 1,
+      "resolved_for_second": 0,
+      "unresolved": 0
+     },
+     "Sana": {
+      "compared": 42,
+      "agreed": 41,
+      "resolved_for_first": 1,
+      "resolved_for_second": 0,
+      "unresolved": 0
+     },
+     "Scribe": {
+      "compared": 25,
+      "agreed": 25,
+      "resolved_for_first": 0,
+      "resolved_for_second": 0,
+      "unresolved": 0
+     }
+    },
+    "total": {
+     "compared": 225,
+     "agreed": 222,
+     "resolved_for_first": 2,
+     "resolved_for_second": 1,
+     "unresolved": 0
+    }
+   },
+   "2": {
+    "what": "the two new readings of each re-harvested vendor compared, every difference adjudicated twice: a census of the vendors re-read on 2026-12-06, not a draw. It never enters the per-field accuracy of the seeded audits.",
+    "first_reader": [
+     "claude-opus (Agent model \"opus\")"
+    ],
+    "second_reader": [
+     "claude-sonnet (Agent model \"sonnet\")"
+    ],
+    "adjudicators": {
+     "a": "claude-opus (Agent model \"opus\")",
+     "b": "claude-sonnet (Agent model \"sonnet\")"
+    },
+    "vendors": {
+     "Cursor (Anysphere)": {
+      "compared": 27,
+      "agreed": 26,
+      "resolved_for_first": 1,
+      "resolved_for_second": 0,
+      "unresolved": 0
+     },
+     "Glean": {
+      "compared": 41,
+      "agreed": 41,
+      "resolved_for_first": 0,
+      "resolved_for_second": 0,
+      "unresolved": 0
+     },
+     "Splunk": {
+      "compared": 31,
+      "agreed": 31,
+      "resolved_for_first": 0,
+      "resolved_for_second": 0,
+      "unresolved": 0
+     }
+    },
+    "total": {
+     "compared": 99,
+     "agreed": 98,
+     "resolved_for_first": 1,
+     "resolved_for_second": 0,
+     "unresolved": 0
+    }
+   },
+   "3": {
+    "what": "the two new readings of each re-harvested vendor compared, every difference adjudicated twice: a census of the vendors re-read on 2026-12-06, not a draw. It never enters the per-field accuracy of the seeded audits.",
+    "first_reader": [
+     "claude-opus (Agent model \"opus\")"
+    ],
+    "second_reader": [
+     "claude-sonnet (Agent model \"sonnet\")"
+    ],
+    "adjudicators": {
+     "a": "claude-opus (Agent model \"opus\")",
+     "b": "claude-sonnet (Agent model \"sonnet\")"
+    },
+    "vendors": {
+     "Splunk": {
+      "compared": 38,
+      "agreed": 37,
+      "resolved_for_first": 0,
+      "resolved_for_second": 1,
+      "unresolved": 0
+     }
+    },
+    "total": {
+     "compared": 38,
+     "agreed": 37,
+     "resolved_for_first": 0,
+     "resolved_for_second": 1,
+     "unresolved": 0
+    }
+   }
+  },
+  "vendors": 11,
+  "total": {
+   "compared": 362,
+   "agreed": 357,
+   "resolved_for_first": 3,
+   "resolved_for_second": 2,
+   "unresolved": 0
+  }
+ }
+}

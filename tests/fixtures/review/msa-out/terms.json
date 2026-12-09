@@ -1,0 +1,61 @@
+{
+  "supplier": "Alder Vale Analytics, Inc.",
+  "customer": "Quillfeather Haulage LLC",
+  "cap": {
+    "type": "ceiling",
+    "quote": "Each party's total aggregate liability arising out of or related to this Agreement shall not exceed the fees paid by Customer under this Agreement in the six (6) months preceding the event giving rise to the claim.",
+    "general": true,
+    "basis": "fees-period",
+    "period_months": 6,
+    "multiple": 1,
+    "fixed_amount_usd": null,
+    "figure_redacted": false,
+    "protects": "both"
+  },
+  "carveouts": {
+    "present": true,
+    "quote": "The limitations in Section 9.2 shall not apply to a party's indemnification obligations under Section 8 or to a party's gross negligence or willful misconduct.",
+    "categories": ["indemnification", "gross-negligence-wilful-misconduct"]
+  },
+  "supercap": {
+    "present": false,
+    "quote": null,
+    "categories": [],
+    "multiple": null,
+    "period_months": null,
+    "fixed_amount_usd": null,
+    "figure_redacted": false
+  },
+  "supplier_ip_indemnity": {
+    "present": true,
+    "quote": "Provider shall defend and indemnify Customer against any third-party claim alleging that the Service infringes any patent, copyright or trademark."
+  },
+  "supplier_data_indemnity": {"present": false},
+  "supplier_general_indemnity": {"present": false},
+  "customer_indemnity": {
+    "present": true,
+    "quote": "Customer shall defend and indemnify Provider against any third-party claim arising from Customer Data or Customer's use of the Service in breach of this Agreement."
+  },
+  "breach_notification": {
+    "present": true,
+    "quote": "Provider shall notify Customer in writing within ninety-six (96) hours after becoming aware of any unauthorized access to Customer Data.",
+    "deadline_unit": "hours",
+    "deadline_number": 96
+  },
+  "sla_commitment": {
+    "present": true,
+    "quote": "Provider shall ensure that the Service is available at least 99.5% of the time in each calendar month, excluding scheduled maintenance.",
+    "kind": "availability",
+    "uptime_percent": 99.5,
+    "figure_redacted": false
+  },
+  "sla_credits": {
+    "present": true,
+    "quote": "If Provider fails to meet the availability commitment in any month, Customer shall be entitled to a service credit equal to five percent (5%) of the monthly fees for that month."
+  },
+  "sla_credits_sole_remedy": {
+    "present": true,
+    "quote": "The service credits described in this Section 4 are Customer's sole and exclusive remedy for any failure to meet the availability commitment."
+  },
+  "sla_termination_right": {"present": false}
+}

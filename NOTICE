@@ -1,0 +1,127 @@
+market-lookup: third-party content
+=================================
+
+This repository measures and quotes material written by others. No rights are
+claimed in any of it (see LICENSE, section 3). The GNU Affero General Public
+License that covers the repository's original work does not cover any of it:
+each source stays under the terms stated for it below, and where its owner has
+granted no licence, none is granted here. Each source is listed here with
+its authors, the terms it is offered under, and what was changed. The same
+licence string travels with each corpus in data/market-index.yaml and is
+printed beside any language quoted from it.
+
+Changes made, for every source below: the documents were counted and
+classified to produce the statistics in data/market-index.yaml; short spans
+were excerpted, sometimes with whitespace normalised, as exemplars and as
+evidence for a reading. No source is redistributed whole. No source's authors
+or owners endorse this work.
+
+
+1. Datasets under the Creative Commons Attribution 4.0 International licence
+   (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/)
+
+   ContractNLI
+     Koreeda, Y. and Manning, C. D., "ContractNLI: A Dataset for
+     Document-level Natural Language Inference for Contracts", Findings of
+     EMNLP 2021. https://stanfordnlp.github.io/contract-nli/
+     Used for: NDA positions, exemplar spans, and the calibration set in
+     data/nda-calibration-readings.yaml.
+
+   CUAD v1 (Contract Understanding Atticus Dataset)
+     Hendrycks, D., Burns, C., Chen, A. and Ball, S., "CUAD: An
+     Expert-Annotated NLP Dataset for Legal Contract Review", NeurIPS 2021
+     Datasets and Benchmarks. The Atticus Project.
+     https://www.atticusprojectai.org/cuad
+     Used for: commercial-contract positions, magnitudes, the cap-structure
+     layer, exemplar spans, and the calibration sets in
+     data/ex10-calibration-readings.yaml and
+     data/ex10-terms-calibration-readings.yaml.
+
+   MAUD (Merger Agreement Understanding Dataset)
+     Wang, S. H. et al., "MAUD: An Expert-Annotated Legal NLP Dataset for
+     Merger Agreement Understanding", arXiv:2301.00876 (2023). The Atticus
+     Project. https://www.atticusprojectai.org/maud
+     Used for: merger deal-point positions, and to check the pattern reader
+     in scripts/merger_reader.py.
+
+   ACORD (Atticus Clause Retrieval Dataset)
+     Wang, S. H. et al., "ACORD: An Expert-Annotated Retrieval Dataset for
+     Legal Contract Drafting" (2025). The Atticus Project.
+     https://github.com/TheAtticusProject/ACORD
+     Used for: the attorney-rated drafting precedents in
+     data/acord-exemplars.yaml.
+
+   Standard form agreements
+     Common Paper (https://commonpaper.com) and Bonterms
+     (https://bonterms.com) standard agreements, as identified record by
+     record in data/reference-forms.yaml. Used as context only; summarised and
+     briefly excerpted, never counted.
+
+
+2. LEDGAR, under the MIT License
+
+   Tuggener, D., von Däniken, P., Peetz, T. and Cieliebak, M., "LEDGAR: A
+   Large-Scale Multi-label Corpus for Text Classification of Legal Provisions
+   in Contracts", LREC 2020.
+   https://github.com/dtuggener/LEDGAR_provision_classification
+   Used for: declared-prevalence positions and exemplar paragraphs. The
+   provision text originates in public SEC filings.
+
+   The copyright line below is the one recorded from the README of the
+   authors' corpus folder when the corpus was retrieved.
+
+     MIT License
+
+     Copyright 2019 Zurich University of Applied Sciences
+
+     Permission is hereby granted, free of charge, to any person obtaining a
+     copy of this software and associated documentation files (the
+     "Software"), to deal in the Software without restriction, including
+     without limitation the rights to use, copy, modify, merge, publish,
+     distribute, sublicense, and/or sell copies of the Software, and to permit
+     persons to whom the Software is furnished to do so, subject to the
+     following conditions:
+
+     The above copyright notice and this permission notice shall be included
+     in all copies or substantial portions of the Software.
+
+     THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+     OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+     MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN
+     NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+     DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+     OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
+     USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+3. Material quoted without a licence from its owner
+
+   The sources in this section are public documents. They are not offered
+   under an open licence, and none is claimed here. What ships is facts
+   extracted from them and brief verbatim excerpts kept so that each reading
+   can be checked against its source. Copyright in the documents stays with
+   their authors and owners.
+
+   Vendors' published terms
+     Customer agreements, terms of service and related documents of the
+     vendors named in data/vendor-corpus.yaml, each with its URL and harvest
+     date. Some were located or dated through the Open Terms Archive
+     (https://opentermsarchive.org); see data/ota-service-map.yaml.
+
+   SEC EDGAR filings
+     Agreements filed as exhibits with the U.S. Securities and Exchange
+     Commission, identified by accession number and file name in the
+     data/edgar-*-manifest.yaml and data/edgar-*-readings.yaml files and in
+     data/signed-agreements.yaml. https://www.sec.gov/edgar
+
+   Public procurement records
+     Executed agreements published by the State of Texas and by the State of
+     Utah / NASPO ValuePoint, identified in data/signed-agreements.yaml.
+
+   Company, product and agreement names are used only to identify the
+   documents read. They are the trademarks of their owners, and no affiliation
+   or endorsement is implied.
+
+
+If you own material listed here and want it corrected or removed, open an
+issue on the repository.

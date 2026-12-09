@@ -612,10 +612,16 @@ installed, skip its note and say plainly that the neighbouring job is outside th
 
 ## Version
 
-Canonical version for this skill: **v0.30.0**. `CHANGELOG.md` is the record of every
+Canonical version for this skill: **v0.31.0**. `CHANGELOG.md` is the record of every
 release (what changed, and the figures that moved) and must not contradict this line; read it
 there when the history matters, not here.
 
+- **v0.31.0** — first tagged public release; 234 -> 279 positions across 12 corpora.
+  Single-contract review (`review_contract.py`: one agreement read under the index's rubrics
+  and set beside its figures); private-target deal terms (`edgar-pd-*`, corpus
+  `edgar-private-deals-2022`); signed-agreement clauses, residuals and data terms; every vendor
+  record verified against its text; licence `AGPL-3.0-only`; the not-legal-advice line in
+  every output format.
 - **v0.30.0** — signed technology terms; 209 -> 234 positions, nothing else moved. The 155
   technology relationships were read again in full for cap structure, basis and multiple,
   carve-outs, super-cap, indemnity scope, breach notice and service levels (`edgar-tech-*`,

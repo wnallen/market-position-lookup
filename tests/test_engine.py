@@ -315,6 +315,57 @@ class Cli(unittest.TestCase):
         self.assertEqual(run("brief", "--ask", "cuad-anti-assignment")[0], 0)
 
 
+class Disclaimer(unittest.TestCase):
+    """The not-legal-advice line travels with every market read, in every output format."""
+    CALLS = [("query", "nda-18"), ("query", "zzz unindexed widget"), ("query", "non-solicit"),
+             ("check", "cuad-renewal-notice-magnitude", "3 months"), ("gaps",), ("moves",),
+             ("vendor", "Salesforce"), ("brief", "--ask", "cuad-anti-assignment")]
+
+    def test_text_output_ends_with_it(self):
+        for c in self.CALLS:
+            self.assertIn(qm.DISCLAIMER, run(*c)[1], c)
+
+    def test_json_payloads_carry_it(self):
+        for c in self.CALLS:
+            self.assertEqual(json.loads(run(*c, "--json")[1])["disclaimer"], qm.DISCLAIMER, c)
+
+    def test_markdown_carries_it(self):
+        self.assertIn(f"*{qm.DISCLAIMER}*", run("brief", "--ask", "cuad-anti-assignment", "--md")[1])
+        # --md is honoured by brief only: another command prints text, with the text line
+        self.assertIn(qm.DISCLAIMER, run("query", "nda-18", "--md")[1])
+
+    def test_playbook_market_blocks_carry_it(self):
+        import annotate_playbook as ap
+        import yaml
+        block, err = ap.build_block(IX, "nda-18", "all")
+        self.assertIsNone(err)
+        self.assertEqual(block["disclaimer"], qm.DISCLAIMER)
+        # the same through `apply`: the written playbook and the report, for an ok and a gated block
+        with tempfile.TemporaryDirectory() as tmp:
+            suite, out = os.path.join(tmp, "suite"), os.path.join(tmp, "out")
+            os.mkdir(suite)
+            pb = os.path.join(suite, "pb.yaml")
+            with open(pb, "w") as fh:
+                fh.write("positions:\n  - id: a\n    preferred: x\n  - id: b\n    preferred: y\n")
+            mp = os.path.join(tmp, "mapping.yaml")
+            with open(mp, "w") as fh:
+                yaml.safe_dump({"mappings": [
+                    {"playbook_file": pb, "yaml_path": "positions[0]", "market_position": "nda-18"},
+                    {"playbook_file": pb, "yaml_path": "positions[1]",
+                     "market_position": "vendor-sla-credits-sole-remedy", "stratum": "segment-prosumer"}]}, fh)
+            r = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "annotate_playbook.py"), "apply",
+                                "--suite", suite, "--index", qm.DEFAULT_INDEX, "--mapping", mp, "--out-dir", out],
+                               capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            with open(os.path.join(out, "pb.yaml")) as fh:
+                written = yaml.safe_load(fh)["positions"]
+            self.assertEqual([p["market"]["status"] for p in written], ["ok", "insufficient"])
+            for p in written:
+                self.assertEqual(p["market"]["disclaimer"], qm.DISCLAIMER)
+            with open(os.path.join(out, "market-writeback-report.json")) as fh:
+                self.assertEqual(json.load(fh)["disclaimer"], qm.DISCLAIMER)
+
+
 class Workbench(unittest.TestCase):
     def test_shipped_workbench_matches_index(self):
         r = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "build_workbench.py"),

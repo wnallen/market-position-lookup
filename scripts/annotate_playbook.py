@@ -45,6 +45,10 @@ MIN_DIST_N = 30
 CONTRA_CAUTION = 0.15
 MARKET_KEY = "market"
 TOOL_TAG = "market-position-lookup"
+# The query engine's own line (one wording, one place). It rides in every market block and
+# in the write-back report, where the engine's footer never reaches; the write-back guide
+# tells the redliners to carry it into any deliverable that cites a block.
+from query_market import DISCLAIMER  # noqa: E402
 
 # --- position recognition: mirrors playbook-drift-auditor/scripts/inventory_positions.py ---
 TAG_VALUES = {"preferred", "fallback", "walkaway", "walk-away", "walk_away"}
@@ -159,6 +163,15 @@ def cmd_suggest(args):
 
 # ------------------------------------------------------------------ market block
 def build_block(ix, pid, stratum):
+    """The market block for a position, or (None, error). Every block carries the disclaimer,
+    the insufficient ones included: they return early from _build_block, so it is added here."""
+    block, err = _build_block(ix, pid, stratum)
+    if block is not None:
+        block["disclaimer"] = DISCLAIMER
+    return block, err
+
+
+def _build_block(ix, pid, stratum):
     p = ix["positions"].get(pid)
     if p is None:
         return None, f"unknown market position: {pid}"
@@ -326,7 +339,7 @@ def cmd_apply(args):
             ryaml.dump(data, fh)
     Path(outdir / "market-writeback-report.json").write_text(json.dumps({
         "as_of": ix.get("built"), "applied": applied, "non_ok": skipped, "errors": errors,
-        "detail": report}, indent=2))
+        "detail": report, "disclaimer": DISCLAIMER}, indent=2))
     print(f"Annotated suite -> {outdir}: {applied} market blocks written "
           f"({skipped} non-ok status), {errors} errors. Report: market-writeback-report.json")
     return 1 if errors else 0

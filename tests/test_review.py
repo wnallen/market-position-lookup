@@ -100,6 +100,21 @@ class TestPrepare(ReviewCase):
             z.writestr("word/document.xml", f'<w:document xmlns:w="{w}"><w:body>{body}</w:body></w:document>')
         self.assertEqual(rc.extract_text(path)[0].strip(), "Kept added")
 
+    def test_docx_declaring_entities_is_refused_in_any_encoding(self):
+        # the refusal is the parser's: a byte search for "<!DOCTYPE" does not see UTF-16
+        import zipfile
+        w = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
+        xml = ('<?xml version="1.0" encoding="{enc}"?><!DOCTYPE d [<!ENTITY a "expanded ">]>'
+               f'<w:document xmlns:w="{w}"><w:body><w:p><w:r><w:t>&a;&a;</w:t></w:r></w:p></w:body></w:document>')
+        for enc in ("UTF-8", "UTF-16"):
+            path = os.path.join(self.tmp, f"e-{enc}.docx")
+            with zipfile.ZipFile(path, "w") as z:
+                z.writestr("word/document.xml", xml.format(enc=enc).encode(enc))
+            code, out, err = cli("prepare", path, "--run", os.path.join(self.tmp, f"run-{enc}"))
+            self.assertNotEqual(code, 0, enc)
+            self.assertIn("declares XML entities", err, enc)
+            self.assertNotIn("expanded", out + err, enc)
+
     def test_docx_automatic_numbers_are_rebuilt(self):
         # Word keeps a clause's automatic number out of its text: a paragraph only names a list and a level
         import zipfile

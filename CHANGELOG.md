@@ -3,6 +3,22 @@
 Every release of market-position-lookup (the repository and the skill share the name): what changed, and the
 figures that moved. The canonical current version is the one named in `SKILL.md`.
 
+- **Unreleased** (2026-12-09) — two audit fixes; no figure moved. (1) `review_contract.py`
+  refused a .docx that declares XML entities by searching its bytes for `<!DOCTYPE`, which a
+  part encoded as UTF-16 passed, entities expanded. The parser now refuses the declaration
+  itself, in any encoding, and a malformed part ends in a plain message; a test holds both
+  encodings to it. (2) The rebuild recipe in `SKILL.md` spliced four EDGAR corpora and expected
+  251 positions across 10 corpora. It now names all six, as `rebuild_check.py` runs them
+  (adding the clause reading and the private deals), and expects 279 across 12.
+- **Unreleased** (2026-12-09) — the not-legal-advice line now travels with every output
+  format. `query_market.py --json` payloads (every command, gated or not) carry a
+  `disclaimer` field; `brief --md` ends with it in italics; `--md` on any other command, which
+  prints text, no longer drops the text line. `annotate_playbook.py apply` writes a
+  `disclaimer` key (the engine's line) into each `market:` block and into
+  `market-writeback-report.json`, and the write-back guide tells the redliners to state it
+  once in any deliverable that cites a block; the redliner skills live outside this repository
+  and carry it only once they follow that rule. A test holds every format to it.
+  No figure moved.
 - **Unreleased** (2026-12-09) — the public repository is `wnallen/market-position-lookup`, and
   the project takes the skill's name throughout: the README, `LICENSE`, `NOTICE`, the file
   headers, the workbench footer and the corpus fetcher's user agent no longer say

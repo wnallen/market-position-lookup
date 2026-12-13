@@ -564,11 +564,16 @@ details{margin:.5rem 0}summary{cursor:pointer;color:var(--acc);font-size:.9rem}
 .ans button[aria-pressed=true] span{color:inherit}
 textarea{width:100%;font:inherit;font-size:.9rem;padding:.4rem .5rem;border:1px solid var(--line);border-radius:.4rem;background:var(--bg);color:var(--ink);resize:vertical}
 body.todo .card.done{display:none}
+[hidden]{display:none!important}#out{border-top:1px solid var(--line);margin-top:.6rem;padding-top:.3rem}#out h4{margin:.4rem 0;font-size:.9rem}
+#out textarea{font:12px/1.4 ui-monospace,Menlo,monospace;white-space:pre;overflow:auto}
+.tools .dl{font-size:.85rem;padding:.35rem .6rem;border:1px solid var(--line);border-radius:.4rem;background:var(--card);color:var(--ink);text-decoration:none}
 @media print{.bar,.tools{display:none}.card{break-inside:avoid}details>*{display:block}.full{max-height:none}}
 """
 
 JS = """
-const KEY='mpl-review-packet-'+DATA.seed, S=JSON.parse(localStorage.getItem(KEY)||'{}');
+const KEY='mpl-review-packet-'+DATA.seed;let S={},kept=true;
+try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{};localStorage.setItem(KEY,JSON.stringify(S))}catch(e){kept=false}
+if(!kept)document.getElementById('nokeep').hidden=false;
 const cards=[...document.querySelectorAll('.card')];
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function paint(c){const s=S[c.dataset.row]||{};
@@ -582,7 +587,18 @@ cards.forEach(c=>{const r=c.dataset.row,t=c.querySelector('textarea');t.value=(S
 count();
 const q=v=>{v=String(v==null?'':v);return /[",\\n\\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
 function csv(cols,rows,name){const body=[cols.join(',')].concat(rows.map(r=>cols.map(c=>q(r[c])).join(','))).join('\\r\\n')+'\\r\\n';
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type:'text/csv'}));a.download=name;document.body.appendChild(a);a.click();a.remove()}
+  const done=rows.filter(r=>r.your_answer).length,box=document.getElementById('out'),t=box.querySelector('textarea'),say=m=>box.querySelector('.msg').textContent=m;
+  box.querySelector('h4').textContent=name+' · '+done+' of '+rows.length+' answered';t.value=body;say('');box.hidden=false;box.scrollIntoView({block:'nearest'});
+  const file=()=>new File([body],name,{type:'text/csv'});
+  box.querySelector('.copy').onclick=async()=>{try{await navigator.clipboard.writeText(body);say('Copied. Paste it into an e-mail or a file named '+name+'.')}
+    catch(e){t.focus();t.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}
+      say(ok?'Copied. Paste it into an e-mail or a file named '+name+'.':'Copying is blocked here: the text is selected above; copy it by hand.')}};
+  const sh=box.querySelector('.share');let can=false;try{can=!!navigator.canShare&&navigator.canShare({files:[file()]})}catch(e){}
+  sh.hidden=!can;sh.onclick=()=>navigator.share({files:[file()],title:name}).catch(e=>{if(e.name!=='AbortError')say('Sharing is blocked here; use Copy.')});
+  const dl=box.querySelector('.dl');dl.download=name;
+  try{dl.href=URL.createObjectURL(new Blob([body],{type:'text/csv'}))}catch(e){dl.href='data:text/csv;charset=utf-8,'+encodeURIComponent(body)}
+  dl.onclick=()=>say('If no file appears, this viewer blocks downloads: use Copy, or open the page in a browser.')}
+document.querySelector('#out .close').onclick=()=>document.getElementById('out').hidden=true;
 function fill(rows){return rows.map(r=>{const s=S[r.row]||{};return Object.assign({},r,{your_answer:s.a||'',note:s.n||''})})}
 document.getElementById('xa').onclick=()=>csv(DATA.colsA,fill(DATA.a),'spot-check-sheet.csv');
 document.getElementById('xb').onclick=()=>csv(DATA.colsB,fill(DATA.b),'model-read-check-sheet.csv');
@@ -623,9 +639,13 @@ and {nb} calls sampled from the corpora that only models have read. Not legal ad
 <ol><li>Read the question, then the passage. Marked text is what somebody cited, on either side; it is not the answer.</li>
 <li><b>Part A</b> is blind: two answers, X and Y, one a model reader's and one the published expert label. Pick the one the text supports, or ?. Please do not open the key until you are done.</li>
 <li><b>Part B</b> shows one reader's call. Agree, disagree or ?. A call of <i>absent</i> can only be confirmed in the document itself; its address is on the card.</li>
-<li>Answers are kept in this browser as you go. When you finish, or to hand over part-way, export the two files below and send them back.</li></ol>
+<li>Answers are kept in this browser as you go. When you finish, or to hand over part-way, export each part below: copy the text, share the file or download it, and send it back.</li></ol>
+<p class=warn id=nokeep hidden>This viewer does not keep answers between visits. Export before you close the page, or open the file in a browser.</p>
 <div class=tools><button type=button id=xa>Export Part A (spot-check-sheet.csv)</button>
-<button type=button id=xb>Export Part B (model-read-check-sheet.csv)</button></div></div>
+<button type=button id=xb>Export Part B (model-read-check-sheet.csv)</button></div>
+<div id=out hidden><h4></h4><textarea readonly rows=6 aria-label="The filled sheet as CSV"></textarea>
+<div class=tools><button type=button class=copy>Copy</button><button type=button class=share hidden>Share file</button>
+<a class=dl role=button>Download</a><button type=button class=close>Close</button></div><p class="msg sub" aria-live=polite></p></div></div>
 <h2 id=part-a>Part A · the blind sheet ({na} cells)</h2>
 <p class=sub>Rows 1-35: contracts from CUAD v1. Rows 36-60: confidentiality agreements from ContractNLI, where each
 statement is Entailment (the agreement says so), Contradiction (it says the opposite) or NotMentioned.</p>

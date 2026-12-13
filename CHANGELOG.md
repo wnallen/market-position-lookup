@@ -5,6 +5,21 @@ figures that moved. The canonical current version is the one named in `SKILL.md`
 name two working files, `references/corpus-roadmap.md` and `references/corpus-candidates.md`,
 that were not published; the candidates table in `README.md` carries their conclusions.
 
+- **Unreleased**
+
+  - **2026-12-13** — four hardening fixes from a security and quality audit, and a lint step;
+    no figure moved. (1) `vendor_second_reading.py` fetched vendor pages with `curl -L` and no
+    limit on where a redirect led; curl is now held to https at every hop, ten redirects and
+    50 MB, and `pdftotext` on a fetched PDF has a two-minute limit. (2)
+    `fetch_raw_corpora.py --report` unpacked archives that were unpinned or did not match their
+    pin; it now reports their size and hash and unpacks nothing from them, and any archive that
+    would unpack to more than 2 GB is refused. (3) The workbench threw on an address with a
+    malformed `%` escape and showed nothing; it now opens the map. (4) `build_workbench.py`
+    validates the index before building and refuses one that fails with the validator's
+    reasons, where a malformed user index used to end in a traceback. CI runs `ruff` for
+    syntax errors, undefined names and unused imports (`ruff.toml`); the tree was already
+    clean. Tests hold each fix.
+
 - **v0.31.0** (2026-12-09) — the first tagged public release: everything since v0.30.0, 234 ->
   279 positions across 12 corpora. Single-contract review (`review_contract.py`); private-target
   deal terms (`edgar-private-deals-2022`); signed-agreement clauses, residuals and data terms;

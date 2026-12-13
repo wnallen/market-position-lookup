@@ -147,6 +147,10 @@ QUOTES_FLOOR = 0.80          # share of a record's quotes that must be found in 
 PASS_ACCURACY = 0.90
 MIN_COMPARED = 15
 BATCH_DOCS, BATCH_WORDS = 3, 30000
+# The addresses come from the corpus file, and a page may redirect anywhere: curl is held to
+# https at every hop (no downgrade to http, no other scheme) and to a size no terms page reaches.
+CURL = ("-sL", "--compressed", "-m", "90", "--proto", "=https", "--proto-redir", "=https",
+        "--max-redirs", "10", "--max-filesize", str(50 * 1024 * 1024))
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
 
 PRESENCE = (list(biv.PRESENCE_FIELDS) + list(biv.V2_PRESENCE_FIELDS) + [biv.SLA_TERMINATION[0]])
@@ -246,19 +250,23 @@ def fetch(url, browser=False):
     if not browser:
         def read(raw):
             if raw[:5] == b"%PDF-":
-                p = subprocess.run(["pdftotext", "-layout", "-", "-"], input=raw, capture_output=True)
+                try:
+                    p = subprocess.run(["pdftotext", "-layout", "-", "-"], input=raw,
+                                       capture_output=True, timeout=120)
+                except subprocess.TimeoutExpired:
+                    return "", "http, pdf (not read: pdftotext timed out)"
                 return p.stdout.decode("utf-8", "replace"), "http, pdf"
             if b"<" in raw[:4000] and re.search(rb"<(html|body|div|p)\b", raw[:40000], re.I):
                 return html_text(raw), "http, html"
             return raw.decode("utf-8", "replace"), "http, text"
-        r = subprocess.run(["curl", "-sL", "--compressed", "-m", "90", "-A", UA, "--", url],
+        r = subprocess.run(["curl", *CURL, "-A", UA, "--", url],
                            capture_output=True)
         text, how = read(r.stdout)
         if len(text.split()) < 400:
             # Some hosts answer a client that names itself a browser but is not one with a
             # refusal (Adobe, Cisco, Zuora's PDFs) or an empty application shell (Google AI
             # Studio), and serve the document at the same address to curl under its own name.
-            r = subprocess.run(["curl", "-sL", "--compressed", "-m", "90", "--", url],
+            r = subprocess.run(["curl", *CURL, "--", url],
                                capture_output=True)
             t2, h2 = read(r.stdout)
             if len(t2.split()) > len(text.split()):

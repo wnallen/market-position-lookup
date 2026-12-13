@@ -1,0 +1,7 @@
+# Correctness rules only: syntax errors and pyflakes (undefined names, unused imports and
+# variables). Style is not linted.
+target-version = "py312"
+line-length = 120
+
+[lint]
+select = ["E9", "F"]

@@ -1646,8 +1646,10 @@ function fitGrid() {
   var g = document.querySelector("#pane .gridwrap"), m = document.querySelector("#pane .more-cols");
   if (g && m) m.hidden = g.scrollWidth <= g.clientWidth + 1;
 }
+/* the address after "#", decoded; a malformed % escape reads as no address (the map), not an error */
+function hashText() { try { return decodeURIComponent(location.hash); } catch (e) { return ""; } }
 function route() {
-  var hsh = decodeURIComponent(location.hash.replace(/^#/, ""));
+  var hsh = hashText().replace(/^#/, "");
   var prev = st.pid, phone = isPhone(), lst = document.getElementById("list"), lens0 = st.lens, keep = lst.scrollTop;
   var onMap = document.body.getAttribute("data-view") !== "pane", y = window.scrollY;
   if (hsh === "deal-sheet") { st.view = "sheet"; st.pid = null; }
@@ -1694,7 +1696,7 @@ qEl.addEventListener("keydown", function (e) {
 /* a row for the page already at this address: the address will not change, so show the page */
 document.getElementById("list").addEventListener("click", function (e) {
   var a = e.target.closest ? e.target.closest("a.row") : null;
-  if (!a || decodeURIComponent(location.hash) !== a.getAttribute("href") || document.body.getAttribute("data-view") === "pane") return;
+  if (!a || hashText() !== a.getAttribute("href") || document.body.getAttribute("data-view") === "pane") return;
   e.preventDefault(); if (isPhone()) st.mapY = window.scrollY; setView("pane"); window.scrollTo(0, 0);
 });
 /* the name is the way home: the whole index, unfiltered, from the top */

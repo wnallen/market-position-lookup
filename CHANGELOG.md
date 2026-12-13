@@ -7,6 +7,17 @@ that were not published; the candidates table in `README.md` carries their concl
 
 - **Unreleased**
 
+  - **2026-12-13** — a review packet for a person; no figure moved. `scripts/human_review_packet.py`
+    writes `review/review-packet.html`: the 60 cells of the blind spot-check sheet, each beside the text it
+    is judged on (the CUAD clause; the ContractNLI agreement in full, with the adjudicators' quotes and the
+    experts' spans marked alike), and 60 calls drawn (seed 20261213, ten a corpus, six in ten `present`)
+    from the vendor terms and the five EDGAR readings that only models have checked, each quote shown in
+    the paragraph of the filed text it stands in. Answers are kept in the browser and export as the filled
+    `spot-check-sheet.csv` and `model-read-check-sheet.csv`. The second sheet is not blind and feeds no
+    pass rule. Noted while building it: in `spot-check-sheet.csv` the column
+    `passage_cited_for_one_answer` is filled exactly when the reader's answer is the positive one (60 of
+    60 rows), so the CSV read directly is not blind; the page leaves that column unmarked.
+
   - **2026-12-13** — four hardening fixes from a security and quality audit, and a lint step;
     no figure moved. (1) `vendor_second_reading.py` fetched vendor pages with `curl -L` and no
     limit on where a redirect led; curl is now held to https at every hop, ten redirects and

@@ -383,6 +383,7 @@ market-position-lookup/               # the repository, named for the skill
     ├── fetch_raw_corpora.py          # ContractNLI, CUAD and MAUD fetched at the commits and hashes pinned in data/raw-corpora.yaml
     ├── adjudicate_readers.py         # reader-vs-expert disagreements laid out for and taken from two adjudicators
     ├── human_review_sheet.py         # blind sheet for a person to check the adjudicators on withheld fields (review/)
+    ├── human_review_packet.py        # one page for the person: the sheet's cells and sampled model-read calls, each beside its source text
     ├── reader_error.py               # prevalence corrected for a reader's measured error (Rogan-Gladen, Lang-Reiczigel)
     ├── build_index_estate.py         # estate join builder (census mode, market_twin links)
     ├── annotate_playbook.py          # playbook market: write-back (suggest | apply | strip)
@@ -416,7 +417,9 @@ market-position-lookup/               # the repository, named for the skill
 │   ├── spot-check-sheet.csv          # the sheet: two answers per cell, unlabelled; fill `your_answer`
 │   ├── spot-check-key.csv            # which answer is the reader's; open it only after the sheet is filled
 │   ├── spot-check-model-read.csv     # a model's pass over the same sheet, for comparison
-│   └── cuad-clauses.md               # the full CUAD clause behind each EX-10 row
+│   ├── cuad-clauses.md               # the full CUAD clause behind each EX-10 row
+│   ├── review-packet.html            # generated: the sheet and a sample of model-read calls on one page, each with its text; answers export as CSV
+│   └── model-read-check-sheet.csv    # 60 calls drawn from the vendor and EDGAR readings, for a person to accept or reject
 ├── requirements.txt                  # runtime and test dependencies
 ├── .github/workflows/
 │   ├── tests.yml                     # CI: validate, tests, workbench check, rebuild check

@@ -372,6 +372,27 @@ class Workbench(unittest.TestCase):
                             "--check"], capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stdout)
 
+    def test_an_index_that_does_not_validate_is_refused_before_the_build(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            bad = os.path.join(tmp, "bad.yaml")
+            with open(bad, "w") as fh:
+                fh.write("schema_version: '1.2'\nbuilt: 2026-12-07\n"
+                         "corpora: {c: {name: [a, b]}}\npositions: {}\n")
+            out = os.path.join(tmp, "w.html")
+            r = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "build_workbench.py"),
+                                "--index", bad, "--out", out], capture_output=True, text=True)
+            self.assertEqual(r.returncode, 1)
+            self.assertIn("FATAL: the index does not validate", r.stderr)
+            self.assertNotIn("Traceback", r.stderr)
+            self.assertFalse(os.path.exists(out))
+
+    def test_a_malformed_address_is_read_as_no_address(self):
+        with open(os.path.join(ROOT, "scripts", "workbench_template.html"), encoding="utf-8") as fh:
+            tpl = fh.read()
+        # one guarded decoder, and no other call that could throw on a stray "%"
+        self.assertEqual(tpl.count("decodeURIComponent("), 1)
+        self.assertIn("function hashText() { try {", tpl)
+
     def test_untrusted_text_cannot_leave_the_data_block(self):
         page = bw.render({"x": "</script><img src=x onerror=alert(1)>& "})
         blob = page.split('id="mpl-data">', 1)[1].split("</script>", 1)[0]
@@ -483,6 +504,38 @@ class Workbench(unittest.TestCase):
                                capture_output=True, text=True)
             self.assertEqual(r.returncode, 0, r.stderr)
             self.assertIn("YOUR BOOK", r.stdout)
+
+
+class Fetchers(unittest.TestCase):
+    def test_an_archive_that_unpacks_too_large_or_outside_is_refused(self):
+        import zipfile
+        import fetch_raw_corpora as frc
+        with tempfile.TemporaryDirectory() as tmp:
+            big = os.path.join(tmp, "big.zip")
+            with zipfile.ZipFile(big, "w", zipfile.ZIP_DEFLATED) as z:
+                z.writestr("a.txt", "x" * 4096)
+            old, frc.MAX_UNPACKED = frc.MAX_UNPACKED, 1024
+            try:
+                with self.assertRaises(SystemExit):
+                    frc.unpack(big, os.path.join(tmp, "big"))
+            finally:
+                frc.MAX_UNPACKED = old
+            self.assertFalse(os.path.exists(os.path.join(tmp, "big", "a.txt")))
+            frc.unpack(big, os.path.join(tmp, "ok"))
+            self.assertTrue(os.path.exists(os.path.join(tmp, "ok", "a.txt")))
+            out = os.path.join(tmp, "out.zip")
+            with zipfile.ZipFile(out, "w") as z:
+                z.writestr("../escaped.txt", "x")
+            with self.assertRaises(SystemExit):
+                frc.unpack(out, os.path.join(tmp, "dest"))
+            self.assertFalse(os.path.exists(os.path.join(tmp, "escaped.txt")))
+
+    def test_vendor_pages_are_fetched_over_https_only_and_capped(self):
+        import vendor_second_reading as vsr
+        for flag, value in (("--proto", "=https"), ("--proto-redir", "=https")):
+            self.assertEqual(vsr.CURL[vsr.CURL.index(flag) + 1], value)
+        self.assertIn("--max-filesize", vsr.CURL)
+        self.assertEqual(vsr.fetch("http://example.com/terms"), ("", "not an https url"))
 
 
 class KnownGaps(unittest.TestCase):

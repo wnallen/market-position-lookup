@@ -32,6 +32,7 @@ import yaml
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 PINS = os.path.join(ROOT, "data", "raw-corpora.yaml")
 UA = "market-position-lookup-rebuild-check"
+MAX_UNPACKED = 2 * 1024 ** 3   # the largest corpus unpacks to a small fraction of this
 
 
 def get(url, accept=None):
@@ -52,6 +53,8 @@ def head_commit(repo, ref):
 def unpack(archive, dest):
     with zipfile.ZipFile(archive) as z:
         base = os.path.realpath(dest)
+        if sum(m.file_size for m in z.infolist()) > MAX_UNPACKED:
+            raise SystemExit(f"FATAL: {archive}: unpacks to more than {MAX_UNPACKED} bytes")
         for m in z.infolist():
             target = os.path.realpath(os.path.join(dest, m.filename))
             if target != base and not target.startswith(base + os.sep):
@@ -98,7 +101,7 @@ def main():
             line += f"  MISMATCH (pinned {c['sha256']})"
             bad.append(name)
         print(line, flush=True)
-        if name in bad and not args.report:
+        if name in bad:      # reported above; never written or unpacked, in either mode
             continue
         archive = os.path.join(args.dir, name + ".zip")
         with open(archive, "wb") as fh:

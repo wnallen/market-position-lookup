@@ -17,6 +17,9 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
+      # correctness lint only (syntax errors, undefined names, unused imports): see ruff.toml
+      - run: pip install ruff==0.16.9
+      - run: ruff check scripts tests
       # the index must validate, the gates must hold, and the shipped workbench must match the index
       # and render every position (the smoke test uses the runner's Chrome and fails here without one)
       - run: python scripts/query_market.py validate

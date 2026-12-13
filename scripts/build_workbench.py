@@ -24,7 +24,9 @@ An index joined with an estate fragment (Step 2c) adds a "Your book" lens and bo
 compares. That build contains the user's private contract labels: write it outside the repo.
 """
 import argparse
+import contextlib
 import hashlib
+import io
 import json
 import os
 import re
@@ -377,6 +379,13 @@ def main():
                     help="do not write; exit 1 if --out differs from a fresh build")
     args = ap.parse_args()
     ix = qm.load_index(args.index)
+    # An index may be a user's own file. One that does not validate is refused here, with the
+    # validator's reasons, before the page is built from it.
+    said = io.StringIO()
+    with contextlib.redirect_stdout(said):
+        invalid = qm.cmd_validate(ix)
+    if invalid:
+        sys.exit("FATAL: the index does not validate; no page built.\n" + said.getvalue().rstrip())
     with open(args.index, "rb") as f:
         raw = f.read()
     data = build_data(ix, raw)

@@ -22,8 +22,8 @@ that were not published; the candidates table in `README.md` carries their concl
     convention names a credit), so it stays absent, the same convention question as DeepL.
     **Zendesk**: absent to unclear; a help article describes a 99.9% guarantee for Premier
     Support, and the SLA itself is not published. Databricks and DocuSign publish SLAs for
-    side products only and stay absent under the core-service rule. OpenAI and Superhuman
-    could not be reached and are not re-verified. The hypothesis that many enterprise
+    side products only and stay absent under the core-service rule. OpenAI could not be
+    reached and is not re-verified. The hypothesis that many enterprise
     absents were misses is not borne out: no enterprise absent became present.
     `vendor-sla-commitment` all: 42 of 108 to 44 of 109 (unclear 5 to 4); enterprise 28 of
     46 to 29 of 46 (Cohere in, Zendesk out to unclear); self-serve 13 of 38 to 14 of 39; AI

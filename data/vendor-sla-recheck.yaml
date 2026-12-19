@@ -296,10 +296,11 @@ vendors:
     on Sourcegraph Cloud for the Business and Enterprise plans (plan-gated); the page states no credit and no remedy.'
 - vendor: Superhuman (formerly Grammarly)
   was: absent
-  outcome: not-reachable
-  looked_at: []
-  finding: superhuman.com is not reachable from the environment this was run in. Not re-verified; the record is
-    unchanged.
+  outcome: absent-stands
+  looked_at:
+  - https://superhuman.com/legal/terms
+  - https://superhuman.com/legal/terms/customer-business-agreement
+  finding: No SLA document on the legal index, and no service-level or uptime wording in the Customer Business Agreement.
   now: absent
 - vendor: Zendesk
   was: absent
@@ -331,11 +332,11 @@ outcomes:
   - Runway
   - Salesforce
   - Scale AI
+  - Superhuman (formerly Grammarly)
   convention:
   - DeepL
   not-reachable:
   - OpenAI
-  - Superhuman (formerly Grammarly)
   present:
   - Cohere
   - Sourcegraph

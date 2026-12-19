@@ -376,7 +376,6 @@ readings:
     present: true
     quote: The Client agrees to pay interest on all amounts past due at a rate equal to the lesser of (i) the maximum
       amount permitted by applicable law or (ii) one and one-half percent (1.5%).
-    annual_rate_pct: 1.5
   dispute_withhold:
     present: false
   suspension_for_nonpayment:
@@ -10102,3 +10101,12 @@ second_readings:
     present: false
   quotes_not_found: []
   dropped: []
+corrections:
+- id: 0001193125-23-250014:d553754dex103.htm
+  field: late_interest.annual_rate_pct
+  first_reading_was: 1.5
+  corrected_to: null
+  applied: '2026-12-19'
+  reason: the text states 1.5% with no period (per month or per year); usually read as 1.5% a month, but the
+    rubric records a rate only where it is stated, so the yearly rate is left out. The call that interest is
+    charged stands.

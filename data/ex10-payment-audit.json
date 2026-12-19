@@ -126,7 +126,17 @@
    "taxes_on_customer": 1,
    "withholding_gross_up": 1,
    "fee_increase": 8
-  }
+  },
+  "corrections": [
+   {
+    "id": "0001193125-23-250014:d553754dex103.htm",
+    "field": "late_interest.annual_rate_pct",
+    "first_reading_was": 1.5,
+    "corrected_to": null,
+    "applied": "2026-12-19",
+    "reason": "the text states 1.5% with no period (per month or per year); usually read as 1.5% a month, but the rubric records a rate only where it is stated, so the yearly rate is left out. The call that interest is charged stands."
+   }
+  ]
  },
  "limits": [
   "Second-reader agreement shows two readers of different models read alike. It cannot show that either is right, and a shared habit of misreading would not appear.",

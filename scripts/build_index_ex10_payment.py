@@ -35,6 +35,8 @@ reading for a term with no expert label, unchanged):
     agreement published (no test below five pairs; below 90% on five or more it is withheld).
     `index_linked` is compared only where both readers found a fee increase, by the same rule.
   * The first reading of each exhibit is the one counted; the second is only a check.
+  * A first reading found on review to break the rubric is corrected in the readings file, under
+    `corrections` (what it was, what it now is, why), and the audit lists every correction.
   * The unit is the relationship of the first lens. A term is present if any exhibit of the
     relationship has it; unclear if none has it and any exhibit sends it to a document not on
     file or failed its quote check; otherwise absent. A number comes from the exhibit whose
@@ -299,7 +301,8 @@ def build(into):
                    "quotes_not_found": sum(len(r["quotes_not_found"]) for r in rd["readings"]),
                    "numbers_dropped": dict(collections.Counter(
                        d for r in rd["readings"] for d in r["dropped"]).most_common()),
-                   "sent_elsewhere": {f: sum(1 for r in recs if r[f].get("elsewhere")) for f in FIELDS}},
+                   "sent_elsewhere": {f: sum(1 for r in recs if r[f].get("elsewhere")) for f in FIELDS},
+                   "corrections": rd.get("corrections", [])},
         "limits": ["Second-reader agreement shows two readers of different models read alike. It cannot show "
                    "that either is right, and a shared habit of misreading would not appear.",
                    f"{clauses.SECOND_READS} exhibits read twice: each agreement rate carries a wide interval, and "

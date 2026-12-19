@@ -22,7 +22,7 @@ that were not published; the candidates table in `README.md` carries their concl
     only and is reported in `targeted_re_read` of the audit and in each caveat, apart from
     the random 90% gate. (2) Retrieval: when an alias or description accounts for the whole
     term, positions reached only through a shorter alias inside it drop out. Of 838 test
-    queries (every alias plus 12 others) 137 return fewer positions, none returns a new one
+    queries (every alias plus 12 others) 135 return fewer positions, none returns a new one
     and none is emptied: "indemnity cap" 8 -> 2, "indemnity basket" 7 -> 1, "sla uptime"
     5 -> 2, "standstill period" 2 -> 1 (the magnitude), "indemnity escrow" 10 -> 1. One
     narrowing was a loss and is put back by alias: "security audit rights" again reaches

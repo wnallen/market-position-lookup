@@ -423,9 +423,9 @@ vendors:
     liability_supercap:
       status: absent
     sla_commitment:
-      status: absent
+      status: unclear
     sla_credits_sole_remedy:
-      status: not-applicable
+      status: unclear
     breach_notification:
       status: present
       quote: notify Customer of a confirmed personal data breach without undue delay and within 48 hours, unless prohibited
@@ -506,7 +506,10 @@ vendors:
     without notice for conduct-policy or legal violations. Excluded Claims are uncapped (no super-cap); confidentiality breaches
     relating to Service Data or security incidents remain under the general cap. Renewal at then-current rates. Incorporated
     URL terms may be updated effective on publication. Supplements read 2026-11-29: the DPA (breach notification, 48 hours).
-    The deadline runs from a confirmed breach.'
+    The deadline runs from a confirmed breach. SLA re-check 2026-12-19: sla_commitment moved from absent to unclear. A Zendesk
+    help article (support.zendesk.com, "About Zendesk service availability") says Premier Support customers on qualifying
+    plans are guaranteed 99.9% availability with service credits as the only remedy; the SLA document itself is not published
+    and was not read.'
   supplements:
   - name: dpa
     document: Data Processing Agreement
@@ -1096,10 +1099,6 @@ vendors:
       status: unclear
     liability_supercap:
       status: absent
-    sla_commitment:
-      status: unclear
-    sla_credits_sole_remedy:
-      status: unclear
     breach_notification:
       status: present
       quote: notify Customer without undue delay when feasible, but no later than 72 hours after becoming aware of the Security
@@ -1161,6 +1160,16 @@ vendors:
         reason.
       quote_source: main
     cure_period_days: 30
+    sla_commitment:
+      status: present
+      quote: Our commitment is to maintain at least 99.5% uptime.
+      quote_source: sla
+    sla_uptime_pct: 99.5
+    sla_credits_sole_remedy:
+      status: absent
+    sla_termination_right:
+      status: absent
+    sla_plan_scope: plan-gated
   segment: self-serve
   ai_product: true
   segment_reason: Click-through terms for a developer product (Cody and code search) with monthly/annual card billing; an
@@ -1184,7 +1193,10 @@ vendors:
     Organizations; the main terms are silent and the Security Exhibit was not read. suspension_right is a borderline present:
     there is no general suspension clause, only a sole-discretion right to limit access for IP infringement (s.9). liability_supercap
     absent: IP indemnification is excluded from the cap, not given an elevated cap. Renewal is at ''then-current fees''. governing_law
-    comes from the s.14 summary; the operative s.14.1 points to ''the jurisdiction stated below'' without naming one.'
+    comes from the s.14 summary; the operative s.14.1 points to ''the jurisdiction stated below'' without naming one. SLA
+    re-check 2026-12-19: sla_commitment moved from unclear to present. The SLA the terms refer to is a documentation page
+    (sourcegraph.com/docs/sla), read by two readers working apart, who agree: 99.5% uptime on Sourcegraph Cloud for the Business
+    and Enterprise plans (plan-gated); the page states no credit and no remedy.'
   supplements:
   - name: dpa
     document: Data Processing Addendum
@@ -1192,6 +1204,11 @@ vendors:
     source: live fetch of the vendor page, 2026-12-04
     document_date: 'Last modified: October 5, 2026'
     read: '2026-12-04'
+  - name: sla
+    document: SLAs and Premium Support
+    url: https://sourcegraph.com/docs/sla
+    source: vendor page (markdown rendition) as it stood on 2026-12-19
+    read: '2026-12-19'
   dpa_terms:
     read: '2026-12-05'
     reader: claude-fable-5-2
@@ -1206,6 +1223,7 @@ vendors:
     url: https://sourcegraph.com/terms/cloud
     source: vendor page as it stood on 2026-12-05 (http, html)
     sha256: 3c33298b55c46d6c819d384dbfbceb4a9c41699c35eb1efb10f388eaf83c6525
+  sla_document: SLAs and Premium Support
 - vendor: GitHub
   document: GitHub Terms of Service
   url: https://docs.github.com/en/site-policy/github-terms/github-terms-of-service
@@ -9701,7 +9719,8 @@ vendors:
     read from the dpa): MCSA silent; DPA and Security Addendum are incorporated but were not read. Super cap is 2x for unauthorized
     disclosure of Customer Content from breach of confidentiality, Security Addendum or DPA. Beta/free trial liability separately
     limited to USD 5,000. Jury trial waiver but no class waiver or arbitration. Supplements read 2026-11-29: the DPA (breach
-    notification, 72 hours).'
+    notification, 72 hours). SLA re-check 2026-12-19: databricks.com/legal/sla publishes an SLA for Lakebase only; no platform
+    SLA is published, so sla_commitment stays absent under the core-service rule.'
   supplements:
   - name: dpa
     document: Data Processing Addendum
@@ -9861,7 +9880,9 @@ vendors:
     harm; non-payment suspension requires prior written notice. beta_carveout: no beta/preview/trial language in the MSA body
     (Service Schedules not read). The terms restrict customer use of ''machine-learning algorithm output'', but the governed
     product is an e-signature/agreement service, so ai_product is false. Supplements read 2026-11-29: the Data Protection
-    Attachment (breach notification; no deadline in hours).'
+    Attachment (breach notification; no deadline in hours). SLA re-check 2026-12-19: SLA attachments are published only for
+    EU Advanced Signature, time-stamping and Protect and Sign; none for eSignature, so sla_commitment stays absent under the
+    core-service rule.'
   supplements:
   - name: dpa
     document: Data Protection Attachment
@@ -12812,10 +12833,6 @@ vendors:
         violates or misappropriates any copyright of the third party
     liability_supercap:
       status: absent
-    sla_commitment:
-      status: unclear
-    sla_credits_sole_remedy:
-      status: unclear
     breach_notification:
       status: present
       quote: Cohere will promptly (and within the timeframe required under applicable Privacy Laws) notify Customer in writing
@@ -12885,6 +12902,21 @@ vendors:
         Website)
       quote_source: main
     cure_period_days: 30
+    sla_commitment:
+      status: present
+      quote: Cohere will use commercially reasonable efforts to make the Cohere API SaaS Services available on a 24 x 7 x
+        365 basis with an objective of
+      quote_source: sla
+    sla_uptime_pct: 99.5
+    sla_credits_sole_remedy:
+      status: present
+      quote: The Service Level Credits are Customer’s sole and exclusive remedy and Cohere’s sole and entire obligation and
+        liability in respect of any failure of Cohere to
+      quote_source: sla
+    sla_termination_right:
+      status: absent
+    sla_plan_scope: all-paid
+    sla_max_credit_pct: 30
   notes: 'Main agreement s.1-14 read in full (lines 373-635; lines 1-372 are nav). Liability: s.10(a) 12-month fees paid or
     payable, mutual; s.10(c) leaves Copyright Assurance, customer indemnity and customer breaches uncapped - these are exclusions,
     not a super-cap, and nothing elevates a data/security/confidentiality class, so liability_supercap absent. TfC (s.11(a)(i))
@@ -12910,7 +12942,10 @@ vendors:
     argue self-serve. other1 (Usage Policy, updated 11/21/2024) begins with a line addressed ''For AI agents'' pointing to
     an llms.txt index; it was treated as page data and not followed. Files: sla.txt (Cohere API SaaS Service - Service Level
     Objective, https://cohere.com/slo) contains only site navigation and the word ''Loading...'' after the heading: the page
-    body did not render, so the SLA/SLO was NOT READ. main.txt, dpa.txt and other1.txt are complete.'
+    body did not render, so the SLA/SLO was NOT READ. main.txt, dpa.txt and other1.txt are complete. SLA re-check 2026-12-19:
+    sla_commitment moved from unclear to present. The SLO page (cohere.com/slo) is drawn by script and was empty when first
+    fetched; rendered in a browser and read by two readers working apart, who agree: 99.5% monthly as a commercially-reasonable-efforts
+    objective backed by credits of up to 30%, credits the sole remedy, no termination right.'
   supplements:
   - name: dpa
     document: Data Processing Addendum (DPA)
@@ -12922,6 +12957,11 @@ vendors:
     url: https://docs.cohere.com/docs/usage-policy
     source: live fetch of the vendor page, 2026-12-02
     read: '2026-12-02'
+  - name: sla
+    document: Cohere Service Level Objective
+    url: https://cohere.com/slo
+    source: vendor page as rendered in a browser on 2026-12-19
+    read: '2026-12-19'
   dpa_terms:
     read: '2026-12-05'
     reader: claude-fable-5-2
@@ -12936,6 +12976,7 @@ vendors:
     url: https://cohere.com/saas-agreement
     source: vendor page as it stood on 2026-12-05 (http, html)
     sha256: 5520853b0fe3b9941986bf4410fbf9d007b976287201acf3ee5ee78de878430e
+  sla_document: Cohere Service Level Objective
 - vendor: Confluent
   document: Confluent Cloud Services Agreement (v. November 2023)
   url: https://www.confluent.io/confluent-cloud-tos
@@ -16487,7 +16528,11 @@ vendors:
     not read; the main ''Service'' definition covers only generally-available services, which suggests but does not state
     a carve-out. dpa_available: main itself does not name a DPA; it is incorporated through the Service Specific Terms s.7
     (incorporated by main s.11.4). No arbitration or class waiver: s.11.2 sends disputes to state/federal courts in San Francisco.
-    No publicity clause found. No text addressed to an AI was found in any file.'
+    No publicity clause found. No text addressed to an AI was found in any file. SLA re-check 2026-12-19: a "Service level
+    availability commitment" page in the documentation (docs.newrelic.com), for Pro and Enterprise editions with Full Users,
+    states "commercially reasonable efforts" to 99.8% monthly with a right to terminate below 98.5% for two consecutive months
+    or 96.5% in one, and no credit. Two blind readers split on whether an efforts-framed number with a termination right and
+    no credit counts (the convention names a credit), so sla_commitment stays absent; the same convention question as DeepL.'
   supplements:
   - name: dpa
     document: New Relic Data Processing Addendum

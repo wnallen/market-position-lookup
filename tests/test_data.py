@@ -950,6 +950,29 @@ class NdaCorpus(unittest.TestCase):
             self.assertFalse([v for v in r["against_corpus_record"].values() if v.endswith("-> absent")])
         self.assertNotIn("gcloud", json.dumps(sorted(IX["corpora"])))     # named cases: no corpus, no figure
 
+    def test_sla_recheck_records_follow_from_its_readings(self):
+        sys.path.insert(0, SCRIPTS)
+        import vendor_sla_recheck as r
+        rc = r.load(r.RECHECK)
+        recs = {v["vendor"]: v for v in r.load(r.CORPUS)["vendors"]}
+        self.assertEqual(len(rc["vendors"]), 23)
+        for e in rc["vendors"]:
+            rec, f = recs[e["vendor"]], recs[e["vendor"]]["fields"]
+            self.assertEqual(f["sla_commitment"]["status"], e["now"], e["vendor"])
+            self.assertTrue(e["finding"])
+            if e["outcome"] == "present":       # only where two readings agree on a number
+                fields, _ = r.settle(e)
+                self.assertEqual({k: f.get(k) for k in r.STATUS + r.DETAIL if k in f}, fields)
+                self.assertEqual(rec["sla_document"], e["sla_read"]["document"])
+                for rd in e["readings"].values():
+                    self.assertNotIn("quotes_not_found", rd)
+            else:                               # nothing else gains an SLA, and none is lost
+                self.assertNotEqual(e["now"], "present", e["vendor"])
+                self.assertEqual(e["now"], "unclear" if e["was"] == "unclear" or e["outcome"] == "unclear"
+                                 else "absent", e["vendor"])
+                if e.get("readings"):
+                    self.assertIsNone(r.settle(e)[0])
+
     def test_kleister_check_follows_from_its_readings(self):
         sys.path.insert(0, SCRIPTS)
         import check_nda_reader_kleister as k

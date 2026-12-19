@@ -7,6 +7,30 @@ that were not published; the candidates table in `README.md` carries their concl
 
 - **Unreleased**
 
+  - **2026-12-19** — SLA re-check: two vendors gain an SLA, one moves from absent to unclear,
+    twenty stand. The question was whether a vendor scored without an SLA publishes one on a
+    page the first reading did not have. The legal indexes of the 18 enterprise records with
+    `sla_commitment: absent` and the 5 with `unclear` were searched; every vendor, what was
+    looked at and the outcome are in `data/vendor-sla-recheck.yaml`. Three documents were
+    found and read by two readers working apart under the unchanged
+    `references/vendor-sla-supplement-rubric.md` (`scripts/vendor_sla_recheck.py prepare |
+    collect | apply | show`); a record changes only where the two agree. **Cohere**: unclear to
+    present (its SLO page is drawn by script and was empty when first fetched): 99.5%,
+    credits to 30%, credits the sole remedy, all paid. **Sourcegraph**: unclear to present:
+    99.5% on the Business and Enterprise plans, no credit stated. **New Relic**: the readers
+    split (99.8% under "commercially reasonable efforts", a termination right, no credit; the
+    convention names a credit), so it stays absent, the same convention question as DeepL.
+    **Zendesk**: absent to unclear; a help article describes a 99.9% guarantee for Premier
+    Support, and the SLA itself is not published. Databricks and DocuSign publish SLAs for
+    side products only and stay absent under the core-service rule. OpenAI and Superhuman
+    could not be reached and are not re-verified. The hypothesis that many enterprise
+    absents were misses is not borne out: no enterprise absent became present.
+    `vendor-sla-commitment` all: 42 of 108 to 44 of 109 (unclear 5 to 4); enterprise 28 of
+    46 to 29 of 46 (Cohere in, Zendesk out to unclear); self-serve 13 of 38 to 14 of 39; AI
+    providers 9 of 40 to 11 of 42. Six SLA positions moved; no gate changed.
+    The 48 self-serve and prosumer absents were not re-checked. No accuracy figure is
+    claimed for these readings.
+
   - **2026-12-19** — G-Cloud 15 supplier terms of vendors already in the corpus, as named
     cases; no figure, position or gate moved. Of the 113 vendors, ten are themselves G-Cloud 15
     suppliers with a readable terms PDF (Zendesk, Zoom, Anthropic, Amazon Web Services,

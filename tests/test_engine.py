@@ -689,10 +689,14 @@ class KnownGaps(unittest.TestCase):
 
     def test_a_gap_outranks_a_weaker_match_and_yields_to_a_stronger_one(self):
         # 'indemnity cap' is an alias since the signed agreements were read for it (2026-12-19);
-        # 'indemnity cap amount' names a gap and must not be answered by those positions
-        self.assertGreater(len(qm.resolve(IX, "indemnity")), 0)
-        self.assertLessEqual({"edgar-ex10-indemnity-own-limit", "edgar-ex10-indemnity-within-general-cap"},
-                             set(qm.resolve(IX, "indemnity cap")))
+        # 'indemnity cap amount' names a gap and must not be answered by those positions.
+        # An alias that explains the whole term drops positions reached only through the
+        # shorter alias 'indemnity' inside it
+        self.assertEqual(set(qm.resolve(IX, "indemnity cap")),
+                         {"edgar-ex10-indemnity-own-limit",
+                          "edgar-ex10-indemnity-within-general-cap"})
+        self.assertEqual(qm.resolve(IX, "indemnity basket"), ["edgar-ex10-indemnity-basket"])
+        self.assertGreater(len(qm.resolve(IX, "indemnity")), 2)
         self.assertEqual(qm.resolve(IX, "indemnity cap amount"), [])
         self.assertEqual(qm.resolve(IX, "penetration test rights"), [])
         # a customer's security audit right is read in vendor DPAs since 2026-12-05: no longer a gap

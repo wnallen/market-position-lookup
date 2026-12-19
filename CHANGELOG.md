@@ -7,6 +7,29 @@ that were not published; the candidates table in `README.md` carries their concl
 
 - **Unreleased**
 
+  - **2026-12-19** — two caveats of the indemnity and acceptance reading addressed; no
+    figure moved. (1) Targeted re-read: the 30 random second readings could say little about
+    the rare terms, so every exhibit in which the first reader found an own limit, the general
+    cap, a basket or an acceptance procedure (91 exhibits not already read twice) was read
+    again blind by a reader of a different model, under a rule committed before any was read
+    (`prepare-targeted`, `collect-targeted`; a term confirmed in under 75% of the first
+    reader's finds is withheld). The second reader found the term too in: own limit 28 of 29
+    (96.6%, Wilson 82.8-99.4); under the general cap 21 of 22 (95.5%, 78.2-99.2); basket 2 of
+    2; acceptance procedure 64 of 65 (98.5%, 91.8-99.7); deemed acceptance 45 of 45
+    (92.1-100); exit after repeated failure 22 of 27 (81.5%, 63.3-91.8, the weakest call).
+    Deemed-acceptance days: the same number in 10 of the 10 where both gave one. Nothing
+    withheld. These exhibits were chosen by the first reading, so this tests "present" calls
+    only and is reported in `targeted_re_read` of the audit and in each caveat, apart from
+    the random 90% gate. (2) Retrieval: when an alias or description accounts for the whole
+    term, positions reached only through a shorter alias inside it drop out. Of 838 test
+    queries (every alias plus 12 others) 137 return fewer positions, none returns a new one
+    and none is emptied: "indemnity cap" 8 -> 2, "indemnity basket" 7 -> 1, "sla uptime"
+    5 -> 2, "standstill period" 2 -> 1 (the magnitude), "indemnity escrow" 10 -> 1. One
+    narrowing was a loss and is put back by alias: "security audit rights" again reaches
+    the vendor DPA audit right as well as the signed one. Not
+    fixed, as the data cannot: the deemed-acceptance day count stays INSUFFICIENT (most
+    periods are defined elsewhere or redacted) and cap and basket amounts stay a known gap.
+
   - **2026-12-19** — indemnity terms and acceptance in the signed agreements: 290 -> 302
     positions, 13 -> 14 corpora; no existing figure moved. Each of the 275 services and
     technology relationships (295 exhibits) was read again under

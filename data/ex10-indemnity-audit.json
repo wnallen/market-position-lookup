@@ -170,8 +170,85 @@
  "limits": [
   "Second-reader agreement shows two readers of different models read alike. It cannot show that either is right, and a shared habit of misreading would not appear.",
   "30 exhibits read twice, and a dependent question is compared only where both readers found its parent term: each agreement rate carries a wide interval.",
-  "A dependent term counted in an exhibit whose reader did not find the parent term there is listed above; at the level of the relationship such a term is counted only where the parent is present in some exhibit of it."
+  "A dependent term counted in an exhibit whose reader did not find the parent term there is listed above; at the level of the relationship such a term is counted only where the parent is present in some exhibit of it.",
+  "The targeted re-read covers exhibits chosen because the first reader found a term there. It shows how often a second reader finds the term in the same exhibit, not how often either misses it."
  ],
+ "targeted_re_read": {
+  "exhibits_read_again": 91,
+  "floor": 0.75,
+  "fields": {
+   "indemnity_own_limit": {
+    "first_reader_found": 29,
+    "read_again": 29,
+    "confirmed": 28,
+    "share": 0.9655,
+    "wilson95": [
+     0.8282,
+     0.9939
+    ],
+    "passed": true
+   },
+   "indemnity_within_general_cap": {
+    "first_reader_found": 22,
+    "read_again": 22,
+    "confirmed": 21,
+    "share": 0.9545,
+    "wilson95": [
+     0.782,
+     0.9919
+    ],
+    "passed": true
+   },
+   "indemnity_basket": {
+    "first_reader_found": 2,
+    "read_again": 2,
+    "confirmed": 2,
+    "share": 1.0,
+    "wilson95": [
+     0.3424,
+     1.0
+    ],
+    "passed": true
+   },
+   "acceptance_procedure": {
+    "first_reader_found": 65,
+    "read_again": 65,
+    "confirmed": 64,
+    "share": 0.9846,
+    "wilson95": [
+     0.9179,
+     0.9973
+    ],
+    "passed": true
+   },
+   "deemed_acceptance": {
+    "first_reader_found": 45,
+    "read_again": 45,
+    "confirmed": 45,
+    "share": 1.0,
+    "wilson95": [
+     0.9213,
+     1.0
+    ],
+    "passed": true
+   },
+   "repeated_failure_exit": {
+    "first_reader_found": 27,
+    "read_again": 27,
+    "confirmed": 22,
+    "share": 0.8148,
+    "wilson95": [
+     0.633,
+     0.9182
+    ],
+    "passed": true
+   },
+   "days": {
+    "both_gave_a_number": 10,
+    "same": 10
+   }
+  }
+ },
  "indexed": [
   "edgar-ex10-acceptance-failure-exit",
   "edgar-ex10-acceptance-procedure",

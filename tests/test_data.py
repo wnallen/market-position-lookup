@@ -1143,6 +1143,26 @@ class Ex10Indemnity(unittest.TestCase):
         self.assertEqual(withheld, self.audit["withheld"])
         self.assertEqual(len(recs), C[b.CORPUS_ID]["n_documents"])
 
+    def test_the_targeted_re_read_follows_from_the_readings_and_keeps_its_floor(self):
+        b = self.b
+        t = b.targeted_check(self.rd)
+        self.assertEqual(json.loads(json.dumps(t)), self.audit["targeted_re_read"])
+        firsts = {r["id"]: r for r in self.rd["readings"]}
+        chosen = {r["id"] for r in self.rd["targeted_second_readings"]}
+        randomly = {r["id"] for r in self.rd["second_readings"]}
+        self.assertFalse(chosen & randomly)
+        # every exhibit where the first reader found a targeted term was read a second time
+        for i, r in firsts.items():
+            if any(r[k]["present"] is True for k in b.TARGETED):
+                self.assertIn(i, chosen | randomly, i)
+        models = {r["reader_model"] for r in self.rd["targeted_second_readings"]}
+        self.assertFalse(models & {r["reader_model"] for r in self.rd["readings"]})
+        for k in b.TARGETED_REPORT:
+            f = t["fields"][k]
+            self.assertEqual(f["read_again"], f["first_reader_found"], k)
+            self.assertEqual(f["passed"], f["share"] >= b.CONFIRM_FLOOR, k)
+            self.assertTrue(f["passed"], k)
+
     def test_the_gate_and_the_caveats(self):
         fields = self.audit["second_reader"]["fields"]
         for k, f in fields.items():

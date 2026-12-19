@@ -219,7 +219,10 @@ page still matches the index.
   carries a figure; exit code 2 and the JSON gate `NO_MATCH` are unchanged, with a
   `known_gap` object added. Resolution matches whole words, and a gap outranks a weaker
   match: the longer of the gap phrase and the alias found in the term wins, so "indemnity
-  cap" is a gap while "personal data breach notification" still reaches breach notification.
+  cap amount" is a gap while "personal data breach notification" still reaches breach
+  notification. When an alias or description accounts for the whole term, positions reached
+  only through a shorter alias inside it drop out: "indemnity cap" returns the two positions
+  on a limit for the indemnity, not every position aliased to "indemnity".
   The tests fail if a gap phrase also reaches a position.
 - **Stale vendor records:** a vendor's terms are read on one day and change without notice.
   The counterparty view prints each record's harvest date, and flags any record read more
@@ -413,7 +416,7 @@ market-position-lookup/               # the repository, named for the skill
     ├── vendor_reharvest.py           # vendors whose published terms changed, re-read from their current documents
     ├── build_index_ex10_data_terms.py # the data-terms reading of the technology relationships: prepare | collect | build
     ├── build_index_ex10_clauses.py   # the clause reading of the 275 relationships: prepare | collect | build
-    ├── build_index_ex10_payment.py   # the payment-terms reading of the same relationships: prepare | collect | build
+    ├── build_index_ex10_payment.py   # the payment-terms reading of the same relationships: prepare | collect | prepare-targeted | collect-targeted | build
     ├── build_index_ex10_indemnity.py # the indemnity-terms and acceptance reading of the same relationships: prepare | collect | build
     ├── build_index_nda_residuals.py  # the residuals reading of the deal NDAs: prepare | collect (build_index_nda_edgar.py builds it)
     ├── vendor_dpa_terms.py           # the vendors' DPAs read for their terms: prepare | collect (first reading, and the seeded second)

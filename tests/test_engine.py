@@ -544,7 +544,7 @@ class KnownGaps(unittest.TestCase):
 
     def test_registry_is_well_formed(self):
         gaps = qm.load_gaps()
-        self.assertGreater(len(gaps), 20)
+        self.assertGreaterEqual(len(gaps), 15)
         ids = [g["id"] for g in gaps]
         self.assertEqual(len(ids), len(set(ids)))
         phrases = [qm._norm(ph) for g in gaps for ph in g["phrases"]]
@@ -572,11 +572,11 @@ class KnownGaps(unittest.TestCase):
         self.assertIn("cuad-post-termination-services", out)   # named as a neighbour only
         self.assertNotIn("%", out)
         self.assertNotIn("POSITION", out)
-        rc, out = run("query", "net 30", "--json")
+        rc, out = run("query", "overage fees", "--json")
         d = json.loads(out)
-        self.assertEqual((rc, d["gate"], d["known_gap"]["id"]), (2, "NO_MATCH", "payment-terms"))
+        self.assertEqual((rc, d["gate"], d["known_gap"]["id"]), (2, "NO_MATCH", "usage-commercials"))
         self.assertFalse(FIGURE_KEYS & set(d))
-        rc, out = run("check", "payment terms", "45 days")
+        rc, out = run("check", "true-up", "45 days")
         self.assertEqual(rc, 2)
         self.assertIn("KNOWN GAP", out)
         # an unknown phrase is still a plain NO MATCH

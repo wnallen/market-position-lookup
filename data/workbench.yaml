@@ -29,6 +29,7 @@ vintage:
   edgar-nda-tender-2022: {label: "agreements filed 2022 to November 2026", end: 2026}
   edgar-private-deals-2022: {label: "agreements filed 2022 to November 2026", end: 2026}
   edgar-ex10-clauses-2022: {label: "agreements filed 2022 to November 2026", end: 2026}
+  edgar-ex10-payment-2022: {label: "agreements filed 2022 to November 2026", end: 2026}
 
 corpus_short:
   contractnli-v1: ContractNLI
@@ -43,6 +44,7 @@ corpus_short:
   edgar-nda-tender-2022: EDGAR 2022+ deal NDAs
   edgar-private-deals-2022: EDGAR 2022+ private-target deals
   edgar-ex10-clauses-2022: EDGAR 2022+ termination, assignment, disputes, insurance
+  edgar-ex10-payment-2022: EDGAR 2022+ payment, taxes, fee increases
 
 topics:
   - id: liability
@@ -153,6 +155,15 @@ topics:
     also: [minimum commitment, revenue share, volume, audit]
     positions: [cuad-minimum-commitment, edgar-ex10-minimum-commitment, cuad-revenue-profit-sharing, cuad-price-restrictions,
                 cuad-volume-restriction, cuad-audit-rights, edgar-ex10-audit-rights, vendor-renewal-price-increase-cap]
+  - id: payment
+    title: Payment, taxes and fee increases
+    also: [payment terms, net 30, late fee, interest, disputed invoice, taxes, gross-up, cpi]
+    positions: [edgar-ex10-payment-period, edgar-ex10-payment-period-magnitude,
+                edgar-ex10-late-payment-interest, edgar-ex10-late-payment-interest-magnitude,
+                edgar-ex10-withhold-disputed-amounts, edgar-ex10-suspension-for-non-payment,
+                edgar-ex10-taxes-on-customer, edgar-ex10-withholding-gross-up,
+                edgar-ex10-fee-increase, edgar-ex10-fee-increase-index-linked,
+                vendor-renewal-price-increase-cap]
   - id: boilerplate
     title: Amendment and boilerplate
     also: [unilateral amendment, entire agreement, severability, notices, force majeure, waiver]

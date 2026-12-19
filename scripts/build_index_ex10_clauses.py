@@ -95,11 +95,11 @@ def units_and_exhibits():
     return first.relationships(readings), {r["id"]: r for r in readings}
 
 
-def prepare(run, cache):
+def prepare(run, cache, seed=SEED):
     import edgar_client
     import harvest_edgar
     units, by_id = units_and_exhibits()
-    rng = random.Random(SEED)
+    rng = random.Random(seed)
     items = []
     for u in units:
         for eid in u["exhibits"]:
@@ -163,7 +163,11 @@ def reading_of(raw, text):
     return out
 
 
-def collect(run, default_model, second_model, models_path):
+def collect(run, default_model, second_model, models_path, reading_of=None, out=READINGS, seed=SEED,
+            rubric=RUBRIC):
+    """`reading_of`, `out`, `seed` and `rubric` let a later reading of the same exhibits (the payment
+    terms) be collected by the same steps."""
+    reading_of = reading_of or globals()["reading_of"]
     with open(os.path.join(run, "keymap.json")) as fh:
         keymap = json.load(fh)
     model_of = {}                       # batch -> the model that read it, where not the default
@@ -196,9 +200,9 @@ def collect(run, default_model, second_model, models_path):
     by_first = {r["id"]: r["reader_model"] for r in firsts}
     same = [s["id"] for s in seconds if by_first.get(s["id"]) == s["reader_model"]]
     counts = lambda rs: json.dumps(dict(collections.Counter(r["reader_model"] for r in rs).most_common()))  # noqa: E731
-    with open(READINGS, "w") as fh:
+    with open(out, "w") as fh:
         yaml.safe_dump({
-            "rubric": RUBRIC, "read": today, "seed": SEED,
+            "rubric": rubric, "read": today, "seed": seed,
             "reader": "general-purpose models, one batch of up to three exhibits per reader, neutral file names; "
                       "each reading names its model: " + counts(firsts),
             "second_reader": "had not seen the first reading; a different model from the first reader of the "

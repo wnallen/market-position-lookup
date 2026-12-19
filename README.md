@@ -111,7 +111,7 @@ page still matches the index.
   public-target US merger agreements expert-annotated for the 2021 ABA Public Target Deal
   Points Study; 29 presence and 26 categorical deal-point positions with deal-consideration
   strata, including the MAE carve-out taxonomy with per-carve-out disproportionate-impact
-  qualifiers as conditional positions (denominator = deals carrying that carve-out). (4) A vendor public-terms corpus (113 SaaS and AI vendors: 49 enterprise agreements, 39 self-serve and 25 prosumer terms; 44 AI providers, model-extracted with mandatory
+  qualifiers as conditional positions (denominator = deals carrying that carve-out). (4) A vendor public-terms corpus (113 SaaS and AI vendors: 49 enterprise agreements, 40 self-serve and 24 prosumer terms; 44 AI providers, model-extracted with mandatory
   evidentiary quotes — see the harvest protocol), with document-segment and AI-provider
   strata and a second field set for AI-era terms (model training on customer content, output
   ownership and indemnity, super-caps, SLAs, breach notification, price caps).
@@ -149,6 +149,15 @@ page still matches the index.
   so each figure carries sampling error; and the deals are ones a public company found
   material enough to file, as buyer or seller. A pattern reader was tried first, failed its
   check on eight of nine questions, and feeds nothing.
+  (10) Payment terms in the signed services and technology agreements — the 275 relationships
+  of (7), every exhibit MODEL-READ again on 2026-12-19 under a rubric fixed beforehand: a
+  payment period and its days, late-payment interest and its yearly rate, the customer's
+  right to withhold disputed amounts, suspension for non-payment, taxes on the customer,
+  withholding gross-up, and a stated mechanism for raising fees with whether it follows a
+  published index. No expert label exists: a reader of a different model re-read a random
+  thirty blind and every term reached 90% agreement, which is consistency, not accuracy.
+  Payment terms often sit in an order form that was not filed; such relationships are unclear
+  and left out of the figure.
 - **Statistics:** per position × stratum: present-share and addressed-either-way share, each with
   a Wilson 95% score interval. Contradiction is reported separately from silence — an active
   counter-position in market drafts is negotiation-relevant information that a bare presence rate
@@ -184,7 +193,7 @@ page still matches the index.
   liability", "non-solicit", "evergreen") to position ids so a vocabulary miss is not
   reported as out-of-corpus. Aliases affect resolution only, never statistics.
 - **Known gaps:** `data/coverage-gaps.yaml` lists provisions negotiators ask about that no
-  position measures (payment terms, data residency, indemnity
+  position measures (data residency, indemnity
   caps, step-in rights, the sizes of earn-outs, escrows and caps in private deals, and others; `gaps` lists all of them). A term naming one returns KNOWN GAP
   — the reason, and the nearest positions with a note on how they differ — instead of a bare
   NO MATCH, so "no figure exists" is told apart from "phrase not recognised". A gap never
@@ -232,7 +241,7 @@ page still matches the index.
 - **Provenance pins (vendor corpus):** records are pinned to immutable snapshots of the
   Open Terms Archive's verbatim terms mirror (commit SHA + version date), with every
   evidentiary quote re-verified against the pinned snapshot where the archive tracks the
-  harvested document (`scripts/ota_sync.py`; 50/113 pinned (the 45 records harvested live on 2026-12-02 are not in the archive), 44 fully verified (five records re-harvested live on 2026-12-04 now post-date the archive's last version of their document), across the archive's general and
+  harvested document (`scripts/ota_sync.py`; 44/113 pinned and 38 fully verified, as the index records (`ota_pinned`, `ota_verified`): records harvested live from vendors the archive does not track carry no pin, and a record re-harvested after the archive's last version of its document is no longer verified against it, across the archive's general and
   GenAI collections). `verify`
   re-checks all pins (reproducibility); `changes` detects, per vendor and per quoted field,
   the first archived version where the cited language moved — dated, quote-anchored,
@@ -344,6 +353,8 @@ market-position-lookup/               # the repository, named for the skill
 │   ├── edgar-ex10-data-terms-readings.yaml # the technology exhibits read for subcontracting, security audits, audit reports and data return at exit
 │   ├── edgar-ex10-clauses-readings.yaml # the 275 relationships read for termination, assignment exceptions, disputes, insurance, key personnel and residuals
 │   ├── ex10-clauses-audit.json       # second-reader agreement on that reading, field by field; what was indexed
+│   ├── edgar-ex10-payment-readings.yaml # the 275 relationships read for payment period, late interest, disputed amounts, suspension, taxes and fee increases
+│   ├── ex10-payment-audit.json       # second-reader agreement on that reading, field by field; what was indexed
 │   ├── edgar-nda-residuals-readings.yaml # the 143 deal NDAs read again for residuals, with 30 blind second readings
 │   ├── vendor-reharvest.yaml         # vendors re-read from their current documents: batches, readings and what moved
 │   ├── edgar-ex10-terms-readings.yaml # the technology exhibits read again for negotiated terms: 170 readings, 30 second readings
@@ -359,6 +370,7 @@ market-position-lookup/               # the repository, named for the skill
 │   ├── ex10-data-terms-rubric.md     # the fixed rubric for the four data terms in signed technology agreements
 │   ├── ex10-data-return-rubric.md    # the tightened rubric for return or deletion at exit
 │   ├── ex10-clauses-rubric.md        # the fixed rubric for termination, assignment, disputes, insurance, personnel and residuals
+│   ├── ex10-payment-rubric.md        # the fixed rubric for payment, taxes and fee increases
 │   ├── nda-residuals-rubric.md       # the fixed rubric for residuals in the deal NDAs
 │   ├── adjudication-rubric.md        # the rubric the two adjudicators followed on reader-vs-expert disagreements
 │   ├── vendor-harvest-protocol.md    # per-vendor harvest + extraction rubric
@@ -377,6 +389,7 @@ market-position-lookup/               # the repository, named for the skill
     ├── vendor_reharvest.py           # vendors whose published terms changed, re-read from their current documents
     ├── build_index_ex10_data_terms.py # the data-terms reading of the technology relationships: prepare | collect | build
     ├── build_index_ex10_clauses.py   # the clause reading of the 275 relationships: prepare | collect | build
+    ├── build_index_ex10_payment.py   # the payment-terms reading of the same relationships: prepare | collect | build
     ├── build_index_nda_residuals.py  # the residuals reading of the deal NDAs: prepare | collect (build_index_nda_edgar.py builds it)
     ├── vendor_dpa_terms.py           # the vendors' DPAs read for their terms: prepare | collect (first reading, and the seeded second)
     ├── rebuild_check.py              # the whole rebuild recipe in a scratch copy, compared with the shipped index and audits
@@ -434,7 +447,7 @@ market-position-lookup/               # the repository, named for the skill
 
 Everything on the original roadmap has shipped; `CHANGELOG.md` is the record. Each row gives
 the counts as they stood at that release; later releases moved some (617 merger agreements
-are now 612, 31 known gaps are now 29, 40 vendors with an SLA are now 43). Methodology above
+are now 612, 31 known gaps are now 20, 40 vendors with an SLA are now 43). Methodology above
 has the current figures.
 
 | Item | Shipped | What it is |
@@ -453,6 +466,7 @@ has the current figures.
 | P8 and side layers | v0.16.0 | LEDGAR as a floor corpus; ACORD precedents; signed agreements |
 | SLA detail, named vendors | v0.17.0 | Vendors named behind every figure; DPAs and SLAs read; four SLA detail positions |
 | SEC-filed signed agreements | v0.18.0 | Ten EDGAR exhibits read as signed-agreement cases; EDGAR survey and client |
+| Payment terms in signed agreements | Unreleased (2026-12-19) | The 275 relationships read again for payment period, late-payment interest, withholding of disputed amounts, suspension for non-payment, taxes, withholding gross-up and fee increases: 10 `edgar-ex10-*` positions (corpus `edgar-ex10-payment-2022`); three known gaps closed. Not yet part of `review_contract.py` |
 | Single-contract review | v0.31.0 | `review_contract.py`: one services, technology or confidentiality agreement read under the index's own rubrics and set beside its figures; off-market by the whole interval only; a report, not a redline |
 | Private-target deal terms, 2022 on | v0.31.0 | 150 of 975 stock, equity and asset purchase agreements model-read at random: earn-out, escrows, R&W insurance, working-capital adjustment, seller non-compete, indemnity basket and cap, survival and its period: 10 `edgar-pd-*` positions |
 | Signed technology terms | v0.30.0 | The 155 technology relationships read again for cap structure, basis and multiple, carve-outs, super-cap, indemnities, breach notice and service levels, then (2026-12-06) for subcontracting control, security audit rights, audit reports and return or deletion of the customer's data at exit: 30 `edgar-tech-*` positions |

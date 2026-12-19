@@ -582,7 +582,7 @@ table.grid th[aria-sort="ascending"] button::after { content: " ↑"; }
   <p>Informational and workflow support only; not legal advice. Figures are statistical summaries of public corpora and may be incomplete,
   outdated, or inapplicable to a particular transaction. Empirical prevalence is not a legal standard and does not establish
   reasonableness or enforceability. Have a qualified attorney review anything before it reaches a counterparty.</p>
-  <p class="noprint">This page makes no network requests. Your deal sheet is kept in this browser only.</p>
+  <p class="noprint">This page makes no network requests. Three things are kept, in this browser only and unencrypted: your deal sheets (a sheet built from a vendor's paper is named for that vendor), the last eight pages you opened, and your display choices. <button class="btn quiet" id="forget" type="button" style="font-size:12px;padding:0 4px;text-decoration:underline">Forget the pages I opened</button></p>
   <p>Market Workbench is part of market-position-lookup, copyright (C) 2026 Warren Allen: free software under the GNU Affero General Public License,
   version 3 only, with no warranty. Source: https://github.com/wnallen/market-position-lookup. Quoted language and the documents measured belong
   to their owners and stay under their own terms, named beside each quote; the licence does not cover them.</p>
@@ -965,8 +965,9 @@ function axisHead() {
     h("i", { style: "left:25%" }, "25"), h("i", { style: "left:60%" }, "60")), h("span"), h("span"));
 }
 /* rows of one source, most common first (best match first under a search) */
+function sortRows(xs) { return xs.slice().sort(function (a, b) { return st.q ? byScore(a, b) : sortKey(b.p) - sortKey(a.p); }); }
 function sourceRows(xs) {
-  var rows = xs.slice().sort(function (a, b) { return st.q ? byScore(a, b) : sortKey(b.p) - sortKey(a.p); });
+  var rows = sortRows(xs);
   return [rows.some(function (x) { return isPresence(x.p); }) ? axisHead() : null, rows.map(function (x) { return rowFor(x.p); })];
 }
 function bySource(xs) {
@@ -974,6 +975,7 @@ function bySource(xs) {
   xs.forEach(function (x) { var k = x.p.corpus; if (!g[k]) { g[k] = []; order.push(k); } g[k].push(x); });
   return order.map(function (k) { return [k, g[k]]; });
 }
+var mapOrder = [];
 function renderList() {
   var el = document.getElementById("list"), keep = el.scrollTop, vis = visible(st.q, st.lens, st.kind);
   el.textContent = "";
@@ -1011,6 +1013,11 @@ function renderList() {
   } else bySource(vis).forEach(function (g) { groups.push(["c:" + g[0], D.corpora[g[0]].name, g[1], null]); });
   if (st.q) groups.sort(function (a, b) { var m = function (g) { return Math.max.apply(null, g[2].map(function (x) { return x.sc; })); }; return m(b) - m(a); });
   var few = st.q || vis.length <= 45;
+  /* the order J, K and the page-foot links walk: every provision in view once, as the map lists them, folded groups included */
+  mapOrder = []; var inOrder = {};
+  groups.forEach(function (g) {
+    (g[3] ? bySource(g[2]).map(function (sg) { return sg[1]; }) : [g[2]]).forEach(function (xs) {
+      sortRows(xs).forEach(function (x) { if (!inOrder[x.p.id]) { inOrder[x.p.id] = 1; mapOrder.push(x.p.id); } }); }); });
   groups.forEach(function (g) {
     var key = g[0], xs = g[2], t = g[3];
     var open = has(st.open, key) ? st.open[key] : few || (st.view === "pos" && xs.some(function (x) { return x.p.id === st.pid; })) || (st.view === "topic" && t && t.id === st.tid);
@@ -1051,7 +1058,7 @@ function renderPal() {
   var head = function (t, r) { el.appendChild(h("div", { class: "pal-h eyebrow" }, h("span", null, t), r ? h("span", null, r) : null)); };
   if (!q) {
     var rec = prefs.recent.map(function (x) { return [x, recentItem(x)]; }).filter(function (x) { return x[1]; });
-    if (rec.length) { head("Recently opened"); rec.forEach(function (x) { el.appendChild(palItem("#" + x[0], x[1][0], x[1][1], "", x[1][2])); }); }
+    if (rec.length) { head("Recently opened", "kept in this browser only"); rec.forEach(function (x) { el.appendChild(palItem("#" + x[0], x[1][0], x[1][1], "", x[1][2])); }); }
     head("Go to");
     el.appendChild(palItem("#deal-sheet", "Deal sheet", "“" + store.cur + "”: " + sheet.length + (sheet.length === 1 ? " issue" : " issues")));
     el.appendChild(palItem("#intake", "Paste an issues list", "one issue per line, matched to the index in one pass"));
@@ -1447,8 +1454,7 @@ function lensBlock(p) {
       h("div", { class: "xl" }, other.map(function (o) { return lensRow(o, false); }))] : null);
 }
 function pager(p) {
-  var rows = Array.prototype.map.call(document.querySelectorAll("#list .row"), function (a) { return a.getAttribute("href").slice(1); });
-  var i = rows.indexOf(p.id); if (i < 0) return null;
+  var rows = mapOrder, i = rows.indexOf(p.id); if (i < 0) return null;
   var mk = function (id, cls, label) { return id && P[id] ? h("a", { class: cls, href: "#" + id }, h("small", null, label), h("b", null, P[id].desc)) : null; };
   var a = mk(rows[i - 1], "pv", "← Previous in the map"), b = mk(rows[i + 1], "nx", "Next in the map →");
   return a || b ? h("nav", { class: "pager", "aria-label": "Neighbouring provisions" }, a, b) : null;
@@ -1974,29 +1980,45 @@ function renderMoves() {
 /* An issues list, one per line, run through the same search and the same known-gap check as the ask-bar.
    A match is a pointer to a provision to read, not a reading of the user's clause. */
 function intakeLines() { return st.intake.split(/\n/).map(function (l) { return l.replace(/^\s*(?:[-*•·]|\d+[.)])\s*/, "").trim(); }).filter(Boolean).slice(0, 60); }
+var STRONG = 55;   /* the line is a provision's own name or one of its aliases; anything looser is offered, not taken */
+/* the same point in each source that measures it: the hit and its concept siblings, the chosen deal type first */
+function sourcesOf(p) {
+  var out = [p]; (p.cross || []).forEach(function (x) { if (P[x.position] && out.indexOf(P[x.position]) < 0) out.push(P[x.position]); });
+  return out;
+}
 function renderIntake() {
   var out = h("div", { "aria-live": "polite" });
   var ta = h("textarea", { id: "intake-list", placeholder: "Limitation of liability\nIndemnification for IP infringement\nAuto-renewal and notice\nGoverning law\nAudit rights", "aria-label": "Issues, one per line" });
   ta.value = st.intake;
-  function chosen() { var ids = []; intakeLines().forEach(function (l, i) { var id = st.pick[i + "|" + l]; if (id && P[id] && ids.indexOf(id) < 0) ids.push(id); }); return ids; }
+  function chosen() { var ids = []; intakeLines().forEach(function (l, i) { var k = st.pick[i + "|" + l]; if (k && k.on && P[k.id] && ids.indexOf(k.id) < 0) ids.push(k.id); }); return ids; }
   function results() {
     out.textContent = "";
     var lines = intakeLines(); if (!lines.length) return;
     lines.forEach(function (l, i) {
       var key = i + "|" + l, vis = visible(l, "All", "all").sort(byScore), gap = gapOf(l);
-      if (!has(st.pick, key)) st.pick[key] = vis.length && vis[0].sc >= 20 ? vis[0].p.id : null;
-      var p = st.pick[key] && P[st.pick[key]], f = p ? figShort(p) : null, c = p ? corpus(p) : null;
-      var cb = h("input", { type: "checkbox", checked: !!p, disabled: !vis.length, "aria-label": "Include " + l });
-      cb.addEventListener("change", function () { st.pick[key] = cb.checked && vis.length ? vis[0].p.id : null; results(); });
-      var alts = vis.filter(function (x) { return !p || x.p.id !== p.id; }).slice(0, 3);
+      if (!has(st.pick, key) || st.pick[key].lens !== st.lens) {
+        var first = vis.length ? vis[0].p : null;
+        if (first && st.lens !== "All") first = sourcesOf(first).filter(function (o) { return corpus(o).lens === st.lens; })[0] || first;
+        st.pick[key] = { id: first && first.id, on: !!first && !gap && vis[0].sc >= STRONG, lens: st.lens };
+      }
+      var k = st.pick[key], p = k.id && P[k.id], f = p ? figShort(p) : null, c = p ? corpus(p) : null;
+      var cb = h("input", { type: "checkbox", checked: !!(p && k.on), disabled: !p, "aria-label": "Include " + l });
+      cb.addEventListener("change", function () { k.on = cb.checked; results(); });
+      var srcs = p ? sourcesOf(p) : [], sib = {}; srcs.forEach(function (o) { sib[o.id] = 1; });
+      var alts = vis.filter(function (x) { return !sib[x.p.id]; }).slice(0, 3);
       out.appendChild(h("div", { class: "hit" }, cb,
         h("div", null, h("div", { class: "ln" }, l),
-          p ? [h("a", { href: "#" + p.id }, p.desc), h("div", { class: "alt" }, (c.short || c.name) + " · " + c.measurement + (c.vintage ? " · to " + c.vintage.end : ""))]
-            : h("div", null, vis.length ? "Left off the sheet." : gap ? "" : "Nothing in the index matches. No empirical basis for a market claim on this."),
+          p ? [h("a", { href: "#" + p.id }, p.desc),
+              !k.on ? h("div", { class: "alt" }, gap ? "A neighbour of a known gap: left off unless you tick it." : vis[0].sc >= STRONG ? "Left off the sheet." : "A loose match on wording: left off unless you tick it.") : null,
+              h("div", { class: "seg", style: "margin-top:6px", role: "group", "aria-label": "Which documents" }, srcs.map(function (o) { var oc = corpus(o), of = figShort(o);
+                return h("button", { type: "button", "aria-pressed": String(o.id === p.id), title: oc.name + " · " + oc.measurement,
+                  onclick: function () { k.id = o.id; results(); } }, (oc.short || oc.name) + (oc.vintage ? ", to " + oc.vintage.end : "") + (of[0] ? " · " + of[0] : "")); })),
+              srcs.length > 1 ? h("div", { class: "alt" }, "Different documents answer differently. Choose the set closest to your deal; the sheet reads leverage from it alone.") : null]
+            : h("div", null, gap ? "" : "Nothing in the index matches. No empirical basis for a market claim on this."),
           gap ? h("div", { class: "alt" }, h("b", null, "Known gap: " + gap.title + ". "), "The index does not measure this." + (vis.length ? " The match is a neighbour, not an answer." : "")) : null,
-          alts.length ? h("div", { class: "alt" }, "Or: ", alts.map(function (x, j) { return [j ? " · " : "", h("button", { type: "button", onclick: function () { st.pick[key] = x.p.id; results(); } },
+          alts.length ? h("div", { class: "alt" }, "Or a different provision: ", alts.map(function (x, j) { return [j ? " · " : "", h("button", { type: "button", onclick: function () { k.id = x.p.id; k.on = true; results(); } },
             x.p.desc + " (" + (corpus(x.p).short || corpus(x.p).name) + ")")]; })) : null),
-        p ? h("div", { class: "r num" }, f[0] ? h("b", null, f[0]) : null, h("div", null, f[1])) : h("span")));
+        p ? h("div", { class: "r num" }, f[0] ? h("b", null, f[0]) : null, h("div", null, f[1]), h("div", null, c.short || c.name)) : h("span")));
     });
     var n = chosen().length;
     out.appendChild(h("div", { class: "actions", style: "border-top:1px solid var(--rule);padding-top:14px" },
@@ -2011,9 +2033,11 @@ function renderIntake() {
   return h("div", { class: "pane-in intake" },
     h("div", { class: "head" }, h("a", { class: "back", href: "#browse" }, "← Provisions"), h("span", { class: "eyebrow" }, "From a redline or an issues memo"),
       h("h1", { class: "title" }, "Paste an issues list"),
-      h("p", { class: "hyp" }, "One issue per line. Each line is matched to the nearest provision in the index, with the figure beside it. Swap a match that is not the point you meant, untick what you do not need, then send the rest to a deal sheet. Nothing you type leaves this page.")),
+      h("p", { class: "hyp" }, "One issue per line. A line that names a provision is matched and ticked; a looser match is shown and left for you to tick. Where several sets of documents measure the point, pick the set closest to your deal. Then send the ticked ones to a deal sheet. Nothing you type leaves this page.")),
+    h("div", { class: "controls" }, h("div", { class: "ctl" }, h("span", { class: "eyebrow" }, "Your deal, to choose the documents"), h("div", { class: "seg" }, Object.keys(lensCounts()).filter(function (l) { return l !== "Your book"; }).map(function (l) {
+      return h("button", { type: "button", "aria-pressed": String(st.lens === l), onclick: function () { st.lens = l; renderList(); renderPane(); } }, l === "All" ? "Not set" : l); }))),
     h("div", { class: "ctl" }, h("span", { class: "eyebrow" }, "Your side on these, to start with"), h("div", { class: "seg" }, [["ask", "I'm proposing them"], ["resist", "I'm resisting them"]].map(function (o) {
-      return h("button", { type: "button", "aria-pressed": String(st.posture === o[0]), onclick: function () { st.posture = o[0]; renderPane(); } }, o[1]); }))),
+      return h("button", { type: "button", "aria-pressed": String(st.posture === o[0]), onclick: function () { st.posture = o[0]; renderPane(); } }, o[1]); })))),
     ta, out);
 }
 
@@ -2259,10 +2283,11 @@ function showHelp() {
   document.body.appendChild(m); done.focus();
 }
 document.getElementById("help-btn").addEventListener("click", showHelp);
+document.getElementById("forget").addEventListener("click", function () { prefs.recent = []; savePrefs(); toast("Forgotten"); if (st.view === "home") renderPane(); });
 function step(d) {
-  var rows = Array.prototype.map.call(document.querySelectorAll("#list .row"), function (a) { return a.getAttribute("href"); });
-  if (!rows.length) { location.hash = "browse"; return; }
-  var i = rows.indexOf("#" + st.pid), nx = rows[i < 0 ? 0 : i + d]; if (nx) location.hash = nx;
+  if (!mapOrder.length) { location.hash = "browse"; return; }
+  var i = mapOrder.indexOf(st.pid), nx = mapOrder[i < 0 ? 0 : i + d];
+  if (nx) { st.open = {}; location.hash = nx; }   /* the group the next one sits in unfolds for it */
 }
 document.addEventListener("keydown", function (e) {
   if (e.key === "Escape") { closeHelp(); return; }

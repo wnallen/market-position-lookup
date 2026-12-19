@@ -89,6 +89,73 @@ SMOKE_DRIVER = """
 </script>
 """
 
+INTERACT_DRIVER = """
+<script>
+(function () {
+  var errs = [], fails = [];
+  window.addEventListener("error", function (e) { errs.push(e.message); });
+  var data = JSON.parse(document.getElementById("mpl-data").textContent);
+  var $ = function (q) { return document.querySelector(q); }, $$ = function (q) { return document.querySelectorAll(q); };
+  function ok(what, cond) { if (!cond) fails.push(what); }
+  function hop() { window.dispatchEvent(new Event("hashchange")); }
+  function go(hash) { location.hash = hash; hop(); }
+  function key(k, el) { (el || document).dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true })); hop(); }
+  function type(el, text) { el.value = text; el.dispatchEvent(new Event("input", { bubbles: true })); }
+  var q = $("#q");
+
+  /* the ask-bar: results with a figure, and Enter opens the first */
+  go(""); q.focus(); type(q, "non-solicit");
+  ok("search lists provisions", $$("#pal .pal-i").length > 2 && !$("#pal").hidden);
+  ok("a result carries its figure", !!$("#pal .pal-i .r b"));
+  key("Enter", q);
+  var first = location.hash.slice(1);
+  ok("Enter opens a provision", data.positions.some(function (p) { return p.id === first; }) && !!$("#pane h1.title"));
+  ok("the results close and the box clears", $("#pal").hidden && !q.value);
+  type(q, "zzzz no such clause"); ok("no match says so", /Nothing in the index matches/.test($("#pal").textContent));
+  type(q, ""); key("Escape", q);
+
+  /* J walks every provision once, through folded groups; K comes back */
+  go("browse"); document.activeElement.blur();
+  var seen = {}, n = 0, last = null, i;
+  for (i = 0; i < data.positions.length + 5; i++) { key("j"); var h = location.hash.slice(1); if (h === last) break; if (seen[h]) { fails.push("J revisits " + h); break; } seen[h] = 1; last = h; n++; }
+  ok("J reaches every provision once (" + n + " of " + data.positions.length + ")", n === data.positions.length);
+  var end = location.hash; key("k"); ok("K steps back", location.hash !== end);
+  ok("the open row is shown in the map", !!$('#list .row[aria-current="true"]'));
+
+  /* the deal sheet: A, the row mark, and one vendor's paper */
+  var before = Number($("#sheet-n").textContent); key("a");
+  ok("A adds the open provision", Number($("#sheet-n").textContent) === before + 1);
+  ok("its row is marked", !!$('#list .qa[aria-pressed="true"]'));
+  key("a"); ok("A again takes it off", Number($("#sheet-n").textContent) === before);
+  var qa = $('#list .qa[aria-pressed="false"]'); qa.click();
+  ok("a row's + adds it", Number($("#sheet-n").textContent) === before + 1 && qa.getAttribute("aria-pressed") === "true");
+  var v = (data.vendors || []).filter(function (x) { return (x.push || []).length; })[0];
+  if (v) { go("v/" + v.id); $("#pane .actions .btn.primary").click(); hop();
+    ok("a vendor's paper becomes a deal sheet", location.hash === "#deal-sheet" && $$("#pane .item").length === v.push.length && $(".deal input").value === v.name); }
+
+  /* the issues list: a named provision is ticked, a loose match is offered and left off */
+  go("intake"); type($("#intake-list"), "Limitation of liability\\nsome renewal wording\\nzzzz no such clause");
+  var hits = $$("#pane .hit");
+  ok("one row per line", hits.length === 3);
+  ok("a named provision is ticked", hits[0] && hits[0].querySelector("input").checked);
+  ok("a loose match is left off", hits[1] && !hits[1].querySelector("input").checked);
+  ok("no match cannot be ticked", hits[2] && hits[2].querySelector("input").disabled);
+  ok("the sources are offered", hits[0] && hits[0].querySelectorAll(".seg button").length > 1);
+
+  /* what is remembered can be forgotten */
+  ok("opened pages are remembered", /recent":\\["/.test(localStorage.getItem("mpl-prefs-v1") || ""));
+  $("#forget").click(); ok("and forgotten", /recent":\\[\\]/.test(localStorage.getItem("mpl-prefs-v1") || ""));
+  key("?"); ok("? lists the keys", !!$("#help")); key("Escape"); ok("Escape closes it", !$("#help"));
+  $("#theme-btn").click(); ok("the theme switches", !!document.documentElement.getAttribute("data-theme"));
+
+  var out = document.createElement("pre"); out.id = "interact";
+  out.textContent = JSON.stringify({ failures: fails, errors: errs, walked: n });
+  document.body.appendChild(out);
+})();
+</script>
+"""
+
+
 
 class Gates(unittest.TestCase):
     def test_gated_payloads_carry_no_figures(self):
@@ -462,6 +529,35 @@ class Workbench(unittest.TestCase):
         self.assertEqual(seen["added"], res["positions"])
         self.assertEqual(seen["sheet_items"], res["positions"])
         self.assertEqual(seen["notes"], res["positions"])
+
+    def test_search_keys_and_the_deal_sheet_work_in_a_browser(self):
+        """Drive the shipped page: the ask-bar, J and K across the whole map, adding to the deal
+        sheet three ways, the issues list's defaults, and forgetting what was opened."""
+        chrome = os.environ.get("CHROME_BIN") or next(
+            (p for p in map(shutil.which, ("google-chrome", "chromium", "chromium-browser", "chrome"))
+             if p), None)
+        if not chrome:
+            if os.environ.get("CI"):
+                self.fail("no Chrome found; the workbench interaction test must run in CI")
+            self.skipTest("no Chrome found (set CHROME_BIN)")
+        with open(bw.DEFAULT_OUT, encoding="utf-8") as f:
+            page = f.read()
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "interact.html")
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(page + INTERACT_DRIVER)
+            # the J walk makes one same-page navigation per position; Chrome would throttle them
+            r = subprocess.run([chrome, "--headless=new", "--no-sandbox", "--disable-gpu",
+                                "--disable-ipc-flooding-protection",
+                                "--user-data-dir=" + os.path.join(tmp, "profile"),
+                                "--virtual-time-budget=20000", "--dump-dom", "file://" + path],
+                               capture_output=True, text=True, timeout=300)
+        m = re.search(r'<pre id="interact">(.*?)</pre>', r.stdout, re.S)
+        self.assertIsNotNone(m, "interaction driver did not finish: " + r.stderr[-500:])
+        res = json.loads(html.unescape(m.group(1)))
+        self.assertEqual(res["errors"], [])
+        self.assertEqual(res["failures"], [])
+        self.assertEqual(res["walked"], len(IX["positions"]))
 
     def test_layout_layers_are_navigation_not_figures(self):
         """Topics, agreement records and vintage labels lay the page out. They must point at

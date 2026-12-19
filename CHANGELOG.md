@@ -26,6 +26,13 @@ that were not published; the candidates table in `README.md` carries their concl
     light/dark switch. Fixed: links from a known-gap note to its nearest positions led to the
     overview. Stored deal sheets load unchanged. The browser smoke test now also opens the
     vendor table and comparison, the moves view, the intake and the map.
+    Later the same day: `J`/`K` and the page-foot links walk every provision in view once,
+    folded groups included (they had stopped at the end of the open group); the footer and
+    the README say what the page keeps in the browser besides deal sheets, with a link that
+    forgets the pages opened; the issues list ticks a line only when it names a provision or
+    an alias, offers a looser match unticked, and shows each source that measures the point
+    as a choice, led by the deal type the user sets. A second browser test drives search, the
+    keys, the three ways onto the deal sheet, the issues-list defaults and the forgetting.
 
   - **2026-12-19** — G-Cloud 15 supplier terms of vendors already in the corpus, as named
     cases; no figure, position or gate moved. Of the 113 vendors, ten are themselves G-Cloud 15

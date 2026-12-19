@@ -401,8 +401,9 @@ same gated payload (`data/workbench.yaml` lays them out; none adds a figure):
   zones are the same placement `check` makes; only the direction is the user's. The focal
   values are also ticks on the distribution's axis.
 - **Issues list** — paste a list, one issue per line; each line goes through the ask-bar's
-  search and known-gap check, shows its nearest provision with alternatives to swap in, and
-  the ticked ones go to a deal sheet. A match points at a provision to read; it is not a
+  search and known-gap check. A line that names a provision or an alias is ticked; a looser
+  match is shown unticked; each source that measures the point is offered as a choice, the
+  user's deal type first. The ticked ones go to a deal sheet. A match points at a provision to read; it is not a
   reading of the user's clause (that is `review_contract.py`).
 - **Deal sheet** — several named deals; per issue, our number and theirs each placed against
   the market, and free-text notes; export as a formatted table for Word or as Markdown (the browser's own print still lays the

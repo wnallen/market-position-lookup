@@ -7,6 +7,13 @@ that were not published; the candidates table in `README.md` carries their concl
 
 - **Unreleased**
 
+  - **2026-12-19** — stale figures in `SKILL.md` and `README.md` brought up to the index; no
+    data moved. The SLA detail passage said four positions, 43 vendors and "under 40%": it is
+    six positions, 47 vendors and 43% (47 of 109), and the enterprise slice now reports.
+    Self-serve vendors 39 to 40. The DPA terms are named as conditional positions. The
+    README's status row for vendors' DPAs and SLAs is rewritten to what is read and what is
+    open after the two re-checks.
+
   - **2026-12-19** — DPA re-check: 9 more vendors' DPAs read; no position added and no gate
     changed. 18 records offered a DPA (or might) and carried no reading of it, so their five
     DPA terms were `unclear`, and 11 were `unclear` on breach notification for the same

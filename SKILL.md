@@ -214,8 +214,10 @@ hours market for breach notice", "is an SLA standard") route to the vendor corpu
 set v2 — the only lens that has them. Three reading rules for those positions: (a) a
 COVERAGE line means some records were never assessed for the field, so the n is not the whole
 corpus; (b) `vendor-output-*`, `vendor-model-deprecation-notice` and
-`vendor-sla-credits-sole-remedy` are CONDITIONAL (of AI providers / of vendors with an SLA);
-(c) the corpus is not a balanced sample: 113 vendors, of which 49 enterprise agreements, 39
+`vendor-sla-credits-sole-remedy` are CONDITIONAL (of AI providers / of vendors with an SLA),
+and so are the DPA terms (subprocessor notice and objection, deletion at exit, audit right,
+audit reports: of vendors that offer a DPA, read from the 79 to 83 DPAs that were read);
+(c) the corpus is not a balanced sample: 113 vendors, of which 49 enterprise agreements, 40
 self-serve and 24 prosumer terms, and 44 AI providers — say which slice you are quoting, and
 check the `segment-*` and `ai-provider` strata (a stratum gates INSUFFICIENT until it reaches
 n=30: `segment-enterprise`, `segment-self-serve` and `ai-provider` report on most positions,
@@ -238,11 +240,13 @@ LANGUAGE excerpts from the named vendors: use it to answer "which vendors?" and 
 wording, always as that vendor's public opening paper on its harvest date, never as what the
 vendor signs. On a gated stratum only a NAMED CASES line prints — anecdote, never counted
 into a share; `--json` and the workbench carry the same named cases and nothing else for that
-stratum. The four `vendor-sla-*` detail positions (uptime percentage, maximum credit,
-termination right, plan coverage) are CONDITIONAL on a quantified SLA (43 vendors): on `all`
+stratum. The six `vendor-sla-*` detail positions (uptime percentage, maximum credit,
+termination right, plan coverage, firm or efforts obligation, remedy) are CONDITIONAL on a
+quantified SLA (47 vendors): on `all`
 they report a distribution or share — give it with its FOCAL VALUES and the base rate (an SLA
-is in under 40% of the terms read), and say it is each vendor's core-service SLA. On a slice
-they are mostly gated and answer by named cases: say "Datadog commits to 99.8%; AWS, Google
+is in 43% of the terms read, 47 of 109), and say it is each vendor's core-service SLA. The
+enterprise slice (31 vendors) reports on all but the maximum credit; the other slices
+are gated and answer by named cases: say "Datadog commits to 99.8%; AWS, Google
 Cloud and Microsoft to 99.99% on multi-zone compute", name the SLA document, and give no
 typical or median figure for that slice. A DRAFTING PRECEDENTS block gives attorney-rated clauses (ACORD) — offer them
 as drafting language when the user is drafting; they say nothing about how common a clause is.

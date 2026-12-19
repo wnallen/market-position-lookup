@@ -199,9 +199,10 @@ def scored(reading, key):
 def in_draw_pool(rec, block):
     """Did this record carry `block` (dpa_terms, termination_terms) when the seeded draw was made?
     A block written at a later re-harvest (scripts/vendor_reharvest.py) is marked `reharvest`; it
-    counts only where it replaced a block that was there (`replaces`)."""
+    counts only where it replaced a block that was there (`replaces`). A block written by the DPA
+    re-check of 2026-12-19 (scripts/vendor_dpa_recheck.py, marked `recheck`) was not there either."""
     b = rec.get(block)
-    return bool(b) and (not b.get("reharvest") or bool(b.get("replaces")))
+    return bool(b) and not b.get("recheck") and (not b.get("reharvest") or bool(b.get("replaces")))
 
 
 def load(path):

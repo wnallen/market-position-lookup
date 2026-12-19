@@ -1,0 +1,1333 @@
+recheck:
+  date: '2026-12-19'
+  question: What do the DPAs say that the corpus knows a vendor offers and never read?
+  scope: The 18 records with dpa_available present or unclear and no dpa_terms block, as the corpus stood on 2026-12-19.
+  method: Each vendor's DPA was looked for again at the address its terms give and on its legal index. A DPA obtained
+    was read by two readers of different models working apart, under references/vendor-dpa-terms-rubric.md and the
+    protocol's breach-notification rows (scripts/vendor_dpa_recheck.py, whose docstring holds the rules). A call
+    is written only where the two agree.
+  limit: 'A DPA not obtained is not a DPA that does not exist: the record stays unclear. Two model readings that
+    agree are not an accuracy figure.'
+  readers:
+    a: claude-opus (Agent model "opus")
+    b: claude-sonnet (Agent model "sonnet")
+vendors:
+- vendor: Automattic (WordPress.com)
+  segment: prosumer
+  was:
+    subprocessor_notice: unclear
+    subprocessor_objection: unclear
+    data_deletion_at_exit: unclear
+    customer_audit_right: unclear
+    audit_reports: unclear
+    dpa_available: present
+    breach_notification: unclear
+  looked_at:
+  - https://wordpress.com/support/data-processing-agreements/
+  finding: 'Not looked for again on 2026-12-19: the support page the terms point to (read 2026-12-04) says the DPA
+    is requested and accepted from account settings and does not publish its text.'
+  outcome: not-published
+  now:
+    subprocessor_notice: unclear
+    subprocessor_objection: unclear
+    data_deletion_at_exit: unclear
+    customer_audit_right: unclear
+    audit_reports: unclear
+    breach_notification: unclear
+- vendor: Zoom
+  segment: prosumer
+  was:
+    subprocessor_notice: unclear
+    subprocessor_objection: unclear
+    data_deletion_at_exit: unclear
+    customer_audit_right: unclear
+    audit_reports: unclear
+    dpa_available: present
+    breach_notification: present
+  looked_at:
+  - https://www.zoom.com/en/trust/terms/
+  - https://explore.zoom.us/docs/doc/Zoom_GLOBAL_DPA.pdf
+  finding: The terms link the Global Data Processing Addendum as a PDF on explore.zoom.us; that address redirects
+    to hosts the build environment does not allow (zoom.us, media.zoom.com), and no text was returned.
+  outcome: not-obtained
+  now:
+    subprocessor_notice: unclear
+    subprocessor_objection: unclear
+    data_deletion_at_exit: unclear
+    customer_audit_right: unclear
+    audit_reports: unclear
+    breach_notification: present
+- vendor: Brevo
+  segment: self-serve
+  was:
+    subprocessor_notice: unclear
+    subprocessor_objection: unclear
+    data_deletion_at_exit: unclear
+    customer_audit_right: unclear
+    audit_reports: unclear
+    dpa_available: present
+    breach_notification: present
+  dpa_read:
+    document: 'Appendix 3: Data Processing Agreement (DPA), of the Brevo Terms of Use'
+    url: https://www.brevo.com/legal/termsofuse/
+    source: vendor page as it stood on 2026-12-19 (http, html); Appendix 3 of the terms page, cut at its heading
+      and the heading of Appendix 4
+    words: 4551
+    sha256: 1d1104b3c5c56138c099c8ba3beb3124c75004ddfba9b14dd972d69c304b92c1
+  looked_at:
+  - https://www.brevo.com/legal/termsofuse/
+  finding: The DPA is Appendix 3 of the terms page, which the record already rests on; it was never read on its
+    own for the DPA terms.
+  outcome: read
+  readings:
+    a:
+      fields:
+        subprocessor_notice:
+          status: present
+          quote: We will provide notification to You by email or through your account on the Software of any new
+            Sub-Processors before authorizing such new Sub-processor(s) to Process Customer Data.
+          quote_source: dpa
+        subprocessor_objection:
+          status: present
+          quote: You will have the possibility, in the event of an objection that is justified by a violation of
+            EU Data Protection Law, to terminate the Terms during thirty (30) days following the email or notification.
+          quote_source: dpa
+        data_deletion_at_exit:
+          status: present
+          quote: Upon termination of the Terms, We will, upon your request, destroy all Customer Data within three
+            (3) months of termination.
+          quote_source: dpa
+        customer_audit_right:
+          status: absent
+        audit_reports:
+          status: present
+          quote: We will make available to You documentation regarding our compliance with the obligations set forth
+            in this DPA in the form of a copy of our most recent third-party audits or certifications
+          quote_source: dpa
+        data_deletion_days: 90
+        breach_notification:
+          status: present
+          quote: We will notify You without undue delay at your email address on file or via your account on the
+            Site after becoming aware of a Data Breach
+          quote_source: dpa
+    b:
+      fields:
+        subprocessor_notice:
+          status: present
+          quote: We will provide notification to You by email or through your account on the Software of any new
+            Sub-Processors before authorizing such new Sub-processor(s) to Process Customer Data.
+          quote_source: dpa
+        subprocessor_objection:
+          status: present
+          quote: You will have the possibility, in the event of an objection that is justified by a violation of
+            EU Data Protection Law, to terminate the Terms during thirty (30) days following the email or notification.
+          quote_source: dpa
+        data_deletion_at_exit:
+          status: present
+          quote: Upon termination of the Terms, We will, upon your request, destroy all Customer Data within three
+            (3) months of termination.
+          quote_source: dpa
+        customer_audit_right:
+          status: absent
+        audit_reports:
+          status: present
+          quote: make available to You documentation regarding our compliance with the obligations set forth in
+            this DPA in the form of a copy of our most recent third-party audits or certifications
+          quote_source: dpa
+        data_deletion_days: 90
+        breach_notification:
+          status: present
+          quote: We will notify You without undue delay at your email address on file or via your account on the
+            Site after becoming aware of a Data Breach
+          quote_source: dpa
+  moved:
+  - field: subprocessor_notice
+    was: unclear
+    now: present
+  - field: subprocessor_objection
+    was: unclear
+    now: present
+  - field: data_deletion_at_exit
+    was: unclear
+    now: present
+  - field: customer_audit_right
+    was: unclear
+    now: absent
+  - field: audit_reports
+    was: unclear
+    now: present
+  - field: data_deletion_days
+    was: null
+    now: 90
+  now:
+    subprocessor_notice: present
+    subprocessor_objection: present
+    data_deletion_at_exit: present
+    customer_audit_right: absent
+    audit_reports: present
+    breach_notification: present
+- vendor: Tresorit
+  segment: prosumer
+  was:
+    subprocessor_notice: unclear
+    subprocessor_objection: unclear
+    data_deletion_at_exit: unclear
+    customer_audit_right: unclear
+    audit_reports: unclear
+    dpa_available: present
+    breach_notification: unclear
+  looked_at:
+  - https://tresorit.com/legal
+  - https://web.tresorit.com/l/G901I
+  finding: The legal index links a Data Processing Addendum (last updated 16 December 2026) as a Tresorit share
+    link, which is drawn by script; rendered in a browser it returned the sign-in page and no document. A guessed
+    page address returned 404.
+  outcome: not-obtained
+  now:
+    subprocessor_notice: unclear
+    subprocessor_objection: unclear
+    data_deletion_at_exit: unclear
+    customer_audit_right: unclear
+    audit_reports: unclear
+    breach_notification: unclear
+- vendor: Cognition (Windsurf)
+  segment: self-serve
+  was:
+    subprocessor_notice: unclear
+    subprocessor_objection: unclear
+    data_deletion_at_exit: unclear
+    customer_audit_right: unclear
+    audit_reports: unclear
+    dpa_available: present
+    breach_notification: unclear
+  dpa_read:
+    document: Data Processing Agreement
+    url: https://cognition.ai/dpa
+    source: vendor page as it stood on 2026-12-19 (http, html; cognition.ai/dpa redirects to cognition.com; the
+      page's menus above and below the DPA cut off)
+    words: 3944
+    sha256: c7962cb039b3b133d9d84b05b64a975da49a491bb223a80e968f149c6505fb50
+  looked_at:
+  - https://cognition.ai/dpa
+  finding: The address the terms give (cognition.ai/dpa) redirects to cognition.com, which the build could not reach
+    before.
+  outcome: read
+  readings:
+    a:
+      fields:
+        subprocessor_notice:
+          status: present
+          quote: update Appendix C from time to time by posting an updated DPA on its website and notifying Customer's
+            designated contact via email at least fifteen (15) days
+          quote_source: dpa
+        subprocessor_objection:
+          status: present
+          quote: If Customer objects to a newly added Subprocessor on reasonable grounds relating to the
+          quote_source: dpa
+        data_deletion_at_exit:
+          status: present
+          quote: Upon termination of this DPA, Licensor will direct each Subprocessor to delete Customer Data within
+            thirty (30) days of the termination
+          quote_source: dpa
+        customer_audit_right:
+          status: present
+          quote: Licensor will cooperate with assessments or audits performed by or on behalf of Customer to confirm
+            that Licensor is processing Customer Data in a manner
+          quote_source: dpa
+        audit_reports:
+          status: absent
+        subprocessor_notice_days: 15
+        data_deletion_days: 30
+        breach_notification:
+          status: present
+          quote: without undue delay following any confirmed breach of security leading to the accidental or unlawful
+            destruction, loss, alteration, unauthorized disclosure of,
+          quote_source: dpa
+    b:
+      fields:
+        subprocessor_notice:
+          status: present
+          quote: notifying Customer's designated contact via email at least fifteen (15) days prior to any new Subprocessor
+            commencing processing of Customer Data
+          quote_source: dpa
+        subprocessor_objection:
+          status: present
+          quote: If Customer objects to a newly added Subprocessor on reasonable grounds relating to the protection
+            of Customer Data
+          quote_source: dpa
+        data_deletion_at_exit:
+          status: present
+          quote: Upon termination of this DPA, Licensor will direct each Subprocessor to delete Customer Data within
+            thirty (30) days of the termination, unless prohibited by law.
+          quote_source: dpa
+        customer_audit_right:
+          status: present
+          quote: Licensor will cooperate with assessments or audits performed by or on behalf of Customer to confirm
+            that Licensor is processing Customer Data in a manner
+          quote_source: dpa
+        audit_reports:
+          status: present
+          quote: Licensor may first provide a summary of the results of a third-party audit or certification report
+          quote_source: dpa
+        subprocessor_notice_days: 15
+        data_deletion_days: 30
+        breach_notification:
+          status: present
+          quote: Licensor will inform Customer without undue delay following any confirmed breach of security leading
+            to the accidental or unlawful destruction
+          quote_source: dpa
+  differences:
+  - 'audit_reports: absent / present (recorded unclear)'
+  moved:
+  - field: subprocessor_notice
+    was: unclear
+    now: present
+  - field: subprocessor_objection
+    was: unclear
+    now: present
+  - field: data_deletion_at_exit
+    was: unclear
+    now: present
+  - field: customer_audit_right
+    was: unclear
+    now: present
+  - field: subprocessor_notice_days
+    was: null
+    now: 15
+  - field: data_deletion_days
+    was: null
+    now: 30
+  - field: breach_notification
+    was: unclear
+    now: present
+  now:
+    subprocessor_notice: present
+    subprocessor_objection: present
+    data_deletion_at_exit: present
+    customer_audit_right: present
+    audit_reports: unclear
+    breach_notification: present
+- vendor: Intric
+  segment: enterprise
+  was:
+    subprocessor_notice: unclear
+    subprocessor_objection: unclear
+    data_deletion_at_exit: unclear
+    customer_audit_right: unclear
+    audit_reports: unclear
+    dpa_available: present
+    breach_notification: unclear
+  looked_at:
+  - https://intric.ai/en/terms-and-conditions
+  - https://intric.ai/en
+  finding: No DPA is linked from the terms or the site's pages (the terms call it a separate agreement, Schedule
+    1); the site links a trust centre on a host that was not read. Two guessed addresses returned 404.
+  outcome: not-obtained
+  now:
+    subprocessor_notice: unclear
+    subprocessor_objection: unclear
+    data_deletion_at_exit: unclear
+    customer_audit_right: unclear
+    audit_reports: unclear
+    breach_notification: unclear
+- vendor: Meta (Llama API)
+  segment: self-serve
+  was:
+    subprocessor_notice: unclear
+    subprocessor_objection: unclear
+    data_deletion_at_exit: unclear
+    customer_audit_right: unclear
+    audit_reports: unclear
+    dpa_available: present
+    breach_notification: unclear
+  looked_at:
+  - https://dev.meta.ai/legal/terms-of-service
+  - https://www.facebook.com/legal/terms/Meta-Global-Processor-Terms
+  finding: The terms link the Meta Global Processor Terms on facebook.com; an ordinary request returned an error
+    page (24 words) and a rendered one returned nothing.
+  outcome: not-obtained
+  now:
+    subprocessor_notice: unclear
+    subprocessor_objection: unclear
+    data_deletion_at_exit: unclear
+    customer_audit_right: unclear
+    audit_reports: unclear
+    breach_notification: unclear
+- vendor: Scribe
+  segment: self-serve
+  was:
+    subprocessor_notice: unclear
+    subprocessor_objection: unclear
+    data_deletion_at_exit: unclear
+    customer_audit_right: unclear
+    audit_reports: unclear
+    dpa_available: unclear
+    breach_notification: unclear
+  dpa_read:
+    document: Data Processing Addendum
+    url: https://scribe.com/legal/dpa
+    source: vendor page as it stood on 2026-12-19 (http, html; the page's menus above and below the DPA cut off)
+    words: 11622
+    sha256: 184c41b7db19cb5142aa5e3e838a6c6d955f5019c01d6e8658d4d0993abe4ebf
+  looked_at:
+  - https://scribe.com/legal/dpa
+  finding: The address scribe.com/legal/dpa, guessed, holds a Data Processing Agreement incorporated into Scribe's
+    Master Services Agreement. The record's terms are the self-serve terms, which send processing terms to a separate
+    Customer Agreement, so dpa_available stays unclear (not moved by this re-check).
+  outcome: read-not-applied
+  readings:
+    a:
+      fields:
+        subprocessor_notice:
+          status: present
+          quote: Scribe will endeavor to provide Customer written notice thirty (30) days prior to any addition
+            or replacement of a Subprocessor, but will give written notice no less than ten (10) days prior to any
+            such change.
+          quote_source: dpa
+        subprocessor_objection:
+          status: present
+          quote: Customer may object to Scribe’s use of a new Subprocessor by notifying Scribe in writing within
+            thirty (30) days after receipt of notice of the new Subprocessor.
+          quote_source: dpa
+        data_deletion_at_exit:
+          status: present
+          quote: Scribe shall delete any and all remaining Content and Customer Personal Data in accordance with
+            the procedures and timeframes specified in this DPA and MSA, not to exceed thirty (30) days
+          quote_source: dpa
+        customer_audit_right:
+          status: present
+          quote: 'such information and/or audit will be made available, provided that any physical audit of Scribe’s
+            Processing activities covered by this DPA (“Physical Audit”) may only be conducted when: (i) the information
+            otherwise available pursuant to this DPA is insufficient to demonstrate compliance'
+          quote_source: dpa
+        audit_reports:
+          status: present
+          quote: Scribe will make available to Customer or Customer's independent, third-party auditor a copy of
+            Scribe’s then-current third-party SOC 2 audit report
+          quote_source: dpa
+        subprocessor_notice_days: 10
+        data_deletion_days: 30
+        breach_notification:
+          status: present
+          quote: notify Customer without undue delay (and in no event later than 72 hours) after becoming aware
+            of an actual or reasonably suspected Security Incident.
+          quote_source: dpa
+        breach_notification_hours: 72
+    b:
+      fields:
+        subprocessor_notice:
+          status: present
+          quote: Scribe will endeavor to provide Customer written notice thirty (30) days prior to any addition
+            or replacement of a Subprocessor, but will give written notice no less than ten (10) days prior to any
+            such change.
+          quote_source: dpa
+        subprocessor_objection:
+          status: present
+          quote: Customer may object to Scribe’s use of a new Subprocessor by notifying Scribe in writing within
+            thirty (30) days after receipt of notice of the new Subprocessor.
+          quote_source: dpa
+        data_deletion_at_exit:
+          status: present
+          quote: Scribe shall delete any and all remaining Content and Customer Personal Data in accordance with
+            the procedures and timeframes specified in this DPA and MSA, not to exceed thirty (30) days
+          quote_source: dpa
+        customer_audit_right:
+          status: present
+          quote: 'any physical audit of Scribe’s Processing activities covered by this DPA (“Physical Audit”) may
+            only be conducted when: (i) the information otherwise available pursuant to this DPA is insufficient'
+          quote_source: dpa
+        audit_reports:
+          status: present
+          quote: Scribe will make available to Customer or Customer's independent, third-party auditor a copy of
+            Scribe’s then-current third-party SOC 2 audit report
+          quote_source: dpa
+        subprocessor_notice_days: 10
+        data_deletion_days: 30
+        breach_notification:
+          status: present
+          quote: notify Customer without undue delay (and in no event later than 72 hours) after becoming aware
+            of an actual or reasonably suspected Security Incident.
+          quote_source: dpa
+        breach_notification_hours: 72
+  withheld: The DPA read is that of Scribe's Master Services Agreement. The record is Scribe's self-serve terms,
+    which do not name it and send processing terms to a separate Customer Agreement, so the readings are kept here
+    and the record is not changed.
+  now:
+    subprocessor_notice: unclear
+    subprocessor_objection: unclear
+    data_deletion_at_exit: unclear
+    customer_audit_right: unclear
+    audit_reports: unclear
+    breach_notification: unclear
+- vendor: xAI
+  segment: self-serve
+  was:
+    subprocessor_notice: unclear
+    subprocessor_objection: unclear
+    data_deletion_at_exit: unclear
+    customer_audit_right: unclear
+    audit_reports: unclear
+    dpa_available: present
+    breach_notification: present
+    breach_notification_hours: 48
+  looked_at:
+  - https://x.ai/legal/data-processing-addendum
+  finding: The page refused the request (a security-service block page, 123 words, the same as the stored text)
+    and rendered to nothing. Breach notification on the record (48 hours, quoted from the DPA on 2026-11-29) is
+    not touched.
+  outcome: not-obtained
+  now:
+    subprocessor_notice: unclear
+    subprocessor_objection: unclear
+    data_deletion_at_exit: unclear
+    customer_audit_right: unclear
+    audit_reports: unclear
+    breach_notification: present
+    breach_notification_hours: 48
+- vendor: Salesforce
+  segment: enterprise
+  was:
+    subprocessor_notice: unclear
+    subprocessor_objection: unclear
+    data_deletion_at_exit: unclear
+    customer_audit_right: unclear
+    audit_reports: unclear
+    dpa_available: present
+    breach_notification: unclear
+  dpa_read:
+    document: Data Processing Addendum
+    url: https://www.salesforce.com/content/dam/web/en_us/www/documents/legal/Agreements/data-processing-addendum.pdf
+    source: vendor page as it stood on 2026-12-19 (http, pdf)
+    words: 7727
+    sha256: f7b99403462b26362b7895000c85193f2fb0b43df7cae5e119c56afcd62dc8a3
+  looked_at:
+  - https://www.salesforce.com/content/dam/web/en_us/www/documents/legal/Agreements/data-processing-addendum.pdf
+  finding: The DPA the MSA incorporates is published as a PDF.
+  outcome: read
+  readings:
+    a:
+      fields:
+        subprocessor_notice:
+          status: present
+          quote: The Infrastructure and Sub-processor Documentation contains a mechanism to subscribe to notifications
+            of new Sub-processors for each Service, and if Customer subscribes, SFDC shall notify Customer before
+            authorizing any new Sub-processor to Process Personal Data for that Service.
+          quote_source: dpa
+        subprocessor_objection:
+          status: present
+          quote: Customer may object to SFDC’s use of a new Sub-processor by notifying SFDC promptly in writing
+            within thirty (30) days of SFDC sending notice under section 5.2.
+          quote_source: dpa
+        data_deletion_at_exit:
+          status: present
+          quote: SFDC shall return Customer Data to Customer and, to the extent allowed by applicable law, delete
+            Customer Data in accordance with the procedures and timeframes specified in the Security, Privacy and
+            Architecture Documentation.
+          quote_source: dpa
+        customer_audit_right:
+          status: present
+          quote: 'An On-Site Audit may be conducted by Customer either itself or through a Third-Party Auditor selected
+            by Customer when:'
+          quote_source: dpa
+        audit_reports:
+          status: present
+          quote: in the form of a copy of SFDC’s then most recent third-party audits or certifications set forth
+            in the Security, Privacy and Architecture Documentation.
+          quote_source: dpa
+        breach_notification:
+          status: present
+          quote: shall notify Customer without undue delay after becoming aware of the accidental or unlawful destruction,
+            loss, alteration, unauthorized disclosure of, or access to Customer Data
+          quote_source: dpa
+    b:
+      fields:
+        subprocessor_notice:
+          status: present
+          quote: subscribes, SFDC shall notify Customer before authorizing any new Sub-processor to Process Personal
+            Data for that Service.
+          quote_source: dpa
+        subprocessor_objection:
+          status: present
+          quote: Customer may object to SFDC’s use of a new Sub-processor by notifying SFDC
+          quote_source: dpa
+        data_deletion_at_exit:
+          status: present
+          quote: SFDC shall return Customer Data to Customer and, to the extent allowed by applicable law, delete
+            Customer Data in
+          quote_source: dpa
+        customer_audit_right:
+          status: present
+          quote: Customer can request an on-site audit of SFDC’s Processing activities covered by this DPA
+          quote_source: dpa
+        audit_reports:
+          status: present
+          quote: compliance with the obligations set forth in this DPA in the form of a copy of SFDC’s then most
+            recent third-party
+          quote_source: dpa
+        breach_notification:
+          status: present
+          quote: Documentation and shall notify Customer without undue delay after becoming aware of the accidental
+            or unlawful
+          quote_source: dpa
+  moved:
+  - field: subprocessor_notice
+    was: unclear
+    now: present
+  - field: subprocessor_objection
+    was: unclear
+    now: present
+  - field: data_deletion_at_exit
+    was: unclear
+    now: present
+  - field: customer_audit_right
+    was: unclear
+    now: present
+  - field: audit_reports
+    was: unclear
+    now: present
+  - field: breach_notification
+    was: unclear
+    now: present
+  now:
+    subprocessor_notice: present
+    subprocessor_objection: present
+    data_deletion_at_exit: present
+    customer_audit_right: present
+    audit_reports: present
+    breach_notification: present
+- vendor: Workday
+  segment: enterprise
+  was:
+    subprocessor_notice: unclear
+    subprocessor_objection: unclear
+    data_deletion_at_exit: unclear
+    customer_audit_right: unclear
+    audit_reports: unclear
+    dpa_available: present
+    breach_notification: present
+    breach_notification_hours: 48
+  dpa_read:
+    document: Universal Data Processing Exhibit (Customers in US and Australia)
+    url: https://www.workday.com/content/dam/web/en-us/documents/legal/umsa-universal-data-processing-exhibit-us-aus.pdf
+    source: vendor page as it stood on 2026-12-19 (http, pdf)
+    words: 4468
+    sha256: e25549fb5e9a607821749f0921f61a0421affce467a9685e1acf26a6e0ed2f8b
+  looked_at:
+  - https://www.workday.com/en-us/legal/contract-terms-and-conditions/index.html
+  finding: The contract-terms index links the Universal Data Processing Exhibit; the US and Australia version was
+    read, to match the Americas MSA on the record.
+  outcome: read
+  readings:
+    a:
+      fields:
+        subprocessor_notice:
+          status: present
+          quote: least thirty (30) days prior to authorizing any new Subprocessor to Process Personal Data, Workday
+            shall
+          quote_source: dpa
+        subprocessor_objection:
+          status: present
+          quote: Subprocessor Objection Right. Customer may object to Workday’s use of a new Subprocessor
+          quote_source: dpa
+        data_deletion_at_exit:
+          status: present
+          quote: Upon termination of the Covered Service, Workday shall, and shall cause any Subprocessors to, at
+            the
+          quote_source: dpa
+        customer_audit_right:
+          status: present
+          quote: compliance or to respond to a regulatory audit, Workday will allow Customer or an independent auditor
+          quote_source: dpa
+        audit_reports:
+          status: present
+          quote: set forth in the MSA, make its most recent Audit Reports and Certifications available to Customer
+            for the
+          quote_source: dpa
+        subprocessor_notice_days: 30
+        breach_notification:
+          status: present
+          quote: If Workday becomes aware of a Personal Data Breach, it shall without undue delay notify Customer
+            in
+          quote_source: dpa
+    b:
+      fields:
+        subprocessor_notice:
+          status: present
+          quote: At least thirty (30) days prior to authorizing any new Subprocessor to Process Personal Data, Workday
+            shall provide notice to Customer by updating the Subprocessor List.
+          quote_source: dpa
+        subprocessor_objection:
+          status: present
+          quote: Customer may object to Workday’s use of a new Subprocessor on reasonable grounds relating to data
+            protection by providing written notice to Workday within fourteen (14) days
+          quote_source: dpa
+        data_deletion_at_exit:
+          status: present
+          quote: Upon termination of the Covered Service, Workday shall, and shall cause any Subprocessors to, at
+            the choice of Customer, return all Personal Data to Customer or securely delete Personal Data
+          quote_source: dpa
+        customer_audit_right:
+          status: present
+          quote: Workday will allow Customer or an independent auditor appointed by Customer to conduct an audit,
+            subject to the following
+          quote_source: dpa
+        audit_reports:
+          status: present
+          quote: Workday will, at Customer’s request and subject to the confidentiality terms set forth in the MSA,
+            make its most recent Audit Reports and Certifications available to Customer
+          quote_source: dpa
+        subprocessor_notice_days: 30
+        breach_notification:
+          status: present
+          quote: If Workday becomes aware of a Personal Data Breach, it shall without undue delay notify Customer
+            in accordance with the Unauthorized Disclosure provisions of the MSA.
+          quote_source: dpa
+  moved:
+  - field: subprocessor_notice
+    was: unclear
+    now: present
+  - field: subprocessor_objection
+    was: unclear
+    now: present
+  - field: data_deletion_at_exit
+    was: unclear
+    now: present
+  - field: customer_audit_right
+    was: unclear
+    now: present
+  - field: audit_reports
+    was: unclear
+    now: present
+  - field: subprocessor_notice_days
+    was: null
+    now: 30
+  now:
+    subprocessor_notice: present
+    subprocessor_objection: present
+    data_deletion_at_exit: present
+    customer_audit_right: present
+    audit_reports: present
+    breach_notification: present
+    breach_notification_hours: 48
+- vendor: Adobe
+  segment: enterprise
+  was:
+    subprocessor_notice: unclear
+    subprocessor_objection: unclear
+    data_deletion_at_exit: unclear
+    customer_audit_right: unclear
+    audit_reports: unclear
+    dpa_available: present
+    breach_notification: present
+  dpa_read:
+    document: Adobe Data Processing Addendum (Cloud Services Only)
+    url: https://www.adobe.com/cc-shared/assets/pdf/legal/terms/enterprise/pdfs/dpa-ww.pdf
+    source: vendor page as it stood on 2026-12-19 (http, pdf)
+    words: 3399
+    sha256: 5672ecb9e47313d68c6324cedf1de366027b70db306bf80ac25a44a4d50cfc86
+  finding: The DPA on the record's supplements (read 2026-12-02 for breach notification) was fetched again; it had
+    not been fetched as a document of its own on 2026-12-05.
+  outcome: read
+  readings:
+    a:
+      fields:
+        subprocessor_notice:
+          status: present
+          quote: Adobe will provide such notification to those email addresses that have subscribed at least
+          quote_source: dpa
+        subprocessor_objection:
+          status: present
+          quote: “Objection Period”). During the Objection Period, objections (if any) to Adobe’s appointment of
+          quote_source: dpa
+        data_deletion_at_exit:
+          status: present
+          quote: Deletion. Adobe will, at the choice of the Customer, delete or return to the Customer all Personal
+          quote_source: dpa
+        customer_audit_right:
+          status: present
+          quote: will allow the Customer to conduct an audit solely as necessary to fulfill Customer's obligations
+          quote_source: dpa
+        audit_reports:
+          status: present
+          quote: evidencing Adobe’s compliance with its obligations under this DPA in the form of the relevant certifications
+            and attestations set out at
+          quote_source: dpa
+        subprocessor_notice_days: 14
+        breach_notification:
+          status: present
+          quote: notify Customer without undue delay per the notice provision in the Agreement. Adobe will
+          quote_source: dpa
+    b:
+      fields:
+        subprocessor_notice:
+          status: present
+          quote: fourteen (14) days in advance of allowing the new Sub-processor to Process Personal Data (the
+          quote_source: dpa
+        subprocessor_objection:
+          status: present
+          quote: the new Sub-processor must be provided to Adobe in writing and be based on reasonable
+          quote_source: dpa
+        data_deletion_at_exit:
+          status: present
+          quote: Adobe will, at the choice of the Customer, delete or return to the Customer all Personal
+          quote_source: dpa
+        customer_audit_right:
+          status: present
+          quote: will allow the Customer to conduct an audit solely as necessary to fulfill Customer's obligations
+          quote_source: dpa
+        audit_reports:
+          status: present
+          quote: Adobe will make available to Customer access to reasonably requested documentation evidencing Adobe’s
+            compliance with its obligations under this DPA in the form of the relevant
+          quote_source: dpa
+        subprocessor_notice_days: 14
+        breach_notification:
+          status: present
+          quote: If Adobe becomes aware of a Personal Data Breach, Adobe will notify Customer without undue delay
+          quote_source: dpa
+  moved:
+  - field: subprocessor_notice
+    was: unclear
+    now: present
+  - field: subprocessor_objection
+    was: unclear
+    now: present
+  - field: data_deletion_at_exit
+    was: unclear
+    now: present
+  - field: customer_audit_right
+    was: unclear
+    now: present
+  - field: audit_reports
+    was: unclear
+    now: present
+  - field: subprocessor_notice_days
+    was: null
+    now: 14
+  now:
+    subprocessor_notice: present
+    subprocessor_objection: present
+    data_deletion_at_exit: present
+    customer_audit_right: present
+    audit_reports: present
+    breach_notification: present
+- vendor: AI21 Labs
+  segment: self-serve
+  was:
+    subprocessor_notice: unclear
+    subprocessor_objection: unclear
+    data_deletion_at_exit: unclear
+    customer_audit_right: unclear
+    audit_reports: unclear
+    dpa_available: present
+    breach_notification: unclear
+  looked_at:
+  - https://www.ai21.com/terms-policies/
+  - https://www.ai21.com/terms-policies/terms-of-use/
+  finding: No DPA is on the terms-and-policies index (it lists a Data Act Addendum and a trust centre on a host
+    that was not read); the terms say the DPA is entered into where applicable. Three guessed addresses returned
+    404.
+  outcome: not-obtained
+  now:
+    subprocessor_notice: unclear
+    subprocessor_objection: unclear
+    data_deletion_at_exit: unclear
+    customer_audit_right: unclear
+    audit_reports: unclear
+    breach_notification: unclear
+- vendor: Braze
+  segment: enterprise
+  was:
+    subprocessor_notice: unclear
+    subprocessor_objection: unclear
+    data_deletion_at_exit: unclear
+    customer_audit_right: unclear
+    audit_reports: unclear
+    dpa_available: present
+    breach_notification: unclear
+  dpa_read:
+    document: Braze Data Processing Addendum
+    url: https://cdn.sanity.io/files/b7pblshe/marketing-prod/e619776b3af4cc15205befe5c7c702b13044a7fd.pdf
+    source: vendor page as it stood on 2026-12-19 (http, pdf)
+    words: 8913
+    sha256: 2e04eb2532f79696aafdccf8b5be3233fba1f10d0a01e882e518041e0d67e9b6
+  looked_at:
+  - https://www.braze.com/dpa/
+  finding: The address the terms give is a landing page (what the first harvest fetched); it links the DPA as a
+    PDF, in English.
+  outcome: read
+  readings:
+    a:
+      fields:
+        subprocessor_notice:
+          status: present
+          quote: Braze will notify Customer of a new Sub- processor(s) at least thirty (30) calendar days before
+            authorizing any new Sub-processor(s) to Process Personal Data
+          quote_source: dpa
+        subprocessor_objection:
+          status: present
+          quote: Customer may object to Braze’s use of a new Sub-processor by notifying Braze promptly in writing
+            within ten (10) calendar days after receipt of Braze’s notice
+          quote_source: dpa
+        data_deletion_at_exit:
+          status: present
+          quote: Following termination or expiration of the subscription to the Services, Braze shall securely overwrite
+            or delete Customer Data within 60 days following any such termination in Braze’s production instance
+          quote_source: dpa
+        customer_audit_right:
+          status: present
+          quote: Such Audit may be conducted by Customer or Customer’s independent, third-party auditor that is
+            not a competitor of Braze
+          quote_source: dpa
+        audit_reports:
+          status: present
+          quote: by Braze providing information regarding Braze’s processing activities in the form of a copy of
+            Braze’s then most recent third-party audit or certification
+          quote_source: dpa
+        subprocessor_notice_days: 30
+        data_deletion_days: 60
+        breach_notification:
+          status: present
+          quote: shall notify Customer without undue delay after becoming aware of a Personal Data Breach
+          quote_source: dpa
+    b:
+      fields:
+        subprocessor_notice:
+          status: present
+          quote: at least thirty (30) calendar days before authorizing any new Sub-processor(s) to Process Personal
+            Data in connection with the provision of the applicable Services.
+          quote_source: dpa
+        subprocessor_objection:
+          status: present
+          quote: Customer may object to Braze’s use of a new Sub-processor by notifying Braze promptly in writing
+            within ten (10) calendar days after receipt of Braze’s notice
+          quote_source: dpa
+        data_deletion_at_exit:
+          status: present
+          quote: Following termination or expiration of the subscription to the Services, Braze shall securely overwrite
+            or delete Customer Data within 60 days following any such termination
+          quote_source: dpa
+        customer_audit_right:
+          status: present
+          quote: Braze shall allow for and contribute to audits and inspections (“Audits”), not more than once per
+            year.
+          quote_source: dpa
+        audit_reports:
+          status: present
+          quote: by Braze providing information regarding Braze’s processing activities in the form of a copy of
+            Braze’s then most recent third-party audit or certification
+          quote_source: dpa
+        subprocessor_notice_days: 30
+        data_deletion_days: 60
+        breach_notification:
+          status: present
+          quote: shall notify Customer without undue delay after becoming aware of a Personal Data Breach.
+          quote_source: dpa
+  moved:
+  - field: subprocessor_notice
+    was: unclear
+    now: present
+  - field: subprocessor_objection
+    was: unclear
+    now: present
+  - field: data_deletion_at_exit
+    was: unclear
+    now: present
+  - field: customer_audit_right
+    was: unclear
+    now: present
+  - field: audit_reports
+    was: unclear
+    now: present
+  - field: subprocessor_notice_days
+    was: null
+    now: 30
+  - field: data_deletion_days
+    was: null
+    now: 60
+  - field: breach_notification
+    was: unclear
+    now: present
+  now:
+    subprocessor_notice: present
+    subprocessor_objection: present
+    data_deletion_at_exit: present
+    customer_audit_right: present
+    audit_reports: present
+    breach_notification: present
+- vendor: Cerebras
+  segment: prosumer
+  was:
+    subprocessor_notice: unclear
+    subprocessor_objection: unclear
+    data_deletion_at_exit: unclear
+    customer_audit_right: unclear
+    audit_reports: unclear
+    dpa_available: present
+    breach_notification: unclear
+  dpa_read:
+    document: Data Processing Agreement
+    url: https://www.cerebras.ai/dpa
+    source: vendor page as it stood on 2026-12-19 (http, pdf)
+    words: 4363
+    sha256: 8f9b4978c270adc286c5ccfd66fda938c063a65349c9953b20241c85b444d083
+  looked_at:
+  - https://www.cerebras.ai/dpa
+  finding: The address cerebras.ai/dpa, guessed from the terms' reference to a Data Processing Agreement, redirects
+    to the PDF.
+  outcome: read
+  readings:
+    a:
+      fields:
+        subprocessor_notice:
+          status: present
+          quote: will, as required by Data Protection Laws, provide notice of any intended changes concerning the
+          quote_source: dpa
+        subprocessor_objection:
+          status: present
+          quote: addition or replacement of any Sub-processors, thereby giving Customer the opportunity to object
+          quote_source: dpa
+        data_deletion_at_exit:
+          status: present
+          quote: will without unreasonable delay at the expiration or termination of the Agreement or
+          quote_source: dpa
+        customer_audit_right:
+          status: present
+          quote: protection authorities) and allow for and contribute to audits, including inspections,
+          quote_source: dpa
+        audit_reports:
+          status: absent
+        breach_notification:
+          status: present
+          quote: unless prohibited by Applicable Laws, notify Customer within seventy-two (72) hours
+          quote_source: dpa
+        breach_notification_hours: 72
+    b:
+      fields:
+        subprocessor_notice:
+          status: present
+          quote: provide notice of any intended changes concerning the addition or replacement of any Sub-processors,
+            thereby giving Customer the opportunity to object to such changes.
+          quote_source: dpa
+        subprocessor_objection:
+          status: present
+          quote: provide notice of any intended changes concerning the addition or replacement of any Sub-processors,
+            thereby giving Customer the opportunity to object to such changes.
+          quote_source: dpa
+        data_deletion_at_exit:
+          status: present
+          quote: 'will without unreasonable delay at the expiration or termination of the Agreement or upon request
+            and election by Customer: (i) return all Customer Personal Data to Customer; or (ii) destroy all such
+            Customer Personal Data'
+          quote_source: dpa
+        customer_audit_right:
+          status: present
+          quote: allow for and contribute to audits, including inspections, conducted by Customer or another auditor
+            mandated by Customer as contemplated by the GDPR or other applicable Data Protection Law.
+          quote_source: dpa
+        audit_reports:
+          status: absent
+        subprocessor_notice_days: 14
+        breach_notification:
+          status: present
+          quote: unless prohibited by Applicable Laws, notify Customer within seventy-two (72) hours upon discovering
+            the Data Breach
+          quote_source: dpa
+        breach_notification_hours: 72
+  differences:
+  - 'subprocessor_notice_days: None / 14 (not recorded)'
+  moved:
+  - field: subprocessor_notice
+    was: unclear
+    now: present
+  - field: subprocessor_objection
+    was: unclear
+    now: present
+  - field: data_deletion_at_exit
+    was: unclear
+    now: present
+  - field: customer_audit_right
+    was: unclear
+    now: present
+  - field: audit_reports
+    was: unclear
+    now: absent
+  - field: breach_notification
+    was: unclear
+    now: present
+  - field: breach_notification_hours
+    was: null
+    now: 72
+  now:
+    subprocessor_notice: present
+    subprocessor_objection: present
+    data_deletion_at_exit: present
+    customer_audit_right: present
+    audit_reports: absent
+    breach_notification: present
+    breach_notification_hours: 72
+- vendor: CrowdStrike
+  segment: enterprise
+  was:
+    subprocessor_notice: unclear
+    subprocessor_objection: unclear
+    data_deletion_at_exit: unclear
+    customer_audit_right: unclear
+    audit_reports: unclear
+    dpa_available: present
+    breach_notification: present
+    breach_notification_hours: 72
+  dpa_read:
+    document: Global Data Protection Agreement
+    url: https://assets.crowdstrike.com/is/content/crowdstrikeinc/crowdstrike-global-data-protection-agreementpdf
+    source: vendor page as it stood on 2026-12-19 (http, pdf)
+    words: 7624
+    sha256: 8e18b152d0dad6b2c3ff2769c52733168faf559519e92d143f14c819ce537f84
+  looked_at:
+  - https://www.crowdstrike.com/en-us/legal/data-protection-agreement/
+  finding: The DPA page holds only a preamble (what the first harvest fetched); its Download link is the PDF.
+  outcome: read
+  readings:
+    a:
+      fields:
+        subprocessor_notice:
+          status: present
+          quote: CrowdStrike shall provide notice of a New Subprocessor to the Customer at least 30 days prior to
+          quote_source: dpa
+        subprocessor_objection:
+          status: present
+          quote: notice period, Customer may object to a New Subprocessor in writing and CrowdStrike may, in its
+            sole
+          quote_source: dpa
+        data_deletion_at_exit:
+          status: present
+          quote: Customer Personal Data will be deleted within 90 days of the Offerings being deprovisioned unless
+          quote_source: dpa
+        customer_audit_right:
+          status: present
+          quote: To the extent required by Applicable Laws, CrowdStrike shall contribute to audits by Customer or
+            an
+          quote_source: dpa
+        audit_reports:
+          status: absent
+        subprocessor_notice_days: 30
+        data_deletion_days: 90
+        breach_notification:
+          status: present
+          quote: CrowdStrike shall without undue delay notify Customer of such Personal Data Breach. To the extent
+          quote_source: dpa
+    b:
+      fields:
+        subprocessor_notice:
+          status: present
+          quote: CrowdStrike shall provide notice of a New Subprocessor to the Customer at least 30 days prior to
+          quote_source: dpa
+        subprocessor_objection:
+          status: present
+          quote: Customer may object to a New Subprocessor in writing and CrowdStrike may, in its sole
+          quote_source: dpa
+        data_deletion_at_exit:
+          status: present
+          quote: Customer Personal Data will be deleted within 90 days of the Offerings being deprovisioned unless
+          quote_source: dpa
+        customer_audit_right:
+          status: present
+          quote: To the extent required by Applicable Laws, CrowdStrike shall contribute to audits by Customer or
+            an
+          quote_source: dpa
+        audit_reports:
+          status: absent
+        subprocessor_notice_days: 30
+        data_deletion_days: 90
+        breach_notification:
+          status: present
+          quote: CrowdStrike shall without undue delay notify Customer of such Personal Data Breach.
+          quote_source: dpa
+  moved:
+  - field: subprocessor_notice
+    was: unclear
+    now: present
+  - field: subprocessor_objection
+    was: unclear
+    now: present
+  - field: data_deletion_at_exit
+    was: unclear
+    now: present
+  - field: customer_audit_right
+    was: unclear
+    now: present
+  - field: audit_reports
+    was: unclear
+    now: absent
+  - field: subprocessor_notice_days
+    was: null
+    now: 30
+  - field: data_deletion_days
+    was: null
+    now: 90
+  now:
+    subprocessor_notice: present
+    subprocessor_objection: present
+    data_deletion_at_exit: present
+    customer_audit_right: present
+    audit_reports: absent
+    breach_notification: present
+    breach_notification_hours: 72
+- vendor: DeepL
+  segment: enterprise
+  was:
+    subprocessor_notice: unclear
+    subprocessor_objection: unclear
+    data_deletion_at_exit: unclear
+    customer_audit_right: unclear
+    audit_reports: unclear
+    dpa_available: present
+    breach_notification: unclear
+  looked_at:
+  - https://deepl.safebase.us/item/data-processing-agreement
+  finding: The address the terms give is DeepL's trust centre, drawn by script; rendered, it shows the trust-centre
+    overview with a request-access control and not the DPA's text.
+  outcome: not-obtained
+  now:
+    subprocessor_notice: unclear
+    subprocessor_objection: unclear
+    data_deletion_at_exit: unclear
+    customer_audit_right: unclear
+    audit_reports: unclear
+    breach_notification: unclear
+- vendor: Zuora
+  segment: enterprise
+  was:
+    subprocessor_notice: unclear
+    subprocessor_objection: unclear
+    data_deletion_at_exit: unclear
+    customer_audit_right: unclear
+    audit_reports: unclear
+    dpa_available: present
+    breach_notification: present
+    breach_notification_hours: 48
+  dpa_read:
+    document: Zuora Customer DPA (Version 6, October 2025, pre-signed)
+    url: https://www.zuora.com/wp-content/uploads/2025/11/Zuora_CustomerDPA_Oct_2025_presigned.pdf
+    source: vendor page as it stood on 2026-12-19 (http, pdf)
+    words: 5112
+    sha256: 5ed6338d2cdeecc7100b8a99b6af718e8b9c57d233daea3e0830d5baa75b7b55
+  finding: The DPA on the record's supplements (read 2026-12-02 for breach notification) was fetched again; it had
+    not been fetched as a document of its own on 2026-12-05.
+  outcome: read
+  readings:
+    a:
+      fields:
+        subprocessor_notice:
+          status: present
+          quote: Zuora shall provide at least thirty (30) days advance Notice of any such updates.
+          quote_source: dpa
+        subprocessor_objection:
+          status: present
+          quote: Customer shall have thirty (30) days to object to any Subprocessor through Normal Communication
+            Channels.
+          quote_source: dpa
+        data_deletion_at_exit:
+          status: present
+          quote: Following such period, Zuora will delete all Customer Personal Data remaining in its possession
+            or control within a reasonable time-period unless otherwise agreed by the Parties.
+          quote_source: dpa
+        customer_audit_right:
+          status: present
+          quote: 'An On-Site Audit may be conducted by Customer either itself or through a Third- Party Auditor
+            selected by Customer when: (i) the information made available to Customer by Zuora under section 6 of
+            this DPA is not sufficient to evidence compliance'
+          quote_source: dpa
+        audit_reports:
+          status: present
+          quote: Zuora will make available to the Customer or its Third-Party Auditor a copy of its Security Documentation
+            to enable Customer to undertake a risk-based assessment
+          quote_source: dpa
+        subprocessor_notice_days: 30
+        breach_notification:
+          status: present
+          quote: Zuora shall notify Customer without undue delay (but no longer than forty-eight (48) hours) upon
+            the occurrence of a Personal Data Breach.
+          quote_source: dpa
+        breach_notification_hours: 48
+    b:
+      fields:
+        subprocessor_notice:
+          status: present
+          quote: Zuora shall provide at least thirty (30) days advance Notice of any such updates.
+          quote_source: dpa
+        subprocessor_objection:
+          status: present
+          quote: Customer shall have thirty (30) days to object to any Subprocessor through Normal Communication
+            Channels.
+          quote_source: dpa
+        data_deletion_at_exit:
+          status: present
+          quote: Following such period, Zuora will delete all Customer Personal Data remaining in its possession
+            or control within a reasonable time-period
+          quote_source: dpa
+        customer_audit_right:
+          status: present
+          quote: request an on-site audit of the Processing activities covered by this DPA
+          quote_source: dpa
+        audit_reports:
+          status: present
+          quote: Zuora will make available to the Customer or its Third-Party Auditor a copy of its Security Documentation
+          quote_source: dpa
+        subprocessor_notice_days: 30
+        breach_notification:
+          status: present
+          quote: Zuora shall notify Customer without undue delay (but no longer than forty-eight (48) hours) upon
+            the occurrence of a Personal Data Breach.
+          quote_source: dpa
+        breach_notification_hours: 48
+  moved:
+  - field: subprocessor_notice
+    was: unclear
+    now: present
+  - field: subprocessor_objection
+    was: unclear
+    now: present
+  - field: data_deletion_at_exit
+    was: unclear
+    now: present
+  - field: customer_audit_right
+    was: unclear
+    now: present
+  - field: audit_reports
+    was: unclear
+    now: present
+  - field: subprocessor_notice_days
+    was: null
+    now: 30
+  now:
+    subprocessor_notice: present
+    subprocessor_objection: present
+    data_deletion_at_exit: present
+    customer_audit_right: present
+    audit_reports: present
+    breach_notification: present
+    breach_notification_hours: 48
+outcomes:
+  not-obtained:
+  - AI21 Labs
+  - DeepL
+  - Intric
+  - Meta (Llama API)
+  - Tresorit
+  - Zoom
+  - xAI
+  not-published:
+  - Automattic (WordPress.com)
+  read:
+  - Adobe
+  - Braze
+  - Brevo
+  - Cerebras
+  - Cognition (Windsurf)
+  - CrowdStrike
+  - Salesforce
+  - Workday
+  - Zuora
+  read-not-applied:
+  - Scribe

@@ -279,9 +279,11 @@ page still matches the index.
 - **SLA detail:** where a vendor commits to a quantified SLA, the record also holds the
   uptime percentage, the maximum service credit, whether repeated failure gives a
   termination right, and whether the SLA covers all paid plans. A vendor with one SLA per
-  service is scored on its core service's SLA, named in the record. Forty-three vendors carry
-  an SLA, so all four positions report on `all` (the maximum credit from the 30 that state
-  one); every segment and AI-provider slice is below the gate and answers as named cases.
+  service is scored on its core service's SLA, named in the record. Forty-seven vendors carry
+  an SLA (as firm or efforts undertakings, recorded apart with the remedy since 2026-12-19),
+  so the detail positions report on `all` (the maximum credit from the 34 that state
+  one); the enterprise slice (31) reports on all but the maximum credit, and the self-serve,
+  prosumer and AI-provider slices are below the gate and answer as named cases.
 - **Reference forms:** seven CC BY 4.0 standard-form agreements (Common Paper, Bonterms) are
   recorded in `data/reference-forms.yaml` at pinned commits and printed beside vendor figures
   as REFERENCE FORMS — a committee default to compare the market against, never a record and
@@ -312,7 +314,8 @@ page still matches the index.
   bands and the leverage call are unchanged. The vendor corpus has no expert labels; its
   accuracy comes from a blind second reading of 36 vendors with every difference adjudicated
   twice (plus, since 2026-12-05, a second reading of 33 more vendors for the SLA details and
-  the breach deadline alone, and of 36 of the 69 DPAs read for their terms), and each vendor
+  the breach deadline alone, and of 36 of the 69 DPAs read for their terms; 9 more DPAs, read
+  on 2026-12-19 by two readers with a call written only on agreement, are outside it), and each vendor
   position's caveat gives the result. In both cases the second
   opinions are models, not experts.
 - **Known calibration limits:** each corpus prints its own calibration notes, and they differ.
@@ -358,6 +361,7 @@ market-position-lookup/               # the repository, named for the skill
 │   ├── edgar-nda-readings.yaml       # the model reader's labels, quotes and deal terms for 145 confidentiality agreements read (143 are deal NDAs and indexed)
 │   ├── nda-calibration-readings.yaml # the same reader on 50 ContractNLI documents, beside the annotators' labels
 │   ├── vendor-sla-rescore.yaml       # every vendor read again for the amended SLA rule: number, firm or efforts, remedy; two readers and a third on differences
+│   ├── vendor-dpa-recheck.yaml       # 18 vendors whose DPA was never read, looked for again: what was looked at, found, and read by two readers
 │   ├── vendor-sla-recheck.yaml       # 23 vendors scored without an SLA, re-checked for a separate SLA document: what was looked at, found, and read
 │   ├── vendor-gcloud-readings.yaml   # ten corpus vendors' G-Cloud 15 supplier terms beside their records: named cases (PDF pins: vendor-gcloud-manifest.yaml)
 │   ├── nda-kleister-audit.json       # the NDA reader's governing law, year and term against Kleister-NDA's labels (readings: nda-kleister-readings.yaml)
@@ -438,6 +442,7 @@ market-position-lookup/               # the repository, named for the skill
     ├── harvest_edgar.py              # lists, downloads, titles and de-duplicates an EDGAR exhibit population (network)
     ├── merger_reader.py              # pattern reader: MAE definition, interim covenants, tail period, specific performance, knowledge
     ├── vendor_sla_rescore.py         # prepare | collect | apply | show: the corpus-wide SLA re-score (obligation and remedy)
+    ├── vendor_dpa_recheck.py         # init | prepare | collect | apply | show: DPAs found by the re-check, two readers, calls written on agreement
     ├── vendor_sla_recheck.py         # prepare | collect | apply | show: SLA documents found by the re-check, two readers, records change on agreement
     ├── vendor_gcloud.py              # fetch | prepare | collect | show: corpus vendors' G-Cloud 15 supplier terms (prepare needs pdftotext)
     ├── check_nda_reader_kleister.py  # prepare | collect | score: sixty Kleister-NDA documents read blind under the NDA rubric
@@ -473,6 +478,7 @@ market-position-lookup/               # the repository, named for the skill
     ├── test_engine.py                # gate invariants across engine, CLI and workbench
     ├── test_data.py                  # data audit: arithmetic, denominators, vendor records
     ├── test_reader_error.py          # the reader-error correction and its intervals
+    ├── test_dpa_recheck.py           # the DPA re-check: a call is written only where two readers agree
     ├── test_reharvest.py             # the vendor re-harvest: what is kept, replaced and listed
     ├── test_review.py                # the single-contract review: quote check, gate, flags, lenses
     └── fixtures/review/              # a synthetic agreement and NDA with their blind model readings
@@ -482,7 +488,7 @@ market-position-lookup/               # the repository, named for the skill
 
 Everything on the original roadmap has shipped; `CHANGELOG.md` is the record. Each row gives
 the counts as they stood at that release; later releases moved some (617 merger agreements
-are now 612, 31 known gaps are now 19, 40 vendors with an SLA are now 43). Methodology above
+are now 612, 31 known gaps are now 19, 40 vendors with an SLA are now 47). Methodology above
 has the current figures.
 
 | Item | Shipped | What it is |
@@ -534,7 +540,7 @@ Sources considered for the index, and where each one stands.
 | Stale-record refresh of 2026-12-04 | Shipped; one item open | All sixteen queued records were re-harvested live. Automattic's DPA is accepted from account settings and its text is not published, so breach notification stays unclear there. The nine other records older than 90 days were re-harvested the same day: no record is now dated before 2026-11-28. Tresorit's DPA is available only inside its application, so breach notification stays unclear there too |
 | Enterprise vendors tried on 2026-12-02 and not obtained | Open | A plain client was refused or got no document from Snowflake, ServiceNow, SAP, Notion (script-rendered), IBM, Box, Canva, SentinelOne, Wiz, JFrog, CircleCI, Sentry, Contentful, Five9 (agreement page), GitHub Copilot terms; hosts not allowed in the build environment for Qualtrics, Gong, Klaviyo, Freshworks, RingCentral, Intercom. Oracle and Adobe are now in the corpus |
 | Largest enterprise vendors still missing (Oracle public terms, Snowflake, SAP, ServiceNow, Adobe) | Superseded 2026-12-02 by the row above | Tried with a headless browser on 2026-11-29: Snowflake, Adobe and ServiceNow refuse automated clients (bot protection); SAP's index loads but its document downloads are refused; Oracle's agreement list is served by a search service that could not be read |
-| Vendors' DPAs and SLAs | Mostly shipped 2026-11-29 (26 vendors) | Breach notification is still unclear for 7 of those records: Automattic (the DPA is requested through a wordpress.com support page, a host outside the allowed list), Salesforce (site refuses automated clients), Tresorit, Windsurf and Scribe (DPA sits on a host outside the allowed list), HackerOne and Intric (no public DPA found). Superhuman's DPA was read on 2026-12-04. SLAs remain unread for most vendors |
+| Vendors' DPAs and SLAs | Shipped 2026-11-29 (26 vendors), 2026-12-05 (DPA terms) and 2026-12-19 (SLA and DPA re-checks); eight DPAs open | 83 vendors' DPAs are read for their terms and 47 vendors carry an SLA. The DPA re-check of 2026-12-19 (`data/vendor-dpa-recheck.yaml`) read nine more, Salesforce's among them; eight were not obtained (Automattic, whose DPA is not published; Zoom, Tresorit, Meta, xAI, DeepL, Intric, AI21 Labs) and Scribe's was read and not applied. Breach notification is still unclear for 10 records (Automattic, Tresorit, HackerOne, Intric, Meta, Scribe, AI21 Labs, Deepgram, DeepL, Elastic). The SLA re-check covered the enterprise records; the self-serve and prosumer records without an SLA were not re-checked |
 | Kleister-NDA | Used 2026-12-19 as a reader check, not bundled; `edgar-nda-governing-law` rests on it | Human labels for NDA jurisdiction, date and term; no licence stated. The NDA reader's governing law (59/60) and agreement year (41/41) pass; its term does not, because Kleister labels the contract's length and the rubric the end of the confidentiality obligations (`data/nda-kleister-audit.json`) |
 | G-Cloud 15 supplier terms (UK Digital Marketplace) | Shipped 2026-12-19 as named cases for ten corpus vendors; the wider catalogue is open | Ten of the 113 vendors are themselves suppliers there; their terms are read beside their records (`scripts/vendor_gcloud.py show`), never counted. The catalogue (46,912 services, 11,894 in the SaaS lot, a terms PDF each) is UK public-sector paper and would be its own corpus |
 | SRS Acquiom deal terms study; Common Paper benchmark report | Open, as citable context only | Proprietary. The only outside figures for the private-deal lens and for signed SaaS terms; never blended into a figure |

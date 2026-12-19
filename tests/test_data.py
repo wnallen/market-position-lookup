@@ -950,6 +950,39 @@ class NdaCorpus(unittest.TestCase):
             self.assertFalse([v for v in r["against_corpus_record"].values() if v.endswith("-> absent")])
         self.assertNotIn("gcloud", json.dumps(sorted(IX["corpora"])))     # named cases: no corpus, no figure
 
+    def test_dpa_recheck_records_follow_from_its_readings(self):
+        sys.path.insert(0, SCRIPTS)
+        import vendor_dpa_recheck as r
+        import vendor_dpa_terms as dpa
+        import vendor_second_reading as vsr
+        rc = r.load(r.RECHECK)
+        recs = {v["vendor"]: v for v in r.load(r.CORPUS)["vendors"]}
+        self.assertEqual(len(rc["vendors"]), 18)
+        for e in rc["vendors"]:
+            rec, f = recs[e["vendor"]], recs[e["vendor"]]["fields"]
+            self.assertTrue(e["finding"], e["vendor"])
+            if e["outcome"] != "read":          # nothing is written without two readings of the record's own DPA
+                self.assertNotIn("dpa_terms", rec, e["vendor"])
+                self.assertEqual({k: r.status(f, k) for k in e["was"] if k != r.HOURS},
+                                 {k: v for k, v in e["was"].items() if k != r.HOURS}, e["vendor"])
+                continue
+            self.assertEqual(rec["dpa_terms"]["sha256"], e["dpa_read"]["sha256"])
+            self.assertFalse(vsr.in_draw_pool(rec, "dpa_terms"))        # the seeded draw of 2026-12-05 is unchanged
+            for rd in e["readings"].values():
+                self.assertNotIn("quotes_not_found", rd)
+            a, b = (e["readings"][x]["fields"] for x in "ab")
+            for k in dpa.PRESENCE:              # a call stands only where both readers gave it
+                if r.status(f, k) != "unclear":
+                    self.assertEqual((r.status(a, k), r.status(b, k)), (r.status(f, k),) * 2, (e["vendor"], k))
+            for k in list(dpa.NUMBERS) + [r.HOURS]:
+                if k in f and k not in e["was"]:
+                    self.assertEqual((a.get(k), b.get(k)), (f[k], f[k]), (e["vendor"], k))
+            marks = {(m["field"], m["was"], m["now"]) for m in rec["refreshed"] if m["basis"] == r.BASIS}
+            self.assertEqual(marks, {(m["field"], m["was"], m["now"]) for m in e["moved"]})
+            if e["was"][r.BREACH] != "unclear":                         # a present call is never rewritten
+                self.assertEqual(r.status(f, r.BREACH), e["was"][r.BREACH])
+                self.assertEqual(f.get(r.HOURS), e["was"].get(r.HOURS))
+
     def test_sla_recheck_records_follow_from_its_readings(self):
         sys.path.insert(0, SCRIPTS)
         import vendor_sla_recheck as r

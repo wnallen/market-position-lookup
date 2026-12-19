@@ -171,6 +171,13 @@ SLA_NUMERIC = {
 SLA_TERMINATION = ("sla_termination_right", "Customer may terminate for repeated SLA failure")
 SLA_SCOPE = ("sla_plan_scope", "SLA coverage: all paid plans or named plans only")
 ENUM_ALLOWED["sla_plan_scope"] = {"all-paid", "plan-gated"}
+# Added 2026-12-19 with the rule that any undertaken uptime number is an SLA: how the number is
+# framed, and what the document gives the customer when it is missed. `unclear` is a reading that
+# could not be settled or a text that could not be fetched; it is counted and left out of shares.
+SLA_OBLIGATION = ("sla_obligation", "SLA obligation: firm commitment or efforts undertaking")
+SLA_REMEDY = ("sla_remedy", "SLA remedy: credit, termination right, both or none stated")
+ENUM_ALLOWED["sla_obligation"] = {"firm", "efforts", "unclear"}
+ENUM_ALLOWED["sla_remedy"] = {"credit", "termination", "credit-and-termination", "none", "unclear"}
 
 STRATA = {
     "all": ("All {n} harvested vendors", lambda r: True),
@@ -316,7 +323,7 @@ def validate(records):
                         fail(f"{v}.{fname}: must be a whole number of days, got {f[fname]!r}")
                     if (f.get(spec[3]) or {}).get("status") != "present":
                         fail(f"{v}.{fname} without a present {spec[3]}")
-        sla_keys = list(SLA_NUMERIC) + [SLA_TERMINATION[0], SLA_SCOPE[0]]
+        sla_keys = list(SLA_NUMERIC) + [SLA_TERMINATION[0], SLA_SCOPE[0], SLA_OBLIGATION[0], SLA_REMEDY[0]]
         if f["sla_commitment"]["status"] != "present":
             extra = [k for k in sla_keys if k in f] + (["sla_document"] if r.get("sla_document") else [])
             if extra:
@@ -338,6 +345,15 @@ def validate(records):
                 fail(f"{v}.sla_termination_right present without quote — unauditable")
             if not str(r.get("sla_document") or "").strip():
                 fail(f"{v}: a present SLA must name the SLA read in sla_document")
+            for key in (SLA_OBLIGATION[0], SLA_REMEDY[0]):
+                if f.get(key) not in ENUM_ALLOWED[key]:
+                    fail(f"{v}.{key}: must be one of {sorted(ENUM_ALLOWED[key])}, got {f.get(key)!r}")
+            rem = f[SLA_REMEDY[0]]
+            if rem != "unclear" and tr["status"] != "unclear" \
+                    and ("termination" in rem) != (tr["status"] == "present"):
+                fail(f"{v}.sla_remedy {rem!r} disagrees with sla_termination_right {tr['status']}")
+            if rem in ("none", "termination") and (mc is not None or f["sla_credits_sole_remedy"]["status"] == "present"):
+                fail(f"{v}.sla_remedy {rem!r} but the record carries a service credit")
         for fname in V2_ENUM_FIELDS:
             fv = f[fname]
             if not isinstance(fv, dict) or fv.get("value") not in ENUM_ALLOWED[fname] | {"unclear"}:
@@ -767,6 +783,38 @@ def build(corpus_path, out_path):
         sla_scope_stats,
         call=lambda r: ((r["fields"].get(SLA_SCOPE[0]), None) if r in with_sla([r]) else None))
 
+    def sla_enum_stats(key):
+        def stats(sub):
+            counts, unclear = {}, 0
+            for r in with_sla(sub):
+                v = r["fields"][key]
+                if v == "unclear":
+                    unclear += 1
+                else:
+                    counts[v] = counts.get(v, 0) + 1
+            s = {"n": sum(counts.values()), "counts": counts}
+            unclear += sla_exclusions(sub, s)
+            if unclear:
+                s["unclear_excluded"] = unclear
+            return s
+        return stats
+
+    def sla_enum_call(key):
+        return lambda r: ((r["fields"][key], None)
+                          if r in with_sla([r]) and r["fields"][key] != "unclear" else None)
+
+    add("vendor-sla-obligation", "categorical", SLA_OBLIGATION[1],
+        f"{CONDITION_TEXT['sla']}whether the uptime number is a firm commitment ('firm': the level "
+        "will be met) or an efforts undertaking ('efforts': commercially reasonable efforts, "
+        "reasonable endeavours, a target or an objective).",
+        sla_enum_stats(SLA_OBLIGATION[0]), call=sla_enum_call(SLA_OBLIGATION[0]))
+    add("vendor-sla-remedy", "categorical", SLA_REMEDY[1],
+        f"{CONDITION_TEXT['sla']}what the document gives the customer when the level is missed: a "
+        "service credit or refund ('credit'), a right to terminate for repeated or sustained "
+        "failure ('termination'), both, or nothing stated ('none': the customer is left with the "
+        "general remedies of the agreement).",
+        sla_enum_stats(SLA_REMEDY[0]), call=sla_enum_call(SLA_REMEDY[0]))
+
     def cap_basis_stats(sub):
         counts = {}
         for r in sub:
@@ -829,6 +877,30 @@ def build(corpus_path, out_path):
             p["caveat"], check = second_reading_note(audit, field if field in audit["fields"] else None)
             if check:
                 p["reader_check"] = check
+        # The rule of 2026-12-19 (any undertaken uptime number is an SLA) and the reading made for it
+        rescore_path = os.path.join(os.path.dirname(os.path.abspath(corpus_path)), "vendor-sla-rescore.yaml")
+        if os.path.exists(rescore_path):
+            with open(rescore_path) as f:
+                rescore = yaml.safe_load(f)
+            moved = sorted(e["vendor"] for e in rescore["vendors"]
+                           if e["was"] == "absent" and e.get("now") == "present")
+            read = sum(1 for e in rescore["vendors"] if e.get("readings"))
+            ag = rescore["agreement_of_readers_a_and_b"]
+            for pid, key in (("vendor-sla-obligation", "sla_obligation"), ("vendor-sla-remedy", "sla_credit")):
+                positions[pid]["caveat"] = (
+                    f"MODEL-READ on 2026-12-19 by two readers of different models working apart, from the "
+                    f"SLA text of {read} vendors as it stood that day; on "
+                    f"{'the framing' if key == 'sla_obligation' else 'whether a credit or refund is given'} "
+                    f"they agreed on {ag[key]} calls, and a third reader settled the rest. Agreement between "
+                    "model readers is not accuracy and this term has no accuracy check. 'Efforts' and 'firm' "
+                    "describe the wording; what either is worth depends on the governing law. 'None' means "
+                    "the SLA names no remedy, not that the customer has none.")
+                positions[pid].pop("reader_check", None)
+            positions["vendor-sla-commitment"]["caveat"] += (
+                " RULE CHANGED 2026-12-19: an uptime number counts however the undertaking is framed (firm, or "
+                "commercially reasonable efforts, reasonable endeavours, a target); until then an efforts-framed "
+                f"number with no credit behind it was scored absent. {len(moved)} records moved to present on that "
+                f"change ({', '.join(moved)}). The second-reading figures above were measured under the earlier rule.")
     index = {
         "schema_version": INDEX_SCHEMA_VERSION,
         "corpora": {CORPUS_ID: {

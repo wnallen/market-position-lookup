@@ -81,6 +81,63 @@ that were not published; the candidates table in `README.md` carries their concl
     as a choice, led by the deal type the user sets. A second browser test drives search, the
     keys, the three ways onto the deal sheet, the issues-list defaults and the forgetting.
 
+  - **2026-12-19** — SLA rule changed (owner's decision): an uptime number counts however the
+    undertaking is framed, and the framing and the remedy are recorded apart. Until now
+    `sla_commitment` answered three questions at once (is a number stated, is it more than an
+    efforts promise, does a credit back it), and an efforts-framed number with no credit was
+    `absent`. An efforts obligation is still an obligation the customer can enforce, so the
+    number now counts, and two details say what kind of undertaking it is: `sla_obligation`
+    (`firm` | `efforts`) and `sla_remedy` (`credit` | `termination` | `credit-and-termination`
+    | `none`), with two positions, `vendor-sla-obligation` and `vendor-sla-remedy` (290 to 292
+    positions). The whole corpus was read again for it under
+    `references/vendor-sla-obligation-rubric.md` (`scripts/vendor_sla_rescore.py prepare |
+    collect | apply | show`; `data/vendor-sla-rescore.yaml`): the SLA text of 45 of the 46
+    records with an SLA or an SLA document found, and for the other records every passage
+    with a percentage of 90 or more near availability wording (4 vendors had one; 63 had
+    none). Two readers of different models, apart; they agreed on the number for 49 of 49
+    vendors, the framing for 44 of 45, the credit for 43 of 45; a third reader settled six
+    vendors. No quote failed its check. **Moved to present:** New Relic (99.8%, efforts,
+    termination right, no credit), DeepL (97%, efforts, no remedy), Brevo (99.8%, efforts, no
+    remedy). `vendor-sla-commitment` all: 44 of 109 to 47 of 109 (43.1%); enterprise 29 of 46
+    to 31 of 46 (67.4%); self-serve 14 to 15 of 39; AI providers 11 to 12 of 42. **A gate
+    cleared:** the enterprise slice of the positions asked only of vendors with an SLA went
+    from n=29 to n=31 and now states a rate. **Framing** (of 45 settled): 23 firm, 22
+    efforts; enterprise 18 firm, 13 efforts. **Remedy** (of 44): 35 credit, 4 credit and
+    termination, 1 termination only, 4 none (Asana, Brevo, DeepL, Sourcegraph). **Other
+    effects:** Zuora's `sla_termination_right` corrected to absent (it attaches to support
+    response times). Listed and not changed: Fastly (both readers found credit bands and a
+    termination option but no stated level), Oracle (99.9% stated, 99.99% in the multi-domain
+    credit table), Intric (sole remedy). OVHcloud's SLA could not be fetched, Fastly's and
+    Workday's readings did not settle: their details are `unclear`. Soft spots: a refund of
+    prepaid fees on termination was counted as a credit by two of three readers (Datadog,
+    LaunchDarkly, ZoomInfo); the screen for unread numbers is a pattern and misses a figure
+    written in words; agreement between model readers is not an accuracy figure, and the
+    second-reading accuracy of `sla_commitment` was measured under the earlier rule.
+
+  - **2026-12-19** — SLA re-check: two vendors gain an SLA, one moves from absent to unclear,
+    twenty stand. The question was whether a vendor scored without an SLA publishes one on a
+    page the first reading did not have. The legal indexes of the 18 enterprise records with
+    `sla_commitment: absent` and the 5 with `unclear` were searched; every vendor, what was
+    looked at and the outcome are in `data/vendor-sla-recheck.yaml`. Three documents were
+    found and read by two readers working apart under the unchanged
+    `references/vendor-sla-supplement-rubric.md` (`scripts/vendor_sla_recheck.py prepare |
+    collect | apply | show`); a record changes only where the two agree. **Cohere**: unclear to
+    present (its SLO page is drawn by script and was empty when first fetched): 99.5%,
+    credits to 30%, credits the sole remedy, all paid. **Sourcegraph**: unclear to present:
+    99.5% on the Business and Enterprise plans, no credit stated. **New Relic**: the readers
+    split (99.8% under "commercially reasonable efforts", a termination right, no credit; the
+    convention names a credit), so it stays absent, the same convention question as DeepL.
+    **Zendesk**: absent to unclear; a help article describes a 99.9% guarantee for Premier
+    Support, and the SLA itself is not published. Databricks and DocuSign publish SLAs for
+    side products only and stay absent under the core-service rule. OpenAI could not be
+    reached and is not re-verified. The hypothesis that many enterprise
+    absents were misses is not borne out: no enterprise absent became present.
+    `vendor-sla-commitment` all: 42 of 108 to 44 of 109 (unclear 5 to 4); enterprise 28 of
+    46 to 29 of 46 (Cohere in, Zendesk out to unclear); self-serve 13 of 38 to 14 of 39; AI
+    providers 9 of 40 to 11 of 42. Six SLA positions moved; no gate changed.
+    The 48 self-serve and prosumer absents were not re-checked. No accuracy figure is
+    claimed for these readings.
+
   - **2026-12-19** — G-Cloud 15 supplier terms of vendors already in the corpus, as named
     cases; no figure, position or gate moved. Of the 113 vendors, ten are themselves G-Cloud 15
     suppliers with a readable terms PDF (Zendesk, Zoom, Anthropic, Amazon Web Services,

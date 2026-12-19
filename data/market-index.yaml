@@ -15585,14 +15585,14 @@ positions:
     hypothesis: 'The vendor''s public customer terms contain: Quantified service-level commitment (SLA).'
     strata:
       all:
-        n: 108
-        present: 42
-        absent: 66
-        unclear_excluded: 5
-        prevalence: 0.3889
+        n: 109
+        present: 47
+        absent: 62
+        unclear_excluded: 4
+        prevalence: 0.4312
         wilson95:
-        - 0.3023
-        - 0.4831
+        - 0.3421
+        - 0.5249
         vendors:
           absent:
           - 37signals
@@ -15605,7 +15605,6 @@ positions:
           - Bitwarden
           - Bolt.new (StackBlitz)
           - Braze
-          - Brevo
           - Cerebras
           - Cloudflare
           - Cognition (Windsurf)
@@ -15614,7 +15613,6 @@ positions:
           - Cursor (Anysphere)
           - Databricks
           - Deepgram
-          - DeepL
           - DeepSeek
           - DocuSign
           - Dropbox
@@ -15635,7 +15633,6 @@ positions:
           - Meta (Llama API)
           - Miro
           - Mistral AI
-          - New Relic
           - Okta
           - OpenAI
           - OpenRouter
@@ -15659,7 +15656,6 @@ positions:
           - Vimeo
           - WeTransfer
           - xAI
-          - Zendesk
           - Zoom
           present:
           - Adobe
@@ -15670,9 +15666,12 @@ positions:
           - Atlassian
           - Baseten
           - Berget AI
+          - Brevo
+          - Cohere
           - Confluent
           - Coupa
           - Datadog
+          - DeepL
           - Dynatrace
           - Elastic
           - Fastly
@@ -15687,6 +15686,7 @@ positions:
           - Microsoft
           - monday.com
           - MongoDB
+          - New Relic
           - Oracle
           - OVHcloud
           - PagerDuty
@@ -15694,6 +15694,7 @@ positions:
           - Sana
           - Sinch Email (Mailjet/Mailgun)
           - Smartsheet
+          - Sourcegraph
           - Splunk
           - Twilio
           - Vercel
@@ -15706,19 +15707,18 @@ positions:
           - Zuora
           unclear:
           - Cisco
-          - Cohere
           - Groq
           - Modal
-          - Sourcegraph
+          - Zendesk
       segment-enterprise:
         n: 46
-        present: 28
-        absent: 18
+        present: 31
+        absent: 15
         unclear_excluded: 3
-        prevalence: 0.6087
+        prevalence: 0.6739
         wilson95:
-        - 0.4646
-        - 0.7361
+        - 0.5297
+        - 0.7913
         vendors:
           present:
           - Adobe
@@ -15726,8 +15726,10 @@ positions:
           - Asana
           - Atlassian
           - Baseten
+          - Cohere
           - Coupa
           - Datadog
+          - DeepL
           - Dynatrace
           - Elastic
           - GitLab
@@ -15737,6 +15739,7 @@ positions:
           - Intric
           - LaunchDarkly
           - Microsoft
+          - New Relic
           - Oracle
           - PagerDuty
           - Sana
@@ -15755,38 +15758,34 @@ positions:
           - CrowdStrike
           - Databricks
           - Deepgram
-          - DeepL
           - DocuSign
           - Dropbox
           - Figma
           - HackerOne
-          - New Relic
           - Okta
           - OpenAI
           - Runway
           - Salesforce
           - Scale AI
           - Superhuman (formerly Grammarly)
-          - Zendesk
           unclear:
           - Cisco
-          - Cohere
           - Modal
+          - Zendesk
       segment-self-serve:
-        n: 38
-        present: 13
-        absent: 25
-        unclear_excluded: 2
-        prevalence: 0.3421
+        n: 39
+        present: 15
+        absent: 24
+        unclear_excluded: 1
+        prevalence: 0.3846
         wilson95:
-        - 0.2121
-        - 0.5011
+        - 0.2489
+        - 0.541
         vendors:
           absent:
           - AI21 Labs
           - Anthropic
           - Better Stack
-          - Brevo
           - Cloudflare
           - Cognition (Windsurf)
           - Cursor (Anysphere)
@@ -15812,6 +15811,7 @@ positions:
           - Amazon Web Services
           - AssemblyAI
           - Berget AI
+          - Brevo
           - Confluent
           - Fastly
           - Google Cloud Platform
@@ -15820,11 +15820,11 @@ positions:
           - MongoDB
           - Pinecone
           - Sinch Email (Mailjet/Mailgun)
+          - Sourcegraph
           - Twilio
           - WP Engine
           unclear:
           - Groq
-          - Sourcegraph
       segment-prosumer:
         n: 24
         present: 1
@@ -15862,14 +15862,14 @@ positions:
           present:
           - OVHcloud
       ai-provider:
-        n: 40
-        present: 9
-        absent: 31
-        unclear_excluded: 4
-        prevalence: 0.225
+        n: 42
+        present: 12
+        absent: 30
+        unclear_excluded: 2
+        prevalence: 0.2857
         wilson95:
-        - 0.1232
-        - 0.375
+        - 0.1717
+        - 0.4357
         vendors:
           absent:
           - AI21 Labs
@@ -15881,7 +15881,6 @@ positions:
           - Copy.ai
           - Cursor (Anysphere)
           - Deepgram
-          - DeepL
           - DeepSeek
           - ElevenLabs
           - fal
@@ -15907,17 +15906,18 @@ positions:
           - AssemblyAI
           - Baseten
           - Berget AI
+          - Cohere
+          - DeepL
           - Glean
           - Harvey
           - Intric
           - Sana
+          - Sourcegraph
           - Weights & Biases
           - Writer
           unclear:
-          - Cohere
           - Groq
           - Modal
-          - Sourcegraph
     vendor_quotes:
       Adobe: “Minimum Uptime Percentage” means 99.9%.
       Airtable: Airtable will provide Uptime equal to at least 99.9% of the total time in each calendar month, as
@@ -15934,12 +15934,17 @@ positions:
         Standard").
       Berget AI: Berget will use commercially reasonable efforts to maintain a Monthly Uptime Percentage of at least
         99.5%
+      Brevo: We will endeavor to maintain an average monthly availability of 99.8% of the Software.
+      Cohere: Cohere will use commercially reasonable efforts to make the Cohere API SaaS Services available on
+        a 24 x 7 x 365 basis with an objective of
       Confluent: During Customer’s use of the Cloud Service, Confluent will use commercially reasonable efforts
         to make the Cloud Service available within the applicable Service Level. If Confluent does not meet the
         Service Level, Customer may be eligible to receive a Service Credit as described below.
       Coupa: If service outages result in a failure of any production instance of a Hosted Application to meet an
         uptime availability requirement of 99.8% over a calendar month (“Uptime SLA”),
       Datadog: Datadog commits to make the Services Available at least 99.8% of the time
+      DeepL: 4.1 DeepL shall use its reasonable endeavours to provide an annual average uptime availability of 97%
+        for the fee-based Services.
       Dynatrace: 99.5% for Customers receiving Dynatrace Standard Support, which is provided at no additional charge
         during the term of each Dynatrace SaaS subscription; or
       Elastic: Elastic shall use commercially reasonable efforts to make High Availability ECH deployments available
@@ -15966,6 +15971,7 @@ positions:
       monday.com: The Core Services shall be available no less than 99.9% of the time, twenty-four (24) hours per
         day, seven (7) days per week (including holidays), measured on a calendar monthly basis
       MongoDB: < 99.995% but equal to or greater than 99.0% 10%
+      New Relic: New Relic will use commercially reasonable efforts to maintain Service Availability of at least
       Oracle: Oracle will use commercially reasonable efforts to have each such Service available with a Monthly
         Uptime Percentage (as defined below) of at least 99.9% during any calendar month (the “Service Commitment”).
       OVHcloud: 4 to 44 minutes 10% of the monthly cost of 99.99%–99.9% the affected Instance
@@ -15980,6 +15986,7 @@ positions:
       Smartsheet: If the Availability of the Covered Service falls below 99.9% in any calendar month during the
         Term (each an “Availability Event”), Customer will be entitled to request a credit to be applied against
         the fees for the next renewal Term of the Covered Service
+      Sourcegraph: Our commitment is to maintain at least 99.5% uptime.
       Splunk: The Splunk Cloud Services will be available 100% of the time, as measured by Splunk over each calendar
         quarter of the Subscription Term, and subject to the exclusions set forth below
       Twilio: “Monthly API Availability Percentage Threshold” means the applicable percentage set forth in the following
@@ -16094,7 +16101,10 @@ positions:
       the two readings agreed on 32 of 32 compared calls: first-reading accuracy 100% (95% interval 89%-100%), against
       a pass rule of 90%. Both readings and the adjudicators are models, not experts: two readings that agree in
       error are not detected, so this is an upper bound on accuracy. The interval on the figure is sampling error
-      only.'
+      only. RULE CHANGED 2026-12-19: an uptime number counts however the undertaking is framed (firm, or commercially
+      reasonable efforts, reasonable endeavours, a target); until then an efforts-framed number with no credit behind
+      it was scored absent. 3 records moved to present on that change (Brevo, DeepL, New Relic). The second-reading
+      figures above were measured under the earlier rule.'
     reader_check:
       kind: second-reader
       sampled_vendors: 36
@@ -16115,15 +16125,15 @@ positions:
       The vendor''s public customer terms contain: Service credits as sole remedy for SLA failure.'
     strata:
       all:
-        n: 42
-        present: 36
-        absent: 6
-        unclear_excluded: 5
-        prevalence: 0.8571
+        n: 47
+        present: 37
+        absent: 10
+        unclear_excluded: 4
+        prevalence: 0.7872
         wilson95:
-        - 0.7216
-        - 0.9328
-        not_applicable: 66
+        - 0.651
+        - 0.8801
+        not_applicable: 62
         vendors:
           not-applicable:
           - 37signals
@@ -16136,7 +16146,6 @@ positions:
           - Bitwarden
           - Bolt.new (StackBlitz)
           - Braze
-          - Brevo
           - Cerebras
           - Cloudflare
           - Cognition (Windsurf)
@@ -16145,7 +16154,6 @@ positions:
           - Cursor (Anysphere)
           - Databricks
           - Deepgram
-          - DeepL
           - DeepSeek
           - DocuSign
           - Dropbox
@@ -16166,7 +16174,6 @@ positions:
           - Meta (Llama API)
           - Miro
           - Mistral AI
-          - New Relic
           - Okta
           - OpenAI
           - OpenRouter
@@ -16190,7 +16197,6 @@ positions:
           - Vimeo
           - WeTransfer
           - xAI
-          - Zendesk
           - Zoom
           present:
           - Adobe
@@ -16199,6 +16205,7 @@ positions:
           - AssemblyAI
           - Atlassian
           - Berget AI
+          - Cohere
           - Confluent
           - Coupa
           - Dynatrace
@@ -16232,31 +16239,35 @@ positions:
           absent:
           - Asana
           - Baseten
+          - Brevo
           - Datadog
+          - DeepL
           - Fastly
           - LaunchDarkly
+          - New Relic
+          - Sourcegraph
           - ZoomInfo
           unclear:
           - Cisco
-          - Cohere
           - Groq
           - Modal
-          - Sourcegraph
+          - Zendesk
       segment-enterprise:
-        n: 28
-        present: 23
-        absent: 5
+        n: 31
+        present: 24
+        absent: 7
         unclear_excluded: 3
-        prevalence: 0.8214
+        prevalence: 0.7742
         wilson95:
-        - 0.6441
-        - 0.9212
-        not_applicable: 18
+        - 0.6019
+        - 0.886
+        not_applicable: 15
         vendors:
           present:
           - Adobe
           - Airtable
           - Atlassian
+          - Cohere
           - Coupa
           - Dynatrace
           - Elastic
@@ -16283,45 +16294,43 @@ positions:
           - CrowdStrike
           - Databricks
           - Deepgram
-          - DeepL
           - DocuSign
           - Dropbox
           - Figma
           - HackerOne
-          - New Relic
           - Okta
           - OpenAI
           - Runway
           - Salesforce
           - Scale AI
           - Superhuman (formerly Grammarly)
-          - Zendesk
           absent:
           - Asana
           - Baseten
           - Datadog
+          - DeepL
           - LaunchDarkly
+          - New Relic
           - ZoomInfo
           unclear:
           - Cisco
-          - Cohere
           - Modal
+          - Zendesk
       segment-self-serve:
-        n: 13
+        n: 15
         present: 12
-        absent: 1
-        unclear_excluded: 2
-        prevalence: 0.9231
+        absent: 3
+        unclear_excluded: 1
+        prevalence: 0.8
         wilson95:
-        - 0.6669
-        - 0.9863
-        not_applicable: 25
+        - 0.5481
+        - 0.9295
+        not_applicable: 24
         vendors:
           not-applicable:
           - AI21 Labs
           - Anthropic
           - Better Stack
-          - Brevo
           - Cloudflare
           - Cognition (Windsurf)
           - Cursor (Anysphere)
@@ -16357,10 +16366,11 @@ positions:
           - Twilio
           - WP Engine
           absent:
+          - Brevo
           - Fastly
+          - Sourcegraph
           unclear:
           - Groq
-          - Sourcegraph
       segment-prosumer:
         n: 1
         present: 1
@@ -16399,15 +16409,15 @@ positions:
           present:
           - OVHcloud
       ai-provider:
-        n: 9
-        present: 8
-        absent: 1
-        unclear_excluded: 4
-        prevalence: 0.8889
+        n: 12
+        present: 9
+        absent: 3
+        unclear_excluded: 2
+        prevalence: 0.75
         wilson95:
-        - 0.565
-        - 0.9801
-        not_applicable: 31
+        - 0.4677
+        - 0.9111
+        not_applicable: 30
         vendors:
           not-applicable:
           - AI21 Labs
@@ -16419,7 +16429,6 @@ positions:
           - Copy.ai
           - Cursor (Anysphere)
           - Deepgram
-          - DeepL
           - DeepSeek
           - ElevenLabs
           - fal
@@ -16444,6 +16453,7 @@ positions:
           present:
           - AssemblyAI
           - Berget AI
+          - Cohere
           - Glean
           - Harvey
           - Intric
@@ -16452,11 +16462,11 @@ positions:
           - Writer
           absent:
           - Baseten
+          - DeepL
+          - Sourcegraph
           unclear:
-          - Cohere
           - Groq
           - Modal
-          - Sourcegraph
     vendor_quotes:
       Adobe: any Service Credits provided pursuant to this Service Level Agreement will constitute Adobe’s sole
         liability and Customer’s sole and exclusive remedy for any failure to achieve the Minimum Uptime Percentage.
@@ -16469,6 +16479,8 @@ positions:
       Atlassian: Service Credits are Customer’s exclusive remedy and Atlassian’s entire liability for Atlassian’s
         failure to meet the Service Level Commitment
       Berget AI: The compensation in Section 7 is the Customer’s sole remedy for any interruption of the Services
+      Cohere: The Service Level Credits are Customer’s sole and exclusive remedy and Cohere’s sole and entire obligation
+        and liability in respect of any failure of Cohere to
       Confluent: Service Credits are Customer’s sole and exclusive remedy for any unavailability of the Cloud Service
         in accordance with the terms of this SLA.
       Coupa: requirement of 99.8% over a calendar month (“Uptime SLA”), Customer’s sole and exclusive remedy shall
@@ -25412,26 +25424,26 @@ positions:
     source_presence_position: vendor-sla-commitment
     strata:
       all:
-        n_present: 42
-        n_parsed: 42
+        n_present: 47
+        n_parsed: 47
         coverage: 1.0
         unit: percent
-        p25: 99.9
+        p25: 99.8
         p50: 99.9
-        p75: 99.99
-        min: 99.5
+        p75: 99.97
+        min: 97
         max: 100
         top_values:
         - - 99.9
           - 16
+        - - 99.5
+          - 8
         - - 99.99
           - 8
-        - - 99.5
-          - 6
         - - 99.95
           - 6
         - - 99.8
-          - 2
+          - 4
         - - 100
           - 2
         vendors:
@@ -25463,14 +25475,20 @@ positions:
           - Vercel
           '99.5':
           - Berget AI
+          - Cohere
           - Dynatrace
           - Grafana Labs
           - Harvey
           - Intric
+          - Sourcegraph
           - Weights & Biases
           '99.8':
+          - Brevo
           - Coupa
           - Datadog
+          - New Relic
+          '97':
+          - DeepL
           '99.95':
           - Elastic
           - HubSpot
@@ -25486,24 +25504,24 @@ positions:
           '99.999':
           - Zscaler
       segment-enterprise:
-        n_present: 28
-        n_parsed: 28
+        n_present: 31
+        n_parsed: 31
         coverage: 1.0
         unit: percent
-        p25: 99.875
+        p25: 99.8
         p50: 99.9
-        p75: 99.913
-        min: 99.5
+        p75: 99.9
+        min: 97
         max: 100
         top_values:
         - - 99.9
           - 14
         - - 99.5
-          - 5
+          - 6
+        - - 99.8
+          - 3
         - - 99.99
           - 3
-        - - 99.8
-          - 2
         - - 99.95
           - 2
         vendors:
@@ -25522,15 +25540,19 @@ positions:
           - Writer
           - ZoomInfo
           - Zuora
-          '99.8':
-          - Coupa
-          - Datadog
           '99.5':
+          - Cohere
           - Dynatrace
           - Grafana Labs
           - Harvey
           - Intric
           - Weights & Biases
+          '99.8':
+          - Coupa
+          - Datadog
+          - New Relic
+          '97':
+          - DeepL
           '99.95':
           - Elastic
           - Sana
@@ -25543,11 +25565,11 @@ positions:
           '99.999':
           - Zscaler
       segment-self-serve:
-        n_present: 13
-        n_parsed: 13
+        n_present: 15
+        n_parsed: 15
         coverage: 1.0
         unit: percent
-        p25: 99.95
+        p25: 99.9
         p50: 99.95
         p75: 99.99
         min: 99.5
@@ -25557,6 +25579,8 @@ positions:
           - 4
         - - 99.99
           - 4
+        - - 99.5
+          - 2
         - - 99.9
           - 2
         vendors:
@@ -25570,6 +25594,9 @@ positions:
           - monday.com
           '99.5':
           - Berget AI
+          - Sourcegraph
+          '99.8':
+          - Brevo
           '100':
           - Fastly
           '99.95':
@@ -25593,18 +25620,18 @@ positions:
           '99.99':
           - OVHcloud
       ai-provider:
-        n_present: 9
-        n_parsed: 9
+        n_present: 12
+        n_parsed: 12
         coverage: 1.0
         unit: percent
         p25: 99.5
-        p50: 99.9
+        p50: 99.5
         p75: 99.9
-        min: 99.5
+        min: 97
         max: 99.95
         top_values:
         - - 99.5
-          - 4
+          - 6
         - - 99.9
           - 4
         vendors:
@@ -25615,9 +25642,13 @@ positions:
           - Writer
           '99.5':
           - Berget AI
+          - Cohere
           - Harvey
           - Intric
+          - Sourcegraph
           - Weights & Biases
+          '97':
+          - DeepL
           '99.95':
           - Sana
     caveat: 'MODEL-READ. 36 sampled vendors, and 33 more whose record carries an SLA or a breach-notification deadline,
@@ -25653,9 +25684,9 @@ positions:
     source_presence_position: vendor-sla-commitment
     strata:
       all:
-        n_present: 42
-        n_parsed: 33
-        coverage: 0.7857
+        n_present: 47
+        n_parsed: 34
+        coverage: 0.7234
         unit: percent of monthly fees
         p25: 25.0
         p50: 50.0
@@ -25668,7 +25699,7 @@ positions:
         - - 50
           - 8
         - - 30
-          - 5
+          - 6
         - - 25
           - 4
         - - 10
@@ -25707,6 +25738,7 @@ positions:
           - Vercel
           '30':
           - Baseten
+          - Cohere
           - monday.com
           - PagerDuty
           - Sana
@@ -25716,20 +25748,20 @@ positions:
           - Weights & Biases
           - Writer
       segment-enterprise:
-        n_present: 28
-        n_parsed: 20
-        coverage: 0.7143
+        n_present: 31
+        n_parsed: 21
+        coverage: 0.6774
         unit: percent of monthly fees
         p25: 25.0
         p50: 30.0
-        p75: 62.5
+        p75: 50.0
         min: 10
         max: 100
         top_values:
+        - - 30
+          - 5
         - - 100
           - 5
-        - - 30
-          - 4
         - - 50
           - 4
         - - 20
@@ -25748,6 +25780,7 @@ positions:
           - Vercel
           '30':
           - Baseten
+          - Cohere
           - PagerDuty
           - Sana
           - Workday
@@ -25764,9 +25797,9 @@ positions:
           - Weights & Biases
           - Writer
       segment-self-serve:
-        n_present: 13
+        n_present: 15
         n_parsed: 12
-        coverage: 0.9231
+        coverage: 0.8
         unit: percent of monthly fees
         p25: 28.75
         p50: 50.0
@@ -25812,12 +25845,12 @@ positions:
           '50':
           - OVHcloud
       ai-provider:
-        n_present: 9
-        n_parsed: 9
-        coverage: 1.0
+        n_present: 12
+        n_parsed: 10
+        coverage: 0.8333
         unit: percent of monthly fees
         p25: 20.0
-        p50: 25.0
+        p50: 27.5
         p75: 30.0
         min: 10
         max: 100
@@ -25825,12 +25858,13 @@ positions:
         - - 20
           - 3
         - - 30
-          - 2
+          - 3
         vendors:
           '10':
           - AssemblyAI
           '30':
           - Baseten
+          - Cohere
           - Sana
           '25':
           - Berget AI
@@ -25873,15 +25907,15 @@ positions:
       the commitment.'
     strata:
       all:
-        n: 42
+        n: 47
         present: 6
-        absent: 36
-        prevalence: 0.1429
+        absent: 41
+        prevalence: 0.1277
         wilson95:
-        - 0.0672
-        - 0.2784
-        not_applicable: 66
-        unclear_excluded: 5
+        - 0.0598
+        - 0.2517
+        not_applicable: 62
+        unclear_excluded: 4
         vendors:
           not-applicable:
           - 37signals
@@ -25894,7 +25928,6 @@ positions:
           - Bitwarden
           - Bolt.new (StackBlitz)
           - Braze
-          - Brevo
           - Cerebras
           - Cloudflare
           - Cognition (Windsurf)
@@ -25903,7 +25936,6 @@ positions:
           - Cursor (Anysphere)
           - Databricks
           - Deepgram
-          - DeepL
           - DeepSeek
           - DocuSign
           - Dropbox
@@ -25924,7 +25956,6 @@ positions:
           - Meta (Llama API)
           - Miro
           - Mistral AI
-          - New Relic
           - Okta
           - OpenAI
           - OpenRouter
@@ -25948,15 +25979,14 @@ positions:
           - Vimeo
           - WeTransfer
           - xAI
-          - Zendesk
           - Zoom
           present:
           - Adobe
           - Datadog
           - Fastly
           - LaunchDarkly
+          - New Relic
           - ZoomInfo
-          - Zuora
           absent:
           - Airtable
           - Amazon Web Services
@@ -25965,8 +25995,11 @@ positions:
           - Atlassian
           - Baseten
           - Berget AI
+          - Brevo
+          - Cohere
           - Confluent
           - Coupa
+          - DeepL
           - Dynatrace
           - Elastic
           - GitLab
@@ -25986,6 +26019,7 @@ positions:
           - Sana
           - Sinch Email (Mailjet/Mailgun)
           - Smartsheet
+          - Sourcegraph
           - Splunk
           - Twilio
           - Vercel
@@ -25994,35 +26028,37 @@ positions:
           - WP Engine
           - Writer
           - Zscaler
+          - Zuora
           unclear:
           - Cisco
-          - Cohere
           - Groq
           - Modal
-          - Sourcegraph
+          - Zendesk
       segment-enterprise:
-        n: 28
+        n: 31
         present: 5
-        absent: 23
-        prevalence: 0.1786
+        absent: 26
+        prevalence: 0.1613
         wilson95:
-        - 0.0788
-        - 0.3559
-        not_applicable: 18
+        - 0.0709
+        - 0.3263
+        not_applicable: 15
         unclear_excluded: 3
         vendors:
           present:
           - Adobe
           - Datadog
           - LaunchDarkly
+          - New Relic
           - ZoomInfo
-          - Zuora
           absent:
           - Airtable
           - Asana
           - Atlassian
           - Baseten
+          - Cohere
           - Coupa
+          - DeepL
           - Dynatrace
           - Elastic
           - GitLab
@@ -26041,45 +26077,42 @@ positions:
           - Workday
           - Writer
           - Zscaler
+          - Zuora
           not-applicable:
           - Amplitude
           - Braze
           - CrowdStrike
           - Databricks
           - Deepgram
-          - DeepL
           - DocuSign
           - Dropbox
           - Figma
           - HackerOne
-          - New Relic
           - Okta
           - OpenAI
           - Runway
           - Salesforce
           - Scale AI
           - Superhuman (formerly Grammarly)
-          - Zendesk
           unclear:
           - Cisco
-          - Cohere
           - Modal
+          - Zendesk
       segment-self-serve:
-        n: 13
+        n: 15
         present: 1
-        absent: 12
-        prevalence: 0.0769
+        absent: 14
+        prevalence: 0.0667
         wilson95:
-        - 0.0137
-        - 0.3331
-        not_applicable: 25
-        unclear_excluded: 2
+        - 0.0119
+        - 0.2982
+        not_applicable: 24
+        unclear_excluded: 1
         vendors:
           not-applicable:
           - AI21 Labs
           - Anthropic
           - Better Stack
-          - Brevo
           - Cloudflare
           - Cognition (Windsurf)
           - Cursor (Anysphere)
@@ -26105,6 +26138,7 @@ positions:
           - Amazon Web Services
           - AssemblyAI
           - Berget AI
+          - Brevo
           - Confluent
           - Google Cloud Platform
           - HubSpot
@@ -26112,13 +26146,13 @@ positions:
           - MongoDB
           - Pinecone
           - Sinch Email (Mailjet/Mailgun)
+          - Sourcegraph
           - Twilio
           - WP Engine
           present:
           - Fastly
           unclear:
           - Groq
-          - Sourcegraph
       segment-prosumer:
         n: 1
         present: 0
@@ -26157,15 +26191,15 @@ positions:
           absent:
           - OVHcloud
       ai-provider:
-        n: 9
+        n: 12
         present: 0
-        absent: 9
+        absent: 12
         prevalence: 0.0
         wilson95:
         - 0.0
-        - 0.2991
-        not_applicable: 31
-        unclear_excluded: 4
+        - 0.2425
+        not_applicable: 30
+        unclear_excluded: 2
         vendors:
           not-applicable:
           - AI21 Labs
@@ -26177,7 +26211,6 @@ positions:
           - Copy.ai
           - Cursor (Anysphere)
           - Deepgram
-          - DeepL
           - DeepSeek
           - ElevenLabs
           - fal
@@ -26203,17 +26236,18 @@ positions:
           - AssemblyAI
           - Baseten
           - Berget AI
+          - Cohere
+          - DeepL
           - Glean
           - Harvey
           - Intric
           - Sana
+          - Sourcegraph
           - Weights & Biases
           - Writer
           unclear:
-          - Cohere
           - Groq
           - Modal
-          - Sourcegraph
     vendor_quotes:
       Adobe: If Adobe fails to maintain an Uptime Percentage of ≥ 90% for any individual Covered Service for any
         3 months in a 6-month period (“Minimum Level of Service”), Customer may terminate that single affected Covered
@@ -26226,10 +26260,10 @@ positions:
       LaunchDarkly: Customer shall have the right terminate the Agreement upon five (5) days’ written notice to
         LaunchDarkly, and LaunchDarkly shall promptly provide to Customer a refund of any unused, pre-paid fees
         pro-rated from the date of termination.
+      New Relic: calendar month, Customer may request to terminate the relevant Service with no penalty. Such termination
+        will be effective as of the end of the then-current
       ZoomInfo: if availability again falls below guaranteed levels within 3 months of such notice, Licensee may
         terminate this Agreement upon notice to ZoomInfo
-      Zuora: if Zuora fails to meet the relevant response time commitments three (3) times during a calendar quarter,
-        for Customer to terminate the Order Form for the applicable Service
     caveat: 'MODEL-READ. 36 sampled vendors, and 33 more whose record carries an SLA or a breach-notification deadline,
       were read a second time, blind, under the same protocol; on this term the two readings agreed on 35 of 35
       compared calls (11 in the sample, 24 among the others, who were chosen because the first reading found the
@@ -26261,12 +26295,12 @@ positions:
       (''plan-gated'').'
     strata:
       all:
-        n: 42
+        n: 47
         counts:
-          plan-gated: 17
-          all-paid: 25
-        not_applicable: 66
-        unclear_excluded: 5
+          plan-gated: 19
+          all-paid: 28
+        not_applicable: 62
+        unclear_excluded: 4
         vendors:
           plan-gated:
           - Adobe
@@ -26281,8 +26315,10 @@ positions:
           - LaunchDarkly
           - monday.com
           - MongoDB
+          - New Relic
           - Pinecone
           - Smartsheet
+          - Sourcegraph
           - Vercel
           - Weights & Biases
           - Zuora
@@ -26290,9 +26326,12 @@ positions:
           - Amazon Web Services
           - AssemblyAI
           - Baseten
+          - Brevo
+          - Cohere
           - Confluent
           - Coupa
           - Datadog
+          - DeepL
           - Dynatrace
           - Google Cloud Platform
           - Grafana Labs
@@ -26313,11 +26352,11 @@ positions:
           - ZoomInfo
           - Zscaler
       segment-enterprise:
-        n: 28
+        n: 31
         counts:
-          plan-gated: 12
-          all-paid: 16
-        not_applicable: 18
+          plan-gated: 13
+          all-paid: 18
+        not_applicable: 15
         unclear_excluded: 3
         vendors:
           plan-gated:
@@ -26329,14 +26368,17 @@ positions:
           - GitLab
           - Glean
           - LaunchDarkly
+          - New Relic
           - Smartsheet
           - Vercel
           - Weights & Biases
           - Zuora
           all-paid:
           - Baseten
+          - Cohere
           - Coupa
           - Datadog
+          - DeepL
           - Dynatrace
           - Grafana Labs
           - Harvey
@@ -26351,16 +26393,17 @@ positions:
           - ZoomInfo
           - Zscaler
       segment-self-serve:
-        n: 13
+        n: 15
         counts:
-          all-paid: 8
-          plan-gated: 5
-        not_applicable: 25
-        unclear_excluded: 2
+          all-paid: 9
+          plan-gated: 6
+        not_applicable: 24
+        unclear_excluded: 1
         vendors:
           all-paid:
           - Amazon Web Services
           - AssemblyAI
+          - Brevo
           - Confluent
           - Google Cloud Platform
           - HubSpot
@@ -26373,6 +26416,7 @@ positions:
           - monday.com
           - MongoDB
           - Pinecone
+          - Sourcegraph
       segment-prosumer:
         n: 1
         counts:
@@ -26382,16 +26426,18 @@ positions:
           all-paid:
           - OVHcloud
       ai-provider:
-        n: 9
+        n: 12
         counts:
-          plan-gated: 3
-          all-paid: 6
-        not_applicable: 31
-        unclear_excluded: 4
+          plan-gated: 4
+          all-paid: 8
+        not_applicable: 30
+        unclear_excluded: 2
         vendors:
           all-paid:
           - AssemblyAI
           - Baseten
+          - Cohere
+          - DeepL
           - Harvey
           - Intric
           - Sana
@@ -26399,6 +26445,7 @@ positions:
           plan-gated:
           - Berget AI
           - Glean
+          - Sourcegraph
           - Weights & Biases
     caveat: 'MODEL-READ. 36 sampled vendors, and 33 more whose record carries an SLA or a breach-notification deadline,
       were read a second time, blind, under the same protocol; on this term the two readings agreed on 33 of 34
@@ -26423,6 +26470,333 @@ positions:
       compared_in_sample: 11
       compared_in_supplement: 23
       supplement_vendors: 33
+  vendor-sla-obligation:
+    corpus: vendor-terms-v1
+    kind: categorical
+    short_description: 'SLA obligation: firm commitment or efforts undertaking'
+    hypothesis: 'Of vendor public terms that carry a quantified SLA (vendors without one are excluded as not applicable):
+      whether the uptime number is a firm commitment (''firm'': the level will be met) or an efforts undertaking
+      (''efforts'': commercially reasonable efforts, reasonable endeavours, a target or an objective).'
+    strata:
+      all:
+        n: 45
+        counts:
+          firm: 23
+          efforts: 22
+        not_applicable: 62
+        unclear_excluded: 6
+        vendors:
+          firm:
+          - Adobe
+          - Airtable
+          - Atlassian
+          - Coupa
+          - Datadog
+          - Dynatrace
+          - GitLab
+          - Glean
+          - Intric
+          - LaunchDarkly
+          - Microsoft
+          - monday.com
+          - Sinch Email (Mailjet/Mailgun)
+          - Smartsheet
+          - Sourcegraph
+          - Splunk
+          - Twilio
+          - Weights & Biases
+          - Workday
+          - WP Engine
+          - ZoomInfo
+          - Zscaler
+          - Zuora
+          efforts:
+          - Amazon Web Services
+          - Asana
+          - AssemblyAI
+          - Baseten
+          - Berget AI
+          - Brevo
+          - Cohere
+          - Confluent
+          - DeepL
+          - Elastic
+          - Google Cloud Platform
+          - Grafana Labs
+          - Harvey
+          - HubSpot
+          - MongoDB
+          - New Relic
+          - Oracle
+          - PagerDuty
+          - Pinecone
+          - Sana
+          - Vercel
+          - Writer
+      segment-enterprise:
+        n: 31
+        counts:
+          firm: 18
+          efforts: 13
+        not_applicable: 15
+        unclear_excluded: 3
+        vendors:
+          firm:
+          - Adobe
+          - Airtable
+          - Atlassian
+          - Coupa
+          - Datadog
+          - Dynatrace
+          - GitLab
+          - Glean
+          - Intric
+          - LaunchDarkly
+          - Microsoft
+          - Smartsheet
+          - Splunk
+          - Weights & Biases
+          - Workday
+          - ZoomInfo
+          - Zscaler
+          - Zuora
+          efforts:
+          - Asana
+          - Baseten
+          - Cohere
+          - DeepL
+          - Elastic
+          - Grafana Labs
+          - Harvey
+          - New Relic
+          - Oracle
+          - PagerDuty
+          - Sana
+          - Vercel
+          - Writer
+      segment-self-serve:
+        n: 14
+        counts:
+          efforts: 9
+          firm: 5
+        not_applicable: 24
+        unclear_excluded: 2
+        vendors:
+          efforts:
+          - Amazon Web Services
+          - AssemblyAI
+          - Berget AI
+          - Brevo
+          - Confluent
+          - Google Cloud Platform
+          - HubSpot
+          - MongoDB
+          - Pinecone
+          firm:
+          - monday.com
+          - Sinch Email (Mailjet/Mailgun)
+          - Sourcegraph
+          - Twilio
+          - WP Engine
+      segment-prosumer:
+        n: 0
+        counts: {}
+        not_applicable: 23
+        unclear_excluded: 1
+      ai-provider:
+        n: 12
+        counts:
+          firm: 4
+          efforts: 8
+        not_applicable: 30
+        unclear_excluded: 2
+        vendors:
+          efforts:
+          - AssemblyAI
+          - Baseten
+          - Berget AI
+          - Cohere
+          - DeepL
+          - Harvey
+          - Sana
+          - Writer
+          firm:
+          - Glean
+          - Intric
+          - Sourcegraph
+          - Weights & Biases
+    caveat: MODEL-READ on 2026-12-19 by two readers of different models working apart, from the SLA text of 49 vendors
+      as it stood that day; on the framing they agreed on 44 of 45 calls, and a third reader settled the rest. Agreement
+      between model readers is not accuracy and this term has no accuracy check. 'Efforts' and 'firm' describe the
+      wording; what either is worth depends on the governing law. 'None' means the SLA names no remedy, not that
+      the customer has none.
+  vendor-sla-remedy:
+    corpus: vendor-terms-v1
+    kind: categorical
+    short_description: 'SLA remedy: credit, termination right, both or none stated'
+    hypothesis: 'Of vendor public terms that carry a quantified SLA (vendors without one are excluded as not applicable):
+      what the document gives the customer when the level is missed: a service credit or refund (''credit''), a
+      right to terminate for repeated or sustained failure (''termination''), both, or nothing stated (''none'':
+      the customer is left with the general remedies of the agreement).'
+    strata:
+      all:
+        n: 44
+        counts:
+          credit: 35
+          credit-and-termination: 4
+          none: 4
+          termination: 1
+        not_applicable: 62
+        unclear_excluded: 7
+        vendors:
+          credit-and-termination:
+          - Adobe
+          - Datadog
+          - LaunchDarkly
+          - ZoomInfo
+          credit:
+          - Airtable
+          - Amazon Web Services
+          - AssemblyAI
+          - Atlassian
+          - Baseten
+          - Berget AI
+          - Cohere
+          - Confluent
+          - Coupa
+          - Dynatrace
+          - Elastic
+          - GitLab
+          - Glean
+          - Google Cloud Platform
+          - Grafana Labs
+          - Harvey
+          - HubSpot
+          - Intric
+          - Microsoft
+          - monday.com
+          - MongoDB
+          - Oracle
+          - PagerDuty
+          - Pinecone
+          - Sana
+          - Sinch Email (Mailjet/Mailgun)
+          - Smartsheet
+          - Splunk
+          - Twilio
+          - Vercel
+          - Weights & Biases
+          - WP Engine
+          - Writer
+          - Zscaler
+          - Zuora
+          none:
+          - Asana
+          - Brevo
+          - DeepL
+          - Sourcegraph
+          termination:
+          - New Relic
+      segment-enterprise:
+        n: 30
+        counts:
+          credit: 23
+          credit-and-termination: 4
+          none: 2
+          termination: 1
+        not_applicable: 15
+        unclear_excluded: 4
+        vendors:
+          credit-and-termination:
+          - Adobe
+          - Datadog
+          - LaunchDarkly
+          - ZoomInfo
+          credit:
+          - Airtable
+          - Atlassian
+          - Baseten
+          - Cohere
+          - Coupa
+          - Dynatrace
+          - Elastic
+          - GitLab
+          - Glean
+          - Grafana Labs
+          - Harvey
+          - Intric
+          - Microsoft
+          - Oracle
+          - PagerDuty
+          - Sana
+          - Smartsheet
+          - Splunk
+          - Vercel
+          - Weights & Biases
+          - Writer
+          - Zscaler
+          - Zuora
+          none:
+          - Asana
+          - DeepL
+          termination:
+          - New Relic
+      segment-self-serve:
+        n: 14
+        counts:
+          credit: 12
+          none: 2
+        not_applicable: 24
+        unclear_excluded: 2
+        vendors:
+          credit:
+          - Amazon Web Services
+          - AssemblyAI
+          - Berget AI
+          - Confluent
+          - Google Cloud Platform
+          - HubSpot
+          - monday.com
+          - MongoDB
+          - Pinecone
+          - Sinch Email (Mailjet/Mailgun)
+          - Twilio
+          - WP Engine
+          none:
+          - Brevo
+          - Sourcegraph
+      segment-prosumer:
+        n: 0
+        counts: {}
+        not_applicable: 23
+        unclear_excluded: 1
+      ai-provider:
+        n: 12
+        counts:
+          none: 2
+          credit: 10
+        not_applicable: 30
+        unclear_excluded: 2
+        vendors:
+          credit:
+          - AssemblyAI
+          - Baseten
+          - Berget AI
+          - Cohere
+          - Glean
+          - Harvey
+          - Intric
+          - Sana
+          - Weights & Biases
+          - Writer
+          none:
+          - DeepL
+          - Sourcegraph
+    caveat: MODEL-READ on 2026-12-19 by two readers of different models working apart, from the SLA text of 49 vendors
+      as it stood that day; on whether a credit or refund is given they agreed on 43 of 45 calls, and a third reader
+      settled the rest. Agreement between model readers is not accuracy and this term has no accuracy check. 'Efforts'
+      and 'firm' describe the wording; what either is worth depends on the governing law. 'None' means the SLA names
+      no remedy, not that the customer has none.
   vendor-cap-basis:
     corpus: vendor-terms-v1
     kind: categorical

@@ -357,6 +357,8 @@ market-position-lookup/               # the repository, named for the skill
 │   ├── edgar-nda-manifest.yaml       # 325 tender-offer exhibits (d)/(e): title, family, duplicates
 │   ├── edgar-nda-readings.yaml       # the model reader's labels, quotes and deal terms for 145 confidentiality agreements read (143 are deal NDAs and indexed)
 │   ├── nda-calibration-readings.yaml # the same reader on 50 ContractNLI documents, beside the annotators' labels
+│   ├── vendor-sla-rescore.yaml       # every vendor read again for the amended SLA rule: number, firm or efforts, remedy; two readers and a third on differences
+│   ├── vendor-sla-recheck.yaml       # 23 vendors scored without an SLA, re-checked for a separate SLA document: what was looked at, found, and read
 │   ├── vendor-gcloud-readings.yaml   # ten corpus vendors' G-Cloud 15 supplier terms beside their records: named cases (PDF pins: vendor-gcloud-manifest.yaml)
 │   ├── nda-kleister-audit.json       # the NDA reader's governing law, year and term against Kleister-NDA's labels (readings: nda-kleister-readings.yaml)
 │   ├── nda-reader-audit.json         # per-hypothesis agreement with ContractNLI: which hypotheses passed
@@ -402,6 +404,7 @@ market-position-lookup/               # the repository, named for the skill
 │   ├── adjudication-rubric.md        # the rubric the two adjudicators followed on reader-vs-expert disagreements
 │   ├── vendor-harvest-protocol.md    # per-vendor harvest + extraction rubric
 │   ├── vendor-second-reading-rubric.md  # the blind second reading of sampled vendors
+│   ├── vendor-sla-obligation-rubric.md  # the amended SLA rule: an undertaken number, firm or efforts, credit, termination right
 │   ├── vendor-sla-supplement-rubric.md  # SLA details and the breach deadline
 │   ├── vendor-dpa-terms-rubric.md    # the vendors' DPAs: subprocessors, deletion at exit, audit right, audit reports
 │   ├── vendor-termination-rubric.md  # termination for cause, cure period, refund, the vendor's no-cause right
@@ -434,6 +437,8 @@ market-position-lookup/               # the repository, named for the skill
     ├── edgar_client.py               # throttled, cached SEC EDGAR client (declared contact required)
     ├── harvest_edgar.py              # lists, downloads, titles and de-duplicates an EDGAR exhibit population (network)
     ├── merger_reader.py              # pattern reader: MAE definition, interim covenants, tail period, specific performance, knowledge
+    ├── vendor_sla_rescore.py         # prepare | collect | apply | show: the corpus-wide SLA re-score (obligation and remedy)
+    ├── vendor_sla_recheck.py         # prepare | collect | apply | show: SLA documents found by the re-check, two readers, records change on agreement
     ├── vendor_gcloud.py              # fetch | prepare | collect | show: corpus vendors' G-Cloud 15 supplier terms (prepare needs pdftotext)
     ├── check_nda_reader_kleister.py  # prepare | collect | score: sixty Kleister-NDA documents read blind under the NDA rubric
     ├── build_index_nda_edgar.py      # prepare (lay out a reading run) | collect (check quotes) | build (score vs ContractNLI, write positions)

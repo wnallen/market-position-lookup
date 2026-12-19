@@ -1,0 +1,213 @@
+recheck:
+  date: '2026-12-19'
+  question: What do the DPAs say that the corpus knows a vendor offers and never read?
+  scope: The 18 records with dpa_available present or unclear and no dpa_terms block, as the corpus stood on 2026-12-19.
+  method: Each vendor's DPA was looked for again at the address its terms give and on its legal index. A DPA obtained
+    was read by two readers of different models working apart, under references/vendor-dpa-terms-rubric.md and the
+    protocol's breach-notification rows (scripts/vendor_dpa_recheck.py, whose docstring holds the rules). A call
+    is written only where the two agree.
+  limit: 'A DPA not obtained is not a DPA that does not exist: the record stays unclear. Two model readings that
+    agree are not an accuracy figure.'
+vendors:
+- vendor: Automattic (WordPress.com)
+  segment: prosumer
+  was:
+    subprocessor_notice: unclear
+    subprocessor_objection: unclear
+    data_deletion_at_exit: unclear
+    customer_audit_right: unclear
+    audit_reports: unclear
+    dpa_available: present
+    breach_notification: unclear
+  outcome: pending
+- vendor: Zoom
+  segment: prosumer
+  was:
+    subprocessor_notice: unclear
+    subprocessor_objection: unclear
+    data_deletion_at_exit: unclear
+    customer_audit_right: unclear
+    audit_reports: unclear
+    dpa_available: present
+    breach_notification: present
+  outcome: pending
+- vendor: Brevo
+  segment: self-serve
+  was:
+    subprocessor_notice: unclear
+    subprocessor_objection: unclear
+    data_deletion_at_exit: unclear
+    customer_audit_right: unclear
+    audit_reports: unclear
+    dpa_available: present
+    breach_notification: present
+  outcome: pending
+- vendor: Tresorit
+  segment: prosumer
+  was:
+    subprocessor_notice: unclear
+    subprocessor_objection: unclear
+    data_deletion_at_exit: unclear
+    customer_audit_right: unclear
+    audit_reports: unclear
+    dpa_available: present
+    breach_notification: unclear
+  outcome: pending
+- vendor: Cognition (Windsurf)
+  segment: self-serve
+  was:
+    subprocessor_notice: unclear
+    subprocessor_objection: unclear
+    data_deletion_at_exit: unclear
+    customer_audit_right: unclear
+    audit_reports: unclear
+    dpa_available: present
+    breach_notification: unclear
+  outcome: pending
+- vendor: Intric
+  segment: enterprise
+  was:
+    subprocessor_notice: unclear
+    subprocessor_objection: unclear
+    data_deletion_at_exit: unclear
+    customer_audit_right: unclear
+    audit_reports: unclear
+    dpa_available: present
+    breach_notification: unclear
+  outcome: pending
+- vendor: Meta (Llama API)
+  segment: self-serve
+  was:
+    subprocessor_notice: unclear
+    subprocessor_objection: unclear
+    data_deletion_at_exit: unclear
+    customer_audit_right: unclear
+    audit_reports: unclear
+    dpa_available: present
+    breach_notification: unclear
+  outcome: pending
+- vendor: Scribe
+  segment: self-serve
+  was:
+    subprocessor_notice: unclear
+    subprocessor_objection: unclear
+    data_deletion_at_exit: unclear
+    customer_audit_right: unclear
+    audit_reports: unclear
+    dpa_available: unclear
+    breach_notification: unclear
+  outcome: pending
+- vendor: xAI
+  segment: self-serve
+  was:
+    subprocessor_notice: unclear
+    subprocessor_objection: unclear
+    data_deletion_at_exit: unclear
+    customer_audit_right: unclear
+    audit_reports: unclear
+    dpa_available: present
+    breach_notification: present
+    breach_notification_hours: 48
+  outcome: pending
+- vendor: Salesforce
+  segment: enterprise
+  was:
+    subprocessor_notice: unclear
+    subprocessor_objection: unclear
+    data_deletion_at_exit: unclear
+    customer_audit_right: unclear
+    audit_reports: unclear
+    dpa_available: present
+    breach_notification: unclear
+  outcome: pending
+- vendor: Workday
+  segment: enterprise
+  was:
+    subprocessor_notice: unclear
+    subprocessor_objection: unclear
+    data_deletion_at_exit: unclear
+    customer_audit_right: unclear
+    audit_reports: unclear
+    dpa_available: present
+    breach_notification: present
+    breach_notification_hours: 48
+  outcome: pending
+- vendor: Adobe
+  segment: enterprise
+  was:
+    subprocessor_notice: unclear
+    subprocessor_objection: unclear
+    data_deletion_at_exit: unclear
+    customer_audit_right: unclear
+    audit_reports: unclear
+    dpa_available: present
+    breach_notification: present
+  outcome: pending
+- vendor: AI21 Labs
+  segment: self-serve
+  was:
+    subprocessor_notice: unclear
+    subprocessor_objection: unclear
+    data_deletion_at_exit: unclear
+    customer_audit_right: unclear
+    audit_reports: unclear
+    dpa_available: present
+    breach_notification: unclear
+  outcome: pending
+- vendor: Braze
+  segment: enterprise
+  was:
+    subprocessor_notice: unclear
+    subprocessor_objection: unclear
+    data_deletion_at_exit: unclear
+    customer_audit_right: unclear
+    audit_reports: unclear
+    dpa_available: present
+    breach_notification: unclear
+  outcome: pending
+- vendor: Cerebras
+  segment: prosumer
+  was:
+    subprocessor_notice: unclear
+    subprocessor_objection: unclear
+    data_deletion_at_exit: unclear
+    customer_audit_right: unclear
+    audit_reports: unclear
+    dpa_available: present
+    breach_notification: unclear
+  outcome: pending
+- vendor: CrowdStrike
+  segment: enterprise
+  was:
+    subprocessor_notice: unclear
+    subprocessor_objection: unclear
+    data_deletion_at_exit: unclear
+    customer_audit_right: unclear
+    audit_reports: unclear
+    dpa_available: present
+    breach_notification: present
+    breach_notification_hours: 72
+  outcome: pending
+- vendor: DeepL
+  segment: enterprise
+  was:
+    subprocessor_notice: unclear
+    subprocessor_objection: unclear
+    data_deletion_at_exit: unclear
+    customer_audit_right: unclear
+    audit_reports: unclear
+    dpa_available: present
+    breach_notification: unclear
+  outcome: pending
+- vendor: Zuora
+  segment: enterprise
+  was:
+    subprocessor_notice: unclear
+    subprocessor_objection: unclear
+    data_deletion_at_exit: unclear
+    customer_audit_right: unclear
+    audit_reports: unclear
+    dpa_available: present
+    breach_notification: present
+    breach_notification_hours: 48
+  outcome: pending

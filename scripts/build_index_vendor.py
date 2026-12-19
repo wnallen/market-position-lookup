@@ -877,7 +877,16 @@ def build(corpus_path, out_path):
             p["caveat"], check = second_reading_note(audit, field if field in audit["fields"] else None)
             if check:
                 p["reader_check"] = check
-        # The rule of 2026-12-19 (any undertaken uptime number is an SLA) and the reading made for it
+        # DPAs read at the re-check of 2026-12-19 (scripts/vendor_dpa_recheck.py) are outside the seeded draw
+        rechecked = sum(1 for r in records if (r.get("dpa_terms") or {}).get("recheck"))
+        if rechecked:
+            dpa_fields = {k for k, (_, cond) in V2_PRESENCE_FIELDS.items() if cond == "dpa"} | set(DPA_NUMERIC)
+            for pid, p in positions.items():
+                if field_of.get(pid, pid[len("vendor-"):].replace("-", "_")) in dpa_fields:
+                    p["caveat"] += (
+                        f" {rechecked} more DPAs were read on 2026-12-19 at a re-check, each by two readers of "
+                        "different models working apart, a call written only where they agreed; those records "
+                        "are outside the second-reading draw above and have no accuracy check.")
         rescore_path = os.path.join(os.path.dirname(os.path.abspath(corpus_path)), "vendor-sla-rescore.yaml")
         if os.path.exists(rescore_path):
             with open(rescore_path) as f:

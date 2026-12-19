@@ -7,6 +7,40 @@ that were not published; the candidates table in `README.md` carries their concl
 
 - **Unreleased**
 
+  - **2026-12-19** — DPA re-check: 9 more vendors' DPAs read; no position added and no gate
+    changed. 18 records offered a DPA (or might) and carried no reading of it, so their five
+    DPA terms were `unclear`, and 11 were `unclear` on breach notification for the same
+    reason. Each DPA was looked for again; every vendor, what was looked at and the outcome
+    are in `data/vendor-dpa-recheck.yaml`. Rules were committed before any document was
+    fetched (`scripts/vendor_dpa_recheck.py init | prepare | collect | apply | show`): two
+    readers of different models working apart, under the unchanged
+    `references/vendor-dpa-terms-rubric.md` and the protocol's two breach-notification rows; a
+    call is written only where both agree; breach notification moves only from `unclear`.
+    **Obtained and read (10):** Salesforce, Workday, Braze, CrowdStrike, Adobe, Zuora,
+    Cerebras, Cognition, Brevo (Appendix 3 of its terms page) and Scribe. No quote failed its
+    check. The readers agreed on 59 of 60 status calls; they differed on Cognition's audit
+    reports (recorded `unclear`) and on Cerebras's notice period (a number that appears only
+    as a setting of the standard contractual clauses: not recorded). **Scribe is read and not
+    applied:** the DPA found belongs to its Master Services Agreement, and the record is its
+    self-serve terms, which do not name it (a rule added while the documents were being read,
+    before any reading was collected). **Not obtained (8):** Automattic (not published), Zoom
+    and Tresorit (the document sits behind further hosts or a script), Meta and xAI (the page
+    refused the request), DeepL (a trust centre with access on request), Intric and AI21 (no
+    DPA linked). **Figures (all vendors):** subprocessor notice 72 of 73 to 81 of 82;
+    objection 73 of 74 to 82 of 83; deletion at exit 72 of 72 to 81 of 81; customer audit
+    right 59 of 72 to 67 of 81 (82.7%); audit reports 57 of 71 to 63 of 79 (79.7%); breach
+    notification 81 of 99 to 85 of 103 (82.5%; Salesforce, Braze, Cognition and Cerebras from
+    `unclear` to `present`). Periods: subprocessor notice 55 to 61 parsed (median 30 days);
+    deletion 24 to 28 (median 30 to 45 days, still under the gate of 30); breach deadline 35
+    to 36 (Cerebras, 72 hours; 72 hours is now the most frequent value, 17 against 16 for 48).
+    Enterprise DPA terms rest on 40 to 43 vendors, up from 34 to 37. The 9 new blocks are
+    marked `recheck` and stay out of the seeded DPA draw of 2026-12-05, so the reader audit is
+    unchanged; each DPA position's caveat now says that 9 records lie outside it. Every moved
+    call is listed on its record under `refreshed`. Limits: two model readings that agree
+    are not an accuracy figure; the texts are not in the repository (address, source, length
+    and SHA-256 are); `data/vendor-text-manifest.yaml` is not updated for these documents,
+    as with the SLA re-check; Cerebras's and Scribe's addresses were guessed, not linked.
+
   - **2026-12-19** — two caveats of the indemnity and acceptance reading addressed; no
     figure moved. (1) Targeted re-read: the 30 random second readings could say little about
     the rare terms, so every exhibit in which the first reader found an own limit, the general

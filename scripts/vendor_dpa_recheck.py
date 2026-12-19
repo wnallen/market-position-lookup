@@ -50,6 +50,15 @@ of these documents was fetched or given to a reader:
   * NOT A SCORE. Two readings that agree are not an accuracy figure and none is claimed; the
     reader audit (data/vendor-reader-audit.json) is unchanged by this.
 
+Added on 2026-12-19 while the documents were being read, before any reading was collected:
+
+  * A DPA THAT IS NOT THE RECORD'S. Where the document obtained is the DPA of a different
+    agreement from the terms the record was read from, and those terms do not name it, the
+    readings are kept in the file and nothing is written to the record (`read-not-applied`,
+    with the reason under `withheld`). Scribe: the DPA found belongs to its Master Services
+    Agreement; the record is its self-serve terms, which send processing to a separate
+    Customer Agreement.
+
     python3 scripts/vendor_dpa_recheck.py prepare --store DIR --run DIR
     python3 scripts/vendor_dpa_recheck.py collect --run DIR --reader a|b --model NAME
     python3 scripts/vendor_dpa_recheck.py apply
@@ -300,7 +309,9 @@ def apply():
     for e in rc["vendors"]:
         rec = recs[e["vendor"]]
         f = rec["fields"]
-        if e.get("dpa_read") and e.get("readings") and e["outcome"] != "read":
+        if e.get("withheld"):
+            e["outcome"] = "read-not-applied"
+        elif e.get("dpa_read") and e.get("readings") and e["outcome"] != "read":
             new, diffs = settle(e, f)
             if new is None:
                 sys.exit(f"{e['vendor']}: {diffs}")

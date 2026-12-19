@@ -3212,15 +3212,27 @@ vendors:
     beta_carveout:
       status: absent
     subprocessor_notice:
-      status: unclear
+      status: present
+      quote: We will provide notification to You by email or through your account on the Software of any new Sub-Processors
+        before authorizing such new Sub-processor(s) to Process Customer Data.
+      quote_source: dpa
     subprocessor_objection:
-      status: unclear
+      status: present
+      quote: You will have the possibility, in the event of an objection that is justified by a violation of EU Data Protection
+        Law, to terminate the Terms during thirty (30) days following the email or notification.
+      quote_source: dpa
     data_deletion_at_exit:
-      status: unclear
+      status: present
+      quote: Upon termination of the Terms, We will, upon your request, destroy all Customer Data within three (3) months
+        of termination.
+      quote_source: dpa
     customer_audit_right:
-      status: unclear
+      status: absent
     audit_reports:
-      status: unclear
+      status: present
+      quote: We will make available to You documentation regarding our compliance with the obligations set forth in this DPA
+        in the form of a copy of our most recent third-party audits or certifications
+      quote_source: dpa
     customer_termination_for_cause:
       status: present
       quote: party is entitled to terminate the Terms of Service for cause upon thirty (30) days’ notice to the other party
@@ -3242,6 +3254,7 @@ vendors:
       status: absent
     sla_obligation: efforts
     sla_remedy: none
+    data_deletion_days: 90
   governing_law: France (general terms; Delaware for US/CA/MX, Germany for DE/CH/AT, India for India)
   ota:
     repo: OpenTermsArchive/contrib-versions
@@ -3335,6 +3348,36 @@ vendors:
     now: absent
     'on': '2026-12-04'
     basis: re-harvest of the live document
+  - field: subprocessor_notice
+    was: unclear
+    now: present
+    'on': '2026-12-19'
+    basis: DPA re-check (scripts/vendor_dpa_recheck.py, data/vendor-dpa-recheck.yaml)
+  - field: subprocessor_objection
+    was: unclear
+    now: present
+    'on': '2026-12-19'
+    basis: DPA re-check (scripts/vendor_dpa_recheck.py, data/vendor-dpa-recheck.yaml)
+  - field: data_deletion_at_exit
+    was: unclear
+    now: present
+    'on': '2026-12-19'
+    basis: DPA re-check (scripts/vendor_dpa_recheck.py, data/vendor-dpa-recheck.yaml)
+  - field: customer_audit_right
+    was: unclear
+    now: absent
+    'on': '2026-12-19'
+    basis: DPA re-check (scripts/vendor_dpa_recheck.py, data/vendor-dpa-recheck.yaml)
+  - field: audit_reports
+    was: unclear
+    now: present
+    'on': '2026-12-19'
+    basis: DPA re-check (scripts/vendor_dpa_recheck.py, data/vendor-dpa-recheck.yaml)
+  - field: data_deletion_days
+    was: null
+    now: 90
+    'on': '2026-12-19'
+    basis: DPA re-check (scripts/vendor_dpa_recheck.py, data/vendor-dpa-recheck.yaml)
   v2_assessed: *id002
   document_date: 'Version: October 1st, 2025'
   v2_basis: the vendor page as fetched on 2026-12-04
@@ -3371,7 +3414,8 @@ vendors:
     anywhere in the text. Section numbering skips 7.2 on the page as published. No instruction-like text addressed to a reader
     or model was found. SLA re-score 2026-12-19: sla_commitment moved from absent to present under the rule that an uptime
     number counts however the undertaking is framed (99.8%, efforts, remedy none); earlier remarks in these notes that score
-    it absent describe the rule before that date.'
+    it absent describe the rule before that date. DPA re-check 2026-12-19: the DPA (Appendix 3: Data Processing Agreement
+    (DPA), of the Brevo Terms of Use) was read by two readers; calls written where they agreed.'
   truncated: false
   termination_terms:
     read: '2026-12-06'
@@ -3381,6 +3425,23 @@ vendors:
     source: vendor page as it stood on 2026-12-05 (http, html)
     sha256: 23325f1aae5ce0cae2010d57a73c3f0e360ec2e0ec31a6524dd16492f7f51b19
   sla_document: Terms of Service (incl. DPA and SLA appendices)
+  dpa_terms:
+    read: '2026-12-19'
+    reader: claude-opus (Agent model "opus")
+    second_reader: claude-sonnet (Agent model "sonnet")
+    document: 'Appendix 3: Data Processing Agreement (DPA), of the Brevo Terms of Use'
+    url: https://www.brevo.com/legal/termsofuse/
+    source: vendor page as it stood on 2026-12-19 (http, html); Appendix 3 of the terms page, cut at its heading and the heading
+      of Appendix 4
+    sha256: 1d1104b3c5c56138c099c8ba3beb3124c75004ddfba9b14dd972d69c304b92c1
+    recheck: '2026-12-19'
+  supplements:
+  - name: dpa
+    document: 'Appendix 3: Data Processing Agreement (DPA), of the Brevo Terms of Use'
+    url: https://www.brevo.com/legal/termsofuse/
+    source: vendor page as it stood on 2026-12-19 (http, html); Appendix 3 of the terms page, cut at its heading and the heading
+      of Appendix 4
+    read: '2026-12-19'
 - vendor: SurveyMonkey
   document: Terms of Use (self-serve; enterprise GSA is separate)
   url: https://www.surveymonkey.com/mp/legal/terms-of-use/
@@ -6403,7 +6464,10 @@ vendors:
     sla_credits_sole_remedy:
       status: not-applicable
     breach_notification:
-      status: unclear
+      status: present
+      quote: without undue delay following any confirmed breach of security leading to the accidental or unlawful destruction,
+        loss, alteration, unauthorized disclosure of,
+      quote_source: dpa
     suspension_right:
       status: present
       quote: We may suspend or terminate your access to your subscription at any time without notice to you if we believe
@@ -6417,13 +6481,24 @@ vendors:
       quote: with no representations or warranties from Cognition, and Section 9 (Indemnification) does not apply to any Beta
         Products
     subprocessor_notice:
-      status: unclear
+      status: present
+      quote: update Appendix C from time to time by posting an updated DPA on its website and notifying Customer's designated
+        contact via email at least fifteen (15) days
+      quote_source: dpa
     subprocessor_objection:
-      status: unclear
+      status: present
+      quote: If Customer objects to a newly added Subprocessor on reasonable grounds relating to the
+      quote_source: dpa
     data_deletion_at_exit:
-      status: unclear
+      status: present
+      quote: Upon termination of this DPA, Licensor will direct each Subprocessor to delete Customer Data within thirty (30)
+        days of the termination
+      quote_source: dpa
     customer_audit_right:
-      status: unclear
+      status: present
+      quote: Licensor will cooperate with assessments or audits performed by or on behalf of Customer to confirm that Licensor
+        is processing Customer Data in a manner
+      quote_source: dpa
     audit_reports:
       status: unclear
     customer_termination_for_cause:
@@ -6434,6 +6509,8 @@ vendors:
       status: not-applicable
     vendor_termination_for_convenience:
       status: unclear
+    subprocessor_notice_days: 15
+    data_deletion_days: 30
   notes: 'Document is the Cognition (formerly Codeium/Windsurf, Exafunction) Platform Terms. Segment borderline self-serve
     vs prosumer: covers ''individuals or entities'', minimum age 13 and a California notice for individual users, but drafting
     is business-oriented. Vendor IP indemnity (9.1) applies to paid Service Tiers only and excludes claims arising from Customer
@@ -6442,7 +6519,8 @@ vendors:
     use is ''Subject to your prior consent''. breach_notification unclear: the terms only say Cognition ''retains the right
     to provide notice of security breaches as necessary to comply with applicable privacy laws'' (not a commitment to the
     customer), and the incorporated DPA at cognition.ai/dpa was not provided. Cap is mutual. No renewal notice period stated
-    beyond cancelling before the renewal date. 30 days'' notice for material term changes.'
+    beyond cancelling before the renewal date. 30 days'' notice for material term changes. DPA re-check 2026-12-19: the DPA
+    (Data Processing Agreement) was read by two readers; calls written where they agreed.'
   ota:
     repo: OpenTermsArchive/genai-versions
     service: Codeium
@@ -6452,6 +6530,59 @@ vendors:
     pinned: '2026-11-29'
     quotes_verified: 13/13
     status: verified
+  dpa_terms:
+    read: '2026-12-19'
+    reader: claude-opus (Agent model "opus")
+    second_reader: claude-sonnet (Agent model "sonnet")
+    document: Data Processing Agreement
+    url: https://cognition.ai/dpa
+    source: vendor page as it stood on 2026-12-19 (http, html; cognition.ai/dpa redirects to cognition.com; the page's menus
+      above and below the DPA cut off)
+    sha256: c7962cb039b3b133d9d84b05b64a975da49a491bb223a80e968f149c6505fb50
+    recheck: '2026-12-19'
+  supplements:
+  - name: dpa
+    document: Data Processing Agreement
+    url: https://cognition.ai/dpa
+    source: vendor page as it stood on 2026-12-19 (http, html; cognition.ai/dpa redirects to cognition.com; the page's menus
+      above and below the DPA cut off)
+    read: '2026-12-19'
+  refreshed:
+  - field: subprocessor_notice
+    was: unclear
+    now: present
+    'on': '2026-12-19'
+    basis: DPA re-check (scripts/vendor_dpa_recheck.py, data/vendor-dpa-recheck.yaml)
+  - field: subprocessor_objection
+    was: unclear
+    now: present
+    'on': '2026-12-19'
+    basis: DPA re-check (scripts/vendor_dpa_recheck.py, data/vendor-dpa-recheck.yaml)
+  - field: data_deletion_at_exit
+    was: unclear
+    now: present
+    'on': '2026-12-19'
+    basis: DPA re-check (scripts/vendor_dpa_recheck.py, data/vendor-dpa-recheck.yaml)
+  - field: customer_audit_right
+    was: unclear
+    now: present
+    'on': '2026-12-19'
+    basis: DPA re-check (scripts/vendor_dpa_recheck.py, data/vendor-dpa-recheck.yaml)
+  - field: subprocessor_notice_days
+    was: null
+    now: 15
+    'on': '2026-12-19'
+    basis: DPA re-check (scripts/vendor_dpa_recheck.py, data/vendor-dpa-recheck.yaml)
+  - field: data_deletion_days
+    was: null
+    now: 30
+    'on': '2026-12-19'
+    basis: DPA re-check (scripts/vendor_dpa_recheck.py, data/vendor-dpa-recheck.yaml)
+  - field: breach_notification
+    was: unclear
+    now: present
+    'on': '2026-12-19'
+    basis: DPA re-check (scripts/vendor_dpa_recheck.py, data/vendor-dpa-recheck.yaml)
 - vendor: Copy.ai
   document: Terms of Service
   url: https://www.copy.ai/terms-of-service
@@ -10336,7 +10467,10 @@ vendors:
     sla_credits_sole_remedy:
       status: not-applicable
     breach_notification:
-      status: unclear
+      status: present
+      quote: shall notify Customer without undue delay after becoming aware of the accidental or unlawful destruction, loss,
+        alteration, unauthorized disclosure of, or access to Customer Data
+      quote_source: dpa
     suspension_right:
       status: present
       quote: that in SFDC’s judgment threatens the security, integrity or availability of SFDC’s services, may result in SFDC’s
@@ -10350,15 +10484,31 @@ vendors:
       quote: SERVICES PROVIDED FREE OF CHARGE, AND BETA SERVICES ARE PROVIDED “AS IS,” AND AS AVAILABLE EXCLUSIVE OF ANY WARRANTY
         WHATSOEVER.
     subprocessor_notice:
-      status: unclear
+      status: present
+      quote: The Infrastructure and Sub-processor Documentation contains a mechanism to subscribe to notifications of new
+        Sub-processors for each Service, and if Customer subscribes, SFDC shall notify Customer before authorizing any new
+        Sub-processor to Process Personal Data for that Service.
+      quote_source: dpa
     subprocessor_objection:
-      status: unclear
+      status: present
+      quote: Customer may object to SFDC’s use of a new Sub-processor by notifying SFDC promptly in writing within thirty
+        (30) days of SFDC sending notice under section 5.2.
+      quote_source: dpa
     data_deletion_at_exit:
-      status: unclear
+      status: present
+      quote: SFDC shall return Customer Data to Customer and, to the extent allowed by applicable law, delete Customer Data
+        in accordance with the procedures and timeframes specified in the Security, Privacy and Architecture Documentation.
+      quote_source: dpa
     customer_audit_right:
-      status: unclear
+      status: present
+      quote: 'An On-Site Audit may be conducted by Customer either itself or through a Third-Party Auditor selected by Customer
+        when:'
+      quote_source: dpa
     audit_reports:
-      status: unclear
+      status: present
+      quote: in the form of a copy of SFDC’s then most recent third-party audits or certifications set forth in the Security,
+        Privacy and Architecture Documentation.
+      quote_source: dpa
     customer_termination_for_cause:
       status: present
       quote: A party may terminate this Agreement for cause (i) upon 30 days written notice to the other party of a material
@@ -10391,7 +10541,8 @@ vendors:
     10 days'' notice. renewal_price_increase_cap absent: 11.2 addresses renewal pricing only for promotional/one-time priced
     and reduced-volume renewals (list price / re-pricing), no limit. Beta Services are also subject to separate Beta Services
     terms (not read). Free trial and Free Services liability capped at USD 1,000 where exclusion is unenforceable. Germany-specific
-    liability regime in 12.13. Fees non-cancelable, non-refundable.'
+    liability regime in 12.13. Fees non-cancelable, non-refundable. DPA re-check 2026-12-19: the DPA (Data Processing Addendum)
+    was read by two readers; calls written where they agreed.'
   termination_terms:
     read: '2026-12-06'
     reader: claude-opus (Agent model "opus")
@@ -10399,6 +10550,52 @@ vendors:
     url: https://www.salesforce.com/content/dam/web/en_us/www/documents/legal/salesforce_MSA.pdf
     source: vendor page as it stood on 2026-12-05 (http, pdf)
     sha256: 695d01ecb1270fbda4e31a1860182d3f162315a1cda512f6b186c84b38589274
+  dpa_terms:
+    read: '2026-12-19'
+    reader: claude-opus (Agent model "opus")
+    second_reader: claude-sonnet (Agent model "sonnet")
+    document: Data Processing Addendum
+    url: https://www.salesforce.com/content/dam/web/en_us/www/documents/legal/Agreements/data-processing-addendum.pdf
+    source: vendor page as it stood on 2026-12-19 (http, pdf)
+    sha256: f7b99403462b26362b7895000c85193f2fb0b43df7cae5e119c56afcd62dc8a3
+    recheck: '2026-12-19'
+  supplements:
+  - name: dpa
+    document: Data Processing Addendum
+    url: https://www.salesforce.com/content/dam/web/en_us/www/documents/legal/Agreements/data-processing-addendum.pdf
+    source: vendor page as it stood on 2026-12-19 (http, pdf)
+    read: '2026-12-19'
+  refreshed:
+  - field: subprocessor_notice
+    was: unclear
+    now: present
+    'on': '2026-12-19'
+    basis: DPA re-check (scripts/vendor_dpa_recheck.py, data/vendor-dpa-recheck.yaml)
+  - field: subprocessor_objection
+    was: unclear
+    now: present
+    'on': '2026-12-19'
+    basis: DPA re-check (scripts/vendor_dpa_recheck.py, data/vendor-dpa-recheck.yaml)
+  - field: data_deletion_at_exit
+    was: unclear
+    now: present
+    'on': '2026-12-19'
+    basis: DPA re-check (scripts/vendor_dpa_recheck.py, data/vendor-dpa-recheck.yaml)
+  - field: customer_audit_right
+    was: unclear
+    now: present
+    'on': '2026-12-19'
+    basis: DPA re-check (scripts/vendor_dpa_recheck.py, data/vendor-dpa-recheck.yaml)
+  - field: audit_reports
+    was: unclear
+    now: present
+    'on': '2026-12-19'
+    basis: DPA re-check (scripts/vendor_dpa_recheck.py, data/vendor-dpa-recheck.yaml)
+  - field: breach_notification
+    was: unclear
+    now: present
+    'on': '2026-12-19'
+    basis: DPA re-check (scripts/vendor_dpa_recheck.py, data/vendor-dpa-recheck.yaml)
 - vendor: Stripe
   document: Stripe Services Agreement—General Terms
   url: https://stripe.com/legal/ssa
@@ -10831,15 +11028,25 @@ vendors:
     sla_termination_right:
       status: absent
     subprocessor_notice:
-      status: unclear
+      status: present
+      quote: least thirty (30) days prior to authorizing any new Subprocessor to Process Personal Data, Workday shall
+      quote_source: dpa
     subprocessor_objection:
-      status: unclear
+      status: present
+      quote: Subprocessor Objection Right. Customer may object to Workday’s use of a new Subprocessor
+      quote_source: dpa
     data_deletion_at_exit:
-      status: unclear
+      status: present
+      quote: Upon termination of the Covered Service, Workday shall, and shall cause any Subprocessors to, at the
+      quote_source: dpa
     customer_audit_right:
-      status: unclear
+      status: present
+      quote: compliance or to respond to a regulatory audit, Workday will allow Customer or an independent auditor
+      quote_source: dpa
     audit_reports:
-      status: unclear
+      status: present
+      quote: set forth in the MSA, make its most recent Audit Reports and Certifications available to Customer for the
+      quote_source: dpa
     customer_termination_for_cause:
       status: present
       quote: 'Either party may terminate this Agreement: (a) upon 30 days’ prior written notice to the other party for a material
@@ -10860,6 +11067,7 @@ vendors:
     cure_period_days: 30
     sla_obligation: firm
     sla_remedy: unclear
+    subprocessor_notice_days: 30
   notes: 'Americas variant; no effective date printed, only the page footer ''©2026 Workday v26.8H Americas''. unilateral_amendment
     is borderline: the MSA body can only be amended by signed writing (cl. 10.14), but the incorporated URL documents (Product
     Terms, DPE, SLA, Security Exhibit, Documentation) may be updated by Workday unilaterally, subject to no-material-decrease
@@ -10875,7 +11083,9 @@ vendors:
     (which limits service credits to Production), not a beta-feature carve-out. Liability supercap is 24 months'' fees vs
     12 months general; breach remediation costs (cl. 8.3) sit outside the caps. Breach notification is mutual, 48 hours. SLA
     detail (2026-11-29): 99.9% monthly (99.5% for HiredScore). Remedies are in MSA cl. 10.13 and escalate by Failure within
-    a rolling six months: a meeting for the first, then 10%, 20% and 30% credits; no termination right.'
+    a rolling six months: a meeting for the first, then 10%, 20% and 30% credits; no termination right. DPA re-check 2026-12-19:
+    the DPA (Universal Data Processing Exhibit (Customers in US and Australia)) was read by two readers; calls written where
+    they agreed.'
   supplements:
   - name: sla
     document: Universal Service Level Availability and Support Policy
@@ -10883,6 +11093,11 @@ vendors:
     source: live fetch of the vendor page, 2026-11-29
     document_date: Last Updated September 17, 2026
     read: '2026-11-29'
+  - name: dpa
+    document: Universal Data Processing Exhibit (Customers in US and Australia)
+    url: https://www.workday.com/content/dam/web/en-us/documents/legal/umsa-universal-data-processing-exhibit-us-aus.pdf
+    source: vendor page as it stood on 2026-12-19 (http, pdf)
+    read: '2026-12-19'
   sla_document: Universal Service Level Availability and Support Policy
   termination_terms:
     read: '2026-12-06'
@@ -10891,6 +11106,46 @@ vendors:
     url: https://www.workday.com/content/dam/web/en-us/documents/legal/umsa-americas-v268.pdf
     source: vendor page as it stood on 2026-12-05 (http, pdf)
     sha256: 96f5b25301e52d2a6d85230c98828fdc5c595f8e6e3545ded3a300f651affc0c
+  dpa_terms:
+    read: '2026-12-19'
+    reader: claude-opus (Agent model "opus")
+    second_reader: claude-sonnet (Agent model "sonnet")
+    document: Universal Data Processing Exhibit (Customers in US and Australia)
+    url: https://www.workday.com/content/dam/web/en-us/documents/legal/umsa-universal-data-processing-exhibit-us-aus.pdf
+    source: vendor page as it stood on 2026-12-19 (http, pdf)
+    sha256: e25549fb5e9a607821749f0921f61a0421affce467a9685e1acf26a6e0ed2f8b
+    recheck: '2026-12-19'
+  refreshed:
+  - field: subprocessor_notice
+    was: unclear
+    now: present
+    'on': '2026-12-19'
+    basis: DPA re-check (scripts/vendor_dpa_recheck.py, data/vendor-dpa-recheck.yaml)
+  - field: subprocessor_objection
+    was: unclear
+    now: present
+    'on': '2026-12-19'
+    basis: DPA re-check (scripts/vendor_dpa_recheck.py, data/vendor-dpa-recheck.yaml)
+  - field: data_deletion_at_exit
+    was: unclear
+    now: present
+    'on': '2026-12-19'
+    basis: DPA re-check (scripts/vendor_dpa_recheck.py, data/vendor-dpa-recheck.yaml)
+  - field: customer_audit_right
+    was: unclear
+    now: present
+    'on': '2026-12-19'
+    basis: DPA re-check (scripts/vendor_dpa_recheck.py, data/vendor-dpa-recheck.yaml)
+  - field: audit_reports
+    was: unclear
+    now: present
+    'on': '2026-12-19'
+    basis: DPA re-check (scripts/vendor_dpa_recheck.py, data/vendor-dpa-recheck.yaml)
+  - field: subprocessor_notice_days
+    was: null
+    now: 30
+    'on': '2026-12-19'
+    basis: DPA re-check (scripts/vendor_dpa_recheck.py, data/vendor-dpa-recheck.yaml)
 - vendor: Microsoft
   document: Microsoft Customer Agreement (United States sample, March 2023)
   url: https://www.microsoft.com/licensing/docs/documents/download/MCASample_United%20States_March2023_en-us.docx
@@ -11236,15 +11491,26 @@ vendors:
       quote_source: sla
     sla_plan_scope: plan-gated
     subprocessor_notice:
-      status: unclear
+      status: present
+      quote: Adobe will provide such notification to those email addresses that have subscribed at least
+      quote_source: dpa
     subprocessor_objection:
-      status: unclear
+      status: present
+      quote: “Objection Period”). During the Objection Period, objections (if any) to Adobe’s appointment of
+      quote_source: dpa
     data_deletion_at_exit:
-      status: unclear
+      status: present
+      quote: Deletion. Adobe will, at the choice of the Customer, delete or return to the Customer all Personal
+      quote_source: dpa
     customer_audit_right:
-      status: unclear
+      status: present
+      quote: will allow the Customer to conduct an audit solely as necessary to fulfill Customer's obligations
+      quote_source: dpa
     audit_reports:
-      status: unclear
+      status: present
+      quote: evidencing Adobe’s compliance with its obligations under this DPA in the form of the relevant certifications
+        and attestations set out at
+      quote_source: dpa
     customer_termination_for_cause:
       status: unclear
     cure_period:
@@ -11255,6 +11521,7 @@ vendors:
       status: unclear
     sla_obligation: firm
     sla_remedy: credit-and-termination
+    subprocessor_notice_days: 14
   notes: 'Liability: s.9.2 general cap = fees payable under the applicable Sales Order in the 12 months before the initial
     Claim; super-cap for s.7 Confidentiality and s.8 Indemnities (which include Data Privacy Claims, s.8.1) = greater of $3M
     or 2x fees payable; s.9.3(C) uncaps death/injury, gross negligence/wilful misconduct, fraud. Term (s.13.1) runs to expiry
@@ -11282,16 +11549,13 @@ vendors:
     s.4.6 provides no-cost ''Free Versions'' AS-IS and outside indemnity, which is not a beta carve-out (borderline). No text
     addressed to an AI was found in any file. Files: other2.txt is only the Product Specific Licensing Terms index page (navigation,
     product list, effective dates); it contains no terms, so the PSLTs the Agreement incorporates (s.1.5) were not read and
-    other2 is treated as NOT READ. The General Terms PDF prints no effective or last-updated date, only the version ''2025v1''.'
+    other2 is treated as NOT READ. The General Terms PDF prints no effective or last-updated date, only the version ''2025v1''.
+    DPA re-check 2026-12-19: the DPA (Adobe Data Processing Addendum (Cloud Services Only)) was read by two readers; calls
+    written where they agreed.'
   supplements:
   - name: sla
     document: Unified Service Level Agreement - Adobe On-demand and Managed Services (effective 3 August 2026)
     url: https://www.adobe.com/cc-shared/assets/pdf/legal/terms/enterprise/pdfs/sla-adobeon-demand-managedservices-20206aug3.pdf
-    source: live fetch of the vendor page, 2026-12-02
-    read: '2026-12-02'
-  - name: dpa
-    document: Adobe Data Processing Addendum (Cloud Services Only)
-    url: https://www.adobe.com/cc-shared/assets/pdf/legal/terms/enterprise/pdfs/dpa-ww.pdf
     source: live fetch of the vendor page, 2026-12-02
     read: '2026-12-02'
   - name: other1
@@ -11299,7 +11563,52 @@ vendors:
     url: https://www.adobe.com/cc-shared/assets/pdf/legal/terms/enterprise/pdfs/specific-licensing-terms-for-adobe-genai-features-ww-2026v1.pdf
     source: live fetch of the vendor page, 2026-12-02
     read: '2026-12-02'
+  - name: dpa
+    document: Adobe Data Processing Addendum (Cloud Services Only)
+    url: https://www.adobe.com/cc-shared/assets/pdf/legal/terms/enterprise/pdfs/dpa-ww.pdf
+    source: vendor page as it stood on 2026-12-19 (http, pdf)
+    read: '2026-12-19'
   sla_document: Unified Service Level Agreement - Adobe On-demand and Managed Services (effective 3 August 2026)
+  dpa_terms:
+    read: '2026-12-19'
+    reader: claude-opus (Agent model "opus")
+    second_reader: claude-sonnet (Agent model "sonnet")
+    document: Adobe Data Processing Addendum (Cloud Services Only)
+    url: https://www.adobe.com/cc-shared/assets/pdf/legal/terms/enterprise/pdfs/dpa-ww.pdf
+    source: vendor page as it stood on 2026-12-19 (http, pdf)
+    sha256: 5672ecb9e47313d68c6324cedf1de366027b70db306bf80ac25a44a4d50cfc86
+    recheck: '2026-12-19'
+  refreshed:
+  - field: subprocessor_notice
+    was: unclear
+    now: present
+    'on': '2026-12-19'
+    basis: DPA re-check (scripts/vendor_dpa_recheck.py, data/vendor-dpa-recheck.yaml)
+  - field: subprocessor_objection
+    was: unclear
+    now: present
+    'on': '2026-12-19'
+    basis: DPA re-check (scripts/vendor_dpa_recheck.py, data/vendor-dpa-recheck.yaml)
+  - field: data_deletion_at_exit
+    was: unclear
+    now: present
+    'on': '2026-12-19'
+    basis: DPA re-check (scripts/vendor_dpa_recheck.py, data/vendor-dpa-recheck.yaml)
+  - field: customer_audit_right
+    was: unclear
+    now: present
+    'on': '2026-12-19'
+    basis: DPA re-check (scripts/vendor_dpa_recheck.py, data/vendor-dpa-recheck.yaml)
+  - field: audit_reports
+    was: unclear
+    now: present
+    'on': '2026-12-19'
+    basis: DPA re-check (scripts/vendor_dpa_recheck.py, data/vendor-dpa-recheck.yaml)
+  - field: subprocessor_notice_days
+    was: null
+    now: 14
+    'on': '2026-12-19'
+    basis: DPA re-check (scripts/vendor_dpa_recheck.py, data/vendor-dpa-recheck.yaml)
 - vendor: AI21 Labs
   document: AI21 LABS – TERMS OF SERVICE
   url: https://www.ai21.com/terms-policies/terms-of-use/
@@ -12474,7 +12783,9 @@ vendors:
     sla_credits_sole_remedy:
       status: not-applicable
     breach_notification:
-      status: unclear
+      status: present
+      quote: shall notify Customer without undue delay after becoming aware of a Personal Data Breach
+      quote_source: dpa
     suspension_right:
       status: present
       quote: Braze will notify Customer of any such suspension in advance, except where Braze reasonably believes the violation
@@ -12492,15 +12803,30 @@ vendors:
     cap_basis: fees-paid
     renewal_notice_days: 30
     subprocessor_notice:
-      status: unclear
+      status: present
+      quote: Braze will notify Customer of a new Sub- processor(s) at least thirty (30) calendar days before authorizing any
+        new Sub-processor(s) to Process Personal Data
+      quote_source: dpa
     subprocessor_objection:
-      status: unclear
+      status: present
+      quote: Customer may object to Braze’s use of a new Sub-processor by notifying Braze promptly in writing within ten (10)
+        calendar days after receipt of Braze’s notice
+      quote_source: dpa
     data_deletion_at_exit:
-      status: unclear
+      status: present
+      quote: Following termination or expiration of the subscription to the Services, Braze shall securely overwrite or delete
+        Customer Data within 60 days following any such termination in Braze’s production instance
+      quote_source: dpa
     customer_audit_right:
-      status: unclear
+      status: present
+      quote: Such Audit may be conducted by Customer or Customer’s independent, third-party auditor that is not a competitor
+        of Braze
+      quote_source: dpa
     audit_reports:
-      status: unclear
+      status: present
+      quote: by Braze providing information regarding Braze’s processing activities in the form of a copy of Braze’s then
+        most recent third-party audit or certification
+      quote_source: dpa
     customer_termination_for_cause:
       status: present
       quote: 'A party may terminate the applicable Order Form(s) hereunder and/or this Agreement for cause: (a) upon thirty
@@ -12520,6 +12846,8 @@ vendors:
     vendor_termination_for_convenience:
       status: absent
     cure_period_days: 30
+    subprocessor_notice_days: 30
+    data_deletion_days: 60
   notes: 'Liability (s.8.1): two-tier cap - per-incident limit of amount paid/payable for the twelve-month term in which the
     incident occurred, plus an aggregate cap of total amount paid by Customer hereunder; cap_basis recorded as fees-paid for
     the aggregate cap (no window), cap_lookback_months omitted; reviewer may re-score as fees-lookback 12 on the per-incident
@@ -12542,7 +12870,8 @@ vendors:
     text. Beta: s.10.3 sends Beta Services to separate Beta Terms (www.braze.com/beta-terms) not among files -> unclear. EU
     Data Act additional terms referenced but not read. No text addressed to an AI found. Files: dpa.txt is not the DPA: it
     is the Braze legal landing page (nav menu plus links to English/Japanese DPA and FAQs) with no DPA text; treated as NOT
-    READ. main.txt is complete through s.10.12 and the EU Data Act note.'
+    READ. main.txt is complete through s.10.12 and the EU Data Act note. DPA re-check 2026-12-19: the DPA (Braze Data Processing
+    Addendum) was read by two readers; calls written where they agreed.'
   termination_terms:
     read: '2026-12-06'
     reader: claude-opus (Agent model "opus")
@@ -12550,6 +12879,62 @@ vendors:
     url: https://www.braze.com/company/legal/terms
     source: vendor page as it stood on 2026-12-05 (http, html)
     sha256: 3b09e910f9408f9e8e3c9d2a7978910737cb2c12382b46f4fa1c985b00b21f27
+  dpa_terms:
+    read: '2026-12-19'
+    reader: claude-opus (Agent model "opus")
+    second_reader: claude-sonnet (Agent model "sonnet")
+    document: Braze Data Processing Addendum
+    url: https://cdn.sanity.io/files/b7pblshe/marketing-prod/e619776b3af4cc15205befe5c7c702b13044a7fd.pdf
+    source: vendor page as it stood on 2026-12-19 (http, pdf)
+    sha256: 2e04eb2532f79696aafdccf8b5be3233fba1f10d0a01e882e518041e0d67e9b6
+    recheck: '2026-12-19'
+  supplements:
+  - name: dpa
+    document: Braze Data Processing Addendum
+    url: https://cdn.sanity.io/files/b7pblshe/marketing-prod/e619776b3af4cc15205befe5c7c702b13044a7fd.pdf
+    source: vendor page as it stood on 2026-12-19 (http, pdf)
+    read: '2026-12-19'
+  refreshed:
+  - field: subprocessor_notice
+    was: unclear
+    now: present
+    'on': '2026-12-19'
+    basis: DPA re-check (scripts/vendor_dpa_recheck.py, data/vendor-dpa-recheck.yaml)
+  - field: subprocessor_objection
+    was: unclear
+    now: present
+    'on': '2026-12-19'
+    basis: DPA re-check (scripts/vendor_dpa_recheck.py, data/vendor-dpa-recheck.yaml)
+  - field: data_deletion_at_exit
+    was: unclear
+    now: present
+    'on': '2026-12-19'
+    basis: DPA re-check (scripts/vendor_dpa_recheck.py, data/vendor-dpa-recheck.yaml)
+  - field: customer_audit_right
+    was: unclear
+    now: present
+    'on': '2026-12-19'
+    basis: DPA re-check (scripts/vendor_dpa_recheck.py, data/vendor-dpa-recheck.yaml)
+  - field: audit_reports
+    was: unclear
+    now: present
+    'on': '2026-12-19'
+    basis: DPA re-check (scripts/vendor_dpa_recheck.py, data/vendor-dpa-recheck.yaml)
+  - field: subprocessor_notice_days
+    was: null
+    now: 30
+    'on': '2026-12-19'
+    basis: DPA re-check (scripts/vendor_dpa_recheck.py, data/vendor-dpa-recheck.yaml)
+  - field: data_deletion_days
+    was: null
+    now: 60
+    'on': '2026-12-19'
+    basis: DPA re-check (scripts/vendor_dpa_recheck.py, data/vendor-dpa-recheck.yaml)
+  - field: breach_notification
+    was: unclear
+    now: present
+    'on': '2026-12-19'
+    basis: DPA re-check (scripts/vendor_dpa_recheck.py, data/vendor-dpa-recheck.yaml)
 - vendor: Cerebras
   document: Website Terms of Use (Cerebras Systems Inc.)
   url: https://www.cerebras.ai/terms-of-service
@@ -12612,7 +12997,9 @@ vendors:
     sla_credits_sole_remedy:
       status: not-applicable
     breach_notification:
-      status: unclear
+      status: present
+      quote: unless prohibited by Applicable Laws, notify Customer within seventy-two (72) hours
+      quote_source: dpa
     suspension_right:
       status: present
       quote: We may, with or without prior notice, change the Service, stop providing the Service or features of the Service
@@ -12631,15 +13018,23 @@ vendors:
     cap_basis: greater-of
     cap_lookback_months: 12
     subprocessor_notice:
-      status: unclear
+      status: present
+      quote: will, as required by Data Protection Laws, provide notice of any intended changes concerning the
+      quote_source: dpa
     subprocessor_objection:
-      status: unclear
+      status: present
+      quote: addition or replacement of any Sub-processors, thereby giving Customer the opportunity to object
+      quote_source: dpa
     data_deletion_at_exit:
-      status: unclear
+      status: present
+      quote: will without unreasonable delay at the expiration or termination of the Agreement or
+      quote_source: dpa
     customer_audit_right:
-      status: unclear
+      status: present
+      quote: protection authorities) and allow for and contribute to audits, including inspections,
+      quote_source: dpa
     audit_reports:
-      status: unclear
+      status: absent
     customer_termination_for_cause:
       status: absent
     cure_period:
@@ -12651,6 +13046,7 @@ vendors:
       quote: Cerebras reserves the right to modify or discontinue your User Account or your use of the Site at any time for
         any reason or no reason at all.
       quote_source: main
+    breach_notification_hours: 72
   notes: 'main.txt is complete (header to Contact clause plus footer); clauses are unnumbered, so references are to headings.
     Document is the Website Terms of Use, which expressly covers cloud.cerebras.ai, inference.cerebras.ai, api.cerebras.ai
     and the inference-as-a-service API; no separate enterprise/order-form terms were in the set. customer_data_training: scored
@@ -12670,7 +13066,8 @@ vendors:
     indemnity exists. No SLA; Disclaimer says Cerebras does not warrant uninterrupted service. No beta/preview language anywhere.
     Arbitration: JAMS Optional Expedited Procedures, Santa Clara County, after 60-day informal resolution; small-claims and
     IP-injunction carve-outs. Liability cap is greater-of $100 or fees paid for the relevant service in the 12 months before
-    the dispute. Extract shows ''Page 3 of 8'' style artifacts suggesting a PDF origin; no text addressed to an AI was found.'
+    the dispute. Extract shows ''Page 3 of 8'' style artifacts suggesting a PDF origin; no text addressed to an AI was found.
+    DPA re-check 2026-12-19: the DPA (Data Processing Agreement) was read by two readers; calls written where they agreed.'
   termination_terms:
     read: '2026-12-06'
     reader: claude-opus (Agent model "opus")
@@ -12678,6 +13075,57 @@ vendors:
     url: https://www.cerebras.ai/terms-of-service
     source: vendor page as it stood on 2026-12-05 (http, html)
     sha256: 34924f90dd4e599432726258c923be7b3bc799896987dcd08d648cdef77ac9e3
+  dpa_terms:
+    read: '2026-12-19'
+    reader: claude-opus (Agent model "opus")
+    second_reader: claude-sonnet (Agent model "sonnet")
+    document: Data Processing Agreement
+    url: https://www.cerebras.ai/dpa
+    source: vendor page as it stood on 2026-12-19 (http, pdf)
+    sha256: 8f9b4978c270adc286c5ccfd66fda938c063a65349c9953b20241c85b444d083
+    recheck: '2026-12-19'
+  supplements:
+  - name: dpa
+    document: Data Processing Agreement
+    url: https://www.cerebras.ai/dpa
+    source: vendor page as it stood on 2026-12-19 (http, pdf)
+    read: '2026-12-19'
+  refreshed:
+  - field: subprocessor_notice
+    was: unclear
+    now: present
+    'on': '2026-12-19'
+    basis: DPA re-check (scripts/vendor_dpa_recheck.py, data/vendor-dpa-recheck.yaml)
+  - field: subprocessor_objection
+    was: unclear
+    now: present
+    'on': '2026-12-19'
+    basis: DPA re-check (scripts/vendor_dpa_recheck.py, data/vendor-dpa-recheck.yaml)
+  - field: data_deletion_at_exit
+    was: unclear
+    now: present
+    'on': '2026-12-19'
+    basis: DPA re-check (scripts/vendor_dpa_recheck.py, data/vendor-dpa-recheck.yaml)
+  - field: customer_audit_right
+    was: unclear
+    now: present
+    'on': '2026-12-19'
+    basis: DPA re-check (scripts/vendor_dpa_recheck.py, data/vendor-dpa-recheck.yaml)
+  - field: audit_reports
+    was: unclear
+    now: absent
+    'on': '2026-12-19'
+    basis: DPA re-check (scripts/vendor_dpa_recheck.py, data/vendor-dpa-recheck.yaml)
+  - field: breach_notification
+    was: unclear
+    now: present
+    'on': '2026-12-19'
+    basis: DPA re-check (scripts/vendor_dpa_recheck.py, data/vendor-dpa-recheck.yaml)
+  - field: breach_notification_hours
+    was: null
+    now: 72
+    'on': '2026-12-19'
+    basis: DPA re-check (scripts/vendor_dpa_recheck.py, data/vendor-dpa-recheck.yaml)
 - vendor: Cisco
   document: Cisco General Terms (v6.0, Sept 2025)
   url: https://www.cisco.com/c/dam/en_us/about/doing_business/legal/Cisco_General_Terms.pdf
@@ -13487,15 +13935,23 @@ vendors:
     cap_basis: fees-paid
     breach_notification_hours: 72
     subprocessor_notice:
-      status: unclear
+      status: present
+      quote: CrowdStrike shall provide notice of a New Subprocessor to the Customer at least 30 days prior to
+      quote_source: dpa
     subprocessor_objection:
-      status: unclear
+      status: present
+      quote: notice period, Customer may object to a New Subprocessor in writing and CrowdStrike may, in its sole
+      quote_source: dpa
     data_deletion_at_exit:
-      status: unclear
+      status: present
+      quote: Customer Personal Data will be deleted within 90 days of the Offerings being deprovisioned unless
+      quote_source: dpa
     customer_audit_right:
-      status: unclear
+      status: present
+      quote: To the extent required by Applicable Laws, CrowdStrike shall contribute to audits by Customer or an
+      quote_source: dpa
     audit_reports:
-      status: unclear
+      status: absent
     customer_termination_for_cause:
       status: present
       quote: Either party may terminate this Agreement upon 30 days’ written notice of a material breach by the other party,
@@ -13511,6 +13967,8 @@ vendors:
     vendor_termination_for_convenience:
       status: absent
     cure_period_days: 30
+    subprocessor_notice_days: 30
+    data_deletion_days: 90
   notes: 'Governing law: s.14.3 California (Santa Clara County courts) for US customers; Exhibit B substitutes New York law
     plus LCIA/ICC/AAA-ICDR arbitration for customers with principal office outside North America. arbitration scored present
     on Exhibit B s.1(b) although it does not apply to US/North American customers. liability_cap (s.10.1): cap = total fees
@@ -13529,7 +13987,8 @@ vendors:
     AS IS; also s.3.1 evaluation products AS-IS. Exhibit C A.2 (Australian consumers) refers to ''Section 12 Limited Liability''
     though liability is s.10. No text addressed to an AI was found. Files: dpa.txt is not the DPA: it holds only the one-paragraph
     preamble of the ''Global Data Protection Agreement'' plus site navigation (the body is behind a ''Download'' link), so
-    it is treated as NOT READ. main.txt is complete through Exhibits A-C. main.txt has no effective/last-updated date.'
+    it is treated as NOT READ. main.txt is complete through Exhibits A-C. main.txt has no effective/last-updated date. DPA
+    re-check 2026-12-19: the DPA (Global Data Protection Agreement) was read by two readers; calls written where they agreed.'
   termination_terms:
     read: '2026-12-06'
     reader: claude-opus (Agent model "opus")
@@ -13537,6 +13996,57 @@ vendors:
     url: https://www.crowdstrike.com/en-us/legal/terms-conditions/
     source: vendor page as it stood on 2026-12-05 (http, html)
     sha256: 154d148d8cc67533fa8630e70f35506a9a1f64ff61e338e66e50b9d33b2d6ed3
+  dpa_terms:
+    read: '2026-12-19'
+    reader: claude-opus (Agent model "opus")
+    second_reader: claude-sonnet (Agent model "sonnet")
+    document: Global Data Protection Agreement
+    url: https://assets.crowdstrike.com/is/content/crowdstrikeinc/crowdstrike-global-data-protection-agreementpdf
+    source: vendor page as it stood on 2026-12-19 (http, pdf)
+    sha256: 8e18b152d0dad6b2c3ff2769c52733168faf559519e92d143f14c819ce537f84
+    recheck: '2026-12-19'
+  supplements:
+  - name: dpa
+    document: Global Data Protection Agreement
+    url: https://assets.crowdstrike.com/is/content/crowdstrikeinc/crowdstrike-global-data-protection-agreementpdf
+    source: vendor page as it stood on 2026-12-19 (http, pdf)
+    read: '2026-12-19'
+  refreshed:
+  - field: subprocessor_notice
+    was: unclear
+    now: present
+    'on': '2026-12-19'
+    basis: DPA re-check (scripts/vendor_dpa_recheck.py, data/vendor-dpa-recheck.yaml)
+  - field: subprocessor_objection
+    was: unclear
+    now: present
+    'on': '2026-12-19'
+    basis: DPA re-check (scripts/vendor_dpa_recheck.py, data/vendor-dpa-recheck.yaml)
+  - field: data_deletion_at_exit
+    was: unclear
+    now: present
+    'on': '2026-12-19'
+    basis: DPA re-check (scripts/vendor_dpa_recheck.py, data/vendor-dpa-recheck.yaml)
+  - field: customer_audit_right
+    was: unclear
+    now: present
+    'on': '2026-12-19'
+    basis: DPA re-check (scripts/vendor_dpa_recheck.py, data/vendor-dpa-recheck.yaml)
+  - field: audit_reports
+    was: unclear
+    now: absent
+    'on': '2026-12-19'
+    basis: DPA re-check (scripts/vendor_dpa_recheck.py, data/vendor-dpa-recheck.yaml)
+  - field: subprocessor_notice_days
+    was: null
+    now: 30
+    'on': '2026-12-19'
+    basis: DPA re-check (scripts/vendor_dpa_recheck.py, data/vendor-dpa-recheck.yaml)
+  - field: data_deletion_days
+    was: null
+    now: 90
+    'on': '2026-12-19'
+    basis: DPA re-check (scripts/vendor_dpa_recheck.py, data/vendor-dpa-recheck.yaml)
 - vendor: Deepgram
   document: Deepgram Master Service Agreement (MSA_20240315)
   url: https://static.deepgram.com/business/MSA_20240315.pdf
@@ -19348,15 +19858,29 @@ vendors:
       status: absent
     sla_plan_scope: plan-gated
     subprocessor_notice:
-      status: unclear
+      status: present
+      quote: Zuora shall provide at least thirty (30) days advance Notice of any such updates.
+      quote_source: dpa
     subprocessor_objection:
-      status: unclear
+      status: present
+      quote: Customer shall have thirty (30) days to object to any Subprocessor through Normal Communication Channels.
+      quote_source: dpa
     data_deletion_at_exit:
-      status: unclear
+      status: present
+      quote: Following such period, Zuora will delete all Customer Personal Data remaining in its possession or control within
+        a reasonable time-period unless otherwise agreed by the Parties.
+      quote_source: dpa
     customer_audit_right:
-      status: unclear
+      status: present
+      quote: 'An On-Site Audit may be conducted by Customer either itself or through a Third- Party Auditor selected by Customer
+        when: (i) the information made available to Customer by Zuora under section 6 of this DPA is not sufficient to evidence
+        compliance'
+      quote_source: dpa
     audit_reports:
-      status: unclear
+      status: present
+      quote: Zuora will make available to the Customer or its Third-Party Auditor a copy of its Security Documentation to
+        enable Customer to undertake a risk-based assessment
+      quote_source: dpa
     customer_termination_for_cause:
       status: unclear
     cure_period:
@@ -19367,6 +19891,7 @@ vendors:
       status: unclear
     sla_obligation: firm
     sla_remedy: credit
+    subprocessor_notice_days: 30
   notes: 'Document is titled US Online MSA but is order-form based (enterprise). Cap s.14.1: fees paid and due in the 12 months
     preceding the event; carve-outs only for customer obligations (fees, use restrictions/PCI, customer indemnity, customer
     breach of DPA ss.1, 9-11), no elevated vendor super-cap, so liability_supercap absent. Auto-renewal s.6.1(b): 12-month
@@ -19395,7 +19920,8 @@ vendors:
     is the current docs.zuora.com page for the Editions/Modular ''Zuora Support and Service Level Agreement''; the separate
     ''(for Zuora Modules)'' variant was not fetched. The MSA''s Security Policy and the DPA''s Security Addendum were not
     fetched. SLA re-score 2026-12-19: sla_termination_right: present -> absent (two readers working apart read the termination
-    right in the SLA as attaching to missed support response times, not to uptime).'
+    right in the SLA as attaching to missed support response times, not to uptime). DPA re-check 2026-12-19: the DPA (Zuora
+    Customer DPA (Version 6, October 2025, pre-signed)) was read by two readers; calls written where they agreed.'
   supplements:
   - name: sla
     document: Service Level Agreements (Zuora product documentation)
@@ -19405,7 +19931,47 @@ vendors:
   - name: dpa
     document: Zuora Customer DPA (Version 6, October 2025, pre-signed)
     url: https://www.zuora.com/wp-content/uploads/2025/11/Zuora_CustomerDPA_Oct_2025_presigned.pdf
-    source: live fetch of the vendor page, 2026-12-02
-    read: '2026-12-02'
+    source: vendor page as it stood on 2026-12-19 (http, pdf)
+    read: '2026-12-19'
   sla_document: Zuora Support and Service Level Agreement (docs.zuora.com, Service level agreements page, last updated November
     2, 2026)
+  dpa_terms:
+    read: '2026-12-19'
+    reader: claude-opus (Agent model "opus")
+    second_reader: claude-sonnet (Agent model "sonnet")
+    document: Zuora Customer DPA (Version 6, October 2025, pre-signed)
+    url: https://www.zuora.com/wp-content/uploads/2025/11/Zuora_CustomerDPA_Oct_2025_presigned.pdf
+    source: vendor page as it stood on 2026-12-19 (http, pdf)
+    sha256: 5ed6338d2cdeecc7100b8a99b6af718e8b9c57d233daea3e0830d5baa75b7b55
+    recheck: '2026-12-19'
+  refreshed:
+  - field: subprocessor_notice
+    was: unclear
+    now: present
+    'on': '2026-12-19'
+    basis: DPA re-check (scripts/vendor_dpa_recheck.py, data/vendor-dpa-recheck.yaml)
+  - field: subprocessor_objection
+    was: unclear
+    now: present
+    'on': '2026-12-19'
+    basis: DPA re-check (scripts/vendor_dpa_recheck.py, data/vendor-dpa-recheck.yaml)
+  - field: data_deletion_at_exit
+    was: unclear
+    now: present
+    'on': '2026-12-19'
+    basis: DPA re-check (scripts/vendor_dpa_recheck.py, data/vendor-dpa-recheck.yaml)
+  - field: customer_audit_right
+    was: unclear
+    now: present
+    'on': '2026-12-19'
+    basis: DPA re-check (scripts/vendor_dpa_recheck.py, data/vendor-dpa-recheck.yaml)
+  - field: audit_reports
+    was: unclear
+    now: present
+    'on': '2026-12-19'
+    basis: DPA re-check (scripts/vendor_dpa_recheck.py, data/vendor-dpa-recheck.yaml)
+  - field: subprocessor_notice_days
+    was: null
+    now: 30
+    'on': '2026-12-19'
+    basis: DPA re-check (scripts/vendor_dpa_recheck.py, data/vendor-dpa-recheck.yaml)

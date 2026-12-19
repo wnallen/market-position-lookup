@@ -312,7 +312,8 @@ page still matches the index.
   bands and the leverage call are unchanged. The vendor corpus has no expert labels; its
   accuracy comes from a blind second reading of 36 vendors with every difference adjudicated
   twice (plus, since 2026-12-05, a second reading of 33 more vendors for the SLA details and
-  the breach deadline alone, and of 36 of the 69 DPAs read for their terms), and each vendor
+  the breach deadline alone, and of 36 of the 69 DPAs read for their terms; 9 more DPAs, read
+  on 2026-12-19 by two readers with a call written only on agreement, are outside it), and each vendor
   position's caveat gives the result. In both cases the second
   opinions are models, not experts.
 - **Known calibration limits:** each corpus prints its own calibration notes, and they differ.
@@ -358,6 +359,7 @@ market-position-lookup/               # the repository, named for the skill
 │   ├── edgar-nda-readings.yaml       # the model reader's labels, quotes and deal terms for 145 confidentiality agreements read (143 are deal NDAs and indexed)
 │   ├── nda-calibration-readings.yaml # the same reader on 50 ContractNLI documents, beside the annotators' labels
 │   ├── vendor-sla-rescore.yaml       # every vendor read again for the amended SLA rule: number, firm or efforts, remedy; two readers and a third on differences
+│   ├── vendor-dpa-recheck.yaml       # 18 vendors whose DPA was never read, looked for again: what was looked at, found, and read by two readers
 │   ├── vendor-sla-recheck.yaml       # 23 vendors scored without an SLA, re-checked for a separate SLA document: what was looked at, found, and read
 │   ├── vendor-gcloud-readings.yaml   # ten corpus vendors' G-Cloud 15 supplier terms beside their records: named cases (PDF pins: vendor-gcloud-manifest.yaml)
 │   ├── nda-kleister-audit.json       # the NDA reader's governing law, year and term against Kleister-NDA's labels (readings: nda-kleister-readings.yaml)
@@ -438,6 +440,7 @@ market-position-lookup/               # the repository, named for the skill
     ├── harvest_edgar.py              # lists, downloads, titles and de-duplicates an EDGAR exhibit population (network)
     ├── merger_reader.py              # pattern reader: MAE definition, interim covenants, tail period, specific performance, knowledge
     ├── vendor_sla_rescore.py         # prepare | collect | apply | show: the corpus-wide SLA re-score (obligation and remedy)
+    ├── vendor_dpa_recheck.py         # init | prepare | collect | apply | show: DPAs found by the re-check, two readers, calls written on agreement
     ├── vendor_sla_recheck.py         # prepare | collect | apply | show: SLA documents found by the re-check, two readers, records change on agreement
     ├── vendor_gcloud.py              # fetch | prepare | collect | show: corpus vendors' G-Cloud 15 supplier terms (prepare needs pdftotext)
     ├── check_nda_reader_kleister.py  # prepare | collect | score: sixty Kleister-NDA documents read blind under the NDA rubric
@@ -473,6 +476,7 @@ market-position-lookup/               # the repository, named for the skill
     ├── test_engine.py                # gate invariants across engine, CLI and workbench
     ├── test_data.py                  # data audit: arithmetic, denominators, vendor records
     ├── test_reader_error.py          # the reader-error correction and its intervals
+    ├── test_dpa_recheck.py           # the DPA re-check: a call is written only where two readers agree
     ├── test_reharvest.py             # the vendor re-harvest: what is kept, replaced and listed
     ├── test_review.py                # the single-contract review: quote check, gate, flags, lenses
     └── fixtures/review/              # a synthetic agreement and NDA with their blind model readings

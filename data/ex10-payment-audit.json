@@ -1,0 +1,158 @@
+{
+ "what": "checks on the payment-terms reading of the signed services and technology agreements (references/ex10-payment-rubric.md)",
+ "rules": "fixed 2026-12-19 before reading; see the docstring of scripts/build_index_ex10_payment.py",
+ "second_reader": {
+  "exhibits_read_twice": 30,
+  "fields": {
+   "payment_period": {
+    "compared": 29,
+    "agree": 28,
+    "agreement": 0.9655,
+    "wilson95": [
+     0.8282,
+     0.9939
+    ],
+    "passed": true,
+    "both_present": 22
+   },
+   "late_interest": {
+    "compared": 29,
+    "agree": 29,
+    "agreement": 1.0,
+    "wilson95": [
+     0.883,
+     1.0
+    ],
+    "passed": true,
+    "both_present": 15
+   },
+   "dispute_withhold": {
+    "compared": 30,
+    "agree": 29,
+    "agreement": 0.9667,
+    "wilson95": [
+     0.8333,
+     0.9941
+    ],
+    "passed": true,
+    "both_present": 12
+   },
+   "suspension_for_nonpayment": {
+    "compared": 30,
+    "agree": 28,
+    "agreement": 0.9333,
+    "wilson95": [
+     0.7868,
+     0.9815
+    ],
+    "passed": true,
+    "both_present": 9
+   },
+   "taxes_on_customer": {
+    "compared": 29,
+    "agree": 29,
+    "agreement": 1.0,
+    "wilson95": [
+     0.883,
+     1.0
+    ],
+    "passed": true,
+    "both_present": 18
+   },
+   "withholding_gross_up": {
+    "compared": 29,
+    "agree": 27,
+    "agreement": 0.931,
+    "wilson95": [
+     0.7804,
+     0.9809
+    ],
+    "passed": true,
+    "both_present": 3
+   },
+   "fee_increase": {
+    "compared": 28,
+    "agree": 28,
+    "agreement": 1.0,
+    "wilson95": [
+     0.8794,
+     1.0
+    ],
+    "passed": true,
+    "both_present": 11
+   },
+   "index_linked": {
+    "compared": 11,
+    "agree": 11,
+    "agreement": 1.0,
+    "wilson95": [
+     0.7412,
+     1.0
+    ],
+    "passed": true
+   },
+   "days": {
+    "compared": 14,
+    "agree": 14,
+    "agreement": 1.0,
+    "wilson95": [
+     0.7847,
+     1.0
+    ],
+    "passed": true
+   },
+   "annual_rate_pct": {
+    "compared": 4,
+    "agree": 4,
+    "agreement": 1.0,
+    "wilson95": [
+     0.5101,
+     1.0
+    ],
+    "passed": null
+   }
+  }
+ },
+ "corpus": {
+  "exhibits_read": 295,
+  "relationships": 275,
+  "quotes_not_found": 0,
+  "numbers_dropped": {},
+  "sent_elsewhere": {
+   "payment_period": 9,
+   "late_interest": 2,
+   "dispute_withhold": 0,
+   "suspension_for_nonpayment": 0,
+   "taxes_on_customer": 1,
+   "withholding_gross_up": 1,
+   "fee_increase": 8
+  },
+  "corrections": [
+   {
+    "id": "0001193125-23-250014:d553754dex103.htm",
+    "field": "late_interest.annual_rate_pct",
+    "first_reading_was": 1.5,
+    "corrected_to": null,
+    "applied": "2026-12-19",
+    "reason": "the text states 1.5% with no period (per month or per year); usually read as 1.5% a month, but the rubric records a rate only where it is stated, so the yearly rate is left out. The call that interest is charged stands."
+   }
+  ]
+ },
+ "limits": [
+  "Second-reader agreement shows two readers of different models read alike. It cannot show that either is right, and a shared habit of misreading would not appear.",
+  "30 exhibits read twice: each agreement rate carries a wide interval, and for a rare term most agreed calls are agreed absences."
+ ],
+ "indexed": [
+  "edgar-ex10-fee-increase",
+  "edgar-ex10-fee-increase-index-linked",
+  "edgar-ex10-late-payment-interest",
+  "edgar-ex10-late-payment-interest-magnitude",
+  "edgar-ex10-payment-period",
+  "edgar-ex10-payment-period-magnitude",
+  "edgar-ex10-suspension-for-non-payment",
+  "edgar-ex10-taxes-on-customer",
+  "edgar-ex10-withhold-disputed-amounts",
+  "edgar-ex10-withholding-gross-up"
+ ],
+ "withheld": {}
+}

@@ -571,7 +571,38 @@ corpora:
       of those agreements, never of all.'
     - 'Population: what public companies filed as material and what the searches found; exhibits over 45,000 words
       were never read. The unit is a relationship between two parties.'
-built: '2026-12-07'
+  edgar-ex10-payment-2022:
+    name: 'EDGAR signed services and technology agreements, 2022 onward: payment, taxes and fee increases'
+    measurement: model-extracted
+    citation: The relationships of the edgar-ex10-2022 corpus (EX-10 exhibits filed on SEC EDGAR since 2022-01-01),
+      every exhibit read again under references/ex10-payment-rubric.md; checked by a second reader of a different
+      model on a random thirty
+    license: facts extracted from public SEC filings; quotes are brief excerpts for audit
+    n_documents: 275
+    contract_type: signed services and technology agreements filed as material contracts (US filers)
+    exhibits_read: 295
+    positions_withheld: {}
+    strata_definitions:
+      all: All 275 commercial relationships with governing terms on file
+      technology: Software, cloud, data, compute, platform or outsourced technology services, n=155
+      other-services: Other services (clinical, logistics, administration, marketing), n=120
+    calibration_notes:
+    - 'MODEL-READ: a model read each exhibit in full under a fixed rubric. Every ''present'' rests on a quote found
+      verbatim in the filed text and every number on its appearing inside that quote; a call that failed either
+      check is not counted. ''Absent'' has no quote behind it.'
+    - 'NO EXPERT LABEL EXISTS for any of these terms. 30 exhibits were read twice by readers of different models,
+      the second blind to the first; a term is indexed only at 90% agreement between them. That shows consistency,
+      not accuracy. Withheld: none.'
+    - Payment terms are often set in an order form, statement of work or fee schedule that the filer did not file.
+      Where no exhibit of a relationship has a term and one sends the subject to such a document, the relationship
+      is unclear and excluded from that term's denominator; the count is printed on each position.
+    - 'CONDITIONAL positions (the index link: of agreements with a mechanism for raising fees; magnitudes: of agreements
+      with the term) must be quoted as a share of those agreements, never of all.'
+    - Late-payment interest is counted as a percentage per year only where a fixed percentage is stated; floating
+      rates and 'the maximum the law allows' are present without a number.
+    - 'Population: what public companies filed as material and what the searches found; exhibits over 45,000 words
+      were never read. The unit is a relationship between two parties.'
+built: '2026-12-19'
 positions:
   nda-1:
     corpus: contractnli-v1
@@ -40936,3 +40967,685 @@ positions:
       agreement: 1.0
       compared: 30
     source_presence_position: edgar-ex10-insurance-cyber
+  edgar-ex10-payment-period:
+    corpus: edgar-ex10-payment-2022
+    kind: presence
+    short_description: Payment period counted from the invoice (signed services and technology agreements, 2022
+      onward)
+    hypothesis: The agreement states a number of days within which the customer must pay the supplier's invoices
+      or fees, counted from the invoice, its receipt or the end of a period. Fees payable only in advance or on
+      fixed dates are absent.
+    strata:
+      all:
+        n: 266
+        present: 224
+        absent: 42
+        unclear_excluded: 9
+        prevalence: 0.8421
+        wilson95:
+        - 0.7935
+        - 0.881
+      technology:
+        n: 150
+        present: 120
+        absent: 30
+        unclear_excluded: 5
+        prevalence: 0.8
+        wilson95:
+        - 0.7289
+        - 0.8562
+      other-services:
+        n: 116
+        present: 104
+        absent: 12
+        unclear_excluded: 4
+        prevalence: 0.8966
+        wilson95:
+        - 0.8279
+        - 0.9398
+    caveat: 'MODEL-READ, AND NO EXPERT LABEL EXISTS FOR THIS TERM. The only check is consistency: two independent
+      readers agreed on 97% of the 29 exhibits read twice where both calls count. That is not a measure of accuracy.
+      Every ''present'' rests on a quote found verbatim in the filed text, and every number on its appearing in
+      that quote; ''absent'' has no quote behind it and is the weaker call. Payment terms often sit in an order
+      form or fee schedule that was not filed: a relationship whose exhibits send the subject there is unclear and
+      left out of the figure. Figures omitted under Item 601(b)(10)(iv) cannot be read. Services and technology
+      agreements a public company filed as material since 2022, found by a data-processing-addendum search or by
+      the name of a technology agreement: not a sample of all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 0.9655
+      compared: 29
+    exemplars:
+    - doc_id: 0001193125-26-472933:na-ex10_8.htm
+      stratum: technology
+      filer: Earlens Corp
+      text: 'Payment Terms: All Fees are paid semi-annually with Net 30 terms unless otherwise stated in the MSA
+        or ETOS'
+    - doc_id: 0001493152-26-053621:ex10-7.htm
+      stratum: technology
+      filer: SOAR AI, Inc.  (SOAR, SOARW)
+      text: Fees accrued during each calendar month of the Order Term. [***] will pay each undisputed invoice within
+        thirty (30) days of receipt.
+    - doc_id: 0001193125-26-465668:flyx-ex10_1.htm
+      stratum: other-services
+      filer: FLYEXCLUSIVE INC.  (FLYX, FLYX-WT)
+      text: shall be paid by the Company to the Service Provider within thirty (30) days after receipt of an invoice
+        accompanied by reasonable supporting documentation.
+  edgar-ex10-late-payment-interest:
+    corpus: edgar-ex10-payment-2022
+    kind: presence
+    short_description: Interest or a late charge on overdue amounts (signed services and technology agreements,
+      2022 onward)
+    hypothesis: Overdue amounts bear interest, a finance charge or a late fee.
+    strata:
+      all:
+        n: 273
+        present: 141
+        absent: 132
+        unclear_excluded: 2
+        prevalence: 0.5165
+        wilson95:
+        - 0.4574
+        - 0.5751
+      technology:
+        n: 153
+        present: 75
+        absent: 78
+        unclear_excluded: 2
+        prevalence: 0.4902
+        wilson95:
+        - 0.4122
+        - 0.5687
+      other-services:
+        n: 120
+        present: 66
+        absent: 54
+        unclear_excluded: 0
+        prevalence: 0.55
+        wilson95:
+        - 0.4608
+        - 0.6361
+    caveat: 'MODEL-READ, AND NO EXPERT LABEL EXISTS FOR THIS TERM. The only check is consistency: two independent
+      readers agreed on 100% of the 29 exhibits read twice where both calls count. That is not a measure of accuracy.
+      Every ''present'' rests on a quote found verbatim in the filed text, and every number on its appearing in
+      that quote; ''absent'' has no quote behind it and is the weaker call. Payment terms often sit in an order
+      form or fee schedule that was not filed: a relationship whose exhibits send the subject there is unclear and
+      left out of the figure. Figures omitted under Item 601(b)(10)(iv) cannot be read. Services and technology
+      agreements a public company filed as material since 2022, found by a data-processing-addendum search or by
+      the name of a technology agreement: not a sample of all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 1.0
+      compared: 29
+    exemplars:
+    - doc_id: 0001193125-26-472933:na-ex10_8.htm
+      stratum: technology
+      filer: Earlens Corp
+      text: Interest. Any amounts not paid when due will bear interest at the rate of one and one half percent (1.5%)
+        per month, or the maximum legal rate if less, from the due date until paid.
+    - doc_id: 0001493152-26-053621:ex10-7.htm
+      stratum: technology
+      filer: SOAR AI, Inc.  (SOAR, SOARW)
+      text: the overdue and undisputed amounts will accrue interest at the rate of one and one-half percent (1.5%)
+        per month or the maximum rate permitted by applicable law, whichever is lower
+    - doc_id: 0001193125-26-465668:flyx-ex10_1.htm
+      stratum: other-services
+      filer: FLYEXCLUSIVE INC.  (FLYX, FLYX-WT)
+      text: the balance due shall bear interest at the rate of the lesser of ten percent (10%) per annum and the
+        maximum rate permitted by applicable law from the date any such invoice is due
+  edgar-ex10-withhold-disputed-amounts:
+    corpus: edgar-ex10-payment-2022
+    kind: presence
+    short_description: Customer may withhold amounts disputed in good faith (signed services and technology agreements,
+      2022 onward)
+    hypothesis: The customer may withhold, or need not pay, an amount it disputes in good faith until the dispute
+      is resolved. A bare deadline for contesting an invoice is absent.
+    strata:
+      all:
+        n: 275
+        present: 133
+        absent: 142
+        unclear_excluded: 0
+        prevalence: 0.4836
+        wilson95:
+        - 0.4252
+        - 0.5425
+      technology:
+        n: 155
+        present: 69
+        absent: 86
+        unclear_excluded: 0
+        prevalence: 0.4452
+        wilson95:
+        - 0.3692
+        - 0.5238
+      other-services:
+        n: 120
+        present: 64
+        absent: 56
+        unclear_excluded: 0
+        prevalence: 0.5333
+        wilson95:
+        - 0.4444
+        - 0.6202
+    caveat: 'MODEL-READ, AND NO EXPERT LABEL EXISTS FOR THIS TERM. The only check is consistency: two independent
+      readers agreed on 97% of the 30 exhibits read twice where both calls count. That is not a measure of accuracy.
+      Every ''present'' rests on a quote found verbatim in the filed text, and every number on its appearing in
+      that quote; ''absent'' has no quote behind it and is the weaker call. Payment terms often sit in an order
+      form or fee schedule that was not filed: a relationship whose exhibits send the subject there is unclear and
+      left out of the figure. Figures omitted under Item 601(b)(10)(iv) cannot be read. Services and technology
+      agreements a public company filed as material since 2022, found by a data-processing-addendum search or by
+      the name of a technology agreement: not a sample of all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 0.9667
+      compared: 30
+    exemplars:
+    - doc_id: 0001493152-26-053621:ex10-7.htm
+      stratum: technology
+      filer: SOAR AI, Inc.  (SOAR, SOARW)
+      text: '[***] may not withhold, deduct, recoup, or set off any amount payable under this Agreement or any Order
+        except against a claim of [***] arising solely under this Agreement or the applicable Order that is disputed
+        in good faith in accordance with Section 3(b).'
+    - doc_id: 0001213900-26-120630:ea031102801ex10-4.htm
+      stratum: technology
+      filer: Quanome Technologies, Inc.  (QNME)
+      text: If Party A disputes an invoiced amount in good faith, it shall notify Party B in writing with reasons
+        before the due date and shall pay the undisputed portion when due.
+    - doc_id: 0001941536-26-000040:exhibit101toq3formxbridg.htm
+      stratum: other-services
+      filer: Bridger Aerospace Group Holdings, Inc.  (BAER, BAERW)
+      text: Disputed amounts shall be paid when undisputed, with the disputed portion addressed promptly and in
+        good faith.
+  edgar-ex10-suspension-for-non-payment:
+    corpus: edgar-ex10-payment-2022
+    kind: presence
+    short_description: Supplier may suspend the services for non-payment (signed services and technology agreements,
+      2022 onward)
+    hypothesis: The supplier may suspend, withhold or stop the services, access or deliveries because the customer
+      has not paid, without terminating the agreement.
+    strata:
+      all:
+        n: 275
+        present: 112
+        absent: 163
+        unclear_excluded: 0
+        prevalence: 0.4073
+        wilson95:
+        - 0.3509
+        - 0.4662
+      technology:
+        n: 155
+        present: 69
+        absent: 86
+        unclear_excluded: 0
+        prevalence: 0.4452
+        wilson95:
+        - 0.3692
+        - 0.5238
+      other-services:
+        n: 120
+        present: 43
+        absent: 77
+        unclear_excluded: 0
+        prevalence: 0.3583
+        wilson95:
+        - 0.2782
+        - 0.4473
+    caveat: 'MODEL-READ, AND NO EXPERT LABEL EXISTS FOR THIS TERM. The only check is consistency: two independent
+      readers agreed on 93% of the 30 exhibits read twice where both calls count. That is not a measure of accuracy.
+      Every ''present'' rests on a quote found verbatim in the filed text, and every number on its appearing in
+      that quote; ''absent'' has no quote behind it and is the weaker call. Payment terms often sit in an order
+      form or fee schedule that was not filed: a relationship whose exhibits send the subject there is unclear and
+      left out of the figure. Figures omitted under Item 601(b)(10)(iv) cannot be read. Services and technology
+      agreements a public company filed as material since 2022, found by a data-processing-addendum search or by
+      the name of a technology agreement: not a sample of all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 0.9333
+      compared: 30
+    see_also: vendor-suspension-right
+    exemplars:
+    - doc_id: 0001193125-26-472933:na-ex10_8.htm
+      stratum: technology
+      filer: Earlens Corp
+      text: to discontinue and suspend Customers' and all Authorized Users' access to the Tavus Platform if any
+        Fees are more than thirty (30) days overdue until such amounts are paid in full.
+    - doc_id: 0001935799-26-000024:ex1010-tdctechnologyservic.htm
+      stratum: technology
+      filer: Bally's Chicago, Inc.
+      text: If Lessor commits a material default under the Agreement, Lessee may turn off or remove any applicable
+        portion of the Technology System during the Term if Lessor does not cure the material breach within sixty
+        (60) days from the date of receipt of the written notice of material default.
+    - doc_id: 0001213900-26-120630:ea031102801ex10-4.htm
+      stratum: technology
+      filer: Quanome Technologies, Inc.  (QNME)
+      text: 'Party B may suspend all or part of the service under one or all Orders upon written notice if: (a)
+        Party A''s payment is overdue beyond the period in Section 7.5;'
+  edgar-ex10-taxes-on-customer:
+    corpus: edgar-ex10-payment-2022
+    kind: presence
+    short_description: Fees exclude taxes; the customer bears sales, use and similar taxes (signed services and
+      technology agreements, 2022 onward)
+    hypothesis: The fees exclude taxes and the customer bears sales, use, value added or similar taxes on what it
+      buys (taxes on the supplier's income apart).
+    strata:
+      all:
+        n: 274
+        present: 161
+        absent: 113
+        unclear_excluded: 1
+        prevalence: 0.5876
+        wilson95:
+        - 0.5285
+        - 0.6443
+      technology:
+        n: 154
+        present: 102
+        absent: 52
+        unclear_excluded: 1
+        prevalence: 0.6623
+        wilson95:
+        - 0.5845
+        - 0.7323
+      other-services:
+        n: 120
+        present: 59
+        absent: 61
+        unclear_excluded: 0
+        prevalence: 0.4917
+        wilson95:
+        - 0.4039
+        - 0.58
+    caveat: 'MODEL-READ, AND NO EXPERT LABEL EXISTS FOR THIS TERM. The only check is consistency: two independent
+      readers agreed on 100% of the 29 exhibits read twice where both calls count. That is not a measure of accuracy.
+      Every ''present'' rests on a quote found verbatim in the filed text, and every number on its appearing in
+      that quote; ''absent'' has no quote behind it and is the weaker call. Payment terms often sit in an order
+      form or fee schedule that was not filed: a relationship whose exhibits send the subject there is unclear and
+      left out of the figure. Figures omitted under Item 601(b)(10)(iv) cannot be read. Services and technology
+      agreements a public company filed as material since 2022, found by a data-processing-addendum search or by
+      the name of a technology agreement: not a sample of all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 1.0
+      compared: 29
+    exemplars:
+    - doc_id: 0001193125-26-472933:na-ex10_8.htm
+      stratum: technology
+      filer: Earlens Corp
+      text: The Fees are exclusive of all applicable sales, use, value-added and other taxes, and all applicable
+        duties, tariffs, assessments, export and import fees, or other similar charges, and Customer will be responsible
+        for payment of all such taxes (other than taxes based on Tavus' income)
+    - doc_id: 0001493152-26-053621:ex10-7.htm
+      stratum: technology
+      filer: SOAR AI, Inc.  (SOAR, SOARW)
+      text: '[***] will pay all sales and use taxes (excluding any franchise taxes or taxes based on Service Provider’s
+        net income or property) associated with this Agreement'
+    - doc_id: 0001213900-26-120630:ea031102801ex10-4.htm
+      stratum: technology
+      filer: Quanome Technologies, Inc.  (QNME)
+      text: Prices are exclusive of tax. Party A shall bear all sales, use, value added, goods and services and
+        similar transaction taxes arising under this Agreement and any Order.
+  edgar-ex10-withholding-gross-up:
+    corpus: edgar-ex10-payment-2022
+    kind: presence
+    short_description: Gross-up where the customer must withhold tax from a payment (signed services and technology
+      agreements, 2022 onward)
+    hypothesis: Where the customer must by law withhold tax from a payment, it must pay an additional amount so
+      that the supplier receives what it would have received with no withholding.
+    strata:
+      all:
+        n: 274
+        present: 33
+        absent: 241
+        unclear_excluded: 1
+        prevalence: 0.1204
+        wilson95:
+        - 0.0871
+        - 0.1643
+      technology:
+        n: 154
+        present: 24
+        absent: 130
+        unclear_excluded: 1
+        prevalence: 0.1558
+        wilson95:
+        - 0.107
+        - 0.2214
+      other-services:
+        n: 120
+        present: 9
+        absent: 111
+        unclear_excluded: 0
+        prevalence: 0.075
+        wilson95:
+        - 0.04
+        - 0.1364
+    caveat: 'MODEL-READ, AND NO EXPERT LABEL EXISTS FOR THIS TERM. The only check is consistency: two independent
+      readers agreed on 93% of the 29 exhibits read twice where both calls count. They both found it present in
+      only 3 of them, so agreement mostly reflects agreed absences. That is not a measure of accuracy. Every ''present''
+      rests on a quote found verbatim in the filed text, and every number on its appearing in that quote; ''absent''
+      has no quote behind it and is the weaker call. Payment terms often sit in an order form or fee schedule that
+      was not filed: a relationship whose exhibits send the subject there is unclear and left out of the figure.
+      Figures omitted under Item 601(b)(10)(iv) cannot be read. Services and technology agreements a public company
+      filed as material since 2022, found by a data-processing-addendum search or by the name of a technology agreement:
+      not a sample of all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 0.931
+      compared: 29
+    see_also: edgar-ex10-taxes-on-customer
+    exemplars:
+    - doc_id: 0001193125-26-472933:na-ex10_8.htm
+      stratum: technology
+      filer: Earlens Corp
+      text: Customer will make all payments of Fees to Tavus free and clear of, and without reduction for, any withholding
+        taxes; any such taxes imposed on payments of Fees to Tavus will be Customer's sole responsibility
+    - doc_id: 0001213900-26-120630:ea031102801ex10-4.htm
+      stratum: technology
+      filer: Quanome Technologies, Inc.  (QNME)
+      text: If applicable law requires Party A to withhold any tax, Party A shall gross up the payment so that Party
+        B receives the amount it would have received absent the withholding,
+    - doc_id: 0001140361-26-042809:ny20061458x9_ex10-4.htm
+      stratum: other-services
+      filer: Trinzic, Inc.  (TZIC)
+      text: the amount payable by the Applicable Payor to the Applicable Payee shall be increased as necessary so
+        that after all required deductions and withholdings have been made
+  edgar-ex10-fee-increase:
+    corpus: edgar-ex10-payment-2022
+    kind: presence
+    short_description: A stated mechanism for raising fees during the term or on renewal (signed services and technology
+      agreements, 2022 onward)
+    hypothesis: 'The fees or rates may rise during the term or on renewal by a mechanism the agreement states: on
+      the supplier''s notice, by a stated percentage, or by a published index. Fees that change only by agreement
+      or with volume are absent.'
+    strata:
+      all:
+        n: 267
+        present: 91
+        absent: 176
+        unclear_excluded: 8
+        prevalence: 0.3408
+        wilson95:
+        - 0.2866
+        - 0.3996
+      technology:
+        n: 149
+        present: 54
+        absent: 95
+        unclear_excluded: 6
+        prevalence: 0.3624
+        wilson95:
+        - 0.2896
+        - 0.4422
+      other-services:
+        n: 118
+        present: 37
+        absent: 81
+        unclear_excluded: 2
+        prevalence: 0.3136
+        wilson95:
+        - 0.2368
+        - 0.402
+    caveat: 'MODEL-READ, AND NO EXPERT LABEL EXISTS FOR THIS TERM. The only check is consistency: two independent
+      readers agreed on 100% of the 28 exhibits read twice where both calls count. That is not a measure of accuracy.
+      Every ''present'' rests on a quote found verbatim in the filed text, and every number on its appearing in
+      that quote; ''absent'' has no quote behind it and is the weaker call. Payment terms often sit in an order
+      form or fee schedule that was not filed: a relationship whose exhibits send the subject there is unclear and
+      left out of the figure. Figures omitted under Item 601(b)(10)(iv) cannot be read. Services and technology
+      agreements a public company filed as material since 2022, found by a data-processing-addendum search or by
+      the name of a technology agreement: not a sample of all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 1.0
+      compared: 28
+    see_also: vendor-renewal-price-increase-cap
+    exemplars:
+    - doc_id: 0001193125-26-472933:na-ex10_8.htm
+      stratum: technology
+      filer: Earlens Corp
+      text: Tavus reserves the right to modify the Fees payable hereunder upon written notice to Customer at least
+        sixty (60) days prior to the end of the then-current term.
+    - doc_id: 0001941536-26-000040:exhibit101toq3formxbridg.htm
+      stratum: other-services
+      filer: Bridger Aerospace Group Holdings, Inc.  (BAER, BAERW)
+      text: The Flight-Hour Rate shall escalate at [***] percent ([***]%) per annum commencing January 1, 2028,
+        and each January 1 thereafter for the duration of the Term.
+    - doc_id: 0001493152-26-048438:ex10-11.htm
+      stratum: other-services
+      filer: LIS Technologies Inc
+      text: Rates will be escalated by [*****] at the beginning of each calendar year.
+  edgar-ex10-fee-increase-index-linked:
+    corpus: edgar-ex10-payment-2022
+    kind: presence
+    short_description: Fee increases tied to or capped by a published index (CPI) (signed services and technology
+      agreements, 2022 onward)
+    hypothesis: 'Of agreements with a stated mechanism for raising fees: the rise is tied to, or capped by, a published
+      index such as the CPI.'
+    strata:
+      all:
+        n: 91
+        present: 24
+        absent: 67
+        unclear_excluded: 0
+        prevalence: 0.2637
+        wilson95:
+        - 0.1841
+        - 0.3625
+        not_applicable: 184
+      technology:
+        n: 54
+        present: 14
+        absent: 40
+        unclear_excluded: 0
+        prevalence: 0.2593
+        wilson95:
+        - 0.1612
+        - 0.3893
+        not_applicable: 101
+      other-services:
+        n: 37
+        present: 10
+        absent: 27
+        unclear_excluded: 0
+        prevalence: 0.2703
+        wilson95:
+        - 0.154
+        - 0.4298
+        not_applicable: 83
+    caveat: 'MODEL-READ, AND NO EXPERT LABEL EXISTS FOR THIS TERM. The only check is consistency: two independent
+      readers agreed on 100% of the 28 exhibits read twice where both calls count. That is not a measure of accuracy.
+      CONDITIONAL: a share of the agreements with a stated mechanism for raising fees, never of all. The index link:
+      the two readers agreed in 11 of 11 exhibits where both found a mechanism. Every ''present'' rests on a quote
+      found verbatim in the filed text, and every number on its appearing in that quote; ''absent'' has no quote
+      behind it and is the weaker call. Payment terms often sit in an order form or fee schedule that was not filed:
+      a relationship whose exhibits send the subject there is unclear and left out of the figure. Figures omitted
+      under Item 601(b)(10)(iv) cannot be read. Services and technology agreements a public company filed as material
+      since 2022, found by a data-processing-addendum search or by the name of a technology agreement: not a sample
+      of all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 1.0
+      compared: 28
+    see_also: edgar-ex10-fee-increase
+    exemplars:
+    - doc_id: 0000950103-26-015848:dp255212_ex1004.htm
+      stratum: other-services
+      filer: HERTZ GLOBAL HOLDINGS, INC  (HTZ, HTZWW)
+      text: the portion of such Service Fees attributable to the internal costs of THC or any of its Affiliates
+        shall be increased by a percentage equal to the percentage increase (if any) in CPI
+    - doc_id: 0001213900-26-102445:ea030636601ex10-1.htm
+      stratum: technology
+      filer: Cuentas Inc.  (CUEN, CUENW)
+      text: the Energy Charge and the fixed monthly Colocation & Admin charge shall automatically increase by the
+        percentage increase, if any, in the Consumer Price Index for All Urban Consumers (CPI-U)
+    - doc_id: 0001140361-26-035517:ny20077915x3_ex10-39.htm
+      stratum: other-services
+      filer: Passage BIO, Inc.  (PASG)
+      text: 'the greater of: (i) [***]; or (ii) the average increase in the applicable inflation index of the Facility’s
+        location since the last Price adjustment.'
+  edgar-ex10-payment-period-magnitude:
+    corpus: edgar-ex10-payment-2022
+    kind: distribution
+    short_description: Payment period — magnitude (days from invoice) (signed services and technology agreements,
+      2022 onward)
+    hypothesis: 'Of agreements stating a payment period: the days allowed for an ordinary undisputed invoice, where
+      one number is stated (a month counted as 30 days).'
+    strata:
+      all:
+        n_present: 224
+        n_parsed: 156
+        coverage: 0.6964
+        unit: days
+        p25: 30.0
+        p50: 30.0
+        p75: 30.0
+        min: 2
+        max: 90
+        top_values:
+        - - 30
+          - 90
+        - - 45
+          - 14
+        - - 10
+          - 10
+        - - 15
+          - 10
+        - - 60
+          - 10
+        - - 5
+          - 5
+      technology:
+        n_present: 120
+        n_parsed: 80
+        coverage: 0.6667
+        unit: days
+        p25: 15.0
+        p50: 30.0
+        p75: 30.0
+        min: 5
+        max: 90
+        top_values:
+        - - 30
+          - 45
+        - - 10
+          - 9
+        - - 15
+          - 6
+        - - 45
+          - 6
+        - - 60
+          - 4
+        - - 7
+          - 3
+      other-services:
+        n_present: 104
+        n_parsed: 76
+        coverage: 0.7308
+        unit: days
+        p25: 30.0
+        p50: 30.0
+        p75: 30.0
+        min: 2
+        max: 90
+        top_values:
+        - - 30
+          - 45
+        - - 45
+          - 8
+        - - 60
+          - 6
+        - - 15
+          - 4
+        - - 5
+          - 3
+        - - 20
+          - 2
+    caveat: 'MODEL-READ, AND NO EXPERT LABEL EXISTS FOR THIS TERM. The only check is consistency: two independent
+      readers agreed on 97% of the 29 exhibits read twice where both calls count. That is not a measure of accuracy.
+      The number: the two readers gave the same one in 14 of 14 exhibits where both gave one. Every ''present''
+      rests on a quote found verbatim in the filed text, and every number on its appearing in that quote; ''absent''
+      has no quote behind it and is the weaker call. Payment terms often sit in an order form or fee schedule that
+      was not filed: a relationship whose exhibits send the subject there is unclear and left out of the figure.
+      Figures omitted under Item 601(b)(10)(iv) cannot be read. Services and technology agreements a public company
+      filed as material since 2022, found by a data-processing-addendum search or by the name of a technology agreement:
+      not a sample of all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 0.9655
+      compared: 29
+    source_presence_position: edgar-ex10-payment-period
+  edgar-ex10-late-payment-interest-magnitude:
+    corpus: edgar-ex10-payment-2022
+    kind: distribution
+    short_description: Late-payment interest — magnitude (percent per year) (signed services and technology agreements,
+      2022 onward)
+    hypothesis: 'Of agreements charging interest on overdue amounts: the rate as a percentage per year, where a
+      fixed percentage is stated (a monthly rate times twelve; floating rates and ''the maximum the law allows''
+      alone are not counted).'
+    strata:
+      all:
+        n_present: 141
+        n_parsed: 65
+        coverage: 0.461
+        unit: percent per year
+        p25: 12.0
+        p50: 18.0
+        p75: 18.0
+        min: 1
+        max: 60
+        top_values:
+        - - 18
+          - 34
+        - - 12
+          - 19
+        - - 6
+          - 2
+        - - 24
+          - 2
+      technology:
+        n_present: 75
+        n_parsed: 37
+        coverage: 0.4933
+        unit: percent per year
+        p25: 12.0
+        p50: 18.0
+        p75: 18.0
+        min: 1.5
+        max: 30
+        top_values:
+        - - 18
+          - 19
+        - - 12
+          - 12
+        - - 24
+          - 2
+      other-services:
+        n_present: 66
+        n_parsed: 28
+        coverage: 0.4242
+        unit: percent per year
+        p25: 12.0
+        p50: 18.0
+        p75: 18.0
+        min: 1
+        max: 60
+        top_values:
+        - - 18
+          - 15
+        - - 12
+          - 7
+    caveat: 'MODEL-READ, AND NO EXPERT LABEL EXISTS FOR THIS TERM. The only check is consistency: two independent
+      readers agreed on 100% of the 29 exhibits read twice where both calls count. That is not a measure of accuracy.
+      The number: the two readers gave the same one in 4 of 4 exhibits where both gave one (too few to test). Every
+      ''present'' rests on a quote found verbatim in the filed text, and every number on its appearing in that quote;
+      ''absent'' has no quote behind it and is the weaker call. Payment terms often sit in an order form or fee
+      schedule that was not filed: a relationship whose exhibits send the subject there is unclear and left out
+      of the figure. Figures omitted under Item 601(b)(10)(iv) cannot be read. Services and technology agreements
+      a public company filed as material since 2022, found by a data-processing-addendum search or by the name of
+      a technology agreement: not a sample of all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 1.0
+      compared: 29
+    source_presence_position: edgar-ex10-late-payment-interest

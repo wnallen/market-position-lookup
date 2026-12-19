@@ -18,26 +18,6 @@
 #     entry and add the alias in the same change.
 gaps:
   # --- money ---
-  - id: payment-terms
-    title: Payment terms, late-payment interest and fee disputes
-    phrases: [payment terms, payment term, net 30, net 45, net 60, net 90, late payment,
-      late payment interest, interest on late payments, late fee, late charge, invoicing,
-      invoice dispute, disputed invoice, fee dispute, disputed fees, payment period]
-    why: CUAD has no payment category and the vendor rubric records no payment field, so no
-      lens counts payment periods, late-payment interest or the right to withhold disputed
-      amounts.
-  - id: taxes
-    title: Taxes, withholding and gross-up
-    phrases: [taxes, tax, withholding tax, gross-up, sales tax, vat]
-    why: Not a CUAD category and not a field in the vendor rubric.
-  - id: price-indexation
-    title: Price indexation (CPI and other escalators)
-    phrases: [cpi, cpi increase, indexation, inflation adjustment, cola]
-    why: The vendor rubric records whether renewal price increases are capped at all, not the
-      index or percentage used.
-    related: [vendor-renewal-price-increase-cap]
-    related_note: Counts vendors whose terms cap renewal increases by any formula; it does not
-      isolate CPI-linked caps.
   - id: usage-commercials
     title: Usage limits, overages, true-ups and acceptable use
     phrases: [usage limits, usage limit, overage, overage fees, true-up,

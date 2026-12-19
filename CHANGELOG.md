@@ -7,6 +7,34 @@ that were not published; the candidates table in `README.md` carries their concl
 
 - **Unreleased**
 
+  - **2026-12-19** — payment terms in signed agreements: 279 -> 289 positions, 12 -> 13
+    corpora, 23 -> 20 known gaps; no existing figure moved. Every exhibit of the 275 EX-10
+    relationships (295 exhibits) was read again under `references/ex10-payment-rubric.md`,
+    fixed before reading, by `scripts/build_index_ex10_payment.py` (corpus
+    `edgar-ex10-payment-2022`); the steps and gate are those of the clause reading, whose
+    `prepare` and `collect` now take the seed, rubric and output as arguments. First readings
+    all by claude-opus, thirty blind second readings all by claude-sonnet. Second-reader
+    agreement: payment period 28/29, late interest 29/29, withholding disputed amounts 29/30,
+    suspension for non-payment 28/30, taxes on the customer 29/29, withholding gross-up 27/29
+    (both readers found it in only 3), fee increase 28/28, index link 11/11, days 14/14,
+    yearly rate 4/4 (too few to test). Nothing withheld; no quote failed its check. Figures
+    (all relationships): a payment period counted from the invoice 224/266 (84%), median 30
+    days (p25 to p75 all 30; 45 and 60 days in 14 and 10 of 156); late-payment interest
+    141/273 (52%), median 18% a year (12% to 18%; a stated rate in 65 of the 141); customer may
+    withhold disputed amounts 133/275 (48%); suspension for non-payment 112/275 (41%); taxes on the customer 161/274
+    (59%); withholding gross-up 33/274 (12%); a stated fee-increase mechanism 91/267 (34%),
+    index-linked in 24 of those 91 (26%). Nine relationships send the payment period to a
+    document not on file and are left out of it. The known gaps `payment-terms`, `taxes` and
+    `price-indexation` are deleted and their phrases are aliases of the new positions.
+    One first reading was corrected on review and is listed under `corrections` in the readings
+    and the audit: a late-interest clause stating "1.5%" with no period had been recorded as 1.5%
+    a year; the rubric records a rate only where its period is stated, so the rate is left out
+    (interest is still counted as charged).
+    `review_contract.py` does not yet read a contract under this rubric. Stale figures in the
+    README and SKILL corrected against the index: 40 self-serve and 24 prosumer vendor
+    records (not 39 and 25), 44 pinned and 38 verified archive records (not 50 and 44), 20
+    known gaps.
+
   - **2026-12-13** — four hardening fixes from a security and quality audit, and a lint step;
     no figure moved. (1) `vendor_second_reading.py` fetched vendor pages with `curl -L` and no
     limit on where a redirect led; curl is now held to https at every hop, ten redirects and

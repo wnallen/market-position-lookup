@@ -48,6 +48,23 @@ reading, with one made stricter for the questions that hang on another):
     relationship has it; unclear if none has it and any exhibit sends it to a document not on
     file or failed its quote check; otherwise absent. A number comes from the exhibit whose
     quote is used, else the first other exhibit that states one.
+
+Added on 2026-12-19 after the first build, and fixed before any exhibit was read again:
+
+  * TARGETED RE-READ. The random thirty held almost no exhibit with a limit, a basket or an
+    acceptance procedure, so agreement on those terms was agreement on absence. Every exhibit
+    in which the first reader found one of TARGETED (below), and which the random thirty had
+    not already covered, is read again in full, under the whole rubric, by a reader of a
+    different model that knows neither the first reading nor why the exhibit was chosen:
+
+        prepare-targeted --run <dir> --first-run <dir of the first reading>
+        collect-targeted --run <dir> --model M
+
+    For each term in TARGETED_REPORT the audit gives, of the exhibits where the first reader
+    found it and a second reading exists, the share where the second reader found it too
+    ("confirmed"). The share prints in the caveat. A term confirmed in under 75% of them is
+    withheld. This is not a random sample and does not enter the 90% gate: it tests the
+    'present' calls only, and a term both readers miss is still invisible to it.
 """
 import argparse
 import collections
@@ -138,6 +155,98 @@ def _view(r, key):
         return r[key]["present"]
     f = next(f for f, (k, _t) in NUMBERS.items() if k == key)
     return r[f].get(key) if r[f]["present"] is True else None
+
+
+TARGETED = ("indemnity_own_limit", "indemnity_within_general_cap", "indemnity_basket", "acceptance_procedure")
+TARGETED_REPORT = TARGETED + ("deemed_acceptance", "repeated_failure_exit")
+TARGETED_SEED = 2026121903
+CONFIRM_FLOOR = 0.75
+
+
+def prepare_targeted(run, first_run):
+    """Lay out for a second reader every exhibit whose first reading found a TARGETED term and which
+    was not read twice already. The text is the text the first reader was given."""
+    import random
+    import shutil
+    rd = load()
+    done = {s["id"] for s in rd["second_readings"]}
+    want = {r["id"] for r in rd["readings"] if r["id"] not in done
+            and any(r[f]["present"] is True for f in TARGETED)}
+    with open(os.path.join(first_run, "keymap.json")) as fh:
+        first = {m["key"]: (name, m) for name, m in json.load(fh).items() if m["src"] == "edgar"}
+    items = sorted(want)
+    random.Random(TARGETED_SEED).shuffle(items)
+    keymap, batch, load_ = {}, 0, None
+    for n, eid in enumerate(items, 1):
+        name0, m = first[eid]
+        if load_ is None or load_[0] >= clauses.first.BATCH_DOCS or load_[1] + m["words"] > clauses.first.BATCH_WORDS:
+            batch, load_ = batch + 1, [0, 0]
+        load_ = [load_[0] + 1, load_[1] + m["words"]]
+        b, name = f"t{batch:03d}", f"doc_{n:03d}"
+        os.makedirs(os.path.join(run, b, "docs"), exist_ok=True)
+        os.makedirs(os.path.join(run, b, "out"), exist_ok=True)
+        shutil.copy(os.path.join(first_run, m["batch"], "docs", name0 + ".txt"),
+                    os.path.join(run, b, "docs", name + ".txt"))
+        keymap[name] = {"src": "edgar-targeted", "key": eid, "words": m["words"], "batch": b}
+    with open(os.path.join(run, "keymap.json"), "w") as fh:
+        json.dump(keymap, fh, indent=1)
+    print(f"{run}: {len(keymap)} exhibits in {batch} batches, {sum(m['words'] for m in keymap.values())} words")
+
+
+def collect_targeted(run, model):
+    with open(os.path.join(run, "keymap.json")) as fh:
+        keymap = json.load(fh)
+    rd = load()
+    by_first = {r["id"]: r["reader_model"] for r in rd["readings"]}
+    today, out, missing = datetime.date.today().isoformat(), [], []
+    for name, meta in sorted(keymap.items()):
+        try:
+            with open(os.path.join(run, meta["batch"], "out", name + ".json")) as fh:
+                raw = json.load(fh)
+        except (OSError, ValueError):
+            missing.append(name)
+            continue
+        with open(os.path.join(run, meta["batch"], "docs", name + ".txt")) as fh:
+            out.append({"id": meta["key"], "read": today, "reader_model": model, **reading_of(raw, fh.read())})
+    if missing:
+        raise SystemExit(f"missing outputs: {missing}")
+    same = [r["id"] for r in out if by_first.get(r["id"]) == model]
+    if same:
+        raise SystemExit(f"read by the model of the first reading: {same}")
+    rd["targeted_second_readings_note"] = (
+        "every exhibit in which the first reader found one of " + ", ".join(TARGETED) + " and which the random "
+        "second readings had not covered, read again blind by a reader of a different model (" + model + "); "
+        "chosen by the first reading, so not a random sample: a check on the 'present' calls, never counted "
+        "and never part of the 90% gate")
+    rd["targeted_second_readings"] = out
+    with open(READINGS, "w") as fh:
+        yaml.safe_dump(rd, fh, sort_keys=False, width=110, allow_unicode=True)
+    print(f"{len(out)} targeted second readings")
+
+
+def targeted_check(rd):
+    """Of the exhibits where the first reader found a term and a second reading exists (random or
+    targeted), how often the second reader found it too. None before the targeted re-read."""
+    if not rd.get("targeted_second_readings"):
+        return None
+    firsts = {r["id"]: r for r in rd["readings"]}
+    seconds = {s["id"]: s for s in rd["second_readings"]}
+    seconds.update({s["id"]: s for s in rd["targeted_second_readings"]})
+    out = {}
+    for f in TARGETED_REPORT:
+        found = [i for i, r in firsts.items() if r[f]["present"] is True]
+        calls = [seconds[i][f]["present"] for i in found if i in seconds]
+        calls = [c for c in calls if c is not None]
+        row = terms._rate(sum(1 for c in calls if c is True), len(calls))
+        out[f] = {"first_reader_found": len(found), "read_again": row["compared"], "confirmed": row["agree"],
+                  "share": row["agreement"], "wilson95": row["wilson95"],
+                  "passed": None if not calls else row["agreement"] >= CONFIRM_FLOOR}
+    key, f = "days", "deemed_acceptance"
+    both = [(firsts[i][f].get(key), s[f].get(key)) for i, s in seconds.items()
+            if i in firsts and firsts[i][f]["present"] is True and s[f]["present"] is True]
+    both = [(a, b) for a, b in both if a is not None and b is not None]
+    out[key] = {"both_gave_a_number": len(both), "same": sum(1 for a, b in both if a == b)}
+    return {"exhibits_read_again": len(rd["targeted_second_readings"]), "floor": CONFIRM_FLOOR, "fields": out}
 
 
 def second_reader_check(rd):
@@ -268,6 +377,7 @@ def _applies(f):
 
 def build_positions(recs, audit):
     second = audit["second_reader"]["fields"]
+    targeted = (audit.get("targeted_re_read") or {}).get("fields", {})
     positions, withheld = {}, {}
 
     def caveat(key, extra=""):
@@ -278,6 +388,12 @@ def build_positions(recs, audit):
                 f"twice{where} where both calls count")
         rare = (f" They both found it present in {'none' if not a['both_present'] else 'only ' + str(a['both_present'])} "
                 "of them, so agreement mostly reflects agreed absences." if a.get("both_present", 99) < 5 else "")
+        t = targeted.get(key)
+        if t and t.get("read_again"):
+            rare += (f" Every exhibit in which the first reader found it and a second reading exists "
+                     f"({t['read_again']} of {t['first_reader_found']}) was read again blind by a reader of a "
+                     f"different model, which found it too in {t['confirmed']} ({t['share']:.0%}); those exhibits "
+                     "were chosen by the first reading, so this tests the 'present' calls only.")
         root = parent or key
         tail = _ELSEWHERE["acceptance_procedure" if root == "acceptance_procedure" else "indemnity"]
         return (f"MODEL-READ, AND NO EXPERT LABEL EXISTS FOR THIS TERM. The only check is consistency: {note}."
@@ -304,6 +420,9 @@ def build_positions(recs, audit):
         if parent and PRESENCE[parent][0] not in positions:
             withheld[pid] = [parent]
             continue
+        if targeted.get(f, {}).get("passed") is False:
+            withheld[pid] = [f + " (the second reader confirmed under 75% of the first reader's finds)"]
+            continue
         if see and see.startswith("edgar-ex10-indemnity") and see not in positions:
             see = None
         if see == "edgar-ex10-acceptance-procedure" and see not in positions:
@@ -328,6 +447,9 @@ def build_positions(recs, audit):
         extra = ("CONDITIONAL: of agreements with the term, never of all. "
                  f"The number: the two readers gave the same one in {a['agree']} of {a['compared']} exhibits where "
                  "both gave one" + ("" if a["passed"] is not None else " (too few to test)") + ". ")
+        if targeted.get(key, {}).get("both_gave_a_number"):
+            extra += (f"With the targeted re-read: the same number in {targeted[key]['same']} of "
+                      f"{targeted[key]['both_gave_a_number']}. ")
         parent = PARENT[f]
         on = lambda r, f=f, parent=parent: (r[f]["present"] is True                    # noqa: E731
                                             and (parent is None or r[parent]["present"] is True))
@@ -363,6 +485,12 @@ def build(into):
                    "listed above; at the level of the relationship such a term is counted only where the parent "
                    "is present in some exhibit of it."],
     }
+    tc = targeted_check(rd)
+    if tc:
+        audit["targeted_re_read"] = tc
+        audit["limits"].append(
+            "The targeted re-read covers exhibits chosen because the first reader found a term there. It shows "
+            "how often a second reader finds the term in the same exhibit, not how often either misses it.")
     positions, withheld = build_positions(recs, audit)
     audit["indexed"], audit["withheld"] = sorted(positions), withheld
     with open(AUDIT, "w") as fh:
@@ -433,6 +561,12 @@ if __name__ == "__main__":
     c.add_argument("--default-model", required=True, help="model of a first-reading batch not named in --models")
     c.add_argument("--second-model", required=True, help="model of a second-reading batch not named in --models")
     c.add_argument("--models", help="lines of '<batch> <model>' for batches read by another model")
+    pt = sub.add_parser("prepare-targeted")
+    pt.add_argument("--run", required=True)
+    pt.add_argument("--first-run", required=True)
+    ct = sub.add_parser("collect-targeted")
+    ct.add_argument("--run", required=True)
+    ct.add_argument("--model", required=True)
     b = sub.add_parser("build")
     b.add_argument("--into")
     args = ap.parse_args()
@@ -441,5 +575,9 @@ if __name__ == "__main__":
     elif args.cmd == "collect":
         clauses.collect(args.run, args.default_model, args.second_model, args.models, reading_of=reading_of,
                         out=READINGS, seed=SEED, rubric=RUBRIC)
+    elif args.cmd == "prepare-targeted":
+        prepare_targeted(args.run, args.first_run)
+    elif args.cmd == "collect-targeted":
+        collect_targeted(args.run, args.model)
     else:
         build(args.into)

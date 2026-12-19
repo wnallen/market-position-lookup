@@ -44,7 +44,7 @@ python3 $Q query "non-solicit"                       # ambiguous by design: list
 python3 $Q query nda-18 --stratum sec-filed          # the full market read
 python3 $Q query cuad-most-favored-nation --posture resist   # read it from the resisting side
 python3 $Q check cuad-renewal-notice-magnitude "45 days"     # is THIS number market?
-python3 $Q query "indemnity cap"                     # KNOWN GAP: not measured, why, and the nearest positions
+python3 $Q query "step-in rights"                    # KNOWN GAP: not measured, why, and the nearest positions
 python3 $Q gaps                                      # everything the index knows it does not measure
 python3 $Q vendor "Salesforce"                       # the paper across the table: where to push, what they signed
 python3 $Q moves                                     # signed deals beside the same vendor's opening paper
@@ -168,6 +168,15 @@ page still matches the index.
   thirty blind and every term reached 90% agreement, which is consistency, not accuracy.
   Payment terms often sit in an order form that was not filed; such relationships are unclear
   and left out of the figure.
+  (11) Indemnity terms and acceptance in the same agreements — the 275 relationships of (7),
+  every exhibit MODEL-READ once more on 2026-12-19 under a rubric fixed beforehand: whether
+  either party gives an indemnity and, of those that do, whether it has its own limit, sits
+  under the general cap, or has a basket; notice of claims, the effect of late notice,
+  control of the defence and consent to settle; and an acceptance procedure for
+  deliverables with, of those that have one, deemed acceptance (and its days) and an exit
+  after repeated failure. No expert label exists: a reader of a different model re-read a
+  random thirty blind and every term reached 90% agreement (all but two 100%), which is
+  consistency, not accuracy; the dependent terms rest on few doubly-read agreements.
 - **Statistics:** per position × stratum: present-share and addressed-either-way share, each with
   a Wilson 95% score interval. Contradiction is reported separately from silence — an active
   counter-position in market drafts is negotiation-relevant information that a bare presence rate
@@ -203,8 +212,8 @@ page still matches the index.
   liability", "non-solicit", "evergreen") to position ids so a vocabulary miss is not
   reported as out-of-corpus. Aliases affect resolution only, never statistics.
 - **Known gaps:** `data/coverage-gaps.yaml` lists provisions negotiators ask about that no
-  position measures (data residency, indemnity
-  caps, step-in rights, the sizes of earn-outs, escrows and caps in private deals, and others; `gaps` lists all of them). A term naming one returns KNOWN GAP
+  position measures (data residency, the amount of an
+  indemnity cap, step-in rights, the sizes of earn-outs, escrows and caps in private deals, and others; `gaps` lists all of them). A term naming one returns KNOWN GAP
   — the reason, and the nearest positions with a note on how they differ — instead of a bare
   NO MATCH, so "no figure exists" is told apart from "phrase not recognised". A gap never
   carries a figure; exit code 2 and the JSON gate `NO_MATCH` are unchanged, with a
@@ -367,6 +376,8 @@ market-position-lookup/               # the repository, named for the skill
 │   ├── ex10-clauses-audit.json       # second-reader agreement on that reading, field by field; what was indexed
 │   ├── edgar-ex10-payment-readings.yaml # the 275 relationships read for payment period, late interest, disputed amounts, suspension, taxes and fee increases
 │   ├── ex10-payment-audit.json       # second-reader agreement on that reading, field by field; what was indexed
+│   ├── edgar-ex10-indemnity-readings.yaml # the 275 relationships read for indemnity limits, baskets and claims procedure, and for acceptance
+│   ├── ex10-indemnity-audit.json     # second-reader agreement on that reading, field by field; what was indexed
 │   ├── edgar-nda-residuals-readings.yaml # the 143 deal NDAs read again for residuals, with 30 blind second readings
 │   ├── vendor-reharvest.yaml         # vendors re-read from their current documents: batches, readings and what moved
 │   ├── edgar-ex10-terms-readings.yaml # the technology exhibits read again for negotiated terms: 170 readings, 30 second readings
@@ -383,6 +394,7 @@ market-position-lookup/               # the repository, named for the skill
 │   ├── ex10-data-return-rubric.md    # the tightened rubric for return or deletion at exit
 │   ├── ex10-clauses-rubric.md        # the fixed rubric for termination, assignment, disputes, insurance, personnel and residuals
 │   ├── ex10-payment-rubric.md        # the fixed rubric for payment, taxes and fee increases
+│   ├── ex10-indemnity-acceptance-rubric.md # the fixed rubric for indemnity terms and acceptance
 │   ├── nda-residuals-rubric.md       # the fixed rubric for residuals in the deal NDAs
 │   ├── adjudication-rubric.md        # the rubric the two adjudicators followed on reader-vs-expert disagreements
 │   ├── vendor-harvest-protocol.md    # per-vendor harvest + extraction rubric
@@ -402,6 +414,7 @@ market-position-lookup/               # the repository, named for the skill
     ├── build_index_ex10_data_terms.py # the data-terms reading of the technology relationships: prepare | collect | build
     ├── build_index_ex10_clauses.py   # the clause reading of the 275 relationships: prepare | collect | build
     ├── build_index_ex10_payment.py   # the payment-terms reading of the same relationships: prepare | collect | build
+    ├── build_index_ex10_indemnity.py # the indemnity-terms and acceptance reading of the same relationships: prepare | collect | build
     ├── build_index_nda_residuals.py  # the residuals reading of the deal NDAs: prepare | collect (build_index_nda_edgar.py builds it)
     ├── vendor_dpa_terms.py           # the vendors' DPAs read for their terms: prepare | collect (first reading, and the seeded second)
     ├── rebuild_check.py              # the whole rebuild recipe in a scratch copy, compared with the shipped index and audits
@@ -461,7 +474,7 @@ market-position-lookup/               # the repository, named for the skill
 
 Everything on the original roadmap has shipped; `CHANGELOG.md` is the record. Each row gives
 the counts as they stood at that release; later releases moved some (617 merger agreements
-are now 612, 31 known gaps are now 20, 40 vendors with an SLA are now 43). Methodology above
+are now 612, 31 known gaps are now 19, 40 vendors with an SLA are now 43). Methodology above
 has the current figures.
 
 | Item | Shipped | What it is |
@@ -480,6 +493,7 @@ has the current figures.
 | P8 and side layers | v0.16.0 | LEDGAR as a floor corpus; ACORD precedents; signed agreements |
 | SLA detail, named vendors | v0.17.0 | Vendors named behind every figure; DPAs and SLAs read; four SLA detail positions |
 | SEC-filed signed agreements | v0.18.0 | Ten EDGAR exhibits read as signed-agreement cases; EDGAR survey and client |
+| Indemnity terms and acceptance in signed agreements | Unreleased (2026-12-19) | The 275 relationships read again for an indemnity's own limit, the general cap, a basket, claim notice, late notice, control of the defence, consent to settle, an acceptance procedure, deemed acceptance and exit after repeated failure: 12 `edgar-ex10-*` positions (corpus `edgar-ex10-indemnity-acceptance-2022`); the acceptance gap closed and the indemnity-cap gap narrowed to amounts. Not yet part of `review_contract.py` |
 | Payment terms in signed agreements | Unreleased (2026-12-19) | The 275 relationships read again for payment period, late-payment interest, withholding of disputed amounts, suspension for non-payment, taxes, withholding gross-up and fee increases: 10 `edgar-ex10-*` positions (corpus `edgar-ex10-payment-2022`); three known gaps closed. Not yet part of `review_contract.py` |
 | Single-contract review | v0.31.0 | `review_contract.py`: one services, technology or confidentiality agreement read under the index's own rubrics and set beside its figures; off-market by the whole interval only; a report, not a redline |
 | Private-target deal terms, 2022 on | v0.31.0 | 150 of 975 stock, equity and asset purchase agreements model-read at random: earn-out, escrows, R&W insurance, working-capital adjustment, seller non-compete, indemnity basket and cap, survival and its period: 10 `edgar-pd-*` positions |

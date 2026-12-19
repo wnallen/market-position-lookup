@@ -7,6 +7,30 @@ that were not published; the candidates table in `README.md` carries their concl
 
 - **Unreleased**
 
+  - **2026-12-19** — indemnity terms and acceptance in the signed agreements: 290 -> 302
+    positions, 13 -> 14 corpora; no existing figure moved. Each of the 275 services and
+    technology relationships (295 exhibits) was read again under
+    `references/ex10-indemnity-acceptance-rubric.md`, fixed and committed before reading, by
+    `scripts/build_index_ex10_indemnity.py` (corpus `edgar-ex10-indemnity-acceptance-2022`);
+    the steps and gate are those of the payment reading. Every quote was found verbatim (0
+    not found, 0 numbers dropped). Second readers of a different model re-read 30 exhibits
+    blind: 100% agreement on nine terms, 97% (28 of 29) on control of the defence and on
+    consent to settle; nothing was withheld. Figures (share, Wilson 95%):
+    an indemnity by either party 95.3% of 274 (92.1-97.2). Of the 261 with one: its own
+    limit 11.1% (7.9-15.5); expressly under the general cap 8.4% (5.6-12.4); a basket or
+    deductible 0.8% (2 agreements). Of 258: notice of claims 62.8% (56.8-68.5); relief only
+    where late notice prejudices 27.1% (22.1-32.9); indemnitor controls the defence 59.3%
+    (53.2-65.1); consent needed to settle 47.3% (41.3-53.4). An acceptance procedure 24.4%
+    of 266 (19.7-29.9; 9 relationships send it to an unfiled document and are left out). Of
+    the 65 with one: deemed acceptance 69.2% (57.2-79.1); an exit after repeated failure
+    41.5% (30.4-53.7). Deemed-acceptance days: 18 parsed of 45 (median 12.5, most often 5
+    and 30) - below the gate of 30, so INSUFFICIENT. Limits: the own-limit, general-cap and
+    basket terms were found by both readers in at most one doubly-read exhibit, so their
+    agreement is agreement on absence; deemed acceptance and the failure exit were compared
+    in 6. Known gaps 20 -> 19: `acceptance` closed; `indemnity-cap` narrowed to
+    `indemnity-cap-amount` (the sizes are not summarised). Aliases, a workbench issue
+    (Acceptance of deliverables) and tests added; `rebuild_check.py` rebuilds the corpus.
+
   - **2026-12-19** — Workbench reorganised around what a negotiator comes to do; no figure,
     position or gate moved, and the page still takes every figure from `build_query_payload`.
     The tab strip of corpus lenses is replaced by four sections (Overview, Provisions,

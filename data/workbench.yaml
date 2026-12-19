@@ -30,6 +30,7 @@ vintage:
   edgar-private-deals-2022: {label: "agreements filed 2022 to November 2026", end: 2026}
   edgar-ex10-clauses-2022: {label: "agreements filed 2022 to November 2026", end: 2026}
   edgar-ex10-payment-2022: {label: "agreements filed 2022 to November 2026", end: 2026}
+  edgar-ex10-indemnity-acceptance-2022: {label: "agreements filed 2022 to November 2026", end: 2026}
 
 corpus_short:
   contractnli-v1: ContractNLI
@@ -45,6 +46,7 @@ corpus_short:
   edgar-private-deals-2022: EDGAR 2022+ private-target deals
   edgar-ex10-clauses-2022: EDGAR 2022+ termination, assignment, disputes, insurance
   edgar-ex10-payment-2022: EDGAR 2022+ payment, taxes, fee increases
+  edgar-ex10-indemnity-acceptance-2022: EDGAR 2022+ indemnity terms, acceptance
 
 topics:
   - id: liability
@@ -70,7 +72,11 @@ topics:
                 edgar-ex10-insurance-cyber-limit-magnitude,
                 edgar-tech-supplier-ip-indemnity, edgar-tech-supplier-data-indemnity,
                 edgar-tech-supplier-general-indemnity, edgar-tech-customer-indemnity,
-                edgar-tech-cap-carveout-indemnification]
+                edgar-tech-cap-carveout-indemnification,
+                edgar-ex10-indemnity, edgar-ex10-indemnity-own-limit,
+                edgar-ex10-indemnity-within-general-cap, edgar-ex10-indemnity-basket,
+                edgar-ex10-indemnity-claim-notice, edgar-ex10-indemnity-late-notice-prejudice,
+                edgar-ex10-indemnity-defence-control, edgar-ex10-indemnity-settlement-consent]
   - id: term-renewal
     title: Term, renewal and price
     also: [auto-renewal, evergreen, notice of non-renewal, price increase, uplift]
@@ -164,6 +170,11 @@ topics:
                 edgar-ex10-taxes-on-customer, edgar-ex10-withholding-gross-up,
                 edgar-ex10-fee-increase, edgar-ex10-fee-increase-index-linked,
                 vendor-renewal-price-increase-cap]
+  - id: acceptance
+    title: Acceptance of deliverables
+    also: [acceptance testing, acceptance criteria, deemed acceptance, rejection, acceptance period]
+    positions: [edgar-ex10-acceptance-procedure, edgar-ex10-deemed-acceptance,
+                edgar-ex10-deemed-acceptance-magnitude, edgar-ex10-acceptance-failure-exit]
   - id: boilerplate
     title: Amendment and boilerplate
     also: [unilateral amendment, entire agreement, severability, notices, force majeure, waiver]

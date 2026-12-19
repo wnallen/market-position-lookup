@@ -1,0 +1,190 @@
+{
+ "what": "checks on the indemnity and acceptance reading of the signed services and technology agreements (references/ex10-indemnity-acceptance-rubric.md)",
+ "rules": "fixed 2026-12-19 before reading; see the docstring of scripts/build_index_ex10_indemnity.py",
+ "second_reader": {
+  "exhibits_read_twice": 30,
+  "fields": {
+   "indemnity": {
+    "compared": 30,
+    "agree": 30,
+    "agreement": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ],
+    "passed": true,
+    "both_present": 29
+   },
+   "indemnity_own_limit": {
+    "compared": 29,
+    "agree": 29,
+    "agreement": 1.0,
+    "wilson95": [
+     0.883,
+     1.0
+    ],
+    "passed": true,
+    "both_present": 0,
+    "compared_where_both_found": "indemnity"
+   },
+   "indemnity_within_general_cap": {
+    "compared": 29,
+    "agree": 29,
+    "agreement": 1.0,
+    "wilson95": [
+     0.883,
+     1.0
+    ],
+    "passed": true,
+    "both_present": 1,
+    "compared_where_both_found": "indemnity"
+   },
+   "indemnity_basket": {
+    "compared": 29,
+    "agree": 29,
+    "agreement": 1.0,
+    "wilson95": [
+     0.883,
+     1.0
+    ],
+    "passed": true,
+    "both_present": 0,
+    "compared_where_both_found": "indemnity"
+   },
+   "claim_notice": {
+    "compared": 29,
+    "agree": 29,
+    "agreement": 1.0,
+    "wilson95": [
+     0.883,
+     1.0
+    ],
+    "passed": true,
+    "both_present": 22,
+    "compared_where_both_found": "indemnity"
+   },
+   "late_notice_prejudice": {
+    "compared": 29,
+    "agree": 29,
+    "agreement": 1.0,
+    "wilson95": [
+     0.883,
+     1.0
+    ],
+    "passed": true,
+    "both_present": 9,
+    "compared_where_both_found": "indemnity"
+   },
+   "defence_control": {
+    "compared": 29,
+    "agree": 28,
+    "agreement": 0.9655,
+    "wilson95": [
+     0.8282,
+     0.9939
+    ],
+    "passed": true,
+    "both_present": 19,
+    "compared_where_both_found": "indemnity"
+   },
+   "settlement_consent": {
+    "compared": 29,
+    "agree": 28,
+    "agreement": 0.9655,
+    "wilson95": [
+     0.8282,
+     0.9939
+    ],
+    "passed": true,
+    "both_present": 15,
+    "compared_where_both_found": "indemnity"
+   },
+   "acceptance_procedure": {
+    "compared": 29,
+    "agree": 29,
+    "agreement": 1.0,
+    "wilson95": [
+     0.883,
+     1.0
+    ],
+    "passed": true,
+    "both_present": 6
+   },
+   "deemed_acceptance": {
+    "compared": 6,
+    "agree": 6,
+    "agreement": 1.0,
+    "wilson95": [
+     0.6097,
+     1.0
+    ],
+    "passed": true,
+    "both_present": 4,
+    "compared_where_both_found": "acceptance_procedure"
+   },
+   "repeated_failure_exit": {
+    "compared": 6,
+    "agree": 6,
+    "agreement": 1.0,
+    "wilson95": [
+     0.6097,
+     1.0
+    ],
+    "passed": true,
+    "both_present": 3,
+    "compared_where_both_found": "acceptance_procedure"
+   },
+   "days": {
+    "compared": 0,
+    "agree": 0,
+    "agreement": null,
+    "wilson95": [
+     0.0,
+     0.0
+    ],
+    "passed": null
+   }
+  }
+ },
+ "corpus": {
+  "exhibits_read": 295,
+  "relationships": 275,
+  "quotes_not_found": 0,
+  "numbers_dropped": {},
+  "sent_elsewhere": {
+   "indemnity": 1,
+   "indemnity_own_limit": 1,
+   "indemnity_within_general_cap": 1,
+   "indemnity_basket": 1,
+   "claim_notice": 4,
+   "late_notice_prejudice": 4,
+   "defence_control": 4,
+   "settlement_consent": 4,
+   "acceptance_procedure": 9,
+   "deemed_acceptance": 0,
+   "repeated_failure_exit": 0
+  },
+  "dependent_term_without_its_parent": {},
+  "corrections": []
+ },
+ "limits": [
+  "Second-reader agreement shows two readers of different models read alike. It cannot show that either is right, and a shared habit of misreading would not appear.",
+  "30 exhibits read twice, and a dependent question is compared only where both readers found its parent term: each agreement rate carries a wide interval.",
+  "A dependent term counted in an exhibit whose reader did not find the parent term there is listed above; at the level of the relationship such a term is counted only where the parent is present in some exhibit of it."
+ ],
+ "indexed": [
+  "edgar-ex10-acceptance-failure-exit",
+  "edgar-ex10-acceptance-procedure",
+  "edgar-ex10-deemed-acceptance",
+  "edgar-ex10-deemed-acceptance-magnitude",
+  "edgar-ex10-indemnity",
+  "edgar-ex10-indemnity-basket",
+  "edgar-ex10-indemnity-claim-notice",
+  "edgar-ex10-indemnity-defence-control",
+  "edgar-ex10-indemnity-late-notice-prejudice",
+  "edgar-ex10-indemnity-own-limit",
+  "edgar-ex10-indemnity-settlement-consent",
+  "edgar-ex10-indemnity-within-general-cap"
+ ],
+ "withheld": {}
+}

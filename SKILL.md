@@ -114,7 +114,7 @@ by eye. Aliases shared across corpora resolve AMBIGUOUS — that is cross-corpus
 not an error; ask the one question.
 
 KNOWN GAP (exit 2, no figure) means the term names a provision the index knows it does not
-measure — step-in rights, data residency, indemnity caps and the rest of
+measure — step-in rights, data residency, change control and the rest of
 `data/coverage-gaps.yaml` (`gaps` lists them). Tell the user the index has no figure for it
 and why, in the WHY line's terms. The NEAREST positions measure something DIFFERENT: offer
 them as a second query, with the NOTE's distinction, never as the answer. A plain NO MATCH
@@ -185,7 +185,16 @@ non-payment", "who bears taxes", "gross-up", "CPI increases") route to `edgar-ex
 the same relationships read once more, under the same no-expert-label rule. A relationship
 whose exhibits send payment to an order form that was not filed is unclear and left out;
 the late-interest rate is a percentage per year, and the index link is a share of the
-agreements with a fee-increase mechanism. NDA residuals questions also have
+agreements with a fee-increase mechanism. Indemnity-terms and acceptance questions ("is the
+indemnity capped", "indemnity basket", "indemnification procedure", "who controls the
+defence", "consent to settle", "acceptance testing", "deemed acceptance") route to
+`edgar-ex10-indemnity-acceptance-2022`: the same relationships read once more, same
+no-expert-label rule. Every indemnity term is a share of the agreements that HAVE an
+indemnity, and deemed acceptance and the exit after repeated failure are shares of the
+agreements with an acceptance procedure (65 of 266): say so. The deemed-acceptance days
+are INSUFFICIENT (18 parsed). Amounts of an indemnity cap or basket remain a KNOWN GAP.
+Acceptance terms often sit in an unfiled statement of work; such relationships are unclear
+and left out. NDA residuals questions also have
 `edgar-nda-residuals` (143 deal NDAs, also model-read, also unlabelled by ContractNLI).
 Boilerplate and general-clause questions ("is a severability clause standard", "how
 common is force majeure", "do contracts usually have a jury waiver") route to `ledgar-*`
@@ -582,15 +591,16 @@ python3 scripts/build_index_ledgar.py --jsonl sec_corpus_2016-2019.jsonl --out /
     --audit data/ledgar-audit.json --cuad-json CUADv1.json     # 1.4 GB raw file, ~2 min
 python3 scripts/merge_indexes.py /tmp/cnli.yaml /tmp/cuad.yaml /tmp/vendor.yaml /tmp/caps.yaml \
     /tmp/maud.yaml /tmp/ledgar.yaml --out data/market-index.yaml
-# the seven EDGAR corpora are not fragments: splice them into the merged index, or it ships 108 short
+# the eight EDGAR corpora are not fragments: splice them into the merged index, or it ships 120 short
 python3 scripts/build_index_merger_edgar.py build --from-readings --into data/market-index.yaml
 python3 scripts/build_index_ex10_edgar.py build --into data/market-index.yaml
 python3 scripts/build_index_ex10_terms.py build --into data/market-index.yaml   # after the line above: it reads that lens's relationships
 python3 scripts/build_index_ex10_clauses.py build --into data/market-index.yaml
 python3 scripts/build_index_ex10_payment.py build --into data/market-index.yaml
+python3 scripts/build_index_ex10_indemnity.py build --into data/market-index.yaml
 python3 scripts/build_index_nda_edgar.py build --into data/market-index.yaml
 python3 scripts/build_index_private_edgar.py build --into data/market-index.yaml
-python3 scripts/query_market.py validate    # expect 290 positions across 13 corpora (113 vendors; 275 EX-10 relationships)
+python3 scripts/query_market.py validate    # expect 302 positions across 14 corpora (113 vendors; 275 EX-10 relationships)
 python3 scripts/build_exemplars_acord.py --acord-dir "ACORD Dataset & ReadMe (external)"
 python3 scripts/build_workbench.py          # the shipped workbench must follow the index
 python3 scripts/rebuild_check.py            # the whole recipe in a scratch copy, compared with what is shipped

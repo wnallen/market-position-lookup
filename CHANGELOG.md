@@ -7,6 +7,80 @@ that were not published; the candidates table in `README.md` carries their concl
 
 - **Unreleased**
 
+  - **2026-12-19** — two caveats of the indemnity and acceptance reading addressed; no
+    figure moved. (1) Targeted re-read: the 30 random second readings could say little about
+    the rare terms, so every exhibit in which the first reader found an own limit, the general
+    cap, a basket or an acceptance procedure (91 exhibits not already read twice) was read
+    again blind by a reader of a different model, under a rule committed before any was read
+    (`prepare-targeted`, `collect-targeted`; a term confirmed in under 75% of the first
+    reader's finds is withheld). The second reader found the term too in: own limit 28 of 29
+    (96.6%, Wilson 82.8-99.4); under the general cap 21 of 22 (95.5%, 78.2-99.2); basket 2 of
+    2; acceptance procedure 64 of 65 (98.5%, 91.8-99.7); deemed acceptance 45 of 45
+    (92.1-100); exit after repeated failure 22 of 27 (81.5%, 63.3-91.8, the weakest call).
+    Deemed-acceptance days: the same number in 10 of the 10 where both gave one. Nothing
+    withheld. These exhibits were chosen by the first reading, so this tests "present" calls
+    only and is reported in `targeted_re_read` of the audit and in each caveat, apart from
+    the random 90% gate. (2) Retrieval: when an alias or description accounts for the whole
+    term, positions reached only through a shorter alias inside it drop out. Of 838 test
+    queries (every alias plus 12 others) 135 return fewer positions, none returns a new one
+    and none is emptied: "indemnity cap" 8 -> 2, "indemnity basket" 7 -> 1, "sla uptime"
+    5 -> 2, "standstill period" 2 -> 1 (the magnitude), "indemnity escrow" 10 -> 1. One
+    narrowing was a loss and is put back by alias: "security audit rights" again reaches
+    the vendor DPA audit right as well as the signed one. Not
+    fixed, as the data cannot: the deemed-acceptance day count stays INSUFFICIENT (most
+    periods are defined elsewhere or redacted) and cap and basket amounts stay a known gap.
+
+  - **2026-12-19** — indemnity terms and acceptance in the signed agreements: 290 -> 302
+    positions, 13 -> 14 corpora; no existing figure moved. Each of the 275 services and
+    technology relationships (295 exhibits) was read again under
+    `references/ex10-indemnity-acceptance-rubric.md`, fixed and committed before reading, by
+    `scripts/build_index_ex10_indemnity.py` (corpus `edgar-ex10-indemnity-acceptance-2022`);
+    the steps and gate are those of the payment reading. Every quote was found verbatim (0
+    not found, 0 numbers dropped). Second readers of a different model re-read 30 exhibits
+    blind: 100% agreement on nine terms, 97% (28 of 29) on control of the defence and on
+    consent to settle; nothing was withheld. Figures (share, Wilson 95%):
+    an indemnity by either party 95.3% of 274 (92.1-97.2). Of the 261 with one: its own
+    limit 11.1% (7.9-15.5); expressly under the general cap 8.4% (5.6-12.4); a basket or
+    deductible 0.8% (2 agreements). Of 258: notice of claims 62.8% (56.8-68.5); relief only
+    where late notice prejudices 27.1% (22.1-32.9); indemnitor controls the defence 59.3%
+    (53.2-65.1); consent needed to settle 47.3% (41.3-53.4). An acceptance procedure 24.4%
+    of 266 (19.7-29.9; 9 relationships send it to an unfiled document and are left out). Of
+    the 65 with one: deemed acceptance 69.2% (57.2-79.1); an exit after repeated failure
+    41.5% (30.4-53.7). Deemed-acceptance days: 18 parsed of 45 (median 12.5, most often 5
+    and 30) - below the gate of 30, so INSUFFICIENT. Limits: the own-limit, general-cap and
+    basket terms were found by both readers in at most one doubly-read exhibit, so their
+    agreement is agreement on absence; deemed acceptance and the failure exit were compared
+    in 6. Known gaps 20 -> 19: `acceptance` closed; `indemnity-cap` narrowed to
+    `indemnity-cap-amount` (the sizes are not summarised). Aliases, a workbench issue
+    (Acceptance of deliverables) and tests added; `rebuild_check.py` rebuilds the corpus.
+
+  - **2026-12-19** — Workbench reorganised around what a negotiator comes to do; no figure,
+    position or gate moved, and the page still takes every figure from `build_query_payload`.
+    The tab strip of corpus lenses is replaced by four sections (Overview, Provisions,
+    Counterparties, Signed deals) and one search box that finds provisions (with their gated
+    figure), issues, vendors and signed agreements, names a known gap, and remembers what was
+    opened last. The overview is an atlas of the issues: each dot one provision in its own
+    source, placed by prevalence, nothing averaged; under it, the pairs of sources whose band
+    differs on the same concept. The map groups by issue (still one source at a time inside
+    an issue) or by source, folds, filters by deal type and kind of question, and adds a row
+    to the deal sheet in one press. A provision page now gives the figure first and its
+    cautions directly beneath it, and shows the same point in other sources as aligned rows
+    on one scale in place of a list of links; magnitudes show their focal values as ticks on
+    the axis. New views over data the page already carried: a sortable vendor table, two to
+    four vendors' paper side by side, a deal sheet built from one vendor's paper, the `moves`
+    view of signed text beside opening paper, and an issues list pasted one per line and
+    matched through the same search. Keyboard: `/`, `J`/`K`, `A`, `S`, `G`, `D`, `H`, `?`; a
+    light/dark switch. Fixed: links from a known-gap note to its nearest positions led to the
+    overview. Stored deal sheets load unchanged. The browser smoke test now also opens the
+    vendor table and comparison, the moves view, the intake and the map.
+    Later the same day: `J`/`K` and the page-foot links walk every provision in view once,
+    folded groups included (they had stopped at the end of the open group); the footer and
+    the README say what the page keeps in the browser besides deal sheets, with a link that
+    forgets the pages opened; the issues list ticks a line only when it names a provision or
+    an alias, offers a looser match unticked, and shows each source that measures the point
+    as a choice, led by the deal type the user sets. A second browser test drives search, the
+    keys, the three ways onto the deal sheet, the issues-list defaults and the forgetting.
+
   - **2026-12-19** — SLA rule changed (owner's decision): an uptime number counts however the
     undertaking is framed, and the framing and the remedy are recorded apart. Until now
     `sla_commitment` answered three questions at once (is a number stated, is it more than an

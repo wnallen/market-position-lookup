@@ -861,6 +861,7 @@ def resolve(ix, term):
     # how much of the term the match explains: all of it when the term sits inside a
     # description, otherwise only the alias found inside the term
     explained = len(tn) if hits else 0
+    span = dict.fromkeys(hits, len(tn))
     al = load_aliases()
     for pid, aliases in al.items():
         if pid not in positions or not isinstance(aliases, list):
@@ -870,14 +871,19 @@ def resolve(ix, term):
                for a in aliases if _alias_hit(t, a)]
         if got:
             explained = max(explained, max(got))
+            span[pid] = max(span.get(pid, 0), max(got))
             if pid not in hits:
                 hits.append(pid)
     gap = known_gap(ix, term)
     if gap and (not hits or gap["span"] > explained):
-        # a curated gap outranks a weaker match: 'indemnity cap' is not answered by the
-        # alias 'indemnity', nor 'termination for cause' by the word-overlap fallback below
+        # a curated gap outranks a weaker match: 'indemnity cap amount' is not answered by the
+        # alias 'indemnity cap', nor 'termination for cause' by the word-overlap fallback below
         # (which would return the termination-for-CONVENIENCE figure)
         return []
+    if hits and explained >= len(tn):
+        # some position accounts for the whole term: one reached only through a shorter alias
+        # found inside it ('indemnity' in 'indemnity cap') is a weaker answer and is dropped
+        hits = [pid for pid in hits if span[pid] >= len(tn)]
     if not hits:
         # word-order-free fallback ("liability cap", "cap liability", "notice renewal days"):
         # every content word must appear somewhere in the position's searchable text

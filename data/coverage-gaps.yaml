@@ -38,20 +38,21 @@ gaps:
       over performance during the term.
 
   # --- liability and indemnity ---
-  - id: indemnity-cap
-    title: Caps, baskets and deductibles on indemnities
-    phrases: [indemnification cap, indemnity cap, cap on indemnity, cap on indemnification,
-      indemnity basket, indemnification basket, indemnity deductible, capped indemnity,
-      indemnification procedure, defense and settlement, defence and settlement]
-    why: The signed technology lens counts indemnities excepted from the liability cap and
-      super-caps that cover them; no lens records a commercial indemnity's own cap, basket
-      or deductible, or the claims procedure. A seller's indemnity in an acquisition is a
-      different thing and is measured (see the related positions).
-    related: [edgar-tech-cap-carveout-indemnification, edgar-tech-supercap, cuad-uncapped-liability,
-      edgar-pd-cap-on-seller-indemnity, edgar-pd-basket-on-seller-claims]
-    related_note: The first three say whether indemnification is left outside the cap
-      altogether, and whether a higher ceiling exists for named claims; neither is a cap or
-      basket on the indemnity itself. The last two are the cap and basket on a SELLER's
+  - id: indemnity-cap-amount
+    title: The amount of an indemnity's own cap, basket or deductible
+    phrases: [indemnity cap amount, indemnification cap amount, amount of indemnity cap,
+      size of indemnity cap, indemnity basket amount, indemnity deductible amount]
+    why: The signed services and technology agreements are read for whether an indemnity has
+      its own limit, sits under the general cap, or has a basket, and for the claims
+      procedure; those are counted. The amounts are not - 29 agreements state an indemnity
+      limit and 2 a basket, too few and too varied in form to summarise. A seller's
+      indemnity in an acquisition is a different thing and is measured (see the related
+      positions).
+    related: [edgar-ex10-indemnity-own-limit, edgar-ex10-indemnity-basket,
+      edgar-ex10-indemnity-within-general-cap, edgar-pd-cap-on-seller-indemnity,
+      edgar-pd-basket-on-seller-claims]
+    related_note: The first three say whether such a limit or basket exists in a commercial
+      agreement, not its size; the last two measure a seller's
       indemnity in purchase agreements for private targets, not in commercial contracts.
   - id: ip-warranty
     title: IP and performance warranties
@@ -150,11 +151,6 @@ gaps:
     related: [edgar-tech-subprocessor-control, edgar-ex10-key-personnel, edgar-ex10-anti-assignment]
     related_note: Consent or notice before subcontracting, named personnel the supplier must
       keep on the work, and restrictions on assigning the contract.
-  - id: acceptance
-    title: Acceptance testing and deemed acceptance
-    phrases: [acceptance testing, acceptance test, acceptance criteria, deemed acceptance,
-      acceptance period]
-    why: Not labelled by any bundled corpus.
   - id: change-control
     title: Change control and change orders
     phrases: [change control, change order, change request, change control procedure]

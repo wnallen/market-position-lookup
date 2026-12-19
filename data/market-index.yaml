@@ -606,6 +606,41 @@ corpora:
       rates and 'the maximum the law allows' are present without a number.
     - 'Population: what public companies filed as material and what the searches found; exhibits over 45,000 words
       were never read. The unit is a relationship between two parties.'
+  edgar-ex10-indemnity-acceptance-2022:
+    name: 'EDGAR signed services and technology agreements, 2022 onward: indemnity terms and acceptance'
+    measurement: model-extracted
+    citation: The relationships of the edgar-ex10-2022 corpus (EX-10 exhibits filed on SEC EDGAR since 2022-01-01),
+      every exhibit read again under references/ex10-indemnity-acceptance-rubric.md; checked by a second reader
+      of a different model on a random thirty
+    license: facts extracted from public SEC filings; quotes are brief excerpts for audit
+    n_documents: 275
+    contract_type: signed services and technology agreements filed as material contracts (US filers)
+    exhibits_read: 295
+    positions_withheld: {}
+    strata_definitions:
+      all: All 275 commercial relationships with governing terms on file
+      technology: Software, cloud, data, compute, platform or outsourced technology services, n=155
+      other-services: Other services (clinical, logistics, administration, marketing), n=120
+    calibration_notes:
+    - 'MODEL-READ: a model read each exhibit in full under a fixed rubric. Every ''present'' rests on a quote found
+      verbatim in the filed text and every number on its appearing inside that quote; a call that failed either
+      check is not counted. ''Absent'' has no quote behind it.'
+    - 'NO EXPERT LABEL EXISTS for any of these terms. 30 exhibits were read twice by readers of different models,
+      the second blind to the first; a term is indexed only at 90% agreement between them. That shows consistency,
+      not accuracy. Withheld: none.'
+    - 'CONDITIONAL positions (the terms of an indemnity: of agreements in which a party gives one; deemed acceptance
+      and the exit after repeated failure: of agreements with an acceptance procedure; the magnitude: of agreements
+      with deemed acceptance) must be quoted as a share of those agreements, never of all. Each was compared only
+      on exhibits where both readers found the parent term, and needed five such exhibits to be tested at all.'
+    - 'An indemnity counts whichever party gives it. ''A limit of its own'' and ''the general cap expressly applied''
+      are both narrow: an indemnity under a general limit whose clause does not mention indemnities is counted in
+      neither, so the two shares do not add up to ''capped''. Whether indemnities are carved out of the cap is a
+      separate position in the technology-terms reading.'
+    - Acceptance terms are often set in a statement of work that the filer did not file. Where no exhibit of a relationship
+      has a term and one sends the subject to such a document, the relationship is unclear and excluded from that
+      term's denominator; the count is printed on each position.
+    - 'Population: what public companies filed as material and what the searches found; exhibits over 45,000 words
+      were never read. The unit is a relationship between two parties.'
 built: '2026-12-19'
 positions:
   nda-1:
@@ -42108,3 +42143,847 @@ positions:
       compared: 60
       kind: kleister-nda
     see_also: cuad-governing-law
+  edgar-ex10-indemnity:
+    corpus: edgar-ex10-indemnity-acceptance-2022
+    kind: presence
+    short_description: Indemnity given by either party (signed services and technology agreements, 2022 onward)
+    hypothesis: Either party agrees to indemnify, defend or hold harmless the other against claims, losses or liabilities.
+    strata:
+      all:
+        n: 274
+        present: 261
+        absent: 13
+        unclear_excluded: 1
+        prevalence: 0.9526
+        wilson95:
+        - 0.9205
+        - 0.9721
+      technology:
+        n: 154
+        present: 146
+        absent: 8
+        unclear_excluded: 1
+        prevalence: 0.9481
+        wilson95:
+        - 0.9008
+        - 0.9734
+      other-services:
+        n: 120
+        present: 115
+        absent: 5
+        unclear_excluded: 0
+        prevalence: 0.9583
+        wilson95:
+        - 0.9062
+        - 0.9821
+    caveat: 'MODEL-READ, AND NO EXPERT LABEL EXISTS FOR THIS TERM. The only check is consistency: two independent
+      readers agreed on 100% of the 30 exhibits read twice where both calls count. That is not a measure of accuracy.
+      Every ''present'' rests on a quote found verbatim in the filed text, and every number on its appearing in
+      that quote; ''absent'' has no quote behind it and is the weaker call. Figures omitted under Item 601(b)(10)(iv)
+      cannot be read. Services and technology agreements a public company filed as material since 2022, found by
+      a data-processing-addendum search or by the name of a technology agreement: not a sample of all negotiated
+      paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 1.0
+      compared: 30
+    see_also: edgar-tech-supplier-ip-indemnity
+    exemplars:
+    - doc_id: 0001193125-26-472933:na-ex10_8.htm
+      stratum: technology
+      filer: Earlens Corp
+      text: Tavus will defend at its expense any suit brought against Customer, and will pay any settlement Tavus
+        makes or approves, or any damages finally awarded in such suit
+    - doc_id: 0001493152-26-053621:ex10-7.htm
+      stratum: technology
+      filer: SOAR AI, Inc.  (SOAR, SOARW)
+      text: Service Provider will defend, indemnify, and hold [***] and its employees, directors, officers, contractors,
+        representatives, and assigns (collectively referred to as “[***] Indemnified Parties”) harmless from any
+        loss or damage
+    - doc_id: 0001213900-26-121558:ea031210701ex10-7.htm
+      stratum: other-services
+      filer: Zone Frontier Inc.  (ZONE)
+      text: '[***] shall indemnify, defend, and hold harmless the Company and OpCo, and their respective Affiliates,
+        members, managers, officers, employees, agents, and representatives'
+  edgar-ex10-indemnity-own-limit:
+    corpus: edgar-ex10-indemnity-acceptance-2022
+    kind: presence
+    short_description: A monetary limit stated for the indemnity itself (signed services and technology agreements,
+      2022 onward)
+    hypothesis: 'Of agreements in which a party gives an indemnity: a monetary limit is stated specifically for
+      an indemnity or for indemnification claims, apart from the general limit of liability (a sum, a multiple of
+      fees, or a separate ceiling naming them). An indemnity simply inside or outside the general limit is absent.'
+    strata:
+      all:
+        n: 261
+        present: 29
+        absent: 232
+        unclear_excluded: 0
+        prevalence: 0.1111
+        wilson95:
+        - 0.0785
+        - 0.155
+        not_applicable: 14
+      technology:
+        n: 146
+        present: 18
+        absent: 128
+        unclear_excluded: 0
+        prevalence: 0.1233
+        wilson95:
+        - 0.0794
+        - 0.1865
+        not_applicable: 9
+      other-services:
+        n: 115
+        present: 11
+        absent: 104
+        unclear_excluded: 0
+        prevalence: 0.0957
+        wilson95:
+        - 0.0543
+        - 0.1632
+        not_applicable: 5
+    caveat: 'MODEL-READ, AND NO EXPERT LABEL EXISTS FOR THIS TERM. The only check is consistency: two independent
+      readers agreed on 100% of the 29 exhibits read twice in which both found indemnity given by either party where
+      both calls count. They both found it present in none of them, so agreement mostly reflects agreed absences.
+      Every exhibit in which the first reader found it and a second reading exists (29 of 29) was read again blind
+      by a reader of a different model, which found it too in 28 (97%); those exhibits were chosen by the first
+      reading, so this tests the ''present'' calls only. That is not a measure of accuracy. CONDITIONAL: a share
+      of the agreements that have an indemnity, never of all. Every ''present'' rests on a quote found verbatim
+      in the filed text, and every number on its appearing in that quote; ''absent'' has no quote behind it and
+      is the weaker call. Figures omitted under Item 601(b)(10)(iv) cannot be read. Services and technology agreements
+      a public company filed as material since 2022, found by a data-processing-addendum search or by the name of
+      a technology agreement: not a sample of all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 1.0
+      compared: 29
+    see_also: edgar-tech-supercap
+    exemplars:
+    - doc_id: 0001086222-26-000100:akam10q9302026ex101.htm
+      stratum: technology
+      filer: AKAMAI TECHNOLOGIES INC  (AKAM)
+      text: 'each Party''s aggregate liability shall not exceed [***] (the "Super Cap Amount"): (a)its fraud or
+        fraudulent misrepresentation; (b)its obligations under Sections 6 (Security) or 7.5 (Customer Data); (c)its
+        obligations under 13 (Indemnification);'
+    - doc_id: 0001493152-26-049569:ex10-1.htm
+      stratum: technology
+      filer: XMax Inc.  (XMAX)
+      text: the indemnity in Article 9.5, amounts allocated under Articles 9.9, 10.7, 11.1 and 11.6, and any other
+        amount recoverable for liabilities of DSH under the Upstream Agreement, taken together and including any
+        amount XMAX pays to KT under the Corporate Guarantee or the SBLC, shall not exceed
+    - doc_id: 0001628280-26-058018:e-1024termsofservicesand.htm
+      stratum: technology
+      filer: ChronoScale Holdings Corp  (CHRN)
+      text: (c) your Customer Data. Such indemnification obligations shall be limited to one year’s contract price.
+    source_presence_position: edgar-ex10-indemnity
+  edgar-ex10-indemnity-within-general-cap:
+    corpus: edgar-ex10-indemnity-acceptance-2022
+    kind: presence
+    short_description: General liability cap expressly applied to the indemnity (signed services and technology
+      agreements, 2022 onward)
+    hypothesis: 'Of agreements in which a party gives an indemnity: the text expressly says the general limit of
+      liability applies to an indemnification obligation. A limit clause that does not mention indemnities is absent,
+      as is one that excludes them.'
+    strata:
+      all:
+        n: 261
+        present: 22
+        absent: 239
+        unclear_excluded: 0
+        prevalence: 0.0843
+        wilson95:
+        - 0.0563
+        - 0.1243
+        not_applicable: 14
+      technology:
+        n: 146
+        present: 10
+        absent: 136
+        unclear_excluded: 0
+        prevalence: 0.0685
+        wilson95:
+        - 0.0376
+        - 0.1215
+        not_applicable: 9
+      other-services:
+        n: 115
+        present: 12
+        absent: 103
+        unclear_excluded: 0
+        prevalence: 0.1043
+        wilson95:
+        - 0.0607
+        - 0.1736
+        not_applicable: 5
+    caveat: 'MODEL-READ, AND NO EXPERT LABEL EXISTS FOR THIS TERM. The only check is consistency: two independent
+      readers agreed on 100% of the 29 exhibits read twice in which both found indemnity given by either party where
+      both calls count. They both found it present in only 1 of them, so agreement mostly reflects agreed absences.
+      Every exhibit in which the first reader found it and a second reading exists (22 of 22) was read again blind
+      by a reader of a different model, which found it too in 21 (95%); those exhibits were chosen by the first
+      reading, so this tests the ''present'' calls only. That is not a measure of accuracy. CONDITIONAL: a share
+      of the agreements that have an indemnity, never of all. Every ''present'' rests on a quote found verbatim
+      in the filed text, and every number on its appearing in that quote; ''absent'' has no quote behind it and
+      is the weaker call. Figures omitted under Item 601(b)(10)(iv) cannot be read. Services and technology agreements
+      a public company filed as material since 2022, found by a data-processing-addendum search or by the name of
+      a technology agreement: not a sample of all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 1.0
+      compared: 29
+    see_also: edgar-tech-cap-carveout-indemnification
+    exemplars:
+    - doc_id: 0001193125-26-465668:flyx-ex10_1.htm
+      stratum: other-services
+      filer: FLYEXCLUSIVE INC.  (FLYX, FLYX-WT)
+      text: By the Service Provider. Subject to Section 7(b), the Service Provider shall indemnify and hold harmless
+        the Company and each of the Company Related Parties
+    - doc_id: 0001935799-26-000024:ex1010-tdctechnologyservic.htm
+      stratum: technology
+      filer: Bally's Chicago, Inc.
+      text: EACH PARTY'S AGGREGATE LIABILITY ARISING OUT OF OR RELATING TO THIS AGREEMENT, INCLUDING ANY LIABILITY
+        ARISING UNDER ITS INDEMNIFICATION OBLIGATIONS, SHALL NOT EXCEED
+    - doc_id: 0001213900-26-102800:ea029775304ex10-18.htm
+      stratum: other-services
+      filer: PBT Land & Minerals, Inc.
+      text: liable to the Company Indemnified Parties pursuant to this Section 5.1 or otherwise in connection with
+        this Agreement (including, without limitation, in connection with claims related to gross negligence of
+        Service Provider) in excess of the aggregate amount of the Services Fee
+    source_presence_position: edgar-ex10-indemnity
+  edgar-ex10-indemnity-basket:
+    corpus: edgar-ex10-indemnity-acceptance-2022
+    kind: presence
+    short_description: Basket, threshold or deductible on the indemnity (signed services and technology agreements,
+      2022 onward)
+    hypothesis: 'Of agreements in which a party gives an indemnity: the indemnity applies only once losses pass
+      a stated amount (a threshold, basket, deductible or minimum claim size).'
+    strata:
+      all:
+        n: 261
+        present: 2
+        absent: 259
+        unclear_excluded: 0
+        prevalence: 0.0077
+        wilson95:
+        - 0.0021
+        - 0.0275
+        not_applicable: 14
+      technology:
+        n: 146
+        present: 1
+        absent: 145
+        unclear_excluded: 0
+        prevalence: 0.0068
+        wilson95:
+        - 0.0012
+        - 0.0378
+        not_applicable: 9
+      other-services:
+        n: 115
+        present: 1
+        absent: 114
+        unclear_excluded: 0
+        prevalence: 0.0087
+        wilson95:
+        - 0.0015
+        - 0.0476
+        not_applicable: 5
+    caveat: 'MODEL-READ, AND NO EXPERT LABEL EXISTS FOR THIS TERM. The only check is consistency: two independent
+      readers agreed on 100% of the 29 exhibits read twice in which both found indemnity given by either party where
+      both calls count. They both found it present in none of them, so agreement mostly reflects agreed absences.
+      Every exhibit in which the first reader found it and a second reading exists (2 of 2) was read again blind
+      by a reader of a different model, which found it too in 2 (100%); those exhibits were chosen by the first
+      reading, so this tests the ''present'' calls only. That is not a measure of accuracy. CONDITIONAL: a share
+      of the agreements that have an indemnity, never of all. Every ''present'' rests on a quote found verbatim
+      in the filed text, and every number on its appearing in that quote; ''absent'' has no quote behind it and
+      is the weaker call. Figures omitted under Item 601(b)(10)(iv) cannot be read. Services and technology agreements
+      a public company filed as material since 2022, found by a data-processing-addendum search or by the name of
+      a technology agreement: not a sample of all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 1.0
+      compared: 29
+    see_also: edgar-pd-basket-on-seller-claims
+    exemplars:
+    - doc_id: 0001410578-24-000492:tmb-20231231xex10d14.htm
+      stratum: technology
+      filer: AtlasClear Holdings, Inc.  (ATCH, ATCHW)
+      text: in no event shall any party be liable to any other party under any warranty, representation, indemnity
+        or covenant made by such party in this Agreement until the aggregate amount of Damages thereunder against
+        such party exceeds thirty thousand dollars ($30,000)
+    - doc_id: 0000950170-22-005423:ewcz-ex10_3.htm
+      stratum: other-services
+      filer: European Wax Center, Inc.  (EWCZ)
+      text: of all Indemnification Amounts (excluding any Indemnification Amounts that would be required to be paid
+        by the Manager but for the application of clause (I) above) during the fiscal year in which such Indemnification
+        Amounts would be payable is less than the Indemnification Amounts Threshold Amount
+    source_presence_position: edgar-ex10-indemnity
+  edgar-ex10-indemnity-claim-notice:
+    corpus: edgar-ex10-indemnity-acceptance-2022
+    kind: presence
+    short_description: Indemnified party must give notice of the claim (signed services and technology agreements,
+      2022 onward)
+    hypothesis: 'Of agreements in which a party gives an indemnity: the party seeking indemnity must notify the
+      indemnifying party of the claim, promptly or within a stated time.'
+    strata:
+      all:
+        n: 258
+        present: 162
+        absent: 96
+        unclear_excluded: 3
+        prevalence: 0.6279
+        wilson95:
+        - 0.5675
+        - 0.6846
+        not_applicable: 14
+      technology:
+        n: 145
+        present: 87
+        absent: 58
+        unclear_excluded: 1
+        prevalence: 0.6
+        wilson95:
+        - 0.5187
+        - 0.6762
+        not_applicable: 9
+      other-services:
+        n: 113
+        present: 75
+        absent: 38
+        unclear_excluded: 2
+        prevalence: 0.6637
+        wilson95:
+        - 0.5725
+        - 0.7442
+        not_applicable: 5
+    caveat: 'MODEL-READ, AND NO EXPERT LABEL EXISTS FOR THIS TERM. The only check is consistency: two independent
+      readers agreed on 100% of the 29 exhibits read twice in which both found indemnity given by either party where
+      both calls count. That is not a measure of accuracy. CONDITIONAL: a share of the agreements that have an indemnity,
+      never of all. Every ''present'' rests on a quote found verbatim in the filed text, and every number on its
+      appearing in that quote; ''absent'' has no quote behind it and is the weaker call. Figures omitted under Item
+      601(b)(10)(iv) cannot be read. Services and technology agreements a public company filed as material since
+      2022, found by a data-processing-addendum search or by the name of a technology agreement: not a sample of
+      all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 1.0
+      compared: 29
+    exemplars:
+    - doc_id: 0001193125-26-472933:na-ex10_8.htm
+      stratum: technology
+      filer: Earlens Corp
+      text: the indemnified party will promptly notify the indemnifying party in writing of any threatened or actual
+        claim or suit
+    - doc_id: 0001493152-26-053621:ex10-7.htm
+      stratum: technology
+      filer: SOAR AI, Inc.  (SOAR, SOARW)
+      text: the indemnified Party must provide prompt written notice of any claim eligible for indemnification under
+        this Section 8
+    - doc_id: 0001213900-26-121558:ea031210701ex10-7.htm
+      stratum: other-services
+      filer: Zone Frontier Inc.  (ZONE)
+      text: An Indemnified Party seeking indemnification under this Article X shall promptly notify the Indemnifying
+        Party in writing of any claim or Loss for which indemnification is sought
+    source_presence_position: edgar-ex10-indemnity
+  edgar-ex10-indemnity-late-notice-prejudice:
+    corpus: edgar-ex10-indemnity-acceptance-2022
+    kind: presence
+    short_description: Late notice excuses the indemnity only so far as it prejudices (signed services and technology
+      agreements, 2022 onward)
+    hypothesis: 'Of agreements in which a party gives an indemnity: a failure or delay in giving notice of a claim
+      relieves the indemnifying party only to the extent it is prejudiced by it.'
+    strata:
+      all:
+        n: 258
+        present: 70
+        absent: 188
+        unclear_excluded: 3
+        prevalence: 0.2713
+        wilson95:
+        - 0.2207
+        - 0.3286
+        not_applicable: 14
+      technology:
+        n: 145
+        present: 28
+        absent: 117
+        unclear_excluded: 1
+        prevalence: 0.1931
+        wilson95:
+        - 0.1371
+        - 0.2649
+        not_applicable: 9
+      other-services:
+        n: 113
+        present: 42
+        absent: 71
+        unclear_excluded: 2
+        prevalence: 0.3717
+        wilson95:
+        - 0.2882
+        - 0.4636
+        not_applicable: 5
+    caveat: 'MODEL-READ, AND NO EXPERT LABEL EXISTS FOR THIS TERM. The only check is consistency: two independent
+      readers agreed on 100% of the 29 exhibits read twice in which both found indemnity given by either party where
+      both calls count. That is not a measure of accuracy. CONDITIONAL: a share of the agreements that have an indemnity,
+      never of all. Every ''present'' rests on a quote found verbatim in the filed text, and every number on its
+      appearing in that quote; ''absent'' has no quote behind it and is the weaker call. Figures omitted under Item
+      601(b)(10)(iv) cannot be read. Services and technology agreements a public company filed as material since
+      2022, found by a data-processing-addendum search or by the name of a technology agreement: not a sample of
+      all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 1.0
+      compared: 29
+    see_also: edgar-ex10-indemnity-claim-notice
+    exemplars:
+    - doc_id: 0001193125-26-472933:na-ex10_8.htm
+      stratum: technology
+      filer: Earlens Corp
+      text: any delay in providing such notice shall not relieve the indemnifying party of its obligations under
+        this Section 10 except to the extent that the indemnifying party is materially prejudiced by such delay
+    - doc_id: 0001493152-26-053621:ex10-7.htm
+      stratum: technology
+      filer: SOAR AI, Inc.  (SOAR, SOARW)
+      text: except that any delay or failure to do so will not relieve the indemnifying Party of its obligations,
+        unless such delay or failure materially prejudices its ability to defend the claim
+    - doc_id: 0001213900-26-121558:ea031210701ex10-7.htm
+      stratum: other-services
+      filer: Zone Frontier Inc.  (ZONE)
+      text: the failure to provide timely notice shall not relieve the Indemnifying Party of its indemnification
+        obligations except to the extent the Indemnifying Party is actually and materially prejudiced by such failure
+    source_presence_position: edgar-ex10-indemnity
+  edgar-ex10-indemnity-defence-control:
+    corpus: edgar-ex10-indemnity-acceptance-2022
+    kind: presence
+    short_description: Indemnifying party controls the defence of the claim (signed services and technology agreements,
+      2022 onward)
+    hypothesis: 'Of agreements in which a party gives an indemnity: the indemnifying party has the right to control,
+      conduct or assume the defence of the claim.'
+    strata:
+      all:
+        n: 258
+        present: 153
+        absent: 105
+        unclear_excluded: 3
+        prevalence: 0.593
+        wilson95:
+        - 0.5321
+        - 0.6512
+        not_applicable: 14
+      technology:
+        n: 145
+        present: 85
+        absent: 60
+        unclear_excluded: 1
+        prevalence: 0.5862
+        wilson95:
+        - 0.5048
+        - 0.6631
+        not_applicable: 9
+      other-services:
+        n: 113
+        present: 68
+        absent: 45
+        unclear_excluded: 2
+        prevalence: 0.6018
+        wilson95:
+        - 0.5096
+        - 0.6872
+        not_applicable: 5
+    caveat: 'MODEL-READ, AND NO EXPERT LABEL EXISTS FOR THIS TERM. The only check is consistency: two independent
+      readers agreed on 97% of the 29 exhibits read twice in which both found indemnity given by either party where
+      both calls count. That is not a measure of accuracy. CONDITIONAL: a share of the agreements that have an indemnity,
+      never of all. Every ''present'' rests on a quote found verbatim in the filed text, and every number on its
+      appearing in that quote; ''absent'' has no quote behind it and is the weaker call. Figures omitted under Item
+      601(b)(10)(iv) cannot be read. Services and technology agreements a public company filed as material since
+      2022, found by a data-processing-addendum search or by the name of a technology agreement: not a sample of
+      all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 0.9655
+      compared: 29
+    exemplars:
+    - doc_id: 0001193125-26-472933:na-ex10_8.htm
+      stratum: technology
+      filer: Earlens Corp
+      text: the indemnifying party will have sole control of the defense or settlement of any claim or suit
+    - doc_id: 0001493152-26-053621:ex10-7.htm
+      stratum: technology
+      filer: SOAR AI, Inc.  (SOAR, SOARW)
+      text: the indemnifying Party must be given sole control over the defense or settlement of the claim
+    - doc_id: 0001213900-26-121558:ea031210701ex10-7.htm
+      stratum: other-services
+      filer: Zone Frontier Inc.  (ZONE)
+      text: the Indemnifying Party shall have the right, upon written notice to the Indemnified Party within thirty
+        (30) days after receipt of notice of such Third-Party Claim, to assume the defense thereof
+    source_presence_position: edgar-ex10-indemnity
+  edgar-ex10-indemnity-settlement-consent:
+    corpus: edgar-ex10-indemnity-acceptance-2022
+    kind: presence
+    short_description: No settlement without the indemnified party's consent (signed services and technology agreements,
+      2022 onward)
+    hypothesis: 'Of agreements in which a party gives an indemnity: the indemnifying party may not settle a claim
+      without the indemnified party''s consent, always or where the settlement would bind the indemnified party
+      to pay, admit fault or accept an obligation.'
+    strata:
+      all:
+        n: 258
+        present: 122
+        absent: 136
+        unclear_excluded: 3
+        prevalence: 0.4729
+        wilson95:
+        - 0.4128
+        - 0.5337
+        not_applicable: 14
+      technology:
+        n: 145
+        present: 64
+        absent: 81
+        unclear_excluded: 1
+        prevalence: 0.4414
+        wilson95:
+        - 0.3631
+        - 0.5227
+        not_applicable: 9
+      other-services:
+        n: 113
+        present: 58
+        absent: 55
+        unclear_excluded: 2
+        prevalence: 0.5133
+        wilson95:
+        - 0.4222
+        - 0.6035
+        not_applicable: 5
+    caveat: 'MODEL-READ, AND NO EXPERT LABEL EXISTS FOR THIS TERM. The only check is consistency: two independent
+      readers agreed on 97% of the 29 exhibits read twice in which both found indemnity given by either party where
+      both calls count. That is not a measure of accuracy. CONDITIONAL: a share of the agreements that have an indemnity,
+      never of all. Every ''present'' rests on a quote found verbatim in the filed text, and every number on its
+      appearing in that quote; ''absent'' has no quote behind it and is the weaker call. Figures omitted under Item
+      601(b)(10)(iv) cannot be read. Services and technology agreements a public company filed as material since
+      2022, found by a data-processing-addendum search or by the name of a technology agreement: not a sample of
+      all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 0.9655
+      compared: 29
+    see_also: edgar-ex10-indemnity-defence-control
+    exemplars:
+    - doc_id: 0001493152-26-053621:ex10-7.htm
+      stratum: technology
+      filer: SOAR AI, Inc.  (SOAR, SOARW)
+      text: The indemnifying Party may not settle or consent to an adverse judgment in any such claim that adversely
+        affects the rights or interests of the indemnified Party without the prior written consent of the indemnified
+        Party
+    - doc_id: 0001213900-26-121558:ea031210701ex10-7.htm
+      stratum: other-services
+      filer: Zone Frontier Inc.  (ZONE)
+      text: The Indemnifying Party shall not consent to any settlement, compromise, or discharge of a Third-Party
+        Claim without the Indemnified Party’s prior written consent
+    - doc_id: 0001213900-26-120630:ea031102801ex10-4.htm
+      stratum: technology
+      filer: Quanome Technologies, Inc.  (QNME)
+      text: 'The indemnifying party shall not, without the indemnified party''s written consent, enter into any
+        settlement that: (a) imposes a monetary obligation on the indemnified party; (b) admits fault by it;'
+    source_presence_position: edgar-ex10-indemnity
+  edgar-ex10-acceptance-procedure:
+    corpus: edgar-ex10-indemnity-acceptance-2022
+    kind: presence
+    short_description: Acceptance procedure for deliverables (signed services and technology agreements, 2022 onward)
+    hypothesis: The customer may test, review or inspect what is delivered and accept or reject it against specifications
+      or acceptance criteria, by a procedure the agreement states. A bare warranty, or payment due on delivery,
+      is absent.
+    strata:
+      all:
+        n: 266
+        present: 65
+        absent: 201
+        unclear_excluded: 9
+        prevalence: 0.2444
+        wilson95:
+        - 0.1966
+        - 0.2994
+      technology:
+        n: 150
+        present: 42
+        absent: 108
+        unclear_excluded: 5
+        prevalence: 0.28
+        wilson95:
+        - 0.2143
+        - 0.3567
+      other-services:
+        n: 116
+        present: 23
+        absent: 93
+        unclear_excluded: 4
+        prevalence: 0.1983
+        wilson95:
+        - 0.1359
+        - 0.28
+    caveat: 'MODEL-READ, AND NO EXPERT LABEL EXISTS FOR THIS TERM. The only check is consistency: two independent
+      readers agreed on 100% of the 29 exhibits read twice where both calls count. Every exhibit in which the first
+      reader found it and a second reading exists (65 of 65) was read again blind by a reader of a different model,
+      which found it too in 64 (98%); those exhibits were chosen by the first reading, so this tests the ''present''
+      calls only. That is not a measure of accuracy. Every ''present'' rests on a quote found verbatim in the filed
+      text, and every number on its appearing in that quote; ''absent'' has no quote behind it and is the weaker
+      call. Acceptance terms often sit in a statement of work or order that was not filed: a relationship whose
+      exhibits send the subject there is unclear and left out of the figure. Figures omitted under Item 601(b)(10)(iv)
+      cannot be read. Services and technology agreements a public company filed as material since 2022, found by
+      a data-processing-addendum search or by the name of a technology agreement: not a sample of all negotiated
+      paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 1.0
+      compared: 29
+    exemplars:
+    - doc_id: 0001493152-26-053621:ex10-7.htm
+      stratum: technology
+      filer: SOAR AI, Inc.  (SOAR, SOARW)
+      text: If [***] delivers a written rejection within the Acceptance Period specifying the non-conformity in
+        reasonable detail, Service Provider shall cure or replace the affected capacity at no charge within ten
+        (10) business days
+    - doc_id: 0001935799-26-000024:ex1010-tdctechnologyservic.htm
+      stratum: technology
+      filer: Bally's Chicago, Inc.
+      text: Lessor shall inspect and test the Technology System for the applicable Phase and shall either (i) provide
+        Lessee with written Acceptance of the Technology System for that Phase, or (ii) provide Lessee with a written
+        list of any deficiencies preventing Acceptance.
+    - doc_id: 0001213900-26-120630:ea031102801ex10-4.htm
+      stratum: technology
+      filer: Quanome Technologies, Inc.  (QNME)
+      text: Within ten (10) Business Days after receipt of the notice, Party A shall issue written acceptance or
+        a written rejection identifying each test item in §1 that has not met its pass criterion.
+  edgar-ex10-deemed-acceptance:
+    corpus: edgar-ex10-indemnity-acceptance-2022
+    kind: presence
+    short_description: Deemed acceptance if the customer does not reject in time (signed services and technology
+      agreements, 2022 onward)
+    hypothesis: 'Of agreements with an acceptance procedure: what is delivered is treated as accepted when the customer
+      has not rejected it within a stated period, or when the customer puts it to productive use.'
+    strata:
+      all:
+        n: 65
+        present: 45
+        absent: 20
+        unclear_excluded: 0
+        prevalence: 0.6923
+        wilson95:
+        - 0.572
+        - 0.7911
+        not_applicable: 210
+      technology:
+        n: 42
+        present: 27
+        absent: 15
+        unclear_excluded: 0
+        prevalence: 0.6429
+        wilson95:
+        - 0.4917
+        - 0.7701
+        not_applicable: 113
+      other-services:
+        n: 23
+        present: 18
+        absent: 5
+        unclear_excluded: 0
+        prevalence: 0.7826
+        wilson95:
+        - 0.581
+        - 0.9034
+        not_applicable: 97
+    caveat: 'MODEL-READ, AND NO EXPERT LABEL EXISTS FOR THIS TERM. The only check is consistency: two independent
+      readers agreed on 100% of the 6 exhibits read twice in which both found acceptance procedure for deliverables
+      where both calls count. They both found it present in only 4 of them, so agreement mostly reflects agreed
+      absences. Every exhibit in which the first reader found it and a second reading exists (45 of 45) was read
+      again blind by a reader of a different model, which found it too in 45 (100%); those exhibits were chosen
+      by the first reading, so this tests the ''present'' calls only. That is not a measure of accuracy. CONDITIONAL:
+      a share of the agreements that have an acceptance procedure, never of all. Every ''present'' rests on a quote
+      found verbatim in the filed text, and every number on its appearing in that quote; ''absent'' has no quote
+      behind it and is the weaker call. Acceptance terms often sit in a statement of work or order that was not
+      filed: a relationship whose exhibits send the subject there is unclear and left out of the figure. Figures
+      omitted under Item 601(b)(10)(iv) cannot be read. Services and technology agreements a public company filed
+      as material since 2022, found by a data-processing-addendum search or by the name of a technology agreement:
+      not a sample of all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 1.0
+      compared: 6
+    see_also: edgar-ex10-acceptance-procedure
+    exemplars:
+    - doc_id: 0001493152-26-053621:ex10-7.htm
+      stratum: technology
+      filer: SOAR AI, Inc.  (SOAR, SOARW)
+      text: Delivery of each Provisioned Node shall be subject to the successful completion of the following criteria
+        within five (5) business days following receipt of the delivery notification required under Section 1(e)
+        (the “Acceptance Period”)
+    - doc_id: 0001213900-26-120630:ea031102801ex10-4.htm
+      stratum: technology
+      filer: Quanome Technologies, Inc.  (QNME)
+      text: If Party A does neither within that period, Party B may give Party A a written reminder, and if Party
+        A does not issue a written rejection within three (3) Business Days after receipt of the reminder, the test
+        is deemed passed.
+    - doc_id: 0001086222-26-000100:akam10q9302026ex103.htm
+      stratum: other-services
+      filer: AKAMAI TECHNOLOGIES INC  (AKAM)
+      text: Akamai will be deemed to have verified a Product’s compliance if Akamai does not provide a detailed
+        written notice setting forth the manner in which such Product materially fails to comply with the Specifications.
+    source_presence_position: edgar-ex10-acceptance-procedure
+  edgar-ex10-acceptance-failure-exit:
+    corpus: edgar-ex10-indemnity-acceptance-2022
+    kind: presence
+    short_description: Termination or refund where a deliverable still fails after correction (signed services and
+      technology agreements, 2022 onward)
+    hypothesis: 'Of agreements with an acceptance procedure: where a deliverable is rejected and still fails after
+      the supplier has tried to correct it, the customer may terminate or receive a refund, credit or price reduction.'
+    strata:
+      all:
+        n: 65
+        present: 27
+        absent: 38
+        unclear_excluded: 0
+        prevalence: 0.4154
+        wilson95:
+        - 0.3036
+        - 0.5366
+        not_applicable: 210
+      technology:
+        n: 42
+        present: 22
+        absent: 20
+        unclear_excluded: 0
+        prevalence: 0.5238
+        wilson95:
+        - 0.3772
+        - 0.6664
+        not_applicable: 113
+      other-services:
+        n: 23
+        present: 5
+        absent: 18
+        unclear_excluded: 0
+        prevalence: 0.2174
+        wilson95:
+        - 0.0966
+        - 0.419
+        not_applicable: 97
+    caveat: 'MODEL-READ, AND NO EXPERT LABEL EXISTS FOR THIS TERM. The only check is consistency: two independent
+      readers agreed on 100% of the 6 exhibits read twice in which both found acceptance procedure for deliverables
+      where both calls count. They both found it present in only 3 of them, so agreement mostly reflects agreed
+      absences. Every exhibit in which the first reader found it and a second reading exists (27 of 27) was read
+      again blind by a reader of a different model, which found it too in 22 (81%); those exhibits were chosen by
+      the first reading, so this tests the ''present'' calls only. That is not a measure of accuracy. CONDITIONAL:
+      a share of the agreements that have an acceptance procedure, never of all. Every ''present'' rests on a quote
+      found verbatim in the filed text, and every number on its appearing in that quote; ''absent'' has no quote
+      behind it and is the weaker call. Acceptance terms often sit in a statement of work or order that was not
+      filed: a relationship whose exhibits send the subject there is unclear and left out of the figure. Figures
+      omitted under Item 601(b)(10)(iv) cannot be read. Services and technology agreements a public company filed
+      as material since 2022, found by a data-processing-addendum search or by the name of a technology agreement:
+      not a sample of all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 1.0
+      compared: 6
+    see_also: edgar-ex10-acceptance-procedure
+    exemplars:
+    - doc_id: 0001493152-26-053621:ex10-7.htm
+      stratum: technology
+      filer: SOAR AI, Inc.  (SOAR, SOARW)
+      text: capacity that fails acceptance shall be treated as undelivered, shall not be invoiced until remediated
+        and accepted, and shall not be counted toward delivery for the purposes of Section 1(b).
+    - doc_id: 0001213900-26-120630:ea031102801ex10-4.htm
+      stratum: technology
+      filer: Quanome Technologies, Inc.  (QNME)
+      text: 'Party A may terminate the affected Phase or Order by written notice if: (a) readiness is delayed beyond
+        the period in Section 4.8; (b) the Service Readiness Test fails twice on re-run for the same cause (Section
+        4.6)'
+    - doc_id: 0001493152-26-045861:ex10-1.htm
+      stratum: technology
+      filer: Boost Run Inc.  (BRUN)
+      text: If Customer terminates the Order solely with respect to certain racks under Section 10.6(d) (i.e., the
+        Termination Minimum has been met but certain racks have not been accepted or deemed accepted as of the Outside
+        Date), Boost Run shall refund to Customer the prepayment amounts
+    source_presence_position: edgar-ex10-acceptance-procedure
+  edgar-ex10-deemed-acceptance-magnitude:
+    corpus: edgar-ex10-indemnity-acceptance-2022
+    kind: distribution
+    short_description: Deemed-acceptance period — magnitude (days) (signed services and technology agreements, 2022
+      onward)
+    hypothesis: 'Of agreements with deemed acceptance: the days after which silence is acceptance, where one number
+      is stated (business days as their number; a week counted as 7 and a month as 30).'
+    strata:
+      all:
+        n_present: 45
+        n_parsed: 18
+        coverage: 0.4
+        unit: days
+        p25: 5.5
+        p50: 12.5
+        p75: 27.5
+        min: 5
+        max: 30
+        top_values:
+        - - 5
+          - 5
+        - - 30
+          - 5
+        - - 15
+          - 3
+        - - 7
+          - 2
+        - - 10
+          - 2
+      technology:
+        n_present: 27
+        n_parsed: 12
+        coverage: 0.4444
+        unit: days
+        p25: 5.0
+        p50: 8.5
+        p75: 16.25
+        min: 5
+        max: 30
+        top_values:
+        - - 5
+          - 4
+        - - 7
+          - 2
+        - - 15
+          - 2
+        - - 30
+          - 2
+      other-services:
+        n_present: 18
+        n_parsed: 6
+        coverage: 0.3333
+        unit: days
+        p25: 11.25
+        p50: 22.5
+        p75: 30.0
+        min: 5
+        max: 30
+        top_values:
+        - - 30
+          - 3
+    caveat: 'MODEL-READ, AND NO EXPERT LABEL EXISTS FOR THIS TERM. The only check is consistency: two independent
+      readers agreed on 100% of the 6 exhibits read twice in which both found acceptance procedure for deliverables
+      where both calls count. They both found it present in only 4 of them, so agreement mostly reflects agreed
+      absences. Every exhibit in which the first reader found it and a second reading exists (45 of 45) was read
+      again blind by a reader of a different model, which found it too in 45 (100%); those exhibits were chosen
+      by the first reading, so this tests the ''present'' calls only. That is not a measure of accuracy. CONDITIONAL:
+      of agreements with the term, never of all. The number: the two readers gave the same one in 0 of 0 exhibits
+      where both gave one (too few to test). With the targeted re-read: the same number in 10 of 10. Every ''present''
+      rests on a quote found verbatim in the filed text, and every number on its appearing in that quote; ''absent''
+      has no quote behind it and is the weaker call. Acceptance terms often sit in a statement of work or order
+      that was not filed: a relationship whose exhibits send the subject there is unclear and left out of the figure.
+      Figures omitted under Item 601(b)(10)(iv) cannot be read. Services and technology agreements a public company
+      filed as material since 2022, found by a data-processing-addendum search or by the name of a technology agreement:
+      not a sample of all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 1.0
+      compared: 6
+    source_presence_position: edgar-ex10-deemed-acceptance

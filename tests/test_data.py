@@ -1186,6 +1186,84 @@ class Ex10Payment(unittest.TestCase):
             self.assertIn("CONDITIONAL", self.pos[pid]["caveat"], pid)
 
 
+class Ex10Indemnity(unittest.TestCase):
+    """The EX-10 relationships read for the terms of an indemnity and for acceptance. No expert labels:
+    a blind second reader is the only check."""
+
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, SCRIPTS)
+        import build_index_ex10_indemnity as b
+        cls.b = b
+        cls.rd = b.load()
+        with open(os.path.join(ROOT, "data", "ex10-indemnity-audit.json")) as f:
+            cls.audit = json.load(f)
+        cls.pos = {k: v for k, v in P.items() if v["corpus"] == b.CORPUS_ID}
+
+    def test_audit_and_figures_follow_from_the_readings(self):
+        b = self.b
+        again = b.second_reader_check(self.rd)
+        self.assertEqual(json.loads(json.dumps(again)), self.audit["second_reader"])
+        recs = b.records(self.rd)
+        positions, withheld = b.build_positions(recs, self.audit)
+        self.assertEqual(json.loads(json.dumps(positions)), json.loads(json.dumps(self.pos)))
+        self.assertEqual(sorted(positions), self.audit["indexed"])
+        self.assertEqual(withheld, self.audit["withheld"])
+        self.assertEqual(len(recs), C[b.CORPUS_ID]["n_documents"])
+
+    def test_the_targeted_re_read_follows_from_the_readings_and_keeps_its_floor(self):
+        b = self.b
+        t = b.targeted_check(self.rd)
+        self.assertEqual(json.loads(json.dumps(t)), self.audit["targeted_re_read"])
+        firsts = {r["id"]: r for r in self.rd["readings"]}
+        chosen = {r["id"] for r in self.rd["targeted_second_readings"]}
+        randomly = {r["id"] for r in self.rd["second_readings"]}
+        self.assertFalse(chosen & randomly)
+        # every exhibit where the first reader found a targeted term was read a second time
+        for i, r in firsts.items():
+            if any(r[k]["present"] is True for k in b.TARGETED):
+                self.assertIn(i, chosen | randomly, i)
+        models = {r["reader_model"] for r in self.rd["targeted_second_readings"]}
+        self.assertFalse(models & {r["reader_model"] for r in self.rd["readings"]})
+        for k in b.TARGETED_REPORT:
+            f = t["fields"][k]
+            self.assertEqual(f["read_again"], f["first_reader_found"], k)
+            self.assertEqual(f["passed"], f["share"] >= b.CONFIRM_FLOOR, k)
+            self.assertTrue(f["passed"], k)
+
+    def test_the_gate_and_the_caveats(self):
+        fields = self.audit["second_reader"]["fields"]
+        for k, f in fields.items():
+            if f["passed"] is not None:
+                self.assertEqual(f["passed"], f["agreement"] >= 0.90, k)
+        for pid, p in self.pos.items():
+            self.assertIn("MODEL-READ", p["caveat"], pid)
+            self.assertGreaterEqual(p["reader_check"]["agreement"], 0.90, pid)
+            if p["kind"] == "presence":
+                a = p["strata"]["all"]
+                for t, o in (("technology", "other-services"),):
+                    for key in ("n", "present", "absent"):
+                        self.assertEqual(p["strata"][t][key] + p["strata"][o][key], a[key], f"{pid}/{key}")
+        for pid, p in self.pos.items():
+            if "source_presence_position" in p:
+                self.assertIn("CONDITIONAL", p["caveat"], pid)
+                self.assertIn(p["source_presence_position"], self.pos, pid)
+
+    def test_a_dependent_question_is_tested_only_where_both_readers_found_its_parent(self):
+        b, fields = self.b, self.audit["second_reader"]["fields"]
+        firsts = {r["id"]: r for r in self.rd["readings"]}
+        for f, parent in b.PARENT.items():
+            if not parent:
+                continue
+            n = sum(1 for s in self.rd["second_readings"]
+                    if s[parent]["present"] is True and firsts[s["id"]][parent]["present"] is True)
+            self.assertLessEqual(fields[f]["compared"], n, f)
+            pid = b.PRESENCE[f][0]
+            if fields[f]["compared"] < 5:
+                self.assertNotIn(pid, self.pos)
+                self.assertIn(pid, self.audit["withheld"])
+
+
 class PrivateDealCorpus(unittest.TestCase):
     """Private-target purchase agreements: a random sample, model-read and quote-audited."""
 

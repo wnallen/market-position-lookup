@@ -60,7 +60,12 @@ SMOKE_DRIVER = """
   (data.topics || []).forEach(function (t) { steps.push(["view", "t/" + t.id]); });
   agr.forEach(function (a) { steps.push(["view", "a/" + a.id]); });
   (data.vendors || []).forEach(function (v) { steps.push(["view", "v/" + v.id]); });
-  steps.push(["view", "vendors"]);
+  steps.push(["press", "vendors"]);
+  steps.push(["press", "vs/" + (data.vendors || []).slice(0, 3).map(function (v) { return v.id; }).join(",")]);
+  steps.push(["view", "vs/nothing"]);
+  steps.push(["press", "moves"]);
+  steps.push(["press", "intake"]);
+  steps.push(["view", "browse"]);
   if ((data.topics || []).length) steps.push(["view", "topics"]);
   steps.push(["press", "agreements"]);
   steps.push(["press", "compare/" + agr.slice(0, 3).map(function (a) { return a.id; }).join(",")]);
@@ -417,7 +422,8 @@ class Workbench(unittest.TestCase):
     def test_every_position_renders_in_a_browser(self):
         """Load the shipped page in headless Chrome, open every position, press every slice and
         side control, add each to the deal sheet, then open every topic, the agreement grid, every
-        agreement, a comparison and the deal sheet. A script error or empty pane fails."""
+        agreement, a comparison, every vendor, the vendor table and a vendor comparison, the
+        moves view, the issues-list intake, the map and the deal sheet. A script error or empty pane fails."""
         chrome = os.environ.get("CHROME_BIN") or next(
             (p for p in map(shutil.which, ("google-chrome", "chromium", "chromium-browser", "chrome"))
              if p), None)
@@ -429,7 +435,7 @@ class Workbench(unittest.TestCase):
             page = f.read()
         data = json.loads(page.split('id="mpl-data">', 1)[1].split("</script>", 1)[0])
         steps = (len(data["positions"]) + len(data["topics"]) + len(data["agreements"])
-                 + len(data["vendors"]) + 4 + bool(data["topics"]))   # + the topics index
+                 + len(data["vendors"]) + 9 + bool(data["topics"]))   # + the topics index
         parts = -(-steps // SMOKE_STEPS_PER_RUN)
         seen = {"added": 0, "sheet_items": 0, "notes": 0, "presses": 0}
         for part in range(parts):

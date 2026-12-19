@@ -4,11 +4,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Market Workbench</title>
+<meta name="claude:search" content="Market Workbench is an offline research tool for contract negotiators: it shows how common a contract provision is, the typical number where there is one, and what can honestly be said about it across the table. Search a provision, browse by issue or deal type, read a vendor's public terms against the market, compare signed agreements, and build a deal sheet. A two-pane reference page with dot-and-interval charts on a 0 to 100 scale.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
-/* Layout: a sticky ask-bar over two panes — the market map (every position on one 0–100 scale,
-   grouped by corpus so lenses are never blended) and a reading pane for one position or the
-   deal sheet. Phone width shows one pane at a time. */
+/* Layout: a top bar (name, four sections, the ask-bar, the deal sheet) over the page. Provisions
+   pages are two panes: the market map (every position on one 0–100 scale; grouped by issue or by
+   source, and inside an issue still one source at a time, so lenses are never blended) and a
+   reading pane. Every other section takes the full width. Phone width shows one pane at a time. */
 :root {
   --bg: #f4f6f9; --surface: #ffffff; --sunk: #eceff4;
   --ink: #131c28; --muted: #566273; --faint: #8893a2; --rule: #dce2ea;
@@ -23,7 +25,9 @@
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --gutter-l: max(16px, env(safe-area-inset-left, 0px));
   --gutter-r: max(16px, env(safe-area-inset-right, 0px));
-  --top-h: 104px;
+  --top-h: 58px;
+  --lift: 0 1px 2px rgba(10, 20, 40, .06), 0 14px 44px rgba(10, 20, 40, .16);
+  --good-wash: #0aac231f; --crit-wash: #dc3c3d1c; --warn-wash: #d28e0524;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -31,6 +35,8 @@
     --ink: #e7ecf2; --muted: #9aa6b5; --faint: #6f7b8a; --rule: #283340;
     --pencil: #7fa6ff; --mark: #338ced; --mark-wash: #338ced66; --mark-2: #e76624;
     --book: #9887ef; --good: #0aac23; --warn: #fbb315; --crit: #eb6263;
+    --lift: 0 1px 2px rgba(0, 0, 0, .4), 0 14px 44px rgba(0, 0, 0, .55);
+    --good-wash: #0aac2326; --crit-wash: #eb626326; --warn-wash: #fbb31526;
     color-scheme: dark;
   }
 }
@@ -39,6 +45,8 @@
   --ink: #e7ecf2; --muted: #9aa6b5; --faint: #6f7b8a; --rule: #283340;
   --pencil: #7fa6ff; --mark: #338ced; --mark-wash: #338ced66; --mark-2: #e76624;
   --book: #9887ef; --good: #0aac23; --warn: #fbb315; --crit: #eb6263;
+  --lift: 0 1px 2px rgba(0, 0, 0, .4), 0 14px 44px rgba(0, 0, 0, .55);
+  --good-wash: #0aac2326; --crit-wash: #eb626326; --warn-wash: #fbb31526;
   color-scheme: dark;
 }
 *, *::before, *::after { box-sizing: border-box; }
@@ -58,76 +66,133 @@ h1, h2, h3, p { margin: 0; }
 .mono { font-family: var(--mono); font-size: 12px; }
 .eyebrow { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
 
-/* ---------- top bar ---------- */
-.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: var(--surface);
-  border-bottom: 1px solid var(--rule); }
-.top-in { padding-left: var(--gutter-l); padding-right: var(--gutter-r); padding-block: 10px 0;
-  max-width: 1320px; margin: 0 auto; display: grid; gap: 8px; }
-.bar { display: flex; gap: 10px; align-items: center; }
-.brand { font-family: var(--serif); font-size: 18px; font-weight: 600; letter-spacing: -.01em;
+/* ---------- top bar: a material over the page; brand, sections, ask-bar, deal sheet ---------- */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; border-bottom: 1px solid var(--rule);
+  background: color-mix(in srgb, var(--surface) 80%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(170%); backdrop-filter: blur(18px) saturate(170%); }
+@media (prefers-reduced-transparency: reduce) { .top { background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+@media (prefers-contrast: more) { .top { background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom-color: var(--ink); } }
+.top-in { padding-left: var(--gutter-l); padding-right: var(--gutter-r); padding-block: 9px; max-width: 1320px; margin: 0 auto;
+  display: grid; gap: 8px 12px; align-items: center; grid-template-columns: auto auto minmax(160px, 1fr) auto auto auto;
+  grid-template-areas: "brand nav ask sheet theme help"; }
+.brand { grid-area: brand; font-family: var(--serif); font-size: 18px; font-weight: 600; letter-spacing: -.01em;
   white-space: nowrap; text-decoration: none; color: var(--ink); }
 .brand span { color: var(--pencil); }
-.ask { flex: 1; min-width: 0; position: relative; }
-.ask input { width: 100%; height: 38px; padding: 0 34px 0 12px; border: 1px solid var(--rule);
-  border-radius: 8px; background: var(--bg); }
+.brand em { font-style: normal; }
+.nav { grid-area: nav; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+.nav::-webkit-scrollbar { display: none; }
+.nav a { padding: 6px 10px; border-radius: 8px; color: var(--muted); text-decoration: none; font-weight: 500; white-space: nowrap;
+  transition: background-color .12s ease, color .12s ease; }
+.nav a:hover { color: var(--ink); }
+.nav a[aria-current="page"] { background: var(--sunk); color: var(--ink); font-weight: 600; }
+.ask { grid-area: ask; min-width: 0; position: relative; }
+.ask input { width: 100%; height: 38px; padding: 0 44px 0 12px; border: 1px solid var(--rule);
+  border-radius: 10px; background: var(--bg); }
+.ask input:focus { outline: 2px solid var(--pencil); outline-offset: 0; background: var(--surface); }
 .ask input::placeholder { color: var(--faint); }
-.ask kbd { position: absolute; right: 9px; top: 9px; font: 11px var(--mono); color: var(--faint);
-  border: 1px solid var(--rule); border-radius: 4px; padding: 1px 5px; pointer-events: none; }
-.sheet-btn { height: 38px; padding: 0 12px; border: 1px solid var(--rule); background: var(--surface);
-  border-radius: 8px; white-space: nowrap; font-weight: 600; display: flex; gap: 6px; align-items: center; }
+.ask > kbd { position: absolute; right: 9px; top: 9px; pointer-events: none; }
+.ask input:not(:placeholder-shown) + kbd { display: none; }
+kbd { font: 11px var(--mono); color: var(--muted); border: 1px solid var(--rule); border-radius: 4px; padding: 1px 5px; background: var(--surface); }
+.sheet-btn { grid-area: sheet; height: 38px; padding: 0 12px; border: 1px solid var(--rule); background: var(--surface);
+  border-radius: 10px; white-space: nowrap; font-weight: 600; display: flex; gap: 6px; align-items: center; }
 .sheet-btn[aria-current="true"] { border-color: var(--pencil); color: var(--pencil); }
+.sheet-btn:active, .btn:active, .icon-btn:active { transform: scale(.97); }
 .count { background: var(--pencil); color: var(--surface); border-radius: 9px; font-size: 11px;
   padding: 0 6px; min-width: 18px; text-align: center; }
-.lenses { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin: 0 -4px; padding: 0 4px; }
-.lenses::-webkit-scrollbar { display: none; }
-.lens { border: 0; background: none; padding: 7px 10px 9px; white-space: nowrap; color: var(--muted);
-  border-bottom: 2px solid transparent; font-weight: 500; }
-.lens[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--pencil); font-weight: 600; }
-.lens small { color: var(--faint); font-weight: 400; margin-left: 3px; }
+.count.bump { animation: bump .28s ease-out; }
+@keyframes bump { 40% { transform: scale(1.35); } }
+.icon-btn { width: 38px; height: 38px; border: 1px solid var(--rule); background: var(--surface); border-radius: 10px; color: var(--muted);
+  display: grid; place-items: center; font-weight: 700; }
+.icon-btn:hover { color: var(--ink); }
+.half { width: 15px; height: 15px; border-radius: 50%; border: 1.5px solid currentColor; background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
+#theme-btn { grid-area: theme; } #help-btn { grid-area: help; }
+@media (max-width: 1180px) {
+  .top-in { grid-template-columns: auto minmax(0, 1fr) auto auto auto; grid-template-areas: "brand ask sheet theme help" "nav nav nav nav nav"; padding-bottom: 6px; }
+}
+
+/* ---------- the ask-bar's results: every way into the index from one box ---------- */
+.pal { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 12; background: var(--surface); border: 1px solid var(--rule);
+  border-radius: 12px; box-shadow: var(--lift); max-height: min(72vh, 600px); overflow-y: auto; padding: 6px; min-width: min(520px, calc(100vw - 32px));
+  transform-origin: 50% 0; animation: pal-in .14s ease-out; overscroll-behavior: contain; }
+@keyframes pal-in { from { opacity: 0; transform: translateY(-4px) scale(.985); } }
+.pal-h { padding: 8px 10px 3px; display: flex; justify-content: space-between; gap: 8px; }
+.pal-i { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 14px; align-items: center; padding: 7px 10px; border-radius: 8px;
+  text-decoration: none; color: var(--ink); scroll-margin: 40px; }
+.pal-i small { display: block; color: var(--muted); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pal-i .r { color: var(--muted); font-size: 12px; text-align: right; white-space: nowrap; }
+.pal-i .r b { color: var(--ink); font-size: 14px; }
+.pal-i[aria-selected="true"] { background: var(--sunk); }
+.pal-i.act { color: var(--pencil); font-weight: 600; }
+.pal .gap-note { margin: 6px 4px; }
+.pal-f { display: flex; gap: 14px; flex-wrap: wrap; padding: 8px 10px 4px; border-top: 1px solid var(--rule); margin-top: 6px; color: var(--muted); font-size: 12px; }
+@media (max-width: 880px) { .pal-f { display: none; } }
 
 /* ---------- shell ---------- */
-.shell { max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: minmax(300px, 400px) minmax(0, 1fr); }
+.shell { max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: minmax(300px, 384px) minmax(0, 1fr); }
 #list { border-right: 1px solid var(--rule); position: sticky; top: calc(var(--top-h) + env(safe-area-inset-top, 0px));
   max-height: calc(100dvh - var(--top-h) - env(safe-area-inset-top, 0px)); overflow-y: auto; padding-left: var(--gutter-l); padding-block: 0 40px; }
 #pane { min-width: 0; padding-right: var(--gutter-r); padding-left: 28px; padding-block: 22px 64px; }
+body[data-layout="full"] .shell { grid-template-columns: minmax(0, 1fr); }
+body[data-layout="full"] #list { display: none; }
+body[data-layout="full"] #pane { padding-left: var(--gutter-l); }
+body[data-layout="full"] .pane-in { margin-inline: auto; }
 @media (max-width: 880px) {
+  .top-in { grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "brand sheet theme" "ask ask ask" "nav nav nav"; }
+  #help-btn { display: none; }
+  .nav { margin: 0 -4px; padding-right: 24px; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent); }
   .shell { grid-template-columns: minmax(0, 1fr); }
   #list { position: static; max-height: none; overflow: visible; border-right: 0; padding-right: var(--gutter-r); }
   #pane { padding-left: var(--gutter-l); }
   body[data-view="pane"] #list, body[data-view="list"] #pane { display: none; }
-  /* phone landing: the overview (ways in) sits above the map, so neither hides the other */
-  body[data-view="home"] #pane { order: -1; padding-bottom: 4px; }
-  #list .group-h { top: calc(var(--top-h) + env(safe-area-inset-top, 0px)); }
-  .ganchor { scroll-margin-top: calc(var(--top-h) + env(safe-area-inset-top, 0px) + 4px); }
-  .lenses { padding-right: 32px; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
-    mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent); }
-  .bar { flex-wrap: wrap; justify-content: space-between; }
-  .ask { order: 3; flex: 1 0 100%; }
+  .mapctl { top: calc(var(--top-h) + env(safe-area-inset-top, 0px)); }
 }
 .back { display: none; }
 @media (max-width: 880px) { .back { display: inline-flex; margin-bottom: 12px; text-decoration: none; font-weight: 600; } }
 
 /* ---------- market map (list) ---------- */
-.kinds { display: flex; gap: 6px; padding: 12px 12px 8px 0; flex-wrap: wrap; }
+.mapctl { position: sticky; top: 0; z-index: 2; background: var(--bg); padding: 12px 12px 10px 0; display: grid; gap: 8px; border-bottom: 1px solid var(--rule); }
+.mapctl .pills { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+.mapctl .lbl { font-size: 11px; color: var(--muted); margin-right: 2px; }
+.mapctl .pill-btn { padding: 3px 8px; }
 .pill-btn { border: 1px solid var(--rule); background: var(--surface); border-radius: 999px; padding: 3px 10px;
-  font-size: 12px; color: var(--muted); }
+  font-size: 12px; color: var(--muted); transition: background-color .12s ease, border-color .12s ease, color .12s ease; }
+.pill-btn:hover { border-color: var(--faint); color: var(--ink); }
 .pill-btn[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
-.group-h { padding: 14px 12px 6px 0; display: flex; justify-content: space-between; gap: 8px; align-items: baseline;
-  position: sticky; top: 0; background: var(--bg); z-index: 1; }
-.group-h b { font-size: 12px; }
-.group-h span { font-size: 11px; color: var(--muted); text-align: right; }
-.axis-h { display: grid; grid-template-columns: minmax(0, 1fr) 96px 46px; gap: 10px; padding: 0 12px 2px 0;
+.filt { display: flex; gap: 8px; align-items: center; font-size: 12px; background: var(--surface); border: 1px solid var(--pencil); border-radius: 8px; padding: 5px 6px 5px 10px; }
+.filt b { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.gh { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; gap: 8px; align-items: baseline; width: 100%; text-align: left; border: 0;
+  border-top: 1px solid var(--rule); background: none; padding: 10px 12px 10px 0; font-weight: 600; }
+.gh:first-of-type { border-top: 0; }
+.gh:hover .gt { color: var(--pencil); }
+.gh .car { font-size: 9px; color: var(--faint); transition: transform .16s ease; display: inline-block; }
+.gh[aria-expanded="true"] .car { transform: rotate(90deg); }
+.gh .gn { font-size: 11px; color: var(--muted); font-weight: 400; white-space: nowrap; }
+.gbody { padding-bottom: 8px; }
+.gopen { display: inline-block; font-size: 12px; margin: 0 0 4px 20px; text-decoration: none; font-weight: 600; }
+.group-h { padding: 8px 12px 4px 20px; display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.group-h b { font-size: 11px; color: var(--muted); font-weight: 600; }
+.group-h span { font-size: 11px; color: var(--faint); text-align: right; }
+.axis-h { display: grid; grid-template-columns: minmax(0, 1fr) 96px 44px 22px; gap: 8px; padding: 0 8px 2px 0;
   font-size: 10px; color: var(--faint); }
 .axis-h .ticks { position: relative; height: 12px; }
 .axis-h .ticks i { position: absolute; font-style: normal; transform: translateX(-50%); }
-.row { display: grid; grid-template-columns: minmax(0, 1fr) 96px 46px; gap: 10px; align-items: center;
-  padding: 7px 12px 7px 8px; margin-left: -8px; border-radius: 6px; text-decoration: none; color: var(--ink); }
-.row:hover { background: var(--sunk); }
+.rw { position: relative; }
+#list .rw { margin-left: 12px; }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) 96px 44px 22px; gap: 8px; align-items: center;
+  padding: 7px 8px 7px 8px; border-radius: 6px; text-decoration: none; color: var(--ink); }
+.row:hover, .rw:hover .row { background: var(--sunk); }
 .row[aria-current="true"] { background: var(--surface); box-shadow: inset 2px 0 0 var(--pencil), 0 0 0 1px var(--rule); }
 .row .nm { min-width: 0; overflow-wrap: anywhere; line-height: 1.3; }
 .row .v { text-align: right; font-weight: 600; }
 .row .wide { grid-column: 2 / 4; text-align: right; color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
 .row .gated { grid-column: 2 / 4; text-align: right; font-size: 11px; color: var(--faint); }
+.qa { position: absolute; right: 6px; top: 50%; width: 22px; height: 22px; margin-top: -11px; border-radius: 50%; border: 1px solid var(--rule);
+  background: var(--surface); color: var(--muted); font-size: 14px; line-height: 1; padding: 0; opacity: 0; transition: opacity .12s ease; }
+.rw:hover .qa, .qa:focus-visible, .qa[aria-pressed="true"] { opacity: 1; }
+.qa:hover { border-color: var(--pencil); color: var(--pencil); }
+.qa[aria-pressed="true"] { background: var(--pencil); border-color: var(--pencil); color: var(--surface); font-size: 11px; }
+@media (hover: none) { .qa { opacity: .7; } }
 .empty { padding: 18px 12px 18px 0; color: var(--muted); }
 .gap-note { margin: 12px 12px 6px 0; }
 .vrow { padding: 10px 0; border-top: 1px solid var(--rule); max-width: 72ch; }
@@ -206,6 +271,7 @@ h1.title { font-family: var(--serif); font-size: clamp(24px, 3.4vw, 32px); line-
 .say .avoid { color: var(--muted); font-size: 13px; }
 .say .foot { display: flex; justify-content: space-between; gap: 10px; align-items: center; flex-wrap: wrap; }
 .btn { border: 1px solid var(--rule); background: var(--surface); border-radius: 6px; padding: 5px 11px; font-weight: 600; font-size: 13px; }
+a.btn { text-decoration: none; color: var(--ink); display: inline-block; }
 .btn:hover { border-color: var(--pencil); color: var(--pencil); }
 .btn.primary { background: var(--pencil); border-color: var(--pencil); color: var(--surface); }
 .btn.primary:hover { color: var(--surface); filter: brightness(1.08); }
@@ -239,9 +305,11 @@ section.blk > h2 small { font-weight: 400; color: var(--muted); margin-left: 6px
 .stat b { font-family: var(--serif); font-size: 26px; line-height: 1.1; font-weight: 600; }
 .stat.main b { font-size: clamp(44px, 8vw, 60px); line-height: 1; }
 .stat span { font-size: 12px; color: var(--muted); }
-.dist { position: relative; height: 40px; margin: 0 8px; }
+.dist { position: relative; height: 40px; margin: 6px 8px 0; }
 .dist::before { content: ""; position: absolute; left: 0; right: 0; top: 19px; height: 2px; background: var(--rule); }
 .dist .band { position: absolute; top: 11px; height: 18px; background: var(--mark-wash); border-radius: 4px; }
+.dist .fv { position: absolute; bottom: 21px; width: 2px; margin-left: -1px; background: var(--ink); opacity: .55; border-radius: 1px; }
+.dist .fv::after { content: ""; position: absolute; inset: -4px -5px; }
 .dist .med { position: absolute; top: 7px; height: 26px; width: 3px; margin-left: -1.5px; background: var(--mark); border-radius: 2px; }
 .dist .you { position: absolute; top: 13px; width: 14px; height: 14px; margin-left: -7px; background: var(--ink); transform: rotate(45deg);
   box-shadow: 0 0 0 2px var(--surface); }
@@ -269,7 +337,6 @@ details.cal ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); displ
 .names b { color: var(--ink); font-weight: 600; }
 
 /* ---------- overview ---------- */
-.lede { font-family: var(--serif); font-size: clamp(22px, 3vw, 28px); line-height: 1.2; font-weight: 600; text-wrap: balance; max-width: 26ch; }
 .tries { display: flex; flex-wrap: wrap; gap: 6px; }
 .rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
 .rule-c { border-top: 2px solid var(--ink); padding-top: 8px; display: grid; gap: 2px; align-content: start; }
@@ -314,18 +381,12 @@ footer.legal p { max-width: 110ch; }
 .blk, .hero { scroll-margin-top: calc(var(--top-h) + env(safe-area-inset-top, 0px) + 12px); }
 .jump, .chips { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
 a.pill-btn { text-decoration: none; display: inline-block; }
+.tags h2 { font-size: 15px; font-weight: 700; }
 .tag.dated, .tag.stale { border-color: var(--warn); color: var(--ink); }
-.lens.link { color: var(--pencil); }
-.lenses.more { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
-  mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent); }
-@media (min-width: 881px) and (max-width: 1240px) { .lens { padding-inline: 7px; } .lens small { display: none; } }
-.lenses .sep { flex: 1 0 13px; align-self: center; height: 16px; margin-left: 8px; border-left: 1px solid var(--rule); }
-.kinds + .jump { padding: 0 12px 6px 0; }
 details.about { border-top: 1px solid var(--rule); padding-top: 10px; }
 details.about > summary { cursor: pointer; font-weight: 700; font-size: 13px; }
 details.about > div { display: grid; gap: 22px; margin-top: 14px; }
-.pane-in .row { margin-left: 0; padding-left: 8px; }
-.pane-in .group-h { position: static; background: none; padding-right: 0; }
+.pane-in .group-h { padding-left: 0; }
 .pane-in .row .track .dot { box-shadow: 0 0 0 2px var(--bg); }
 
 /* ---------- signed agreements: grid, compare, one agreement ---------- */
@@ -389,24 +450,127 @@ table.grid tbody tr:last-child td { border-bottom: 0; }
 .item .pair { display: flex; flex-wrap: wrap; gap: 8px 14px; }
 .item .pair label { display: grid; gap: 2px; font-size: 11px; color: var(--muted); }
 .item input.v { width: 140px; }
+
+/* ---------- overview: the issue atlas ---------- */
+.pane-in.home { max-width: 1120px; gap: 30px; }
+.intro { display: grid; gap: 12px; padding: 14px 0 4px; }
+.lede { font-family: var(--serif); font-size: clamp(26px, 3.6vw, 38px); line-height: 1.12; font-weight: 600; text-wrap: balance; max-width: 24ch; letter-spacing: -.02em; }
+.intro .hyp { max-width: 62ch; font-size: 15px; }
+.ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+.way { display: grid; gap: 4px; align-content: start; background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 14px 16px;
+  text-decoration: none; color: var(--ink); text-align: left; transition: border-color .12s ease, transform .12s ease; }
+.way:hover { border-color: var(--pencil); }
+.way:active { transform: scale(.985); }
+.way .q { font-family: var(--serif); font-size: 17px; font-weight: 600; line-height: 1.25; }
+.way .a { color: var(--muted); font-size: 13px; }
+.way .go { color: var(--pencil); font-weight: 600; font-size: 13px; margin-top: 4px; }
+.sec-h { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; justify-content: space-between; }
+.sec-h h2 { font-family: var(--serif); font-size: 20px; font-weight: 600; letter-spacing: -.01em; }
+.sec-h p { color: var(--muted); font-size: 13px; max-width: 70ch; }
+.atlas { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 12px; }
+.acard { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 14px 16px 12px; display: grid; gap: 6px; min-width: 0; align-content: start; }
+.acard h3 { font-size: 14px; font-weight: 700; }
+.acard h3 a { color: var(--ink); text-decoration: none; }
+.acard h3 a:hover { color: var(--pencil); }
+.acard .am { font-size: 12px; color: var(--muted); }
+.strip { position: relative; height: 36px; margin: 2px 7px 0; }
+.strip::before { content: ""; position: absolute; left: -7px; right: -7px; top: 17px; height: 2px; background: var(--rule); border-radius: 1px; }
+.strip .line { position: absolute; top: 2px; bottom: 2px; width: 1px; background: var(--faint); opacity: .45; }
+.strip .d { position: absolute; width: 11px; height: 11px; margin-left: -5.5px; border-radius: 50%; background: var(--mark); box-shadow: 0 0 0 2px var(--surface);
+  transition: transform .12s ease; }
+.strip .d:hover, .strip .d:focus-visible { transform: scale(1.5); z-index: 1; }
+.strip-ax { display: flex; justify-content: space-between; font-size: 10px; color: var(--faint); margin: 0 0 2px; }
+.acard .none { font-size: 12px; color: var(--faint); height: 36px; display: grid; align-items: center; }
+.div-row { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(120px, 1fr); gap: 4px 18px; padding: 10px 0; border-top: 1px solid var(--rule); align-items: center; }
+.div-row a.t { color: var(--ink); font-weight: 600; text-decoration: none; }
+.div-row a.t:hover { color: var(--pencil); }
+.div-row small { display: block; color: var(--muted); font-size: 12px; }
+.duo { display: grid; gap: 2px; }
+.duo > div { display: grid; grid-template-columns: minmax(0, 1fr) 44px; gap: 8px; align-items: center; font-size: 12px; }
+.duo .track .dot { box-shadow: 0 0 0 2px var(--bg); }
+.duo .o .dot { background: var(--mark-2); } .duo .o .ci { background: color-mix(in srgb, var(--mark-2) 32%, transparent); }
+@media (max-width: 600px) { .div-row { grid-template-columns: minmax(0, 1fr); } }
+.recent { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+
+/* ---------- one position: cautions under the figure, lenses side by side ---------- */
+.cautions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12px; color: var(--muted); }
+.cautions button { border: 1px solid var(--warn); background: var(--warn-wash); color: var(--ink); border-radius: 999px; padding: 2px 9px; font-size: 12px; }
+.xl { display: grid; gap: 2px; }
+.xrow { display: grid; grid-template-columns: minmax(120px, 1.2fr) minmax(80px, 1fr) minmax(92px, auto); gap: 12px; align-items: center; padding: 7px 8px; margin: 0 -8px;
+  border-radius: 6px; text-decoration: none; color: var(--ink); }
+a.xrow:hover { background: var(--sunk); }
+.xrow.me { background: var(--surface); box-shadow: 0 0 0 1px var(--rule); }
+.xrow .xn { min-width: 0; line-height: 1.3; }
+.xrow .xn small { display: block; color: var(--muted); font-size: 12px; }
+.xrow .xv { text-align: right; white-space: nowrap; }
+.xrow .xv small { color: var(--muted); display: block; font-size: 11px; }
+.xrow .xw { color: var(--muted); font-size: 12px; }
+.pager { display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid var(--rule); padding-top: 14px; }
+.pager a { text-decoration: none; color: var(--ink); max-width: 48%; display: grid; gap: 1px; }
+.pager a small { color: var(--muted); font-size: 11px; }
+.pager a:hover b { color: var(--pencil); }
+.pager a.nx { text-align: right; margin-left: auto; }
+.pager b { font-weight: 600; overflow-wrap: anywhere; }
+
+/* ---------- counterparties: the table, and papers side by side ---------- */
+.lv { display: inline-flex; gap: 10px; white-space: nowrap; }
+.lv span i { font-style: normal; font-size: 10px; margin-right: 3px; }
+.lv .s i { color: var(--good); } .lv .c i { color: var(--warn); } .lv .w i { color: var(--crit); } .lv .z { color: var(--faint); }
+table.grid th button { border: 0; background: none; padding: 0; font: inherit; color: inherit; font-weight: 600; }
+table.grid th button:hover { color: var(--pencil); }
+table.grid th[aria-sort] button::after { content: " ↓"; }
+table.grid th[aria-sort="ascending"] button::after { content: " ↑"; }
+.vc { display: inline-flex; align-items: center; gap: 6px; border-radius: 6px; padding: 2px 8px; font-size: 12px; white-space: nowrap; }
+.vc.against { background: var(--crit-wash); } .vc.with { background: var(--good-wash); } .vc.na { color: var(--faint); }
+.vc i { font-style: normal; font-size: 10px; } .vc.against i { color: var(--crit); } .vc.with i { color: var(--good); }
+.mv { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 14px; padding: 10px 0; border-top: 1px solid var(--rule); max-width: 86ch; }
+.mv .arrow { font-weight: 600; white-space: nowrap; }
+.mv .dir { font-size: 12px; border-radius: 6px; padding: 1px 8px; align-self: start; white-space: nowrap; }
+.mv .dir.c { background: var(--good-wash); } .mv .dir.v { background: var(--crit-wash); } .mv .dir.n { background: var(--sunk); color: var(--muted); }
+.mv .qt { grid-column: 1 / -1; }
+
+/* ---------- issues list intake ---------- */
+.intake textarea { width: 100%; min-height: 150px; font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; resize: vertical; }
+.hit { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 4px 10px; align-items: start; padding: 10px 0; border-top: 1px solid var(--rule); }
+.hit .ln { font-size: 12px; color: var(--muted); }
+.hit a { color: var(--ink); font-weight: 600; text-decoration: none; } .hit a:hover { color: var(--pencil); }
+.hit .alt { font-size: 12px; color: var(--muted); }
+.hit .alt button { border: 0; background: none; color: var(--pencil); padding: 0; font-size: 12px; text-align: left; }
+.hit .r { text-align: right; font-size: 12px; color: var(--muted); white-space: nowrap; }
+.hit .r b { color: var(--ink); font-size: 14px; }
+
+/* ---------- shortcuts sheet ---------- */
+.scrim { position: fixed; inset: 0; z-index: 40; background: rgba(8, 14, 24, .42); display: grid; place-items: center; padding: 16px; animation: fade .14s ease-out; }
+@keyframes fade { from { opacity: 0; } }
+.modal { background: var(--surface); border: 1px solid var(--rule); border-radius: 14px; box-shadow: var(--lift); padding: 20px 22px; width: min(460px, 100%); display: grid; gap: 12px;
+  animation: pal-in .16s ease-out; }
+.modal h2 { font-family: var(--serif); font-size: 20px; }
+.keys { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 16px; align-items: baseline; }
+.keys dt { white-space: nowrap; } .keys dd { margin: 0; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) {
+  .pal, .modal, .scrim, .count.bump { animation: none; }
+  .strip .d, .way, .gh .car, .sheet-btn, .btn, .icon-btn { transition: none; }
+  .strip .d:hover, .strip .d:focus-visible, .way:active, .sheet-btn:active, .btn:active, .icon-btn:active { transform: none; }
+}
 @media print {
-  .deal, .jump, .item .seg, .item textarea:placeholder-shown, .top, #list, footer.legal .noprint, .actions, .back, .btn { display: none !important; }
+  .deal, .jump, .pager, .qa, .item .seg, .item textarea:placeholder-shown, .top, #list, footer.legal .noprint, .actions, .back, .btn { display: none !important; }
   .shell { display: block; } #pane { padding: 0; } body { background: #fff; }
 }
 </style>
 
 <header class="top">
   <div class="top-in">
-    <div class="bar">
-      <a class="brand" href="#" id="home">Market<span>.</span><em style="font-style:normal"> Workbench</em></a>
-      <div class="ask">
-        <input id="q" type="search" autocomplete="off" spellcheck="false"
-               placeholder="What's market for… non-solicit, liability cap, matching rights" aria-label="Search positions">
-        <kbd>/</kbd>
-      </div>
-      <button class="sheet-btn" id="sheet-btn" type="button">Deal sheet <span class="count num" id="sheet-n">0</span></button>
+    <a class="brand" href="#" id="home">Market<span>.</span><em> Workbench</em></a>
+    <nav class="nav" id="nav" aria-label="Sections"></nav>
+    <div class="ask" id="ask">
+      <input id="q" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="pal"
+             placeholder="What's market for… liability cap, non-solicit, a vendor, a signed deal" aria-label="Search provisions, issues, vendors and signed agreements">
+      <kbd>/</kbd>
+      <div class="pal" id="pal" role="listbox" aria-label="Results" hidden></div>
     </div>
-    <nav class="lenses" id="lenses" aria-label="Deal context"></nav>
+    <button class="sheet-btn" id="sheet-btn" type="button">Deal sheet <span class="count num" id="sheet-n">0</span></button>
+    <button class="icon-btn" id="theme-btn" type="button" aria-label="Switch between light and dark" title="Light or dark"><span class="half" aria-hidden="true"></span></button>
+    <button class="icon-btn" id="help-btn" type="button" aria-label="Keyboard shortcuts" title="Keyboard shortcuts">?</button>
   </div>
 </header>
 <div class="shell">
@@ -463,9 +627,19 @@ function num(v) { return Number(v) === Math.round(v) ? String(Math.round(v)) : S
 function safeUrl(u) { return /^https?:\/\//i.test(String(u || "")) ? u : null; }
 
 /* ---------- state ---------- */
-var st = { lens: "All", kind: "all", q: "", pid: null, view: "home", stratum: "all", posture: "ask", value: "",
-  aid: null, tid: null, cmp: [], sel: [], grp: 0, af: "all", aq: "", diff: false, dir: "higher",
-  map: "home", mapY: 0 };   /* phone: what the map shows at the home address, and how far down it was left */
+var st = { lens: "All", kind: "all", q: "", group: "issue", open: {}, pid: null, view: "home", stratum: "all", posture: "ask", value: "",
+  aid: null, tid: null, vid: null, cmp: [], vs: [], sel: [], vsel: [], grp: 0, af: "all", aq: "", diff: false, dir: "higher",
+  vq: "", vseg: "all", vsort: "push", mdir: "all", intake: "", pick: {}, allDiv: false, listY: 0 };
+/* one viewer's conveniences, kept in this browser only: theme, map grouping, recently opened pages */
+var LS_PREFS = "mpl-prefs-v1", prefs = { theme: null, group: "issue", recent: [] };
+try { var sp = JSON.parse(localStorage.getItem(LS_PREFS)); if (sp && typeof sp === "object") {
+  if (sp.theme === "light" || sp.theme === "dark") prefs.theme = sp.theme;
+  if (sp.group === "source") prefs.group = "source";
+  if (Array.isArray(sp.recent)) prefs.recent = sp.recent.filter(function (x) { return typeof x === "string"; }).slice(0, 8); } } catch (e) {}
+st.group = prefs.group;
+function savePrefs() { try { localStorage.setItem(LS_PREFS, JSON.stringify(prefs)); } catch (e) {} }
+function applyTheme() { if (prefs.theme) document.documentElement.setAttribute("data-theme", prefs.theme); else document.documentElement.removeAttribute("data-theme"); }
+applyTheme();
 function isPhone() { return window.matchMedia("(max-width: 880px)").matches; }
 /* the deal sheet: several named deals, kept in this browser only. A v1 sheet becomes the first deal. */
 var FIRST_DEAL = "My deal", store = { cur: FIRST_DEAL, deals: {} };
@@ -481,6 +655,18 @@ if (!has(store.deals, store.cur)) store.deals[store.cur] = [];
 var sheet = store.deals[store.cur];
 function saveSheet() { store.deals[store.cur] = sheet; try { localStorage.setItem(LS_DEALS, JSON.stringify(store)); } catch (e) {} }
 function useDeal(name) { store.cur = name; sheet = store.deals[name]; saveSheet(); renderSheetCount(); renderPane(); }
+function onSheet(pid) { return sheet.some(function (it) { return it.id === pid; }); }
+/* put a position on the current deal's sheet, or take it off; every quick-add mark for it follows */
+function toggleSheet(p, o) {
+  var was = onSheet(p.id);
+  sheet = sheet.filter(function (it) { return it.id !== p.id; });
+  if (!was) sheet.push({ id: p.id, stratum: (o && o.stratum) || "all", posture: (o && o.posture) || st.posture, value: (o && o.value) || "" });
+  saveSheet(); renderSheetCount(true);
+  Array.prototype.forEach.call(document.querySelectorAll(".qa"), function (b) { if (b.getAttribute("data-pid") === p.id) markQa(b, !was); });
+  toast(was ? "Removed from deal sheet" : "Added to “" + store.cur + "”");
+  return !was;
+}
+function markQa(b, on) { b.setAttribute("aria-pressed", String(on)); b.textContent = on ? "✓" : "+"; b.title = on ? "On the deal sheet. Press to remove." : "Add to deal sheet"; }
 
 /* ---------- labels: slices and vintage ---------- */
 var SLICE = { all: "All", "ai-provider": "AI providers", "sec-filed": "SEC-filed", "web-form": "Web forms", "all-cash": "All-cash deals", "all-stock": "All-stock deals" };
@@ -628,23 +814,24 @@ function gapNote(g, some) {
     "The index does not measure this, so there is no empirical basis here for a market claim on it. " + g.why);
   if (g.related.length) {
     var ul = h("div", { class: "gap-rel" }, h("span", null, "Nearest positions, which measure something different: "));
-    g.related.forEach(function (id, i) { if (P[id]) { if (i) ul.appendChild(document.createTextNode(" · ")); ul.appendChild(h("a", { href: "#p/" + id }, P[id].desc)); } });
+    g.related.forEach(function (id, i) { if (P[id]) { if (i) ul.appendChild(document.createTextNode(" · ")); ul.appendChild(h("a", { href: "#" + id }, P[id].desc)); } });
     el.appendChild(ul);
   }
   if (g.note) el.appendChild(h("div", { class: "gap-rel" }, g.note));
   if (some) el.appendChild(h("div", { class: "gap-rel" }, "The results below matched on wording. Read them as neighbours, not as an answer."));
   return el;
 }
-function visible() {
-  var q = st.q.toLowerCase().trim();
+function kindOk(p, kind) {
+  return kind === "all" || (kind === "presence" ? isPresence(p) : kind === "magnitude" ? p.kind === "distribution" : p.kind === "categorical");
+}
+function visible(raw, lens, kind) {
+  var q = String(raw || "").toLowerCase().trim();
   var toks = q.split(/[^a-z0-9]+/).filter(function (t) { return t.length > 1 && !STOP[t]; });
   var out = [];
   D.positions.forEach(function (p) {
     var c = corpus(p);
-    if (!q && st.lens !== "All" && c.lens !== st.lens) return;   /* a search spans every lens */
-    if (st.kind === "presence" && !isPresence(p)) return;
-    if (st.kind === "magnitude" && p.kind !== "distribution") return;
-    if (st.kind === "formulation" && p.kind !== "categorical") return;
+    if (!q && lens !== "All" && c.lens !== lens) return;   /* a search spans every lens */
+    if (!kindOk(p, kind)) return;
     var sc = q ? score(p, q, toks) : 1;
     if (sc) out.push({ p: p, sc: sc });
   });
@@ -654,15 +841,26 @@ function visible() {
       if (x.sc < 30) return;
       (x.p.cross || []).forEach(function (o) {
         var op = P[o.position];
-        if (!op || got[op.id]) return;
-        if (st.kind === "presence" && !isPresence(op)) return;
-        if (st.kind === "magnitude" && op.kind !== "distribution") return;
-        if (st.kind === "formulation" && op.kind !== "categorical") return;
+        if (!op || got[op.id] || !kindOk(op, kind)) return;
         got[op.id] = 1; out.push({ p: op, sc: x.sc - 1 });
       });
     });
   }
   return out;
+}
+function byScore(a, b) { return b.sc - a.sc || sortKey(b.p) - sortKey(a.p); }
+function topicsFor(raw) {
+  var tq = String(raw || "").toLowerCase().trim();
+  return tq.length < 3 ? [] : (D.topics || []).filter(function (t) {
+    return (t.title + " " + t.also.join(" ")).toLowerCase().indexOf(tq) >= 0 || t.also.some(function (a) { return tq.indexOf(a.toLowerCase()) >= 0; }); });
+}
+/* the short figure beside a result: the same gated stratum the page shows, or the gate */
+function figShort(p) {
+  var s = p.strata.all, c = corpus(p);
+  if (!s || s.gate !== "OK") return ["", "insufficient evidence"];
+  if (isPresence(p)) return [pct(prevOf(p, s).prev, 0), c.census ? "your book" : s.floor ? "at least (a floor)" : T.band_labels[s.band] || ""];
+  if (p.kind === "distribution") return s.stats.n_parsed ? [num(s.stats.p50) + " " + s.stats.unit, "median"] : ["", "no parsed values"];
+  return s.modal ? [s.modal.value, "most common form"] : ["", ""];
 }
 /* Another lens on the same concept that makes a different call (computed by the engine, gates applied). */
 function lensDivCall(d) {
@@ -721,46 +919,28 @@ function copy(text, host) {
   try { navigator.clipboard.writeText(text).then(function () { toast("Copied"); }, fallback); } catch (e) { fallback(); }
 }
 
-/* ---------- lens bar + list ---------- */
+/* ---------- sections, and the market map ---------- */
 function lensCounts() {
   var n = { All: D.positions.length }, seen = {};
   D.positions.forEach(function (p) { var l = corpus(p).lens; seen[l] = (seen[l] || 0) + 1; });
   (D.lens_order || []).concat(Object.keys(seen)).forEach(function (l) { if (seen[l] && !has(n, l)) n[l] = seen[l]; });
   return n;
 }
-/* Choosing a lens always shows the map. On a phone a page is open in its place, so the lens goes
-   to the home address: the map appears, and the browser's Back returns to the page. */
-function pickLens(l) {
-  st.lens = l; st.q = ""; document.getElementById("q").value = ""; st.map = "list"; st.mapY = 0;
-  if (isPhone() && st.view !== "home") { location.hash = ""; return; }
-  renderLenses(); renderList();
-  if (st.view === "home") { setView(st.map); if (isPhone()) window.scrollTo(0, 0); }
+var LENS_SHORT = { "Commercial contracts": "Commercial", "SaaS vendor paper": "SaaS", "Mixed material contracts": "Mixed" };
+function lensPills(onPick) {
+  var n = lensCounts();
+  return Object.keys(n).map(function (l) {
+    return h("button", { class: "pill-btn", type: "button", "aria-pressed": String(st.lens === l), title: l + ": " + n[l] + " provisions",
+      onclick: function () { st.lens = l; onPick(); } }, LENS_SHORT[l] || l);
+  });
 }
-function fitLenses() { var el = document.getElementById("lenses"); el.classList.toggle("more", el.scrollWidth > el.clientWidth + 1); }
-function renderLenses() {
-  var el = document.getElementById("lenses"), n = lensCounts(), left = el.scrollLeft;
-  el.textContent = "";
-  Object.keys(n).forEach(function (l) {
-    el.appendChild(h("button", { class: "lens", type: "button", "aria-pressed": String(st.lens === l && !st.q),
-      onclick: function () { pickLens(l); } }, l, h("small", { class: "num" }, n[l])));
-  });
-  /* the other ways through the index, on every page: by issue, by counterparty, by executed contract */
-  var ways = [];
-  if ((D.topics || []).length) ways.push(["topics", "Topics", D.topics.length, st.view === "topics" || st.view === "topic"]);
-  if ((D.vendors || []).length) ways.push(["vendors", "Vendors", D.vendors.length, st.view === "vendors" || st.view === "vendor"]);
-  if ((D.agreements || []).length) ways.push(["agreements", "Signed agreements", D.agreements.length, st.view === "agrs" || st.view === "agr" || st.view === "cmp"]);
-  if (ways.length) el.appendChild(h("span", { class: "sep", "aria-hidden": "true" }));
-  ways.forEach(function (w) {
-    el.appendChild(h("button", { class: "lens link", type: "button", "aria-pressed": String(w[3]),
-      onclick: function () { location.hash = w[0]; } }, w[1]));
-  });
-  fitLenses();
-  el.scrollLeft = left;   /* keep the strip where it was, then bring the current tab into it */
-  var on = el.querySelector('.lens.link[aria-pressed="true"]') || el.querySelector('.lens[aria-pressed="true"]');
-  if (on) {
-    var x = on.offsetLeft - el.offsetLeft;
-    if (x < el.scrollLeft || x + on.offsetWidth > el.scrollLeft + el.clientWidth - 32) el.scrollLeft = Math.max(0, x - 24);
-  }
+/* Four places, named for what a negotiator comes to do. The deal sheet has its own button. */
+function renderNav() {
+  var el = document.getElementById("nav"), v = st.view; el.textContent = "";
+  var items = [["", "Overview", v === "home"], ["browse", "Provisions", v === "browse" || v === "pos" || v === "topic" || v === "topics" || v === "intake"]];
+  if ((D.vendors || []).length) items.push(["vendors", "Counterparties", v === "vendors" || v === "vendor" || v === "vs"]);
+  if ((D.agreements || []).length) items.push(["agreements", "Signed deals", v === "agrs" || v === "agr" || v === "cmp" || v === "moves"]);
+  items.forEach(function (it) { el.appendChild(h("a", { href: "#" + it[0], "aria-current": it[2] ? "page" : null }, it[1])); });
 }
 function rowFor(p) {
   var s = p.strata.all, c = corpus(p);
@@ -774,55 +954,135 @@ function rowFor(p) {
   } else if (p.kind === "distribution") {
     add(a, h("span", { class: "wide num" }, s.stats.n_parsed ? "median " + num(s.stats.p50) + " " + s.stats.unit : "no parsed values"));
   } else add(a, h("span", { class: "wide" }, s.modal ? "modal: " + s.modal.value : ""));
-  return a;
+  if (c.census) return h("div", { class: "rw" }, a);
+  var b = h("button", { class: "qa", type: "button", "data-pid": p.id, "aria-label": "Deal sheet: " + p.desc, onclick: function () {
+    toggleSheet(p); if (st.view === "sheet" || (st.view === "pos" && st.pid === p.id)) renderPane(); } });
+  markQa(b, onSheet(p.id));
+  return h("div", { class: "rw" }, a, b);
+}
+function axisHead() {
+  return h("div", { class: "axis-h", "aria-hidden": "true" }, h("span"), h("span", { class: "ticks num" },
+    h("i", { style: "left:25%" }, "25"), h("i", { style: "left:60%" }, "60")), h("span"), h("span"));
+}
+/* rows of one source, most common first (best match first under a search) */
+function sourceRows(xs) {
+  var rows = xs.slice().sort(function (a, b) { return st.q ? byScore(a, b) : sortKey(b.p) - sortKey(a.p); });
+  return [rows.some(function (x) { return isPresence(x.p); }) ? axisHead() : null, rows.map(function (x) { return rowFor(x.p); })];
+}
+function bySource(xs) {
+  var g = {}, order = [];
+  xs.forEach(function (x) { var k = x.p.corpus; if (!g[k]) { g[k] = []; order.push(k); } g[k].push(x); });
+  return order.map(function (k) { return [k, g[k]]; });
 }
 function renderList() {
-  var el = document.getElementById("list"), vis = visible();
+  var el = document.getElementById("list"), keep = el.scrollTop, vis = visible(st.q, st.lens, st.kind);
   el.textContent = "";
-  var kinds = [["all", "All"], ["presence", "Is it there?"], ["magnitude", "How much?"], ["formulation", "Which form?"]];
-  el.appendChild(h("div", { class: "kinds" }, kinds.map(function (k) {
-    return h("button", { class: "pill-btn", type: "button", "aria-pressed": String(st.kind === k[0]),
-      onclick: function () { st.kind = k[0]; renderList(); } }, k[1]);
-  })));
-  var tq = st.q.toLowerCase().trim();
-  var tops = tq.length < 3 ? [] : (D.topics || []).filter(function (t) {
-    return (t.title + " " + t.also.join(" ")).toLowerCase().indexOf(tq) >= 0 || t.also.some(function (a) { return tq.indexOf(a.toLowerCase()) >= 0; }); });
-  if (tops.length) {
-    el.appendChild(h("div", { class: "group-h" }, h("b", null, "Topics"), h("span", null, "reading lists across lenses")));
-    tops.forEach(function (t) { el.appendChild(h("a", { class: "row", href: "#t/" + t.id }, h("span", { class: "nm" }, t.title), h("span", { class: "wide num" }, t.positions.length + " positions"))); });
-  }
-  var vs = tq.length < 3 ? [] : (D.vendors || []).filter(function (v) { return v.name.toLowerCase().indexOf(tq) >= 0; });
-  if (vs.length) {
-    el.appendChild(h("div", { class: "group-h" }, h("b", null, "Vendors"), h("span", null, "their paper against the market")));
-    vs.slice(0, 8).forEach(function (v) { el.appendChild(h("a", { class: "row", href: "#v/" + v.id }, h("span", { class: "nm" }, v.name), h("span", { class: "wide num" }, (v.push || []).length + " to push"))); });
-  }
+  var again = function () { renderList(); };
+  var ctl = h("div", { class: "mapctl" });
+  if (st.q) ctl.appendChild(h("div", { class: "filt" }, h("span", null, "Matching"), h("b", null, "“" + st.q + "”"),
+    h("button", { class: "btn quiet", type: "button", onclick: function () { st.q = ""; renderList(); } }, "Clear")));
+  else ctl.appendChild(h("div", { class: "pills", role: "group", "aria-label": "Deal type" }, lensPills(function () { el.scrollTop = 0; renderList(); el.scrollTop = 0; })));
+  var kinds = [["all", "Any"], ["presence", "Is it there?"], ["magnitude", "How much?"], ["formulation", "Which form?"]];
+  ctl.appendChild(h("div", { class: "pills", role: "group", "aria-label": "Kind of question" }, kinds.map(function (k) {
+    return h("button", { class: "pill-btn", type: "button", "aria-pressed": String(st.kind === k[0]), onclick: function () { st.kind = k[0]; again(); } }, k[1]); })));
+  ctl.appendChild(h("div", { class: "pills" }, h("span", { class: "lbl" }, "Group by"), [["issue", "Issue"], ["source", "Source"]].map(function (k) {
+    return h("button", { class: "pill-btn", type: "button", "aria-pressed": String(st.group === k[0]),
+      title: k[0] === "issue" ? "What a negotiator would read together" : "One set of documents at a time",
+      onclick: function () { st.group = prefs.group = k[0]; savePrefs(); again(); } }, k[1]); })));
+  el.appendChild(ctl);
   var gap = gapOf(st.q);
   if (gap) el.appendChild(gapNote(gap, vis.length > 0));
   if (!vis.length) {
-    if (tops.length || gap || vs.length) return;
-    el.appendChild(h("div", { class: "empty" }, h("b", null, st.q ? "Nothing in the index matches “" + st.q + "”." : "No positions in this view."),
+    if (!gap) el.appendChild(h("div", { class: "empty" }, h("b", null, st.q ? "Nothing in the index matches “" + st.q + "”." : "No provisions in this view."),
       st.q ? "There is no empirical basis here for a market claim on this. Say so rather than improvise one; any view you add is professional judgement, labelled as such." : ""));
     return;
   }
-  var groups = {}, order = [];
-  vis.forEach(function (x) { var k = x.p.corpus; if (!groups[k]) { groups[k] = []; order.push(k); } groups[k].push(x); });
-  if (st.q) order.sort(function (a, b) { return Math.max.apply(null, groups[b].map(function (x) { return x.sc; })) - Math.max.apply(null, groups[a].map(function (x) { return x.sc; })); });
-  /* several corpora in view: a way to reach each one without scrolling through the others */
-  var jump = !st.q && order.length > 1 ? h("div", { class: "jump" }, h("span", { class: "eyebrow" }, "Jump to")) : null;
-  if (jump) el.appendChild(jump);
-  order.forEach(function (cid) {
-    var c = D.corpora[cid], mark = h("div", { class: "ganchor" });
-    if (jump) jump.appendChild(h("button", { class: "pill-btn", type: "button", title: c.name,
-      onclick: function () { mark.scrollIntoView({ block: "start" }); } }, (c.short || c.name) + " ", h("span", { class: "num" }, groups[cid].length)));
-    el.appendChild(mark);
-    el.appendChild(h("div", { class: "group-h" }, h("b", null, c.name), h("span", null, c.n + " documents · " + c.measurement + (c.vintage ? " · to " + c.vintage.end : ""))));
-    var rows = groups[cid].slice().sort(function (a, b) { return st.q ? (b.sc - a.sc || sortKey(b.p) - sortKey(a.p)) : sortKey(b.p) - sortKey(a.p); });
-    if (rows.some(function (x) { return isPresence(x.p); }))
-      el.appendChild(h("div", { class: "axis-h", "aria-hidden": "true" }, h("span"), h("span", { class: "ticks num" },
-        h("i", { style: "left:25%" }, "25"), h("i", { style: "left:60%" }, "60")), h("span")));
-    rows.forEach(function (x) { el.appendChild(rowFor(x.p)); });
+  /* groups: [key, title, rows, topic] — by issue (a reading list, sources kept apart inside it) or by source */
+  var groups = [];
+  if (st.group === "issue" && (D.topics || []).length) {
+    var left = {}; vis.forEach(function (x) { left[x.p.id] = x; });
+    D.topics.forEach(function (t) {
+      var xs = vis.filter(function (x) { return t.positions.indexOf(x.p.id) >= 0; });
+      xs.forEach(function (x) { delete left[x.p.id]; });
+      if (xs.length) groups.push(["t:" + t.id, t.title, xs, t]);
+    });
+    var rest = Object.keys(left).map(function (k) { return left[k]; });
+    if (rest.length) groups.push(["t:", "Other provisions", rest, null]);
+  } else bySource(vis).forEach(function (g) { groups.push(["c:" + g[0], D.corpora[g[0]].name, g[1], null]); });
+  if (st.q) groups.sort(function (a, b) { var m = function (g) { return Math.max.apply(null, g[2].map(function (x) { return x.sc; })); }; return m(b) - m(a); });
+  var few = st.q || vis.length <= 45;
+  groups.forEach(function (g) {
+    var key = g[0], xs = g[2], t = g[3];
+    var open = has(st.open, key) ? st.open[key] : few || (st.view === "pos" && xs.some(function (x) { return x.p.id === st.pid; })) || (st.view === "topic" && t && t.id === st.tid);
+    el.appendChild(h("button", { class: "gh", type: "button", "aria-expanded": String(!!open), onclick: function () { st.open[key] = !open; again(); } },
+      h("span", { class: "car", "aria-hidden": "true" }, "▶"), h("span", { class: "gt" }, g[1]), h("span", { class: "gn num" }, xs.length)));
+    if (!open) return;
+    var body = h("div", { class: "gbody" });
+    if (t) {
+      body.appendChild(h("a", { class: "gopen", href: "#t/" + t.id }, "Open as a reading list →"));
+      bySource(xs).forEach(function (sg) { var c = D.corpora[sg[0]];
+        body.appendChild(h("div", { class: "group-h", title: c.name }, h("b", null, c.short || c.name), h("span", null, c.measurement + (c.vintage ? " · to " + c.vintage.end : ""))));
+        add(body, sourceRows(sg[1])); });
+    } else if (key.slice(0, 2) === "c:") { var c = D.corpora[key.slice(2)];
+      body.appendChild(h("div", { class: "group-h" }, h("b", null, c.n + " documents"), h("span", null, c.measurement + (c.vintage ? " · to " + c.vintage.end : ""))));
+      add(body, sourceRows(xs));
+    } else add(body, sourceRows(xs));
+    el.appendChild(body);
   });
+  el.scrollTop = keep;
 }
+
+/* ---------- the ask-bar: provisions, issues, vendors and signed deals from one box ---------- */
+var palEl = document.getElementById("pal"), palI = 0;
+function recentItem(hsh) {
+  if (P[hsh]) return [P[hsh].desc, corpus(P[hsh]).short || corpus(P[hsh]).name, "provision"];
+  if (hsh.slice(0, 2) === "v/" && V[hsh.slice(2)]) return [V[hsh.slice(2)].name, "their public terms against the market", "vendor"];
+  if (hsh.slice(0, 2) === "a/" && A[hsh.slice(2)]) return [A[hsh.slice(2)].name, agrMeta(A[hsh.slice(2)]), "signed deal"];
+  if (hsh.slice(0, 2) === "t/" && TP[hsh.slice(2)]) return [TP[hsh.slice(2)].title, TP[hsh.slice(2)].positions.length + " provisions", "issue"];
+  return null;
+}
+function palItem(href, title, sub, big, small, onclick) {
+  return h("a", { class: "pal-i" + (onclick ? " act" : ""), href: href, role: "option", "aria-selected": "false", onclick: onclick || null },
+    h("span", null, title, sub ? h("small", null, sub) : null), big || small ? h("span", { class: "r num" }, big ? h("b", null, big) : null, big && small ? " " : null, small || null) : null);
+}
+function renderPal() {
+  var q = qEl.value.trim(), el = palEl, MAXP = 8;
+  el.textContent = "";
+  var head = function (t, r) { el.appendChild(h("div", { class: "pal-h eyebrow" }, h("span", null, t), r ? h("span", null, r) : null)); };
+  if (!q) {
+    var rec = prefs.recent.map(function (x) { return [x, recentItem(x)]; }).filter(function (x) { return x[1]; });
+    if (rec.length) { head("Recently opened"); rec.forEach(function (x) { el.appendChild(palItem("#" + x[0], x[1][0], x[1][1], "", x[1][2])); }); }
+    head("Go to");
+    el.appendChild(palItem("#deal-sheet", "Deal sheet", "“" + store.cur + "”: " + sheet.length + (sheet.length === 1 ? " issue" : " issues")));
+    el.appendChild(palItem("#intake", "Paste an issues list", "one issue per line, matched to the index in one pass"));
+    if ((D.vendors || []).length) el.appendChild(palItem("#vendors", "Counterparties", D.vendors.length + " vendors' public terms, read against the market"));
+    if ((D.agreements || []).length) { el.appendChild(palItem("#agreements", "Signed deals", "executed contracts, field by field"));
+      el.appendChild(palItem("#moves", "What moved in signing", "opening paper beside the signed text")); }
+  } else {
+    var vis = visible(q, "All", "all").sort(byScore), gap = gapOf(q), tops = topicsFor(q), ql = q.toLowerCase();
+    var vs = q.length < 2 ? [] : (D.vendors || []).filter(function (v) { return v.name.toLowerCase().indexOf(ql) >= 0; });
+    var ag = q.length < 3 ? [] : (D.agreements || []).filter(function (a) { return (a.name + " " + (a.buyer || "") + " " + (a.vendor || "")).toLowerCase().indexOf(ql) >= 0; });
+    if (gap) el.appendChild(gapNote(gap, vis.length > 0));
+    if (vis.length) {
+      head("Provisions", vis.length > MAXP ? "first " + MAXP + " of " + vis.length : null);
+      vis.slice(0, MAXP).forEach(function (x) { var f = figShort(x.p), c = corpus(x.p);
+        el.appendChild(palItem("#" + x.p.id, x.p.desc, (c.short || c.name) + " · " + c.measurement + (c.vintage ? " · to " + c.vintage.end : ""), f[0], f[1])); });
+      if (vis.length > MAXP) el.appendChild(palItem("#browse", "All " + vis.length + " matching provisions, in the map", null, "", "", function () { st.q = q; st.kind = "all"; }));
+    }
+    if (tops.length) { head("Issues"); tops.forEach(function (t) { el.appendChild(palItem("#t/" + t.id, t.title, "reading list across sources", "", t.positions.length + " provisions")); }); }
+    if (vs.length) { head("Counterparties"); vs.slice(0, 6).forEach(function (v) { el.appendChild(palItem("#v/" + v.id, v.name, "their public terms against the market", "", (v.push || []).length + " to push")); }); }
+    if (ag.length) { head("Signed deals"); ag.slice(0, 5).forEach(function (a) { el.appendChild(palItem("#a/" + a.id, a.name, agrMeta(a))); }); }
+    if (!vis.length && !tops.length && !vs.length && !ag.length && !gap) el.appendChild(h("div", { class: "empty", style: "padding:14px 10px" }, h("b", null, "Nothing in the index matches “" + q + "”."),
+      "There is no empirical basis here for a market claim on this. Say so rather than improvise one; any view you add is professional judgement, labelled as such."));
+  }
+  el.appendChild(h("div", { class: "pal-f" }, h("span", null, h("kbd", null, "↑"), " ", h("kbd", null, "↓"), " to move"), h("span", null, h("kbd", null, "Enter"), " to open"), h("span", null, h("kbd", null, "Esc"), " to close")));
+  el.hidden = false; qEl.setAttribute("aria-expanded", "true"); palI = 0; palMark();
+}
+function palItems() { return palEl.querySelectorAll(".pal-i"); }
+function palMark() {
+  Array.prototype.forEach.call(palItems(), function (a, i) { a.setAttribute("aria-selected", String(i === palI)); if (i === palI && a.scrollIntoView) a.scrollIntoView({ block: "nearest" }); });
+}
+function closePal() { palEl.hidden = true; qEl.setAttribute("aria-expanded", "false"); }
 
 /* ---------- reading pane: one position ---------- */
 function staleNote(c) {
@@ -839,7 +1099,7 @@ function kindTag(c) {
 }
 function head(p, c) {
   return h("div", { class: "head" },
-    h("a", { class: "back", href: "#" }, "← Market map"),
+    h("a", { class: "back", href: "#browse" }, "← Provisions"),
     h("div", { class: "tags" }, h("span", { class: "tag" }, c.name), kindTag(c), h("span", { class: "tag" }, c.n + " documents"), vintTag(c), h("span", { class: "mono", style: "color:var(--muted)" }, p.id)),
     h("h1", { class: "title" }, p.desc),
     h("p", { class: "hyp" }, p.hyp),
@@ -862,12 +1122,10 @@ function postureCtl() {
     })));
 }
 function addBtn(p) {
-  var has = sheet.some(function (it) { return it.id === p.id; });
+  var on = onSheet(p.id);
   return h("button", { class: "btn primary", type: "button", onclick: function () {
-    sheet = sheet.filter(function (it) { return it.id !== p.id; });
-    if (!has) sheet.push({ id: p.id, stratum: st.stratum, posture: st.posture, value: st.value });
-    saveSheet(); renderSheetCount(); renderPane(); toast(has ? "Removed from deal sheet" : "Added to deal sheet");
-  } }, has ? "On the deal sheet ✓" : "Add to deal sheet");
+    toggleSheet(p, { stratum: st.stratum, posture: st.posture, value: st.value }); renderPane();
+  } }, on ? "On the deal sheet ✓" : "Add to deal sheet");
 }
 function noteFor(p, c, s) {
   var L = ["**" + p.desc + "** (" + p.id + ")", c.name + ", " + c.n + " documents, " + c.type + "; " + c.measurement + ". Slice: " + sliceLabel(st.stratum) + " (" + (c.strata[st.stratum] || "") + ")." + (c.vintage ? " " + vintLine(c) + "." : "")];
@@ -981,9 +1239,13 @@ function tester(p, s, isCat) {
 function distTrack(x, bookVals) {
   var span = x.max - x.min || 1, f = function (v) { return Math.min(100, Math.max(0, (v - x.min) / span * 100)); };
   var d = h("div", { class: "dist" }, h("span", { class: "band", style: "left:" + f(x.p25) + "%;width:" + Math.max(f(x.p75) - f(x.p25), .8) + "%" }), h("span", { class: "med", style: "left:" + f(x.p50) + "%" }));
+  /* the numbers drafters actually write, as ticks on the same axis: taller where more contracts use them */
+  var tv = x.top_values || [], top = Math.max.apply(null, tv.map(function (t) { return t[1]; }).concat([1]));
+  tv.forEach(function (t) { d.appendChild(tip(h("span", { class: "fv", style: "left:" + f(Number(t[0])) + "%;height:" + Math.round(4 + 12 * t[1] / top) + "px" }),
+    num(t[0]) + " " + x.unit + ": written in " + t[1] + " of " + x.n_parsed + " parsed values")); });
   (bookVals || []).forEach(function (b) { d.appendChild(tip(h("span", { class: "bk", style: "left:" + f(b[1]) + "%" }), b[0] + ": " + num(b[1]) + " " + x.unit)); });
   tip(d, "Middle half: " + num(x.p25) + " to " + num(x.p75) + " " + x.unit + " · median " + num(x.p50));
-  return [d, h("div", { class: "dist-ends num" }, h("span", null, "min " + num(x.min)), h("span", null, "max " + num(x.max) + " " + x.unit))];
+  return [d, h("div", { class: "dist-ends num" }, h("span", null, "min " + num(x.min)), tv.length ? h("span", null, "ticks: the numbers written most often") : null, h("span", null, "max " + num(x.max) + " " + x.unit))];
 }
 function bandText(x) { return x.p25 === x.p75 ? num(x.p25) : num(x.p25) + " to " + num(x.p75); }
 /* The numbers drafters write, ordered from the user's best to worst. Zones are placeValue's,
@@ -1161,28 +1423,63 @@ function signedBlock(p) {
     (D.agreements || []).length ? h("div", { class: "links" }, h("a", { class: "lk", href: "#agreements" },
       h("span", null, "Compare the signed agreements", h("small", null, "field by field, side by side")), h("span", { class: "r" }, "Open the grid"))) : null);
 }
+/* The same concept in other sets of documents, on one scale and in separate rows: read side by side, never blended. */
+function lensRow(o, me) {
+  var c = corpus(o), s = o.strata.all, mid, right;
+  if (!s || s.gate !== "OK") { mid = track(null); right = h("span", { class: "xv" }, h("small", null, "insufficient evidence")); }
+  else if (isPresence(o)) { var v = prevOf(o, s); mid = track(v);
+    right = h("span", { class: "xv num" }, h("b", null, pct(v.prev)), h("small", null, s.floor ? "at least (a floor)" : T.band_labels[s.band] || "")); }
+  else if (o.kind === "distribution") { mid = h("span", { class: "xw num" }, "middle half " + bandText(s.stats) + " " + s.stats.unit);
+    right = h("span", { class: "xv num" }, h("b", null, num(s.stats.p50)), h("small", null, "median")); }
+  else { mid = h("span", { class: "xw num" }, s.modal ? pct(s.modal.share, 0) + " of " + s.stats.n : "");
+    right = h("span", { class: "xv" }, h("b", null, s.modal ? s.modal.value : ""), h("small", null, "most common form")); }
+  var nm = h("span", { class: "xn" }, c.short || c.name, h("small", null, (me ? "This page · " : "") + c.measurement + " · " + c.n + " documents" + (c.vintage ? " · to " + c.vintage.end : "")),
+    !me && o.desc ? h("small", null, o.desc) : null);
+  return h(me ? "div" : "a", { class: "xrow" + (me ? " me" : ""), href: me ? null : "#" + o.id, title: c.name }, nm, mid, right);
+}
+function lensBlock(p) {
+  var same = [], other = [];
+  p.cross.forEach(function (x) { if (P[x.position]) (x.same_measurement ? same : other).push(P[x.position]); });
+  return h("section", { class: "blk", "data-nav": "Other sources" },
+    h("h2", null, "The same point in other sources", h("small", null, "different documents and drafting contexts, all slices together; read side by side, never average")),
+    h("div", { class: "xl" }, lensRow(p, true), same.map(function (o) { return lensRow(o, false); })),
+    other.length ? [h("div", { class: "sub-h" }, "Measured another way: a different sort of number, not a second estimate. Name the method when quoting."),
+      h("div", { class: "xl" }, other.map(function (o) { return lensRow(o, false); }))] : null);
+}
+function pager(p) {
+  var rows = Array.prototype.map.call(document.querySelectorAll("#list .row"), function (a) { return a.getAttribute("href").slice(1); });
+  var i = rows.indexOf(p.id); if (i < 0) return null;
+  var mk = function (id, cls, label) { return id && P[id] ? h("a", { class: cls, href: "#" + id }, h("small", null, label), h("b", null, P[id].desc)) : null; };
+  var a = mk(rows[i - 1], "pv", "← Previous in the map"), b = mk(rows[i + 1], "nx", "Next in the map →");
+  return a || b ? h("nav", { class: "pager", "aria-label": "Neighbouring provisions" }, a, b) : null;
+}
 function renderPosition() {
   var p = P[st.pid], c = corpus(p);
   if (!p.strata[st.stratum]) st.stratum = "all";
   var s = p.strata[st.stratum], kids = [head(p, c)];
   var ctl = h("div", { class: "controls" }, stratumCtl(p, c), isPresence(p) && !c.census ? postureCtl() : null);
   if (ctl.childNodes.length) kids.push(ctl);
-  if (p.caveat) kids.push(h("div", { class: "callout" }, h("b", null, "Read before citing"), p.caveat, p.see_also && P[p.see_also] ? [" ", h("a", { href: "#" + p.see_also }, P[p.see_also].desc)] : null));
-  staleNote(c).forEach(function (w) { kids.push(h("div", { class: "callout" }, h("b", null, "Stale"), w)); });
-  if (!c.census && s.lens_divergence) kids.push(h("div", { class: "callout lensdiv" }, h("b", null, "Another lens makes a different call"),
-    s.lens_divergence.filter(function (d) { return P[d.position]; }).map(function (d) { return h("div", null, h("a", { href: "#" + d.position }, P[d.position].desc), lensDivCall(d)); }),
-    h("div", { style: "margin-top:4px;color:var(--muted)" }, LENS_DIV_NOTE)));
-  if (c.census) add(kids, censusBody(p, c, s));
-  else if (s.gate !== "OK") kids.push(h("div", { class: "callout stop" }, h("b", null, "Insufficient evidence"),
+  /* the answer first; what qualifies it sits directly beneath, before anything else on the page */
+  var body = [];
+  if (c.census) add(body, censusBody(p, c, s));
+  else if (s.gate !== "OK") body.push(h("div", { class: "callout stop" }, h("b", null, "Insufficient evidence"),
     (s.n_parsed != null ? "Only " + s.n_parsed + " parseable values in this slice; " + TH.min_dist_n + " are needed." : s.n != null ? "Only " + s.n + " documents in this slice; " + TH.min_n + " are needed." : "") +
     " No market position can be stated from it, so no figure is shown. Widen the slice, or say the data cannot support a claim. Anything you add beyond this is professional judgement and should be labelled as such."));
-  else if (isPresence(p)) add(kids, presenceBody(p, c, s));
-  else if (p.kind === "distribution") add(kids, distributionBody(p, c, s));
-  else add(kids, categoricalBody(p, c, s));
+  else if (isPresence(p)) add(body, presenceBody(p, c, s));
+  else if (p.kind === "distribution") add(body, distributionBody(p, c, s));
+  else add(body, categoricalBody(p, c, s));
+  kids.push(body[0]);
+  if (p.caveat) kids.push(h("div", { class: "callout" }, h("b", null, "Read before citing"), p.caveat, p.see_also && P[p.see_also] ? [" ", h("a", { href: "#" + p.see_also }, P[p.see_also].desc)] : null));
+  staleNote(c).forEach(function (w) { kids.push(h("div", { class: "callout" }, h("b", null, "Stale"), w)); });
+  if (!c.census && s.lens_divergence) kids.push(h("div", { class: "callout lensdiv" }, h("b", null, "Another source makes a different call"),
+    s.lens_divergence.filter(function (d) { return P[d.position]; }).map(function (d) { return h("div", null, h("a", { href: "#" + d.position }, P[d.position].desc), lensDivCall(d)); }),
+    h("div", { style: "margin-top:4px;color:var(--muted)" }, LENS_DIV_NOTE)));
   /* named cases follow the chain above; placed inside it, they sent every presence position to categoricalBody */
   if (!c.census && s.gate !== "OK" && s.named_cases) kids.push(namedCases(s.named_cases));
 
   if (!c.census) kids.push(h("div", { class: "actions" }, addBtn(p), h("button", { class: "btn", type: "button", onclick: function () { copy(noteFor(p, c, s), document.getElementById("pane")); } }, "Copy internal note")));
+  if (p.cross && !c.census) kids.push(lensBlock(p));
+  add(kids, body.slice(1));
   if (!c.census && s.gate === "OK" && s.stats && s.stats.vendors) kids.push(vendorBlock(p, s));
   if (p.signed_agreements) kids.push(signedBlock(p));
   if (p.drafting_precedents) {
@@ -1218,14 +1515,9 @@ function renderPosition() {
   if (p.source_presence_position && P[p.source_presence_position]) rel.push(link(p.source_presence_position, "Is it there? The presence rate behind this distribution"));
   if (p.see_also && P[p.see_also]) rel.push(link(p.see_also, "See also"));
   if (rel.length) kids.push(h("section", { class: "blk", "data-nav": "Related" }, h("h2", null, "Related"), h("div", { class: "links" }, rel)));
-  if (p.cross) {
-    var same = p.cross.filter(function (x) { return x.same_measurement; }), other = p.cross.filter(function (x) { return !x.same_measurement; });
-    var mk = function (x) { return link(x.position, x.corpus + " · " + x.measurement, x.summary); };
-    if (same.length) kids.push(h("section", { class: "blk" }, h("h2", null, "Same concept, other lenses", h("small", null, "different corpora and drafting contexts; never average them")), h("div", { class: "links" }, same.map(mk))));
-    if (other.length) kids.push(h("section", { class: "blk" }, h("h2", null, "Measured another way", h("small", null, "a different sort of number, not a second estimate; name the method when quoting")), h("div", { class: "links" }, other.map(mk))));
-  }
   if (c.notes.length) kids.push(h("details", { class: "cal" }, h("summary", null, "Calibration: what this corpus can and cannot show (" + c.notes.length + ")"),
     h("ul", null, c.notes.map(function (n) { return h("li", null, n); })), h("p", { class: "one-cal", style: "margin-top:8px" }, c.citation)));
+  kids.push(pager(p));
   /* long pages get a way to reach their lower sections without scrolling past the rest */
   var navs = kids.filter(function (k) { return k && k.getAttribute && k.getAttribute("data-nav"); });
   if (navs.length > 1) kids.splice(1, 0, h("div", { class: "jump" }, h("span", { class: "eyebrow" }, "On this page"), navs.map(function (k) {
@@ -1234,31 +1526,89 @@ function renderPosition() {
 }
 
 /* ---------- reading pane: overview ---------- */
+function askFor(t) { qEl.value = t; qEl.focus(); renderPal(); }
+/* One card per issue. Each dot is one provision in its own source, placed by how often it appears:
+   the same scale as the map, nothing averaged. Magnitudes and formulations are counted beside it. */
+function atlasCard(t) {
+  var ps = t.positions.map(function (id) { return P[id]; }).filter(function (p) { return p && (st.lens === "All" || corpus(p).lens === st.lens); });
+  if (!ps.length) return null;
+  var dots = [], nums = 0, forms = 0, gated = 0;
+  ps.forEach(function (p) { var s = p.strata.all, c = corpus(p);
+    if (c.census) return;
+    if (!s || s.gate !== "OK") gated++;
+    else if (isPresence(p)) dots.push({ p: p, v: prevOf(p, s).prev, c: c });
+    else if (p.kind === "distribution") nums++; else forms++; });
+  dots.sort(function (a, b) { return a.v - b.v; });
+  var strip = h("div", { class: "strip" }, TH.band_lines.map(function (l) { return h("span", { class: "line", style: "left:" + l * 100 + "%" }); }));
+  dots.forEach(function (d, i) {
+    var label = d.p.desc + " · " + pct(d.v, 0) + " · " + (d.c.short || d.c.name);
+    strip.appendChild(tip(h("a", { class: "d", href: "#" + d.p.id, "aria-label": label, style: "left:" + d.v * 100 + "%;top:" + [2, 12, 22][i % 3] + "px" }), label));
+  });
+  var bits = [ps.length + (ps.length === 1 ? " provision" : " provisions")];
+  if (nums) bits.push(nums + (nums === 1 ? " typical number" : " typical numbers"));
+  if (forms) bits.push(forms + (forms === 1 ? " choice of form" : " choices of form"));
+  if (gated) bits.push(gated + " without enough evidence");
+  return h("div", { class: "acard" }, h("h3", null, h("a", { href: "#t/" + t.id }, t.title)),
+    dots.length ? [strip, h("div", { class: "strip-ax num", "aria-hidden": "true" }, h("span", null, "rare"), h("span", null, "in every contract"))] : h("div", { class: "none" }, "Numbers and forms only: no yes-or-no provision here."),
+    h("div", { class: "am num" }, bits.join(" · ")));
+}
+/* Pairs of sources that read the same concept and land in different bands (the engine's call, gates applied). */
+function divergences() {
+  var seen = {}, out = [];
+  D.positions.forEach(function (p) { var s = p.strata.all;
+    if (!s || s.gate !== "OK" || corpus(p).census) return;
+    (s.lens_divergence || []).forEach(function (d) { var o = P[d.position], k = [p.id, d.position].sort().join("|");
+      if (!o || seen[k]) return; seen[k] = 1; out.push([p, o, d]); }); });
+  return out;
+}
+function divRow(x) {
+  var one = function (p) { var s = p.strata.all, c = corpus(p), ok = s && s.gate === "OK" && isPresence(p), f = figShort(p);
+    return h("div", null, ok ? track(prevOf(p, s)) : h("span", { style: "color:var(--muted)" }, f[1] + " " + f[0]), h("span", { class: "num", style: "text-align:right;font-weight:600" }, ok ? f[0] : "")); };
+  var lab = function (p) { var c = corpus(p), f = figShort(p); return h("small", null, h("a", { href: "#" + p.id }, c.short || c.name), ": " + (f[0] ? f[0] + ", " : "") + f[1].toLowerCase() + (c.vintage ? " · to " + c.vintage.end : "")); };
+  return h("div", { class: "div-row" }, h("div", null, h("a", { class: "t", href: "#" + x[0].id }, x[0].desc), lab(x[0]), lab(x[1])), h("div", { class: "duo" }, one(x[0]), one(x[1])));
+}
 function renderHome() {
-  var tries = ["non-solicit", "liability cap", "termination for convenience", "matching rights", "governing law", "renewal notice period", "MAE pandemic", "audit rights"];
-  var warn = staleNote(null);
-  return h("div", { class: "pane-in" },
-    h("div", { class: "head" }, h("span", { class: "eyebrow" }, "Empirical market practice · " + D.positions.length + " positions · index built " + D.built),
-      h("h1", { class: "lede" }, "What is actually market, and what you can honestly say about it.")),
+  var tries = ["liability cap", "non-solicit", "termination for convenience", "auto-renewal", "governing law", "matching rights", "MAE pandemic", "audit rights"];
+  var warn = staleNote(null), rec = prefs.recent.map(function (x) { return [x, recentItem(x)]; }).filter(function (x) { return x[1]; });
+  var divs = divergences(), DIV_OPEN = 5;
+  var again = function () { renderPane(); };
+  var nV = (D.vendors || []).length, nA = (D.agreements || []).length;
+  return h("div", { class: "pane-in home" },
+    h("div", { class: "intro" }, h("span", { class: "eyebrow" }, "Empirical market practice · " + D.positions.length + " provisions measured · index built " + D.built),
+      h("h1", { class: "lede" }, "What is actually market, and what you can honestly say about it."),
+      h("p", { class: "hyp" }, "Ask about a provision and get the share of contracts that have it, the usual number where there is one, where that leaves you in the negotiation, and a line you can say across the table."),
+      h("div", { class: "tries" }, h("span", { class: "eyebrow" }, "Try"), tries.map(function (t) {
+        return h("button", { class: "pill-btn", type: "button", onclick: function () { askFor(t); } }, t); }))),
     warn.map(function (w) { return h("div", { class: "callout" }, h("b", null, "Stale"), w); }),
-    h("section", { class: "blk" }, h("h2", null, "Start with a provision"), h("div", { class: "tries" }, tries.map(function (t) {
-      return h("button", { class: "pill-btn", type: "button", onclick: function () { var q = document.getElementById("q"); q.value = t; st.q = t; st.map = "list"; renderLenses(); renderList(); setView("list"); q.focus(); } }, t); }))),
-    (D.topics || []).length ? h("section", { class: "blk" }, h("h2", null, "Or work an issue", h("small", null, "every position that bears on it, lens by lens")),
-      h("div", { class: "chips" }, D.topics.map(function (t) { return h("a", { class: "pill-btn", href: "#t/" + t.id }, t.title); }))) : null,
-    (D.vendors || []).length ? h("section", { class: "blk" }, h("h2", null, "Know your counterparty", h("small", null, "one vendor's published terms against the market")),
-      h("div", { class: "links" }, h("a", { class: "lk", href: "#vendors" }, h("span", null, "Vendors",
-        h("small", null, "Where to push, what is already on your side, and what they have signed. Or type a vendor's name in the search box.")), h("span", { class: "r" }, D.vendors.length + " vendors")))) : null,
-    (D.agreements || []).length ? h("section", { class: "blk" }, h("h2", null, "What was actually signed", h("small", null, "executed contracts, read field by field; cases, never a rate")),
-      h("div", { class: "links" }, h("a", { class: "lk", href: "#agreements" }, h("span", null, "Signed agreements",
-        h("small", null, "Public procurement records and SEC-filed exhibits. Open one, or set several side by side.")), h("span", { class: "r" }, "Open the grid")))) : null,
-    h("details", { class: "about", open: !isPhone() }, h("summary", null, "How to read the figures, and what each lens covers"), h("div", null,
+    rec.length ? h("div", { class: "recent" }, h("span", { class: "eyebrow" }, "Pick up where you left off"), rec.slice(0, 6).map(function (x) {
+      return h("a", { class: "pill-btn", href: "#" + x[0], title: x[1][2] }, x[1][0]); })) : null,
+    h("div", { class: "ways" },
+      h("button", { class: "way", type: "button", onclick: function () { askFor(""); } }, h("span", { class: "q" }, "Is this clause market?"),
+        h("span", { class: "a" }, "Search any provision. Each answer carries its sample, its interval and its limits."), h("span", { class: "go" }, "Search · press /")),
+      nV ? h("a", { class: "way", href: "#vendors" }, h("span", { class: "q" }, "What does their paper say?"),
+        h("span", { class: "a" }, nV + " vendors' public terms read against the market: where to push, and what is already yours."), h("span", { class: "go" }, "Counterparties →")) : null,
+      nA ? h("a", { class: "way", href: "#agreements" }, h("span", { class: "q" }, "What did parties actually sign?"),
+        h("span", { class: "a" }, "Executed contracts field by field, side by side, and beside the vendor's opening paper."), h("span", { class: "go" }, "Signed deals →")) : null,
+      h("a", { class: "way", href: "#intake" }, h("span", { class: "q" }, "I have a list of open issues."),
+        h("span", { class: "a" }, "Paste it, one issue per line. Each is matched to the index and goes on a deal sheet, sorted by leverage."), h("span", { class: "go" }, "Paste an issues list →"))),
+    (D.topics || []).length ? h("section", { class: "blk" },
+      h("div", { class: "sec-h" }, h("div", null, h("h2", null, "The market, issue by issue"),
+        h("p", null, "Each dot is one provision in one set of documents, placed by how often it appears. The lines mark 25% and 60%: under the first, a minority position; over the second, fair to call standard. Press a dot to read it, or a heading for the whole issue.")),
+        h("div", { class: "pills", style: "display:flex;gap:5px;flex-wrap:wrap" }, lensPills(again))),
+      h("div", { class: "atlas" }, D.topics.map(atlasCard))) : null,
+    divs.length ? h("section", { class: "blk" },
+      h("div", { class: "sec-h" }, h("div", null, h("h2", null, "Where the answer depends on whose paper you read"),
+        h("p", null, "The same concept, measured in two sets of documents, lands in different bands. Neither is a second estimate of the other: decide which fits the deal before using either one's wording."))),
+      h("div", null, (st.allDiv ? divs : divs.slice(0, DIV_OPEN)).map(divRow)),
+      divs.length > DIV_OPEN && !st.allDiv ? h("div", { class: "actions" }, h("button", { class: "btn", type: "button", onclick: function () { st.allDiv = true; again(); } }, "Show all " + divs.length)) : null) : null,
+    h("details", { class: "about", open: !isPhone() }, h("summary", null, "How to read the figures, and what each source covers"), h("div", null,
     h("section", { class: "blk" }, h("h2", null, "How the words follow the numbers"),
       h("div", { class: "rules" },
         h("div", { class: "rule-c" }, h("b", null, "60% and over"), h("span", null, "May honestly be called standard or customary. Hold with confidence; resisting it costs goodwill.")),
         h("div", { class: "rule-c" }, h("b", null, "25 to 60%"), h("span", null, "A reasonable request, never “market”. Neither side owns the word; argue the deal.")),
         h("div", { class: "rule-c" }, h("b", null, "Under 25%"), h("span", null, "A reasoned proposal. No appeal to market practice; cheap for the other side to strike.")),
         h("div", { class: "rule-c" }, h("b", null, "n under " + TH.min_n), h("span", null, "Insufficient evidence. No figure is shown anywhere on this page, by construction.")))),
-    h("section", { class: "blk" }, h("h2", null, "Lenses", h("small", null, "each corpus answers a different question; figures are never blended across them")),
+    h("section", { class: "blk" }, h("h2", null, "Sources", h("small", null, "each set of documents answers a different question; figures are never blended across them")),
       h("div", null, Object.keys(D.corpora).map(function (cid) {
         var c = D.corpora[cid];
         return h("div", { class: "corp" }, h("div", { class: "tags" }, h("h3", null, c.name), kindTag(c), h("span", { class: "tag" }, c.n + " documents"), h("span", { class: "tag" }, c.lens), vintTag(c)),
@@ -1322,7 +1672,7 @@ function talkingPoints(rows) {
 }
 function renderSheet() {
   var pane = h("div", { class: "pane-in" });
-  pane.appendChild(h("div", { class: "head" }, h("a", { class: "back", href: "#" }, "← Market map"), h("span", { class: "eyebrow" }, "Internal calibration only"),
+  pane.appendChild(h("div", { class: "head" }, h("span", { class: "eyebrow" }, "Internal calibration only"),
     h("h1", { class: "title" }, "Deal sheet"), h("p", { class: "hyp" }, "Every issue on the table, sorted by where the data puts you. Spend capital on contested ground; do not spend it defending what the market already gives you.")));
   var names = Object.keys(store.deals);
   var nameIn = h("input", { type: "text", value: store.cur, maxlength: "60", "aria-label": "Deal name" });
@@ -1346,7 +1696,9 @@ function renderSheet() {
     pane.appendChild(h("div", { class: "hero" }, h("p", { class: "read" }, "Nothing here yet. Open a position, set the slice and your side, and add it. Issues the data cannot support stay on the sheet as explicit holes."),
       h("div", { class: "actions" }, h("button", { class: "btn primary", type: "button", onclick: function () {
         sheet = EXAMPLE.filter(function (e) { return P[e[0]]; }).map(function (e) { return { id: e[0], posture: e[1], stratum: "all", value: e[2] || "", example: true }; });
-        saveSheet(); renderSheetCount(); renderPane(); } }, "Load an example: buyer-side services agreement"))));
+        saveSheet(); renderSheetCount(); renderPane(); } }, "Load an example: buyer-side services agreement"),
+        h("a", { class: "btn", href: "#intake" }, "Paste an issues list"),
+        (D.vendors || []).length ? h("a", { class: "btn", href: "#vendors" }, "Start from a vendor's paper") : null)));
     return pane;
   }
   var rows = sheet.map(evalItem);
@@ -1361,6 +1713,7 @@ function renderSheet() {
     h("button", { class: "btn", type: "button", onclick: function () { copyRich(sheetRich(rows), sheetMarkdown(rows), pane); } }, "Copy for Word"),
     h("button", { class: "btn", type: "button", onclick: function () { copy(sheetMarkdown(rows), pane); } }, "Copy sheet as Markdown"),
     h("button", { class: "btn", type: "button", onclick: function () { copy(talkingPoints(rows), pane); } }, "Copy talking points (no figures)"),
+    h("a", { class: "btn", href: "#intake" }, "Add from an issues list"),
     h("button", { class: "btn quiet", type: "button", onclick: function () { sheet = []; saveSheet(); renderSheetCount(); renderPane(); } }, "Clear sheet")));
   var groups = [
     ["Strong ground", "The data is with you. Hold these, or trade them at full price.", function (r) { return r.ok && (r.lev === "strong" || r.lev === "in-band" || r.lev === "modal"); }, "strong"],
@@ -1408,16 +1761,15 @@ function renderTopic() {
   Object.keys(FPID).forEach(function (f) { if (t.positions.indexOf(FPID[f]) >= 0) fields[f] = 1; });
   var best = -1, bestN = 0;
   FG.forEach(function (g, i) { var n = g.fields.filter(function (f) { return fields[f]; }).length; if (n > bestN) { bestN = n; best = i; } });
-  var kids = [h("div", { class: "head" }, h("a", { class: "back", href: "#topics" }, "← Topics"), h("span", { class: "eyebrow" }, "Topic · " + t.positions.length + " positions"),
+  var kids = [h("div", { class: "head" }, h("a", { class: "back", href: "#browse" }, "← Provisions"), h("span", { class: "eyebrow" }, "Issue · " + t.positions.length + " provisions"),
     h("h1", { class: "title" }, t.title),
     h("p", { class: "hyp" }, "Everything in the index that bears on this issue. Each lens is a different set of documents, measured its own way and from its own years: read them side by side, never average them."))];
   order.forEach(function (cid) {
     var c = D.corpora[cid], ps = groups[cid];
     kids.push(h("section", { class: "blk" },
       h("div", { class: "tags" }, h("h2", null, c.name), kindTag(c), h("span", { class: "tag" }, c.n + " documents"), vintTag(c)),
-      ps.some(isPresence) ? h("div", { class: "axis-h", "aria-hidden": "true" }, h("span"), h("span", { class: "ticks num" },
-        h("i", { style: "left:25%" }, "25"), h("i", { style: "left:60%" }, "60")), h("span")) : null,
-      h("div", null, ps.map(rowFor))));
+      ps.some(isPresence) ? axisHead() : null,
+      h("div", null, ps.map(function (p) { return rowFor(p); }))));
   });
   if (best >= 0) kids.push(h("section", { class: "blk" }, h("h2", null, "What was actually signed", h("small", null, "executed contracts; cases, never a rate")),
     h("div", { class: "links" }, h("a", { class: "lk", href: "#agreements", onclick: function () { st.grp = best; } },
@@ -1427,14 +1779,14 @@ function renderTopic() {
 
 function renderTopics() {
   return h("div", { class: "pane-in" },
-    h("div", { class: "head" }, h("a", { class: "back", href: "#" }, "← Market map"), h("span", { class: "eyebrow" }, "Topics · " + D.topics.length + " issues"),
+    h("div", { class: "head" }, h("a", { class: "back", href: "#browse" }, "← Provisions"), h("span", { class: "eyebrow" }, "Issues · " + D.topics.length + " issues"),
       h("h1", { class: "title" }, "Work an issue"),
-      h("p", { class: "hyp" }, "A reading list per issue: every position that bears on it, lens by lens. A topic gathers positions to read together; it never averages them.")),
+      h("p", { class: "hyp" }, "Choose an issue for everything the index holds on it, one set of documents at a time. An issue gathers provisions to read together; it never averages them. Or search for a single provision above.")),
     h("div", { class: "links" }, D.topics.map(function (t) {
       var ls = [];
       t.positions.forEach(function (pid) { var l = P[pid] && corpus(P[pid]).lens; if (l && ls.indexOf(l) < 0) ls.push(l); });
       return h("a", { class: "lk", href: "#t/" + t.id }, h("span", null, t.title, h("small", null, ls.join(" · "))),
-        h("span", { class: "r num" }, t.positions.length + " positions"));
+        h("span", { class: "r num" }, t.positions.length + " provisions"));
     })));
 }
 
@@ -1468,7 +1820,11 @@ function renderVendor() {
     h("div", { class: "tags" }, (v.strata || []).map(function (s) { return h("span", { class: "tag" }, SEG[s] || s); }),
       doc.harvested ? h("span", { class: "tag" }, "read " + doc.harvested) : null,
       staleDays(doc.harvested) > STALE_AFTER_DAYS ? h("span", { class: "tag stale", title: "Vendor terms change without notice. Read the live document before using any of this." }, "stale: read " + staleDays(doc.harvested) + " days ago") : null),
-    h("p", { class: "hyp" }, (doc.document ? doc.document + ". " : "") + "Their published terms, read from the customer's seat against other vendors' published terms. Model-extracted: check each quote against the live document before relying on it. Internal calibration only; never quote a figure to the counterparty."))];
+    h("p", { class: "hyp" }, (doc.document ? doc.document + ". " : "") + "Their published terms, read from the customer's seat against other vendors' published terms. Model-extracted: check each quote against the live document before relying on it. Internal calibration only; never quote a figure to the counterparty."),
+    h("div", { class: "actions" },
+      (v.push || []).length ? h("button", { class: "btn primary", type: "button", onclick: function () { sheetFromVendor(v); } }, "Build a deal sheet from this paper") : null,
+      h("a", { class: "btn", href: "#vendors", onclick: function () { if (st.vsel.indexOf(v.id) < 0) st.vsel = [v.id].concat(st.vsel).slice(0, 4); } }, "Compare with another vendor"),
+      safeUrl(doc.url) ? h("a", { class: "btn", href: safeUrl(doc.url), target: "_blank", rel: "noopener noreferrer" }, "Open the live terms") : null))];
   if ((v.push || []).length) kids.push(h("section", { class: "blk", "data-nav": "Push" }, h("h2", null, "Where to push", h("small", null, "terms against you in their paper, strongest ground first")),
     h("div", null, v.push.map(function (r) { return vendorRow(v, r, true); }))));
   if ((v.holds || []).length) kids.push(h("section", { class: "blk", "data-nav": "On your side" }, h("h2", null, "Already on your side", h("small", null, "do not reopen; rarest first")),
@@ -1495,15 +1851,170 @@ function renderVendor() {
   kids.push(sg);
   return h("div", { class: "pane-in" }, kids);
 }
+/* A deal named for the counterparty, holding every point their paper puts against you, each on the side you would take. */
+function sheetFromVendor(v) {
+  var name = v.name;
+  if (!has(store.deals, name)) store.deals[name] = [];
+  var items = store.deals[name], n = 0;
+  (v.push || []).forEach(function (r) {
+    if (!P[r.p] || items.some(function (it) { return it.id === r.p; })) return;
+    items.push({ id: r.p, stratum: P[r.p].strata[r.s] ? r.s : "all", posture: r.st === "resist" ? "resist" : "ask", value: "" }); n++; });
+  store.cur = name; sheet = items; saveSheet(); renderSheetCount(true);
+  toast(n ? n + " issues on “" + name + "”" : "Already on “" + name + "”");
+  location.hash = "deal-sheet";
+}
+function vLev(v) { var n = { strong: 0, contested: 0, weak: 0 }; (v.push || []).forEach(function (r) { if (has(n, r.lev)) n[r.lev]++; }); return n; }
+function vSeg(v) { return (v.strata || []).filter(function (x) { return x.indexOf("segment-") === 0; })[0] || "other"; }
+function vendorsVisible() {
+  var q = st.vq.toLowerCase().trim();
+  var list = (D.vendors || []).filter(function (v) {
+    if (st.vseg === "ai-provider" ? (v.strata || []).indexOf("ai-provider") < 0 : st.vseg !== "all" && vSeg(v) !== st.vseg) return false;
+    return !q || v.name.toLowerCase().indexOf(q) >= 0; });
+  var key = { name: function () { return 0; }, push: function (v) { var n = vLev(v); return n.strong * 10000 + n.contested * 100 + n.weak; },
+    holds: function (v) { return (v.holds || []).length; } }[st.vsort];
+  return list.sort(function (a, b) { return key(b) - key(a) || (a.name.toLowerCase() < b.name.toLowerCase() ? -1 : 1); });
+}
 function renderVendors() {
-  var by = {}; (D.vendors || []).forEach(function (v) { var s = (v.strata || []).filter(function (x) { return x.indexOf("segment-") === 0; })[0] || "other"; (by[s] = by[s] || []).push(v); });
-  var kids = [h("div", { class: "head" }, h("a", { class: "back", href: "#" }, "← Market map"), h("span", { class: "eyebrow" }, "Counterparties · " + (D.vendors || []).length + " vendors"),
-    h("h1", { class: "title" }, "Know the paper across the table"),
-    h("p", { class: "hyp" }, "Pick the vendor you are negotiating with. Each page reads their published terms against the market: where to push, what is already on your side, and what they have signed."))];
-  Object.keys(by).sort().forEach(function (s) {
-    kids.push(h("section", { class: "blk" }, h("h2", null, SEG[s] || "Other"), h("div", { class: "chips" }, by[s].map(function (v) { return h("a", { class: "pill-btn", href: "#v/" + v.id }, v.name); }))));
+  var MAX = 4, list = vendorsVisible();
+  st.vsel = st.vsel.filter(function (id) { return V[id]; });
+  var go = h("button", { class: "btn primary", type: "button", onclick: function () { if (st.vsel.length > 1) location.hash = "vs/" + st.vsel.join(","); else toast("Tick two to four vendors first"); } });
+  function label() { go.textContent = st.vsel.length > 1 ? "Compare " + st.vsel.length + " side by side" : "Tick two to four to compare"; }
+  label();
+  var segs = [["all", "All"]]; ["segment-enterprise", "segment-self-serve", "segment-prosumer", "ai-provider"].forEach(function (k) {
+    if ((D.vendors || []).some(function (v) { return (v.strata || []).indexOf(k) >= 0; })) segs.push([k, SEG[k].replace(/ terms$/, "")]); });
+  var th = function (k, t) { return h("th", { "aria-sort": st.vsort === k ? (k === "name" ? "ascending" : "descending") : null },
+    h("button", { type: "button", title: "Sort", onclick: function () { st.vsort = k; renderPane(); } }, t)); };
+  var body = h("tbody", null, list.map(function (v) {
+    var n = vLev(v), cb = h("input", { type: "checkbox", "aria-label": "Select " + v.name, checked: st.vsel.indexOf(v.id) >= 0 });
+    cb.addEventListener("change", function () {
+      if (cb.checked && st.vsel.length >= MAX) { cb.checked = false; toast("Compare up to " + MAX + " at a time"); return; }
+      st.vsel = st.vsel.filter(function (id) { return id !== v.id; }); if (cb.checked) st.vsel.push(v.id); label(); });
+    var seg = (v.strata || []).filter(function (x) { return x !== "all"; }).map(function (x) { return (SEG[x] || x).replace(/ terms$/, ""); }).join(" · ");
+    var cell = function (cls, mark, k) { return h("span", { class: n[k] ? cls : "z" }, h("i", { "aria-hidden": "true" }, mark), n[k]); };
+    return h("tr", null, h("td", { class: "who" }, h("div", { class: "wl" }, cb, h("span", null, h("a", { href: "#v/" + v.id }, v.name), h("small", null, seg)))),
+      h("td", null, h("span", { class: "lv num", title: n.strong + " on strong ground, " + n.contested + " contested, " + n.weak + " uphill" }, cell("s", "▲", "strong"), cell("c", "◆", "contested"), cell("w", "▼", "weak"))),
+      h("td", { class: "num" }, (v.holds || []).length || "–"),
+      h("td", null, (v.signed || []).length ? h("a", { href: "#v/" + v.id }, "on file") : h("span", { class: "cell na" }, "–")),
+      h("td", { class: "num" }, (v.doc || {}).harvested || "–", staleDays((v.doc || {}).harvested) > STALE_AFTER_DAYS ? h("span", { class: "tag stale", style: "margin-left:6px" }, "stale") : null));
+  }));
+  var search = h("input", { class: "filter", type: "search", placeholder: "Filter by name", value: st.vq, "aria-label": "Filter vendors by name" });
+  search.addEventListener("input", function () { st.vq = search.value; renderPane(); var f = document.querySelector("#pane .filter"); f.focus(); f.setSelectionRange(f.value.length, f.value.length); });
+  return h("div", { class: "pane-in", style: "max-width:1060px" },
+    h("div", { class: "head" }, h("span", { class: "eyebrow" }, "Counterparties · " + (D.vendors || []).length + " vendors' public opening paper"),
+      h("h1", { class: "title" }, "Know the paper across the table"),
+      h("p", { class: "hyp" }, "Each vendor's published terms, read from the customer's seat against every other vendor's. Open one for where to push and what is already yours, or tick several to set their paper side by side.")),
+    h("div", { class: "controls" }, h("div", { class: "ctl" }, h("span", { class: "eyebrow" }, "Show"), h("div", { class: "seg" }, segs.map(function (o) {
+      return h("button", { type: "button", "aria-pressed": String(st.vseg === o[0]), onclick: function () { st.vseg = o[0]; renderPane(); } }, o[1]); })))),
+    h("div", { class: "actions" }, search, go),
+    list.length ? h("div", { class: "gridwrap" }, h("table", { class: "grid" },
+      h("thead", null, h("tr", null, h("th", { class: "who", "aria-sort": st.vsort === "name" ? "ascending" : null }, h("button", { type: "button", title: "Sort", onclick: function () { st.vsort = "name"; renderPane(); } }, "Vendor")),
+        th("push", "Against you: where to push"), th("holds", "Already on your side"), h("th", null, "Signed deal"), h("th", null, "Terms read"))), body))
+      : h("div", { class: "callout" }, h("b", null, "Nothing matches"), "No vendor fits this filter."),
+    h("p", { class: "one-cal" }, "▲ terms against you where the market is with you · ◆ contested · ▼ against you and uphill. These count terms in one vendor's paper; they are not a score, and say nothing about what the vendor will agree to."));
+}
+/* Two to four vendors' papers on the same points. Each cell is that vendor's own record; the market column is the already-gated figure. */
+function renderVs() {
+  var vs = st.vs.map(function (id) { return V[id]; }).filter(Boolean).slice(0, 4);
+  var kids = [h("div", { class: "head" }, h("a", { class: "back", href: "#vendors" }, "← Counterparties"), h("span", { class: "eyebrow" }, "Public opening paper · side by side"),
+    h("h1", { class: "title" }, "Compare vendors' paper"),
+    h("p", { class: "hyp" }, "The same points across the vendors you chose, from the customer's seat. Model-extracted from public terms: read the live document before relying on a cell."))];
+  if (vs.length < 2) { kids.push(h("div", { class: "callout" }, h("b", null, "Choose vendors first"), "Tick two to four vendors in the table, then compare. ", h("a", { href: "#vendors" }, "Open the table"))); return h("div", { class: "pane-in" }, kids); }
+  kids.push(h("div", { class: "controls" }, h("div", { class: "ctl" }, h("span", { class: "eyebrow" }, "Show"), h("div", { class: "seg" }, [[false, "Every point"], [true, "Only where they differ"]].map(function (o) {
+    return h("button", { type: "button", "aria-pressed": String(st.diff === o[0]), onclick: function () { st.diff = o[0]; renderPane(); } }, o[1]); })))));
+  var recs = vs.map(function (v) { var m = {};
+    (v.push || []).forEach(function (r) { m[r.p] = ["against", r.t === "present" ? "has it" : "lacks it"]; });
+    (v.holds || []).forEach(function (r) { m[r.p] = ["with", r.t === "present" ? "has it" : "lacks it"]; });
+    (v.terms || []).forEach(function (r) { m[r.p] = ["val", r.t + (r.u ? " " + r.u : "")]; });
+    (v.unread || []).forEach(function (r) { m[r.p] = ["na", String(r.t).replace(/-/g, " ")]; });
+    return m; });
+  var box = h("div", { class: "cmp", style: "--n:" + (vs.length + 1) });
+  box.appendChild(h("div", { class: "cmp-row hd" }, h("div", null, "Point"), h("div", null, "Market, all vendors"), vs.map(function (v) { return h("div", null, h("a", { href: "#v/" + v.id }, v.name)); })));
+  var shown = 0;
+  D.positions.forEach(function (p) {
+    var cells = recs.map(function (m) { return m[p.id]; });
+    if (!cells.some(Boolean)) return;
+    if (st.diff && cells.every(function (c) { return (c || [])[1] === (cells[0] || [])[1]; })) return;
+    shown++; var f = figShort(p);
+    box.appendChild(h("div", { class: "cmp-row" }, h("div", { class: "fl" }, h("a", { href: "#" + p.id }, p.desc)),
+      h("div", { class: "num" }, h("div", { class: "an" }, "Market, all vendors"), f[0] ? h("b", null, f[0]) : null, " ", h("span", { style: "color:var(--muted);font-size:12px" }, f[1])),
+      cells.map(function (c, i) { return h("div", null, h("div", { class: "an" }, vs[i].name),
+        !c ? h("span", { class: "vc na" }, "–") : h("span", { class: "vc " + (c[0] === "val" ? "" : c[0]) }, c[0] === "against" ? h("i", { "aria-hidden": "true" }, "▼") : c[0] === "with" ? h("i", { "aria-hidden": "true" }, "▲") : null,
+          c[1] + (c[0] === "against" ? ", against you" : c[0] === "with" ? ", on your side" : ""))); })));
   });
+  kids.push(shown ? box : h("div", { class: "callout" }, h("b", null, "No differences"), "These vendors' papers read the same on every point recorded."));
+  return h("div", { class: "pane-in", style: "max-width:none" }, kids);
+}
+/* Every recorded difference between a signed agreement and the same vendor's opening paper, point by point. Cases; no tally. */
+function renderMoves() {
+  var by = {}, order = [];
+  (D.vendors || []).forEach(function (v) { (v.signed || []).forEach(function (g) { (g.moved || []).forEach(function (m) {
+    if (!P[m.p]) return;
+    var k = m.d === "toward-customer" ? "c" : m.d === "toward-vendor" ? "v" : "n";
+    if (st.mdir !== "all" && st.mdir !== k) return;
+    if (!by[m.p]) { by[m.p] = []; order.push(m.p); }
+    by[m.p].push({ v: v, g: g, m: m, k: k }); }); }); });
+  var DIR = { c: "toward the customer", v: "toward the vendor", n: "a different form" };
+  var kids = [h("div", { class: "head" }, h("a", { class: "back", href: "#agreements" }, "← Signed deals"), h("span", { class: "eyebrow" }, "Executed contracts · individual cases"),
+    h("h1", { class: "title" }, "What moved in signing"),
+    h("p", { class: "hyp" }, "Where a signed agreement reads differently from the same vendor's public opening paper, point by point. The useful question is not how often a vendor moves but what the signed words were: each case links to its agreement.")),
+    h("div", { class: "callout" }, D.vendor_note),
+    h("div", { class: "controls" }, h("div", { class: "ctl" }, h("span", { class: "eyebrow" }, "Show"), h("div", { class: "seg" }, [["all", "Every difference"], ["c", "Toward the customer"], ["v", "Toward the vendor"], ["n", "A different form"]].map(function (o) {
+      return h("button", { type: "button", "aria-pressed": String(st.mdir === o[0]), onclick: function () { st.mdir = o[0]; renderPane(); } }, o[1]); }))))];
+  order.sort(function (a, b) { return D.positions.indexOf(P[a]) - D.positions.indexOf(P[b]); });
+  order.forEach(function (pid) {
+    kids.push(h("section", { class: "blk" }, h("h2", null, h("a", { href: "#" + pid, style: "color:inherit;text-decoration:none" }, P[pid].desc)),
+      h("div", null, by[pid].map(function (x) {
+        return h("div", { class: "mv" }, h("div", null, x.g.id ? h("a", { href: "#a/" + x.g.id }, x.g.name) : x.g.name, x.g.year ? h("span", { style: "color:var(--muted)" }, " · " + x.g.year) : null,
+            h("div", { class: "arrow" }, "Opening: " + String(x.m.o).replace(/-/g, " ") + "  →  signed: " + String(x.m.g).replace(/-/g, " "))),
+          h("span", { class: "dir " + x.k }, DIR[x.k]), quoteBlock(x.m.q)); }))));
+  });
+  if (!order.length) kids.push(h("div", { class: "callout" }, h("b", null, "Nothing to show"), "No recorded difference fits this filter."));
   return h("div", { class: "pane-in" }, kids);
+}
+/* An issues list, one per line, run through the same search and the same known-gap check as the ask-bar.
+   A match is a pointer to a provision to read, not a reading of the user's clause. */
+function intakeLines() { return st.intake.split(/\n/).map(function (l) { return l.replace(/^\s*(?:[-*•·]|\d+[.)])\s*/, "").trim(); }).filter(Boolean).slice(0, 60); }
+function renderIntake() {
+  var out = h("div", { "aria-live": "polite" });
+  var ta = h("textarea", { id: "intake-list", placeholder: "Limitation of liability\nIndemnification for IP infringement\nAuto-renewal and notice\nGoverning law\nAudit rights", "aria-label": "Issues, one per line" });
+  ta.value = st.intake;
+  function chosen() { var ids = []; intakeLines().forEach(function (l, i) { var id = st.pick[i + "|" + l]; if (id && P[id] && ids.indexOf(id) < 0) ids.push(id); }); return ids; }
+  function results() {
+    out.textContent = "";
+    var lines = intakeLines(); if (!lines.length) return;
+    lines.forEach(function (l, i) {
+      var key = i + "|" + l, vis = visible(l, "All", "all").sort(byScore), gap = gapOf(l);
+      if (!has(st.pick, key)) st.pick[key] = vis.length && vis[0].sc >= 20 ? vis[0].p.id : null;
+      var p = st.pick[key] && P[st.pick[key]], f = p ? figShort(p) : null, c = p ? corpus(p) : null;
+      var cb = h("input", { type: "checkbox", checked: !!p, disabled: !vis.length, "aria-label": "Include " + l });
+      cb.addEventListener("change", function () { st.pick[key] = cb.checked && vis.length ? vis[0].p.id : null; results(); });
+      var alts = vis.filter(function (x) { return !p || x.p.id !== p.id; }).slice(0, 3);
+      out.appendChild(h("div", { class: "hit" }, cb,
+        h("div", null, h("div", { class: "ln" }, l),
+          p ? [h("a", { href: "#" + p.id }, p.desc), h("div", { class: "alt" }, (c.short || c.name) + " · " + c.measurement + (c.vintage ? " · to " + c.vintage.end : ""))]
+            : h("div", null, vis.length ? "Left off the sheet." : gap ? "" : "Nothing in the index matches. No empirical basis for a market claim on this."),
+          gap ? h("div", { class: "alt" }, h("b", null, "Known gap: " + gap.title + ". "), "The index does not measure this." + (vis.length ? " The match is a neighbour, not an answer." : "")) : null,
+          alts.length ? h("div", { class: "alt" }, "Or: ", alts.map(function (x, j) { return [j ? " · " : "", h("button", { type: "button", onclick: function () { st.pick[key] = x.p.id; results(); } },
+            x.p.desc + " (" + (corpus(x.p).short || corpus(x.p).name) + ")")]; })) : null),
+        p ? h("div", { class: "r num" }, f[0] ? h("b", null, f[0]) : null, h("div", null, f[1])) : h("span")));
+    });
+    var n = chosen().length;
+    out.appendChild(h("div", { class: "actions", style: "border-top:1px solid var(--rule);padding-top:14px" },
+      h("button", { class: "btn primary", type: "button", onclick: function () { var k = 0; chosen().forEach(function (id) { if (!onSheet(id)) { sheet.push({ id: id, stratum: "all", posture: st.posture, value: "" }); k++; } });
+        saveSheet(); renderSheetCount(true); toast(k + " added to “" + store.cur + "”"); location.hash = "deal-sheet"; } }, "Add " + n + " to “" + store.cur + "”"),
+      h("button", { class: "btn", type: "button", onclick: function () { var i = Object.keys(store.deals).length + 1; while (has(store.deals, "Deal " + i)) i++;
+        store.deals["Deal " + i] = chosen().map(function (id) { return { id: id, stratum: "all", posture: st.posture, value: "" }; });
+        store.cur = "Deal " + i; sheet = store.deals[store.cur]; saveSheet(); renderSheetCount(true); location.hash = "deal-sheet"; } }, "Put them on a new deal sheet")));
+  }
+  ta.addEventListener("input", function () { st.intake = ta.value; results(); });
+  results();
+  return h("div", { class: "pane-in intake" },
+    h("div", { class: "head" }, h("a", { class: "back", href: "#browse" }, "← Provisions"), h("span", { class: "eyebrow" }, "From a redline or an issues memo"),
+      h("h1", { class: "title" }, "Paste an issues list"),
+      h("p", { class: "hyp" }, "One issue per line. Each line is matched to the nearest provision in the index, with the figure beside it. Swap a match that is not the point you meant, untick what you do not need, then send the rest to a deal sheet. Nothing you type leaves this page.")),
+    h("div", { class: "ctl" }, h("span", { class: "eyebrow" }, "Your side on these, to start with"), h("div", { class: "seg" }, [["ask", "I'm proposing them"], ["resist", "I'm resisting them"]].map(function (o) {
+      return h("button", { type: "button", "aria-pressed": String(st.posture === o[0]), onclick: function () { st.posture = o[0]; renderPane(); } }, o[1]); }))),
+    ta, out);
 }
 
 /* ---------- reading pane: signed agreements ---------- */
@@ -1549,7 +2060,7 @@ function renderAgreements() {
     old.textContent = ""; old.appendChild(nb); fitGrid(); var f = old.querySelector(".filter"); f.focus(); f.setSelectionRange(f.value.length, f.value.length); });
   var FILT = [["all", "All"], ["sec", "SEC-filed"], ["procurement", "Public procurement"], ["ai", "AI product"], ["buyer", "Buyer's paper"]];
   return h("div", { class: "pane-in", style: "max-width:none" },
-    h("div", { class: "head" }, h("a", { class: "back", href: "#" }, "← Market map"), h("span", { class: "eyebrow" }, "Executed contracts · individual cases"),
+    h("div", { class: "head" }, h("span", { class: "eyebrow" }, "Executed contracts · individual cases"),
       h("h1", { class: "title" }, "Signed agreements"),
       h("p", { class: "hyp" }, "What specific parties actually signed, read field by field. These are cases chosen because they are public, not a sample: nothing here is counted, and no row or column is a rate. “Unclear” usually means the term sits in an order form or schedule that was not filed, or behind an omission mark.")),
     h("div", { class: "controls" },
@@ -1557,7 +2068,7 @@ function renderAgreements() {
         return h("button", { type: "button", "aria-pressed": String(i === st.grp), onclick: function () { st.grp = i; renderPane(); } }, x.title); }))),
       h("div", { class: "ctl" }, h("span", { class: "eyebrow" }, "Show"), h("div", { class: "seg" }, FILT.map(function (o) {
         return h("button", { type: "button", "aria-pressed": String(st.af === o[0]), onclick: function () { st.af = o[0]; renderPane(); } }, o[1]); })))),
-    h("div", { class: "actions" }, search, go),
+    h("div", { class: "actions" }, search, go, (D.vendors || []).some(function (v) { return (v.signed || []).length; }) ? h("a", { class: "btn", href: "#moves" }, "What moved in signing") : null),
     list.length ? h("p", { class: "one-cal more-cols", hidden: true }, "More columns to the right: scroll the table sideways.") : null,
     list.length ? h("div", { class: "gridwrap" }, h("table", { class: "grid" },
       h("thead", null, h("tr", null, h("th", { class: "who" }, "Agreement"), g.fields.map(function (f) { return h("th", null, fieldLabel(f)); }))), body))
@@ -1632,12 +2143,17 @@ function renderCompare() {
 }
 
 /* ---------- routing ---------- */
-function renderSheetCount() { document.getElementById("sheet-n").textContent = sheet.length; }
+function renderSheetCount(bump) {
+  var el = document.getElementById("sheet-n"); el.textContent = sheet.length;
+  if (bump) { el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump"); }
+}
 function setView(v) { document.body.setAttribute("data-view", v); }
+var SPLIT = { browse: 1, pos: 1, topic: 1, topics: 1, intake: 1 };
 function renderPane() {
   var pane = document.getElementById("pane");
   pane.textContent = "";
-  var VIEWS = { pos: renderPosition, sheet: renderSheet, topic: renderTopic, agrs: renderAgreements, agr: renderAgreement, cmp: renderCompare, vendors: renderVendors, vendor: renderVendor, topics: renderTopics };
+  var VIEWS = { pos: renderPosition, sheet: renderSheet, topic: renderTopic, agrs: renderAgreements, agr: renderAgreement, cmp: renderCompare, vendors: renderVendors, vendor: renderVendor,
+    vs: renderVs, moves: renderMoves, intake: renderIntake, topics: renderTopics, browse: renderTopics };
   pane.appendChild((VIEWS[st.view] || renderHome)());
   document.getElementById("sheet-btn").setAttribute("aria-current", String(st.view === "sheet"));
   fitGrid();
@@ -1646,79 +2162,125 @@ function fitGrid() {
   var g = document.querySelector("#pane .gridwrap"), m = document.querySelector("#pane .more-cols");
   if (g && m) m.hidden = g.scrollWidth <= g.clientWidth + 1;
 }
-/* the address after "#", decoded; a malformed % escape reads as no address (the map), not an error */
+function remember(hsh) {
+  prefs.recent = [hsh].concat(prefs.recent.filter(function (x) { return x !== hsh; })).slice(0, 8); savePrefs();
+}
+/* the address after "#", decoded; a malformed % escape reads as no address (the overview), not an error */
 function hashText() { try { return decodeURIComponent(location.hash); } catch (e) { return ""; } }
 function route() {
   var hsh = hashText().replace(/^#/, "");
-  var prev = st.pid, phone = isPhone(), lst = document.getElementById("list"), lens0 = st.lens, keep = lst.scrollTop;
-  var onMap = document.body.getAttribute("data-view") !== "pane", y = window.scrollY;
-  if (hsh === "deal-sheet") { st.view = "sheet"; st.pid = null; }
-  else if (hsh === "agreements") { st.view = "agrs"; st.pid = null; }
-  else if (hsh.slice(0, 2) === "a/" && A[hsh.slice(2)]) { st.view = "agr"; st.aid = hsh.slice(2); st.pid = null; }
-  else if (hsh === "vendors") { st.view = "vendors"; st.pid = null; }
-  else if (hsh.slice(0, 2) === "v/" && V[hsh.slice(2)]) { st.view = "vendor"; st.vid = hsh.slice(2); st.pid = null; }
-  else if (hsh === "topics" && (D.topics || []).length) { st.view = "topics"; st.pid = null; }
-  else if (hsh.slice(0, 2) === "t/" && TP[hsh.slice(2)]) { st.view = "topic"; st.tid = hsh.slice(2); st.pid = null; }
-  else if (hsh.slice(0, 8) === "compare/") { st.view = "cmp"; st.cmp = hsh.slice(8).split(","); st.pid = null; }
+  var prev = st.pid, phone = isPhone(), lst = document.getElementById("list"), was = st.view;
+  if (phone && was === "browse") st.listY = window.scrollY;   /* leaving the map on a phone: remember the place */
+  st.pid = null;
+  if (hsh === "deal-sheet") st.view = "sheet";
+  else if (hsh === "browse") st.view = "browse";
+  else if (hsh === "intake") st.view = "intake";
+  else if (hsh === "agreements") st.view = "agrs";
+  else if (hsh === "moves") st.view = "moves";
+  else if (hsh.slice(0, 2) === "a/" && A[hsh.slice(2)]) { st.view = "agr"; st.aid = hsh.slice(2); remember(hsh); }
+  else if (hsh === "vendors") st.view = "vendors";
+  else if (hsh.slice(0, 2) === "v/" && V[hsh.slice(2)]) { st.view = "vendor"; st.vid = hsh.slice(2); remember(hsh); }
+  else if (hsh.slice(0, 3) === "vs/") { st.view = "vs"; st.vs = hsh.slice(3).split(","); }
+  else if (hsh === "topics" && (D.topics || []).length) st.view = "topics";
+  else if (hsh.slice(0, 2) === "t/" && TP[hsh.slice(2)]) { st.view = "topic"; st.tid = hsh.slice(2); remember(hsh); }
+  else if (hsh.slice(0, 8) === "compare/") { st.view = "cmp"; st.cmp = hsh.slice(8).split(","); }
   else if (P[hsh]) {
-    st.view = "pos"; st.pid = hsh;
+    st.view = "pos"; st.pid = hsh; remember(hsh);
     /* a filtered map follows the open position into its lens, so the row is there and marked */
     if (!st.q && st.lens !== "All" && corpus(P[hsh]).lens !== st.lens) st.lens = corpus(P[hsh]).lens;
     if (prev !== hsh) {
       var on = sheet.filter(function (it) { return it.id === hsh; })[0];
       st.stratum = on ? on.stratum : "all"; st.posture = on ? on.posture : st.posture; st.value = on ? on.value || "" : "";
     }
-  } else { st.view = "home"; st.pid = null; }
-  if (phone && onMap && st.view !== "home") st.mapY = y;   /* leaving the map: remember the place */
-  setView(st.view === "home" ? st.map : "pane");
-  renderLenses(); renderList(); renderPane();
-  if (st.lens === lens0) lst.scrollTop = keep;
-  if (st.view !== "home") window.scrollTo(0, 0);
-  else if (phone) window.scrollTo(0, st.mapY);               /* back on the map: return to it */
-  var cur = document.querySelector('.row[aria-current="true"]');
+  } else st.view = "home";
+  closePal(); if (document.activeElement === qEl) qEl.blur();
+  document.getElementById("tip").hidden = true;   /* the mark under the pointer is about to be replaced */
+  qEl.value = "";
+  document.body.setAttribute("data-layout", SPLIT[st.view] ? "split" : "full");
+  setView(st.view === "browse" ? "list" : "pane");   /* a phone shows one of the two: the map at its own address, a page everywhere else */
+  renderNav(); measureTop(); renderList(); renderPane();
+  if (phone && st.view === "browse") window.scrollTo(0, st.listY); else window.scrollTo(0, 0);
+  var cur = lst.querySelector('.row[aria-current="true"]');
   /* scroll the map, never the page, to the open row */
-  if (cur && window.matchMedia("(min-width: 881px)").matches) {
+  if (cur && !phone) {
     var top = cur.offsetTop - lst.offsetTop;
-    if (top < lst.scrollTop + 40 || top > lst.scrollTop + lst.clientHeight - 60) lst.scrollTop = Math.max(0, top - lst.clientHeight / 3);
+    if (top < lst.scrollTop + 150 || top > lst.scrollTop + lst.clientHeight - 60) lst.scrollTop = Math.max(0, top - lst.clientHeight / 3);
   }
 }
 window.addEventListener("hashchange", route);
 document.getElementById("sheet-btn").addEventListener("click", function () { location.hash = st.view === "sheet" ? "" : "deal-sheet"; });
 var qEl = document.getElementById("q");
-qEl.addEventListener("input", function () { st.q = qEl.value; if (st.q) { st.map = "list"; st.mapY = 0; } renderLenses(); renderList();
-  setView(st.q || st.view !== "home" ? "list" : st.map); });
+qEl.addEventListener("input", renderPal);
+qEl.addEventListener("focus", renderPal);
 qEl.addEventListener("keydown", function (e) {
-  var rows = document.querySelectorAll("#list .row");
-  if (e.key === "Enter" && rows[0]) { location.hash = rows[0].getAttribute("href"); qEl.blur(); }
-  if (e.key === "ArrowDown" && rows[0]) { e.preventDefault(); rows[0].focus(); }
-  if (e.key === "Escape") { qEl.value = ""; st.q = ""; renderLenses(); renderList(); }
+  var items = palItems();
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (palEl.hidden) { renderPal(); return; }
+    palI = Math.max(0, Math.min(items.length - 1, palI + (e.key === "ArrowDown" ? 1 : -1))); palMark(); }
+  else if (e.key === "Enter") { e.preventDefault(); if (!palEl.hidden && items[palI]) items[palI].click(); }
+  else if (e.key === "Escape") { e.preventDefault(); if (qEl.value) { qEl.value = ""; renderPal(); } else { closePal(); qEl.blur(); } }
 });
-/* a row for the page already at this address: the address will not change, so show the page */
-document.getElementById("list").addEventListener("click", function (e) {
-  var a = e.target.closest ? e.target.closest("a.row") : null;
-  if (!a || hashText() !== a.getAttribute("href") || document.body.getAttribute("data-view") === "pane") return;
-  e.preventDefault(); if (isPhone()) st.mapY = window.scrollY; setView("pane"); window.scrollTo(0, 0);
+palEl.addEventListener("pointermove", function (e) {
+  var a = e.target.closest ? e.target.closest(".pal-i") : null; if (!a) return;
+  var i = Array.prototype.indexOf.call(palItems(), a); if (i >= 0 && i !== palI) { palI = i; Array.prototype.forEach.call(palItems(), function (x, j) { x.setAttribute("aria-selected", String(j === i)); }); }
 });
-/* the name is the way home: the whole index, unfiltered, from the top */
+/* a result for the page already at this address: the address will not change, so route by hand */
+palEl.addEventListener("click", function (e) {
+  var a = e.target.closest ? e.target.closest("a") : null; if (!a) return;
+  if (hashText() === a.getAttribute("href") || (a.getAttribute("href") === "#" && !location.hash)) { e.preventDefault(); route(); }
+});
+document.addEventListener("pointerdown", function (e) { if (!palEl.hidden && !document.getElementById("ask").contains(e.target)) closePal(); });
+/* the name is the way home: the overview, with the map unfiltered */
 document.getElementById("home").addEventListener("click", function (e) {
-  st.lens = "All"; st.kind = "all"; st.q = ""; qEl.value = ""; st.map = "home"; st.mapY = 0;
+  st.lens = "All"; st.kind = "all"; st.q = ""; st.open = {}; st.listY = 0;
   if (location.hash.replace(/^#/, "")) return;   /* the address changes, and routing follows it */
-  e.preventDefault(); route(); document.getElementById("list").scrollTop = 0; window.scrollTo(0, 0);
+  e.preventDefault(); route();
 });
 document.getElementById("list").addEventListener("keydown", function (e) {
   if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
   var rows = Array.prototype.slice.call(document.querySelectorAll("#list .row")), i = rows.indexOf(document.activeElement);
   if (i < 0) return; e.preventDefault();
-  var nx = rows[i + (e.key === "ArrowDown" ? 1 : -1)]; if (nx) nx.focus(); else if (e.key === "ArrowUp") qEl.focus();
+  var nx = rows[i + (e.key === "ArrowDown" ? 1 : -1)]; if (nx) nx.focus();
 });
+/* ---------- theme, and the keyboard ---------- */
+document.getElementById("theme-btn").addEventListener("click", function () {
+  var dark = prefs.theme ? prefs.theme === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+  prefs.theme = dark ? "light" : "dark"; savePrefs(); applyTheme();
+});
+var KEYS = [["/", "Search provisions, issues, vendors and signed deals"], ["J  K", "Next and previous provision in the map"], ["A", "Add the open provision to the deal sheet, or take it off"],
+  ["S", "Switch sides: proposing or resisting"], ["G", "Open the map of provisions"], ["D", "Open the deal sheet"], ["H", "Back to the overview"], ["?", "This list"]];
+function closeHelp() { var m = document.getElementById("help"); if (m) m.remove(); }
+function showHelp() {
+  if (document.getElementById("help")) { closeHelp(); return; }
+  var done = h("button", { class: "btn", type: "button", onclick: closeHelp }, "Done");
+  var m = h("div", { class: "scrim", id: "help", onclick: function (e) { if (e.target === m) closeHelp(); } },
+    h("div", { class: "modal", role: "dialog", "aria-modal": "true", "aria-label": "Keyboard shortcuts" }, h("h2", null, "Keyboard"),
+      h("dl", { class: "keys" }, KEYS.map(function (k) { return [h("dt", null, k[0].split("  ").map(function (x, i) { return [i ? " " : "", h("kbd", null, x)]; })), h("dd", null, k[1])]; })),
+      h("div", { class: "actions" }, done)));
+  document.body.appendChild(m); done.focus();
+}
+document.getElementById("help-btn").addEventListener("click", showHelp);
+function step(d) {
+  var rows = Array.prototype.map.call(document.querySelectorAll("#list .row"), function (a) { return a.getAttribute("href"); });
+  if (!rows.length) { location.hash = "browse"; return; }
+  var i = rows.indexOf("#" + st.pid), nx = rows[i < 0 ? 0 : i + d]; if (nx) location.hash = nx;
+}
 document.addEventListener("keydown", function (e) {
-  if (e.key === "/" && !/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) { e.preventDefault(); qEl.focus(); qEl.select(); }
+  if (e.key === "Escape") { closeHelp(); return; }
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); qEl.focus(); qEl.select(); return; }
+  if (e.metaKey || e.ctrlKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) return;
+  var k = e.key.toLowerCase();
+  if (e.key === "/") { e.preventDefault(); qEl.focus(); qEl.select(); }
+  else if (e.key === "?") showHelp();
+  else if (k === "j") step(1); else if (k === "k") step(-1);
+  else if (k === "g") location.hash = "browse"; else if (k === "d") location.hash = "deal-sheet"; else if (k === "h") location.hash = "";
+  else if (k === "a" && st.view === "pos") { var b = document.querySelector("#pane .actions .btn.primary"); if (b) b.click(); }
+  else if (k === "s" && st.view === "pos" && isPresence(P[st.pid]) && !corpus(P[st.pid]).census) { st.posture = st.posture === "ask" ? "resist" : "ask"; renderPane(); toast(st.posture === "ask" ? "You are proposing it" : "You are resisting it"); }
 });
 function measureTop() { document.documentElement.style.setProperty("--top-h", document.querySelector(".top").offsetHeight + "px"); }
-window.addEventListener("resize", function () { measureTop(); fitLenses(); fitGrid(); });
+window.addEventListener("resize", function () { measureTop(); fitGrid(); });
 document.getElementById("prov").textContent = "Index built " + D.built + " · schema " + D.schema + " · fingerprint " + D.index_sha256 +
   " · insufficiency gate n<" + TH.min_n + " applied before the data reached this page.";
-renderLenses(); measureTop(); renderSheetCount(); route();   /* measure the bar with its tabs in it */
+renderNav(); measureTop(); renderSheetCount(); route();   /* measure the bar with its sections in it */
 })();
 </script>
 </html>

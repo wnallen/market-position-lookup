@@ -352,39 +352,61 @@ customer's seat and read PUSH as what to expect.
 ## Step 2e — Workbench (offline interactive page)
 
 `workbench/market-workbench.html` is the whole index as one self-contained page: a market map
-(every position on one 0-100 scale, grouped by corpus so lenses are never blended), a reading
+(every position on one 0-100 scale, each in its own corpus so lenses are never blended), a reading
 pane (figure with interval, slices, your-side toggle, leverage call, a counterparty-safe line
 to copy, a test-a-number box, verbatim market language, cross-corpus lenses), and a deal sheet
 kept in the user's browser. Hand it over when the user asks for a dashboard, workbench, or
 something to explore or keep open during a negotiation — it is a file to give them, not a
 replacement for the market read in chat.
 
-Finding one's way: the tab strip holds the lenses in deal-context order (commercial
-contracts, SaaS vendor paper, NDAs, M&A, mixed material contracts) and, after a divider,
-Topics, Vendors and Signed agreements, on every page. Inside a lens that holds several corpora,
-"Jump to" chips reach each corpus. A filtered map follows the open position into its lens. On
-a phone the landing page shows the ways in above the map, choosing a lens always shows the
-map, and going back returns to the place the map was left at. The page's name is the way home:
-it clears the lens, the filter and the search.
+Finding one's way: the top bar holds four sections named for what the user came to do
+(Overview, Provisions, Counterparties, Signed deals), the ask-bar and the deal sheet. The
+ask-bar is the one search: as the user types it lists provisions (each with its gated figure),
+issues, vendors and signed agreements, names a known gap, and can send every match to the map;
+empty, it lists what was opened last. The Overview is an atlas: one card per issue, each dot
+one provision in its own source placed by prevalence (nothing averaged), filtered by deal
+type, followed by the pairs of sources that read the same concept and land in different
+bands. Provisions is the map beside a reading pane: filter by deal type and by question (is
+it there, how much, which form), group by issue or by source (inside an issue, still one
+source at a time), fold groups, and add any row to the deal sheet with its "+". A provision
+page gives the figure first, with what qualifies it directly beneath, then the same point in
+other sources on one scale in separate rows, then slices, named cases and language. Keys:
+`/` search, `J`/`K` next and previous provision, `A` add to the sheet, `S` switch sides, `G`
+map, `D` deal sheet, `H` overview, `?` the list. On a phone the map has its own address and
+a page replaces it. The page's name is the way home: it clears the deal type, the question
+and the filter.
 
-Beyond the map and the reading pane the page has four working views, all navigation over the
+Beyond the map and the reading pane the page has these working views, all navigation over the
 same gated payload (`data/workbench.yaml` lays them out; none adds a figure):
 
-- **Topics** — a reading list per issue (liability, term and renewal, data and AI, MAE, ...):
-  every position that bears on it, lens by lens. A topic is not a concept grouping: its
+- **Issues** — a reading list per issue (liability, term and renewal, data and AI, MAE, ...):
+  every position that bears on it, source by source. An issue is not a concept grouping: its
   positions are never averaged or compared as estimates (that join is `concepts.yaml`).
-- **Signed agreements** — a grid of the executed contracts against their fields, one field
+- **Counterparties** — a table of the vendors (terms against the customer by leverage, terms
+  already on the customer's side, whether a signed deal is on file, when the terms were read;
+  sortable, filterable); a page per vendor; two to four vendors' paper side by side beside the
+  market figure, optionally only where they differ; and "Build a deal sheet from this paper",
+  which opens a deal named for the vendor holding every term its paper puts against the
+  customer, each on the side the customer would take. The counts are of terms in one paper,
+  never a score.
+- **Signed deals** — a grid of the executed contracts against their fields, one field
   group at a time, with filters; a page per agreement (facts, notable terms, departures, each
-  field with its signed wording and the same vendor's opening position); and a side-by-side
-  comparison of two to four agreements, optionally only where they differ. Cases, never
-  counted: the page shows no tally of them.
+  field with its signed wording and the same vendor's opening position); a side-by-side
+  comparison of two to four agreements, optionally only where they differ; and "What moved in
+  signing", the `moves` view: each recorded difference between a signed agreement and the same
+  vendor's opening paper, point by point, with the signed wording. Cases, never counted: the
+  page shows no tally of them.
 - **Ladder** — on a magnitude, the focal values ordered from the user's best to worst once
   they say which direction favours them, each labelled reach, ordinary or concession. The
-  zones are the same placement `check` makes; only the direction is the user's.
+  zones are the same placement `check` makes; only the direction is the user's. The focal
+  values are also ticks on the distribution's axis.
+- **Issues list** — paste a list, one issue per line; each line goes through the ask-bar's
+  search and known-gap check, shows its nearest provision with alternatives to swap in, and
+  the ticked ones go to a deal sheet. A match points at a provision to read; it is not a
+  reading of the user's clause (that is `review_contract.py`).
 - **Deal sheet** — several named deals; per issue, our number and theirs each placed against
   the market, and free-text notes; export as a formatted table for Word or as Markdown (the browser's own print still lays the
   sheet out for paper).
-
 Every figure shows its corpus's vintage beside it, and a corpus whose documents stop four or
 more years back is marked "Dated" (computed in the page at viewing time).
 

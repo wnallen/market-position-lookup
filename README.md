@@ -79,14 +79,19 @@ folder is for one text: a reading older than the text is reported as stale. It i
 unusual, never which side a term favours. The contract and its reading stay in the run folder.
 
 Or open **`workbench/market-workbench.html`** in a browser: the whole index as one offline
-page. Search any provision, pick the slice of the market and your side of the table, and read
-the figure with its interval, a leverage call, a line you can say across the table (framing
-words only, no figures), a box to test a specific number, and verbatim market language. Pin
-issues to a deal sheet that sorts them into strong ground, contested, and uphill, with your
+page. One search box finds provisions, issues, vendors and signed agreements. The overview
+maps every issue (each dot one provision in its own source) and lists where two sources
+disagree. A provision page gives the figure with its interval first, what qualifies it
+directly beneath, then a leverage call, a line you can say across the table (framing words
+only, no figures), the same point in other sources side by side, a box to test a specific
+number, and verbatim market language. Counterparties is a sortable table of the vendors with
+a page for each, up to four vendors' paper side by side, and a button that turns one vendor's
+paper into a deal sheet. Signed deals has a grid of the executed agreements, a page for each,
+a side-by-side comparison of up to four, and every recorded difference between a signed
+agreement and the same vendor's opening paper. Paste an issues list to match it to the index
+in one pass. The deal sheet sorts issues into strong ground, contested, and uphill, with your
 number, theirs and your notes on each, kept as named deals and exported for Word or as
-Markdown. Work an issue from a topic page (every position that bears on it, lens by lens),
-and read what was actually signed: a grid of the executed agreements, a page for each, and a
-side-by-side comparison of up to four. Each figure shows how old its documents are. The page
+Markdown. Each figure shows how old its documents are. The page
 makes no network requests (its content security policy forbids them) and the deal sheet never
 leaves the browser. The sheet is kept unencrypted in that browser's local storage, which other
 HTML files opened from disk in the same browser profile may be able to read; delete a deal on

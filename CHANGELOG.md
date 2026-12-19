@@ -7,6 +7,26 @@ that were not published; the candidates table in `README.md` carries their concl
 
 - **Unreleased**
 
+  - **2026-12-19** — Workbench reorganised around what a negotiator comes to do; no figure,
+    position or gate moved, and the page still takes every figure from `build_query_payload`.
+    The tab strip of corpus lenses is replaced by four sections (Overview, Provisions,
+    Counterparties, Signed deals) and one search box that finds provisions (with their gated
+    figure), issues, vendors and signed agreements, names a known gap, and remembers what was
+    opened last. The overview is an atlas of the issues: each dot one provision in its own
+    source, placed by prevalence, nothing averaged; under it, the pairs of sources whose band
+    differs on the same concept. The map groups by issue (still one source at a time inside
+    an issue) or by source, folds, filters by deal type and kind of question, and adds a row
+    to the deal sheet in one press. A provision page now gives the figure first and its
+    cautions directly beneath it, and shows the same point in other sources as aligned rows
+    on one scale in place of a list of links; magnitudes show their focal values as ticks on
+    the axis. New views over data the page already carried: a sortable vendor table, two to
+    four vendors' paper side by side, a deal sheet built from one vendor's paper, the `moves`
+    view of signed text beside opening paper, and an issues list pasted one per line and
+    matched through the same search. Keyboard: `/`, `J`/`K`, `A`, `S`, `G`, `D`, `H`, `?`; a
+    light/dark switch. Fixed: links from a known-gap note to its nearest positions led to the
+    overview. Stored deal sheets load unchanged. The browser smoke test now also opens the
+    vendor table and comparison, the moves view, the intake and the map.
+
   - **2026-12-19** — G-Cloud 15 supplier terms of vendors already in the corpus, as named
     cases; no figure, position or gate moved. Of the 113 vendors, ten are themselves G-Cloud 15
     suppliers with a readable terms PDF (Zendesk, Zoom, Anthropic, Amazon Web Services,

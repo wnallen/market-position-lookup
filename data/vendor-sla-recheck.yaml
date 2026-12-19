@@ -1,0 +1,354 @@
+recheck:
+  date: '2026-12-19'
+  question: Does a vendor scored without an SLA publish one in a separate document that the first reading did not
+    have?
+  scope: The 18 enterprise records with sla_commitment absent and the 5 records with it unclear, as the corpus stood
+    on 2026-12-19. The 48 self-serve and prosumer absent records were not re-checked.
+  method: Each vendor's legal index and the pages it links were searched for a service-level document. A document
+    found was read by two readers working apart under references/vendor-sla-supplement-rubric.md (scripts/vendor_sla_recheck.py).
+    No document found leaves the record as it was.
+  limit: 'A search that finds nothing does not prove there is nothing: an SLA may sit on a page that no index links.
+    `absent-stands` means the legal index was searched and no SLA for the core service is on it.'
+vendors:
+- vendor: Amplitude
+  was: absent
+  outcome: absent-stands
+  looked_at:
+  - https://amplitude.com/msa
+  - https://amplitude.com/legal
+  finding: No SLA document on the legal index and no uptime figure in the MSA.
+  now: absent
+- vendor: Braze
+  was: absent
+  outcome: absent-stands
+  looked_at:
+  - https://www.braze.com/company/legal
+  finding: No SLA document on the legal index.
+  now: absent
+- vendor: Cisco
+  was: unclear
+  outcome: unclear-stands
+  looked_at:
+  - https://www.cisco.com/c/en/us/about/legal/cloud-and-software/cloud-terms.html
+  finding: The page refused automated requests (HTTP 403). Service-level terms are published per offer; none was
+    read.
+  now: unclear
+- vendor: Cohere
+  was: unclear
+  outcome: present
+  looked_at:
+  - https://cohere.com/saas-agreement
+  - https://cohere.com/slo
+  finding: 'The SLO page is drawn by script: an ordinary request returns an empty shell, which is what the first
+    harvest fetched. Rendered in a browser it holds a monthly uptime figure and a credit table. Read by two readers.'
+  sla_read:
+    document: Cohere Service Level Objective
+    url: https://cohere.com/slo
+    source: vendor page as rendered in a browser on 2026-12-19
+    words: 905
+    sha256: f5618b0429ee83eb5a343ccfd30ecf35036a6541e467d6052450d87e282113f7
+  readings:
+    a:
+      fields:
+        sla_commitment:
+          status: present
+          quote: Cohere will use commercially reasonable efforts to make the Cohere API SaaS Services available
+            on a 24 x 7 x 365 basis with an objective of
+        sla_credits_sole_remedy:
+          status: present
+          quote: The Service Level Credits are Customer’s sole and exclusive remedy and Cohere’s sole and entire
+            obligation and liability in respect of any failure of Cohere to
+        sla_termination_right:
+          status: absent
+        sla_plan_scope: all-paid
+        sla_uptime_pct: 99.5
+        sla_max_credit_pct: 30
+    b:
+      fields:
+        sla_commitment:
+          status: present
+          quote: During the Term , Cohere will use commercially reasonable efforts to make the Cohere API SaaS Services
+            available on a 24 x 7 x 365 basis with an objective of
+        sla_credits_sole_remedy:
+          status: present
+          quote: The Service Level Credits are Customer’s sole and exclusive remedy and Cohere’s sole and entire
+            obligation and liability in respect of any failure of Cohere to
+        sla_termination_right:
+          status: absent
+        sla_plan_scope: all-paid
+        sla_uptime_pct: 99.5
+        sla_max_credit_pct: 30
+  now: present
+  record_note: 'SLA re-check 2026-12-19: sla_commitment moved from unclear to present. The SLO page (cohere.com/slo)
+    is drawn by script and was empty when first fetched; rendered in a browser and read by two readers working apart,
+    who agree: 99.5% monthly as a commercially-reasonable-efforts objective backed by credits of up to 30%, credits
+    the sole remedy, no termination right.'
+- vendor: CrowdStrike
+  was: absent
+  outcome: absent-stands
+  looked_at:
+  - https://www.crowdstrike.com/en-us/legal/
+  finding: No SLA document for the Falcon platform on the legal index.
+  now: absent
+- vendor: Databricks
+  was: absent
+  outcome: absent-stands
+  looked_at:
+  - https://www.databricks.com/legal/service-specific-terms
+  - https://www.databricks.com/legal/platform-services-schedule
+  - https://www.databricks.com/legal/sla
+  finding: The SLA page lists an SLA for one product (Lakebase), not for the platform. Under the core-service rule
+    the record is scored on the platform, which has no published SLA. The G-Cloud 15 terms carry 99.9% as a named
+    case (data/vendor-gcloud-readings.yaml).
+  record_note: 'SLA re-check 2026-12-19: databricks.com/legal/sla publishes an SLA for Lakebase only; no platform
+    SLA is published, so sla_commitment stays absent under the core-service rule.'
+  now: absent
+- vendor: Deepgram
+  was: absent
+  outcome: absent-stands
+  looked_at:
+  - https://deepgram.com/legal
+  - https://deepgram.com/terms
+  finding: No SLA document on the legal index.
+  now: absent
+- vendor: DeepL
+  was: absent
+  outcome: convention
+  looked_at:
+  - https://www.deepl.com/en/pro-license-enterprise-na
+  finding: Not a question of a missing document. The main terms state 97% (99% on the Business plan) under "reasonable
+    endeavours" with no credit and no remedy; the record scores that absent under the convention that an efforts-framed
+    number counts only when a credit backs it. Unchanged; re-scoring is a corpus-wide decision.
+  now: absent
+  later: present from the re-score of the same day under the amended rule (data/vendor-sla-rescore.yaml); `now`
+    is the outcome of this re-check
+- vendor: DocuSign
+  was: absent
+  outcome: absent-stands
+  looked_at:
+  - https://www.docusign.com/legal/terms-and-conditions
+  - https://www.docusign.com/legal/terms-and-conditions/schedule-docusign-signature
+  finding: SLA attachments are published for three ancillary services only (EU Advanced Signature, time-stamping,
+    Protect and Sign). The eSignature schedule, the core service, has none.
+  record_note: 'SLA re-check 2026-12-19: SLA attachments are published only for EU Advanced Signature, time-stamping
+    and Protect and Sign; none for eSignature, so sla_commitment stays absent under the core-service rule.'
+  now: absent
+- vendor: Dropbox
+  was: absent
+  outcome: absent-stands
+  looked_at:
+  - https://www.dropbox.com/business_agreement
+  - https://www.dropbox.com/service-specific-terms
+  finding: No SLA document and no uptime figure in the business agreement or the service-specific terms.
+  now: absent
+- vendor: Figma
+  was: absent
+  outcome: absent-stands
+  looked_at:
+  - https://www.figma.com/legal/
+  - https://www.figma.com/ssa/
+  finding: No SLA document on the legal index.
+  now: absent
+- vendor: Groq
+  was: unclear
+  outcome: unclear-stands
+  looked_at:
+  - https://console.groq.com/docs/legal
+  - https://groq.com/legal
+  finding: No public SLA document found; the terms still refer to one.
+  now: unclear
+- vendor: HackerOne
+  was: absent
+  outcome: absent-stands
+  looked_at:
+  - https://www.hackerone.com/terms
+  finding: No SLA document linked from the terms.
+  now: absent
+- vendor: Modal
+  was: unclear
+  outcome: unclear-stands
+  looked_at:
+  - https://modal.com/legal/terms
+  - https://modal.com/legal
+  finding: The SLA is attached to the Service Order and is not published.
+  now: unclear
+- vendor: New Relic
+  was: absent
+  outcome: split
+  looked_at:
+  - https://newrelic.com/termsandconditions/paid
+  - https://newrelic.com/termsandconditions/terms
+  - https://docs.newrelic.com/docs/licenses/license-information/referenced-policies/service-level-availability-commitment/
+  finding: A "Service level availability commitment" page exists in the documentation, not linked from the terms
+    read. It states a figure under "commercially reasonable efforts", backed by a right to terminate and no credit.
+    Read by two readers under the unchanged rubric, whose convention counts an efforts-framed number only when a
+    credit backs it.
+  sla_read:
+    document: Service level availability commitment
+    url: https://docs.newrelic.com/docs/licenses/license-information/referenced-policies/service-level-availability-commitment/
+    source: vendor page (markdown rendition) as it stood on 2026-12-19
+    words: 472
+    sha256: db71bb82af03cbf49d122f21307d1dcf0d449df175a3edf158135a726a21e0ac
+  record_note: 'SLA re-check 2026-12-19: a "Service level availability commitment" page in the documentation (docs.newrelic.com),
+    for Pro and Enterprise editions with Full Users, states "commercially reasonable efforts" to 99.8% monthly with
+    a right to terminate below 98.5% for two consecutive months or 96.5% in one, and no credit. Two blind readers
+    split on whether an efforts-framed number with a termination right and no credit counts (the convention names
+    a credit), so sla_commitment stays absent; the same convention question as DeepL.'
+  readings:
+    a:
+      fields:
+        sla_commitment:
+          status: present
+          quote: New Relic will use commercially reasonable efforts to maintain Service Availability of at least
+        sla_credits_sole_remedy:
+          status: absent
+        sla_termination_right:
+          status: present
+          quote: calendar month, Customer may request to terminate the relevant Service with no penalty.
+        sla_plan_scope: plan-gated
+        sla_uptime_pct: 99.8
+    b:
+      fields:
+        sla_commitment:
+          status: absent
+        sla_credits_sole_remedy:
+          status: not-applicable
+        sla_termination_right:
+          status: not-applicable
+  differences:
+  - 'sla_commitment: present / absent'
+  now: absent
+  later: present from the re-score of the same day under the amended rule (data/vendor-sla-rescore.yaml); `now`
+    is the outcome of this re-check
+- vendor: Okta
+  was: absent
+  outcome: absent-stands
+  looked_at:
+  - https://www.okta.com/agreements/
+  finding: The MSA says "commercially reasonable efforts" to make the service available 24x7, with no number. No
+    SLA on the agreements index; the service-specific terms mention "any Service Level Agreement forming part of
+    the Agreement" without publishing one. An Auth0 SLA exists and is a different product.
+  now: absent
+- vendor: OpenAI
+  was: absent
+  outcome: not-reachable
+  looked_at: []
+  finding: openai.com is not reachable from the environment this was run in. Not re-verified; the record is unchanged.
+  now: absent
+- vendor: Runway
+  was: absent
+  outcome: absent-stands
+  looked_at:
+  - https://runway.com/enterprise-terms
+  - https://runwayml.com/terms-of-use
+  finding: No SLA document found.
+  now: absent
+- vendor: Salesforce
+  was: absent
+  outcome: absent-stands
+  looked_at:
+  - https://www.salesforce.com/company/legal/agreements/
+  finding: No SLA for the core services on the agreements index.
+  now: absent
+- vendor: Scale AI
+  was: absent
+  outcome: absent-stands
+  looked_at:
+  - https://scale.com/legal
+  finding: No SLA document on the legal index.
+  now: absent
+- vendor: Sourcegraph
+  was: unclear
+  outcome: present
+  looked_at:
+  - https://sourcegraph.com/terms/cloud
+  - https://sourcegraph.com/docs/sla
+  finding: The SLA the terms refer to is a documentation page. Read by two readers.
+  sla_read:
+    document: SLAs and Premium Support
+    url: https://sourcegraph.com/docs/sla
+    source: vendor page (markdown rendition) as it stood on 2026-12-19
+    words: 1472
+    sha256: 2c62e1aeb44ad96bf1878dd6af9c00b7df03734ec73fcd672a2fcb69adaecb90
+  readings:
+    a:
+      fields:
+        sla_commitment:
+          status: present
+          quote: Our commitment is to maintain at least 99.5% uptime.
+        sla_credits_sole_remedy:
+          status: absent
+        sla_termination_right:
+          status: absent
+        sla_plan_scope: plan-gated
+        sla_uptime_pct: 99.5
+    b:
+      fields:
+        sla_commitment:
+          status: present
+          quote: 'Effective: November 14, 2022 — Sourcegraph gives customers a 99.5% uptime commitment on the Business
+            and Enterprise plans.'
+        sla_credits_sole_remedy:
+          status: absent
+        sla_termination_right:
+          status: absent
+        sla_plan_scope: plan-gated
+        sla_uptime_pct: 99.5
+  now: present
+  record_note: 'SLA re-check 2026-12-19: sla_commitment moved from unclear to present. The SLA the terms refer to
+    is a documentation page (sourcegraph.com/docs/sla), read by two readers working apart, who agree: 99.5% uptime
+    on Sourcegraph Cloud for the Business and Enterprise plans (plan-gated); the page states no credit and no remedy.'
+- vendor: Superhuman (formerly Grammarly)
+  was: absent
+  outcome: absent-stands
+  looked_at:
+  - https://superhuman.com/legal/terms
+  - https://superhuman.com/legal/terms/customer-business-agreement
+  finding: No SLA document on the legal index, and no service-level or uptime wording in the Customer Business Agreement.
+  now: absent
+- vendor: Zendesk
+  was: absent
+  outcome: unclear
+  looked_at:
+  - https://www.zendesk.com/company/agreements-and-terms/
+  - https://support.zendesk.com/hc/en-us/articles/4408831944730
+  - https://support.zendesk.com/hc/en-us/articles/9974862958746
+  finding: 'A help article says Premier Support customers on qualifying plans are guaranteed 99.9% with service
+    credits as the only remedy, and that "the detailed terms and definitions in your agreement take precedence".
+    The SLA itself is not published: the service-specific terms do not hold it. A help article is not the SLA, so
+    the number is not recorded; an SLA that exists and was not read is unclear, not absent.'
+  record_note: 'SLA re-check 2026-12-19: sla_commitment moved from absent to unclear. A Zendesk help article (support.zendesk.com,
+    "About Zendesk service availability") says Premier Support customers on qualifying plans are guaranteed 99.9%
+    availability with service credits as the only remedy; the SLA document itself is not published and was not read.'
+  now: unclear
+outcomes:
+  absent-stands:
+  - Amplitude
+  - Braze
+  - CrowdStrike
+  - Databricks
+  - Deepgram
+  - DocuSign
+  - Dropbox
+  - Figma
+  - HackerOne
+  - Okta
+  - Runway
+  - Salesforce
+  - Scale AI
+  - Superhuman (formerly Grammarly)
+  convention:
+  - DeepL
+  not-reachable:
+  - OpenAI
+  present:
+  - Cohere
+  - Sourcegraph
+  split:
+  - New Relic
+  unclear:
+  - Zendesk
+  unclear-stands:
+  - Cisco
+  - Groq
+  - Modal

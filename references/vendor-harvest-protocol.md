@@ -103,7 +103,7 @@ position). A record is never half-assessed — the builder hard-fails on a parti
 | output_ownership | presence, AI-only | terms state that, as between the parties, the customer owns (or is assigned) the output generated for it |
 | output_ip_indemnity | presence, AI-only | the vendor's third-party IP indemnity expressly extends to output / generated content, or to claims about model training data. An indemnity that excludes output, or no indemnity at all, is `absent` |
 | liability_supercap | presence | a distinct ELEVATED cap (higher multiple or amount) for a named claim class such as data protection, security or confidentiality breach. Exclusions that leave a class uncapped are not a super-cap; `not-applicable` is never used here |
-| sla_commitment | presence | the terms contain or incorporate a quantified service-level commitment (an uptime percentage or equivalent). "Commercially reasonable efforts" with no number is `absent` |
+| sla_commitment | presence | the terms contain or incorporate an uptime or availability percentage that the vendor undertakes, as a firm commitment or as an efforts obligation (amended 2026-12-19, see the convention "SLA"). "Commercially reasonable efforts" with no number is `absent` |
 | sla_credits_sole_remedy | presence, conditional | service credits are stated to be the sole / exclusive remedy for SLA failure. `not-applicable` when sla_commitment is absent; `unclear` when the SLA lives in a separate document that was not read |
 | breach_notification | presence | the vendor commits to notify the customer of a security incident or personal-data breach affecting customer data (in the terms, or in a DPA that was read). If the terms incorporate a DPA that was NOT read and the terms themselves are silent: `unclear`, never `absent` |
 | breach_notification_hours | int | the deadline in hours, only when a number is stated (72 hours -> 72; "without undue delay" -> omit) |
@@ -142,9 +142,29 @@ Record-level fields required on every record from v0.15.0:
   API vendor, the flagship application otherwise — and `sla_document` names it. Where that
   SLA sets several percentages, record the one for the standard resilient configuration
   (multi-zone, or the lowest plan that carries a commitment) and put the others in `notes`.
-  A number framed as "commercially reasonable efforts" still counts when a credit backs it.
+  A number framed as "commercially reasonable efforts" counts (until 2026-12-19: only when a
+  credit backed it; see the next convention).
 - *SLA.* `sla_commitment` is `present` only when a number was read. An SLA that is
   incorporated by reference but was not read is `unclear`.
+  **Amended 2026-12-19 (owner's decision).** An efforts obligation is still an obligation the
+  customer can enforce, so a number counts however the undertaking is framed: a guarantee,
+  "commercially reasonable efforts", "reasonable endeavours", a "target", an "objective". What
+  does not count is a figure the vendor does not undertake: a historical or marketing figure,
+  a status-page statistic, a figure for a third party's service or for a side product. Until
+  this date an efforts-framed number with no credit behind it was `absent`. What the earlier
+  rule folded into one call is now recorded apart, on every record with a present SLA:
+  `sla_obligation` (`firm`: the level will be met; `efforts`: effort toward it, or an aim;
+  where both kinds of wording govern the number, `efforts`) and `sla_remedy` (`credit`: a
+  service credit, refund, fee reduction or free extension for a missed level; `termination`:
+  a right to terminate for missed, repeated or sustained failure; `credit-and-termination`;
+  `none`: nothing stated, which leaves the general remedies of the agreement). Either may be
+  `unclear` (two readings that could not be settled, or a text that could not be fetched
+  again); `unclear` is counted and left out of shares. `sla_remedy` must agree with
+  `sla_termination_right`, and the builder enforces it. The whole corpus was read again for
+  this on 2026-12-19 under `references/vendor-sla-obligation-rubric.md`
+  (`scripts/vendor_sla_rescore.py`, `data/vendor-sla-rescore.yaml`). How much an efforts
+  obligation is worth depends on the governing law and the wording; the corpus records the
+  wording and does not rank it.
 - *Price cap.* `renewal_price_increase_cap` must apply to the vendor's general paid offering;
   a price lock on one plan, or a lock that lasts only for the current term, is `absent`.
 - *Lookback.* `cap_lookback_months` may be recorded for a `greater-of` cap whose fee limb has

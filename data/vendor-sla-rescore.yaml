@@ -1,0 +1,3407 @@
+what: every vendor record read again on 2026-12-19 for whether the contract undertakes an uptime number, how the
+  undertaking is framed and what backs it (scripts/vendor_sla_rescore.py; references/vendor-sla-obligation-rubric.md).
+  Agreement between two model readers is not an accuracy figure.
+agreement_of_readers_a_and_b:
+  sla_number: 49 of 49
+  sla_uptime_pct: 44 of 45
+  sla_obligation: 44 of 45
+  sla_credit: 43 of 45
+  sla_termination_right: 45 of 45
+  sla_plan_scope: 43 of 45
+  sla_credits_sole_remedy: 45 of 45
+vendors:
+- vendor: Atlassian
+  was: present
+  texts_read:
+  - role: sla
+    document: Service Level Agreement
+    url: https://www.atlassian.com/legal/sla
+    source: null
+    words: 2933
+    sha256: bdadcb9310dfc4ee7b9c123cfd5b0ee796d706275b7d1716224d99f48b1eb30b
+    given: whole
+  readings:
+    a:
+      sla_number:
+        status: present
+        quote: 'Atlassian must provide the following monthly uptime percentage to Customer (the “Service Level Commitment”):
+          Cloud Plan Service Level Commitment Premium 99.9%'
+      sla_credit:
+        status: present
+        quote: If Atlassian confirms a failure to meet the Service Level Commitment, Atlassian will apply the Service
+          Credit, which will be calculated as
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: present
+        quote: Service Credits are Customer’s exclusive remedy and Atlassian’s entire liability for Atlassian’s
+          failure to meet the Service Level Commitment.
+      sla_obligation:
+        value: firm
+        quote: For Eligible Cloud Products (as listed in the table in Appendix A) Atlassian must provide the following
+          monthly uptime percentage to Customer
+      sla_uptime_pct: 99.9
+      sla_plan_scope: plan-gated
+      note: Scored on the Premium plan's 99.9% (lowest plan with a commitment; Enterprise is 99.95%); the number
+        sits in a table so the sla_number quote necessarily runs across line breaks.
+    b:
+      sla_number:
+        status: present
+        quote: Cloud Plan Service Level Commitment Premium 99.9%
+      sla_credit:
+        status: present
+        quote: 2.2. Issuance. If Atlassian confirms a failure to meet the Service Level Commitment, Atlassian will
+          apply the Service Credit, which will be calculated as
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: present
+        quote: Service Credits are Customer’s exclusive remedy and Atlassian’s entire liability for Atlassian’s
+          failure to meet the Service Level Commitment.
+      sla_obligation:
+        value: firm
+        quote: For Eligible Cloud Products (as listed in the table in Appendix A) Atlassian must provide the following
+          monthly uptime percentage to Customer (the “Service
+      sla_uptime_pct: 99.9
+      sla_plan_scope: plan-gated
+      note: Scored on Jira Premium (lowest plan carrying a commitment, 99.9%); Enterprise is 99.95%; the number
+        quote spans table lines because the figure sits in a table.
+  settled:
+    sla_number: present
+    sla_uptime_pct: 99.9
+    sla_obligation: firm
+    sla_credit: present
+    sla_termination_right: absent
+    sla_plan_scope: plan-gated
+    sla_credits_sole_remedy: present
+  outcome: kept
+  now: present
+- vendor: HubSpot
+  was: present
+  texts_read:
+  - role: product-terms
+    document: Product Specific Terms
+    url: https://legal.hubspot.com/product-specific-terms
+    source: null
+    words: 8920
+    sha256: 9ffa088a2d2a403d88a7a9dc77bf5be50b13eb062537bb0bbf71c964cc91d3e8
+    given: whole
+  readings:
+    a:
+      sla_number:
+        status: present
+        quote: We will use commercially reasonable efforts to meet a Service Uptime of 99.95% for our Subscription
+          Service in a given calendar month.
+      sla_credit:
+        status: present
+        quote: Customer will be entitled to receive a credit equal to the pro-rated amount of fees applicable to
+          the downtime as
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: present
+        quote: Notwithstanding anything to the contrary in this Agreement, as Customer's sole and exclusive
+      sla_obligation:
+        value: efforts
+        quote: We will use commercially reasonable efforts to meet a Service Uptime of 99.95% for our Subscription
+          Service in a given calendar month.
+      sla_uptime_pct: 99.95
+      sla_plan_scope: all-paid
+      note: Credit arises only after two or more consecutive months below 99.95%; only Free Services are excluded,
+        so scope is all-paid.
+    b:
+      sla_number:
+        status: present
+        quote: We will use commercially reasonable efforts to meet a Service Uptime of 99.95% for our Subscription
+          Service in a given calendar month.
+      sla_credit:
+        status: present
+        quote: below 99.95% in a given calendar month, Customer will be entitled to receive a credit equal to the
+          pro-rated amount of fees applicable to the downtime as
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: present
+        quote: as Customer's sole and exclusive remedy for failure to meet Service Uptime commitments
+      sla_obligation:
+        value: efforts
+        quote: We will use commercially reasonable efforts to meet a Service Uptime of 99.95% for our Subscription
+          Service in a given calendar month.
+      sla_uptime_pct: 99.95
+      sla_plan_scope: all-paid
+  settled:
+    sla_number: present
+    sla_uptime_pct: 99.95
+    sla_obligation: efforts
+    sla_credit: present
+    sla_termination_right: absent
+    sla_plan_scope: all-paid
+    sla_credits_sole_remedy: present
+  outcome: kept
+  now: present
+- vendor: Zendesk
+  was: unclear
+  not_read: 'screened: no percentage of 90 or more near availability wording'
+  outcome: screened
+  now: unclear
+- vendor: GitLab
+  was: present
+  texts_read:
+  - role: sla
+    document: Availability Measurement for GitLab SaaS Services
+    url: https://handbook.gitlab.com/handbook/engineering/infrastructure-platforms/service-level-agreement/
+    source: null
+    words: 15465
+    sha256: 7802eb886efd8a747930c7af1f11bacd92da70c27d461c0841e749583e0df76e
+    given: 2 excerpts
+  - role: main
+    document: GitLab Subscription Agreement (v8 web)
+    url: https://handbook.gitlab.com/handbook/legal/subscription-agreement/
+    source: null
+    words: 25137
+    sha256: df9a029204a9f457f46e55d912e22bb857766f2b424c76f809a3732d41100dfb
+    given: 2 excerpts
+  readings:
+    a:
+      sla_number:
+        status: present
+        quote: GitLab commits to make the Covered Experiences available with a Monthly Uptime Percentage of at least
+          99.9% during each calendar month.
+      sla_credit:
+        status: present
+        quote: 'If the Monthly Uptime Percentage falls below 99.9%, GitLab Ultimate tier Customers may request (defined
+          below) Service Credits according to:'
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: present
+        quote: The Parties agree that this SLA and any applicable Service Credits constitute Customer’s sole and
+          exclusive remedy for any failure to meet the
+      sla_obligation:
+        value: firm
+        quote: GitLab commits to make the Covered Experiences available with a Monthly Uptime Percentage of at least
+          99.9% during each calendar month.
+      sla_uptime_pct: 99.9
+      sla_plan_scope: plan-gated
+      note: Obligation scored firm on 'commits to'; the subscription agreement excerpt also says GitLab 'will strive
+        to maximize the applicable service level agreement' in the maintenance clause, which I read as not governing
+        the number itself.
+    b:
+      sla_number:
+        status: present
+        quote: GitLab commits to make the Covered Experiences available with a Monthly Uptime Percentage of at least
+          99.9% during each calendar month.
+      sla_credit:
+        status: present
+        quote: 'If the Monthly Uptime Percentage falls below 99.9%, GitLab Ultimate tier Customers may request (defined
+          below) Service Credits according to:'
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: present
+        quote: 5.2 Remedy. The Parties agree that this SLA and any applicable Service Credits constitute Customer’s
+          sole and exclusive remedy for any failure to meet the
+      sla_obligation:
+        value: firm
+        quote: GitLab commits to make the Covered Experiences available with a Monthly Uptime Percentage of at least
+          99.9% during each calendar month.
+      sla_uptime_pct: 99.9
+      sla_plan_scope: plan-gated
+      note: The SLA applies only to SaaS purchased or renewed as Ultimate tier on or after 2026-01-01.
+  settled:
+    sla_number: present
+    sla_uptime_pct: 99.9
+    sla_obligation: firm
+    sla_credit: present
+    sla_termination_right: absent
+    sla_plan_scope: plan-gated
+    sla_credits_sole_remedy: present
+  outcome: kept
+  now: present
+- vendor: Datadog
+  was: present
+  texts_read:
+  - role: main
+    document: Master Subscription Agreement
+    url: https://www.datadoghq.com/legal/msa/
+    source: null
+    words: 10565
+    sha256: ddff20ac451b7aaa6af4561d40e30ad7ede8c750c878c64d19a86da56bee949d
+    given: whole
+  readings:
+    a:
+      sla_number:
+        status: present
+        quote: Datadog commits to make the Services Available at least 99.8% of the time, exclusive of any time
+          the Services are not Available as a result of one or more
+      sla_credit:
+        status: present
+        quote: In the event of such termination, Datadog will issue a Pro-Rated Refund (as defined in Section 11.4)
+          for such Core Service.
+      sla_termination_right:
+        status: present
+        quote: consecutive months, Customer may terminate the applicable Order commitments for such Core Service
+          in the calendar month following such two-month period upon
+      sla_credits_sole_remedy:
+        status: absent
+      sla_obligation:
+        value: firm
+        quote: Datadog commits to make the Services Available at least 99.8% of the time, exclusive of any time
+          the Services are not Available as a result of one or more
+      sla_uptime_pct: 99.8
+      sla_plan_scope: all-paid
+      note: The only money remedy is a pro-rated refund of unused prepaid fees on SLA termination, not a standalone
+        service credit; counted as present because the rubric lists a refund for a missed level. The 99.8% covers
+        all fee-based Services, though the termination right is limited to Core Services with committed spend.
+    b:
+      sla_number:
+        status: present
+        quote: Datadog commits to make the Services Available at least 99.8% of the time, exclusive of any time
+          the Services are not Available as a result of one or more
+      sla_credit:
+        status: present
+        quote: In the event of such termination, Datadog will issue a Pro-Rated Refund (as defined in Section 11.4)
+          for such Core Service.
+      sla_termination_right:
+        status: present
+        quote: consecutive months, Customer may terminate the applicable Order commitments for such Core Service
+          in the calendar month following such two-month period upon
+      sla_credits_sole_remedy:
+        status: absent
+      sla_obligation:
+        value: firm
+        quote: Datadog commits to make the Services Available at least 99.8% of the time, exclusive of any time
+          the Services are not Available as a result of one or more
+      sla_uptime_pct: 99.8
+      sla_plan_scope: all-paid
+      note: The only money remedy is a Pro-Rated Refund of unused prepaid amounts that follows the SLA termination
+        right, scored as a refund for a missed level; the standard covers all fee-based Services (free and beta
+        are excluded), so all-paid.
+  settled:
+    sla_number: present
+    sla_uptime_pct: 99.8
+    sla_obligation: firm
+    sla_credit: present
+    sla_termination_right: present
+    sla_plan_scope: all-paid
+    sla_credits_sole_remedy: absent
+  outcome: kept
+  now: present
+- vendor: Sourcegraph
+  was: present
+  texts_read:
+  - role: sla
+    document: SLAs and Premium Support
+    url: https://sourcegraph.com/docs/sla
+    source: null
+    words: 1515
+    sha256: ad3ad2b450782112f5c6adc5740e2d99baf4b3c4de2028286c2575848afa9ba3
+    given: whole
+  readings:
+    a:
+      sla_number:
+        status: present
+        quote: Sourcegraph gives customers a 99.5% uptime commitment on the Business and Enterprise plans.
+      sla_credit:
+        status: absent
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: absent
+      sla_obligation:
+        value: firm
+        quote: Our commitment is to maintain at least 99.5% uptime.
+      sla_uptime_pct: 99.5
+      sla_plan_scope: plan-gated
+      note: The page states the commitment for Sourcegraph Cloud managed instances but gives no credit, termination
+        right or other remedy for a miss and does not point to another document for remedies (only custom agreements
+        for Enterprise Plus/Elite).
+    b:
+      sla_number:
+        status: present
+        quote: Sourcegraph gives customers a 99.5% uptime commitment on the Business and Enterprise plans.
+      sla_credit:
+        status: absent
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: absent
+      sla_obligation:
+        value: firm
+        quote: Our commitment is to maintain at least 99.5% uptime.
+      sla_uptime_pct: 99.5
+      sla_plan_scope: plan-gated
+      note: The 99.5% applies to the Sourcegraph Cloud managed instance on Business and Enterprise plans; no credit
+        or termination remedy appears in the document.
+  settled:
+    sla_number: present
+    sla_uptime_pct: 99.5
+    sla_obligation: firm
+    sla_credit: absent
+    sla_termination_right: absent
+    sla_plan_scope: plan-gated
+    sla_credits_sole_remedy: absent
+  outcome: kept
+  now: present
+- vendor: GitHub
+  was: absent
+  not_read: 'screened: no percentage of 90 or more near availability wording'
+  outcome: screened
+  now: absent
+- vendor: Automattic (WordPress.com)
+  was: absent
+  not_read: 'screened: no percentage of 90 or more near availability wording'
+  outcome: screened
+  now: absent
+- vendor: Supabase
+  was: absent
+  texts_read:
+  - role: dpa
+    document: Data Processing Addendum v1
+    url: https://supabase.com/legal/customer-resources/data-processing-addendum
+    source: null
+    words: 7348
+    sha256: f740fc6a0952dd2497a08d54d982506f193a09fbfcc78792f45290de262fdc07
+    given: 1 excerpts
+  readings:
+    a:
+      sla_number:
+        status: absent
+    b:
+      sla_number:
+        status: absent
+  settled:
+    sla_number: absent
+  outcome: no undertaken number; unchanged
+  now: absent
+- vendor: 37signals
+  was: absent
+  not_read: 'screened: no percentage of 90 or more near availability wording'
+  outcome: screened
+  now: absent
+- vendor: Plausible Analytics
+  was: absent
+  not_read: 'screened: no percentage of 90 or more near availability wording'
+  outcome: screened
+  now: absent
+- vendor: Cloudflare
+  was: absent
+  not_read: 'screened: no percentage of 90 or more near availability wording'
+  outcome: screened
+  now: absent
+- vendor: Google Cloud Platform
+  was: present
+  texts_read:
+  - role: sla
+    document: Compute Engine Service Level Agreement
+    url: https://cloud.google.com/compute/sla
+    source: null
+    words: 5908
+    sha256: ebec1f099790c8fe4be85ae8f51112f7d24a2c7ef66146941a9c112f7fbca12f
+    given: whole
+  readings:
+    a:
+      sla_number:
+        status: present
+        quote: Instances in Multiple Zones >= 99.99%
+      sla_credit:
+        status: present
+        quote: If Google does not meet the SLO, and if Customer meets its obligations under this SLA, Customer will
+          be eligible to receive the Financial Credits
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: present
+        quote: This SLA states Customer's sole and exclusive remedy for any failure by Google to meet the SLO.
+      sla_obligation:
+        value: firm
+        quote: Service will provide a Monthly Uptime Percentage to Customer per Network Service Tiers, as follows
+          (the "Service Level Objective" or "SLO")
+      sla_uptime_pct: 99.99
+      sla_plan_scope: all-paid
+      note: Scored firm on the operative verb 'will provide' although the level is labelled a 'Service Level Objective';
+        99.99% is Premium Tier multi-zone instances outside Stockholm (99.95% Stockholm, 99.9% Standard Tier/single
+        instance), and the number quote runs across a line break because the figure sits alone on its line.
+    b:
+      sla_number:
+        status: present
+        quote: Cloud Regions (excluding Stockholm) Covered Service Monthly Uptime Percentage Instances in Multiple
+          Zones >= 99.99%
+      sla_credit:
+        status: present
+        quote: If Google does not meet the SLO, and if Customer meets its obligations under this SLA, Customer will
+          be eligible to receive the Financial Credits described
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: present
+        quote: This SLA states Customer's sole and exclusive remedy for any failure by Google to meet the SLO. Capitalized
+          terms used in this SLA, but not defined in this SLA,
+      sla_obligation:
+        value: efforts
+        quote: 'Service will provide a Monthly Uptime Percentage to Customer per Network Service Tiers, as follows
+          (the "Service Level Objective" or "SLO"):'
+      sla_uptime_pct: 99.99
+      sla_plan_scope: all-paid
+      note: 'Close call: ''will provide'' is firm wording but the level is named a ''Service Level Objective'',
+        and the rubric treats ''objective'' with mixed wording as efforts; scored on multi-zone instances, Premium
+        Tier, regions other than Stockholm.'
+    c:
+      sla_number:
+        status: present
+        quote: 'Service will provide a Monthly Uptime Percentage to Customer per Network Service Tiers, as follows
+          (the "Service Level Objective" or "SLO"):'
+      sla_credit:
+        status: present
+        quote: If Google does not meet the SLO, and if Customer meets its obligations under this SLA, Customer will
+          be eligible to receive the Financial Credits described
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: present
+        quote: This SLA states Customer's sole and exclusive remedy for any failure by Google to meet the SLO. Capitalized
+          terms used in this SLA, but not defined in this SLA,
+      sla_obligation:
+        value: efforts
+        quote: 'Service will provide a Monthly Uptime Percentage to Customer per Network Service Tiers, as follows
+          (the "Service Level Objective" or "SLO"):'
+      sla_uptime_pct: 99.99
+      sla_plan_scope: all-paid
+      note: Stated as a 'Service Level Objective' (table gives >= 99.99% for Instances in Multiple Zones, Premium
+        Tier); the percentage sits in a table below the quoted line; read as an objective, hence efforts.
+  settled:
+    sla_number: present
+    sla_uptime_pct: 99.99
+    sla_obligation: efforts
+    sla_credit: present
+    sla_termination_right: absent
+    sla_plan_scope: all-paid
+    sla_credits_sole_remedy: present
+  outcome: kept
+  now: present
+- vendor: Bitwarden
+  was: absent
+  not_read: 'screened: no percentage of 90 or more near availability wording'
+  outcome: screened
+  now: absent
+- vendor: Zoom
+  was: absent
+  not_read: 'screened: no percentage of 90 or more near availability wording'
+  outcome: screened
+  now: absent
+- vendor: Miro
+  was: absent
+  not_read: 'screened: no percentage of 90 or more near availability wording'
+  outcome: screened
+  now: absent
+- vendor: Linear
+  was: absent
+  not_read: 'screened: no percentage of 90 or more near availability wording'
+  outcome: screened
+  now: absent
+- vendor: Sinch Email (Mailjet/Mailgun)
+  was: present
+  texts_read:
+  - role: main
+    document: Sinch Email Terms of Service
+    url: https://www.mailjet.com/legal/terms/
+    source: null
+    words: 7140
+    sha256: 65503ee6cd70e67ef280dd17b618370969b484216137d385f194f02a94091266
+    given: whole
+  readings:
+    a:
+      sla_number:
+        status: present
+        quote: page but excluding Mailgun Optimize offerings) will be available 99.99% of the time in any given
+          calendar month, excluding maintenance.
+      sla_credit:
+        status: present
+        quote: credit of 5% of your given monthly fee for the Services for each 30 minutes of unavailability (after
+          the first .01%) in a given monthly period.
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: present
+        quote: The credits stated in any applicable SLA are your sole and exclusive remedy for Sinch Email’s failure
+          to meet those guarantees for which
+      sla_obligation:
+        value: firm
+        quote: Sinch Email guarantees that the services (meaning any or all of the API, SMTP and Outbound Delivery
+          services listed on our status
+      sla_uptime_pct: 99.99
+      sla_plan_scope: all-paid
+    b:
+      sla_number:
+        status: present
+        quote: page but excluding Mailgun Optimize offerings) will be available 99.99% of the time in any given
+          calendar month, excluding maintenance. You are entitled to a
+      sla_credit:
+        status: present
+        quote: credit of 5% of your given monthly fee for the Services for each 30 minutes of unavailability (after
+          the first .01%) in a given monthly period.
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: present
+        quote: 9.3 SLA Credits. The credits stated in any applicable SLA are your sole and exclusive remedy for
+          Sinch Email’s failure to meet those guarantees for which
+      sla_obligation:
+        value: firm
+        quote: 2.2 Service Level Agreement. Sinch Email guarantees that the services (meaning any or all of the
+          API, SMTP and Outbound Delivery services listed on our status
+      sla_uptime_pct: 99.99
+      sla_plan_scope: all-paid
+  settled:
+    sla_number: present
+    sla_uptime_pct: 99.99
+    sla_obligation: firm
+    sla_credit: present
+    sla_termination_right: absent
+    sla_plan_scope: all-paid
+    sla_credits_sole_remedy: present
+  outcome: kept
+  now: present
+- vendor: Brevo
+  was: absent
+  texts_read:
+  - role: main
+    document: Terms of Service (incl. DPA and SLA appendices)
+    url: https://www.brevo.com/legal/termsofuse/
+    source: null
+    words: 24338
+    sha256: 3a6ca14ec54b42a03cf778f0960c89cc18dce57e503e1a8f0ef59e521baf70a8
+    given: 1 excerpts
+  readings:
+    a:
+      sla_number:
+        status: present
+        quote: We will endeavor to maintain an average monthly availability of 99.8% of the Software.
+      sla_credit:
+        status: absent
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: absent
+      sla_obligation:
+        value: efforts
+        quote: We will endeavor to maintain an average monthly availability of 99.8% of the Software.
+      sla_uptime_pct: 99.8
+      sla_plan_scope: all-paid
+      note: File is an excerpt; the SLA appendix shown is complete and states no remedy and points to no other document,
+        and the termination grounds above it are DORA/ICT-risk grounds not tied to the 99.8% level.
+    b:
+      sla_number:
+        status: present
+        quote: We will endeavor to maintain an average monthly availability of 99.8% of the Software.
+      sla_credit:
+        status: absent
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: absent
+      sla_obligation:
+        value: efforts
+        quote: We will endeavor to maintain an average monthly availability of 99.8% of the Software.
+      sla_uptime_pct: 99.8
+      sla_plan_scope: all-paid
+      note: File is an excerpt; the SLA appendix shown gives no credit or SLA-linked termination right, and the
+        DORA termination grounds are not tied to the availability level.
+  settled:
+    sla_number: present
+    sla_uptime_pct: 99.8
+    sla_obligation: efforts
+    sla_credit: absent
+    sla_termination_right: absent
+    sla_plan_scope: all-paid
+    sla_credits_sole_remedy: absent
+  outcome: absent to present
+  now: present
+- vendor: SurveyMonkey
+  was: absent
+  not_read: 'screened: no percentage of 90 or more near availability wording'
+  outcome: screened
+  now: absent
+- vendor: OVHcloud
+  was: present
+  not_read: sla text could not be fetched
+  outcome: kept; text not fetched, details unclear
+  now: present
+- vendor: Better Stack
+  was: absent
+  not_read: 'screened: no percentage of 90 or more near availability wording'
+  outcome: screened
+  now: absent
+- vendor: Tresorit
+  was: absent
+  not_read: 'screened: no percentage of 90 or more near availability wording'
+  outcome: screened
+  now: absent
+- vendor: WP Engine
+  was: present
+  texts_read:
+  - role: sla
+    document: Service Level Agreement
+    url: https://wpengine.com/legal/sla/
+    source: null
+    words: 1044
+    sha256: cbbb3e7437940be958c7098249ce748290a24241b6b51783079e1a51bf47ff82
+    given: whole
+  readings:
+    a:
+      sla_number:
+        status: present
+        quote: WP Engine will make the Services available 99.95% of the time, excluding any Excused Downtime.
+      sla_credit:
+        status: present
+        quote: You are entitled to a credit of 5% of the applicable monthly Fees for each full hour of downtime
+          in excess of the Service Availability targets.
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: present
+        quote: The remedies contained in this SLA are your sole and exclusive remedies for any issues addressed
+          herein.
+      sla_obligation:
+        value: firm
+        quote: WP Engine will make the Services available 99.95% of the time, excluding any Excused Downtime.
+      sla_uptime_pct: 99.95
+      sla_plan_scope: all-paid
+      note: Standard 99.95% scored rather than the 99.99% Enhanced SLA; the sole-remedy sentence speaks of 'the
+        remedies contained in this SLA', which are only credits.
+    b:
+      sla_number:
+        status: present
+        quote: 1. SERVICE AVAILABILITY WP Engine will make the Services available 99.95% of the time, excluding
+          any Excused Downtime.
+      sla_credit:
+        status: present
+        quote: You are entitled to a credit of 5% of the applicable monthly Fees for each full hour of downtime
+          in excess of the Service Availability targets.
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: present
+        quote: The remedies contained in this SLA are your sole and exclusive remedies for any issues addressed
+          herein.
+      sla_obligation:
+        value: firm
+        quote: 1. SERVICE AVAILABILITY WP Engine will make the Services available 99.95% of the time, excluding
+          any Excused Downtime.
+      sla_uptime_pct: 99.95
+      sla_plan_scope: all-paid
+      note: The credit section calls the level a 'target', but the operative undertaking ('will make the Services
+        available 99.95%') and the 'uptime guarantees' framing are firm.
+  settled:
+    sla_number: present
+    sla_uptime_pct: 99.95
+    sla_obligation: firm
+    sla_credit: present
+    sla_termination_right: absent
+    sla_plan_scope: all-paid
+    sla_credits_sole_remedy: present
+  outcome: kept
+  now: present
+- vendor: Hugging Face
+  was: absent
+  not_read: 'screened: no percentage of 90 or more near availability wording'
+  outcome: screened
+  now: absent
+- vendor: Hygraph
+  was: absent
+  not_read: 'screened: no percentage of 90 or more near availability wording'
+  outcome: screened
+  now: absent
+- vendor: HackerOne
+  was: absent
+  not_read: 'screened: no percentage of 90 or more near availability wording'
+  outcome: screened
+  now: absent
+- vendor: Overleaf
+  was: absent
+  not_read: 'screened: no percentage of 90 or more near availability wording'
+  outcome: screened
+  now: absent
+- vendor: IPinfo
+  was: absent
+  not_read: 'screened: no percentage of 90 or more near availability wording'
+  outcome: screened
+  now: absent
+- vendor: Superhuman (formerly Grammarly)
+  was: absent
+  not_read: 'screened: no percentage of 90 or more near availability wording'
+  outcome: screened
+  now: absent
+- vendor: Vimeo
+  was: absent
+  not_read: 'screened: no percentage of 90 or more near availability wording'
+  outcome: screened
+  now: absent
+- vendor: Evernote
+  was: absent
+  not_read: 'screened: no percentage of 90 or more near availability wording'
+  outcome: screened
+  now: absent
+- vendor: WeTransfer
+  was: absent
+  not_read: 'screened: no percentage of 90 or more near availability wording'
+  outcome: screened
+  now: absent
+- vendor: sourcehut
+  was: absent
+  not_read: 'screened: no percentage of 90 or more near availability wording'
+  outcome: screened
+  now: absent
+- vendor: Anthropic
+  was: absent
+  not_read: 'screened: no percentage of 90 or more near availability wording'
+  outcome: screened
+  now: absent
+- vendor: Bardeen
+  was: absent
+  not_read: 'screened: no percentage of 90 or more near availability wording'
+  outcome: screened
+  now: absent
+- vendor: Berget AI
+  was: present
+  texts_read:
+  - role: sla
+    document: Service Level Agreement
+    url: https://berget.ai/sla
+    source: Open Terms Archive snapshot OpenTermsArchive/genai-versions@b604ee5b310f
+    words: 1018
+    sha256: a318cda3a1a1ca66af4c2d473828d80a2fea62db1fbe88a2d06af566112243a4
+    given: whole
+  readings:
+    a:
+      sla_number:
+        status: present
+        quote: Berget will use commercially reasonable efforts to maintain a Monthly Uptime Percentage of at least
+          99.5%.
+      sla_credit:
+        status: present
+        quote: 'falls below 99.5%, the Customer is entitled to a reduction of the Monthly Fees as follows:'
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: present
+        quote: The compensation in Section 7 is the Customer’s sole remedy for any interruption of the Services.
+      sla_obligation:
+        value: efforts
+        quote: Berget will use commercially reasonable efforts to maintain a Monthly Uptime Percentage of at least
+          99.5%.
+      sla_uptime_pct: 99.5
+      sla_plan_scope: plan-gated
+      note: Serverless Inference (arguably the main API) is best effort with no number; scored on Dedicated Inference
+        with HA setup as the lowest configuration of the inference service that carries a commitment.
+    b:
+      sla_number:
+        status: present
+        quote: For a Deployment with an HA setup, Berget will use commercially reasonable efforts to maintain a
+          Monthly Uptime Percentage of at least 99.5%.
+      sla_credit:
+        status: present
+        quote: 'If the Monthly Uptime Percentage of a Deployment with an HA setup falls below 99.5%, the Customer
+          is entitled to a reduction of the Monthly Fees as follows:'
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: present
+        quote: The compensation in Section 7 is the Customer’s sole remedy for any interruption of the Services.
+      sla_obligation:
+        value: efforts
+        quote: For a Deployment with an HA setup, Berget will use commercially reasonable efforts to maintain a
+          Monthly Uptime Percentage of at least 99.5%.
+      sla_uptime_pct: 99.5
+      sla_plan_scope: plan-gated
+      note: Serverless Inference (arguably the main API) is best effort with no percentage; scored on Dedicated
+        Inference HA, the only service with an undertaken percentage, which is gated to HA deployments.
+  settled:
+    sla_number: present
+    sla_uptime_pct: 99.5
+    sla_obligation: efforts
+    sla_credit: present
+    sla_termination_right: absent
+    sla_plan_scope: plan-gated
+    sla_credits_sole_remedy: present
+  outcome: kept
+  now: present
+- vendor: Bolt.new (StackBlitz)
+  was: absent
+  not_read: 'screened: no percentage of 90 or more near availability wording'
+  outcome: screened
+  now: absent
+- vendor: Cognition (Windsurf)
+  was: absent
+  not_read: 'screened: no percentage of 90 or more near availability wording'
+  outcome: screened
+  now: absent
+- vendor: Copy.ai
+  was: absent
+  not_read: 'screened: no percentage of 90 or more near availability wording'
+  outcome: screened
+  now: absent
+- vendor: Cursor (Anysphere)
+  was: absent
+  not_read: 'screened: no percentage of 90 or more near availability wording'
+  outcome: screened
+  now: absent
+- vendor: DeepSeek
+  was: absent
+  not_read: 'screened: no percentage of 90 or more near availability wording'
+  outcome: screened
+  now: absent
+- vendor: fal
+  was: absent
+  texts_read:
+  - role: main
+    document: Terms of Service
+    url: https://fal.ai/terms
+    source: null
+    words: 8872
+    sha256: 9133462aa218f214c022fbfdbcd83cf4087245575142b105276f6ffd2ffa97cc
+    given: 1 excerpts
+  readings:
+    a:
+      sla_number:
+        status: absent
+    b:
+      sla_number:
+        status: absent
+  settled:
+    sla_number: absent
+  outcome: no undertaken number; unchanged
+  now: absent
+- vendor: Fireworks AI
+  was: absent
+  not_read: 'screened: no percentage of 90 or more near availability wording'
+  outcome: screened
+  now: absent
+- vendor: Intric
+  was: present
+  texts_read:
+  - role: sla
+    document: Service Level Agreement
+    url: https://intric.ai/en/service-level-agreement
+    source: null
+    words: 854
+    sha256: 651deedaaa5255dd720b138a18fa0cfbf5f2143619e39a6f51ad41bc4e1a926d
+    given: whole
+  readings:
+    a:
+      sla_number:
+        status: present
+        quote: monthly uptime percentage for an End-User of 99.5%.
+      sla_credit:
+        status: present
+        quote: If the monthly uptime percentage falls below the limit established in this document, compensation
+          can be claimed.
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: absent
+      sla_obligation:
+        value: firm
+        quote: The service is guaranteed for each month a minimum
+      sla_uptime_pct: 99.5
+      sla_plan_scope: all-paid
+    b:
+      sla_number:
+        status: present
+        quote: monthly uptime percentage for an End-User of 99.5%.
+      sla_credit:
+        status: present
+        quote: Monthly uptime percentage Percentage of license fee that will be credited
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: absent
+      sla_obligation:
+        value: firm
+        quote: During the period when an agreement is bound between Intric and a customer, the following SLA applies.
+          The service is guaranteed for each month a minimum
+      sla_uptime_pct: 99.5
+      sla_plan_scope: all-paid
+  settled:
+    sla_number: present
+    sla_uptime_pct: 99.5
+    sla_obligation: firm
+    sla_credit: present
+    sla_termination_right: absent
+    sla_plan_scope: all-paid
+    sla_credits_sole_remedy: absent
+  differs_from_record:
+  - 'sla_credits_sole_remedy: record present, reading absent'
+  outcome: kept
+  now: present
+- vendor: Jasper
+  was: absent
+  not_read: 'screened: no percentage of 90 or more near availability wording'
+  outcome: screened
+  now: absent
+- vendor: Lovable
+  was: absent
+  not_read: 'screened: no percentage of 90 or more near availability wording'
+  outcome: screened
+  now: absent
+- vendor: Meta (Llama API)
+  was: absent
+  not_read: 'screened: no percentage of 90 or more near availability wording'
+  outcome: screened
+  now: absent
+- vendor: Mistral AI
+  was: absent
+  not_read: 'screened: no percentage of 90 or more near availability wording'
+  outcome: screened
+  now: absent
+- vendor: OpenAI
+  was: absent
+  not_read: 'screened: no percentage of 90 or more near availability wording'
+  outcome: screened
+  now: absent
+- vendor: OpenRouter
+  was: absent
+  not_read: 'screened: no percentage of 90 or more near availability wording'
+  outcome: screened
+  now: absent
+- vendor: Perplexity
+  was: absent
+  not_read: 'screened: no percentage of 90 or more near availability wording'
+  outcome: screened
+  now: absent
+- vendor: Replicate
+  was: absent
+  texts_read:
+  - role: main
+    document: Terms of service
+    url: https://replicate.com/terms
+    source: Open Terms Archive snapshot OpenTermsArchive/genai-versions@1394d1ef44ce
+    words: 12109
+    sha256: 4bd365d7b916213e2ee10dba9e05a35dee927fe3c7357fec5a9d1e7172113451
+    given: 1 excerpts
+  readings:
+    a:
+      sla_number:
+        status: absent
+    b:
+      sla_number:
+        status: absent
+  settled:
+    sla_number: absent
+  outcome: no undertaken number; unchanged
+  now: absent
+- vendor: Sana
+  was: present
+  texts_read:
+  - role: sla
+    document: Service Level Agreement
+    url: https://sanalabs.com/download/legal/Sana-Labs-Service-Level.pdf
+    source: null
+    words: 1772
+    sha256: 98b0f643cf6d0ea7f200de66b7e63330b0d8fada86e81ae6f627cf755268c26c
+    given: whole
+  readings:
+    a:
+      sla_number:
+        status: present
+        quote: Monthly‬ ‭Uptime‬ ‭Percentage‬ ‭of‬ ‭at‬ ‭least‬ ‭99.95%‬ ‭during‬ ‭any‬ ‭monthly
+      sla_credit:
+        status: present
+        quote: you‬ ‭will‬ ‭be‬ ‭eligible‬ ‭to‬ ‭receive‬ ‭a‬ ‭Service‬ ‭Credit.
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: present
+        quote: your‬‭sole‬‭and‬‭exclusive‬‭remedy‬‭for‬‭any‬‭unavailability,
+      sla_obligation:
+        value: efforts
+        quote: will‬ ‭use‬ ‭commercially‬ ‭reasonable‬ ‭efforts‬ ‭to‬ ‭make‬ ‭the‬ ‭Sana‬ ‭Platform‬ ‭available
+      sla_uptime_pct: 99.95
+      sla_plan_scope: all-paid
+      note: Quotes keep the file's invisible directional marks (U+202D/U+202C) between words exactly as they appear;
+        each is taken from a single line.
+    b:
+      sla_number:
+        status: present
+        quote: Monthly‬ ‭Uptime‬ ‭Percentage‬ ‭of‬ ‭at‬ ‭least‬ ‭99.95%‬ ‭during‬ ‭any‬ ‭monthly‬ ‭cycle
+      sla_credit:
+        status: present
+        quote: Commitment,‬ ‭you‬ ‭will‬ ‭be‬ ‭eligible‬ ‭to‬ ‭receive‬ ‭a‬ ‭Service‬ ‭Credit.
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: present
+        quote: your‬‭sole‬‭and‬‭exclusive‬‭remedy‬‭for‬‭any‬‭unavailability,
+      sla_obligation:
+        value: efforts
+        quote: will‬ ‭use‬ ‭commercially‬ ‭reasonable‬ ‭efforts‬ ‭to‬ ‭make‬ ‭the‬ ‭Sana‬ ‭Platform‬ ‭available‬
+          ‭with‬ ‭a
+      sla_uptime_pct: 99.95
+      sla_plan_scope: all-paid
+  settled:
+    sla_number: present
+    sla_uptime_pct: 99.95
+    sla_obligation: efforts
+    sla_credit: present
+    sla_termination_right: absent
+    sla_plan_scope: all-paid
+    sla_credits_sole_remedy: present
+  outcome: kept
+  now: present
+- vendor: Scribe
+  was: absent
+  not_read: 'screened: no percentage of 90 or more near availability wording'
+  outcome: screened
+  now: absent
+- vendor: Stability AI
+  was: absent
+  not_read: 'screened: no percentage of 90 or more near availability wording'
+  outcome: screened
+  now: absent
+- vendor: Together AI
+  was: absent
+  not_read: 'screened: no percentage of 90 or more near availability wording'
+  outcome: screened
+  now: absent
+- vendor: xAI
+  was: absent
+  not_read: 'screened: no percentage of 90 or more near availability wording'
+  outcome: screened
+  now: absent
+- vendor: Amazon Web Services
+  was: present
+  texts_read:
+  - role: sla
+    document: Amazon Compute Service Level Agreement
+    url: https://aws.amazon.com/compute/sla/
+    source: null
+    words: 2021
+    sha256: 27845bdbc67f98facb228defa8fe9a4d68141f8d5d382e4d983f7644a4ae6fbb
+    given: whole
+  readings:
+    a:
+      sla_number:
+        status: present
+        quote: 99.99%, in each case during any monthly billing cycle (the “Region-Level SLA”).
+      sla_credit:
+        status: present
+        quote: In the event Amazon EC2 does not meet the Region-Level SLA, you will be eligible
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: present
+        quote: this SLA sets forth your sole and exclusive remedies, and AWS’ sole and exclusive obligations, for
+          any unavailability, non-performance, or other
+      sla_obligation:
+        value: efforts
+        quote: AWS will use commercially reasonable efforts to make Amazon EC2 available for each AWS region with
+          a Monthly Uptime Percentage of at least
+      sla_uptime_pct: 99.99
+      sla_plan_scope: all-paid
+      note: Scored on the multi-AZ Region-Level SLA (99.99%) rather than the 99.5% single-instance level; the sole-remedy
+        wording refers to the SLA, whose only remedy is Service Credits, and is qualified by 'Unless otherwise provided
+        in the Agreement'.
+    b:
+      sla_number:
+        status: present
+        quote: 99.99%, in each case during any monthly billing cycle (the “Region-Level SLA”).
+      sla_credit:
+        status: present
+        quote: In the event Amazon EC2 does not meet the Region-Level SLA, you will be eligible
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: present
+        quote: the Agreement, this SLA sets forth your sole and exclusive remedies, and AWS’ sole and exclusive
+          obligations, for any unavailability, non-performance, or other
+      sla_obligation:
+        value: efforts
+        quote: given region), AWS will use commercially reasonable efforts to make Amazon EC2 available for each
+          AWS region with a Monthly Uptime Percentage of at least
+      sla_uptime_pct: 99.99
+      sla_plan_scope: all-paid
+      note: Scored on the multi-AZ Region-Level SLA (99.99%); every EC2 account is covered (single instances get
+        99.5%), so scope is all-paid.
+  settled:
+    sla_number: present
+    sla_uptime_pct: 99.99
+    sla_obligation: efforts
+    sla_credit: present
+    sla_termination_right: absent
+    sla_plan_scope: all-paid
+    sla_credits_sole_remedy: present
+  outcome: kept
+  now: present
+- vendor: Databricks
+  was: absent
+  not_read: 'screened: no percentage of 90 or more near availability wording'
+  outcome: screened
+  now: absent
+- vendor: DocuSign
+  was: absent
+  not_read: 'screened: no percentage of 90 or more near availability wording'
+  outcome: screened
+  now: absent
+- vendor: MongoDB
+  was: present
+  texts_read:
+  - role: sla
+    document: MongoDB Atlas Service Level Agreement
+    url: https://www.mongodb.com/legal/sla/cloud/atlas-database
+    source: null
+    words: 1097
+    sha256: 28651c0a124f873ea375a3edb53ff613424cabb6217c0be02744c51175381f4d
+    given: whole
+  readings:
+    a:
+      sla_number:
+        status: present
+        quote: If we do not achieve and maintain the Monthly Uptime Percentages set forth in the table below, then
+          you may be eligible for a Service Credit.
+      sla_credit:
+        status: present
+        quote: apply to your claim, we will grant you a Service Credit.
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: present
+        quote: Service Credits are your sole and exclusive remedy under this SLA.
+      sla_obligation:
+        value: efforts
+        quote: MongoDB will use commercially reasonable efforts to maximize the availability of MongoDB Atlas, and
+          provides performance standards as detailed below.
+      sla_uptime_pct: 99.995
+      sla_plan_scope: plan-gated
+      note: 99.995% is stated only as the top credit-table threshold ('< 99.995% but equal to or greater than 99.0%
+        10%'); the only undertaking wording is commercially reasonable efforts to maximize availability, so efforts.
+    b:
+      sla_number:
+        status: present
+        quote: < 99.995% but equal to or greater than 99.0% 10%
+      sla_credit:
+        status: present
+        quote: If we do not achieve and maintain the Monthly Uptime Percentages set forth in the table below, then
+          you may be eligible for a Service Credit.
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: present
+        quote: Service Credits are your sole and exclusive remedy under this SLA.
+      sla_obligation:
+        value: efforts
+        quote: MongoDB will use commercially reasonable efforts to maximize the availability of MongoDB Atlas, and
+          provides performance standards as detailed below.
+      sla_uptime_pct: 99.995
+      sla_plan_scope: plan-gated
+      note: The level is stated only as the top of the credit table (99.995%), read with 'achieve and maintain the
+        Monthly Uptime Percentages'; the efforts sentence governs the obligation, and the SLA covers only M10+ clusters.
+  settled:
+    sla_number: present
+    sla_uptime_pct: 99.995
+    sla_obligation: efforts
+    sla_credit: present
+    sla_termination_right: absent
+    sla_plan_scope: plan-gated
+    sla_credits_sole_remedy: present
+  outcome: kept
+  now: present
+- vendor: Okta
+  was: absent
+  not_read: 'screened: no percentage of 90 or more near availability wording'
+  outcome: screened
+  now: absent
+- vendor: Salesforce
+  was: absent
+  not_read: 'screened: no percentage of 90 or more near availability wording'
+  outcome: screened
+  now: absent
+- vendor: Stripe
+  was: absent
+  not_read: 'screened: no percentage of 90 or more near availability wording'
+  outcome: screened
+  now: absent
+- vendor: Twilio
+  was: present
+  texts_read:
+  - role: sla
+    document: Twilio APIs Service Level Agreement
+    url: https://www.twilio.com/en-us/legal/service-level-agreement/twilio-apis
+    source: null
+    words: 3011
+    sha256: 221bff5d48319962c145ba4ea1fc273857df9decca802393bb8ddd588b3967d3
+    given: whole
+  readings:
+    a:
+      sla_number:
+        status: present
+        quote: “Monthly API Availability Percentage Threshold” means the applicable percentage set forth in the
+          following table under the heading labeled “Monthly API
+      sla_credit:
+        status: present
+        quote: “API Service Credit” means the credit that Customer is eligible to request pursuant to Section 3
+          (API Service Credits) of this Twilio API SLA if (a) the Actual
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: present
+        quote: The API Service Credits are Twilio’s sole and entire liability to Customer, and Customer’s sole and
+          exclusive remedy, for
+      sla_obligation:
+        value: firm
+        quote: Twilio’s failure to meet any Monthly API Availability Percentage Threshold or achieve any Successful
+          Connection Rate.
+      sla_uptime_pct: 99.95
+      sla_plan_scope: all-paid
+      note: The 99.95% figure sits alone on a table line under 'Services APIs (as defined below)' so the number
+        quote is the threshold definition; there is no express promise sentence, only a threshold Twilio can 'fail
+        to meet' with no efforts wording, so scored firm (99.99% applies only to named editions/packages).
+    b:
+      sla_number:
+        status: present
+        quote: Services APIs (as defined below) 99.95%
+      sla_credit:
+        status: present
+        quote: Service Credit will be applied to future amounts payable by Customer to Twilio for the Services APIs.
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: present
+        quote: The API Service Credits are Twilio’s sole and entire liability to Customer, and Customer’s sole and
+          exclusive remedy, for
+      sla_obligation:
+        value: firm
+        quote: Twilio’s failure to meet any Monthly API Availability Percentage Threshold or achieve any Successful
+          Connection Rate.
+      sla_uptime_pct: 99.95
+      sla_plan_scope: all-paid
+      note: The 99.95% is stated as a 'Threshold' with no efforts/target wording and a missed level is called 'Twilio's
+        failure to meet' it, so scored firm; the 99.99% Enterprise Edition level is plan-gated but the standard
+        Services APIs level covers all customers.
+  settled:
+    sla_number: present
+    sla_uptime_pct: 99.95
+    sla_obligation: firm
+    sla_credit: present
+    sla_termination_right: absent
+    sla_plan_scope: all-paid
+    sla_credits_sole_remedy: present
+  outcome: kept
+  now: present
+- vendor: Workday
+  was: present
+  texts_read:
+  - role: sla
+    document: Universal Service Level Availability and Support Policy
+    url: https://www.workday.com/content/dam/web/en-us/documents/legal/usla.pdf
+    source: null
+    words: 1184
+    sha256: 49de3f25b463e3b3039f20a99fc9b9bd3f38b862db7a7b69c4c353ddd813f390
+    given: whole
+  readings:
+    a:
+      sla_number:
+        status: present
+        quote: All Workday Service product lines except as listed below 99.9%
+      sla_credit:
+        status: unclear
+      sla_termination_right:
+        status: unclear
+      sla_credits_sole_remedy:
+        status: unclear
+      sla_obligation:
+        value: firm
+        quote: If Workday fails to meet the monthly commitment for Service Availability or Service Response (as
+          applicable) during any
+      sla_uptime_pct: 99.9
+      sla_plan_scope: all-paid
+      note: Section 5 is headed 'Workday Service Credits' but only says Customer must request 'the applicable remedy'
+        within 60 days; the remedy itself is not set out in this file (it sits in the subscription agreement), so
+        credit, termination and sole-remedy are unclear; 'firm' rests on the words 'monthly commitment'.
+    b:
+      sla_number:
+        status: present
+        quote: All Workday Service product lines except as listed below 99.9%
+      sla_credit:
+        status: unclear
+      sla_termination_right:
+        status: unclear
+      sla_credits_sole_remedy:
+        status: unclear
+      sla_obligation:
+        value: firm
+        quote: If Workday fails to meet the monthly commitment for Service Availability or Service Response (as
+          applicable) during any
+      sla_uptime_pct: 99.9
+      sla_plan_scope: all-paid
+      note: Section 5 is headed 'Workday Service Credits' but only says the Customer must request 'the applicable
+        remedy', which is not set out in this file and is left to the primary subscription agreement, so remedies
+        are scored unclear.
+  settled:
+    sla_number: present
+    sla_uptime_pct: 99.9
+    sla_obligation: firm
+    sla_credit: unclear
+    sla_termination_right: unclear
+    sla_plan_scope: all-paid
+    sla_credits_sole_remedy: unclear
+  outcome: kept
+  now: present
+- vendor: Microsoft
+  was: present
+  texts_read:
+  - role: sla
+    document: Service Level Agreement for Microsoft Online Services (WW, December 2026)
+    url: https://www.microsoft.com/licensing/docs/documents/download/OnlineSvcsConsolidatedSLA(WW)(English)(December_2026)(CR).docx
+    source: vendor page as it stood on 2026-12-19 (http, docx)
+    words: 59222
+    sha256: 9c54f91ed5288f11cd9d952197ddb42cea2be8ac3486f8cf91a5610a02d41009
+    given: 1 excerpts
+  readings:
+    a:
+      sla_number:
+        status: present
+        quote: 'The following Service Levels and Service Credits are applicable to Customer’s use of Virtual Machines
+          deployed across two or more Availability Zones in the same region: Uptime Percentage | Service Credit
+          | < 99.99%'
+      sla_credit:
+        status: present
+        quote: If we do not achieve and maintain the Service Levels for each Service as described in this SLA, then
+          you may be eligible for a credit towards a portion of your
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: present
+        quote: Service Credits are your sole and exclusive remedy for any performance or availability issues for
+          any Service under the Agreement and this SLA.
+      sla_obligation:
+        value: firm
+        quote: “Service Level” means the performance metric(s) set forth in this SLA that Microsoft agrees to meet
+          in the delivery of the Services.
+      sla_uptime_pct: 99.99
+      sla_plan_scope: all-paid
+      note: Scored Azure Virtual Machines (general-purpose compute) on the multi-zone level, 99.99% for instances
+        deployed across two or more Availability Zones (Availability Set is 99.95%, single-instance 99.9% or lower
+        by disk type); the level turns on deployment configuration rather than a named plan and every paid VM carries
+        some level, so all-paid, and the percentage is in a table so the sla_number quote
+    b:
+      sla_number:
+        status: present
+        quote: 'Virtual Machines deployed across two or more Availability Zones in the same region: Uptime Percentage
+          | Service Credit | < 99.99%'
+      sla_credit:
+        status: present
+        quote: If we do not achieve and maintain the Service Levels for each Service as described in this SLA, then
+          you may be eligible for a credit towards a portion of your
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: present
+        quote: Service Credits are your sole and exclusive remedy for any performance or availability issues for
+          any Service under the Agreement and this SLA.
+      sla_obligation:
+        value: firm
+        quote: “Service Level” means the performance metric(s) set forth in this SLA that Microsoft agrees to meet
+          in the delivery of the Services.
+      sla_uptime_pct: 99.99
+      sla_plan_scope: all-paid
+      note: Scored Azure Virtual Machines (core compute) in the multi-zone configuration (99.99%); the level appears
+        as the credit-table threshold, read with the defined 'Service Level' Microsoft 'agrees to meet', which is
+        a close call; all paid VM deployments are covered (only previews/free tiers excluded), so all-paid.
+  settled:
+    sla_number: present
+    sla_uptime_pct: 99.99
+    sla_obligation: firm
+    sla_credit: present
+    sla_termination_right: absent
+    sla_plan_scope: all-paid
+    sla_credits_sole_remedy: present
+  outcome: kept
+  now: present
+- vendor: Adobe
+  was: present
+  texts_read:
+  - role: sla
+    document: Unified Service Level Agreement - Adobe On-demand and Managed Services (effective 3 August 2026)
+    url: https://www.adobe.com/cc-shared/assets/pdf/legal/terms/enterprise/pdfs/sla-adobeon-demand-managedservices-20206aug3.pdf
+    source: null
+    words: 1390
+    sha256: 2e5734c43315a72b2545bd69dfcddee4929219045ee72f1cc3235de214078be6
+    given: whole
+  readings:
+    a:
+      sla_number:
+        status: present
+        quote: “Minimum Uptime Percentage” means 99.9%.
+      sla_credit:
+        status: present
+        quote: Adobe shall provide Customer with a service credit for that Covered Service
+      sla_termination_right:
+        status: present
+        quote: If Adobe fails to maintain an Uptime Percentage of ≥ 90% for any individual
+      sla_credits_sole_remedy:
+        status: present
+        quote: provided pursuant to this Service Level Agreement will constitute Adobe’s sole liability and Customer’s
+          sole
+      sla_obligation:
+        value: firm
+        quote: and exclusive remedy for any failure to achieve the Minimum Uptime Percentage.
+      sla_uptime_pct: 99.9
+      sla_plan_scope: all-paid
+      note: 'Close calls: the 99.9% is a defined minimum with no ''will''/''efforts'' verb, scored firm as a minimum
+        whose miss is a ''failure''; credits are sole remedy ''except as provided in section 4'' (chronic-failure
+        termination); scope is a list of covered products with many products excluded, not plan tiers.'
+    b:
+      sla_number:
+        status: present
+        quote: 1.9 “Minimum Uptime Percentage” means 99.9%.
+      sla_credit:
+        status: present
+        quote: Downtime, Adobe shall provide Customer with a service credit for that Covered Service in accordance
+          with the
+      sla_termination_right:
+        status: present
+        quote: Covered Service for any 3 months in a 6-month period (“Minimum Level of Service”), Customer may terminate
+      sla_credits_sole_remedy:
+        status: present
+        quote: provided pursuant to this Service Level Agreement will constitute Adobe’s sole liability and Customer’s
+          sole
+      sla_obligation:
+        value: firm
+        quote: Minimum Uptime Percentage for the Covered Service will result in the Service Credit % applicable
+          to each
+      sla_uptime_pct: 99.9
+      sla_plan_scope: plan-gated
+      note: The 99.9% is a defined Minimum Uptime Percentage whose 'failure to achieve' triggers credits, with no
+        effort or aim wording (scored firm); it covers only named Covered Services/editions (Creative Cloud, AEM
+        and others excluded); credits are sole remedy except for the chronic-failure termination right.
+    c:
+      sla_number:
+        status: present
+        quote: 1.9 “Minimum Uptime Percentage” means 99.9%.
+      sla_credit:
+        status: present
+        quote: Adobe shall provide Customer with a service credit for that Covered Service in accordance with the
+      sla_termination_right:
+        status: present
+        quote: 4. Termination for Chronic Failure. If Adobe fails to maintain an Uptime Percentage of ≥ 90% for
+          any individual
+      sla_credits_sole_remedy:
+        status: present
+        quote: provided pursuant to this Service Level Agreement will constitute Adobe’s sole liability and Customer’s
+          sole
+      sla_obligation:
+        value: firm
+        quote: 1.9 “Minimum Uptime Percentage” means 99.9%.
+      sla_uptime_pct: 99.9
+      sla_plan_scope: plan-gated
+      note: No explicit 'will be available' wording; a defined Minimum Uptime Percentage with credits for falling
+        below it read as firm; scope limited to listed Covered Services.
+  settled:
+    sla_number: present
+    sla_uptime_pct: 99.9
+    sla_obligation: firm
+    sla_credit: present
+    sla_termination_right: present
+    sla_plan_scope: plan-gated
+    sla_credits_sole_remedy: present
+  outcome: kept
+  now: present
+- vendor: AI21 Labs
+  was: absent
+  not_read: 'screened: no percentage of 90 or more near availability wording'
+  outcome: screened
+  now: absent
+- vendor: Airtable
+  was: present
+  texts_read:
+  - role: sla
+    document: Airtable Service Level Agreement
+    url: https://www.airtable.com/company/sla
+    source: null
+    words: 1303
+    sha256: 1c640930e1cb9dbdebca6c6db572cd8e42d9852d6bfa5f4e8686698a29d37d81
+    given: whole
+  readings:
+    a:
+      sla_number:
+        status: present
+        quote: Airtable will provide Uptime equal to at least 99.9% of the total time in each calendar month
+      sla_credit:
+        status: present
+        quote: If the Uptime Commitment is not met during any particular calendar month during the Service Term,
+          then Enterprise plan Customers will be eligible for a service
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: present
+        quote: sole and exclusive remedy, and Airtable’s sole and exclusive liability, for any failure by Airtable
+          to meet the Uptime Commitment.
+      sla_obligation:
+        value: firm
+        quote: Airtable will provide Uptime equal to at least 99.9% of the total time in each calendar month
+      sla_uptime_pct: 99.9
+      sla_plan_scope: plan-gated
+    b:
+      sla_number:
+        status: present
+        quote: Airtable will provide Uptime equal to at least 99.9% of the total time in each calendar month, as
+          measured by Airtable (the “Uptime Commitment”).
+      sla_credit:
+        status: present
+        quote: then Enterprise plan Customers will be eligible for a service
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: present
+        quote: Customer’s sole and exclusive remedy, and Airtable’s sole and exclusive liability, for any failure
+          by Airtable to meet the Uptime Commitment.
+      sla_obligation:
+        value: firm
+        quote: Airtable will provide Uptime equal to at least 99.9% of the total time in each calendar month, as
+          measured by Airtable (the “Uptime Commitment”).
+      sla_uptime_pct: 99.9
+      sla_plan_scope: plan-gated
+  settled:
+    sla_number: present
+    sla_uptime_pct: 99.9
+    sla_obligation: firm
+    sla_credit: present
+    sla_termination_right: absent
+    sla_plan_scope: plan-gated
+    sla_credits_sole_remedy: present
+  outcome: kept
+  now: present
+- vendor: Amplitude
+  was: absent
+  not_read: 'screened: no percentage of 90 or more near availability wording'
+  outcome: screened
+  now: absent
+- vendor: Asana
+  was: present
+  texts_read:
+  - role: sla
+    document: Asana Service Level Addendum
+    url: https://asana.com/service-levels
+    source: null
+    words: 967
+    sha256: 2a54c9218fdbf23a637bf0ee0264b2b85e250e8367af3d1da11dd982fecb80db
+    given: whole
+  readings:
+    a:
+      sla_number:
+        status: present
+        quote: Asana will maintain a target Service Availability Level of 99.9% during each Asana Fiscal Quarter.
+      sla_credit:
+        status: absent
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: absent
+      sla_obligation:
+        value: efforts
+        quote: Asana will maintain a target Service Availability Level of 99.9% during each Asana Fiscal Quarter.
+      sla_uptime_pct: 99.9
+      sla_plan_scope: plan-gated
+      note: '''Will maintain'' and ''target'' govern the same number, so efforts under the both-wordings rule.'
+    b:
+      sla_number:
+        status: present
+        quote: Asana will maintain a target Service Availability Level of 99.9% during each Asana Fiscal Quarter.
+      sla_credit:
+        status: absent
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: absent
+      sla_obligation:
+        value: efforts
+        quote: Asana will maintain a target Service Availability Level of 99.9% during each Asana Fiscal Quarter.
+      sla_uptime_pct: 99.9
+      sla_plan_scope: plan-gated
+      note: '"will maintain a target" mixes firm and aim wording for the same number, so efforts per the rubric.'
+  settled:
+    sla_number: present
+    sla_uptime_pct: 99.9
+    sla_obligation: efforts
+    sla_credit: absent
+    sla_termination_right: absent
+    sla_plan_scope: plan-gated
+    sla_credits_sole_remedy: absent
+  outcome: kept
+  now: present
+- vendor: AssemblyAI
+  was: present
+  texts_read:
+  - role: sla
+    document: Service Level Agreement
+    url: https://www.assemblyai.com/legal/service-level-agreement
+    source: null
+    words: 1124
+    sha256: fefa881bf5a265e9701556815e08d305b62e8b4948b53cb8ba2483a3d01e1ddf
+    given: whole
+  readings:
+    a:
+      sla_number:
+        status: present
+        quote: available to Customer for 99.9% of all Scheduled Availability Time in a given calendar month, calculated
+          on a monthly basis (the “Service Level Guarantee”).
+      sla_credit:
+        status: present
+        quote: Customer may be eligible to receive a credit of one percent (1%) of
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: present
+        quote: The Service Credit shall be AssemblyAI’s sole obligation, and Customer’s exclusive remedy, with respect
+          to any failure by AssemblyAI to
+      sla_obligation:
+        value: efforts
+        quote: AssemblyAI will use commercially reasonable efforts to make the Platform
+      sla_uptime_pct: 99.9
+      sla_plan_scope: all-paid
+      note: No plan or tier is named; credits are measured against an Order Form invoice, which may in practice
+        limit them to order-form customers.
+    b:
+      sla_number:
+        status: present
+        quote: available to Customer for 99.9% of all Scheduled Availability Time in a given calendar month, calculated
+          on a monthly basis (the “Service Level Guarantee”).
+      sla_credit:
+        status: present
+        quote: with all of its obligations under this SLA, the Agreement and the applicable Order Form, Customer
+          may be eligible to receive a credit of one percent (1%) of
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: present
+        quote: refundable to Customer. The Service Credit shall be AssemblyAI’s sole obligation, and Customer’s
+          exclusive remedy, with respect to any failure by AssemblyAI to
+      sla_obligation:
+        value: efforts
+        quote: Subject to Customer’s compliance with the terms and conditions of the Agreement, AssemblyAI will
+          use commercially reasonable efforts to make the Platform
+      sla_uptime_pct: 99.9
+      sla_plan_scope: all-paid
+      note: Labelled a "Service Level Guarantee" but the operative words are commercially reasonable efforts, so
+        efforts.
+  settled:
+    sla_number: present
+    sla_uptime_pct: 99.9
+    sla_obligation: efforts
+    sla_credit: present
+    sla_termination_right: absent
+    sla_plan_scope: all-paid
+    sla_credits_sole_remedy: present
+  outcome: kept
+  now: present
+- vendor: Baseten
+  was: present
+  texts_read:
+  - role: sla
+    document: Service Level Agreement
+    url: https://www.baseten.co/service-level-agreement/
+    source: null
+    words: 1231
+    sha256: 2f489908da0b263b9b74f7231d5aa858118616963fdf4e23c89dcf2fd82c8564
+    given: whole
+  readings:
+    a:
+      sla_number:
+        status: present
+        quote: Baseten will undertake commercially reasonable measures to ensure that System Availability of the
+          SLA Service equals or exceeds ninety-nine point nine percent
+      sla_credit:
+        status: present
+        quote: In the event the SLA Service fails to meet the Service Standard in a given month, Customer will be
+          entitled to a service credit as set
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: absent
+      sla_obligation:
+        value: efforts
+        quote: Baseten will undertake commercially reasonable measures to ensure that System Availability of the
+          SLA Service equals or exceeds ninety-nine point nine percent
+      sla_uptime_pct: 99.9
+      sla_plan_scope: all-paid
+      note: Scope is limited by deployment model (Baseten-managed infrastructure, not self-hosted) rather than by
+        plan or tier, so scored all-paid; the SLA text itself has no sole-remedy sentence.
+    b:
+      sla_number:
+        status: present
+        quote: Baseten will undertake commercially reasonable measures to ensure that System Availability of the
+          SLA Service equals or exceeds ninety-nine point nine percent
+      sla_credit:
+        status: present
+        quote: In the event the SLA Service fails to meet the Service Standard in a given month, Customer will be
+          entitled to a service credit as set
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: absent
+      sla_obligation:
+        value: efforts
+        quote: Baseten will undertake commercially reasonable measures to ensure that System Availability of the
+          SLA Service equals or exceeds ninety-nine point nine percent
+      sla_uptime_pct: 99.9
+      sla_plan_scope: all-paid
+      note: Scope is limited by deployment (Baseten-managed infrastructure) rather than by named plan, so treated
+        as all-paid.
+  settled:
+    sla_number: present
+    sla_uptime_pct: 99.9
+    sla_obligation: efforts
+    sla_credit: present
+    sla_termination_right: absent
+    sla_plan_scope: all-paid
+    sla_credits_sole_remedy: absent
+  outcome: kept
+  now: present
+- vendor: Braze
+  was: absent
+  not_read: 'screened: no percentage of 90 or more near availability wording'
+  outcome: screened
+  now: absent
+- vendor: Cerebras
+  was: absent
+  not_read: 'screened: no percentage of 90 or more near availability wording'
+  outcome: screened
+  now: absent
+- vendor: Cisco
+  was: unclear
+  not_read: 'screened: no percentage of 90 or more near availability wording'
+  outcome: screened
+  now: unclear
+- vendor: Cohere
+  was: present
+  texts_read:
+  - role: sla
+    document: Cohere Service Level Objective
+    url: https://cohere.com/slo
+    source: vendor page as rendered in a browser on 2026-12-19
+    words: 905
+    sha256: f5618b0429ee83eb5a343ccfd30ecf35036a6541e467d6052450d87e282113f7
+    given: whole
+  readings:
+    a:
+      sla_number:
+        status: present
+        quote: api.cohere.ai >= 99.5% If Cohere fails to meet the SLO in any calendar month during the Term
+      sla_credit:
+        status: present
+        quote: Percentage of the monthly invoice for the respective Covered Service which does not meet the SLO
+          that will be credited to the next monthly invoice
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: present
+        quote: The Service Level Credits are Customer’s sole and exclusive remedy and Cohere’s sole and entire obligation
+          and liability in respect of any failure of Cohere to
+      sla_obligation:
+        value: efforts
+        quote: Cohere will use commercially reasonable efforts to make the Cohere API SaaS Services available on
+          a 24 x 7 x 365 basis with an objective of
+      sla_uptime_pct: 99.5
+      sla_plan_scope: all-paid
+      note: Scored the Cohere API SaaS Service (api.cohere.ai, >= 99.5% monthly uptime); the percentage sits in
+        a table on separate lines from the efforts wording, so the sla_number quote runs across line breaks; no
+        plan or tier limit is stated, so all-paid.
+    b:
+      sla_number:
+        status: present
+        quote: 'the following “Monthly Uptime Percentages” for the corresponding “Covered Service” as set out in
+          the following table (the "Service Level Objective" or "SLO"): Covered Service Monthly Uptime Percentage
+          os.cohere.ai >= 99.5%'
+      sla_credit:
+        status: present
+        quote: If Cohere fails to meet the SLO in any calendar month during the Term, and if Customer meets its
+          obligations under the Agreement, Customer will be entitled to
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: present
+        quote: The Service Level Credits are Customer’s sole and exclusive remedy and Cohere’s sole and entire obligation
+          and liability in respect of any failure of Cohere to
+      sla_obligation:
+        value: efforts
+        quote: Cohere will use commercially reasonable efforts to make the Cohere API SaaS Services available on
+          a 24 x 7 x 365 basis with an objective of
+      sla_uptime_pct: 99.5
+      sla_plan_scope: all-paid
+      note: Scored the Cohere API SaaS Services SLO (api.cohere.ai, >= 99.5%), framed as commercially reasonable
+        efforts with an objective, hence efforts.
+  settled:
+    sla_number: present
+    sla_uptime_pct: 99.5
+    sla_obligation: efforts
+    sla_credit: present
+    sla_termination_right: absent
+    sla_plan_scope: all-paid
+    sla_credits_sole_remedy: present
+  outcome: kept
+  now: present
+- vendor: Confluent
+  was: present
+  texts_read:
+  - role: sla
+    document: Confluent Cloud Service Level Agreement (March 19, 2025)
+    url: https://www.confluent.io/confluent-cloud-uptime-sla/
+    source: null
+    words: 2398
+    sha256: 3dab7e5d591538a3c8130386af306c81c1911faafc1bd2bb9268e115a44a25e9
+    given: whole
+  readings:
+    a:
+      sla_number:
+        status: present
+        quote: < 99.99% ≥ 99% - - - 10%
+      sla_credit:
+        status: present
+        quote: Customer may be eligible to receive a Service Credit as described below.
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: present
+        quote: Service Credits are Customer’s sole and exclusive remedy for any
+      sla_obligation:
+        value: efforts
+        quote: Confluent will use commercially reasonable efforts to make
+      sla_uptime_pct: 99.99
+      sla_plan_scope: all-paid
+      note: The Service Level is stated only as the top threshold of the credit table; 99.99% is the multi-zone
+        (Standard/Enterprise 2 eCKU, Dedicated multi-zone) Kafka cluster figure, with Basic at 99.5%, Standard 1
+        eCKU at 99.9% and single-zone Dedicated at 99.95%.
+    b:
+      sla_number:
+        status: present
+        quote: < 99.99% ≥ 99% - - - 10%
+      sla_credit:
+        status: present
+        quote: Customer may be eligible to receive a Service Credit as described below.
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: present
+        quote: Service Credits are Customer’s sole and exclusive remedy for any
+      sla_obligation:
+        value: efforts
+        quote: Confluent will use commercially reasonable efforts to make
+      sla_uptime_pct: 99.99
+      sla_plan_scope: plan-gated
+      note: The Service Level is defined only through the credit-table thresholds; scored on the multi-zone Kafka
+        cluster column (Standard 2 ECKU/Enterprise 2 ECKU/Dedicated Multi-zone, 99.99%), which covers only named
+        cluster sizes, whereas Basic carries 99.5%.
+    c:
+      sla_number:
+        status: present
+        quote: < 99.99% ≥ 99% - - - 10%
+      sla_credit:
+        status: present
+        quote: Customer may be eligible to receive a Service Credit as described below.
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: present
+        quote: or other payment from Confluent. Service Credits are Customer’s sole and exclusive remedy for any
+      sla_obligation:
+        value: efforts
+        quote: During Customer’s use of the Cloud Service, Confluent will use commercially reasonable efforts to
+          make
+      sla_uptime_pct: 99.99
+      sla_plan_scope: all-paid
+      note: Service Level is never stated as a single figure; 99.99% is the highest credit threshold for the multi-zone
+        configuration (Standard 2 ECKU/Enterprise/Dedicated multi-zone), inferred from the credit table.
+  settled:
+    sla_number: present
+    sla_uptime_pct: 99.99
+    sla_obligation: efforts
+    sla_credit: present
+    sla_termination_right: absent
+    sla_plan_scope: all-paid
+    sla_credits_sole_remedy: present
+  outcome: kept
+  now: present
+- vendor: Coupa
+  was: present
+  texts_read:
+  - role: main
+    document: Master Subscription Agreement
+    url: https://www.coupa.com/wp-content/uploads/2024/09/English-PDF.pdf
+    source: null
+    words: 9340
+    sha256: 344e3c0e57130613725aa436600fa9e3967cf2543491c83623f2dbff115e4e4a
+    given: whole
+  readings:
+    a:
+      sla_number:
+        status: present
+        quote: requirement of 99.8% over a calendar month (“Uptime SLA”), Customer’s sole and exclusive remedy shall
+          be a service credit
+      sla_credit:
+        status: present
+        quote: requirement of 99.8% over a calendar month (“Uptime SLA”), Customer’s sole and exclusive remedy shall
+          be a service credit
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: present
+        quote: requirement of 99.8% over a calendar month (“Uptime SLA”), Customer’s sole and exclusive remedy shall
+          be a service credit
+      sla_obligation:
+        value: firm
+        quote: requirement of 99.8% over a calendar month (“Uptime SLA”), Customer’s sole and exclusive remedy shall
+          be a service credit
+      sla_uptime_pct: 99.8
+      sla_plan_scope: all-paid
+      note: Firm because 99.8% is framed as an uptime availability 'requirement' and section 2.2 says Coupa 'shall
+        ... make the Hosted Applications available in accordance with Exhibit A-2', with no efforts or target wording;
+        only termination rights are for warranty non-conformity, material breach and force majeure, not the uptime
+        level.
+    b:
+      sla_number:
+        status: present
+        quote: requirement of 99.8% over a calendar month (“Uptime SLA”), Customer’s sole and exclusive remedy shall
+          be a service credit
+      sla_credit:
+        status: present
+        quote: Customer’s sole and exclusive remedy shall be a service credit
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: present
+        quote: Customer’s sole and exclusive remedy shall be a service credit
+      sla_obligation:
+        value: firm
+        quote: requirement of 99.8% over a calendar month (“Uptime SLA”)
+      sla_uptime_pct: 99.8
+      sla_plan_scope: all-paid
+      note: 'Firm: the 99.8% is framed as a ''requirement'' and MSA s.2.2 says ''Coupa shall ... make the Hosted
+        Applications available in accordance with Exhibit A-2''; no efforts wording.'
+  settled:
+    sla_number: present
+    sla_uptime_pct: 99.8
+    sla_obligation: firm
+    sla_credit: present
+    sla_termination_right: absent
+    sla_plan_scope: all-paid
+    sla_credits_sole_remedy: present
+  outcome: kept
+  now: present
+- vendor: CrowdStrike
+  was: absent
+  not_read: 'screened: no percentage of 90 or more near availability wording'
+  outcome: screened
+  now: absent
+- vendor: Deepgram
+  was: absent
+  not_read: 'screened: no percentage of 90 or more near availability wording'
+  outcome: screened
+  now: absent
+- vendor: DeepL
+  was: absent
+  texts_read:
+  - role: main
+    document: DeepL Pro - B2B Terms and Conditions (US Law Version) / Terms and Conditions for Enterprise (NA)
+    url: https://www.deepl.com/en/pro-license-enterprise-na
+    source: null
+    words: 11010
+    sha256: 75bcef5ecff273e07f00570f3abc9c8071c196120dd9f656b1b80854b3a7c6fb
+    given: 1 excerpts
+  readings:
+    a:
+      sla_number:
+        status: present
+        quote: 4.1 DeepL shall use its reasonable endeavours to provide an annual average uptime availability of
+          97% for the fee-based Services.
+      sla_credit:
+        status: absent
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: absent
+      sla_obligation:
+        value: efforts
+        quote: 4.1 DeepL shall use its reasonable endeavours to provide an annual average uptime availability of
+          97% for the fee-based Services.
+      sla_uptime_pct: 97
+      sla_plan_scope: all-paid
+      note: Scored on the 97% level for all fee-based Services (lowest plan with a commitment) rather than the 99%
+        Business Plan level; the file is an excerpt and shows no remedy for a miss.
+    b:
+      sla_number:
+        status: present
+        quote: 4.1 DeepL shall use its reasonable endeavours to provide an annual average uptime availability of
+          97% for the fee-based Services. For Customers subscribed to
+      sla_credit:
+        status: absent
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: absent
+      sla_obligation:
+        value: efforts
+        quote: 4.1 DeepL shall use its reasonable endeavours to provide an annual average uptime availability of
+          97% for the fee-based Services. For Customers subscribed to
+      sla_uptime_pct: 97
+      sla_plan_scope: all-paid
+      note: Scored on the 97% level that covers all fee-based Services (the lowest plan carrying a commitment),
+        not the 99% Business Plan level; the excerpt gives no remedy and points to no other document for one.
+  settled:
+    sla_number: present
+    sla_uptime_pct: 97
+    sla_obligation: efforts
+    sla_credit: absent
+    sla_termination_right: absent
+    sla_plan_scope: all-paid
+    sla_credits_sole_remedy: absent
+  outcome: absent to present
+  now: present
+- vendor: Dropbox
+  was: absent
+  not_read: 'screened: no percentage of 90 or more near availability wording'
+  outcome: screened
+  now: absent
+- vendor: Dynatrace
+  was: present
+  texts_read:
+  - role: sla
+    document: Dynatrace SaaS Service Level Agreement (SLA)
+    url: https://www.dynatrace.com/company/trust-center/sla/saas/
+    source: null
+    words: 650
+    sha256: 405b2968eb8a20f6105f504d4e6ce0f35008f5853a06356f2e01d3d17d902f54
+    given: whole
+  readings:
+    a:
+      sla_number:
+        status: present
+        quote: 99.5% for Customers receiving Dynatrace Standard Support, which is provided at no additional charge
+          during the term of each Dynatrace SaaS subscription; or
+      sla_credit:
+        status: present
+        quote: applicable Service Commitment not being met, Dynatrace will issue a Service Credit to be applied
+          as described in this SLA.
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: present
+        quote: Dynatrace to provide the Dynatrace SaaS environment in accordance with the Service Commitment is
+          the provision of a Service Credit in accordance with the terms
+      sla_obligation:
+        value: firm
+        quote: the Dynatrace SaaS environment will be available with a Monthly Uptime Percentage that meets or exceeds
+          the following “Service
+      sla_uptime_pct: 99.5
+      sla_plan_scope: all-paid
+      note: Scored on the 99.5% level for Standard Support (the lowest plan carrying a commitment, included in every
+        SaaS subscription), not the 99.95% Enterprise Success tier.
+    b:
+      sla_number:
+        status: present
+        quote: 99.5% for Customers receiving Dynatrace Standard Support, which is provided at no additional charge
+          during the term of each Dynatrace SaaS subscription
+      sla_credit:
+        status: present
+        quote: Service Credits are calculated as a percentage of the monthly SaaS subscription fees
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: present
+        quote: Customer’s sole and exclusive remedy for any unavailability, non-performance, or other failure by
+      sla_obligation:
+        value: firm
+        quote: Subject to the terms below, the Dynatrace SaaS environment will be available with a Monthly Uptime
+          Percentage that meets or exceeds
+      sla_uptime_pct: 99.5
+      sla_plan_scope: all-paid
+      note: Scored on the 99.5% level that comes with Standard Support included in every SaaS subscription; the
+        99.95% level is gated to Enterprise Success and Support.
+  settled:
+    sla_number: present
+    sla_uptime_pct: 99.5
+    sla_obligation: firm
+    sla_credit: present
+    sla_termination_right: absent
+    sla_plan_scope: all-paid
+    sla_credits_sole_remedy: present
+  outcome: kept
+  now: present
+- vendor: Elastic
+  was: present
+  texts_read:
+  - role: sla
+    document: Service Level Agreement - Elastic Cloud Hosted Service (Global, v09122025.1)
+    url: https://www.elastic.co/cn/pdf/elastic-service-level-agreement-ech-global-v09122025-1.pdf
+    source: null
+    words: 1068
+    sha256: 68ad9ffced98c6b5e227be15297d38cdbc3832667c3da7a9268b00f5e0c63a80
+    given: whole
+  readings:
+    a:
+      sla_number:
+        status: present
+        quote: Availability ECH deployments available to the Customer with a Monthly Uptime Percentage of at least
+          99.95%
+      sla_credit:
+        status: present
+        quote: In the event Elastic does not meet the Availability Target, Customer shall be eligible to receive
+          a Service Credit
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: present
+        quote: exclusive remedy for Elastic’s failure to meet the Availability Target shall be limited to Service
+          Credit(s)
+      sla_obligation:
+        value: efforts
+        quote: Elastic shall use commercially reasonable efforts to make High
+      sla_uptime_pct: 99.95
+      sla_plan_scope: plan-gated
+    b:
+      sla_number:
+        status: present
+        quote: Availability ECH deployments available to the Customer with a Monthly Uptime Percentage of at least
+          99.95% (“Availability
+      sla_credit:
+        status: present
+        quote: Target”). In the event Elastic does not meet the Availability Target, Customer shall be eligible
+          to receive a Service Credit as
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: present
+        quote: exclusive remedy for Elastic’s failure to meet the Availability Target shall be limited to Service
+          Credit(s) as further described in
+      sla_obligation:
+        value: efforts
+        quote: During each calendar month of the applicable Subscription Term, Elastic shall use commercially reasonable
+          efforts to make High
+      sla_uptime_pct: 99.95
+      sla_plan_scope: plan-gated
+  settled:
+    sla_number: present
+    sla_uptime_pct: 99.95
+    sla_obligation: efforts
+    sla_credit: present
+    sla_termination_right: absent
+    sla_plan_scope: plan-gated
+    sla_credits_sole_remedy: present
+  outcome: kept
+  now: present
+- vendor: ElevenLabs
+  was: absent
+  not_read: 'screened: no percentage of 90 or more near availability wording'
+  outcome: screened
+  now: absent
+- vendor: Fastly
+  was: present
+  texts_read:
+  - role: sla
+    document: Fastly Network Services service availability SLA
+    url: https://docs.fastly.com/products/network-services-service-availability-sla
+    source: null
+    words: 1062
+    sha256: 540e756ba0d185b9aadc5aad36680c5804e29a208ca7cbcb2fb07a657e025bb1
+    given: whole
+  readings:
+    a:
+      sla_number:
+        status: absent
+    b:
+      sla_number:
+        status: absent
+  settled:
+    sla_number: absent
+  differs_from_record:
+  - 'sla_number: record present, reading absent'
+  outcome: kept
+  now: present
+- vendor: Figma
+  was: absent
+  not_read: 'screened: no percentage of 90 or more near availability wording'
+  outcome: screened
+  now: absent
+- vendor: Glean
+  was: present
+  texts_read:
+  - role: sla
+    document: Glean Customer Support SLA (Mar 6 2026)
+    url: https://www.glean.com/legal/sla
+    source: null
+    words: 1484
+    sha256: bbbe262d3cc31fe76de4e32fac64e8e60dd9166c48bcfed1fb92bacc4d7edad0
+    given: whole
+  readings:
+    a:
+      sla_number:
+        status: present
+        quote: exceed 99.9% uptime availability for every calendar month during the Subscription Term (the “Uptime
+          Commitment”); and (ii)
+      sla_credit:
+        status: present
+        quote: 8. Service Credits. If Glean fails to meet the Service Levels in any month during the Term, Customer
+          shall be entitled to a credit
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: present
+        quote: obligation and Customer’s exclusive remedy with respect to any failure by Glean to meet the Service
+          Levels.
+      sla_obligation:
+        value: firm
+        quote: '7. Service Levels. If Customer has purchased the Premium tier of Support under an applicable Order
+          Form: (i) Glean will meet or'
+      sla_uptime_pct: 99.9
+      sla_plan_scope: plan-gated
+    b:
+      sla_number:
+        status: present
+        quote: exceed 99.9% uptime availability for every calendar month during the Subscription Term (the “Uptime
+          Commitment”); and (ii)
+      sla_credit:
+        status: present
+        quote: 8. Service Credits. If Glean fails to meet the Service Levels in any month during the Term, Customer
+          shall be entitled to a credit
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: present
+        quote: for remedies associated with any breach of warranty under the Agreement, the remedies set forth in
+          this section shall be Glean’s sole
+      sla_obligation:
+        value: firm
+        quote: '7. Service Levels. If Customer has purchased the Premium tier of Support under an applicable Order
+          Form: (i) Glean will meet or'
+      sla_uptime_pct: 99.9
+      sla_plan_scope: plan-gated
+      note: The uptime commitment and credits apply only to customers who buy the Premium Support tier; the sole-remedy
+        clause carves out warranty-breach remedies but still makes credits the exclusive remedy for missed Service
+        Levels.
+  settled:
+    sla_number: present
+    sla_uptime_pct: 99.9
+    sla_obligation: firm
+    sla_credit: present
+    sla_termination_right: absent
+    sla_plan_scope: plan-gated
+    sla_credits_sole_remedy: present
+  outcome: kept
+  now: present
+- vendor: Google (Gemini API)
+  was: absent
+  not_read: 'screened: no percentage of 90 or more near availability wording'
+  outcome: screened
+  now: absent
+- vendor: Grafana Labs
+  was: present
+  texts_read:
+  - role: sla
+    document: Grafana Cloud SLA
+    url: https://grafana.com/legal/grafana-cloud-sla/
+    source: null
+    words: 972
+    sha256: 996d57164ec95510a5b26727183833f444bdda936b3ce2cf59eead2ef239b2f9
+    given: whole
+  readings:
+    a:
+      sla_number:
+        status: present
+        quote: 99.5% of requests succeed within a given monthly billing period for all generally available services.
+      sla_credit:
+        status: present
+        quote: Grafana Labs shall provide the service level credits in the manner specified in the SLA (“Service
+          Level Credits”).
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: present
+        quote: In the event Grafana Labs does not meet a Service Level during the period specified in the SLA, as
+          Customer’s sole and exclusive remedy, and Grafana Labs’s sole
+      sla_obligation:
+        value: efforts
+        quote: Grafana Labs warrants that it will use commercially reasonable efforts to perform the Services substantially
+          in accordance with the service levels
+      sla_uptime_pct: 99.5
+      sla_plan_scope: all-paid
+      note: The 99.5% request-success level is treated as the availability figure; the SLA both 'guarantees' the
+        minimum standards and warrants only commercially reasonable efforts to perform to the service levels, so
+        efforts under the both-wordings rule.
+    b:
+      sla_number:
+        status: present
+        quote: 99.5% of requests succeed within a given monthly billing period for all generally available services.
+      sla_credit:
+        status: present
+        quote: liability for not meeting a Service Level, Grafana Labs shall provide the service level credits in
+          the manner specified in the SLA (“Service Level Credits”).
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: present
+        quote: In the event Grafana Labs does not meet a Service Level during the period specified in the SLA, as
+          Customer’s sole and exclusive remedy, and Grafana Labs’s sole
+      sla_obligation:
+        value: efforts
+        quote: Grafana Labs warrants that it will use commercially reasonable efforts to perform the Services substantially
+          in accordance with the service levels (“Service
+      sla_uptime_pct: 99.5
+      sla_plan_scope: all-paid
+      note: Section 2 says Grafana 'guarantees' the 99.5% minimum but the opening clause frames performance against
+        the Service Levels as commercially reasonable efforts, so both govern the number and the answer is efforts;
+        no plan is named.
+  settled:
+    sla_number: present
+    sla_uptime_pct: 99.5
+    sla_obligation: efforts
+    sla_credit: present
+    sla_termination_right: absent
+    sla_plan_scope: all-paid
+    sla_credits_sole_remedy: present
+  outcome: kept
+  now: present
+- vendor: Groq
+  was: unclear
+  not_read: 'screened: no percentage of 90 or more near availability wording'
+  outcome: screened
+  now: unclear
+- vendor: Harvey
+  was: present
+  texts_read:
+  - role: sla
+    document: Support and Service Level Terms
+    url: https://www.harvey.ai/legal/support-and-service-level-terms
+    source: null
+    words: 1331
+    sha256: a4f6fb6426b084eecf0972e4b65a16fd88ae5948ba1abda06498237c2eb60351
+    given: whole
+  readings:
+    a:
+      sla_number:
+        status: present
+        quote: Harvey will use commercially reasonable steps to make the Services available to You at least 99.5%
+          of each calendar month
+      sla_credit:
+        status: present
+        quote: In the case where Your Monthly Uptime Percentage falls below our Availability Commitment, upon notice
+          by You, Harvey will provide You a “Service Level
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: present
+        quote: Such Service Level Credit will be Your exclusive remedy.
+      sla_obligation:
+        value: efforts
+        quote: Harvey will use commercially reasonable steps to make the Services available to You at least 99.5%
+          of each calendar month
+      sla_uptime_pct: 99.5
+      sla_plan_scope: all-paid
+      note: 'Plan scope all-paid: only Evaluation Customers, unpaid use and customers with customized support options
+        are carved out, not named paid plans.'
+    b:
+      sla_number:
+        status: present
+        quote: 2.1. Harvey will use commercially reasonable steps to make the Services available to You at least
+          99.5% of each calendar month (the “Availability Commitment”).
+      sla_credit:
+        status: present
+        quote: 2.3. In the case where Your Monthly Uptime Percentage falls below our Availability Commitment, upon
+          notice by You, Harvey will provide You a “Service Level
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: present
+        quote: Such Service Level Credit will be Your exclusive remedy.
+      sla_obligation:
+        value: efforts
+        quote: Harvey will use commercially reasonable steps to make the Services available to You at least 99.5%
+          of each calendar month
+      sla_uptime_pct: 99.5
+      sla_plan_scope: all-paid
+      note: '''Commercially reasonable steps'' is treated as efforts wording; the terms exclude Evaluation Customers
+        and unpaid use but otherwise apply to all paying customers.'
+  settled:
+    sla_number: present
+    sla_uptime_pct: 99.5
+    sla_obligation: efforts
+    sla_credit: present
+    sla_termination_right: absent
+    sla_plan_scope: all-paid
+    sla_credits_sole_remedy: present
+  outcome: kept
+  now: present
+- vendor: LaunchDarkly
+  was: present
+  texts_read:
+  - role: sla
+    document: LaunchDarkly Service Level Agreement Terms
+    url: https://launchdarkly.com/policies/service-level-agreement/
+    source: null
+    words: 1364
+    sha256: cef14310ad8b98af48a58e6eb17719dea9cc502d0e3370c13d7abadf02065209
+    given: whole
+  readings:
+    a:
+      sla_number:
+        status: present
+        quote: LaunchDarkly warrants at least a) 99.9% System Availability for the LaunchDarkly Service for
+      sla_credit:
+        status: present
+        quote: LaunchDarkly shall promptly provide to Customer a refund of any unused, pre-paid fees pro-rated from
+          the date
+      sla_termination_right:
+        status: present
+        quote: 'a. Enterprise Support: If (i) LaunchDarkly fails to meet its Uptime Commitment in any two (2) consecutive
+          month periods; or (ii) the total System Availability'
+      sla_credits_sole_remedy:
+        status: absent
+      sla_obligation:
+        value: firm
+        quote: LaunchDarkly warrants at least a) 99.9% System Availability for the LaunchDarkly Service for
+      sla_uptime_pct: 99.9
+      sla_plan_scope: plan-gated
+      note: Scored on the Enterprise Support 99.9% level (lowest plan with a commitment); its only money remedy
+        is a pro-rated refund of unused prepaid fees on SLA termination, counted as a refund, while Service Credits
+        proper go only to Premium Support (99.99%).
+    b:
+      sla_number:
+        status: present
+        quote: LaunchDarkly warrants at least a) 99.9% System Availability for the LaunchDarkly Service for
+      sla_credit:
+        status: absent
+      sla_termination_right:
+        status: present
+        quote: all of its obligations under the Agreement, then upon LaunchDarkly’s receipt of a Valid SLA Claim,
+          Customer shall have the right terminate the Agreement upon
+      sla_credits_sole_remedy:
+        status: absent
+      sla_obligation:
+        value: firm
+        quote: LaunchDarkly warrants at least a) 99.9% System Availability for the LaunchDarkly Service for
+      sla_uptime_pct: 99.9
+      sla_plan_scope: plan-gated
+      note: Scored on the 99.9% Enterprise Support level (lowest plan carrying a commitment); service credits are
+        given only to Premium Support customers, and the Enterprise remedy is termination with a pro-rata refund
+        of unused prepaid fees, which is not counted as a credit.
+    c:
+      sla_number:
+        status: present
+        quote: a. “Uptime Commitment” During each calendar month of the Term, LaunchDarkly warrants at least a)
+          99.9% System Availability for the LaunchDarkly Service for
+      sla_credit:
+        status: present
+        quote: 'b. Premium Support: Customers who purchase Premium Support shall receive a Service Credit if LaunchDarkly
+          fails to meet the Uptime Commitment in accordance with'
+      sla_termination_right:
+        status: present
+        quote: Customer shall have the right terminate the Agreement upon
+      sla_credits_sole_remedy:
+        status: absent
+      sla_obligation:
+        value: firm
+        quote: a. “Uptime Commitment” During each calendar month of the Term, LaunchDarkly warrants at least a)
+          99.9% System Availability for the LaunchDarkly Service for
+      sla_uptime_pct: 99.9
+      sla_plan_scope: plan-gated
+      note: 99.9% applies to Enterprise Support; credits are only for Premium (99.99%), Enterprise gets termination
+        and refund of unused prepaid fees.
+  settled:
+    sla_number: present
+    sla_uptime_pct: 99.9
+    sla_obligation: firm
+    sla_credit: present
+    sla_termination_right: present
+    sla_plan_scope: plan-gated
+    sla_credits_sole_remedy: absent
+  outcome: kept
+  now: present
+- vendor: Modal
+  was: unclear
+  not_read: 'screened: no percentage of 90 or more near availability wording'
+  outcome: screened
+  now: unclear
+- vendor: monday.com
+  was: present
+  texts_read:
+  - role: sla
+    document: Service Level Agreement for Enterprise Plan
+    url: https://monday.com/l/legal/monday-com-service-level-agreement-for-enterprise-plan
+    source: null
+    words: 3136
+    sha256: fb40ae23cb517470a09a58bfdbb7f87934a6165b185cb2c6b606ead83c0e5cf5
+    given: whole
+  readings:
+    a:
+      sla_number:
+        status: present
+        quote: The Core Services shall be available no less than 99.9% of the time
+      sla_credit:
+        status: present
+        quote: monday.com shall provide a Credit to Customer’s Account (or the applicable Reseller in the name of
+          Customer where Customer purchased and paid for the Services
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: present
+        quote: shall be Customer’s sole and exclusive remedies available for Customer for any failure by
+      sla_obligation:
+        value: firm
+        quote: The Core Services shall be available no less than 99.9% of the time
+      sla_uptime_pct: 99.9
+      sla_plan_scope: plan-gated
+    b:
+      sla_number:
+        status: present
+        quote: 5.1. The Core Services shall be available no less than 99.9% of the time, twenty-four (24) hours
+          per day, seven (7) days per week (including holidays), measured
+      sla_credit:
+        status: present
+        quote: monday.com shall provide a Credit to Customer’s Account (or the applicable Reseller in the name of
+          Customer where Customer purchased and paid for the Services
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: present
+        quote: actions in accordance with Section ‎‎4 above (Error Response Time), shall be Customer’s sole and
+          exclusive remedies available for Customer for any failure by
+      sla_obligation:
+        value: firm
+        quote: 5.1. The Core Services shall be available no less than 99.9% of the time, twenty-four (24) hours
+          per day, seven (7) days per week (including holidays), measured
+      sla_uptime_pct: 99.9
+      sla_plan_scope: plan-gated
+  settled:
+    sla_number: present
+    sla_uptime_pct: 99.9
+    sla_obligation: firm
+    sla_credit: present
+    sla_termination_right: absent
+    sla_plan_scope: plan-gated
+    sla_credits_sole_remedy: present
+  outcome: kept
+  now: present
+- vendor: New Relic
+  was: absent
+  texts_read:
+  - role: sla
+    document: Service level availability commitment
+    url: https://docs.newrelic.com/docs/licenses/license-information/referenced-policies/service-level-availability-commitment/
+    source: vendor page (markdown rendition) as it stood on 2026-12-19
+    words: 472
+    sha256: db71bb82af03cbf49d122f21307d1dcf0d449df175a3edf158135a726a21e0ac
+    given: whole
+  readings:
+    a:
+      sla_number:
+        status: present
+        quote: New Relic will use commercially reasonable efforts to maintain Service Availability of at least
+      sla_credit:
+        status: absent
+      sla_termination_right:
+        status: present
+        quote: calendar month, Customer may request to terminate the relevant Service with no penalty. Such termination
+          will be effective as of the end of the then-current
+      sla_credits_sole_remedy:
+        status: absent
+      sla_obligation:
+        value: efforts
+        quote: New Relic will use commercially reasonable efforts to maintain Service Availability of at least
+      sla_uptime_pct: 99.8
+      sla_plan_scope: plan-gated
+      note: The '99.8%' figure sits on the next line of the file after the quoted words; the sole-and-exclusive-remedy
+        sentence covers the termination right, not credits (there are none), so sole-remedy is absent per the rubric.
+    b:
+      sla_number:
+        status: present
+        quote: 99.8% during any calendar month.
+      sla_credit:
+        status: absent
+      sla_termination_right:
+        status: present
+        quote: calendar month, Customer may request to terminate the relevant Service with no penalty. Such termination
+          will be effective as of the end of the then-current
+      sla_credits_sole_remedy:
+        status: absent
+      sla_obligation:
+        value: efforts
+        quote: New Relic will use commercially reasonable efforts to maintain Service Availability of at least
+      sla_uptime_pct: 99.8
+      sla_plan_scope: plan-gated
+      note: Applies to Pro/Enterprise usage-based plans with Full (Platform) Users; the page's only remedy is termination
+        (stated as sole and exclusive), with no credits, though it says commitments may alternatively be set out
+        in the customer's Terms.
+  settled:
+    sla_number: present
+    sla_uptime_pct: 99.8
+    sla_obligation: efforts
+    sla_credit: absent
+    sla_termination_right: present
+    sla_plan_scope: plan-gated
+    sla_credits_sole_remedy: absent
+  outcome: absent to present
+  now: present
+- vendor: Oracle
+  was: present
+  texts_read:
+  - role: sla
+    document: Oracle PaaS and IaaS Public Cloud Services Pillar Document (October 2026)
+    url: https://www.oracle.com/contracts/docs/paas_iaas_pub_cld_srvs_pillar_4021422.pdf
+    source: null
+    words: 54868
+    sha256: 475b9bfa3c3e5586ee0e794b4eb2665a5ad501467b01b2e244055c1087ce0bcd
+    given: 4 excerpts
+  readings:
+    a:
+      sla_number:
+        status: present
+        quote: Less than 99.99% but equal to or greater than 99.0%
+      sla_credit:
+        status: present
+        quote: eligible to receive Service Credits for such Non-Compliant Service
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: present
+        quote: YOUR EXCLUSIVE REMEDY AND ORACLE'S ENTIRE LIABILITY when Oracle has not met a Service
+      sla_obligation:
+        value: efforts
+        quote: Oracle will use commercially reasonable efforts to have each such Service
+      sla_uptime_pct: 99.99
+      sla_plan_scope: all-paid
+      note: 'Scored on OCI Compute: the efforts sentence states ''at least 99.9%'' but the credit table sets 99.99%
+        for instances across multiple Availability Domains (99.95% across Fault Domains in one-AD regions, 99.9%
+        single instance), so the multi-zone figure was taken; the file is an excerpt with gaps in SKU tables only.'
+    b:
+      sla_number:
+        status: present
+        quote: available with a Monthly Uptime Percentage (as defined below) of at least 99.9% during any calendar
+      sla_credit:
+        status: present
+        quote: eligible to receive Service Credits for such Non-Compliant Service, with the Service Credit Percentage
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: present
+        quote: YOUR EXCLUSIVE REMEDY AND ORACLE'S ENTIRE LIABILITY when Oracle has not met a Service
+      sla_obligation:
+        value: efforts
+        quote: this subsection applies, Oracle will use commercially reasonable efforts to have each such Service
+      sla_uptime_pct: 99.9
+      sla_plan_scope: all-paid
+      note: Scored on OCI Compute, whose only stated Service Commitment is 99.9%; its credit table starts below
+        99.99% for multi-AD deployments, but that figure is a credit threshold rather than a stated undertaking.
+    c:
+      sla_number:
+        status: present
+        quote: available with a Monthly Uptime Percentage (as defined below) of at least 99.9% during any calendar
+      sla_credit:
+        status: present
+        quote: eligible to receive Service Credits for such Non-Compliant Service, with the Service Credit Percentage
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: present
+        quote: YOUR EXCLUSIVE REMEDY AND ORACLE'S ENTIRE LIABILITY when Oracle has not met a Service
+      sla_obligation:
+        value: efforts
+        quote: this subsection applies, Oracle will use commercially reasonable efforts to have each such Service
+      sla_uptime_pct: 99.9
+      sla_plan_scope: all-paid
+      note: Core service = OCI Compute (3.6.22); stated Service Commitment is 99.9% with credit tiers starting at
+        99.99% for multi-AD regions; all wording is 'commercially reasonable efforts'.
+  settled:
+    sla_number: present
+    sla_uptime_pct: 99.9
+    sla_obligation: efforts
+    sla_credit: present
+    sla_termination_right: absent
+    sla_plan_scope: all-paid
+    sla_credits_sole_remedy: present
+  differs_from_record:
+  - 'sla_uptime_pct: record 99.99, reading 99.9'
+  outcome: kept
+  now: present
+- vendor: PagerDuty
+  was: present
+  texts_read:
+  - role: sla
+    document: PagerDuty Standard Service Level Agreement (effective September 14, 2026)
+    url: https://www.pagerduty.com/standard-service-level-agreement/
+    source: null
+    words: 1430
+    sha256: c0ce6bc85527d4c25355365631a0933de3e89fbecdb40caeafa4200329fb82c0
+    given: whole
+  readings:
+    a:
+      sla_number:
+        status: present
+        quote: acknowledgement and resolution functionality of a web request via our web application will be available
+          99.9% of the time during any calendar month.
+      sla_credit:
+        status: present
+        quote: If PagerDuty fails to meet any of the SLAs set forth herein, Customer may receive a service credit
+          toward future Fees owed to PagerDuty for the applicable
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: present
+        quote: THIS SERVICE LEVEL AGREEMENT SETS FORTH CUSTOMER'S SOLE AND EXCLUSIVE REMEDY FOR ANY FAILURE OF SERVICE
+          AVAILABILITY OR NON-PERFORMANCE OR FAILURE TO CONTACT
+      sla_obligation:
+        value: efforts
+        quote: 'PagerDuty will use commercially reasonable efforts to meet the following service level commitments
+          for the stated functions from the Hosted Service:'
+      sla_uptime_pct: 99.9
+      sla_plan_scope: all-paid
+      note: Each listed level says 'will be available' but the lead-in 'will use commercially reasonable efforts
+        to meet the following service level commitments' governs them all, so efforts; sole remedy is the SLA itself,
+        whose only remedy is the credit.
+    b:
+      sla_number:
+        status: present
+        quote: acknowledgement and resolution functionality of a web request via our web application will be available
+          99.9% of the time during any calendar month.
+      sla_credit:
+        status: present
+        quote: If PagerDuty fails to meet any of the SLAs set forth herein, Customer may receive a service credit
+          toward future Fees owed to PagerDuty for the applicable
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: present
+        quote: THIS SERVICE LEVEL AGREEMENT SETS FORTH CUSTOMER'S SOLE AND EXCLUSIVE REMEDY FOR ANY FAILURE OF SERVICE
+          AVAILABILITY OR NON-PERFORMANCE
+      sla_obligation:
+        value: efforts
+        quote: 'PagerDuty will use commercially reasonable efforts to meet the following service level commitments
+          for the stated functions from the Hosted Service:'
+      sla_uptime_pct: 99.9
+      sla_plan_scope: all-paid
+      note: Scored on the 99.9% web-application availability level for the core Hosted Service; 'will be available'
+        is governed by the lead-in 'commercially reasonable efforts', so efforts.
+  settled:
+    sla_number: present
+    sla_uptime_pct: 99.9
+    sla_obligation: efforts
+    sla_credit: present
+    sla_termination_right: absent
+    sla_plan_scope: all-paid
+    sla_credits_sole_remedy: present
+  outcome: kept
+  now: present
+- vendor: Pinecone
+  was: present
+  texts_read:
+  - role: sla
+    document: Database Service Level Addendum
+    url: https://www.pinecone.io/legal/Pinecone_Database_Service_Level_Addendum.pdf
+    source: null
+    words: 1023
+    sha256: 91d0a421c336af910512ed31cdafe4705f937787f3fbd7693b576076de0bf084
+    given: whole
+  readings:
+    a:
+      sla_number:
+        status: present
+        quote: 2.1. Standard. Pinecone will use commercially reasonable efforts to make Database Services available
+          at least
+      sla_credit:
+        status: present
+        quote: Pinecone will grant Customer a Service Level Credit in the amount specified in Section 2.2. Pinecone
+          will apply Service Level
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: present
+        quote: Service Level Credits are Customer’s sole and exclusive remedy with respect to any failure by Pinecone
+          to meet the
+      sla_obligation:
+        value: efforts
+        quote: 2.1. Standard. Pinecone will use commercially reasonable efforts to make Database Services available
+          at least
+      sla_uptime_pct: 99.95
+      sla_plan_scope: plan-gated
+      note: The 99.95% figure sits on the line after the quoted line of section 2.1; quotes kept to one line.
+    b:
+      sla_number:
+        status: present
+        quote: 99.95% of the time during each calendar month, exclusive of any time Database Services are unavailable
+          as a result of one
+      sla_credit:
+        status: present
+        quote: 'calendar month, then Customer may be eligible for Service Level Credits according to the following:'
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: present
+        quote: Service Level Credits are Customer’s sole and exclusive remedy with respect to any failure by Pinecone
+          to meet the
+      sla_obligation:
+        value: efforts
+        quote: 2.1. Standard. Pinecone will use commercially reasonable efforts to make Database Services available
+          at least
+      sla_uptime_pct: 99.95
+      sla_plan_scope: plan-gated
+      note: The SLA applies only to Database Services under a qualifying Enterprise Advance Commitment.
+  settled:
+    sla_number: present
+    sla_uptime_pct: 99.95
+    sla_obligation: efforts
+    sla_credit: present
+    sla_termination_right: absent
+    sla_plan_scope: plan-gated
+    sla_credits_sole_remedy: present
+  outcome: kept
+  now: present
+- vendor: Runway
+  was: absent
+  not_read: 'screened: no percentage of 90 or more near availability wording'
+  outcome: screened
+  now: absent
+- vendor: Scale AI
+  was: absent
+  not_read: 'screened: no percentage of 90 or more near availability wording'
+  outcome: screened
+  now: absent
+- vendor: Smartsheet
+  was: present
+  texts_read:
+  - role: sla
+    document: Smartsheet Service Level Agreement
+    url: https://www.smartsheet.com/legal/sla
+    source: null
+    words: 946
+    sha256: 6b6d346a2dfc0e17033d6ccb5d729d83db2de8babafc8b4267e111f012eb1444
+    given: whole
+  readings:
+    a:
+      sla_number:
+        status: present
+        quote: If the Availability of the Covered Service falls below 99.9% in any calendar month during the Term
+          (each an
+      sla_credit:
+        status: present
+        quote: Customer will be entitled to request a credit to be applied against the fees for the next renewal
+          Term of the Covered Service (“Fee
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: present
+        quote: Fee Credits represent Customer’s sole remedy, and Smartsheet’s sole liability, under this SLA for
+          any Availability issues Customer may
+      sla_obligation:
+        value: firm
+        quote: If the Availability of the Covered Service falls below 99.9% in any calendar month during the Term
+          (each an
+      sla_uptime_pct: 99.9
+      sla_plan_scope: plan-gated
+      note: 99.9% appears only as the credit-trigger threshold with no 'will maintain' or efforts wording; treated
+        as an undertaken level and scored firm because no efforts/target language qualifies it.
+    b:
+      sla_number:
+        status: present
+        quote: 4. Fee Credits for Availability Events. If the Availability of the Covered Service falls below 99.9%
+          in any calendar month during the Term (each an
+      sla_credit:
+        status: present
+        quote: Customer will be entitled to request a credit to be applied against the fees for the next renewal
+          Term of the Covered Service (“Fee
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: present
+        quote: 5. Sole Remedy. Fee Credits represent Customer’s sole remedy, and Smartsheet’s sole liability, under
+          this SLA for any Availability issues Customer may
+      sla_obligation:
+        value: firm
+        quote: 4. Fee Credits for Availability Events. If the Availability of the Covered Service falls below 99.9%
+          in any calendar month during the Term (each an
+      sla_uptime_pct: 99.9
+      sla_plan_scope: plan-gated
+      note: The 99.9% level is stated only as the credit trigger, with no 'will' and no efforts or target wording,
+        so it is scored firm as an unqualified service level backed by credits; Covered Service is limited to the
+        Enterprise plan.
+  settled:
+    sla_number: present
+    sla_uptime_pct: 99.9
+    sla_obligation: firm
+    sla_credit: present
+    sla_termination_right: absent
+    sla_plan_scope: plan-gated
+    sla_credits_sole_remedy: present
+  outcome: kept
+  now: present
+- vendor: Splunk
+  was: present
+  texts_read:
+  - role: sla
+    document: Splunk Cloud Platform Service Level Schedule
+    url: https://www.splunk.com/en_us/legal/splunk-cloud-service-level-schedule.html
+    source: null
+    words: 1109
+    sha256: 45b23e99399f6b4ea8d29eb5be5a7919ccf60ea9591cdf474393dbd757e5bd23
+    given: whole
+  readings:
+    a:
+      sla_number:
+        status: present
+        quote: The Splunk Cloud Services will be available 100% of the time, as measured by Splunk over each calendar
+          quarter of the Subscription Term, and subject to the
+      sla_credit:
+        status: present
+        quote: If Splunk fails to achieve the above Service Level Commitment for a Splunk Cloud Service, Customer
+          may claim a credit for such Splunk Cloud Service as provided
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: present
+        quote: The service credit remedy set forth in this Service Level Schedule is the Customer's sole and exclusive
+          remedy for the unavailability of any applicable Splunk
+      sla_obligation:
+        value: firm
+        quote: The Splunk Cloud Services will be available 100% of the time, as measured by Splunk over each calendar
+          quarter of the Subscription Term, and subject to the
+      sla_uptime_pct: 100
+      sla_plan_scope: all-paid
+    b:
+      sla_number:
+        status: present
+        quote: The Splunk Cloud Services will be available 100% of the time, as measured by Splunk over each calendar
+          quarter of the Subscription Term, and subject to the
+      sla_credit:
+        status: present
+        quote: If Splunk fails to achieve the above Service Level Commitment for a Splunk Cloud Service, Customer
+          may claim a credit for such Splunk Cloud Service as provided
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: present
+        quote: The service credit remedy set forth in this Service Level Schedule is the Customer's sole and exclusive
+          remedy for the unavailability of any applicable Splunk
+      sla_obligation:
+        value: firm
+        quote: The Splunk Cloud Services will be available 100% of the time, as measured by Splunk over each calendar
+          quarter of the Subscription Term, and subject to the
+      sla_uptime_pct: 100
+      sla_plan_scope: all-paid
+  settled:
+    sla_number: present
+    sla_uptime_pct: 100
+    sla_obligation: firm
+    sla_credit: present
+    sla_termination_right: absent
+    sla_plan_scope: all-paid
+    sla_credits_sole_remedy: present
+  outcome: kept
+  now: present
+- vendor: Synthesia
+  was: absent
+  not_read: 'screened: no percentage of 90 or more near availability wording'
+  outcome: screened
+  now: absent
+- vendor: Vercel
+  was: present
+  texts_read:
+  - role: sla
+    document: Enterprise Service Level Agreement
+    url: https://vercel.com/legal/sla
+    source: null
+    words: 924
+    sha256: b5f2d2c642049dc095415e069e92af7dba3dcefd4a9afb0a832f69274d6d4f37
+    given: whole
+  readings:
+    a:
+      sla_number:
+        status: present
+        quote: websites and/or applications ("Services") available 99.99% of the time, excluding any Excused Downtime
+          events
+      sla_credit:
+        status: present
+        quote: If the Services fail to meet the above Services Level, you will receive a Credit
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: present
+        quote: Credits are your sole and exclusive remedy for any violation of this SLA.
+      sla_obligation:
+        value: efforts
+        quote: will use commercially reasonable efforts to make the platform as a service that serves your content
+      sla_uptime_pct: 99.99
+      sla_plan_scope: plan-gated
+      note: Plan scope taken from the document being the Enterprise Service Level Agreement; the body names no plan.
+    b:
+      sla_number:
+        status: present
+        quote: websites and/or applications ("Services") available 99.99% of the time, excluding any Excused Downtime
+          events, as defined below ("Services Level").
+      sla_credit:
+        status: present
+        quote: If the Services fail to meet the above Services Level, you will receive a Credit equal to the result
+          of the Services Credit calculation in Section
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: present
+        quote: Credits are your sole and exclusive remedy for any violation of this SLA.
+      sla_obligation:
+        value: efforts
+        quote: Vercel Inc. ("Vercel", "we", "us" and/or "our") will use commercially reasonable efforts to make
+          the platform as a service that serves your content to your
+      sla_uptime_pct: 99.99
+      sla_plan_scope: plan-gated
+      note: Percentage and efforts wording sit on adjacent lines of the file; plan scope is gated because the document
+        is the Enterprise SLA.
+  settled:
+    sla_number: present
+    sla_uptime_pct: 99.99
+    sla_obligation: efforts
+    sla_credit: present
+    sla_termination_right: absent
+    sla_plan_scope: plan-gated
+    sla_credits_sole_remedy: present
+  outcome: kept
+  now: present
+- vendor: Weights & Biases
+  was: present
+  texts_read:
+  - role: sla
+    document: Service Level Agreement
+    url: https://wandb.ai/site/service-level-agreement/
+    source: null
+    words: 1335
+    sha256: a440ff4e02d728b1d34ccc79fab696a0fb9d0ae9e4f8158091718da888ee285e
+    given: whole
+  readings:
+    a:
+      sla_number:
+        status: present
+        quote: the Service will be available to Customer at least 99.5% of the time in any calendar month
+      sla_credit:
+        status: present
+        quote: Customer may be eligible to receive a credit based on the monthly fees (e.g. 1/12th of annual subscription
+          fees)
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: present
+        quote: Service Credits are Customer’s sole and exclusive remedy for any failure by W&B to meet the Uptime
+          Commitment.
+      sla_obligation:
+        value: firm
+        quote: the Service will be available to Customer at least 99.5% of the time in any calendar month
+      sla_uptime_pct: 99.5
+      sla_plan_scope: plan-gated
+    b:
+      sla_number:
+        status: present
+        quote: During each Subscription Term, the Service will be available to Customer at least 99.5% of the time
+          in any calendar month (“Uptime Commitment”).
+      sla_credit:
+        status: present
+        quote: Uptime Percentage for the Service is lower than the Uptime Commitment in a calendar month and Customer
+          makes a request for service credit within 30 days after
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: present
+        quote: Service Credits are Customer’s sole and exclusive remedy for any failure by W&B to meet the Uptime
+          Commitment.
+      sla_obligation:
+        value: firm
+        quote: During each Subscription Term, the Service will be available to Customer at least 99.5% of the time
+          in any calendar month (“Uptime Commitment”).
+      sla_uptime_pct: 99.5
+      sla_plan_scope: plan-gated
+  settled:
+    sla_number: present
+    sla_uptime_pct: 99.5
+    sla_obligation: firm
+    sla_credit: present
+    sla_termination_right: absent
+    sla_plan_scope: plan-gated
+    sla_credits_sole_remedy: present
+  outcome: kept
+  now: present
+- vendor: Writer
+  was: present
+  texts_read:
+  - role: sla
+    document: WRITER Service Level & Support Agreement
+    url: https://writer.com/legal/sla/
+    source: null
+    words: 1045
+    sha256: b0daad59580c7f1e35e87e851b0bf7cab04de080af9408827c1a396e851fd46d
+    given: whole
+  readings:
+    a:
+      sla_number:
+        status: present
+        quote: means uptime availability of the Platform of at least 99.9% measured on a monthly basis
+      sla_credit:
+        status: present
+        quote: will be entitled to a credit based on the monthly portion of the annual fees due in such month (a
+          “Service Credit”)
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: present
+        quote: Service Credits are Customer’s sole and exclusive remedy
+      sla_obligation:
+        value: efforts
+        quote: Writer will use commercially reasonable efforts to make the Platform available at the Availability
+          Level.
+      sla_uptime_pct: 99.9
+      sla_plan_scope: all-paid
+      note: Scope is limited to Writer-managed deployments (not self-hosted) and excludes trial/beta, but no paid
+        plan or tier is carved out, so scored all-paid.
+    b:
+      sla_number:
+        status: present
+        quote: a. “Availability Level” means uptime availability of the Platform of at least 99.9% measured on a
+          monthly basis, excluding beta, trial, proof of concept, or
+      sla_credit:
+        status: present
+        quote: 'will be entitled to a credit based on the monthly portion of the annual fees due in such month (a
+          “Service Credit”), calculated by Writer as follows:'
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: present
+        quote: Customer will not receive any refunds for any unused Service Credits, and Service Credits are Customer’s
+          sole and exclusive remedy, and Writer’s sole and
+      sla_obligation:
+        value: efforts
+        quote: Platform Availability. Writer will use commercially reasonable efforts to make the Platform available
+          at the Availability Level.
+      sla_uptime_pct: 99.9
+      sla_plan_scope: all-paid
+      note: Scope is limited to Writer-managed deployments rather than named plans, so treated as all-paid.
+  settled:
+    sla_number: present
+    sla_uptime_pct: 99.9
+    sla_obligation: efforts
+    sla_credit: present
+    sla_termination_right: absent
+    sla_plan_scope: all-paid
+    sla_credits_sole_remedy: present
+  outcome: kept
+  now: present
+- vendor: ZoomInfo
+  was: present
+  texts_read:
+  - role: main
+    document: ZoomInfo License Terms and Conditions
+    url: https://www.zoominfo.com/legal/ltc
+    source: null
+    words: 8387
+    sha256: dfb9f64a74e329cd20cd84b14e474e53e92f35249e2547d1f66e172af352a1fe
+    given: whole
+  readings:
+    a:
+      sla_number:
+        status: present
+        quote: ZoomInfo guarantees that the ZoomInfo Technology will be available at least 99.9% of the time in
+          a given calendar month.
+      sla_credit:
+        status: present
+        quote: Licensee may terminate this Agreement upon notice to ZoomInfo and shall be entitled to a prorated
+          refund of
+      sla_termination_right:
+        status: present
+        quote: guaranteed levels within 3 months of such notice, Licensee may terminate this Agreement upon notice
+          to ZoomInfo and shall be entitled to a prorated refund of
+      sla_credits_sole_remedy:
+        status: absent
+      sla_obligation:
+        value: firm
+        quote: ZoomInfo guarantees that the ZoomInfo Technology will be available at least 99.9% of the time in
+          a given calendar month.
+      sla_uptime_pct: 99.9
+      sla_plan_scope: all-paid
+      note: The only money remedy is a prorated refund of prepaid fees on termination after a repeat miss, counted
+        as a refund; no service credit is stated as the exclusive remedy for a miss (section 10's general sole-remedy
+        clause for uncured breach is terminate-and-refund, and 7.1 says remedies are otherwise non-exclusive).
+    b:
+      sla_number:
+        status: present
+        quote: 1.5 Availability, Quality Guarantee. ZoomInfo guarantees that the ZoomInfo Technology will be available
+          at least 99.9% of the time in a given calendar month.
+      sla_credit:
+        status: absent
+      sla_termination_right:
+        status: present
+        quote: guaranteed levels within 3 months of such notice, Licensee may terminate this Agreement upon notice
+          to ZoomInfo and shall be entitled to a prorated refund of
+      sla_credits_sole_remedy:
+        status: absent
+      sla_obligation:
+        value: firm
+        quote: 1.5 Availability, Quality Guarantee. ZoomInfo guarantees that the ZoomInfo Technology will be available
+          at least 99.9% of the time in a given calendar month.
+      sla_uptime_pct: 99.9
+      sla_plan_scope: all-paid
+      note: The only money back is a prorated refund of prepaid fees for post-termination periods, which follows
+        the termination right rather than compensating the missed level, so credit is scored absent.
+    c:
+      sla_number:
+        status: present
+        quote: 1.5 Availability, Quality Guarantee. ZoomInfo guarantees that the ZoomInfo Technology will be available
+          at least 99.9% of the time in a given calendar month. In
+      sla_credit:
+        status: present
+        quote: guaranteed levels within 3 months of such notice, Licensee may terminate this Agreement upon notice
+          to ZoomInfo and shall be entitled to a prorated refund of
+      sla_termination_right:
+        status: present
+        quote: guaranteed levels within 3 months of such notice, Licensee may terminate this Agreement upon notice
+          to ZoomInfo and shall be entitled to a prorated refund of
+      sla_credits_sole_remedy:
+        status: absent
+      sla_obligation:
+        value: firm
+        quote: 1.5 Availability, Quality Guarantee. ZoomInfo guarantees that the ZoomInfo Technology will be available
+          at least 99.9% of the time in a given calendar month. In
+      sla_uptime_pct: 99.9
+      sla_plan_scope: all-paid
+      note: No service credits; the only remedy is termination plus a prorated refund of prepaid fees, counted as
+        a refund under sla_credit; no service-credit sole-remedy language.
+  settled:
+    sla_number: present
+    sla_uptime_pct: 99.9
+    sla_obligation: firm
+    sla_credit: present
+    sla_termination_right: present
+    sla_plan_scope: all-paid
+    sla_credits_sole_remedy: absent
+  outcome: kept
+  now: present
+- vendor: Zscaler
+  was: present
+  texts_read:
+  - role: sla
+    document: Zscaler SLA Support (Service Level Agreements)
+    url: https://www.zscaler.com/legal/sla-support
+    source: null
+    words: 8265
+    sha256: f46a86f6dbc2fc0126c176067345c8563c9806368126c11a58ca54451a5b2b94
+    given: whole
+  readings:
+    a:
+      sla_number:
+        status: present
+        quote: The SaaS will be available to accept and process 99.999% of Customer’s Transactions and Sessions
+          during every month Customer uses the SaaS (the “ZIA Service
+      sla_credit:
+        status: present
+        quote: 'Failure to meet this ZIA Service Availability Agreement results in a Service Credit as follows:'
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: present
+        quote: The Service Credits set forth in the Service Level Agreements shall be Customer’s sole and exclusive
+          remedy for any failure by Zscaler to meet the
+      sla_obligation:
+        value: firm
+        quote: The SaaS will be available to accept and process 99.999% of Customer’s Transactions and Sessions
+          during every month Customer uses the SaaS (the “ZIA Service
+      sla_uptime_pct: 99.999
+      sla_plan_scope: all-paid
+      note: Scored on ZIA (Secure Internet Access) as the flagship service; other products carry 99.999%, 99.99%,
+        99.9% or 98% levels.
+    b:
+      sla_number:
+        status: present
+        quote: The SaaS will be available to accept and process 99.999% of Customer’s Transactions and Sessions
+          during every month Customer uses the SaaS (the “ZIA Service
+      sla_credit:
+        status: present
+        quote: 'Failure to meet this ZIA Service Availability Agreement results in a Service Credit as follows:'
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: present
+        quote: 2.3 The Service Credits set forth in the Service Level Agreements shall be Customer’s sole and exclusive
+          remedy for any failure by Zscaler to meet the
+      sla_obligation:
+        value: firm
+        quote: The SaaS will be available to accept and process 99.999% of Customer’s Transactions and Sessions
+          during every month Customer uses the SaaS (the “ZIA Service
+      sla_uptime_pct: 99.999
+      sla_plan_scope: all-paid
+      note: Scored on ZIA (flagship Secure Internet Access); many other products carry their own levels.
+  settled:
+    sla_number: present
+    sla_uptime_pct: 99.999
+    sla_obligation: firm
+    sla_credit: present
+    sla_termination_right: absent
+    sla_plan_scope: all-paid
+    sla_credits_sole_remedy: present
+  outcome: kept
+  now: present
+- vendor: Zuora
+  was: present
+  texts_read:
+  - role: sla
+    document: Service Level Agreements (Zuora product documentation)
+    url: https://docs.zuora.com/en/support-and-policies/service-level-agreements
+    source: null
+    words: 2032
+    sha256: 133bbc7a2fb441b7691935c792eb6d9f69dd1431d7c04206215604ed70ffde08
+    given: whole
+  readings:
+    a:
+      sla_number:
+        status: present
+        quote: The Quarterly Uptime Percentage for the Service will be ninety-nine and nine-tenths percent (99.9%)
+      sla_credit:
+        status: present
+        quote: for each calendar month in such qualifying quarter during which the Monthly Uptime Percentage was
+          below 99.9% but at or above 99.0%, a service credit
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: present
+        quote: Customer is negatively impacted thereby, then as Customer's sole and exclusive remedy, and only upon
+          Customer's written request
+      sla_obligation:
+        value: firm
+        quote: The Quarterly Uptime Percentage for the Service will be ninety-nine and nine-tenths percent (99.9%)
+      sla_uptime_pct: 99.9
+      sla_plan_scope: plan-gated
+      note: Termination right in the file attaches only to missed support response times, not the uptime level;
+        Growth/Core tiers carry no service level.
+    b:
+      sla_number:
+        status: present
+        quote: The Quarterly Uptime Percentage for the Service will be ninety-nine and nine-tenths percent (99.9%)
+          (the "Uptime Commitment").
+      sla_credit:
+        status: present
+        quote: A. for each calendar month in such qualifying quarter during which the Monthly Uptime Percentage
+          was below 99.9% but at or above 99.0%, a service credit
+      sla_termination_right:
+        status: absent
+      sla_credits_sole_remedy:
+        status: present
+        quote: Customer is negatively impacted thereby, then as Customer's sole and exclusive remedy, and only upon
+          Customer's written request in accordance with Section 4
+      sla_obligation:
+        value: firm
+        quote: The Quarterly Uptime Percentage for the Service will be ninety-nine and nine-tenths percent (99.9%)
+          (the "Uptime Commitment").
+      sla_uptime_pct: 99.9
+      sla_plan_scope: plan-gated
+      note: The termination rights in the file attach only to missed support response times, not to the uptime level,
+        so termination is absent.
+  settled:
+    sla_number: present
+    sla_uptime_pct: 99.9
+    sla_obligation: firm
+    sla_credit: present
+    sla_termination_right: absent
+    sla_plan_scope: plan-gated
+    sla_credits_sole_remedy: present
+  corrected:
+  - 'sla_termination_right: present -> absent'
+  outcome: kept
+  now: present

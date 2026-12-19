@@ -950,6 +950,74 @@ class NdaCorpus(unittest.TestCase):
             self.assertFalse([v for v in r["against_corpus_record"].values() if v.endswith("-> absent")])
         self.assertNotIn("gcloud", json.dumps(sorted(IX["corpora"])))     # named cases: no corpus, no figure
 
+    def test_sla_recheck_records_follow_from_its_readings(self):
+        sys.path.insert(0, SCRIPTS)
+        import vendor_sla_recheck as r
+        rc = r.load(r.RECHECK)
+        recs = {v["vendor"]: v for v in r.load(r.CORPUS)["vendors"]}
+        self.assertEqual(len(rc["vendors"]), 23)
+        for e in rc["vendors"]:
+            rec, f = recs[e["vendor"]], recs[e["vendor"]]["fields"]
+            self.assertTrue(e["finding"])
+            if e.get("later"):                  # moved afterwards, by the re-score under the amended rule
+                self.assertIn(e["outcome"], ("split", "convention"))
+                self.assertEqual(f["sla_commitment"]["status"], "present")
+                continue
+            self.assertEqual(f["sla_commitment"]["status"], e["now"], e["vendor"])
+            if e["outcome"] == "present":       # only where two readings agree on a number
+                fields, _ = r.settle(e)
+                self.assertEqual({k: f.get(k) for k in ("sla_commitment", "sla_uptime_pct", "sla_plan_scope")},
+                                 {k: fields[k] for k in ("sla_commitment", "sla_uptime_pct", "sla_plan_scope")})
+                self.assertEqual(rec["sla_document"], e["sla_read"]["document"])
+                for rd in e["readings"].values():
+                    self.assertNotIn("quotes_not_found", rd)
+            else:                               # nothing else gains an SLA, and none is lost
+                self.assertNotEqual(e["now"], "present", e["vendor"])
+                self.assertEqual(e["now"], "unclear" if e["was"] == "unclear" or e["outcome"] == "unclear"
+                                 else "absent", e["vendor"])
+                if e.get("readings"):
+                    self.assertIsNone(r.settle(e)[0])
+
+    def test_sla_rescore_records_follow_from_its_readings(self):
+        """Rule of 2026-12-19: any undertaken uptime number is an SLA; framing and remedy apart."""
+        sys.path.insert(0, SCRIPTS)
+        import vendor_sla_rescore as r
+        doc = r.load(r.RESCORE)
+        recs = {v["vendor"]: v for v in r.load(r.CORPUS)["vendors"]}
+        self.assertEqual({e["vendor"] for e in doc["vendors"]}, set(recs))
+        moved = []
+        for e in doc["vendors"]:
+            f = recs[e["vendor"]]["fields"]
+            self.assertEqual(f["sla_commitment"]["status"], e["now"], e["vendor"])
+            if e["now"] != "present":
+                self.assertNotIn("sla_obligation", f)
+                self.assertNotIn("sla_remedy", f)
+                self.assertEqual(e["now"], e["was"])        # the re-score takes no SLA away
+                continue
+            for rd in (e.get("readings") or {}).values():
+                self.assertNotIn("quotes_not_found", rd)
+            if not e.get("readings"):                       # text not fetched: kept, details unclear
+                self.assertEqual((f["sla_obligation"], f["sla_remedy"]), ("unclear", "unclear"))
+                continue
+            s = r.settle(e)
+            if s["sla_number"][0] != "present":             # the readers found no number: listed, unchanged
+                self.assertTrue(e["differs_from_record"])
+                self.assertEqual(f["sla_obligation"], "unclear")
+                continue
+            self.assertEqual(f["sla_obligation"], s["sla_obligation"][0] if s["sla_obligation"][0]
+                             in ("firm", "efforts") else "unclear", e["vendor"])
+            self.assertEqual(f["sla_remedy"], r.REMEDY.get((s["sla_credit"][0],
+                             f["sla_termination_right"]["status"]), "unclear"), e["vendor"])
+            if e["was"] != "present":
+                moved.append(e["vendor"])
+                self.assertEqual(f["sla_uptime_pct"], s["sla_uptime_pct"][0])
+                self.assertTrue(f["sla_commitment"]["quote"])
+        self.assertEqual(sorted(moved), ["Brevo", "DeepL", "New Relic"])
+        for pid in ("vendor-sla-obligation", "vendor-sla-remedy"):
+            self.assertIn("no accuracy check", P[pid]["caveat"])
+            self.assertNotIn("reader_check", P[pid])
+        self.assertIn("RULE CHANGED 2026-12-19", P["vendor-sla-commitment"]["caveat"])
+
     def test_kleister_check_follows_from_its_readings(self):
         sys.path.insert(0, SCRIPTS)
         import check_nda_reader_kleister as k

@@ -138,6 +138,9 @@ page still matches the index.
   same reader, reading 50 ContractNLI documents blind, gave the annotators' label on at least
   90% of them. Standstill, employee non-solicit period and term are also recorded; ContractNLI
   does not label them, so they are quote-audited extraction with no agreement rate and say so.
+  Governing law is indexed too (`edgar-nda-governing-law`): the reader named the jurisdiction
+  Kleister-NDA's human labels give on 59 of 60 of its NDAs read blind. The same check does not
+  certify the term, which Kleister-NDA defines differently.
   The only dated NDA lens, and a narrow one: public-company M&A.
   (9) EDGAR private-target purchase agreements, 2022 onward — 150 drawn at random from 975
   stock, equity and asset purchase agreements filed as `EX-2` exhibits to 8-Ks, each MODEL-READ
@@ -501,7 +504,7 @@ Sources considered for the index, and where each one stands.
 | Enterprise vendors tried on 2026-12-02 and not obtained | Open | A plain client was refused or got no document from Snowflake, ServiceNow, SAP, Notion (script-rendered), IBM, Box, Canva, SentinelOne, Wiz, JFrog, CircleCI, Sentry, Contentful, Five9 (agreement page), GitHub Copilot terms; hosts not allowed in the build environment for Qualtrics, Gong, Klaviyo, Freshworks, RingCentral, Intercom. Oracle and Adobe are now in the corpus |
 | Largest enterprise vendors still missing (Oracle public terms, Snowflake, SAP, ServiceNow, Adobe) | Superseded 2026-12-02 by the row above | Tried with a headless browser on 2026-11-29: Snowflake, Adobe and ServiceNow refuse automated clients (bot protection); SAP's index loads but its document downloads are refused; Oracle's agreement list is served by a search service that could not be read |
 | Vendors' DPAs and SLAs | Mostly shipped 2026-11-29 (26 vendors) | Breach notification is still unclear for 7 of those records: Automattic (the DPA is requested through a wordpress.com support page, a host outside the allowed list), Salesforce (site refuses automated clients), Tresorit, Windsurf and Scribe (DPA sits on a host outside the allowed list), HackerOne and Intric (no public DPA found). Superhuman's DPA was read on 2026-12-04. SLAs remain unread for most vendors |
-| Kleister-NDA | Used 2026-12-19 as a reader check, not bundled | Human labels for NDA jurisdiction, date and term; no licence stated. The NDA reader's governing law (59/60) and agreement year (41/41) pass; its term does not, because Kleister labels the contract's length and the rubric the end of the confidentiality obligations (`data/nda-kleister-audit.json`) |
+| Kleister-NDA | Used 2026-12-19 as a reader check, not bundled; `edgar-nda-governing-law` rests on it | Human labels for NDA jurisdiction, date and term; no licence stated. The NDA reader's governing law (59/60) and agreement year (41/41) pass; its term does not, because Kleister labels the contract's length and the rubric the end of the confidentiality obligations (`data/nda-kleister-audit.json`) |
 | G-Cloud 15 supplier terms (UK Digital Marketplace) | Open | Reachable on 2026-12-19: 46,912 services, 11,894 in the SaaS lot, each with a terms and a service-definition PDF. UK public-sector paper, so its own stratum; the candidate for the thin SLA fields |
 | SRS Acquiom deal terms study; Common Paper benchmark report | Open, as citable context only | Proprietary. The only outside figures for the private-deal lens and for signed SaaS terms; never blended into a figure |
 | Columbia definitive M&A agreements corpus | Open | About 7,900 agreements, 2000-2020, machine-extracted provisions; host not reachable from the build session on 2026-12-19, licence unread |

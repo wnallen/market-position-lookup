@@ -940,6 +940,11 @@ class NdaCorpus(unittest.TestCase):
         self.assertEqual(len(yaml.safe_load(text)["readings"]), 60)
         self.assertNotIn("quote", text)                 # nothing of Kleister-NDA's text is bundled
         self.assertFalse(audit["fields"]["term_months"]["passes"])   # so the term stays unchecked
+        law = P["edgar-nda-governing-law"]
+        self.assertTrue(audit["fields"]["governing_law"]["passes"])
+        self.assertEqual(law["reader_check"]["agreement"], audit["fields"]["governing_law"]["agreement"])
+        s = law["strata"]["all"]
+        self.assertEqual(s["n"] + s["multiple_excluded"] + s["none_or_quote_not_found"], 143)
         for slug in ("edgar-nda-term-stated", "edgar-nda-term-magnitude"):
             self.assertIn("NOT checked against expert labels", P[slug]["caveat"])
 
@@ -964,6 +969,10 @@ class NdaCorpus(unittest.TestCase):
         for pid, p in self.pos.items():
             if pid == "edgar-nda-residuals":
                 pass
+            elif pid == "edgar-nda-governing-law":   # checked against Kleister-NDA, not ContractNLI
+                self.assertEqual(p["reader_check"]["kind"], "kleister-nda")
+                self.assertGreaterEqual(p["reader_check"]["agreement"], 0.90)
+                continue
             elif pid in nli:      # a checked hypothesis prints its agreement rate and its twin
                 self.assertIn("MODEL-READ", p["caveat"], pid)
                 self.assertGreaterEqual(p["reader_check"]["agreement"], 0.90, pid)

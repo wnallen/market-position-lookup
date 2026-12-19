@@ -7,6 +7,14 @@ that were not published; the candidates table in `README.md` carries their concl
 
 - **Unreleased**
 
+  - **2026-12-19** — governing law in deal NDAs: 289 -> 290 positions; no existing figure moved.
+    `edgar-nda-governing-law` (categorical) is built by `build_index_nda_edgar.py` from the
+    governing law already read for the 143 deal NDAs, and only while the reader's governing law
+    passes its check against Kleister-NDA's labels (59/60, below). Delaware 99/143, New York
+    21, California 6, Massachusetts 5, England and Wales 3; none named more than one law or
+    none. Joined to the `governing-law` concept beside the CUAD and vendor lenses; alias
+    "nda governing law". The term positions are unchanged and still unchecked.
+
   - **2026-12-19** — the NDA reader checked against Kleister-NDA; no figure, caveat or position
     moved. Kleister-NDA (Stanislawek et al., ICDAR 2021; `applicaai/kleister-nda` at commit
     `c2c7bf0`) is 540 EDGAR NDAs with human labels for party, jurisdiction, effective date and

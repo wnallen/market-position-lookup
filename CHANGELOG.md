@@ -7,6 +7,55 @@ that were not published; the candidates table in `README.md` carries their concl
 
 - **Unreleased**
 
+  - **2026-12-19** — G-Cloud 15 supplier terms of vendors already in the corpus, as named
+    cases; no figure, position or gate moved. Of the 113 vendors, ten are themselves G-Cloud 15
+    suppliers with a readable terms PDF (Zendesk, Zoom, Anthropic, Amazon Web Services,
+    Databricks, Workday, Microsoft, Google Cloud, Oracle, Synthesia); the rest are sold there
+    through resellers or not at all, three name matches were namesakes, and Figma lists a
+    service with no terms. Each PDF is pinned by URL and SHA-256
+    (`data/vendor-gcloud-manifest.yaml`), was read once under
+    `references/vendor-second-reading-rubric.md`, and is set field by field beside the
+    vendor's record (`data/vendor-gcloud-readings.yaml`; `scripts/vendor_gcloud.py
+    fetch | prepare | collect | show`). No quote failed its check. 136 calls the same as the
+    record, 13 that differ with a quote or value behind them, 9 that answer a field the record
+    leaves unclear or unread, 22 not found in the document read. Supplier terms are often an overlay on general terms brought in
+    by link (Amazon Web Services, Anthropic, Oracle), so a term not found here is recorded as
+    "not in this document" and never as a move. Among the differences: Databricks commits to
+    99.9% uptime with credits to 25% here and has no SLA in its public agreement; Anthropic
+    and Synthesia carry a higher ceiling for named claims; Workday states a renewal price
+    formula and reads as opt-out on model training. Ten vendors cannot lift the SLA slices
+    past their gate, and these are UK public-sector terms under a call-off contract that
+    overrides them, so they stay out of every denominator. Not yet shown by `vendor NAME` or
+    the workbench.
+
+  - **2026-12-19** — governing law in deal NDAs: 289 -> 290 positions; no existing figure moved.
+    `edgar-nda-governing-law` (categorical) is built by `build_index_nda_edgar.py` from the
+    governing law already read for the 143 deal NDAs, and only while the reader's governing law
+    passes its check against Kleister-NDA's labels (59/60, below). Delaware 99/143, New York
+    21, California 6, Massachusetts 5, England and Wales 3; none named more than one law or
+    none. Joined to the `governing-law` concept beside the CUAD and vendor lenses; alias
+    "nda governing law". The term positions are unchanged and still unchecked.
+
+  - **2026-12-19** — the NDA reader checked against Kleister-NDA; no figure, caveat or position
+    moved. Kleister-NDA (Stanislawek et al., ICDAR 2021; `applicaai/kleister-nda` at commit
+    `c2c7bf0`) is 540 EDGAR NDAs with human labels for party, jurisdiction, effective date and
+    term: the only human labels found for fields ContractNLI does not carry. Sixty of its
+    labelled documents (30 with a term, 30 without, seed 20261219) were read blind under
+    `references/nda-reading-rubric.md`, unchanged, by `scripts/check_nda_reader_kleister.py`
+    (`prepare | collect | score`), with the pass rule of 90% set beforehand. Governing law
+    59/60 (98%, interval 91%-100%) and agreement year 41/41 pass. Term stated 50/60 (83%) and
+    term length 22/28 (79%) do not, and the check cannot settle them: Kleister-NDA labels the
+    length of the contract, the rubric the end of the confidentiality obligations with any
+    survival period added, and in all six length disagreements the reader's quote states the
+    period it recorded. So `edgar-nda-term-stated` and `edgar-nda-term-magnitude` keep their
+    "NOT checked against expert labels" caveat. Governing law in deal NDAs is read for all 143
+    agreements and now has a passing check, but is not yet a position. Kleister-NDA's
+    repository states no licence: neither its text nor its labels are bundled
+    (`data/nda-kleister-readings.yaml` holds file names, the reader's values and match flags;
+    `data/nda-kleister-audit.json` the rates), and `collect` needs a checkout. Also found
+    reachable and not yet harvested: the UK Digital Marketplace's G-Cloud 15 catalogue
+    (46,912 services, 11,894 in the SaaS lot, each with a terms PDF).
+
   - **2026-12-19** — payment terms in signed agreements: 279 -> 289 positions, 12 -> 13
     corpora, 23 -> 20 known gaps; no existing figure moved. Every exhibit of the 275 EX-10
     relationships (295 exhibits) was read again under `references/ex10-payment-rubric.md`,

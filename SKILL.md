@@ -567,7 +567,7 @@ python3 scripts/build_index_ex10_clauses.py build --into data/market-index.yaml
 python3 scripts/build_index_ex10_payment.py build --into data/market-index.yaml
 python3 scripts/build_index_nda_edgar.py build --into data/market-index.yaml
 python3 scripts/build_index_private_edgar.py build --into data/market-index.yaml
-python3 scripts/query_market.py validate    # expect 289 positions across 13 corpora (113 vendors; 275 EX-10 relationships)
+python3 scripts/query_market.py validate    # expect 290 positions across 13 corpora (113 vendors; 275 EX-10 relationships)
 python3 scripts/build_exemplars_acord.py --acord-dir "ACORD Dataset & ReadMe (external)"
 python3 scripts/build_workbench.py          # the shipped workbench must follow the index
 python3 scripts/rebuild_check.py            # the whole recipe in a scratch copy, compared with what is shipped

@@ -447,6 +447,10 @@ corpora:
       documents give each rate an interval of about 8 points either way.'
     - Standstill, employee non-solicit period and term are NOT labelled by ContractNLI. They are indexed as quote-audited
       extraction with no agreement rate, and each says so in its caveat.
+    - 'Governing law is not labelled by ContractNLI either; the reader''s governing law was checked against Kleister-NDA''s
+      human labels on sixty documents read blind (data/nda-kleister-audit.json) and is indexed on the strength of
+      that. The same check does not certify the term: Kleister-NDA labels the contract''s length, the rubric the
+      end of the confidentiality obligations.'
     - 'Population: the confidentiality agreement a bidder and a target signed before a tender offer, filed because
       the offer rules require it. Negotiated, public-company, M&A; SIC 2834 (pharmaceuticals) leads. It is not ordinary
       commercial NDA practice.'
@@ -41649,3 +41653,84 @@ positions:
       agreement: 1.0
       compared: 29
     source_presence_position: edgar-ex10-late-payment-interest
+  edgar-nda-governing-law:
+    corpus: edgar-nda-tender-2022
+    kind: categorical
+    short_description: Governing law, jurisdiction breakdown (deal NDAs, 2022 onward)
+    hypothesis: The single state or country whose law governs the agreement. Denominator = agreements that name
+      exactly one; agreements naming more than one (multiple_excluded), and those naming none or whose quote was
+      not found (none_or_quote_not_found), are excluded and counted.
+    strata:
+      all:
+        n: 143
+        counts:
+          California: 6
+          Colorado: 1
+          Delaware: 99
+          England and Wales: 3
+          Indiana: 2
+          Massachusetts: 5
+          Netherlands: 1
+          Nevada: 2
+          New York: 21
+          North Carolina: 1
+          Sweden: 1
+          Washington: 1
+        multiple_excluded: 0
+        none_or_quote_not_found: 0
+      filed-2022:
+        n: 30
+        counts:
+          Delaware: 23
+          England and Wales: 1
+          Massachusetts: 1
+          New York: 5
+        multiple_excluded: 0
+        none_or_quote_not_found: 0
+      filed-2025:
+        n: 35
+        counts:
+          California: 2
+          Delaware: 24
+          England and Wales: 1
+          Indiana: 1
+          Massachusetts: 2
+          New York: 5
+        multiple_excluded: 0
+        none_or_quote_not_found: 0
+      mutual:
+        n: 86
+        counts:
+          California: 5
+          Colorado: 1
+          Delaware: 53
+          England and Wales: 3
+          Indiana: 2
+          Massachusetts: 5
+          Netherlands: 1
+          Nevada: 2
+          New York: 12
+          North Carolina: 1
+          Sweden: 1
+        multiple_excluded: 0
+        none_or_quote_not_found: 0
+      one-way:
+        n: 57
+        counts:
+          California: 1
+          Delaware: 46
+          New York: 9
+          Washington: 1
+        multiple_excluded: 0
+        none_or_quote_not_found: 0
+    caveat: 'MODEL-READ. On 60 Kleister-NDA documents (EDGAR NDAs with human labels; Stanislawek et al. 2021) read
+      blind under the same rubric, the reader named the labelled jurisdiction on 98% (95% interval 91%-100%). Every
+      jurisdiction rests on a quote found verbatim in the filed agreement. The interval on a share is sampling error
+      only. Agreements filed in tender offers: signed before a negotiated public-company acquisition, pharma-heavy,
+      and a different population from ordinary commercial NDAs. Targets of tender offers are mostly Delaware companies,
+      which the breakdown reflects.'
+    reader_check:
+      agreement: 0.9833
+      compared: 60
+      kind: kleister-nda
+    see_also: cuad-governing-law

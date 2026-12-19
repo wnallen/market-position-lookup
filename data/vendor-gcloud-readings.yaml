@@ -1,0 +1,854 @@
+what: 'G-Cloud 15 supplier terms of vendors in the vendor corpus, read under the fixed second-reading rubric and
+  set beside each vendor''s corpus record. Named cases: never counted, never a rate, and no vendor-corpus figure
+  rests on them'
+rubric: references/vendor-second-reading-rubric.md
+read: '2026-12-19'
+reader: a general-purpose model; one reading per document, no second reader
+against_corpus_record: 'same | moved: <corpus record> -> <G-Cloud terms> | answers: <call> where the corpus record
+  is unclear or unread | not in this document: the reader did not find the term here, which says nothing about the
+  vendor''s other terms'
+vendors: 10
+readings:
+- vendor: Zendesk
+  corpus_record: Zendesk
+  supplier: Zendesk, Inc.
+  service: Zendesk
+  title: For the purposes of a Call-off Contract under G-cloud
+  url: https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-15/documents/580535/852451308301921-terms-and-conditions-2026-01-14-2301.pdf
+  sha256: fd91ca26cb34686350473c1ce2b6e21b55c90794c1583001b506dffbcff03c66
+  words: 4675
+  fields:
+    liability_cap:
+      status: present
+      quote: NO EVENT EXCEED THE AMOUNTS PAID OR PAYABLE BY CUSTOMER FOR THE SERVICES
+    auto_renewal:
+      status: present
+      quote: or the Order Form states otherwise, the Subscription Term will automatically renew for an equivalent
+    customer_tfc:
+      status: absent
+    unilateral_amendment:
+      status: present
+      quote: Amendment. Zendesk may amend this Agreement from time to time, in which case the new
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: Zendesk IP Indemnity. Zendesk will defend the Customer against any IP Claim and will indemnify
+    warranty_disclaimer:
+      status: present
+      quote: IS” AND “AS AVAILABLE,” AND ZENDESK EXPRESSLY DISCLAIMS ALL OTHER WARRANTIES,
+    dpa_available:
+      status: present
+      quote: Data Privacy and Security. The Data Processing Agreement is incorporated by reference and
+    publicity_rights:
+      status: absent
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: unclear
+    sla_credits_sole_remedy:
+      status: unclear
+    breach_notification:
+      status: unclear
+    suspension_right:
+      status: present
+      quote: 'Suspension. Zendesk may limit or suspend Customer''s access to the Services if: (i) Customer'
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: present
+      quote: features. If Customer opts-in, such features will be subject to the Early Access Terms rather than
+        this
+    customer_data_training:
+      value: not-addressed
+    cap_basis: fees-lookback
+    cap_lookback_months: 12
+    renewal_notice_days: 30
+  quotes_not_found: []
+  against_corpus_record:
+    liability_cap: same
+    auto_renewal: same
+    customer_tfc: same
+    unilateral_amendment: same
+    arbitration: same
+    class_action_waiver: same
+    vendor_ip_indemnity: same
+    warranty_disclaimer: same
+    dpa_available: same
+    publicity_rights: same
+    liability_supercap: same
+    suspension_right: same
+    renewal_price_increase_cap: same
+    beta_carveout: same
+    cap_basis: same
+    customer_data_training: same
+    cap_lookback_months: same
+    renewal_notice_days: same
+- vendor: Zoom
+  corpus_record: Zoom
+  supplier: Zoom Communications, Inc
+  service: Zoom Contact Center
+  title: 'This document contains: - Zoom Terms of Service -'
+  url: https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-15/documents/708617/112368496489124-terms-and-conditions-2026-01-19-2144.pdf
+  sha256: 7df5575da9008cc2cf47bb6ea9ad23b91f1eced5630382f7b8faa37bf86f6c9a
+  words: 19028
+  fields:
+    liability_cap:
+      status: present
+      quote: TO THIS AGREEMENT, EXCEEDING THE AMOUNT ACTUALLY PAID BY YOU FOR
+    auto_renewal:
+      status: present
+      quote: applicable Law prohibits automatic renewal, each Renewal Term for the Services will begin
+    customer_tfc:
+      status: absent
+    unilateral_amendment:
+      status: present
+      quote: 15.1 General Changes. Zoom may make modifications, deletions, and additions to this Agreement
+    arbitration:
+      status: present
+      quote: You agree to resolve certain disputes with Zoom through binding arbitration (“Arbitration
+    class_action_waiver:
+      status: present
+      quote: The parties expressly waive the right to bring or participate in any kind of class, collective, or
+        mass
+    vendor_ip_indemnity:
+      status: absent
+    warranty_disclaimer:
+      status: present
+      quote: YOU AGREE THAT THE SERVICES AND SOFTWARE ARE PROVIDED “AS IS” AND ZOOM, ITS
+    dpa_available:
+      status: present
+      quote: processing agreement, Zoom will process such personal data subject to Zoom’s Global Data
+    publicity_rights:
+      status: present
+      quote: You grant Zoom permission and the right to (i) identify you as a customer and to use your logo
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: absent
+    sla_credits_sole_remedy:
+      status: not-applicable
+    breach_notification:
+      status: present
+      quote: Zoom will notify you if it becomes aware of an unauthorized disclosure or unauthorized access to
+    suspension_right:
+      status: present
+      quote: or statements, Zoom may (i) immediately suspend your access to the Services, or (ii) terminate this
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: present
+      quote: acknowledge that your use of the services, products, or software are governed by separate Beta
+    customer_data_training:
+      value: no-training
+      quote: communications-like Customer Content (such as poll results, whiteboard and reactions) to train
+    cap_basis: fees-lookback
+    cap_lookback_months: 12
+    renewal_notice_days: 30
+  quotes_not_found: []
+  against_corpus_record:
+    liability_cap: same
+    auto_renewal: same
+    customer_tfc: same
+    unilateral_amendment: same
+    arbitration: same
+    class_action_waiver: same
+    vendor_ip_indemnity: same
+    warranty_disclaimer: same
+    dpa_available: same
+    publicity_rights: same
+    liability_supercap: same
+    sla_commitment: same
+    breach_notification: same
+    suspension_right: same
+    renewal_price_increase_cap: same
+    beta_carveout: same
+    cap_basis: same
+    customer_data_training: same
+    cap_lookback_months: same
+    renewal_notice_days: same
+- vendor: Anthropic
+  corpus_record: Anthropic
+  supplier: Anthropic Ireland Limited
+  service: 'Anthropic Frontier AI: Agentic AI Collaboration and Workflow Integration - Claude'
+  title: 'Anthropic Frontier AI: Agentic AI Collaboration and Workflow Integration'
+  url: https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-15/documents/724672/797234712141163-terms-and-conditions-2026-01-16-1121.pdf
+  sha256: 50978c5e3e662210ac1d6901d5db9770bc0d9c15b85b4a77c3d848f769ba29d1
+  words: 1359
+  fields:
+    liability_cap:
+      status: present
+      quote: Greater of £500,000 or 125% of Estimated Yearly
+    auto_renewal:
+      status: unclear
+    customer_tfc:
+      status: unclear
+    unilateral_amendment:
+      status: unclear
+    arbitration:
+      status: unclear
+    class_action_waiver:
+      status: unclear
+    vendor_ip_indemnity:
+      status: unclear
+    warranty_disclaimer:
+      status: absent
+    dpa_available:
+      status: present
+      quote: The Anthropic Data Processing Agreement supplements Joint Schedule 10 (Processing Data)
+    publicity_rights:
+      status: unclear
+    output_ownership:
+      status: unclear
+    output_ip_indemnity:
+      status: unclear
+    model_deprecation_notice:
+      status: present
+      quote: Anthropic will provide not less than 30 days' prior written notice of Service
+    liability_supercap:
+      status: present
+      quote: Data Protection liability £10,000,000
+    sla_commitment:
+      status: absent
+    sla_credits_sole_remedy:
+      status: not-applicable
+    breach_notification:
+      status: present
+      quote: Security breach notifications will be provided within forty-eight (48) hours in accordance
+    suspension_right:
+      status: present
+      quote: Immediate suspension permitted; notify Buyer as
+    renewal_price_increase_cap:
+      status: unclear
+    beta_carveout:
+      status: present
+      quote: Beta Services remain provided "as-is" on a temporary basis and will be called out in a
+    customer_data_training:
+      value: no-training
+      quote: The prohibition on training models on Customer Content in Section B of the Anthropic
+    cap_basis: greater-of
+    breach_notification_hours: 48
+  quotes_not_found: []
+  against_corpus_record:
+    liability_cap: same
+    warranty_disclaimer: not in this document
+    dpa_available: same
+    model_deprecation_notice: 'moved: absent -> present'
+    liability_supercap: 'moved: absent -> present'
+    sla_commitment: same
+    breach_notification: same
+    suspension_right: same
+    beta_carveout: 'moved: absent -> present'
+    cap_basis: 'moved: fees-lookback -> greater-of'
+    customer_data_training: same
+    breach_notification_hours: same
+- vendor: Amazon Web Services
+  corpus_record: Amazon Web Services
+  supplier: AMAZON WEB SERVICES EMEA SARL, UK BRANCH
+  service: 'AWS Training: AWS Cloud Practitioner Essentials'
+  title: UK G-Cloud 15 Framework Agreement AWS EMEA SARL, UK
+  url: https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-15/documents/93253/382901129400782-terms-and-conditions-2026-01-29-2329.pdf
+  sha256: fd2deacd9a72859ad3d42f2955736c572c31147ce25038022dad520af8341128
+  words: 3671
+  fields:
+    liability_cap:
+      status: absent
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: absent
+    unilateral_amendment:
+      status: present
+      quote: The Buyer acknowledges that these Supplier Terms may be updated from time to time.
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: absent
+    warranty_disclaimer:
+      status: unclear
+    dpa_available:
+      status: present
+      quote: 'a. AWS Data Processing Addendum: https://d1.awsstatic.com/legal/aws-dpa/aws-dpa.pdf; and'
+    publicity_rights:
+      status: absent
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: unclear
+    sla_credits_sole_remedy:
+      status: unclear
+    breach_notification:
+      status: present
+      quote: results in loss, disclosure, or alteration of Customer Content (each a "Security Event"), AWS will
+        promptly (i) notify
+    suspension_right:
+      status: unclear
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: absent
+    customer_data_training:
+      value: not-addressed
+  quotes_not_found: []
+  against_corpus_record:
+    liability_cap: not in this document
+    auto_renewal: same
+    customer_tfc: not in this document
+    unilateral_amendment: same
+    arbitration: not in this document
+    class_action_waiver: not in this document
+    vendor_ip_indemnity: not in this document
+    dpa_available: 'answers: present'
+    publicity_rights: same
+    liability_supercap: same
+    breach_notification: same
+    renewal_price_increase_cap: same
+    beta_carveout: same
+    customer_data_training: same
+- vendor: Databricks
+  corpus_record: Databricks
+  supplier: Databricks Inc.
+  service: Databricks Data Intelligence Platform
+  title: Master Cloud Services Agreement 1. Definitions. Defined terms in
+  url: https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-15/documents/720473/449124673910588-terms-and-conditions-2026-01-30-0904.pdf
+  sha256: dca456941c45ffb48442b9efa26098a967bb48c3cd5ab6902620aba45afd602b
+  words: 3339
+  fields:
+    liability_cap:
+      status: absent
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: absent
+    unilateral_amendment:
+      status: absent
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: absent
+    warranty_disclaimer:
+      status: absent
+    dpa_available:
+      status: present
+      quote: 'The Data Processing Agreement available at: https://www.databricks.com/legal/databricks-data-processing-addendum'
+    publicity_rights:
+      status: absent
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: present
+      quote: a Monthly Uptime Percentage (defined below) of at least 99.9% (“SLA).
+    sla_credits_sole_remedy:
+      status: present
+      quote: Service Credits are your sole and exclusive remedy for any availability issues relating to the Platform
+    breach_notification:
+      status: unclear
+    suspension_right:
+      status: present
+      quote: avoid suspension provided that Databricks may suspend with immediate effect the Customer’s access and
+        use of
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: present
+      quote: preview, trial, or deprecated (e.g., end-of-support or end-of-life) state;
+    sla_termination_right:
+      status: absent
+    customer_data_training:
+      value: not-addressed
+    sla_plan_scope: all-paid
+    sla_uptime_pct: 99.9
+    sla_max_credit_pct: 25
+  quotes_not_found: []
+  against_corpus_record:
+    liability_cap: not in this document
+    auto_renewal: same
+    customer_tfc: same
+    unilateral_amendment: not in this document
+    arbitration: same
+    class_action_waiver: same
+    vendor_ip_indemnity: not in this document
+    warranty_disclaimer: not in this document
+    dpa_available: same
+    publicity_rights: not in this document
+    liability_supercap: not in this document
+    sla_commitment: 'moved: absent -> present'
+    sla_credits_sole_remedy: 'answers: present'
+    suspension_right: same
+    renewal_price_increase_cap: same
+    beta_carveout: same
+    sla_termination_right: not in this document
+    customer_data_training: same
+    sla_plan_scope: 'answers: all-paid'
+    sla_uptime_pct: 'answers: 99.9'
+    sla_max_credit_pct: 'answers: 25'
+- vendor: Workday
+  corpus_record: Workday
+  supplier: WORKDAY LIMITED
+  service: Workday ERP Human Capital Management (HCM)
+  title: Workday ERP Human Capital Management (HCM) Supplier Terms G-Cloud
+  url: https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-15/documents/725255/116783565890363-terms-and-conditions-2026-01-29-1750.pdf
+  sha256: 02d0dc4027f2eb86547df747992d373bb9eb484fd15f052dbced6c6fa9364798
+  words: 40846
+  fields:
+    liability_cap:
+      status: present
+      quote: paid or payable under this Agreement during the immediately preceding 12-month period for the Service
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: absent
+    unilateral_amendment:
+      status: present
+      quote: Workday may revise this AUP by posting an updated version
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: Workday will defend Customer, at Workday’s expense, against any third-party
+    warranty_disclaimer:
+      status: present
+      quote: specifically disclaims all implied warranties, including any warranties of merchantability or fitness
+        for a
+    dpa_available:
+      status: present
+      quote: Personal Data will only be processed in accordance with the Data Processing Exhibit.
+    publicity_rights:
+      status: present
+      quote: Workday may reference Customer (including use of its logo) as a customer of Workday (i) in all Workday
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: present
+      quote: security, or privacy obligations, the breaching party’s total aggregate liability will be increased
+        to fees paid
+    sla_commitment:
+      status: present
+      quote: Workday’s Service Availability commitment for a given calendar month is 99.9%.
+    sla_credits_sole_remedy:
+      status: present
+      quote: remedies in this clause are Customer’s exclusive remedies for any Failure.
+    breach_notification:
+      status: present
+      quote: promptly notify the other party, unless legally prohibited from doing so, within 48 hours or any shorter
+    suspension_right:
+      status: present
+      quote: Immediate suspension of Your right to access or upload Content to the Workday Products;
+    renewal_price_increase_cap:
+      status: present
+      quote: Base Subscription Fee x (1+ (5% Innovation Index + Renewal Term CPI))
+    beta_carveout:
+      status: present
+      quote: change and/or removal at Workday’s sole discretion, and may therefore be used by
+    sla_termination_right:
+      status: absent
+    customer_data_training:
+      value: opt-out
+      quote: Customer Content is used to train and improve Workday’s artificial intelligence and
+    cap_basis: fees-lookback
+    sla_plan_scope: all-paid
+    cap_lookback_months: 12
+    breach_notification_hours: 48
+    sla_uptime_pct: 99.9
+    sla_max_credit_pct: 30
+  quotes_not_found: []
+  against_corpus_record:
+    liability_cap: same
+    auto_renewal: same
+    customer_tfc: same
+    unilateral_amendment: same
+    arbitration: same
+    class_action_waiver: same
+    vendor_ip_indemnity: same
+    warranty_disclaimer: same
+    dpa_available: same
+    publicity_rights: 'moved: absent -> present'
+    liability_supercap: same
+    sla_commitment: same
+    sla_credits_sole_remedy: same
+    breach_notification: same
+    suspension_right: same
+    renewal_price_increase_cap: 'moved: absent -> present'
+    beta_carveout: 'moved: absent -> present'
+    sla_termination_right: same
+    cap_basis: same
+    customer_data_training: 'moved: not-addressed -> opt-out'
+    sla_plan_scope: same
+    cap_lookback_months: same
+    breach_notification_hours: same
+    sla_uptime_pct: same
+    sla_max_credit_pct: same
+- vendor: Microsoft
+  corpus_record: Microsoft
+  supplier: MICROSOFT LIMITED
+  service: Microsoft Unified Enterprise Support Services (Only available from Microsoft)
+  title: UK Public Sector Business and Services Agreement This Microsoft
+  url: https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-15/documents/92310/781544335920952-terms-and-conditions-2026-01-28-1301.pdf
+  sha256: 4abafc6b3b440fb130fa4a2f97561c47a9c4297d5e0d323c4502b10d9cca94b8
+  words: 16518
+  fields:
+    liability_cap:
+      status: present
+      quote: each Supplemental Agreement is limited to direct damages finally awarded in an amount not to exceed
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: present
+      quote: Either party may terminate this MBSA on 60 days’ notice.
+    unilateral_amendment:
+      status: present
+      quote: except that Microsoft may change the Product Terms and Use Rights from time to time,
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: Microsoft will defend Customer against any third-party claim to the extent it
+    warranty_disclaimer:
+      status: present
+      quote: warranties or conditions and disclaims any other express, implied or statutory
+    dpa_available:
+      status: present
+      quote: incorporated by reference into the Product Terms and other Microsoft agreements.
+    publicity_rights:
+      status: absent
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: unclear
+    sla_credits_sole_remedy:
+      status: unclear
+    breach_notification:
+      status: present
+      quote: promptly and without undue delay (1) notify Customer of the Security Incident; (2) investigate the
+        Security Incident and provide Customer with
+    suspension_right:
+      status: absent
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: present
+      quote: These warranties do not apply to free, trial, pre-
+    customer_data_training:
+      value: not-addressed
+    cap_basis: fees-paid
+    breach_notification_hours: 72
+  quotes_not_found: []
+  against_corpus_record:
+    liability_cap: same
+    auto_renewal: not in this document
+    customer_tfc: same
+    unilateral_amendment: same
+    arbitration: same
+    class_action_waiver: same
+    vendor_ip_indemnity: same
+    warranty_disclaimer: same
+    dpa_available: same
+    publicity_rights: same
+    liability_supercap: same
+    breach_notification: same
+    suspension_right: not in this document
+    renewal_price_increase_cap: not in this document
+    beta_carveout: same
+    cap_basis: 'moved: fees-lookback -> fees-paid'
+    customer_data_training: 'answers: not-addressed'
+    breach_notification_hours: 'answers: 72'
+- vendor: Google Cloud Platform
+  corpus_record: Google Cloud Platform
+  supplier: Google Cloud EMEA Limited
+  service: Google Cloud VMware Engine (GCVE)
+  title: Google Cloud Terms of Service for G-Cloud 15 -
+  url: https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-15/documents/720213/862832750533589-terms-and-conditions-2026-01-30-0916.pdf
+  sha256: 94796dd3681a20f5f214efead613450ccdeb706efddb0b2384e5b667d3fa34f7
+  words: 93789
+  fields:
+    liability_cap:
+      status: present
+      quote: as applicable, is limited to the Fees Customer paid for such Services during
+    auto_renewal:
+      status: present
+      quote: each month, the Order Term will automatically renew for another month, unless
+    customer_tfc:
+      status: present
+      quote: Agreement, Customer may terminate this Agreement for its convenience at any time
+    unilateral_amendment:
+      status: present
+      quote: to this Agreement from time to time. Google will post any update to this Agreement
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: 13.1 Google Indemnification Obligations. Google will defend Customer and its
+    warranty_disclaimer:
+      status: present
+      quote: does not make and expressly disclaims to the fullest extent permitted by
+    dpa_available:
+      status: present
+      quote: process Customer Data in accordance with the Cloud Data Processing Addendum
+    publicity_rights:
+      status: present
+      quote: accordance with the Branding Guidelines. Google may use Customer's name and
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: present
+      quote: '"Agreement"), the Monthly Uptime Percentage will be at least 99.9% in any calendar'
+    sla_credits_sole_remedy:
+      status: present
+      quote: below. This Google Workspace SLA states Customer's sole and exclusive remedy
+    breach_notification:
+      status: present
+      quote: 7.2.1 Incident Notification. Google will notify Customer promptly and without undue
+    suspension_right:
+      status: present
+      quote: immediately Suspend all or part of Customer's use of the Services if (a) Google
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: present
+      quote: without prior notice to Customer and (ii) are not covered by any SLA or Google
+    sla_termination_right:
+      status: absent
+    customer_data_training:
+      value: opt-in
+      quote: 17. Training Restriction. Google will not use Customer Data to train or fine-tune
+    cap_basis: fees-lookback
+    sla_plan_scope: all-paid
+    cap_lookback_months: 12
+    renewal_notice_days: 15
+    sla_uptime_pct: 99.9
+  quotes_not_found: []
+  against_corpus_record:
+    liability_cap: same
+    customer_tfc: same
+    unilateral_amendment: same
+    arbitration: same
+    class_action_waiver: same
+    vendor_ip_indemnity: same
+    warranty_disclaimer: same
+    dpa_available: same
+    publicity_rights: same
+    liability_supercap: same
+    breach_notification: same
+    suspension_right: same
+    renewal_price_increase_cap: same
+    beta_carveout: same
+    cap_basis: same
+    customer_data_training: 'answers: opt-in'
+    cap_lookback_months: same
+- vendor: Oracle
+  corpus_record: Oracle
+  supplier: ORACLE CORPORATION UK LIMITED
+  service: Oracle Base Database
+  title: Framework Schedule 6 (Order Form Template and Call-Off Schedules)
+  url: https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-15/documents/92327/652600213378983-terms-and-conditions-2026-01-30-0646.pdf
+  sha256: 77a80f2213e02c528565720780beca19d16ac6327c83dd9acd130a56a32a417b
+  words: 19069
+  fields:
+    liability_cap:
+      status: present
+      quote: General Terms, shall be subject to the cap in Clause 14.2 of the General Terms (as amended
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: present
+      quote: Termination Payment – Should the Buyer exercise the right to terminate without cause
+    unilateral_amendment:
+      status: present
+      quote: Off Contract Period, we may update the Services and Service Specifications to reflect changes
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: by the courts to the third party claiming infringement or agreed to be paid by Oracle as part of
+    warranty_disclaimer:
+      status: present
+      quote: WHETHER EXPRESS OR IMPLIED, ARE EXPRESSLY EXCLUDED, INCLUDING,
+    dpa_available:
+      status: present
+      quote: 'The version of the Data Processing Agreement applicable to this Call-Off Contract: (i) is'
+    publicity_rights:
+      status: absent
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: unclear
+    sla_commitment:
+      status: unclear
+    sla_credits_sole_remedy:
+      status: unclear
+    breach_notification:
+      status: present
+      quote: Subject to Paragraph 3.6 of this Joint Schedule 10, the Processor shall notify the Controller
+    suspension_right:
+      status: present
+      quote: 'We may suspend Your or Your Users’ access to, or use of, the Services if we believe that: (i)'
+    renewal_price_increase_cap:
+      status: unclear
+    beta_carveout:
+      status: absent
+    customer_data_training:
+      value: unclear
+  quotes_not_found: []
+  against_corpus_record:
+    liability_cap: same
+    auto_renewal: not in this document
+    customer_tfc: 'moved: absent -> present'
+    unilateral_amendment: same
+    arbitration: same
+    class_action_waiver: same
+    vendor_ip_indemnity: same
+    warranty_disclaimer: same
+    dpa_available: same
+    publicity_rights: same
+    breach_notification: same
+    suspension_right: same
+    beta_carveout: same
+- vendor: Synthesia
+  corpus_record: Synthesia
+  supplier: Synthesia Limited
+  service: Synthesia
+  title: Supplier Terms These Supplier Terms supplements and forms a
+  url: https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-15/documents/721659/939837799273649-terms-and-conditions-2026-01-29-1734.pdf
+  sha256: 792ee3f129a5fa38e2eb342aab46b7ed42617eec028ec8d67fe891e31a4e946f
+  words: 6751
+  fields:
+    liability_cap:
+      status: present
+      quote: LIABILITY WILL EXCEED THE TOTAL AMOUNT PAID OR PAYABLE (I.E. THE ESTIMATED YEARLY CHARGES)
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: present
+      quote: cancelable and fees paid are non-refundable. In the event Customer terminates the Contract without
+        reason,
+    unilateral_amendment:
+      status: absent
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: Synthesia Indemnification. In accordance with the Contract, Synthesia shall defend Customer against
+        any third
+    warranty_disclaimer:
+      status: present
+      quote: RELATED COMPONENTS AND INFORMATION ARE PROVIDED ON AN “AS IS” AND “AS AVAILABLE” BASIS
+    dpa_available:
+      status: present
+      quote: addendum at attached hereto as Exhibit A (“DPA”) are hereby incorporated by reference.
+    publicity_rights:
+      status: absent
+    output_ownership:
+      status: present
+      quote: Output. To the extent necessary, Synthesia assigns to Customer all right, title, and interest in and
+        to the
+    output_ip_indemnity:
+      status: absent
+    model_deprecation_notice:
+      status: absent
+    liability_supercap:
+      status: present
+      quote: SYNTHESIA’S AGGREGATE LIABILITY ARISING FROM SUCH BREACH WILL NOT EXCEED THREE TIMES (3X)
+    sla_commitment:
+      status: absent
+    sla_credits_sole_remedy:
+      status: not-applicable
+    breach_notification:
+      status: present
+      quote: Security Incidents. Synthesia shall notify Customer without undue delay of any Security Incident. Any
+        such
+    suspension_right:
+      status: absent
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: present
+      quote: CUSTOMER ACKNOWLEDGES AND AGREES THAT (I) THE BETA SERVICES ARE PROVIDED “AS-IS” WITH
+    customer_data_training:
+      value: permitted
+      quote: the improvement or fine tuning of any artificial intelligence components unless integrated with the
+    cap_basis: fees-lookback
+    cap_lookback_months: 12
+  quotes_not_found: []
+  against_corpus_record:
+    liability_cap: same
+    auto_renewal: not in this document
+    customer_tfc: 'moved: absent -> present'
+    unilateral_amendment: not in this document
+    arbitration: same
+    class_action_waiver: same
+    vendor_ip_indemnity: same
+    warranty_disclaimer: same
+    dpa_available: same
+    publicity_rights: not in this document
+    output_ownership: same
+    output_ip_indemnity: same
+    model_deprecation_notice: same
+    liability_supercap: 'moved: absent -> present'
+    sla_commitment: same
+    breach_notification: same
+    suspension_right: not in this document
+    renewal_price_increase_cap: not in this document
+    beta_carveout: same
+    cap_basis: same
+    customer_data_training: 'answers: permitted'
+    cap_lookback_months: same

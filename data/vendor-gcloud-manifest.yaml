@@ -1,0 +1,127 @@
+what: the G-Cloud 15 supplier-terms PDF read for each vendor of the vendor corpus that is itself a G-Cloud 15 supplier
+source: UK Digital Marketplace, G-Cloud 15 (applytosupply.digitalmarketplace.service.gov.uk); 3,157 suppliers listed
+  on 2026-12-19
+harvested: '2026-12-19'
+matched: 'by name against the supplier list, then by hand: 14 name matches, of which Meta Procurement Ltd, Stripe
+  OLT Consulting Ltd and Harvey Nash Limited are namesakes and left out, and Figma, Inc. lists one service with
+  no terms PDF'
+not_read:
+- 'Microsoft: a second terms PDF, attached to 11 of its 19 services, has no text layer and was not read; the one
+  read is attached to the other 8'
+- 'Google Cloud Public Sector - United Kingdom Limited: no service found by search'
+- 'Workday: one PDF per product; the Human Capital Management product''s was read'
+- 'Google Cloud: the Lot 3 (support) terms were not read; the Lot 1a/2a/2b terms were'
+- 'Google Cloud: the platform SLA in this PDF is a list of links, so the reader scored the SLA and renewal fields
+  on the Workspace terms inside it; the corpus record is scored on the platform''s, so those fields are not compared'
+- 'Oracle: the PDF is the framework''s order form template as Oracle completed it, with Oracle''s cloud services
+  terms brought in by link'
+vendors:
+- vendor: Zendesk
+  corpus_record: Zendesk
+  supplier: Zendesk, Inc.
+  service: Zendesk
+  services_sharing_this_pdf: 1
+  supplier_services_found: 1
+  title: For the purposes of a Call-off Contract under G-cloud
+  url: https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-15/documents/580535/852451308301921-terms-and-conditions-2026-01-14-2301.pdf
+  sha256: fd91ca26cb34686350473c1ce2b6e21b55c90794c1583001b506dffbcff03c66
+  bytes: 233212
+- vendor: Zoom
+  corpus_record: Zoom
+  supplier: Zoom Communications, Inc
+  service: Zoom Contact Center
+  services_sharing_this_pdf: 25
+  supplier_services_found: 31
+  title: 'This document contains: - Zoom Terms of Service -'
+  url: https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-15/documents/708617/112368496489124-terms-and-conditions-2026-01-19-2144.pdf
+  sha256: 7df5575da9008cc2cf47bb6ea9ad23b91f1eced5630382f7b8faa37bf86f6c9a
+  bytes: 719081
+- vendor: Anthropic
+  corpus_record: Anthropic
+  supplier: Anthropic Ireland Limited
+  service: 'Anthropic Frontier AI: Agentic AI Collaboration and Workflow Integration - Claude'
+  services_sharing_this_pdf: 1
+  supplier_services_found: 1
+  title: 'Anthropic Frontier AI: Agentic AI Collaboration and Workflow Integration'
+  url: https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-15/documents/724672/797234712141163-terms-and-conditions-2026-01-16-1121.pdf
+  sha256: 50978c5e3e662210ac1d6901d5db9770bc0d9c15b85b4a77c3d848f769ba29d1
+  bytes: 205194
+- vendor: Amazon Web Services
+  corpus_record: Amazon Web Services
+  supplier: AMAZON WEB SERVICES EMEA SARL, UK BRANCH
+  service: 'AWS Training: AWS Cloud Practitioner Essentials'
+  services_sharing_this_pdf: 19
+  supplier_services_found: 19
+  title: UK G-Cloud 15 Framework Agreement AWS EMEA SARL, UK
+  url: https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-15/documents/93253/382901129400782-terms-and-conditions-2026-01-29-2329.pdf
+  sha256: fd2deacd9a72859ad3d42f2955736c572c31147ce25038022dad520af8341128
+  bytes: 491131
+- vendor: Databricks
+  corpus_record: Databricks
+  supplier: Databricks Inc.
+  service: Databricks Data Intelligence Platform
+  services_sharing_this_pdf: 2
+  supplier_services_found: 2
+  title: Master Cloud Services Agreement 1. Definitions. Defined terms in
+  url: https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-15/documents/720473/449124673910588-terms-and-conditions-2026-01-30-0904.pdf
+  sha256: dca456941c45ffb48442b9efa26098a967bb48c3cd5ab6902620aba45afd602b
+  bytes: 360239
+- vendor: Workday
+  corpus_record: Workday
+  supplier: WORKDAY LIMITED
+  service: Workday ERP Human Capital Management (HCM)
+  services_sharing_this_pdf: 1
+  supplier_services_found: 13
+  title: Workday ERP Human Capital Management (HCM) Supplier Terms G-Cloud
+  url: https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-15/documents/725255/116783565890363-terms-and-conditions-2026-01-29-1750.pdf
+  sha256: 02d0dc4027f2eb86547df747992d373bb9eb484fd15f052dbced6c6fa9364798
+  bytes: 1147129
+- vendor: Microsoft
+  corpus_record: Microsoft
+  supplier: MICROSOFT LIMITED
+  service: Microsoft Unified Enterprise Support Services (Only available from Microsoft)
+  services_sharing_this_pdf: 8
+  supplier_services_found: 19
+  title: UK Public Sector Business and Services Agreement This Microsoft
+  url: https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-15/documents/92310/781544335920952-terms-and-conditions-2026-01-28-1301.pdf
+  sha256: 4abafc6b3b440fb130fa4a2f97561c47a9c4297d5e0d323c4502b10d9cca94b8
+  bytes: 609983
+- vendor: Google Cloud Platform
+  corpus_record: Google Cloud Platform
+  supplier: Google Cloud EMEA Limited
+  service: Google Cloud VMware Engine (GCVE)
+  services_sharing_this_pdf: 21
+  supplier_services_found: 46
+  title: Google Cloud Terms of Service for G-Cloud 15 -
+  url: https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-15/documents/720213/862832750533589-terms-and-conditions-2026-01-30-0916.pdf
+  sha256: 94796dd3681a20f5f214efead613450ccdeb706efddb0b2384e5b667d3fa34f7
+  bytes: 3442770
+  not_comparable:
+  - sla_commitment
+  - sla_credits_sole_remedy
+  - sla_termination_right
+  - sla_uptime_pct
+  - sla_max_credit_pct
+  - sla_plan_scope
+  - auto_renewal
+  - renewal_notice_days
+- vendor: Oracle
+  corpus_record: Oracle
+  supplier: ORACLE CORPORATION UK LIMITED
+  service: Oracle Base Database
+  services_sharing_this_pdf: 5
+  supplier_services_found: 5
+  title: Framework Schedule 6 (Order Form Template and Call-Off Schedules)
+  url: https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-15/documents/92327/652600213378983-terms-and-conditions-2026-01-30-0646.pdf
+  sha256: 77a80f2213e02c528565720780beca19d16ac6327c83dd9acd130a56a32a417b
+  bytes: 529559
+- vendor: Synthesia
+  corpus_record: Synthesia
+  supplier: Synthesia Limited
+  service: Synthesia
+  services_sharing_this_pdf: 1
+  supplier_services_found: 1
+  title: Supplier Terms These Supplier Terms supplements and forms a
+  url: https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-15/documents/721659/939837799273649-terms-and-conditions-2026-01-29-1734.pdf
+  sha256: 792ee3f129a5fa38e2eb342aab46b7ed42617eec028ec8d67fe891e31a4e946f
+  bytes: 139259

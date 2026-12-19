@@ -928,6 +928,48 @@ class NdaCorpus(unittest.TestCase):
             self.assertEqual(h["hypothesis"], P[k]["hypothesis"], k)    # ContractNLI's wording, verbatim
         self.assertTrue(self.audit["failed"])                       # the rule withheld something
 
+    def test_gcloud_named_cases_follow_from_their_readings(self):
+        sys.path.insert(0, SCRIPTS)
+        import vendor_gcloud as g
+        import vendor_second_reading as vsr
+        man = {e["vendor"]: e for e in g.load(g.MANIFEST)["vendors"]}
+        recs = {r["vendor"]: r for r in g.load(vsr.CORPUS)["vendors"]}
+        doc = g.load(g.READINGS)
+        self.assertEqual({r["vendor"] for r in doc["readings"]}, set(man))
+        for r in doc["readings"]:
+            e = man[r["vendor"]]
+            self.assertEqual((r["sha256"], r["url"]), (e["sha256"], e["url"]))
+            self.assertTrue(e["url"].startswith(g.HOST))
+            self.assertEqual(r["quotes_not_found"], [])
+            self.assertEqual(g.compare(recs[r["corpus_record"]], r["fields"], e.get("not_comparable", ())),
+                             r["against_corpus_record"])
+            for k, v in r["fields"].items():
+                if isinstance(v, dict) and v.get("status") == "present":
+                    self.assertTrue(v.get("quote"), (r["vendor"], k))
+            # an overlay's silence is never a move away from the record
+            self.assertFalse([v for v in r["against_corpus_record"].values() if v.endswith("-> absent")])
+        self.assertNotIn("gcloud", json.dumps(sorted(IX["corpora"])))     # named cases: no corpus, no figure
+
+    def test_kleister_check_follows_from_its_readings(self):
+        sys.path.insert(0, SCRIPTS)
+        import check_nda_reader_kleister as k
+        d = os.path.join(ROOT, "data")
+        with open(os.path.join(d, "nda-kleister-audit.json")) as f:
+            audit = json.load(f)
+        self.assertEqual(json.loads(json.dumps(k.score(write=False))), audit)
+        with open(os.path.join(d, "nda-kleister-readings.yaml")) as f:
+            text = f.read()
+        self.assertEqual(len(yaml.safe_load(text)["readings"]), 60)
+        self.assertNotIn("quote", text)                 # nothing of Kleister-NDA's text is bundled
+        self.assertFalse(audit["fields"]["term_months"]["passes"])   # so the term stays unchecked
+        law = P["edgar-nda-governing-law"]
+        self.assertTrue(audit["fields"]["governing_law"]["passes"])
+        self.assertEqual(law["reader_check"]["agreement"], audit["fields"]["governing_law"]["agreement"])
+        s = law["strata"]["all"]
+        self.assertEqual(s["n"] + s["multiple_excluded"] + s["none_or_quote_not_found"], 143)
+        for slug in ("edgar-nda-term-stated", "edgar-nda-term-magnitude"):
+            self.assertIn("NOT checked against expert labels", P[slug]["caveat"])
+
     def test_figures_follow_from_the_readings(self):
         import build_index_nda_edgar as b
         deals = [r for r in self.readings if r["document_type"] == "deal-nda"]
@@ -949,6 +991,10 @@ class NdaCorpus(unittest.TestCase):
         for pid, p in self.pos.items():
             if pid == "edgar-nda-residuals":
                 pass
+            elif pid == "edgar-nda-governing-law":   # checked against Kleister-NDA, not ContractNLI
+                self.assertEqual(p["reader_check"]["kind"], "kleister-nda")
+                self.assertGreaterEqual(p["reader_check"]["agreement"], 0.90)
+                continue
             elif pid in nli:      # a checked hypothesis prints its agreement rate and its twin
                 self.assertIn("MODEL-READ", p["caveat"], pid)
                 self.assertGreaterEqual(p["reader_check"]["agreement"], 0.90, pid)

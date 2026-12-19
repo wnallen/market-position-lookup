@@ -490,7 +490,44 @@ def build_positions(deals, audit):
         else:
             pos["see_also"] = "edgar-nda-18"
         positions[slug] = pos
+    law = _governing_law(strata)
+    if law:
+        positions["edgar-nda-governing-law"] = law
     return positions, strata
+
+
+def _governing_law(strata):
+    """The governing-law breakdown, indexed only while the reader's governing law passes its
+    check against Kleister-NDA's human labels (data/nda-kleister-audit.json)."""
+    path = os.path.join(DATA, "nda-kleister-audit.json")
+    if not os.path.exists(path):
+        return None
+    with open(path) as fh:
+        k = json.load(fh)
+    a = k["fields"]["governing_law"]
+    if not a["passes"]:
+        return None
+
+    def stratum(rs):
+        named = [{"England": "England and Wales"}.get(r["governing_law"], r["governing_law"])
+                 for r in rs if r["governing_law"] not in (None, "multiple")]
+        return {"n": len(named), "counts": dict(sorted(collections.Counter(named).items())),
+                "multiple_excluded": sum(1 for r in rs if r["governing_law"] == "multiple"),
+                "none_or_quote_not_found": sum(1 for r in rs if r["governing_law"] is None)}
+    return {"corpus": CORPUS_ID, "kind": "categorical",
+            "short_description": "Governing law, jurisdiction breakdown (deal NDAs, 2022 onward)",
+            "hypothesis": "The single state or country whose law governs the agreement. Denominator = agreements "
+                          "that name exactly one; agreements naming more than one (multiple_excluded), and those "
+                          "naming none or whose quote was not found (none_or_quote_not_found), are excluded and counted.",
+            "strata": {s: stratum(rs) for s, rs in strata.items()},
+            "caveat": (f"MODEL-READ. On {a['compared']} Kleister-NDA documents (EDGAR NDAs with human labels; "
+                       "Stanislawek et al. 2021) read blind under the same rubric, the reader named the labelled "
+                       f"jurisdiction on {a['agreement']:.0%} (95% interval {a['agreement_wilson95'][0]:.0%}-"
+                       f"{a['agreement_wilson95'][1]:.0%}). Every jurisdiction rests on a quote found verbatim in "
+                       "the filed agreement. The interval on a share is sampling error only. " + POPULATION
+                       + " Targets of tender offers are mostly Delaware companies, which the breakdown reflects."),
+            "reader_check": {"agreement": a["agreement"], "compared": a["compared"], "kind": "kleister-nda"},
+            "see_also": "cuad-governing-law"}
 
 
 def build(into):
@@ -554,6 +591,10 @@ def build(into):
             f"{', '.join(audit['failed']) or 'none'}. Fifty documents give each rate an interval of about 8 points either way.",
             "Standstill, employee non-solicit period and term are NOT labelled by ContractNLI. They are indexed "
             "as quote-audited extraction with no agreement rate, and each says so in its caveat.",
+            "Governing law is not labelled by ContractNLI either; the reader's governing law was checked "
+            "against Kleister-NDA's human labels on sixty documents read blind (data/nda-kleister-audit.json) "
+            "and is indexed on the strength of that. The same check does not certify the term: Kleister-NDA "
+            "labels the contract's length, the rubric the end of the confidentiality obligations.",
             "Population: the confidentiality agreement a bidder and a target signed before a tender offer, "
             "filed because the offer rules require it. Negotiated, public-company, M&A; SIC 2834 "
             "(pharmaceuticals) leads. It is not ordinary commercial NDA practice.",

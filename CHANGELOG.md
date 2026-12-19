@@ -7,6 +7,27 @@ that were not published; the candidates table in `README.md` carries their concl
 
 - **Unreleased**
 
+  - **2026-12-19** — G-Cloud 15 supplier terms of vendors already in the corpus, as named
+    cases; no figure, position or gate moved. Of the 113 vendors, ten are themselves G-Cloud 15
+    suppliers with a readable terms PDF (Zendesk, Zoom, Anthropic, Amazon Web Services,
+    Databricks, Workday, Microsoft, Google Cloud, Oracle, Synthesia); the rest are sold there
+    through resellers or not at all, three name matches were namesakes, and Figma lists a
+    service with no terms. Each PDF is pinned by URL and SHA-256
+    (`data/vendor-gcloud-manifest.yaml`), was read once under
+    `references/vendor-second-reading-rubric.md`, and is set field by field beside the
+    vendor's record (`data/vendor-gcloud-readings.yaml`; `scripts/vendor_gcloud.py
+    fetch | prepare | collect | show`). No quote failed its check. 136 calls the same as the
+    record, 13 that differ with a quote or value behind them, 9 that answer a field the record
+    leaves unclear or unread, 22 not found in the document read. Supplier terms are often an overlay on general terms brought in
+    by link (Amazon Web Services, Anthropic, Oracle), so a term not found here is recorded as
+    "not in this document" and never as a move. Among the differences: Databricks commits to
+    99.9% uptime with credits to 25% here and has no SLA in its public agreement; Anthropic
+    and Synthesia carry a higher ceiling for named claims; Workday states a renewal price
+    formula and reads as opt-out on model training. Ten vendors cannot lift the SLA slices
+    past their gate, and these are UK public-sector terms under a call-off contract that
+    overrides them, so they stay out of every denominator. Not yet shown by `vendor NAME` or
+    the workbench.
+
   - **2026-12-19** — governing law in deal NDAs: 289 -> 290 positions; no existing figure moved.
     `edgar-nda-governing-law` (categorical) is built by `build_index_nda_edgar.py` from the
     governing law already read for the 143 deal NDAs, and only while the reader's governing law

@@ -928,6 +928,28 @@ class NdaCorpus(unittest.TestCase):
             self.assertEqual(h["hypothesis"], P[k]["hypothesis"], k)    # ContractNLI's wording, verbatim
         self.assertTrue(self.audit["failed"])                       # the rule withheld something
 
+    def test_gcloud_named_cases_follow_from_their_readings(self):
+        sys.path.insert(0, SCRIPTS)
+        import vendor_gcloud as g
+        import vendor_second_reading as vsr
+        man = {e["vendor"]: e for e in g.load(g.MANIFEST)["vendors"]}
+        recs = {r["vendor"]: r for r in g.load(vsr.CORPUS)["vendors"]}
+        doc = g.load(g.READINGS)
+        self.assertEqual({r["vendor"] for r in doc["readings"]}, set(man))
+        for r in doc["readings"]:
+            e = man[r["vendor"]]
+            self.assertEqual((r["sha256"], r["url"]), (e["sha256"], e["url"]))
+            self.assertTrue(e["url"].startswith(g.HOST))
+            self.assertEqual(r["quotes_not_found"], [])
+            self.assertEqual(g.compare(recs[r["corpus_record"]], r["fields"], e.get("not_comparable", ())),
+                             r["against_corpus_record"])
+            for k, v in r["fields"].items():
+                if isinstance(v, dict) and v.get("status") == "present":
+                    self.assertTrue(v.get("quote"), (r["vendor"], k))
+            # an overlay's silence is never a move away from the record
+            self.assertFalse([v for v in r["against_corpus_record"].values() if v.endswith("-> absent")])
+        self.assertNotIn("gcloud", json.dumps(sorted(IX["corpora"])))     # named cases: no corpus, no figure
+
     def test_kleister_check_follows_from_its_readings(self):
         sys.path.insert(0, SCRIPTS)
         import check_nda_reader_kleister as k

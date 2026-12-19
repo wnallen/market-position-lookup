@@ -338,6 +338,7 @@ market-position-lookup/               # the repository, named for the skill
 │   ├── edgar-nda-manifest.yaml       # 325 tender-offer exhibits (d)/(e): title, family, duplicates
 │   ├── edgar-nda-readings.yaml       # the model reader's labels, quotes and deal terms for 145 confidentiality agreements read (143 are deal NDAs and indexed)
 │   ├── nda-calibration-readings.yaml # the same reader on 50 ContractNLI documents, beside the annotators' labels
+│   ├── vendor-gcloud-readings.yaml   # ten corpus vendors' G-Cloud 15 supplier terms beside their records: named cases (PDF pins: vendor-gcloud-manifest.yaml)
 │   ├── nda-kleister-audit.json       # the NDA reader's governing law, year and term against Kleister-NDA's labels (readings: nda-kleister-readings.yaml)
 │   ├── nda-reader-audit.json         # per-hypothesis agreement with ContractNLI: which hypotheses passed
 │   ├── edgar-dpa-manifest.yaml       # 397 DPA-marked EX-10 exhibits: title, family, duplicates, same-form groups
@@ -410,6 +411,7 @@ market-position-lookup/               # the repository, named for the skill
     ├── edgar_client.py               # throttled, cached SEC EDGAR client (declared contact required)
     ├── harvest_edgar.py              # lists, downloads, titles and de-duplicates an EDGAR exhibit population (network)
     ├── merger_reader.py              # pattern reader: MAE definition, interim covenants, tail period, specific performance, knowledge
+    ├── vendor_gcloud.py              # fetch | prepare | collect | show: corpus vendors' G-Cloud 15 supplier terms (prepare needs pdftotext)
     ├── check_nda_reader_kleister.py  # prepare | collect | score: sixty Kleister-NDA documents read blind under the NDA rubric
     ├── build_index_nda_edgar.py      # prepare (lay out a reading run) | collect (check quotes) | build (score vs ContractNLI, write positions)
     ├── build_index_private_edgar.py  # collect (check quotes, record reader models) | build (private-deal positions from the sample)
@@ -505,7 +507,7 @@ Sources considered for the index, and where each one stands.
 | Largest enterprise vendors still missing (Oracle public terms, Snowflake, SAP, ServiceNow, Adobe) | Superseded 2026-12-02 by the row above | Tried with a headless browser on 2026-11-29: Snowflake, Adobe and ServiceNow refuse automated clients (bot protection); SAP's index loads but its document downloads are refused; Oracle's agreement list is served by a search service that could not be read |
 | Vendors' DPAs and SLAs | Mostly shipped 2026-11-29 (26 vendors) | Breach notification is still unclear for 7 of those records: Automattic (the DPA is requested through a wordpress.com support page, a host outside the allowed list), Salesforce (site refuses automated clients), Tresorit, Windsurf and Scribe (DPA sits on a host outside the allowed list), HackerOne and Intric (no public DPA found). Superhuman's DPA was read on 2026-12-04. SLAs remain unread for most vendors |
 | Kleister-NDA | Used 2026-12-19 as a reader check, not bundled; `edgar-nda-governing-law` rests on it | Human labels for NDA jurisdiction, date and term; no licence stated. The NDA reader's governing law (59/60) and agreement year (41/41) pass; its term does not, because Kleister labels the contract's length and the rubric the end of the confidentiality obligations (`data/nda-kleister-audit.json`) |
-| G-Cloud 15 supplier terms (UK Digital Marketplace) | Open | Reachable on 2026-12-19: 46,912 services, 11,894 in the SaaS lot, each with a terms and a service-definition PDF. UK public-sector paper, so its own stratum; the candidate for the thin SLA fields |
+| G-Cloud 15 supplier terms (UK Digital Marketplace) | Shipped 2026-12-19 as named cases for ten corpus vendors; the wider catalogue is open | Ten of the 113 vendors are themselves suppliers there; their terms are read beside their records (`scripts/vendor_gcloud.py show`), never counted. The catalogue (46,912 services, 11,894 in the SaaS lot, a terms PDF each) is UK public-sector paper and would be its own corpus |
 | SRS Acquiom deal terms study; Common Paper benchmark report | Open, as citable context only | Proprietary. The only outside figures for the private-deal lens and for signed SaaS terms; never blended into a figure |
 | Columbia definitive M&A agreements corpus | Open | About 7,900 agreements, 2000-2020, machine-extracted provisions; host not reachable from the build session on 2026-12-19, licence unread |
 | Stanford Material Contracts Corpus | Declined | CC BY-NC-SA: non-commercial |

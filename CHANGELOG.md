@@ -7,6 +7,26 @@ that were not published; the candidates table in `README.md` carries their concl
 
 - **Unreleased**
 
+  - **2026-12-19** — the NDA reader checked against Kleister-NDA; no figure, caveat or position
+    moved. Kleister-NDA (Stanislawek et al., ICDAR 2021; `applicaai/kleister-nda` at commit
+    `c2c7bf0`) is 540 EDGAR NDAs with human labels for party, jurisdiction, effective date and
+    term: the only human labels found for fields ContractNLI does not carry. Sixty of its
+    labelled documents (30 with a term, 30 without, seed 20261219) were read blind under
+    `references/nda-reading-rubric.md`, unchanged, by `scripts/check_nda_reader_kleister.py`
+    (`prepare | collect | score`), with the pass rule of 90% set beforehand. Governing law
+    59/60 (98%, interval 91%-100%) and agreement year 41/41 pass. Term stated 50/60 (83%) and
+    term length 22/28 (79%) do not, and the check cannot settle them: Kleister-NDA labels the
+    length of the contract, the rubric the end of the confidentiality obligations with any
+    survival period added, and in all six length disagreements the reader's quote states the
+    period it recorded. So `edgar-nda-term-stated` and `edgar-nda-term-magnitude` keep their
+    "NOT checked against expert labels" caveat. Governing law in deal NDAs is read for all 143
+    agreements and now has a passing check, but is not yet a position. Kleister-NDA's
+    repository states no licence: neither its text nor its labels are bundled
+    (`data/nda-kleister-readings.yaml` holds file names, the reader's values and match flags;
+    `data/nda-kleister-audit.json` the rates), and `collect` needs a checkout. Also found
+    reachable and not yet harvested: the UK Digital Marketplace's G-Cloud 15 catalogue
+    (46,912 services, 11,894 in the SaaS lot, each with a terms PDF).
+
   - **2026-12-19** — payment terms in signed agreements: 279 -> 289 positions, 12 -> 13
     corpora, 23 -> 20 known gaps; no existing figure moved. Every exhibit of the 275 EX-10
     relationships (295 exhibits) was read again under `references/ex10-payment-rubric.md`,

@@ -1,0 +1,90 @@
+{
+ "what": "the NDA reader's governing law, agreement year and term compared with Kleister-NDA's human labels on documents read blind under the fixed rubric",
+ "source": {
+  "repository": "applicaai/kleister-nda",
+  "commit": "c2c7bf069b919bfb618b268fda2a2c079c0db316",
+  "sha256": {
+   "train/expected.tsv": "db71adab8293add4380c4c87b6025e6f660c4fed772fda902a79e3f7547b35e9",
+   "dev-0/expected.tsv": "2ac328d80ad15688a613d78d96384dca0f13aa99fad1952012a55a31052dca34"
+  },
+  "citation": "Stanislawek et al., Kleister: Key Information Extraction Datasets Involving Long Documents with Complex Layouts, ICDAR 2021 (arXiv:2105.05796)"
+ },
+ "documents": 60,
+ "draw": "30 with a Kleister term and 30 without, at random from train and dev-0 (seed 20261219)",
+ "pass_rule": "agreement of at least 90% on the compared documents; set before the readings were scored",
+ "limits": [
+  "Kleister-NDA's term is the length of the contract; the rubric's is when the confidentiality obligations end, with any survival period added. A correct reading can differ from the label.",
+  "The draw is half documents with a Kleister term and half without, so the rates are not those of a random Kleister document.",
+  "Kleister-NDA's documents are older EDGAR exhibits and include employee and commercial confidentiality agreements; the corpus is deal agreements filed in tender offers since 2022.",
+  "Sixty documents: an agreement rate near 90% carries roughly plus or minus 8 points."
+ ],
+ "reader_type_call": {
+  "employee-or-individual": 28,
+  "deal-nda": 29,
+  "other-nda": 2,
+  "not-an-nda": 1
+ },
+ "fields": {
+  "governing_law": {
+   "compared": 60,
+   "agreed": 59,
+   "agreement": 0.9833,
+   "agreement_wilson95": [
+    0.9114,
+    0.9971
+   ],
+   "passes": true
+  },
+  "agreement_year": {
+   "compared": 41,
+   "agreed": 41,
+   "agreement": 1.0,
+   "agreement_wilson95": [
+    0.9143,
+    1.0
+   ],
+   "passes": true
+  },
+  "term_stated": {
+   "compared": 60,
+   "agreed": 50,
+   "agreement": 0.8333,
+   "agreement_wilson95": [
+    0.7197,
+    0.9069
+   ],
+   "passes": false,
+   "reader_yes_kleister_no": 8,
+   "reader_no_kleister_yes": 2
+  },
+  "term_months": {
+   "compared": 28,
+   "agreed": 22,
+   "agreement": 0.7857,
+   "agreement_wilson95": [
+    0.6046,
+    0.8979
+   ],
+   "passes": false
+  }
+ },
+ "reader_called_deal_nda": {
+  "term_stated": {
+   "compared": 29,
+   "agreed": 25,
+   "agreement_wilson95": [
+    0.6944,
+    0.945
+   ]
+  },
+  "term_months": {
+   "compared": 24,
+   "agreed": 18,
+   "agreement_wilson95": [
+    0.551,
+    0.88
+   ]
+  }
+ },
+ "reading_of_the_result": "Governing law and agreement year pass. The two term fields do not, and the check cannot certify them: in all six length disagreements the reader's quote states the period it recorded for the confidentiality obligations (a survival or per-disclosure period) while Kleister-NDA's label is the shorter contract term; in the eight reader-yes cases Kleister-NDA gives no term though the reader quoted one; the two reader-no cases are agreements with an individual. Reviewed by one model on 2026-12-19, not adjudicated. No index figure or caveat was changed."
+}

@@ -928,6 +928,21 @@ class NdaCorpus(unittest.TestCase):
             self.assertEqual(h["hypothesis"], P[k]["hypothesis"], k)    # ContractNLI's wording, verbatim
         self.assertTrue(self.audit["failed"])                       # the rule withheld something
 
+    def test_kleister_check_follows_from_its_readings(self):
+        sys.path.insert(0, SCRIPTS)
+        import check_nda_reader_kleister as k
+        d = os.path.join(ROOT, "data")
+        with open(os.path.join(d, "nda-kleister-audit.json")) as f:
+            audit = json.load(f)
+        self.assertEqual(json.loads(json.dumps(k.score(write=False))), audit)
+        with open(os.path.join(d, "nda-kleister-readings.yaml")) as f:
+            text = f.read()
+        self.assertEqual(len(yaml.safe_load(text)["readings"]), 60)
+        self.assertNotIn("quote", text)                 # nothing of Kleister-NDA's text is bundled
+        self.assertFalse(audit["fields"]["term_months"]["passes"])   # so the term stays unchecked
+        for slug in ("edgar-nda-term-stated", "edgar-nda-term-magnitude"):
+            self.assertIn("NOT checked against expert labels", P[slug]["caveat"])
+
     def test_figures_follow_from_the_readings(self):
         import build_index_nda_edgar as b
         deals = [r for r in self.readings if r["document_type"] == "deal-nda"]

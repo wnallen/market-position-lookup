@@ -1,0 +1,834 @@
+what: sixty Kleister-NDA documents read blind under the fixed NDA rubric; each field the rubric shares with Kleister-NDA's
+  labels marked as matching them or not. Kleister-NDA states no licence, so neither its text nor its labels are
+  reproduced here
+source:
+  repository: applicaai/kleister-nda
+  commit: c2c7bf069b919bfb618b268fda2a2c079c0db316
+  sha256:
+    train/expected.tsv: db71adab8293add4380c4c87b6025e6f660c4fed772fda902a79e3f7547b35e9
+    dev-0/expected.tsv: 2ac328d80ad15688a613d78d96384dca0f13aa99fad1952012a55a31052dca34
+  citation: 'Stanislawek et al., Kleister: Key Information Extraction Datasets Involving Long Documents with Complex
+    Layouts, ICDAR 2021 (arXiv:2105.05796)'
+rubric: references/nda-reading-rubric.md
+read: '2026-12-19'
+reader: a general-purpose model, one batch of ten documents per run, neutral file names
+draw: 30 with a Kleister term and 30 without, at random from train and dev-0 (seed 20261219)
+matches: true or false against Kleister-NDA's label; null = not comparable under the rules in scripts/check_nda_reader_kleister.py
+documents: 60
+readings:
+- file: 3e1e64647eaf883d7b49aba5dce0926a.pdf
+  split: train
+  drawn_as: kleister-no-term
+  reader_document_type: employee-or-individual
+  governing_law: North Carolina
+  agreement_year: null
+  term:
+    stated: false
+  matches:
+    governing_law: true
+    agreement_year: null
+    term_stated: true
+    term_months: null
+- file: 2385feca03476ca2bf9acca525a12a60.pdf
+  split: train
+  drawn_as: kleister-term
+  reader_document_type: deal-nda
+  governing_law: California
+  agreement_year: 2009
+  term:
+    stated: true
+    months: 24
+  matches:
+    governing_law: true
+    agreement_year: true
+    term_stated: true
+    term_months: true
+- file: 411633d4b0a9472564e5820a12ed14df.pdf
+  split: train
+  drawn_as: kleister-term
+  reader_document_type: deal-nda
+  governing_law: New York
+  agreement_year: 2010
+  term:
+    stated: true
+    months: 24
+  matches:
+    governing_law: true
+    agreement_year: true
+    term_stated: true
+    term_months: true
+- file: 154d30f607c74aa8a5f582bf84f7a5e2.pdf
+  split: train
+  drawn_as: kleister-no-term
+  reader_document_type: employee-or-individual
+  governing_law: Delaware
+  agreement_year: 2008
+  term:
+    stated: false
+  matches:
+    governing_law: true
+    agreement_year: true
+    term_stated: true
+    term_months: null
+- file: a61addc59a183d020f9639e422ddedd3.pdf
+  split: train
+  drawn_as: kleister-no-term
+  reader_document_type: deal-nda
+  governing_law: Florida
+  agreement_year: 2011
+  term:
+    stated: true
+    months: 60
+  matches:
+    governing_law: true
+    agreement_year: true
+    term_stated: false
+    term_months: null
+- file: e704bb47fa4ed83b77b7e3b70e4ca8e6.pdf
+  split: train
+  drawn_as: kleister-term
+  reader_document_type: employee-or-individual
+  governing_law: Missouri
+  agreement_year: 2007
+  term:
+    stated: false
+  matches:
+    governing_law: true
+    agreement_year: true
+    term_stated: false
+    term_months: null
+- file: 99dcd3ce09b66f2e227179775677cca5.pdf
+  split: train
+  drawn_as: kleister-term
+  reader_document_type: deal-nda
+  governing_law: California
+  agreement_year: 2004
+  term:
+    stated: true
+    months: 36
+  matches:
+    governing_law: true
+    agreement_year: true
+    term_stated: true
+    term_months: false
+- file: 39610c6bf605fdd8d0d9bcb2aacb5e74.pdf
+  split: train
+  drawn_as: kleister-no-term
+  reader_document_type: employee-or-individual
+  governing_law: New Jersey
+  agreement_year: null
+  term:
+    stated: false
+  matches:
+    governing_law: true
+    agreement_year: null
+    term_stated: true
+    term_months: null
+- file: 62cc624d5929ea932a2c1945463e1322.pdf
+  split: train
+  drawn_as: kleister-term
+  reader_document_type: deal-nda
+  governing_law: New York
+  agreement_year: 2011
+  term:
+    stated: true
+    months: 12
+  matches:
+    governing_law: true
+    agreement_year: true
+    term_stated: true
+    term_months: true
+- file: 6c889ccacbb7001b067a36fd76a6a54c.pdf
+  split: train
+  drawn_as: kleister-term
+  reader_document_type: deal-nda
+  governing_law: Delaware
+  agreement_year: 2008
+  term:
+    stated: true
+    months: 36
+  matches:
+    governing_law: true
+    agreement_year: true
+    term_stated: true
+    term_months: true
+- file: 03ae3b511276b560dc8806eb61b9d063.pdf
+  split: train
+  drawn_as: kleister-no-term
+  reader_document_type: employee-or-individual
+  governing_law: Florida
+  agreement_year: 2012
+  term:
+    stated: true
+    months: null
+  matches:
+    governing_law: true
+    agreement_year: true
+    term_stated: false
+    term_months: null
+- file: e27493a33c9ed1e83afb03814033d23c.pdf
+  split: dev-0
+  drawn_as: kleister-no-term
+  reader_document_type: employee-or-individual
+  governing_law: California
+  agreement_year: 2011
+  term:
+    stated: false
+  matches:
+    governing_law: true
+    agreement_year: true
+    term_stated: true
+    term_months: null
+- file: d50b5f4cf1b059aed9adb4d3d8953d84.pdf
+  split: train
+  drawn_as: kleister-term
+  reader_document_type: deal-nda
+  governing_law: Texas
+  agreement_year: 2009
+  term:
+    stated: true
+    months: 12
+  matches:
+    governing_law: true
+    agreement_year: null
+    term_stated: true
+    term_months: true
+- file: 46f429bd4fdc9476d4b0026f3fd3b602.pdf
+  split: dev-0
+  drawn_as: kleister-term
+  reader_document_type: employee-or-individual
+  governing_law: California
+  agreement_year: 2018
+  term:
+    stated: true
+    months: 12
+  matches:
+    governing_law: true
+    agreement_year: true
+    term_stated: true
+    term_months: true
+- file: d6f15390ac99f5de8ef919d8df8e5412.pdf
+  split: dev-0
+  drawn_as: kleister-no-term
+  reader_document_type: deal-nda
+  governing_law: New York
+  agreement_year: 2006
+  term:
+    stated: true
+    months: null
+  matches:
+    governing_law: true
+    agreement_year: true
+    term_stated: false
+    term_months: null
+- file: 6f4d9016a432cc2465d798c71d5d2e4f.pdf
+  split: train
+  drawn_as: kleister-no-term
+  reader_document_type: employee-or-individual
+  governing_law: Missouri
+  agreement_year: 2005
+  term:
+    stated: false
+  matches:
+    governing_law: true
+    agreement_year: null
+    term_stated: true
+    term_months: null
+- file: 1d43f9810804edab74b1d3388e3ecbca.pdf
+  split: train
+  drawn_as: kleister-no-term
+  reader_document_type: employee-or-individual
+  governing_law: Illinois
+  agreement_year: null
+  term:
+    stated: false
+  matches:
+    governing_law: true
+    agreement_year: null
+    term_stated: true
+    term_months: null
+- file: cf34c9403e0092eca75ed9fc61284268.pdf
+  split: train
+  drawn_as: kleister-no-term
+  reader_document_type: employee-or-individual
+  governing_law: Illinois
+  agreement_year: 2018
+  term:
+    stated: false
+  matches:
+    governing_law: true
+    agreement_year: true
+    term_stated: true
+    term_months: null
+- file: dffd3c1faf94dbdc6b3853fbb07afdd8.pdf
+  split: dev-0
+  drawn_as: kleister-no-term
+  reader_document_type: employee-or-individual
+  governing_law: Texas
+  agreement_year: 2011
+  term:
+    stated: true
+    months: null
+  matches:
+    governing_law: true
+    agreement_year: true
+    term_stated: false
+    term_months: null
+- file: 2b5702dbae143d75275161125a65cf81.pdf
+  split: dev-0
+  drawn_as: kleister-term
+  reader_document_type: deal-nda
+  governing_law: Delaware
+  agreement_year: 2012
+  term:
+    stated: true
+    months: 24
+  matches:
+    governing_law: true
+    agreement_year: null
+    term_stated: true
+    term_months: true
+- file: 92f9092809b0d99117cb69418566bdc2.pdf
+  split: train
+  drawn_as: kleister-term
+  reader_document_type: deal-nda
+  governing_law: Texas
+  agreement_year: 2008
+  term:
+    stated: true
+    months: 60
+  matches:
+    governing_law: true
+    agreement_year: true
+    term_stated: true
+    term_months: false
+- file: 402141dd8e87b123574ae59271c9224f.pdf
+  split: dev-0
+  drawn_as: kleister-term
+  reader_document_type: deal-nda
+  governing_law: Minnesota
+  agreement_year: 2008
+  term:
+    stated: true
+    months: 48
+  matches:
+    governing_law: true
+    agreement_year: true
+    term_stated: true
+    term_months: false
+- file: 5be1ea607c7763ae42c61e9fc0fa2ec1.pdf
+  split: dev-0
+  drawn_as: kleister-term
+  reader_document_type: deal-nda
+  governing_law: New York
+  agreement_year: 2015
+  term:
+    stated: true
+    months: 12
+  matches:
+    governing_law: true
+    agreement_year: true
+    term_stated: true
+    term_months: true
+- file: 5fa6579440892c888a68fb053f30b58e.pdf
+  split: dev-0
+  drawn_as: kleister-term
+  reader_document_type: other-nda
+  governing_law: California
+  agreement_year: null
+  term:
+    stated: true
+    months: 24
+  matches:
+    governing_law: true
+    agreement_year: null
+    term_stated: true
+    term_months: true
+- file: 1b851a77e5a24dcf064e29959d49e583.pdf
+  split: train
+  drawn_as: kleister-term
+  reader_document_type: deal-nda
+  governing_law: Delaware
+  agreement_year: 2013
+  term:
+    stated: true
+    months: 24
+  matches:
+    governing_law: true
+    agreement_year: null
+    term_stated: true
+    term_months: true
+- file: 9a5cb31024ad0a7a4916e4f122ebea4a.pdf
+  split: train
+  drawn_as: kleister-no-term
+  reader_document_type: employee-or-individual
+  governing_law: Missouri
+  agreement_year: null
+  term:
+    stated: false
+  matches:
+    governing_law: true
+    agreement_year: null
+    term_stated: true
+    term_months: null
+- file: 310d8f09b2f467f267982174ec014b20.pdf
+  split: train
+  drawn_as: kleister-term
+  reader_document_type: deal-nda
+  governing_law: Delaware
+  agreement_year: 2015
+  term:
+    stated: true
+    months: 24
+  matches:
+    governing_law: true
+    agreement_year: true
+    term_stated: true
+    term_months: true
+- file: 762b493ffbbb2eeaa53b4acb586ba2f8.pdf
+  split: dev-0
+  drawn_as: kleister-term
+  reader_document_type: deal-nda
+  governing_law: Delaware
+  agreement_year: 2007
+  term:
+    stated: true
+    months: 12
+  matches:
+    governing_law: true
+    agreement_year: true
+    term_stated: true
+    term_months: true
+- file: 159ce2a2e6936e25efdc717e2a623497.pdf
+  split: dev-0
+  drawn_as: kleister-no-term
+  reader_document_type: employee-or-individual
+  governing_law: New York
+  agreement_year: 2008
+  term:
+    stated: false
+  matches:
+    governing_law: true
+    agreement_year: true
+    term_stated: true
+    term_months: null
+- file: 1a5847e0b968e25ddcf41ac9c6fc63b4.pdf
+  split: train
+  drawn_as: kleister-no-term
+  reader_document_type: employee-or-individual
+  governing_law: Missouri
+  agreement_year: 2013
+  term:
+    stated: false
+  matches:
+    governing_law: true
+    agreement_year: true
+    term_stated: true
+    term_months: null
+- file: 782c651fc7cf288ec2f8857de0d6bb58.pdf
+  split: train
+  drawn_as: kleister-no-term
+  reader_document_type: employee-or-individual
+  governing_law: Massachusetts
+  agreement_year: 2005
+  term:
+    stated: false
+  matches:
+    governing_law: true
+    agreement_year: true
+    term_stated: true
+    term_months: null
+- file: 2676f4f5023b16823188032a01a73002.pdf
+  split: train
+  drawn_as: kleister-term
+  reader_document_type: deal-nda
+  governing_law: New York
+  agreement_year: 2004
+  term:
+    stated: true
+    months: 36
+  matches:
+    governing_law: true
+    agreement_year: null
+    term_stated: true
+    term_months: true
+- file: 495f7d16921a1c8531be0844db0828a4.pdf
+  split: train
+  drawn_as: kleister-no-term
+  reader_document_type: employee-or-individual
+  governing_law: Ohio
+  agreement_year: 2011
+  term:
+    stated: false
+  matches:
+    governing_law: true
+    agreement_year: true
+    term_stated: true
+    term_months: null
+- file: 4dc5c39e601cd476f4c2def0e6b96915.pdf
+  split: train
+  drawn_as: kleister-term
+  reader_document_type: employee-or-individual
+  governing_law: null
+  agreement_year: 1996
+  term:
+    stated: false
+  matches:
+    governing_law: false
+    agreement_year: true
+    term_stated: false
+    term_months: null
+- file: 7aaea789c153895efa4dc2cdb239bf7c.pdf
+  split: train
+  drawn_as: kleister-term
+  reader_document_type: deal-nda
+  governing_law: Delaware
+  agreement_year: 2011
+  term:
+    stated: true
+    months: 24
+  matches:
+    governing_law: true
+    agreement_year: true
+    term_stated: true
+    term_months: true
+- file: 65ad3d6fa2814b1e1f6b87f56b398086.pdf
+  split: dev-0
+  drawn_as: kleister-no-term
+  reader_document_type: employee-or-individual
+  governing_law: Ohio
+  agreement_year: null
+  term:
+    stated: false
+  matches:
+    governing_law: true
+    agreement_year: null
+    term_stated: true
+    term_months: null
+- file: 1833b67588ab0a7bab44938ef295fdb6.pdf
+  split: train
+  drawn_as: kleister-no-term
+  reader_document_type: not-an-nda
+  governing_law: Illinois
+  agreement_year: 2005
+  term:
+    stated: true
+    months: null
+  matches:
+    governing_law: true
+    agreement_year: true
+    term_stated: false
+    term_months: null
+- file: 262cbec0e0e10baf6ebff39ee57e457c.pdf
+  split: train
+  drawn_as: kleister-term
+  reader_document_type: deal-nda
+  governing_law: New York
+  agreement_year: 2015
+  term:
+    stated: true
+    months: 18
+  matches:
+    governing_law: true
+    agreement_year: true
+    term_stated: true
+    term_months: true
+- file: 3acc6f6bdad6eaaf7ab21faea5ea95fa.pdf
+  split: train
+  drawn_as: kleister-term
+  reader_document_type: deal-nda
+  governing_law: California
+  agreement_year: 2009
+  term:
+    stated: true
+    months: 48
+  matches:
+    governing_law: true
+    agreement_year: true
+    term_stated: true
+    term_months: false
+- file: 80e3a1f3abe306d4feb3b134c707bd07.pdf
+  split: train
+  drawn_as: kleister-term
+  reader_document_type: deal-nda
+  governing_law: Delaware
+  agreement_year: 2005
+  term:
+    stated: true
+    months: 24
+  matches:
+    governing_law: true
+    agreement_year: true
+    term_stated: true
+    term_months: true
+- file: 3504e06a49433c1456720513186da1bd.pdf
+  split: train
+  drawn_as: kleister-no-term
+  reader_document_type: other-nda
+  governing_law: Indiana
+  agreement_year: null
+  term:
+    stated: true
+    months: null
+  matches:
+    governing_law: true
+    agreement_year: null
+    term_stated: false
+    term_months: null
+- file: b3c1b4c6515acb64700d4ad2b43109f0.pdf
+  split: train
+  drawn_as: kleister-no-term
+  reader_document_type: employee-or-individual
+  governing_law: Texas
+  agreement_year: 2016
+  term:
+    stated: false
+  matches:
+    governing_law: true
+    agreement_year: true
+    term_stated: true
+    term_months: null
+- file: e549732a99aa5f913109db1afe6961fc.pdf
+  split: train
+  drawn_as: kleister-no-term
+  reader_document_type: employee-or-individual
+  governing_law: Washington
+  agreement_year: 2009
+  term:
+    stated: false
+  matches:
+    governing_law: true
+    agreement_year: true
+    term_stated: true
+    term_months: null
+- file: 435d6eaa82632030cfc84bbd93e96bf8.pdf
+  split: dev-0
+  drawn_as: kleister-term
+  reader_document_type: deal-nda
+  governing_law: New York
+  agreement_year: 2014
+  term:
+    stated: true
+    months: 72
+  matches:
+    governing_law: true
+    agreement_year: true
+    term_stated: true
+    term_months: false
+- file: cce6a9643be4abacd213753c964ff747.pdf
+  split: dev-0
+  drawn_as: kleister-no-term
+  reader_document_type: deal-nda
+  governing_law: New York
+  agreement_year: 2008
+  term:
+    stated: true
+    months: null
+  matches:
+    governing_law: true
+    agreement_year: true
+    term_stated: false
+    term_months: null
+- file: f1bfe37debd61ba519ec2671755a49a9.pdf
+  split: train
+  drawn_as: kleister-term
+  reader_document_type: deal-nda
+  governing_law: Delaware
+  agreement_year: 2011
+  term:
+    stated: true
+    months: 18
+  matches:
+    governing_law: true
+    agreement_year: null
+    term_stated: true
+    term_months: true
+- file: 9eddc78f6cff5ce348e07fba2a374892.pdf
+  split: train
+  drawn_as: kleister-no-term
+  reader_document_type: deal-nda
+  governing_law: New Jersey
+  agreement_year: 2005
+  term:
+    stated: true
+    months: 24
+  matches:
+    governing_law: true
+    agreement_year: null
+    term_stated: false
+    term_months: null
+- file: c58882f7f9c693e3f6c11d0f945f395e.pdf
+  split: train
+  drawn_as: kleister-term
+  reader_document_type: employee-or-individual
+  governing_law: New York
+  agreement_year: 2006
+  term:
+    stated: true
+    months: 36
+  matches:
+    governing_law: true
+    agreement_year: true
+    term_stated: true
+    term_months: true
+- file: 71f9594b698dfefb2c9021c092fe0347.pdf
+  split: train
+  drawn_as: kleister-term
+  reader_document_type: deal-nda
+  governing_law: California
+  agreement_year: 2006
+  term:
+    stated: true
+    months: 36
+  matches:
+    governing_law: true
+    agreement_year: true
+    term_stated: true
+    term_months: true
+- file: 86e9c90fa3986691fcb140266f514c7d.pdf
+  split: train
+  drawn_as: kleister-no-term
+  reader_document_type: employee-or-individual
+  governing_law: Delaware
+  agreement_year: null
+  term:
+    stated: false
+  matches:
+    governing_law: true
+    agreement_year: null
+    term_stated: true
+    term_months: null
+- file: bb874bf35c9ec19768d27fab8a4abb91.pdf
+  split: train
+  drawn_as: kleister-term
+  reader_document_type: deal-nda
+  governing_law: Delaware
+  agreement_year: 2018
+  term:
+    stated: true
+    months: 36
+  matches:
+    governing_law: true
+    agreement_year: true
+    term_stated: true
+    term_months: false
+- file: 80b10762496b1fbcf86f729528d30fed.pdf
+  split: train
+  drawn_as: kleister-term
+  reader_document_type: deal-nda
+  governing_law: Colorado
+  agreement_year: 2007
+  term:
+    stated: true
+    months: 60
+  matches:
+    governing_law: true
+    agreement_year: true
+    term_stated: true
+    term_months: true
+- file: 5646698b1542fd5a4d4b7bc60d84b8fd.pdf
+  split: dev-0
+  drawn_as: kleister-no-term
+  reader_document_type: employee-or-individual
+  governing_law: California
+  agreement_year: 2005
+  term:
+    stated: false
+  matches:
+    governing_law: true
+    agreement_year: true
+    term_stated: true
+    term_months: null
+- file: 40195c43454bb219922c8132af9c909c.pdf
+  split: train
+  drawn_as: kleister-term
+  reader_document_type: employee-or-individual
+  governing_law: Missouri
+  agreement_year: 2018
+  term:
+    stated: true
+    months: 36
+  matches:
+    governing_law: true
+    agreement_year: true
+    term_stated: true
+    term_months: true
+- file: eadddc22aff2d763e0aca8e139846626.pdf
+  split: train
+  drawn_as: kleister-term
+  reader_document_type: deal-nda
+  governing_law: Texas
+  agreement_year: 2012
+  term:
+    stated: true
+    months: 12
+  matches:
+    governing_law: true
+    agreement_year: true
+    term_stated: true
+    term_months: true
+- file: 72f91408258be59298f412dad65e3baa.pdf
+  split: train
+  drawn_as: kleister-no-term
+  reader_document_type: employee-or-individual
+  governing_law: Wisconsin
+  agreement_year: null
+  term:
+    stated: false
+  matches:
+    governing_law: true
+    agreement_year: null
+    term_stated: true
+    term_months: null
+- file: 7c6dc43af8d2b97e3918cd1ebf62f17e.pdf
+  split: dev-0
+  drawn_as: kleister-no-term
+  reader_document_type: employee-or-individual
+  governing_law: Illinois
+  agreement_year: 2018
+  term:
+    stated: false
+  matches:
+    governing_law: true
+    agreement_year: null
+    term_stated: true
+    term_months: null
+- file: 7d0609e79512805f21a1c96ed751dd56.pdf
+  split: dev-0
+  drawn_as: kleister-no-term
+  reader_document_type: deal-nda
+  governing_law: Minnesota
+  agreement_year: 2003
+  term:
+    stated: false
+  matches:
+    governing_law: true
+    agreement_year: true
+    term_stated: true
+    term_months: null
+- file: 7b000336caa6b4d83f97d836ff47a31b.pdf
+  split: train
+  drawn_as: kleister-no-term
+  reader_document_type: employee-or-individual
+  governing_law: Massachusetts
+  agreement_year: null
+  term:
+    stated: false
+  matches:
+    governing_law: true
+    agreement_year: null
+    term_stated: true
+    term_months: null
+- file: 06bb89c0b34d24024ccfba76663bac8f.pdf
+  split: train
+  drawn_as: kleister-no-term
+  reader_document_type: employee-or-individual
+  governing_law: Iowa
+  agreement_year: null
+  term:
+    stated: false
+  matches:
+    governing_law: true
+    agreement_year: null
+    term_stated: true
+    term_months: null

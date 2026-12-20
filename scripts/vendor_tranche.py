@@ -76,6 +76,13 @@ was read. The rules above are unchanged:
     sole remedy, the termination right, the percentage, the highest credit, the plan scope, and
     `sla_obligation` / `sla_remedy` by the rule above) and `sla_document`. Any other document
     fetched with them (a subprocessor list) is listed as a supplement and moves nothing.
+  * A DOCUMENT THE DPA INCORPORATES, FETCHED LATER (added before batch 4 was read). Where a DPA
+    already read leaves a term to another published document by reference (a security
+    addendum), that document is appended to the DPA text after the line `ANNEX_SEP` and the
+    whole is the `dpa` document of a later batch: the text before the line must be the DPA
+    read before (same SHA-256). Both readers read everything again; `apply` writes the DPA
+    terms and periods, and `breach_notification` with its deadline where the record has it
+    `unclear` or quoted from the DPA and the new reading quotes it from the `dpa` document.
 
     python3 scripts/vendor_tranche.py fetch --plan FILE --store DIR
     python3 scripts/vendor_tranche.py prepare --store DIR --run DIR [--second] [--batch N]
@@ -205,12 +212,22 @@ The `sla_obligation` quote must contain the words that make it firm or efforts; 
     return p.replace(anchor, add + anchor)
 
 
-def later_roles(rec, docs, earlier):
+ANNEX_SEP = "\n\n===== DOCUMENT INCORPORATED BY THE DPA ABOVE, PUBLISHED SEPARATELY =====\n\n"
+
+
+def later_roles(rec, docs, earlier, dpa_text=None):
     """The roles (`dpa`, `sla`) now among `docs` that an earlier batch read this vendor without and
-    whose calls are open: [] when this is not such a vendor."""
+    whose calls are open: [] when this is not such a vendor. `annex` beside `dpa` when the DPA
+    is the one read before with a document it incorporates appended (`dpa_text` given)."""
     if not (rec and rec.get(MARK) and earlier):
         return []
     now, was = {d["role"]: d["sha256"] for d in docs}, {d["role"] for d in earlier}
+    before = {d["role"]: d["sha256"] for d in earlier}
+    if (dpa_text and ANNEX_SEP in dpa_text and rec.get("dpa_terms") and "dpa" in before
+            and now.get("dpa") != before["dpa"]
+            and hashlib.sha256(dpa_text.split(ANNEX_SEP)[0].encode("utf-8")).hexdigest() == before["dpa"]
+            and all(now.get(r) == h for r, h in before.items() if r != "dpa")):
+        return ["dpa", "annex"]
     if not all(now.get(d["role"]) == d["sha256"] for d in earlier):
         return []
     out = ["dpa"] if "dpa" in now and "dpa" not in was and not rec.get("dpa_terms") else []
@@ -219,16 +236,21 @@ def later_roles(rec, docs, earlier):
     return out
 
 
-def dpa_later(rec, docs, earlier):
-    return bool(later_roles(rec, docs, earlier))
+def dpa_later(rec, docs, earlier, dpa_text=None):
+    return bool(later_roles(rec, docs, earlier, dpa_text))
+
+
+def _dpa_text(store, slug, docs):
+    return rh.read_store(store, slug, "dpa") if any(d["role"] == "dpa" for d in docs) else None
 
 
 def earlier_texts(whole, name, batch):
-    """The texts an earlier batch read for this vendor, or None."""
+    """The texts the latest earlier batch read for this vendor, or None."""
+    out = None
     for n, b in sorted(rh.batches_of(whole).items()):
         if n < batch and name in (b.get("applied") or {}).get("vendors", {}):
-            return b["texts"][name]
-    return None
+            out = b["texts"][name]
+    return out
 
 
 def prepare(store, run, second=False, batch=1):
@@ -236,7 +258,8 @@ def prepare(store, run, second=False, batch=1):
     corpus = {r["vendor"]: r for r in rh.load(v.CORPUS)["vendors"]}
     for e in rh.store_texts(store):
         if e["vendor"] in corpus and not (batch > 1 and dpa_later(corpus[e["vendor"]], e["documents"],
-                                                                  earlier_texts(whole, e["vendor"], batch))):
+                                                                  earlier_texts(whole, e["vendor"], batch),
+                                                                  _dpa_text(store, e["slug"], e["documents"]))):
             sys.exit(f"FATAL: {e['vendor']} is already in the corpus: that is a re-harvest")
         if e["documents"][0]["role"] != "main" or e["documents"][0]["words"] < MIN_MAIN_WORDS:
             sys.exit(f"FATAL: {e['vendor']}: no main terms of {MIN_MAIN_WORDS} words")
@@ -366,10 +389,12 @@ SLA_KEYS = (["sla_commitment", "sla_credits_sole_remedy", rh.SLA_TERM, rh.SLA_SC
             + ["sla_obligation", "sla_remedy"])
 
 
-def add_dpa(rec, name, a, b, calls, docs, texts, batch, earlier):
+def add_dpa(rec, name, a, b, calls, docs, texts, batch, earlier, dpa_text=None):
     """(record, note, manifest entry): an earlier batch's record with its DPA, its SLA or both
     fetched later."""
-    roles = later_roles(rec, docs, earlier)
+    roles = later_roles(rec, docs, earlier, dpa_text)
+    annex = "annex" in roles
+    roles = [r for r in roles if r != "annex"]
     new, unresolved, kept, resolved_second = rh._corrected_reading(name, a, b, calls)
     old, old_doc, rec = rh._calls_of(rec), rec.get("sla_document"), copy.deepcopy(rec)
     f, nf = rec["fields"], new["fields"]
@@ -387,7 +412,9 @@ def add_dpa(rec, name, a, b, calls, docs, texts, batch, earlier):
     if "dpa" not in roles:
         nf = {}
     bn = nf.get("breach_notification") or {}
-    if rh._status(f, "breach_notification") == "unclear" and bn.get("status") == "present" \
+    was_bn = f.get("breach_notification") or {}
+    if (rh._status(f, "breach_notification") == "unclear" or (annex and was_bn.get("quote_source") == "dpa")) \
+            and bn.get("status") == "present" \
             and bn.get("quote_source") == "dpa":
         f["breach_notification"] = copy.deepcopy(bn)
         if "breach_notification_hours" in nf:
@@ -398,11 +425,14 @@ def add_dpa(rec, name, a, b, calls, docs, texts, batch, earlier):
                             **{k: d[k] for k in ("document", "url", "source", "sha256")}, MARK: DATE}
         rh.settle({"fields": f, "ai_product": rec["ai_product"]}, [x["role"] for x in docs], groups=("dpa",))
     was = {x["role"] for x in earlier}
+    if annex:
+        rec["supplements"] = [x for x in rec.get("supplements") or [] if x["name"] != "dpa"]
+        was.discard("dpa")
     rec["supplements"] = (rec.get("supplements") or []) + [
         {"name": d["role"], "document": d["document"], "url": d["url"], "source": d["source"], "read": DATE}
         for d in docs if d["role"] not in was]
     now = rh._calls_of(rec)
-    what = " and ".join({"dpa": "DPA", "sla": "SLA"}[r] for r in roles)
+    what = "document the DPA incorporates" if annex else " and ".join({"dpa": "DPA", "sla": "SLA"}[r] for r in roles)
     marks = [{"field": k, "was": old.get(k), "now": now.get(k), "on": DATE, "batch": batch,
               "basis": f"the {what} fetched after the vendor was added (scripts/vendor_tranche.py, "
                        "data/vendor-tranche.yaml)"}
@@ -418,7 +448,9 @@ def add_dpa(rec, name, a, b, calls, docs, texts, batch, earlier):
     rec["refreshed"] = (rec.get("refreshed") or []) + marks
     rec["notes"] = (rec.get("notes") or "") + (
         f" DPA fetched and read by two readers on {DATE} (batch {batch}): only the DPA terms and an unclear breach "
-        "notification were open to change." if roles == ["dpa"] else
+        "notification were open to change." if roles == ["dpa"] and not annex else
+        f" A document the DPA incorporates was fetched and read with it by two readers on {DATE} (batch {batch}): "
+        "only the DPA terms and the breach notification were open to change." if annex else
         f" {what} fetched and read by two readers on {DATE} (batch {batch}): only their own terms (and, with a DPA, "
         "an unclear breach notification) were open to change.")
     q = ota_sync.check_quotes(texts, ota_sync.record_quotes(rec))
@@ -427,7 +459,7 @@ def add_dpa(rec, name, a, b, calls, docs, texts, batch, earlier):
                                            for x in docs],
              "quotes_found": f"{ok}/{len(q)}", "quotes_not_found": sorted(k for k, o in q if not o),
              "text_verified": bool(q) and ok / len(q) >= v.QUOTES_FLOOR and docs[0]["words"] >= MIN_MAIN_WORDS}
-    note = {"dpa_fetched_later": True, "fetched_later": roles, "refreshed": [m["field"] for m in marks],
+    note = {"dpa_fetched_later": True, "fetched_later": roles + (["annex"] if annex else []), "refreshed": [m["field"] for m in marks],
             "unresolved_recorded_unclear": [u for u in unresolved if u["field"] in open_keys],
             "other_calls_compared_not_applied": rh._compare_with(rec, a, b, [k for k in old if k not in open_keys])}
     if sla_note:
@@ -454,10 +486,11 @@ def apply(store, not_obtained=None, corpus_path=None, manifest_path=None, path=N
             sys.exit(f"FATAL: {name}: the store does not hold the texts that were read")
         texts = ota_sync.norm(" ".join(rh.read_store(store, now[name]["slug"], d["role"]) for d in docs))
         if name in have:
-            if not (batch > 1 and dpa_later(have[name], docs, earlier_texts(whole, name, batch))):
+            dpa_text = _dpa_text(store, now[name]["slug"], docs)
+            if not (batch > 1 and dpa_later(have[name], docs, earlier_texts(whole, name, batch), dpa_text)):
                 sys.exit(f"FATAL: {name} is already in {corpus_path}: that is a re-harvest")
             rec, note, entry = add_dpa(have[name], name, a, b, calls, docs, texts, batch,
-                                       earlier_texts(whole, name, batch))
+                                       earlier_texts(whole, name, batch), dpa_text)
             corpus["vendors"] = [rec if r["vendor"] == name else r for r in corpus["vendors"]]
             man["vendors"] = [entry if e["vendor"] == name else e for e in man["vendors"]]
             applied[name] = note

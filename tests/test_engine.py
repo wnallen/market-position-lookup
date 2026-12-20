@@ -459,12 +459,45 @@ class DeferredRead(unittest.TestCase):
         self.assertNotIn("read_deferred_to", q)
         self.assertEqual(q["postures"]["ask"]["leverage"], "strong")
 
+    DEFERRING = {
+        "cuad-cap-on-liability": ["edgar-ex10-cap-on-liability", "vendor-liability-cap"],
+        "cuad-uncapped-liability": ["edgar-tech-cap-carveouts"],
+        "cuad-audit-rights": ["edgar-ex10-audit-rights"],
+        "cuad-ip-ownership-assignment": ["edgar-ex10-ip-ownership-assignment"],
+        "cuad-liquidated-damages": ["edgar-ex10-liquidated-damages"],
+        "cuad-no-solicit-of-employees": ["edgar-ex10-no-solicit-of-employees"],
+        "cuad-renewal-term": ["edgar-ex10-renewal-term", "vendor-auto-renewal"],
+        "maud-mae-covid-reference": ["edgar-ma-mae-covid-reference"],
+    }
+
+    def test_which_positions_defer_and_to_what(self):
+        """The list is short and curated: a position joins it by naming its closer lenses,
+        each on the same concept, and every one named is shown once any of them disagrees."""
+        named = {pid: p["read_defers_to"] for pid, p in IX["positions"].items()
+                 if p.get("read_defers_to")}
+        self.assertEqual(named, self.DEFERRING)
+        for pid, closer in named.items():
+            p = IX["positions"][pid]
+            self.assertEqual(qm.read_deferred_to(IX, pid, p, p["strata"]["all"]), closer, pid)
+            self.assertLessEqual(set(closer), set(qm.concept_siblings(IX, pid)), pid)
+            for o in closer:
+                self.assertIn(o, p["caveat"], pid)
+            q = qm.build_query_payload(IX, pid, p, "all")[0]
+            self.assertEqual(q["negotiation_band"], qm.DEFERRED_BAND, pid)
+            self.assertEqual({v["leverage"] for v in q["postures"].values()}, {"none"}, pid)
+
+    def test_a_conditional_closer_lens_says_so(self):
+        out = run("query", "cuad-uncapped-liability")[1]
+        self.assertRegex(out, r"READ INSTEAD  edgar-tech-cap-carveouts .*of documents with the "
+                              r"underlying provision")
+
     def test_a_deferring_lens_is_not_the_other_call(self):
-        for o in IX["positions"][self.PID]["read_defers_to"]:
-            p = IX["positions"][o]
-            got = [d["position"] for d in qm.lens_divergence(IX, o, p, p["strata"]["all"])]
-            self.assertNotIn(self.PID, got, o)
-            self.assertIn(self.PID, qm.concept_siblings(IX, o))   # still listed, as a figure
+        for pid, closer in self.DEFERRING.items():
+            for o in closer:
+                p = IX["positions"][o]
+                got = [d["position"] for d in qm.lens_divergence(IX, o, p, p["strata"]["all"])]
+                self.assertNotIn(pid, got, o)
+                self.assertIn(pid, qm.concept_siblings(IX, o))   # still listed, as a figure
 
     def test_the_deal_sheet_flags_it(self):
         rc, out = run("brief", "--ask", self.PID)

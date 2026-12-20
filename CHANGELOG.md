@@ -7,6 +7,33 @@ that were not published; the candidates table in `README.md` carries their concl
 
 - **Unreleased**
 
+  - **2026-12-20** — Seven more figures from the older corpora make no market call while a
+    closer lens disagrees. No count or percentage changed (index fingerprint 0282bf2fb6f3f0eb).
+    *Why.* The liability-cap entry below was one case of a pattern. CUAD is every contract
+    type, mostly pre-2016 filings; on the same concept the 2022-onward signed services and
+    technology agreements land in another band, and the CUAD read ("minority position, never
+    appeal to market practice") was wrong for that kind of deal: audit rights 42.0% against
+    63.3%; IP ownership assignment 24.3% against 55.6%; liquidated damages 12.0% against
+    38.2%; no-solicit of employees 11.6% against 25.1%; renewal term 34.5% against 54.2%
+    signed and 66.1% in vendor terms; uncapped liability 21.8% against cap carve-outs in 70.7%
+    of capped technology agreements. One runs the other way and is vintage alone: MAUD's
+    2020-21 mergers name COVID-19 in 94.8% of MAE definitions, the 2022-onward mergers in
+    55.4%.
+    *What changed.* Each of the seven carries `read_defers_to` and a caveat naming its closer
+    lens; the engine treats them as it treats `cuad-cap-on-liability` (NO CALL FROM THIS
+    LENS, READ INSTEAD, no leverage call, no market wording). The no-call wording no longer
+    says the label is broader, which was true only of the cap: it says a closer-fit lens
+    (narrower contract type, narrower definition or more recent agreements) lands in another
+    band. READ INSTEAD now lists every named lens once any of them disagrees (renewal term
+    shows the signed and the vendor figure together), and marks a conditional figure "of
+    documents with the underlying provision" (cap carve-outs). The README and SKILL.md deal-
+    sheet examples and the workbench's example sheet use `edgar-ex10-audit-rights`.
+    *Left alone.* ContractNLI's `nda-10` and `nda-18` also sit in another band than the deal
+    NDAs, but that corpus is split by stratum (web forms, SEC-filed) and the engine already
+    says to pick one. CUAD minimum commitment (32.4% against 24.0%) straddles the 25% line
+    with the signed lens's interval and keeps its lens-divergence line only. Sixteen mid-range
+    CUAD and ContractNLI positions have no 2022-onward lens to be checked against.
+
   - **2026-12-20** — The CUAD liability-cap figure no longer makes a market call on its own.
     No count or percentage changed; one position's label, caveat and read did (index
     fingerprint 37bce0fcd06acaa0).

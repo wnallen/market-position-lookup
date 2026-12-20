@@ -1758,7 +1758,7 @@ function renderHome() {
 }
 
 /* ---------- reading pane: deal sheet ---------- */
-var EXAMPLE = [["edgar-ex10-cap-on-liability", "ask"], ["cuad-audit-rights", "ask"], ["cuad-anti-assignment", "ask"], ["cuad-termination-for-convenience", "ask"],
+var EXAMPLE = [["edgar-ex10-cap-on-liability", "ask"], ["edgar-ex10-audit-rights", "ask"], ["cuad-anti-assignment", "ask"], ["cuad-termination-for-convenience", "ask"],
   ["cuad-non-compete", "resist"], ["cuad-most-favored-nation", "resist"], ["cuad-exclusivity", "resist"], ["cuad-renewal-notice-magnitude", "ask", "45"], ["cuad-governing-law", "ask", "Delaware"]];
 function sliceOf(r) { return r.hole ? "none" : (r.it.stratum === "all" ? "" : sliceLabel(r.it.stratum) + " · ") + r.c.name + " (" + r.c.measurement + (r.c.vintage ? "; " + r.c.vintage.label : "") + ")"; }
 function sheetCols(r) {

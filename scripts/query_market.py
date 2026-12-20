@@ -158,22 +158,23 @@ def resist_read(prev, contra_share=0.0, floor=False):
     return base
 
 
-# A position whose label is broader than the question it is usually asked (CUAD's "Cap On
-# Liability" also counts pure damages exclusions, across every contract type) names, in
-# `read_defers_to`, the narrower lenses on the same concept. While one of those lands in
-# another framing band, this position makes NO call: its figure is still reported, but the
-# read, the leverage and the wording are withheld and the user is sent to the closer lens.
-# A middling figure from a broad label would otherwise print "do not claim it is market"
-# beside two closer lenses that both read "standard".
+# A position whose figure answers a wider or older question than the one usually asked
+# names, in `read_defers_to`, the closer-fit lenses on the same concept: CUAD's 510 contracts
+# are every contract type and mostly pre-2016 filings (and its "Cap On Liability" also counts
+# pure damages exclusions); MAUD's COVID figure is 2020-21 deals. While one of the named
+# lenses lands in another framing band, this position makes NO call: its figure is still
+# reported, but the read, the leverage and the wording are withheld and the user is sent to
+# the closer lens. A figure from the wider corpus would otherwise print "never appeal to
+# market practice" beside a closer lens that reads "common", or the reverse.
 DEFERRED_READS = {
-    "ask": ("NO CALL FROM THIS LENS — this figure's label is broader than the question, and a "
-            "closer-fit lens on the same concept lands in a different band. Take the market read "
-            "and the wording from the lens that fits the deal; this figure supports neither "
-            "'standard' nor 'not market' on its own."),
-    "resist": ("NO CALL FROM THIS LENS — this figure's label is broader than the question, and a "
-               "closer-fit lens on the same concept lands in a different band. Take the market "
-               "read and the wording from the lens that fits the deal; this figure supports "
-               "neither 'unusual' nor 'standard' on its own."),
+    "ask": ("NO CALL FROM THIS LENS — a closer-fit lens on the same concept (a narrower "
+            "contract type, a narrower definition or more recent agreements) lands in a "
+            "different band. Take the market read and the wording from the lens that fits the "
+            "deal; this figure supports neither 'standard' nor 'not market' on its own."),
+    "resist": ("NO CALL FROM THIS LENS — a closer-fit lens on the same concept (a narrower "
+               "contract type, a narrower definition or more recent agreements) lands in a "
+               "different band. Take the market read and the wording from the lens that fits "
+               "the deal; this figure supports neither 'unusual' nor 'standard' on its own."),
 }
 
 LEVERAGE = {("ask", "standard-ask"): "strong", ("ask", "common-not-universal"): "contested",
@@ -702,22 +703,24 @@ def _kind_class(p):
 def read_deferred_to(ix, pid, p, s):
     """The closer-fit lenses this presence figure defers to, when the position names any
     (`read_defers_to`) and one of them, gated OK, lands in another framing band than this
-    stratum does. Empty when the lenses agree: then the figure makes its own call."""
+    stratum does: every named lens that passes its gate, so the user sees them together.
+    Empty when the lenses agree: then the figure makes its own call."""
     names = p.get("read_defers_to") or []
     if not names or not s or _kind_class(p) != "presence" or is_census(ix, p) or is_floor(ix, p):
         return []
     prev, _ci, n, _ = prevalence_of(p, s)
     if tier(n) == "INSUFFICIENT":
         return []
-    out = []
+    out, differs = [], False
     for o in names:
         op = ix["positions"].get(o)
         if not op or _kind_class(op) != "presence" or is_floor(ix, op):
             continue
         d = sibling_summary(ix, o)
-        if d["gate"] == "OK" and d["band"] != band_of(prev):
+        if d["gate"] == "OK":
             out.append(o)
-    return out
+            differs = differs or d["band"] != band_of(prev)
+    return out if differs else []
 
 
 def lens_divergence(ix, pid, p, s):
@@ -790,7 +793,10 @@ def _other_call(d):
 
 def _deferred_line(ix, o):
     d = sibling_summary(ix, o)
-    return f"{o} [{d['corpus']}, {d['measurement']}]: {d['summary']} — {BAND_LABELS[d['band']]}"
+    cond = (", of documents with the underlying provision"
+            if ix["positions"][o]["strata"]["all"].get("not_applicable") else "")
+    return (f"{o} [{d['corpus']}, {d['measurement']}]: {d['summary']}{cond} — "
+            f"{BAND_LABELS[d['band']]}")
 
 
 def print_lens_divergence(ix, pid, p, s):
@@ -2284,7 +2290,7 @@ def _brief_flags(r):
     if r.get("caveat"):
         out.append(r["caveat"])
     if r.get("read_deferred_to"):
-        out.append("no call from this lens — its label is broader than the question; read "
+        out.append("no call from this lens — a closer-fit lens lands in another band; read "
                    f"leverage and wording from {', '.join(r['read_deferred_to'])}")
     if r.get("band_edge"):
         out.append(f"interval spans the {r['band_edge']['line']:.0%} framing line — leverage and "

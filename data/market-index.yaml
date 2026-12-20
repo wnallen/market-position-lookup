@@ -2023,6 +2023,11 @@ positions:
       doc_id: KitovPharmaLtd_20190326_20-F_EX-4.15_11584449_EX
       document_type: edgar
       stratum: supply-manufacturing
+    read_defers_to:
+    - edgar-tech-cap-carveouts
+    caveat: CUAD mixes contract types (a third are marketing and alliance agreements) and skews to older filings.
+      For a services or technology deal, read whether this is market from edgar-tech-cap-carveouts, not from this
+      figure.
   cuad-audit-rights:
     corpus: cuad-v1
     kind: presence
@@ -2117,6 +2122,11 @@ positions:
       doc_id: 'Array BioPharma Inc. - LICENSE, DEVELOPMENT AND '
       document_type: edgar
       stratum: licensing
+    read_defers_to:
+    - edgar-ex10-audit-rights
+    caveat: CUAD mixes contract types (a third are marketing and alliance agreements) and skews to older filings.
+      For a services or technology deal, read whether this is market from edgar-ex10-audit-rights, not from this
+      figure.
   cuad-anti-assignment:
     corpus: cuad-v1
     kind: presence
@@ -2684,6 +2694,11 @@ positions:
       doc_id: 'MANAKOASERVICESCORP_11_21_2007-EX-7.5-STRATEGIC '
       document_type: edgar
       stratum: services-outsourcing
+    read_defers_to:
+    - edgar-ex10-no-solicit-of-employees
+    caveat: CUAD mixes contract types (a third are marketing and alliance agreements) and skews to older filings.
+      For a services or technology deal, read whether this is market from edgar-ex10-no-solicit-of-employees, not
+      from this figure.
   cuad-no-solicit-of-customers:
     corpus: cuad-v1
     kind: presence
@@ -2974,6 +2989,11 @@ positions:
       doc_id: MEDALISTDIVERSIFIEDREIT,INC_05_18_2020-EX-10.1-C
       document_type: edgar
       stratum: services-outsourcing
+    read_defers_to:
+    - edgar-ex10-ip-ownership-assignment
+    caveat: CUAD mixes contract types (a third are marketing and alliance agreements) and skews to older filings.
+      For a services or technology deal, read whether this is market from edgar-ex10-ip-ownership-assignment, not
+      from this figure.
   cuad-liquidated-damages:
     corpus: cuad-v1
     kind: presence
@@ -3067,6 +3087,11 @@ positions:
       doc_id: SENMIAOTECHNOLOGYLTD_02_19_2019-EX-10.5-Collabor
       document_type: edgar
       stratum: marketing-alliance
+    read_defers_to:
+    - edgar-ex10-liquidated-damages
+    caveat: CUAD mixes contract types (a third are marketing and alliance agreements) and skews to older filings.
+      For a services or technology deal, read whether this is market from edgar-ex10-liquidated-damages, not from
+      this figure.
   cuad-insurance:
     corpus: cuad-v1
     kind: presence
@@ -3445,6 +3470,12 @@ positions:
       doc_id: AgapeAtpCorp_20191202_10-KA_EX-10.1_11911128_EX-
       document_type: edgar
       stratum: supply-manufacturing
+    read_defers_to:
+    - edgar-ex10-renewal-term
+    - vendor-auto-renewal
+    caveat: CUAD mixes contract types (a third are marketing and alliance agreements) and skews to older filings.
+      For a services or technology deal, read whether this is market from edgar-ex10-renewal-term or vendor-auto-renewal,
+      not from this figure.
   cuad-notice-period-to-terminate-renewal:
     corpus: cuad-v1
     kind: presence
@@ -30468,6 +30499,11 @@ positions:
         wilson95:
         - 0.7968
         - 0.9735
+    read_defers_to:
+    - edgar-ma-mae-covid-reference
+    caveat: 'VINTAGE: these agreements were signed in 2020 and 2021, at the height of the pandemic. For a deal signed
+      now, read whether naming COVID-19 is market from edgar-ma-mae-covid-reference (2022 onward), not from this
+      figure.'
   maud-mae-projections-carveout:
     corpus: maud-v1
     kind: presence

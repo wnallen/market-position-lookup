@@ -48,6 +48,13 @@ Rules fixed on 2026-12-20, before any of these documents was read:
   * redaction: the reader scores what is legible. A blacked-out figure leaves the term
     `present` and its number unstated.
 
+STATUS, 2026-12-20. The register's search and release APIs were harvested and the awards
+are listed in data/vendor-uk-candidates.yaml (1,820 awards to 57 vendors; 396 notices with
+attachments). No attachment has been read: the register refuses a plain client on its
+attachment links, and the build session did not go round that. There is no manifest and no
+readings file yet; `fetch` needs a manifest built from attachments obtained with the
+register's leave.
+
 What these are not. One buyer's contract, at one date, for one product, often redacted, and
 from a public-sector buyer with its own mandatory terms: not the vendor's standard position
 and not a rate of anything. The register holds what buyers chose to attach; most notices

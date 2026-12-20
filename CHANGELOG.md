@@ -7,6 +7,19 @@ that were not published; the candidates table in `README.md` carries their concl
 
 - **Unreleased**
 
+  - **2026-12-20** — UK contract registers: awards listed, no contract read
+    (`data/vendor-uk-candidates.yaml`, `scripts/vendor_uk.py`). No figure, gate or position
+    changed. Contracts Finder's search API was run on each vendor's name and each notice's
+    release fetched: 1,820 awards to 57 vendors in their own name, 696 of them call-offs under
+    a framework; 396 notices carry attachments (500 files) and 90 a signed contract. The
+    file lists, per vendor, the counts and the ten most recent notices with their attachment
+    links. The reading rules (candidates, a mechanical screen, the most recent contract per
+    vendor, paper and form) were committed before any download. Then the download failed:
+    the register serves its APIs to a plain client and refuses it on attachment links, and
+    the session did not go round the refusal, so nothing is read. The first notice fetch ran
+    six connections at once and was rate-limited; it was restarted single-file. Find a
+    Tender's 100 most recent award releases carried no documents.
+
   - **2026-12-20** — GSA-approved supplier agreements as named cases (`scripts/vendor_gsa.py`,
     `data/vendor-gsa-manifest.yaml`, `data/vendor-gsa-readings.yaml`). No figure, gate or
     position changed and no corpus was added. Carahsoft publishes the Commercial Supplier
@@ -27,8 +40,8 @@ that were not published; the candidates table in `README.md` carries their concl
     as first committed it would also have labelled a term that appears there. Two manifest
     notes (Confluent, MongoDB) were reworded once the files were read: each holds a cloud
     agreement as well as the software one. GSA's clause text was not fetched. Not read: AWS
-    (scan without text), IBM, Tableau, SAP NS2, and 329 other manufacturers. Florida FACTS,
-    UK Contracts Finder, Find a Tender and GSA eLibrary became reachable and are open.
+    (scan without text), IBM, Tableau, SAP NS2, and 329 other manufacturers. Florida FACTS
+    and GSA eLibrary became reachable and are open.
     *Added the same day at the maintainer's request*: Amazon Web Services, the one corpus
     vendor left unread, whose file is a four-page 2012 scan. The no-scan rule was changed,
     openly and after the first forty: a scan is read from OCR and its reading says so

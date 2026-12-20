@@ -956,6 +956,21 @@ class NdaCorpus(unittest.TestCase):
             self.assertFalse([v for v in r["against_corpus_record"].values() if v.endswith("-> absent")])
         self.assertNotIn("gcloud", json.dumps(sorted(IX["corpora"])))     # named cases: no corpus, no figure
 
+    def test_uk_candidates_list_is_consistent(self):
+        with open(os.path.join(os.path.dirname(__file__), "..", "data", "vendor-uk-candidates.yaml"),
+                  encoding="utf-8") as fh:
+            d = yaml.safe_load(fh)
+        vs, t = d["vendors"], d["totals"]
+        self.assertEqual(t["vendors"], len(vs))
+        self.assertEqual(t["awards"], sum(v["awards"] for v in vs))
+        self.assertEqual(t["notices_with_attachments"], sum(v["with_attachments"] for v in vs))
+        for v in vs:
+            self.assertLessEqual(v["with_attachments"], v["awards"])
+            for n in v.get("most_recent_with_attachments", []):
+                self.assertTrue(n["notice"].startswith("https://www.contractsfinder.service.gov.uk/Notice/"))
+                for a in n["attachments"]:
+                    self.assertTrue(a["url"].startswith("https://www.contractsfinder.service.gov.uk/Notice/Attachment/"))
+
     def test_gsa_named_cases_follow_from_their_readings(self):
         sys.path.insert(0, SCRIPTS)
         import vendor_gsa as g

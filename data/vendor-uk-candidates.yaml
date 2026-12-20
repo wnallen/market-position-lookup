@@ -1,0 +1,2166 @@
+what: 'awards on Contracts Finder (the UK register of public contracts) where the one awarded supplier is a vendor
+  of the corpus or of the GSA named cases, contracting in its own name: how many, how many are call-offs under a
+  framework, and which notices attach documents. A list of where the signed contracts are, not a reading of them'
+source: https://www.contractsfinder.service.gov.uk (search API, status Awarded, by vendor name; then each notice's
+  OCDS release)
+harvested: '2026-12-20'
+licence: Open Government Licence v3.0 (the register's notice data)
+not_read: no attachment was read. The register serves its search and release APIs to a plain client and refuses
+  that client on its pages and attachment links (HTTP 403); the build session did not go round the refusal. The
+  attachment links below open in a browser
+dropped: notices awarded to several suppliers; name collisions (Harvey Nash, Runway Apprenticeships, Linear building
+  firms, Jasper Products, Sana Modular, Modal Shift, Wiz Training, Amplitude Clinical Services, Zoom Cambridge Cars,
+  Elastic Case, Confluent Law Group, Intercom Trust, Miro Analytical, Stripe OLT, Oracle Practice Business Solutions);
+  IBM (not a corpus vendor; 404 notices). Some collisions may remain where a notice gives only a one-word supplier name
+find_a_tender: the 100 most recent award releases of Find a Tender's API carried no documents at all; it was not
+  searched further
+totals:
+  vendors: 57
+  awards: 1820
+  call_offs_under_a_framework: 696
+  notices_with_attachments: 396
+  notices_with_a_signed_contract_attached: 90
+  attachments: 500
+vendors:
+- vendor: Oracle
+  in_corpus: true
+  awards: 500
+  call_offs: 190
+  with_attachments: 85
+  signed_contract_attached: 14
+  most_recent_with_attachments:
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/3c707158-6570-4032-9a45-3b957d4d94f1
+    buyer: CPS
+    supplier: Oracle Corporation UK Limited
+    title: Oracle Integration Consultancy
+    awarded: '2026-11-23'
+    value_gbp: 99953
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/4ce0d836-083d-4659-be6d-bb77d5718862
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/6e4bcc54-0543-4cc9-898c-15bd38b35cc6
+    buyer: DEPARTMENT OF HEALTH AND SOCIAL CARE
+    supplier: Oracle Corporation Uk Limited
+    title: Oracle Fusion Enterprise Software
+    awarded: '2026-08-20'
+    value_gbp: 1206670.12
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/e0ca2ea7-d2b4-4d85-b097-4626eca3acb1
+      type: contractSigned
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/f44f84b4-0de0-4c61-960d-c1fc49898e16
+    buyer: Foreign Commonwealth and Development Office
+    supplier: Oracle Corporation UK Limited
+    title: 14428 - Oracle Professional Services
+    awarded: '2026-08-19'
+    value_gbp: 3137292
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/90e9fa10-8496-4c51-bcd3-2c272df7adc5
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/00c1c306-d81b-4b58-8742-2a34a4e650ea
+    buyer: NHS Business Services Authority
+    supplier: ORACLE CORPORATION UK LIMITED
+    title: Oracle Premier Support Renewal
+    awarded: '2026-07-16'
+    value_gbp: 42730.49
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/3db484e6-b03c-4b75-8a48-06f636b25942
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/32bd2950-4602-4d02-a02a-f73bf174224a
+    buyer: Foreign Commonwealth and Development Office
+    supplier: Oracle Corporation UK Ltd
+    title: Oracle Fusion Cloud Licences
+    awarded: '2026-04-29'
+    value_gbp: 20597590
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/5345679a-5b4a-436a-8cc4-654d14478c82
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/3c15c3e6-44e5-41db-9a2d-efd7acb28709
+    buyer: NHS Business Services Authority
+    supplier: Oracle Corporation UK Limited
+    title: Oracle Renewal BSA 2026 - Dental
+    awarded: '2026-03-27'
+    value_gbp: 77864.48
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/a7359343-d9da-4924-8755-b59cd3593d19
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/67a0e389-b0bb-47a9-b601-dba7b0d47867
+    buyer: NHS Business Services Authority (North East)
+    supplier: ORACLE CORPORATION UK LIMITED
+    title: Oracle Renewal BSA 2026 - Technology
+    awarded: '2026-03-27'
+    value_gbp: 76439.39
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/2b4d7038-3852-43d9-9b95-d0d39117bae6
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/99073bd7-22a2-4063-8aee-7a8806dcd996
+    buyer: DEPARTMENT FOR ENVIRONMENT FOOD &amp; RURAL AFFAIRS
+    supplier: Oracle Corporation UK Ltd
+    title: Oracle Support 2026
+    awarded: '2026-03-18'
+    value_gbp: 1976974.68
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/ad548962-8f6c-41f2-b380-094b0e2ccf6b
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/88432fbb-4c63-42a4-9026-8f34840c4b41
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/fb25a0b8-8196-4adb-b9b4-5394339ee928
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/f7a195ef-38f6-4a3e-a96f-0dbe1d1de70b
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/21bbb407-2374-4fd1-861d-ca843bbc269b
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/6f9830b1-89ed-4192-a42b-76b1a6c10581
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/2e387af3-406d-4251-a75d-902fe30ae81b
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/8f83625d-ff91-4ab5-ba47-b1fe2a77863e
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/2bb1ddc8-5ab4-4414-a22a-7d1c07023123
+    buyer: CPS
+    supplier: Oracle Corporation UK Limited
+    title: Oracle Onboarding Consultancy
+    awarded: '2026-02-25'
+    value_gbp: 205172
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/c9309382-38ff-48ec-877f-34ff38c6f655
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/0d4511f5-f8bd-42a8-ae8c-789bc62e5d03
+    buyer: Cabinet Office
+    supplier: Oracle Corporation UK Limited
+    title: NSVS Security Support Renewal
+    awarded: '2026-02-18'
+    value_gbp: 11062.76
+    method: Other - Direct award
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/0e1dde1b-d427-4471-aecf-72e8ed31b36b
+      type: contractSigned
+- vendor: Microsoft
+  in_corpus: true
+  awards: 238
+  call_offs: 115
+  with_attachments: 57
+  signed_contract_attached: 16
+  most_recent_with_attachments:
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/14d0de24-a1c1-4891-ac42-5b3ecea8f629
+    buyer: DVLA - Driver &amp; Vehicle Licensing Agency
+    supplier: Microsoft Limited
+    title: Provision of Microsoft Unified Support - PS6566
+    awarded: '2026-08-05'
+    value_gbp: 965910
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/9a762547-d0cc-4769-a3cf-1737db784058
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/6f62e12b-39de-4b28-a6c7-f1acc6cf17ed
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/bdfc6514-a358-4016-b3cb-beabccf969e5
+    buyer: Intellectual Property Office
+    supplier: Microsoft Limited
+    title: Provision of Microsoft Unified Support
+    awarded: '2026-06-29'
+    value_gbp: 248184
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/fe686340-f2ca-47cf-aec1-aed1b5c61b07
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/66a6930f-72d1-44d2-9e29-b7d776e1f62e
+    buyer: The Insolvency Service
+    supplier: Microsoft
+    title: Microsoft Unified Support
+    awarded: '2026-06-29'
+    value_gbp: 265513
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/83efb988-e889-48d6-9ef4-a7a8e3cc44eb
+      type: contractSigned
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/f84d7cbc-6162-448c-9e98-d6262f29dc6f
+    buyer: Department for Business and Trade
+    supplier: Microsoft Limited
+    title: Supply Of Microsoft Unified Support
+    awarded: '2026-06-25'
+    value_gbp: 804100
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/245a5572-deb7-4b74-9e57-a778927765aa
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/9d0d51ee-e570-490c-b990-44939e20eea4
+    buyer: DVSA - Driver and Vehicle Standards Agency
+    supplier: Microsoft Ltd
+    title: Microsoft Unified Support 2026
+    awarded: '2026-04-13'
+    value_gbp: 336763
+    method: Single tender action (below threshold)
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/fa9c9b9a-1320-41c1-9ff5-eb1d943fae8b
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/9ca6445d-23ae-435a-9695-4747c17bd32b
+    buyer: NHS SOUTH, CENTRAL AND WEST COMMISSIONING SUPPORT UNIT
+    supplier: Microsoft Limited
+    title: Microsoft Unified Support
+    awarded: '2026-02-18'
+    value_gbp: 91746.72
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/4c081554-eb8e-49e3-8da3-1de409ae5b00
+      type: contractSigned
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/f49eab3c-5ef9-463c-a6e9-545fd3c7485b
+    buyer: Cabinet Office
+    supplier: Microsoft Limited
+    title: Microsoft Unified Enterprise Support Services
+    awarded: '2025-10-31'
+    value_gbp: 894142
+    method: Other - Direct award
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/764b9101-016d-4b4e-95bd-829a1fadc8f7
+      type: contractSigned
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/d9709599-5ebc-4dac-82fe-20e25347b594
+    buyer: Medicines and Healthcare Products Regulatory Agency
+    supplier: Microsoft Limited
+    title: Microsoft Unified Enterprise support
+    awarded: '2025-08-05'
+    value_gbp: 362170
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/08783072-9886-4f2d-9df4-27eba17e1e4c
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/0604890c-4394-41c8-83c5-93bdb0c4889c
+    buyer: NHS England
+    supplier: Microsoft Limited
+    title: Microsoft Unified Support 2025-28
+    awarded: '2025-05-23'
+    value_gbp: 14496891
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/41d44c15-0550-4374-bd98-717c6573db92
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/833bddb9-b5c2-4baa-bb32-58bc8a1f5ea1
+    buyer: DVSA - Driver and Vehicle Standards Agency
+    supplier: Microsoft Limited
+    title: Microsoft Unified Support 2025
+    awarded: '2025-04-16'
+    value_gbp: 310559
+    method: Single tender action (below threshold)
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/b7e81a9e-7487-4035-854f-a42f11bcb465
+- vendor: SAP
+  in_corpus: false
+  awards: 113
+  call_offs: 13
+  with_attachments: 40
+  signed_contract_attached: 0
+  most_recent_with_attachments:
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/7f860e77-8f64-4d7d-bedb-e991ee7e439a
+    buyer: CPS
+    supplier: SAP UK Ltd
+    title: SAP Business Objects Maintenance
+    awarded: '2026-03-16'
+    value_gbp: 127442.16
+    method: Single tender action (below threshold)
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/16f80d24-cba3-4f8a-86ab-cc65ce5dffb6
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/60f00adc-1083-4b30-8ae7-f8e90b48b072
+    buyer: DEPARTMENT FOR LEVELLING UP, HOUSING AND COMMUNITIES
+    supplier: SAP (UK) Limited
+    title: SAP Success Factor Licences and Support
+    awarded: '2025-03-20'
+    value_gbp: 500195.01
+    method: Other - MOU
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/f343aa52-1d84-4e6b-b976-f033083a7934
+      type: billOfQuantity
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/f8757b41-bd6b-4da4-860e-5f4bdf527563
+    buyer: DEPARTMENT FOR LEVELLING UP, HOUSING AND COMMUNITIES
+    supplier: SAP (UK) Limited
+    title: SAP Cloud Services
+    awarded: '2024-10-03'
+    value_gbp: 660000
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/b4edd21f-c250-48bd-84b8-4321430dab54
+      type: billOfQuantity
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/467ecb47-1715-4837-9c38-ea1012aaa0b6
+    buyer: H M Revenue &amp; Customs
+    supplier: SAP (UK) LIMITED
+    title: 'Consolidated ERP Solution: Unity Programme - Technology (including ERP) &amp; Technical Delivery Partner'
+    awarded: '2024-10-01'
+    value_gbp: 246043044
+    method: Competitive procedure with negotiation (above threshold)
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/fccebf33-502e-44a0-a7e4-c5b106a52b87
+      type: contractSchedule
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/028549a6-c5a4-474f-8a80-9261be15f8b6
+    buyer: DEPARTMENT FOR LEVELLING UP, HOUSING AND COMMUNITIES
+    supplier: SAP (UK) Limited
+    title: FSSD SAP SAC Licences and Support
+    awarded: '2024-04-17'
+    value_gbp: 160251.36
+    method: Other - MOU
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/71c73572-447c-4845-8c39-8187252f7017
+      type: billOfQuantity
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/aa041363-1cbd-4953-8415-1353aecc0a1b
+    buyer: UK SHARED BUSINESS SERVICES LIMITED
+    supplier: SAP (UK) Limited
+    title: DDaT24122 - Business Process Modelling Software
+    awarded: '2024-03-29'
+    value_gbp: 99100
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/eb992cf8-3155-4c55-b06b-8060f0ffb809
+      type: contractAnnexe
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/60ac23e2-e9ff-40d8-9950-f0426cb9ade8
+    buyer: DEPARTMENT FOR LEVELLING UP, HOUSING AND COMMUNITIES
+    supplier: SAP (UK) Limited
+    title: SAP On Premise Software &amp; Support
+    awarded: '2023-11-23'
+    value_gbp: 1197044.49
+    method: Other - CCS MOU
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/251a98bc-826a-4dbc-b4cc-66f30e729226
+      type: awardNotice
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/064dc16c-2455-4363-a180-c2a385fb3cbf
+    buyer: DEPARTMENT FOR LEVELLING UP, HOUSING AND COMMUNITIES
+    supplier: SAP (UK) LIMITED
+    title: DLUHC SAP SUCCESS FACTOR SUBSCRIPTION CLOUD SERVICES Var01
+    awarded: '2022-05-06'
+    value_gbp: 14266.83
+    method: Other - MoU
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/db226f0a-2db5-4952-9ee2-fafcfec18927
+      type: awardNotice
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/cd6e0b13-4ba4-49ab-92b1-0464ba492d96
+    buyer: DfTc - Department for Transport
+    supplier: SAP UK Ltd
+    title: SAP Concur Premium Support
+    awarded: '2022-03-28'
+    value_gbp: 112716
+    method: Single tender action (below threshold)
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/b8576861-dd2a-4a39-83fe-66269be13baf
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/235c90f9-4790-4208-b1f6-3a3ec3cd62c9
+    buyer: DEPARTMENT FOR LEVELLING UP, HOUSING AND COMMUNITIES
+    supplier: SAP (UK) LIMITED
+    title: DLUHC SAP SUCCESS FACTOR SUBSCRIPTION CLOUD SERVICES
+    awarded: '2022-03-21'
+    value_gbp: 465315.22
+    method: Other - MoU
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/1a376b05-398c-4618-b371-c5f8622d87b5
+      type: awardNotice
+- vendor: Freshworks
+  in_corpus: true
+  awards: 80
+  call_offs: 59
+  with_attachments: 24
+  signed_contract_attached: 11
+  most_recent_with_attachments:
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/21ffe936-fc84-46be-9da4-af938156366a
+    buyer: Cabinet Office
+    supplier: Freshworks Inc
+    title: Capability Query Management
+    awarded: '2028-08-10'
+    value_gbp: 260828
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/89dc314b-d3b6-403e-8f04-380b63b70a87
+      type: contractSigned
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/2f385e23-86cd-40ee-88ea-34ad0b0c8e93
+    buyer: Cabinet Office
+    supplier: Freshworks Inc.
+    title: Provision of IT Service Management (ITSM)
+    awarded: '2026-10-23'
+    value_gbp: 756684.8
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/617359c8-89d5-4ee1-9232-93cfb33798ef
+      type: contractSigned
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/eb454634-a480-4b71-9953-dcc27b9918b1
+    buyer: Department of Health and Social Care
+    supplier: Freshworks Inc.
+    title: 'DHSC: GO: Freshdesks Email Ticketing Platform 2026 -2027'
+    awarded: '2026-03-27'
+    value_gbp: 10080
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/ddc2ad59-2ec9-4588-b593-2efa6935b3ad
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/aa71bc60-668c-40b8-89b7-a0af4d23f059
+    buyer: Cabinet Office
+    supplier: Freshworks Inc.
+    title: Contract for the provision of IBCA Digital Service Management Tooling
+    awarded: '2025-12-14'
+    value_gbp: 279081
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/8c540115-a13a-4384-8da6-3635a9919aa4
+      type: contractSigned
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/9dd137f1-95ef-45ee-8aec-ac4f68f1d7f3
+    buyer: Ministry of Housing, Communities and Local Government
+    supplier: Freshworks Incorporated
+    title: MHCLG (formerly DLUHC) Freshservice Enterprise for HR - VARIATION
+    awarded: '2025-04-08'
+    value_gbp: 1432.32
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/d728a899-51c5-4596-8b7f-90790ccec19a
+      type: contractSigned
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/1e63790e-b288-41e2-be67-ac02912e8905
+    buyer: NHS England
+    supplier: Freshworks Inc.
+    title: WTE IT Service Desk Instances
+    awarded: '2025-03-28'
+    value_gbp: 228862.52
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/af8c53fc-3856-4b5e-9355-ad2f537d779e
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/ae1beb49-c08c-4db9-9b79-41ebe8de5160
+    buyer: NHS England
+    supplier: Freshworks Inc.
+    title: Service Desk Software - Knowledge &amp; Library Services
+    awarded: '2025-03-26'
+    value_gbp: 32000
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/00fdf764-56b6-46e1-a8e8-9e5f628217d1
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/4ef91f24-10e8-4437-82cc-a1d18909046e
+    buyer: Cabinet Office
+    supplier: Freshworks Inc.
+    title: Provision of an IT Service Management ITSM
+    awarded: '2024-11-28'
+    value_gbp: 361089
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/c8d613f8-338d-4b87-9ce2-f1185700d8bb
+      type: contractSigned
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/8c956fa6-6a70-4721-803c-66b25078e72e
+      type: contractSigned
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/2034516f-1534-4dff-8fe3-314592b34c56
+      type: contractSigned
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/9b0be4c1-6bbc-4848-a367-e1530a1f9143
+    buyer: UK SHARED BUSINESS SERVICES LIMITED
+    supplier: Freshworks Inc
+    title: Freshservice Pro Licences
+    awarded: '2024-09-11'
+    value_gbp: 12600
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/2e7ebcbf-f578-4103-bd95-d0583d4aaf06
+      type: contractSigned
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/b2ef5dfa-5e74-4ec2-afe1-59338d96ff5d
+    buyer: NHS England
+    supplier: Freshworks Technologies UK Limited
+    title: Regional Operations Centre (East) Incident Management Software renewal 2024/25
+    awarded: '2024-05-29'
+    value_gbp: 30240
+    method: Single tender action (below threshold)
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/dda415e3-4336-4b74-8ef7-fbb3e4aceea6
+- vendor: Thomson Reuters (CoCounsel)
+  in_corpus: true
+  awards: 176
+  call_offs: 21
+  with_attachments: 24
+  signed_contract_attached: 8
+  most_recent_with_attachments:
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/6184827d-f7b2-43c3-b7dd-c0908be8d160
+    buyer: Valuation Office Agency
+    supplier: Thomson Reuters
+    title: Westlaw (2025 - Annual Subscription)
+    awarded: '2024-11-19'
+    value_gbp: 19192.6
+    method: Single tender action (below threshold)
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/1c6c5540-80b7-4de1-882a-6a78cc36a98a
+      type: contractSigned
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/fd673186-65a0-4691-a3a4-2ec345cac1cc
+    buyer: DHSC
+    supplier: THOMSON REUTERS (PROFESSIONAL) UK LIMITED
+    title: 'DHSC:CMO: WESTLAW THOMSON REUTERS 2024/25'
+    awarded: '2024-06-20'
+    value_gbp: 19400
+    method: Single tender action (below threshold)
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/6e790de1-71b0-4e58-ba85-29803eb0f70a
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/56587a6b-395d-4c7c-9e7c-54f553ecab8b
+    buyer: Ministry of Justice
+    supplier: Thomson Reuters (Professional) UK Limited
+    title: Enhancement and Support Service contract for HMCTS CE-File 2024
+    awarded: '2024-06-07'
+    value_gbp: 13027123
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/cc0b6ed5-58e7-4d2b-b578-18c622a48484
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/2edd9750-f8b2-400f-82d1-d58a08a0f9e3
+    buyer: COMPETITION AND MARKETS AUTHORITY
+    supplier: THOMSON REUTERS (PROFESSIONAL) UK LIMITED
+    title: Legal Subscription Services (Westlaw UK Edge)
+    awarded: '2024-03-25'
+    value_gbp: 50658.15
+    method: Single tender action (below threshold)
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/b709bf4c-fc67-4a38-ad19-1c0de17861a0
+      type: contractSigned
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/26c7edcf-f4ff-4f2e-9389-8bfb67bb7a7c
+    buyer: COMPETITION AND MARKETS AUTHORITY
+    supplier: THOMSON REUTERS (PROFESSIONAL) UK LIMITED
+    title: Legal Subscription Services (Practical Law)
+    awarded: '2024-03-25'
+    value_gbp: 80853.58
+    method: Single tender action (below threshold)
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/a580a661-7f45-4daf-9992-1d14d9d38b63
+      type: contractSigned
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/088c6ae8-45c5-433a-84c0-26acc806fac5
+    buyer: Valuation Office Agency
+    supplier: Thomson Reuters
+    title: Westlaw Subscription
+    awarded: '2023-12-01'
+    value_gbp: 18278.6
+    method: Single tender action (below threshold)
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/9911c318-b1cb-4ab2-8afc-2dd123825739
+      type: contractSigned
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/92840eaf-fb2a-4e7f-8f69-c15f828e0d05
+    buyer: Ministry of Justice
+    supplier: Thomson Reuters (Professional) UK Limited
+    title: DCS / Caselines Enhancements (NetMaster) 2023
+    awarded: '2023-10-02'
+    value_gbp: 3000000
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/9760ed85-95f9-4c20-ab40-08bf83f4c5c1
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/ba4e3b45-5f43-4938-b800-cc593115cdd0
+    buyer: DVSA - Driver and Vehicle Standards Agency
+    supplier: THOMSON REUTERS (PROFESSIONAL) UK LIMITED
+    title: OTC Digital Brief
+    awarded: '2023-09-01'
+    value_gbp: 416400
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/25850780-625b-4bd9-b7e2-701789482fb7
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/0da8c615-babe-4fee-b502-506e8dbc0565
+    buyer: HEADQUARTERS PROVOST MARSHAL (ARMY)
+    supplier: Thomson Reuters (Professional) UK Limited
+    title: Cloud-Based File Sharing Application
+    awarded: '2023-03-30'
+    value_gbp: 90000
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/71783378-d29c-4e60-a196-af3a228a3b32
+      type: awardNotice
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/21f6bbac-8dc1-4364-87af-4d6e862f9ca3
+    buyer: UK Health Security Agency
+    supplier: THOMSON REUTERS (PROFESSIONAL) UK LIMITED
+    title: Annual Subscription of Information Services &amp; Software Solutions
+    awarded: '2023-03-29'
+    value_gbp: 32906
+    method: Single tender action (below threshold)
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/aaefcb5c-c0ce-4a9a-a9f3-73f0dbbd6ec6
+- vendor: Qualtrics
+  in_corpus: true
+  awards: 54
+  call_offs: 36
+  with_attachments: 21
+  signed_contract_attached: 7
+  most_recent_with_attachments:
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/47122bfe-2757-4859-aac1-37fb88e678d0
+    buyer: UK SHARED BUSINESS SERVICES LIMITED
+    supplier: QUALTRICS LLC
+    title: Market research platform
+    awarded: '2024-12-03'
+    value_gbp: 16396.59
+    method: Competitive quotation (below threshold)
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/4399a9a4-1e07-447a-9356-fb17dfbc2c33
+      type: contractSigned
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/2f73166f-31e8-4a0d-bc3a-be109824d04f
+    buyer: Defence Science and Technology Laboratory
+    supplier: Qualtrics LLP
+    title: Software licence - Awarded contract - Transparency purposes only
+    awarded: '2024-09-26'
+    value_gbp: 15328.67
+    method: Single tender action (below threshold)
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/8ed4e03d-dceb-4e86-9db0-476b3e6cf3fd
+      type: contractSigned
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/2790b90f-693e-4616-b56e-14d3817de0dd
+    buyer: Government Digital Service
+    supplier: Qualtrics LLC
+    title: WP2207- Government Research Platform
+    awarded: '2024-05-24'
+    value_gbp: 186404
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/ba8cec52-aca4-41ba-a6cf-3c946885289a
+      type: contractDraft
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/5a934834-d175-4f93-8994-e4af7d6562c5
+    buyer: Crown Commercial Service
+    supplier: Qualtrics, LLC
+    title: Provision of Survey Software
+    awarded: '2024-02-27'
+    value_gbp: 113706
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/3106ca77-4ae8-4221-861e-1e8023c69483
+      type: contractNotice
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/2274d680-8e4f-4094-bd79-c1b6cea82551
+      type: contractNotice
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/19d8174c-6dbe-42be-98cb-2bf91257e8cf
+    buyer: NHS England
+    supplier: Qualtrics LLC
+    title: Reaerch Core and Online Feedback
+    awarded: '2023-10-31'
+    value_gbp: 326649
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/b88cb76b-832c-4f0d-8ace-57aad96a625d
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/e66203b9-e861-4799-9689-a311b938447b
+    buyer: UK SHARED BUSINESS SERVICES LIMITED
+    supplier: Qualtrics, LLC
+    title: Qualtrics survey platform
+    awarded: '2023-10-03'
+    value_gbp: 22245
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/58469225-44ee-457e-911c-9751a10f4837
+      type: contractNotice
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/e1a02691-0701-4edd-abfe-4b02f80ee395
+    buyer: UK SHARED BUSINESS SERVICES LIMITED
+    supplier: Qualtrics, LLC
+    title: Qualtrics CoreXM cloud
+    awarded: '2023-09-29'
+    value_gbp: 11695
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/aba3261a-eae5-4502-81ff-14a6ce4b732e
+      type: contractNotice
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/5a259ee9-98fa-4760-b567-778efc43a1f7
+    buyer: UK Health Security Agency
+    supplier: Qualtrics LLC
+    title: Qualtrics - Government Research Platform
+    awarded: '2023-08-07'
+    value_gbp: 30585
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/112dfd82-a986-4d12-a084-efbf2cb928c1
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/c5a6366b-667e-43fc-837c-51cccac086e9
+    buyer: Government Commercial Agency
+    supplier: Qualtrics, LLC
+    title: Provision of Customer Experience Platform
+    awarded: '2023-05-30'
+    value_gbp: 1291892
+    method: Other - Direct Award
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/28d7a849-bd2c-428e-b93a-2872f085e086
+      type: awardNotice
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/56f18ba4-3612-4154-b2ca-5acd75e4aacd
+      type: contractSigned
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/c7f48957-4e81-4891-ac13-dfb2c0b85592
+    buyer: Competition &amp; Markets Authority
+    supplier: Qualtrics
+    title: Online Experience Tool
+    awarded: '2023-04-25'
+    value_gbp: 46000
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/b751abf2-a7f7-4572-86ec-85d3a07112c2
+      type: awardNotice
+- vendor: MongoDB
+  in_corpus: true
+  awards: 48
+  call_offs: 36
+  with_attachments: 20
+  signed_contract_attached: 3
+  most_recent_with_attachments:
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/db439243-fe80-45f0-9cb6-c4a656c6d0a0
+    buyer: DVLA - Driver &amp; Vehicle Licensing Agency
+    supplier: MongoDB Limited
+    title: PS/25/29A - Provision of MongoDB Atlas Enterprise
+    awarded: '2025-06-10'
+    value_gbp: 480000
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/f3730ddf-6da6-46bf-bf9d-b5ecfb094049
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/b9c8704d-9429-4a2d-b685-69264321f5f0
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/5f64593d-1219-417e-9eb9-cb0f5c6ca3b5
+    buyer: H M REVENUE &amp; CUSTOMS
+    supplier: MongoDB Ltd
+    title: MongoDB Enterprise Advanced for Making Tax Digital
+    awarded: '2024-10-31'
+    value_gbp: 180000
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/4f008550-a221-487c-9bc8-9ceaa95359a7
+      type: contractSigned
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/b208ea4f-90f8-468a-9d0f-c04974d4e8c6
+    buyer: NHS England
+    supplier: MongoDB Limited
+    title: MongoDB Atlas Pro Package
+    awarded: '2024-10-08'
+    value_gbp: 19000
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/ffbaf955-2dab-482e-b6bc-d750fd23d4a8
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/7096056f-f4d8-470d-bf04-c81e1991545e
+    buyer: DVLA - Driver &amp; Vehicle Licensing Agency
+    supplier: MongoDB UK Limited
+    title: PS-24-39 - Provision of MongoDB Atlas Enterprise
+    awarded: '2024-05-13'
+    value_gbp: 240000
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/04d57019-ca7e-42db-9ca8-a52860e5101e
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/61c473a8-f9e2-4989-8684-8fa4d3b8ea34
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/426e49cb-049c-4040-8ecc-263be5407a6b
+    buyer: Manchester University NHS Foundation Trust
+    supplier: MongoDB Ltd
+    title: MongoDB Enterprise Advanced - per 64GB of RAM
+    awarded: '2024-03-04'
+    value_gbp: 85176
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/d49e40e8-956d-443f-973c-d477f4c2469e
+      type: contractSigned
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/873d43cc-6d4c-437a-8680-91b5d7ac6b47
+    buyer: Department for Work and Pensions
+    supplier: MongoDB Limited
+    title: Database as a Service Renewal 2024 (UC&amp;DWP)
+    awarded: '2024-02-01'
+    value_gbp: 32000000
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/8fcfdfc7-3378-48a9-b461-1d7381b7bf4e
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/d8783890-a21a-453c-bdba-66a69b16b51a
+    buyer: NHS England
+    supplier: MongoDB Limited
+    title: MongoDB Atlas Pro Package - 2023/24 - RM1557.13
+    awarded: '2023-08-04'
+    value_gbp: 11851.2
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/be75c4a5-72db-4e3d-b8cb-f47d07931e37
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/a667a419-a297-40de-8c88-e96aaa2cb469
+    buyer: DVLA - Driver &amp; Vehicle Licensing Agency
+    supplier: MongoDB Ltd
+    title: PS/23/17 - MongoDB Atlas Enterprise
+    awarded: '2023-06-19'
+    value_gbp: 240000
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/b9a45377-6ff9-4e18-a375-b2328098ac02
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/95497fc7-814b-49cb-828f-88c24dc5345d
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/f992a986-cf2f-4dc5-8536-bd2807365c46
+    buyer: Department for Work and Pensions
+    supplier: MongoDB Limited
+    title: MongoDB ATLAS Enterprise Subscription
+    awarded: '2023-04-01'
+    value_gbp: 7200000
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/56c921b1-c5d5-42f3-a5d1-6c31b80f93fe
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/f054f2ab-b6d1-4de9-ae98-ba437db784e3
+    buyer: Department for Work and Pensions
+    supplier: MongoDB Limited
+    title: Named Technical Service Engineer + Professional Services Consulting days
+    awarded: '2023-04-01'
+    value_gbp: 174740
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/65e604cb-7a84-41c2-aec2-dcfa421a74d5
+- vendor: Workday
+  in_corpus: true
+  awards: 78
+  call_offs: 47
+  with_attachments: 20
+  signed_contract_attached: 13
+  most_recent_with_attachments:
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/4e19c982-ddae-4634-b73b-1f2a89fa357b
+    buyer: Crown Commercial Service
+    supplier: WORKDAY LIMITED
+    title: The Provision of Workday Licences
+    awarded: '2026-01-09'
+    value_gbp: 1228158
+    method: Other - Direct Award
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/d4107c01-a1e4-4191-b875-119e45ab9384
+      type: contractSigned
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/8564f97f-d8bb-4f94-acdc-49b6328ecf2b
+      type: contractAnnexe
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/66bc580c-73d4-4bb3-bab7-79b4037cd7e3
+    buyer: UK SHARED BUSINESS SERVICES LIMITED
+    supplier: Workday Limited
+    title: SHARP Tenant i10 renewal
+    awarded: '2024-12-16'
+    value_gbp: 22800
+    method: Competitive quotation (below threshold)
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/32b16b2e-3db6-4774-b007-2241b2b20b9c
+      type: contractSigned
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/8db4a52d-70a8-4a1f-ac8e-ff791ee9246b
+    buyer: UK SHARED BUSINESS SERVICES LIMITED
+    supplier: WORKDAY (UK) LIMITED
+    title: IUK SHARP deployment tenant
+    awarded: '2023-11-20'
+    value_gbp: 22800
+    method: Competitive quotation (below threshold)
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/fbb3f5c2-0b44-4779-993d-83218316c2de
+      type: contractSigned
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/2c2f020b-9316-48c6-b3a2-0cb2bb42086e
+    buyer: Department for Education
+    supplier: Workday Limited
+    title: CON_18514 - DfE HR Payroll Platform Reprocurement
+    awarded: '2023-02-03'
+    value_gbp: 3952656
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/1884f0d8-3232-414c-99a1-f8131764371f
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/59555b64-0001-490d-96f2-356def245749
+    buyer: The Food Standards Agency
+    supplier: Workday Limited
+    title: FS431157 - Future Finance, HR and Payroll Implementation Partner
+    awarded: '2022-10-18'
+    value_gbp: 1148560
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/edb5bf32-e97f-4abc-8c94-768eb78e3551
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/1e49a4cd-064d-4c71-9f24-48255c1e0558
+    buyer: The Food Standards Agency
+    supplier: Workday Limited
+    title: FS431157 - Workday Licenses
+    awarded: '2022-09-16'
+    value_gbp: 2301132
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/3466b118-1aef-4de4-a133-f2e43bb1a120
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/e0fb547b-05b5-4ed3-a733-2e3514458fbb
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/57ecaf1d-d33b-4412-8b07-4355ddb05f03
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/93ee862a-2091-4287-a577-f411d03b9692
+    buyer: UK SHARED BUSINESS SERVICES LIMITED
+    supplier: workday limited
+    title: Workday Subscription
+    awarded: '2022-07-26'
+    value_gbp: 2358115
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/a4e2fb2c-f32b-4710-a848-68793c622ebc
+      type: contractNotice
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/b89bbb42-e0b3-4b5b-9125-3b0b65510abd
+      type: contractNotice
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/124fc836-cb1d-4c39-a8c4-b90d60d52a3c
+    buyer: Crown Commercial Service
+    supplier: Workday Limited
+    title: Provision of Workday Licences
+    awarded: '2022-04-13'
+    value_gbp: 3223368
+    method: Restricted procedure (above threshold)
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/41e36a88-de19-4c0a-82c8-48af946d4820
+      type: contractNotice
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/c817ea13-530b-4f4d-a2bd-4755b0c98ba1
+      type: contractNotice
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/d288ce16-bc4f-4a57-929b-092a264d1f42
+      type: contractNotice
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/dd8abce4-f0f5-4602-9b99-05db407414ef
+      type: contractNotice
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/ff06b0e1-1791-4497-95c9-0653432087f2
+      type: contractSigned
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/25e04a25-e646-4f4f-b686-bbc536b85533
+    buyer: Crown Commercial Service
+    supplier: Workday Limited
+    title: Provision of Workday Licences
+    awarded: '2022-02-28'
+    value_gbp: 1852581
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/939c48f5-d70d-4665-95e2-f7b45474bb6e
+      type: contractNotice
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/74fec103-f6a4-498e-94ef-490516674373
+      type: contractNotice
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/8a1dbb04-4c12-4d19-83c2-bcf82a873e89
+      type: contractSigned
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/efb2275b-f85d-4187-a5f6-d5ba0424712d
+      type: contractNotice
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/f9ae1184-46b3-4bd6-8104-fcbd8b2e1db5
+      type: contractNotice
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/15bb5182-a076-4aba-8ee5-a9ecf67375a7
+      type: contractNotice
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/fe55b894-8441-4742-9b31-2aac789962d7
+    buyer: Department for Education
+    supplier: Workday Limited
+    title: CON_10577 - Workday Professional Services &amp; Workday Adaptive Planning Professional Services
+    awarded: '2021-06-21'
+    value_gbp: 68620
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/f85dedf6-db2d-495b-9e0e-d992d90d7502
+      type: tenderNotice
+- vendor: Dynatrace
+  in_corpus: true
+  awards: 25
+  call_offs: 21
+  with_attachments: 15
+  signed_contract_attached: 3
+  most_recent_with_attachments:
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/c56b73f8-c134-4602-aa25-77c3baaeb2f9
+    buyer: Ministry of Defence
+    supplier: Dynatrace Limited
+    title: Dynatrace Licence &amp; Support Renewal 26-27
+    awarded: '2026-10-14'
+    value_gbp: 236066.61
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/23a2c946-5686-4a42-8efe-ef43def88214
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/06cd6297-36c5-4c01-9c48-fa382c25b725
+    buyer: DSIT
+    supplier: Dynatrace Limited
+    title: Observability-Tooling
+    awarded: '2026-09-17'
+    value_gbp: 249480
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/ec78d83f-7bf2-4881-96ee-71d077c8973d
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/cbe465db-30fe-44ec-ac8b-3ad161390ed6
+    buyer: Ministry of Defence
+    supplier: DYNATRACE LIMITED
+    title: Dynatrace Licence Renewal FY25/26 - CAN
+    awarded: '2025-09-30'
+    value_gbp: 218816.61
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/b2b83339-c57c-4530-ada2-a9a59bb9565d
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/78a3c360-ae69-4053-8153-0784bdd956b1
+    buyer: Ministry of Justice
+    supplier: Dynatrace Limited
+    title: HMCTS Application Performance Monitoring (APM) Services 2025-2028
+    awarded: '2025-04-25'
+    value_gbp: 7200000
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/dbb4d6b7-1e0f-4d24-a4dc-126f32ca84d3
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/72809897-f68b-4d97-82b0-86ddf505dd5c
+    buyer: Intellectual Property Office
+    supplier: Dynatrace Limited
+    title: Dynatrace
+    awarded: '2024-12-30'
+    value_gbp: 350055.65
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/c6779191-4d6f-4b7a-a04d-2b0b55005ff7
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/fdb56036-ee55-4a52-b04c-d3f08186bed1
+    buyer: Department for Work and Pensions
+    supplier: Dynatrace Limited
+    title: Application Performance Monitoring
+    awarded: '2024-11-08'
+    value_gbp: 15651200
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/067d3eb9-ddfb-4a50-9248-e2e4f10a3a31
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/4ac511b2-ecae-4f26-9898-a02bcedacf9d
+    buyer: Ministry of Justice
+    supplier: Dynatrace Limited
+    title: HMCTS Application Performance Monitoring (APM) Services
+    awarded: '2024-04-08'
+    value_gbp: 2826150
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/71387f27-c815-415b-93b6-518f5e94fc8a
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/8d3f9680-efe3-4767-85cd-7ae6855f7688
+    buyer: Ministry of Defence
+    supplier: Dynatrace Limited
+    title: Dynatrace Licence &amp; Support 23-24
+    awarded: '2023-09-29'
+    value_gbp: 116650.61
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/5eb732b0-8e37-4f89-b103-01c7482ebdbb
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/0b816fac-6ce6-4892-bcc3-a6c5a0a521d4
+    buyer: Ministry of Defence
+    supplier: Dynatrace Limited
+    title: CIO Dynatrace Licence &amp; Support Renewal Yr 22-23
+    awarded: '2022-10-24'
+    value_gbp: 108367.15
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/59e6e0d4-556e-4e54-abd7-cf6f26b2a921
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/8252a03a-f97e-4761-a5b8-9947dff62295
+    buyer: Ministry of Justice
+    supplier: Dynatrace Limited
+    title: HMCTS Application Performance Monitoring (APM)
+    awarded: '2022-04-01'
+    value_gbp: 6000000
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/f8c9d7dd-567a-4ed6-a100-a8ce047bc255
+- vendor: Amazon Web Services
+  in_corpus: true
+  awards: 38
+  call_offs: 26
+  with_attachments: 13
+  signed_contract_attached: 1
+  most_recent_with_attachments:
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/25f000b7-0967-4e8e-9f51-6729205c37a0
+    buyer: NHS North of England Commissioning Support Unit (hosted by NHS England)
+    supplier: AMAZON WEB SERVICES EMEA SARL UK BRANCH
+    title: Amazon Connect Telephony - SBS25-009
+    awarded: '2025-07-30'
+    value_gbp: 31000
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/248716f2-7bbc-4f4f-beaf-387ba88acbd9
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/91936239-43e0-414d-99e5-7b44e2d9fd4e
+    buyer: COMPETITION AND MARKETS AUTHORITY
+    supplier: AMAZON WEB SERVICES EMEA SARL
+    title: Amazon Web Services 2024 3-year Renewal
+    awarded: '2024-04-24'
+    value_gbp: 437152
+    method: Call-off from a dynamic purchasing system
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/77df2e13-9812-4cbf-883e-a1865afe9e5e
+      type: contractSigned
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/4c04e743-d40d-4110-80dc-84a53a275cfd
+    buyer: DRIVER &amp; VEHICLE LICENSING AGENCY
+    supplier: Amazon Web Services EMEA SARL
+    title: Provision of AWS Web Services
+    awarded: '2024-04-01'
+    value_gbp: 7210000
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/220a2b31-3cbd-4d7f-ab72-3a7f5a63c430
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/faa94c1f-59a3-4975-aea8-440a06a435fd
+    buyer: NHS Arden and Greater East Midlands Commissioning Support Unit
+    supplier: Amazon Web Services EMEA SARL
+    title: 1567 AWS Amazon Connect for NHS Arden &amp; Greater East Midlands CSU
+    awarded: '2023-09-22'
+    value_gbp: 135000
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/03f23173-4c31-48a7-9e21-5823f452a4d5
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/9a280fe4-689e-415d-a8f2-3350673bade1
+    buyer: NHS England
+    supplier: AMAZON WEB SERVICES UK LIMITED
+    title: NHS LA Amazon Web Services
+    awarded: '2023-01-23'
+    value_gbp: 90000
+    method: Single tender action (below threshold)
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/a45f6f5d-5ecd-4b30-b7f9-d75d39771810
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/728ea9cc-969e-41df-a3b3-c2e7825d8240
+    buyer: Ministry of Justice.
+    supplier: Amazon Web Services EMEA
+    title: Public Cloud Compute Storage and Ancillary Services.
+    awarded: '2021-04-12'
+    value_gbp: 23873429
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/3cca88bb-6bbf-49d5-894d-b07ee89e40d0
+      type: tenderNotice
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/db2b503f-c7c9-4eff-aa95-8378212f5ecd
+    buyer: MINISTRY OF HOUSING, COMMUNITIES &amp; LOCAL GOVERNMENT
+    supplier: Amazon Web Services EMEA SARL
+    title: MHCLG Amazon Web Services
+    awarded: '2021-02-03'
+    value_gbp: 10000
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/c5e2dcb8-e20d-4cc3-a6ec-542e0c19eb6a
+      type: awardNotice
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/676c18aa-4c91-4a4f-8220-4f5fb85abf52
+    buyer: Public Health England
+    supplier: Amazon Web Services Ltd
+    title: PHE - ICT - Contact Tracing Web based services (Covid-19)
+    awarded: '2020-05-12'
+    value_gbp: 313262
+    method: Single tender action (below threshold)
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/89f512d0-360a-4c95-8225-f9434080db2f
+      type: tenderNotice
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/adafd9c6-1784-4b3f-90aa-ea410764f3d4
+      type: tenderNotice
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/3b08a637-59b8-40cb-87fb-db236249544d
+    buyer: MINISTRY OF HOUSING, COMMUNITIES &amp; LOCAL GOVERNMENT
+    supplier: Amazon Web Services EMEA SARL
+    title: MHCLG Amazon Web Services
+    awarded: '2019-04-03'
+    value_gbp: 20000
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/a16a901b-fd38-4eaf-8204-14992d588e60
+      type: awardNotice
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/a1ba511b-ac12-4f77-80a8-02deb371983a
+    buyer: TRANSPORT FOR LONDON
+    supplier: Amazon Web Services, Inc.
+    title: Amazon Web Services 2
+    awarded: '2016-08-30'
+    value_gbp: 2000000
+    method: Not applicable
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/52fd589a-33de-42ee-865d-13338cba56de
+      type: application/pdf
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/af3a1e1a-4454-471b-a45d-321bde699e22
+      type: application/pdf
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/8002a256-4441-4681-9d48-c5b66943fc43
+      type: application/pdf
+- vendor: LexisNexis
+  in_corpus: true
+  awards: 72
+  call_offs: 14
+  with_attachments: 11
+  signed_contract_attached: 1
+  most_recent_with_attachments:
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/ff92d865-ad05-4495-b837-9fc1e3ee7225
+    buyer: DESNZ
+    supplier: LexisNexis
+    title: LexisNexis+ Legislation Subscription Service
+    awarded: '2025-01-17'
+    value_gbp: 41148
+    method: Other - Direct - Subscription Service
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/4e4ebe80-68bd-4ac1-b622-c73bd4512977
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/f4b5f5b9-7678-4cb3-9753-b91126c980cc
+    buyer: Home Office
+    supplier: LexisNexis is a trading name of RELX (UK) LIMITED
+    title: Proj 9634- Open-Source information platform FY24-25
+    awarded: '2024-08-16'
+    value_gbp: 23820
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/b485f0e1-21d4-424a-87b6-f62051db3e22
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/17fcb711-bec6-48fc-bbd8-d7d5281bc61a
+    buyer: Valuation Office Agency
+    supplier: LexisNexis
+    title: Practical Support Lawyer (PSL), 36 x Months On-Line Licence Subscription
+    awarded: '2023-10-26'
+    value_gbp: 24110
+    method: Competitive quotation (below threshold)
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/4631ac4c-ffb8-4260-85ec-947d7ed1b03c
+      type: contractSigned
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/38002196-9ada-40b6-b9b2-90ed398f6887
+    buyer: Cabinet Office
+    supplier: LEXISNEXIS
+    title: The Provision of Legal Publications - Print and eBook
+    awarded: '2023-08-22'
+    value_gbp: 94338.15
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/5f4551bc-f67a-44cb-95c7-d9a620136935
+      type: contractNotice
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/9d6e8e27-75a1-4a8f-83df-1a06220b1aff
+    buyer: Home Office
+    supplier: LexisNexis
+    title: Open-source information platform subscription (LexisNexis)
+    awarded: '2023-05-01'
+    value_gbp: 32086.68
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/7a24206d-665f-461e-854c-eea5a7264640
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/6381c8c2-ad06-4f75-84b3-be445c67a9bc
+    buyer: DfTc - Department for Transport
+    supplier: LexisNexis
+    title: Consolidated road vehicle legislation
+    awarded: '2023-01-11'
+    value_gbp: 16709
+    method: Open procedure (below threshold)
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/92cf9a45-8ace-4521-8324-1ed1c1345c33
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/dc438019-5c0c-4ab9-94a2-b8417c24d956
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/c3d99dc3-6c70-4489-bdda-ef125f51289b
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/c05caba6-054a-4c80-b104-1ab9219b4b97
+    buyer: DVSA - Driver and Vehicle Standards Agency
+    supplier: LexisNexis
+    title: DVSA - Online Legislation Resources 2022
+    awarded: '2022-08-08'
+    value_gbp: 33162
+    method: Open procedure (below threshold)
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/26832877-5763-4f0c-9b2f-c5bf08eaecbd
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/a466bd83-3d58-45e3-8042-1796da22299b
+    buyer: Department for Education
+    supplier: LexisNexis
+    title: Subscription to Legal Library Database
+    awarded: '2021-03-11'
+    value_gbp: 29066
+    method: Competitive quotation (below threshold)
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/b38450eb-f20f-4d66-9af8-42084c175923
+      type: tenderNotice
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/a49fb82a-47bd-4b36-8523-a482ea1db724
+    buyer: The Insolvency Service
+    supplier: Lexisnexis Butterworths
+    title: Online legal services
+    awarded: '2021-03-05'
+    value_gbp: 122000
+    method: Single tender action (below threshold)
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/8a23c768-70c7-4fe7-942b-ea7ab2d7f18d
+      type: contractAnnexe
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/7f1ed004-0bdc-4ce9-8739-7f63d39c5afe
+    buyer: MINISTRY OF HOUSING, COMMUNITIES &amp; LOCAL GOVERNMENT
+    supplier: LexisNexis
+    title: MHCLG Aggregated News and Business Research Service
+    awarded: '2020-04-27'
+    value_gbp: 17539.2
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/9270eb0b-b6f2-49d7-a53d-4f17385b7823
+      type: awardNotice
+- vendor: Zendesk
+  in_corpus: true
+  awards: 22
+  call_offs: 13
+  with_attachments: 10
+  signed_contract_attached: 1
+  most_recent_with_attachments:
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/27d70489-cfb0-4a99-91d2-6a836cea7c01
+    buyer: Department for International Trade
+    supplier: Zendesk Inc.
+    title: Department for Business and Trade - Zendesk 2024 - 2026
+    awarded: '2024-10-30'
+    value_gbp: 122054.4
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/c070fa2d-9b37-46fd-badd-264b569c28fc
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/fea34fa3-fc33-4d6b-a3bb-30b615969799
+    buyer: Department for International Trade
+    supplier: Zendesk Inc
+    title: Ticketing System for the Department for Business and Trade
+    awarded: '2023-12-19'
+    value_gbp: 150336
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/380a7d3a-adee-46f7-8634-8d0a9045b84d
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/8730cef6-1079-47c4-9067-ecead5883d75
+    buyer: Crown Commercial Service
+    supplier: Zendesk, Inc.
+    title: Provision of Zendesk ITSM tool
+    awarded: '2023-10-31'
+    value_gbp: 73901.59
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/3871e32f-079e-44f1-8932-2187f25c3351
+      type: awardNotice
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/60b16e99-fea5-4921-a427-ebc355df741d
+      type: contractSigned
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/d98f0e35-f36d-44e6-ba8f-de12a4ef4d80
+      type: contractSigned
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/603f830b-25ca-4a67-8445-f26f35caef4b
+    buyer: Government Digital Service
+    supplier: Zendesk Inc
+    title: WP2159- Zendesk Licences (2023)
+    awarded: '2023-06-25'
+    value_gbp: 560250
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/4e93f845-4ab9-44a1-9189-7066cd3d9448
+      type: contractDraft
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/eb28f946-02b1-46a1-89aa-99ba5b8ade23
+    buyer: Crown Commercial Service
+    supplier: ZENDESK UK LIMITED
+    title: Provision of ITSM HelpDesk Solution (Zendesk)
+    awarded: '2022-10-27'
+    value_gbp: 95619.29
+    method: Other - G-Cloud
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/db19b4d0-c5cb-4d71-820f-af2664cfa55d
+      type: contractNotice
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/9b395e42-6954-4966-a0fc-96710a52d968
+      type: contractNotice
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/048dc5ea-810b-45d7-8b11-eb2668186cb4
+      type: contractNotice
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/22bfb658-9c33-4c05-b679-3b505b68d48d
+      type: contractNotice
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/00f26feb-933e-4b63-b7c2-c7ee9ca16481
+    buyer: Department for International Trade
+    supplier: Zendesk Inc
+    title: Software Subscription Service (CRM)
+    awarded: '2021-10-06'
+    value_gbp: 29268
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/70579e9f-62dd-4a81-a0b7-9afa956b0a7c
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/22945aad-119e-43d4-9f6e-d5fc75722d46
+    buyer: H M GOVERNMENT CABINET OFFICE
+    supplier: Zendesk, Inc.
+    title: Zendesk, Inc.
+    awarded: '2017-06-23'
+    value_gbp: 260700
+    method: Not specified
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/55b3b84e-6941-4c1a-9a3b-664516e760c5
+      type: tenderNotice
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/0cca8f92-587c-4717-9998-6fe8d281a4c6
+    buyer: Government Digital Service
+    supplier: Zendesk Inc.
+    title: Zendesk Inc.
+    awarded: '2016-05-10'
+    value_gbp: 14743.2
+    method: Restricted procedure
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/7c2618dc-46c5-4fca-b932-d74196146607
+      type: application/pdf
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/3ec4411f-b324-4ded-ad72-a0633bd8433d
+    buyer: CROWN COMMERCIAL SERVICE
+    supplier: Zendesk
+    title: SO14942; Zendesk Licences and Support - Contract
+    awarded: '2016-01-22'
+    value_gbp: 32040
+    method: Not applicable
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/967f89d8-181e-49b6-9bd8-0fa724fa324a
+      type: application/pdf
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/6c9e45c7-e138-4a33-aa66-82cd2d365ac9
+      type: application/pdf
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/a9ad2d71-305a-4c7d-be2e-ae280225709e
+    buyer: GDS
+    supplier: Zendesk Inc
+    title: Zendesk Inc
+    awarded: '2015-05-01'
+    value_gbp: 210000
+    method: Not specified
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/9fa775f4-2806-4873-8dfd-75263504fc29
+      type: application/pdf
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/7899096a-8c0f-4af5-bda9-e0a504ad4196
+      type: application/pdf
+- vendor: Google Cloud Platform
+  in_corpus: true
+  awards: 27
+  call_offs: 15
+  with_attachments: 8
+  signed_contract_attached: 1
+  most_recent_with_attachments:
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/2e7e27c2-8c03-4540-af8b-d0ecb9d5844a
+    buyer: ICS on behalf of DSIT and DESNZ
+    supplier: Google Cloud EMEA Limited
+    title: Google Cloud Platform Services for BDUK
+    awarded: '2026-10-25'
+    value_gbp: 722715.98
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/deb08246-6cde-4914-a88a-6283a75f2eb0
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/0ff83724-5121-430f-a39e-7daf06c06070
+    buyer: DVLA - Driver &amp; Vehicle Licensing Agency
+    supplier: Google Cloud EMEA Limited
+    title: Provision of Google Cloud Renewal
+    awarded: '2025-11-07'
+    value_gbp: 3600
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/d8af5743-a738-45bd-a46d-23d0ce9993c7
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/fdb2aa9b-face-4ba1-8f16-9e6132aa3777
+    buyer: GOVERNMENT DIGITAL SERVICE
+    supplier: Google Cloud EMEA Limited
+    title: Extension for WP2155 GOV.UK Site Search Product
+    awarded: '2025-10-15'
+    value_gbp: 2400000
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/9b9df155-f43c-4723-9950-52fb83ac1e5d
+      type: contractDraft
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/006f5416-015d-469b-aa64-53917f52f5ca
+    buyer: CPS
+    supplier: Google Cloud EMEA Ltd
+    title: For the Provision of Google Public Cloud
+    awarded: '2024-01-22'
+    value_gbp: 48000
+    method: Other - direct award
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/bbe5a685-4a6e-4225-b73b-8019a130d6fa
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/61babe54-42e0-45b9-9eaa-0838c43a4720
+    buyer: Government Digital Service
+    supplier: Google Cloud EMEA Limited
+    title: Google Cloud Platform infrastructure for GOV.UK and Digital Identity
+    awarded: '2024-01-12'
+    value_gbp: 414000
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/3b8702fd-3208-421e-939d-cf641479423e
+      type: contractDraft
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/30f69453-1425-4d04-9973-49620627955f
+    buyer: Government Digital Service
+    supplier: Google Cloud EMEA Limited
+    title: WP1987- Google Cloud Platform infrastructure for GOV.UK and Digital Identity
+    awarded: '2022-02-07'
+    value_gbp: 136400
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/53194fed-f7d7-4fa6-877d-32089093b819
+      type: contractSigned
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/11073dba-051d-466d-a018-fdbca7841c68
+    buyer: Department for International Trade
+    supplier: Google Ireland Limited
+    title: Expo 2020 Dubai Google Cloud Services for the UK Pavilions Digital Companion
+    awarded: '2020-03-30'
+    value_gbp: 30000
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/34660e7e-0b5e-458e-a6d8-27a67369618f
+      type: tenderNotice
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/b48a86ec-940e-40d6-b165-33b7994f3710
+    buyer: MET OFFICE
+    supplier: Google Ireland LTD
+    title: Cloud platform
+    awarded: '2016-04-20'
+    value_gbp: 80000
+    method: Restricted procedure
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/14eeaa9e-d1ff-4060-a7f8-2269270b7634
+      type: application/pdf
+- vendor: Amplitude
+  in_corpus: true
+  awards: 13
+  call_offs: 0
+  with_attachments: 5
+  signed_contract_attached: 2
+  most_recent_with_attachments:
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/5612f158-20d0-4145-8cc1-dbdab6243daa
+    buyer: UK SHARED BUSINESS SERVICES LIMITED
+    supplier: AMPLITUDE
+    title: Telescope &amp; Beamsplitter
+    awarded: '2024-05-21'
+    value_gbp: 13100
+    method: Competitive quotation (below threshold)
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/a0464bcd-8204-4887-b66d-fd23d6e38963
+      type: contractSigned
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/f9525948-8139-4e6a-a721-b07465a60f74
+    buyer: UK SHARED BUSINESS SERVICES LIMITED
+    supplier: Amplitude
+    title: Spare Part to Repair Magma 25
+    awarded: '2023-03-07'
+    value_gbp: 12543.26
+    method: Competitive quotation (below threshold)
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/1fbbf001-7c79-4122-adbc-97e7d7e4ddc0
+      type: contractSigned
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/caf2eee2-d011-4180-baba-71e0ff25fec5
+    buyer: Ministry of Justice.
+    supplier: Amplitude Event Solutions Ltd
+    title: CJC Annual Conference
+    awarded: '2020-11-25'
+    value_gbp: 15000
+    method: Single tender action (below threshold)
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/9dfab19f-4a1f-4319-8d70-216021744f4f
+      type: tenderNotice
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/007e6e2b-5e97-476b-b02e-356030679678
+    buyer: Daresbury Laboratory
+    supplier: Amplitude Systemes
+    title: UKSBS PR17145 Amplifier Upgrade
+    awarded: '2018-01-08'
+    value_gbp: 295366
+    method: Restricted procedure (above threshold)
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/f3fa57bb-7cf9-47ab-a4d1-29853dbe51be
+      type: contractSchedule
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/bdd1a7e8-745f-4885-bd04-41d0040c15ad
+    buyer: UK SHARED BUSINESS SERVICES LTD
+    supplier: Amplitude Systemes
+    title: UK SBS D100X - OPCPA Pump Laser
+    awarded: '2017-02-07'
+    value_gbp: 229700
+    method: Open procedure
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/67176a0e-ea8d-4954-94ec-fcc896a6462b
+      type: tenderNotice
+- vendor: Cloudflare
+  in_corpus: true
+  awards: 16
+  call_offs: 11
+  with_attachments: 4
+  signed_contract_attached: 0
+  most_recent_with_attachments:
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/aaf72988-b36e-4455-b0f7-410dcfe0a13a
+    buyer: Intellectual Property Office
+    supplier: Cloudflare Inc
+    title: Cloudflare - DDOS &amp; Web Application Firewall (WAF)
+    awarded: '2025-06-25'
+    value_gbp: 327348.56
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/81036451-fa55-4424-9117-2f9a494d05a1
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/9871979f-8f2e-4871-af25-ba726db33e68
+    buyer: Intellectual Property Office
+    supplier: Cloudflare Inc
+    title: Cloudflare - DDOS &amp; Web Application Firewall (WAF)
+    awarded: '2024-03-04'
+    value_gbp: 172007.16
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/c3e61d75-a025-4c9a-a78e-892d2fd2bd21
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/8b40e4a8-af02-4915-9ee3-41c719c979c8
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/f3313a31-bb6a-43bd-87a7-bf0bd0ef12d9
+    buyer: Intellectual Property Office
+    supplier: Cloudflare Inc
+    title: Cloudflare - DDOS &amp; Web Application Firewall (WAF)
+    awarded: '2023-02-24'
+    value_gbp: 123744.72
+    method: Single tender action (below threshold)
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/ec5ab58b-1946-4838-bf59-fc9bbe7da1a4
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/f8d28660-9154-4d59-92c2-77efc30c5b54
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/6bdb9938-3b6c-47c8-8597-71db4b3379b4
+    buyer: Department of Health and Social Care
+    supplier: Cloudflare Inc
+    title: '#9. NHSX Covid-19 App: DDOS from CloudFlare Inc'
+    awarded: '2020-04-20'
+    value_gbp: 78504.48
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/dcc715a6-49da-4263-b7fc-aaec383bf39c
+      type: tenderNotice
+- vendor: Adobe
+  in_corpus: true
+  awards: 14
+  call_offs: 2
+  with_attachments: 3
+  signed_contract_attached: 0
+  most_recent_with_attachments:
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/0fa2a287-fb91-4d4c-a9cc-d0241747ec1e
+    buyer: Department of Health and Social Care (DHSC)
+    supplier: Adobe Systems Software Ireland Ltd
+    title: 'DHSC: WTD - Licenses for Adobe Creative Cloud Licences Adobe Pro (FY 23-24)'
+    awarded: '2023-03-31'
+    value_gbp: 63678
+    method: Single tender action (below threshold)
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/723b0f66-fca9-48c8-904e-9a8bb3e20f92
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/a0e43881-8433-4e47-aab5-e50a05a98dfd
+    buyer: Department of Health and Social Care
+    supplier: Adobe Systems Software Ireland LTD
+    title: DHSC Adobe Creative Cloud annual subscription
+    awarded: '2020-03-19'
+    value_gbp: 10620
+    method: Single tender action (below threshold)
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/f7f3d3b6-5a52-44d7-9f1e-c02e1f57953a
+      type: tenderNotice
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/cc3ad239-bf30-453d-9862-db61df89a730
+    buyer: THE UNITED KINGDOM HYDROGRAPHIC OFFICE
+    supplier: Adobe Systems Software Ireland Ltd
+    title: Adobe Enterprise Agreement
+    awarded: '2016-10-07'
+    value_gbp: 165318.82
+    method: Not specified
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/d1743342-95d7-4278-836a-d2f52d9c1cc3
+      type: application/msword
+- vendor: Atlassian
+  in_corpus: true
+  awards: 19
+  call_offs: 2
+  with_attachments: 3
+  signed_contract_attached: 0
+  most_recent_with_attachments:
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/7315ce3e-40b6-4853-b47e-2422fbb99e48
+    buyer: UK SHARED BUSINESS SERVICES LIMITED
+    supplier: ATLASSIAN MANAGEMENT PTY. LTD.
+    title: DDaT25020 - Jira annual subscription
+    awarded: '2025-02-17'
+    value_gbp: 16000
+    method: Competitive quotation (below threshold)
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/26608020-c9b0-4ac8-a385-eee1022b2388
+      type: awardNotice
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/92f784f5-476e-4554-a3f5-923dadf2bfb9
+    buyer: UK SHARED BUSINESS SERVICES LIMITED
+    supplier: Atlassian Pty Ltd
+    title: DDaT24031 - Atlassian maintenance
+    awarded: '2024-02-08'
+    value_gbp: 11896.78
+    method: Single tender action (below threshold)
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/8537325d-fc57-484a-b92f-3cc4171441a0
+      type: awardNotice
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/45c8d3c6-11c4-49f3-9430-4869d478fc5c
+    buyer: UK SHARED BUSINESS SERVICES LIMITED
+    supplier: Atlassian Pty Ltd
+    title: UKSBS DDaT22139 - Software Maintenance
+    awarded: '2022-03-09'
+    value_gbp: 10308.75
+    method: Competitive quotation (below threshold)
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/a88019d4-6562-435f-bd60-60ea26f40e98
+      type: contractNotice
+- vendor: HackerOne
+  in_corpus: true
+  awards: 6
+  call_offs: 4
+  with_attachments: 3
+  signed_contract_attached: 0
+  most_recent_with_attachments:
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/8b6c08ab-9efd-4f4a-9aa1-e28c39c0ee35
+    buyer: Government Commercial Agency
+    supplier: Hackerone Inc.
+    title: Provision of Vulnerability Reporting Service - Platform
+    awarded: '2026-03-30'
+    value_gbp: 875000
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/7e0adb88-3260-4e70-80c1-cf0893899b26
+      type: awardNotice
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/4b1589fb-392a-453f-8df9-a4d5136da3aa
+      type: awardNotice
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/717dd2a4-a6b0-4d44-8427-58ae5be43f98
+      type: awardNotice
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/3fc04362-5208-436f-b034-2f45501ee49d
+    buyer: Ministry of Defence
+    supplier: Hackerone inc
+    title: 713940450 - Ethical Hacking Lot 1
+    awarded: '2025-04-17'
+    value_gbp: 37800000
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/df75a8b2-5366-4fdc-ba05-fd90559266e7
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/d5dcae14-d263-4273-b7b0-290a305826b2
+    buyer: Crown Commercial Service
+    supplier: Hackerone Inc.
+    title: The Provision of Vulnerability Reporting Service Platform
+    awarded: '2024-03-27'
+    value_gbp: 261000
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/b11d4eee-3432-4a6d-a1ec-c8d64dd8bbb6
+      type: contractNotice
+- vendor: Salesforce
+  in_corpus: true
+  awards: 44
+  call_offs: 15
+  with_attachments: 3
+  signed_contract_attached: 1
+  most_recent_with_attachments:
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/0e64fb94-674f-4615-917d-2750b6c10605
+    buyer: DEFRA
+    supplier: SALESFORCE UK LIMITED
+    title: CRM software from Salesforce
+    awarded: '2026-07-09'
+    value_gbp: 440066.24
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/890e2a17-fc7c-4799-b570-86e1b5389c89
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/14720dca-8928-4e19-a22b-618f9098a70e
+    buyer: UK SHARED BUSINESS SERVICES LIMITED
+    supplier: Salesforce UK Ltd
+    title: Slack Pro Subscription
+    awarded: '2024-11-22'
+    value_gbp: 12420
+    method: Competitive quotation (below threshold)
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/23bd390e-bd46-4b04-b18e-cb62c084372e
+      type: contractSigned
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/89789b73-0359-4703-a62d-c01173190ea1
+    buyer: UK SHARED BUSINESS SERVICES LIMITED
+    supplier: SALESFORCE UK LIMITED
+    title: DDaT23458 - Slack Pro
+    awarded: '2023-11-27'
+    value_gbp: 15180
+    method: Single tender action (below threshold)
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/252bad35-4895-42ee-a269-c38a703a0e80
+      type: awardNotice
+- vendor: Zoom
+  in_corpus: true
+  awards: 35
+  call_offs: 20
+  with_attachments: 3
+  signed_contract_attached: 1
+  most_recent_with_attachments:
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/8c25044a-56f1-4d2c-a0a1-71fd394ee6a4
+    buyer: Cabinet Office
+    supplier: Zoom Video Communications
+    title: Provision of Zoom Licenses
+    awarded: '2021-07-16'
+    value_gbp: 19128.66
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/c23ab1eb-b0e0-4572-9f40-bbf71e728c6a
+      type: contractSigned
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/cb9bd267-f3e3-4a39-a5f4-8a69f75803e0
+    buyer: Defra Network eTendering Portal
+    supplier: Zoom Video Communications Inc
+    title: Zoom Licenses
+    awarded: '2020-04-30'
+    value_gbp: 10000
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/13c95aec-a432-496a-b3e4-f7a427e44894
+      type: tenderNotice
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/600af710-c5b5-4bae-bf45-98243d61104f
+    buyer: CROWN COMMERCIAL SERVICE
+    supplier: Zoom Recruitment Services Limited
+    title: The Supply of Non Medical Non Clinical (NMNC) and Fixed Term Staff
+    awarded: '2015-06-23'
+    method: Open procedure
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/10c265c1-17ec-45e5-810a-290af2dd3066
+      type: application/pdf
+- vendor: Databricks
+  in_corpus: true
+  awards: 3
+  call_offs: 3
+  with_attachments: 2
+  signed_contract_attached: 1
+  most_recent_with_attachments:
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/bb455a26-0797-441c-a0f6-b89c514c37b5
+    buyer: DHSC
+    supplier: Databricks Inc
+    title: 'Project/Contract DHSC: Databricks Training Credits'
+    awarded: '2026-08-28'
+    value_gbp: 113619
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/479e1fdb-1dd0-4c97-b962-6820ae24f425
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/c6f8a470-1cd2-4784-b8c9-d369d9a9a911
+    buyer: Cabinet Office
+    supplier: Databricks
+    title: IBCA Data Governance, Integration &amp; AI Capabilities
+    awarded: '2025-04-11'
+    value_gbp: 312341
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/2986f259-b114-431e-9c9d-de74076d5e82
+      type: contractSigned
+- vendor: DocuSign
+  in_corpus: true
+  awards: 44
+  call_offs: 1
+  with_attachments: 2
+  signed_contract_attached: 1
+  most_recent_with_attachments:
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/d0d6347c-dabf-452e-b041-69005d58810a
+    buyer: UK SHARED BUSINESS SERVICES LIMITED
+    supplier: DocuSign International (EMEA) Ltd
+    title: DocuSign Electronic Signatures
+    awarded: '2024-11-04'
+    value_gbp: 16273.35
+    method: Competitive quotation (below threshold)
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/1919f1ff-3c3a-43b5-ab5d-172f885b7ea1
+      type: contractSigned
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/16e762de-bda5-498c-838f-18f5fe80615e
+    buyer: GREAT BRITISH NUCLEAR LIMITED
+    supplier: DOCUSIGN UK LIMITED
+    title: GBN Electronic Signature Tool
+    awarded: '2024-07-04'
+    value_gbp: 56717.1
+    method: Negotiated procedure without prior publication (above threshold)
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/1d995c0f-4c93-4372-a6bc-98d0aa214bd3
+      type: contractNotice
+- vendor: Figma
+  in_corpus: true
+  awards: 4
+  call_offs: 0
+  with_attachments: 2
+  signed_contract_attached: 0
+  most_recent_with_attachments:
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/9dfd8ff9-1db8-467d-bc27-11bd7d84fc5e
+    buyer: Department for International Trade
+    supplier: Figma
+    title: Figma Licenses
+    awarded: '2024-08-23'
+    value_gbp: 73080
+    method: Single tender action (below threshold)
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/7bc6dd63-0e88-47ca-959c-64a500092ce8
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/98233ec0-aa29-4d62-8f75-3191dd94f84b
+    buyer: Department for International Trade
+    supplier: Figma UK Ltd
+    title: Provision of Figma Licences for DBT
+    awarded: '2023-08-15'
+    value_gbp: 73080
+    method: Other - Single Sourcing Action
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/d664da1c-a27c-4846-a6b5-7a8ac09a988b
+- vendor: GitLab
+  in_corpus: true
+  awards: 11
+  call_offs: 0
+  with_attachments: 2
+  signed_contract_attached: 0
+  most_recent_with_attachments:
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/4c2b17fb-e210-4a64-a4b4-ad48c59b4e25
+    buyer: UK SHARED BUSINESS SERVICES LIMITED
+    supplier: GitLab Ltd
+    title: DDaT24255 - GitLab maintenance
+    awarded: '2024-05-14'
+    value_gbp: 17293.16
+    method: Single tender action (below threshold)
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/68341b98-43a6-4436-ab1f-d5afd5b95b8f
+      type: awardNotice
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/2a77759a-ba6c-4ae2-921a-d13e20b67ddf
+    buyer: NHS Business Services Authority
+    supplier: GitLab Ltd
+    title: C249318 Gitlab Licenses 2024
+    awarded: '2024-02-22'
+    value_gbp: 200000
+    method: 'Other - '
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/d3664da3-6256-41b5-87f4-a40557f9f578
+- vendor: ServiceNow
+  in_corpus: false
+  awards: 14
+  call_offs: 3
+  with_attachments: 2
+  signed_contract_attached: 0
+  most_recent_with_attachments:
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/f73f6d57-24ec-40b1-829d-bd26711c8351
+    buyer: DfTc - Department for Transport
+    supplier: ServiceNow UK Ltd
+    title: ServiceNow Licences
+    awarded: '2024-06-28'
+    value_gbp: 220344
+    method: Single tender action (below threshold)
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/2f4813dd-b570-4f06-80ac-5b88251f9dd7
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/a69eaecd-30c2-40d1-8171-aa3fb3a7e5ab
+    buyer: DEPARTMENT FOR WORK AND PENSIONS
+    supplier: ServiceNow
+    title: ITSM Toolset Service and Implementation Support
+    awarded: '2015-03-27'
+    value_gbp: 5470000
+    method: ''
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/abd6a96f-45eb-41ab-a574-71beeb57583e
+      type: application/pdf
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/f9cae618-1c2e-42ef-b9ac-19617bebf93f
+      type: application/pdf
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/0588dcc1-b66c-4fd9-9f6d-f0aa35f75654
+      type: application/pdf
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/7d3273d1-7852-4c86-9962-73ae62541d89
+      type: application/pdf
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/8977640e-7c63-4555-a98a-bf2680711177
+      type: application/pdf
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/B06D01B7-AC23-4571-BC01-C54981FF0A0D
+      type: application/pdf
+- vendor: SurveyMonkey
+  in_corpus: true
+  awards: 6
+  call_offs: 1
+  with_attachments: 2
+  signed_contract_attached: 2
+  most_recent_with_attachments:
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/2620aad6-96f7-4ba4-8c9f-16f4d23e1996
+    buyer: UK SHARED BUSINESS SERVICES LIMITED
+    supplier: SURVEYMONKEY   Europe UC
+    title: GetFeedback Survey Tool
+    awarded: '2025-03-06'
+    value_gbp: 20608.25
+    method: Competitive quotation (below threshold)
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/a77d8b2b-acce-4375-88c8-00f8e3270fbc
+      type: contractSigned
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/f5044882-2081-4ad1-8bc2-5e42566b2820
+    buyer: UK SHARED BUSINESS SERVICES LIMITED
+    supplier: SURVEYMONKEY UK LTD
+    title: GetFeedback Survey Tool - License Renewal
+    awarded: '2024-02-29'
+    value_gbp: 19260
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/324564bd-300d-4827-87d8-e57ad67b4b81
+      type: contractSigned
+- vendor: Twilio
+  in_corpus: true
+  awards: 4
+  call_offs: 0
+  with_attachments: 2
+  signed_contract_attached: 0
+  most_recent_with_attachments:
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/eb85aa88-6cc8-4176-bff7-1df26db9e765
+    buyer: Department for Work and Pensions
+    supplier: Twilio Ltd
+    title: Twilio WiFi SMS Authentication
+    awarded: '2023-08-18'
+    value_gbp: 96000
+    method: Single tender action (below threshold)
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/1da2d530-be99-4617-87aa-02b7a257e715
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/baa976ae-1c78-43d6-afd8-84c50086cee0
+    buyer: Department for Work and Pensions
+    supplier: Twilio
+    title: Twilio WiFi SMS Messages
+    awarded: '2021-08-25'
+    value_gbp: 94050
+    method: Other - Single Tender
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/62a85b53-22be-4705-ac76-010c56f95331
+      type: tenderNotice
+- vendor: Vimeo
+  in_corpus: true
+  awards: 4
+  call_offs: 0
+  with_attachments: 2
+  signed_contract_attached: 0
+  most_recent_with_attachments:
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/923fef57-ea15-41fe-a9c4-ed00128b3c13
+    buyer: NHS England
+    supplier: Vimeo
+    title: Vimeo Subscription 2023/2024
+    awarded: '2023-09-29'
+    value_gbp: 44100
+    method: Single tender action (below threshold)
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/9f6a4cd4-83ce-490e-88f6-68ae9888335b
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/8ead96bb-43f3-4c9e-9581-7cd936140b1d
+    buyer: Health Education England
+    supplier: Vimeo
+    title: Vimeo Subscription Renewal 2022/23
+    awarded: '2022-09-29'
+    value_gbp: 21024
+    method: 'Other - '
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/993f4f5d-d3a8-4c8f-b920-cb217a4b6ab4
+- vendor: Akamai
+  in_corpus: false
+  awards: 10
+  call_offs: 9
+  with_attachments: 1
+  signed_contract_attached: 0
+  most_recent_with_attachments:
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/1a38167e-f786-453c-a044-278691456eeb
+    buyer: MET OFFICE
+    supplier: Akamai Technologies LTD
+    title: Content Delivery Network
+    awarded: '2016-06-29'
+    value_gbp: 633022.32
+    method: 'Other - '
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/3e2c1ba2-369d-41c0-9ff0-1658323f17fb
+      type: application/pdf
+- vendor: Cisco
+  in_corpus: true
+  awards: 3
+  call_offs: 1
+  with_attachments: 1
+  signed_contract_attached: 1
+  most_recent_with_attachments:
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/c1d78c8d-9c43-4a9f-b8c0-54295fe7162d
+    buyer: DEPARTMENT FOR WORK AND PENSIONS
+    supplier: CISCO INTERNATIONAL LIMITED
+    title: Remediation &amp; Support Agreement
+    awarded: '2018-01-26'
+    value_gbp: 485000
+    method: Single tender action (below threshold)
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/d5340a0e-990c-4f60-9551-94eaae696b1f
+      type: contractSigned
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/1bf7601e-9e0f-4e0a-8acc-758268d91f64
+      type: contractAnnexe
+- vendor: Datadog
+  in_corpus: true
+  awards: 2
+  call_offs: 0
+  with_attachments: 1
+  signed_contract_attached: 0
+  most_recent_with_attachments:
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/527c12a2-b739-451e-adcb-0a87cd63d2b4
+    buyer: NHS BSA
+    supplier: Datadog Inc
+    title: Data monitoring service
+    awarded: '2022-12-01'
+    value_gbp: 436716.29
+    method: 'Other - '
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/36e53aaf-7088-4656-89c3-fd8530f50535
+- vendor: Fastly
+  in_corpus: true
+  awards: 1
+  call_offs: 0
+  with_attachments: 1
+  signed_contract_attached: 0
+  most_recent_with_attachments:
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/46a19a85-d016-4a88-aaaf-d54352569db1
+    buyer: Government Digital Service
+    supplier: Fastly Incorperated
+    title: Fastly, Inc
+    awarded: '2015-11-18'
+    value_gbp: 109781.86
+    method: Not specified
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/aec16da7-b2e7-4139-9c66-513dc5e719e4
+      type: application/pdf
+- vendor: RingCentral
+  in_corpus: true
+  awards: 8
+  call_offs: 3
+  with_attachments: 1
+  signed_contract_attached: 1
+  most_recent_with_attachments:
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/c46b0650-1c56-4c22-94f6-91c392a94832
+    buyer: RAVEN HOUSING TRUST LIMITED
+    supplier: RingCentral UK Limited
+    title: Contract for the provision of cloud based telephony and contact centre services
+    awarded: '2021-01-26'
+    value_gbp: 111903.58
+    method: Call-off from a framework agreement
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/d708e540-9d4a-49c0-8c0a-894231a81c37
+      type: contractSigned
+- vendor: Scale AI
+  in_corpus: true
+  awards: 1
+  call_offs: 1
+  with_attachments: 1
+  signed_contract_attached: 0
+  most_recent_with_attachments:
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/f389111e-8de0-40d4-ae27-94425c893a75
+    buyer: DSIT
+    supplier: Scale AI Inc
+    title: AISI - Societal Impacts - Anthropomorphism Prompt
+    awarded: '2024-10-07'
+    value_gbp: 43462.44
+    method: Call-off from a dynamic purchasing system
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/164b289e-a0b6-4c6d-8f1e-36ee4f081c6e
+- vendor: Stripe
+  in_corpus: true
+  awards: 6
+  call_offs: 1
+  with_attachments: 1
+  signed_contract_attached: 1
+  most_recent_with_attachments:
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/75fc302b-ae27-4785-8963-09bb0c40a846
+    buyer: 'Cabinet Office : Cabinet Office'
+    supplier: Stripe Payments Europe Limited
+    title: Card Payment Services
+    awarded: '2018-12-21'
+    value_gbp: 34000000
+    method: Negotiated procedure without prior publication (above threshold)
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/c58faf18-acbc-475d-9824-cc996ba82a6c
+      type: contractSigned
+- vendor: Zscaler
+  in_corpus: true
+  awards: 1
+  call_offs: 0
+  with_attachments: 1
+  signed_contract_attached: 0
+  most_recent_with_attachments:
+  - notice: https://www.contractsfinder.service.gov.uk/Notice/f84bf455-135c-4563-aece-0463077a4c46
+    buyer: Department for Work and Pensions
+    supplier: ZScaler Inc.
+    title: Strategic Cloud Provider
+    awarded: '2020-04-23'
+    value_gbp: 3006238
+    method: Single tender action (below threshold)
+    attachments:
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/ae908517-b161-41e1-8e46-b37a84def34b
+      type: tenderNotice
+    - url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/89e4bf5b-9ea8-4317-ab8a-d478806961ac
+      type: tenderNotice
+- vendor: Airtable
+  in_corpus: true
+  awards: 1
+  call_offs: 1
+  with_attachments: 0
+  signed_contract_attached: 0
+- vendor: Asana
+  in_corpus: true
+  awards: 5
+  call_offs: 2
+  with_attachments: 0
+  signed_contract_attached: 0
+- vendor: Braze
+  in_corpus: true
+  awards: 1
+  call_offs: 0
+  with_attachments: 0
+  signed_contract_attached: 0
+- vendor: Confluent
+  in_corpus: true
+  awards: 2
+  call_offs: 1
+  with_attachments: 0
+  signed_contract_attached: 0
+- vendor: Dropbox
+  in_corpus: true
+  awards: 3
+  call_offs: 0
+  with_attachments: 0
+  signed_contract_attached: 0
+- vendor: Elastic
+  in_corpus: true
+  awards: 1
+  call_offs: 0
+  with_attachments: 0
+  signed_contract_attached: 0
+- vendor: GitHub
+  in_corpus: true
+  awards: 3
+  call_offs: 0
+  with_attachments: 0
+  signed_contract_attached: 0
+- vendor: HubSpot
+  in_corpus: true
+  awards: 15
+  call_offs: 1
+  with_attachments: 0
+  signed_contract_attached: 0
+- vendor: Intercom
+  in_corpus: true
+  awards: 1
+  call_offs: 0
+  with_attachments: 0
+  signed_contract_attached: 0
+- vendor: JFrog
+  in_corpus: false
+  awards: 4
+  call_offs: 0
+  with_attachments: 0
+  signed_contract_attached: 0
+- vendor: Miro
+  in_corpus: true
+  awards: 2
+  call_offs: 0
+  with_attachments: 0
+  signed_contract_attached: 0
+- vendor: New Relic
+  in_corpus: true
+  awards: 5
+  call_offs: 0
+  with_attachments: 0
+  signed_contract_attached: 0
+- vendor: Okta
+  in_corpus: true
+  awards: 3
+  call_offs: 0
+  with_attachments: 0
+  signed_contract_attached: 0
+- vendor: PagerDuty
+  in_corpus: true
+  awards: 4
+  call_offs: 0
+  with_attachments: 0
+  signed_contract_attached: 0
+- vendor: Sinch Email (Mailjet/Mailgun)
+  in_corpus: true
+  awards: 1
+  call_offs: 0
+  with_attachments: 0
+  signed_contract_attached: 0
+- vendor: Smartsheet
+  in_corpus: true
+  awards: 2
+  call_offs: 0
+  with_attachments: 0
+  signed_contract_attached: 0
+- vendor: Snowflake
+  in_corpus: false
+  awards: 12
+  call_offs: 5
+  with_attachments: 0
+  signed_contract_attached: 0
+- vendor: Splunk
+  in_corpus: true
+  awards: 1
+  call_offs: 1
+  with_attachments: 0
+  signed_contract_attached: 0
+- vendor: Synthesia
+  in_corpus: true
+  awards: 3
+  call_offs: 1
+  with_attachments: 0
+  signed_contract_attached: 0
+- vendor: WP Engine
+  in_corpus: true
+  awards: 2
+  call_offs: 0
+  with_attachments: 0
+  signed_contract_attached: 0
+- vendor: monday.com
+  in_corpus: true
+  awards: 9
+  call_offs: 1
+  with_attachments: 0
+  signed_contract_attached: 0

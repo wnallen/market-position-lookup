@@ -19975,3 +19975,1990 @@ vendors:
     now: 30
     'on': '2026-12-19'
     basis: DPA re-check (scripts/vendor_dpa_recheck.py, data/vendor-dpa-recheck.yaml)
+- vendor: Clio
+  document: Clio Terms of Service (North America)
+  url: https://www.clio.com/tos/
+  source: vendor page as it stood on 2026-12-20 (rendered in a browser)
+  harvested: '2026-12-20'
+  first_harvested: '2026-12-20'
+  truncated: false
+  document_date: 'EFFECTIVE DATE: AUGUST 4, 2026'
+  governing_law: British Columbia, Canada
+  segment: self-serve
+  ai_product: false
+  segment_reason: Click-through online subscription terms for a business product (legal practice software for law firms),
+    accepted by registering and paid by card, though they also refer to Order Documents.
+  v2_assessed: '2026-12-20'
+  v2_basis: the vendor's published documents as fetched on 2026-12-20, read in full by two readers apart
+  supplements:
+  - name: sla
+    document: 'Clio Terms of Service, Exhibit A: Service Level Commitments and Support Services'
+    url: https://www.clio.com/tos/service-level-commitments/
+    source: vendor page as it stood on 2026-12-20 (rendered in a browser)
+    read: '2026-12-20'
+  - name: dpa
+    document: 'Clio Terms of Service, Exhibit B: Data Protection Addendum for GDPR Compliance'
+    url: https://www.clio.com/tos/data-protection-addendum/
+    source: vendor page as it stood on 2026-12-20 (rendered in a browser)
+    read: '2026-12-20'
+  - name: other1
+    document: 'Clio Terms of Service, Exhibit C: Authorized Subprocessors'
+    url: https://www.clio.com/tos/subprocessors/
+    source: vendor page as it stood on 2026-12-20 (rendered in a browser)
+    read: '2026-12-20'
+  notes: 'Only the main terms were supplied. Exhibit A (Service Level Commitments), Exhibit B (DPA), Exhibit C (subprocessors)
+    and the Product Specific Terms are incorporated but absent, so SLA and all five DPA fields are unclear (main 5.4(d) offers
+    SOC2/SOC3 reports, 8.2/10.7 give 90-day retrieval then deletion, but DPA fields are read from dpa alone). ai_product false:
+    practice-management software with an AI Services section, not AI-native. customer_tfc absent: cancellation takes effect
+    only at term end with the full balance due (effectively non-renewal). Training: no-training is limited to ''generalized
+    LLMs''; de-identified aggregate use to improve AI Services treated as not training. No customer termination-for-breach
+    right; cure_period scored on vendor''s immediate discontinuation right in 10.5 (10.6 30-day path is suspension only).
+    Liability cap carve-outs (confidentiality, security, indemnity) are exclusions, not a super-cap. (Added 2026-12-20: first
+    reading, corrected where both adjudicators found for the second; data/vendor-tranche.yaml. Outside the seeded audits.)
+    DPA and SLA fetched and read by two readers on 2026-12-20 (batch 3): only their own terms (and, with a DPA, an unclear
+    breach notification) were open to change.'
+  fields:
+    liability_cap:
+      status: present
+      quote: WILL NOT EXCEED THE TOTAL AMOUNT YOU HAVE PAID FOR THE SERVICE PURSUANT TO THE AGREEMENT WITHIN THE SIX MONTH
+        PERIOD BEFORE THE DATE THE CLAIM AROSE
+    auto_renewal:
+      status: present
+      quote: After the initial term, your subscription will automatically renew for successive terms equal in length to your
+        initial term, until cancelled in accordance with this Agreement.
+    customer_tfc:
+      status: absent
+    unilateral_amendment:
+      status: present
+      quote: Themis reserves the right to amend this Agreement. In the event of material changes to the Agreement, Themis
+        will notify Subscribers, by email, or by other reasonable means of these changes prior to their enactment.
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: alleging that the Service, or use of the Service as contemplated hereunder (in each case excluding Materials
+        (as defined below) or Output), infringes a copyright, a U.S. patent issued as of the date of final execution of this
+        Agreement
+    warranty_disclaimer:
+      status: present
+      quote: THEMIS HEREBY DISCLAIMS ALL WARRANTIES OF ANY KIND, WHETHER EXPRESS, IMPLIED OR STATUTORY, INCLUDING, BUT NOT
+        LIMITED TO THE IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE
+    dpa_available:
+      status: present
+      quote: The parties agree to comply with the provisions of the Data Protection Addendum set out in Exhibit B.
+    publicity_rights:
+      status: absent
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: absent
+    breach_notification:
+      status: present
+      quote: Themis shall make such report within 72 hours after learning of the Security Breach.
+    suspension_right:
+      status: present
+      quote: Themis in its sole discretion has the right to suspend or discontinue providing the Service to any Subscriber
+        without notice for actions that are (a) in material violation of this Agreement and (b) create a Security Emergency.
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: present
+      quote: Beta Services are provided “as is”, without warranty of any kind and without service levels or support obligations.
+    customer_termination_for_cause:
+      status: absent
+    cure_period:
+      status: absent
+    refund_on_termination_for_cause:
+      status: not-applicable
+    vendor_termination_for_convenience:
+      status: absent
+    customer_data_training:
+      value: no-training
+      quote: Subscriber’s use of AI Services does not grant Themis the right to use any of Subscriber’s Confidential Information
+        for the purpose of training generalized LLMs.
+    cap_basis: fees-lookback
+    cap_lookback_months: 6
+    breach_notification_hours: 72
+    subprocessor_notice:
+      status: absent
+    subprocessor_objection:
+      status: present
+      quote: If Subscriber (acting reasonably) objects to a new Subprocessor on grounds related to the protection of Subscriber
+        Personal Data only, then without prejudice to any right to terminate the Agreement
+      quote_source: dpa
+    data_deletion_at_exit:
+      status: present
+      quote: 'Themis will, at Subscriber’s election and within 90 (ninety) days of the date of termination of the Agreement:'
+      quote_source: dpa
+    customer_audit_right:
+      status: present
+      quote: allow for and contribute to audits, including inspections, conducted by Subscriber (or a third party auditor
+        on Subscriber’s behalf and mandated by Subscriber)
+      quote_source: dpa
+    audit_reports:
+      status: absent
+    data_deletion_days: 90
+    sla_commitment:
+      status: present
+      quote: in the event the Service experiences an Uptime Percentage of less than 99.9% in any calendar month, Themis will
+        provide to Subscriber a credit (“SLC Credit”)
+      quote_source: sla
+    sla_credits_sole_remedy:
+      status: present
+      quote: The SLC Credit is Subscriber’s sole and exclusive remedy for any failure by Themis to meet any performance obligations
+        pertaining to the Service
+      quote_source: sla
+    sla_termination_right:
+      status: absent
+    sla_plan_scope: all-paid
+    sla_uptime_pct: 99.9
+    sla_max_credit_pct: 25
+    sla_obligation: firm
+    sla_remedy: credit
+  sla_document: 'Exhibit A: Themis Service Level Commitments and Support Services (single SLA covering the Service)'
+  dpa_terms:
+    read: '2026-12-20'
+    reader: claude-opus (Agent model "opus")
+    second_reader: claude-sonnet (Agent model "sonnet")
+    document: 'Clio Terms of Service, Exhibit B: Data Protection Addendum for GDPR Compliance'
+    url: https://www.clio.com/tos/data-protection-addendum/
+    source: vendor page as it stood on 2026-12-20 (rendered in a browser)
+    sha256: 7fc098c2ae5bf63225c617d48aefd9022d262d38e5037a5c7d7c1fb1c7bac29b
+    tranche: '2026-12-20'
+  termination_terms:
+    read: '2026-12-20'
+    reader: claude-opus (Agent model "opus")
+    second_reader: claude-sonnet (Agent model "sonnet")
+    document: Clio Terms of Service (North America)
+    url: https://www.clio.com/tos/
+    source: vendor page as it stood on 2026-12-20 (rendered in a browser)
+    sha256: a5afb77a25b68fbcf56d9c624b9dffdd0b078bd364d1a1f311da67e010b5e052
+    tranche: '2026-12-20'
+  refreshed:
+  - field: audit_reports
+    was: unclear
+    now: absent
+    'on': '2026-12-20'
+    batch: 3
+    basis: the DPA and SLA fetched after the vendor was added (scripts/vendor_tranche.py, data/vendor-tranche.yaml)
+  - field: customer_audit_right
+    was: unclear
+    now: present
+    'on': '2026-12-20'
+    batch: 3
+    basis: the DPA and SLA fetched after the vendor was added (scripts/vendor_tranche.py, data/vendor-tranche.yaml)
+  - field: data_deletion_at_exit
+    was: unclear
+    now: present
+    'on': '2026-12-20'
+    batch: 3
+    basis: the DPA and SLA fetched after the vendor was added (scripts/vendor_tranche.py, data/vendor-tranche.yaml)
+  - field: data_deletion_days
+    was: null
+    now: 90
+    'on': '2026-12-20'
+    batch: 3
+    basis: the DPA and SLA fetched after the vendor was added (scripts/vendor_tranche.py, data/vendor-tranche.yaml)
+  - field: sla_commitment
+    was: unclear
+    now: present
+    'on': '2026-12-20'
+    batch: 3
+    basis: the DPA and SLA fetched after the vendor was added (scripts/vendor_tranche.py, data/vendor-tranche.yaml)
+  - field: sla_credits_sole_remedy
+    was: unclear
+    now: present
+    'on': '2026-12-20'
+    batch: 3
+    basis: the DPA and SLA fetched after the vendor was added (scripts/vendor_tranche.py, data/vendor-tranche.yaml)
+  - field: sla_max_credit_pct
+    was: null
+    now: 25
+    'on': '2026-12-20'
+    batch: 3
+    basis: the DPA and SLA fetched after the vendor was added (scripts/vendor_tranche.py, data/vendor-tranche.yaml)
+  - field: sla_plan_scope
+    was: null
+    now: all-paid
+    'on': '2026-12-20'
+    batch: 3
+    basis: the DPA and SLA fetched after the vendor was added (scripts/vendor_tranche.py, data/vendor-tranche.yaml)
+  - field: sla_termination_right
+    was: null
+    now: absent
+    'on': '2026-12-20'
+    batch: 3
+    basis: the DPA and SLA fetched after the vendor was added (scripts/vendor_tranche.py, data/vendor-tranche.yaml)
+  - field: sla_uptime_pct
+    was: null
+    now: 99.9
+    'on': '2026-12-20'
+    batch: 3
+    basis: the DPA and SLA fetched after the vendor was added (scripts/vendor_tranche.py, data/vendor-tranche.yaml)
+  - field: subprocessor_notice
+    was: unclear
+    now: absent
+    'on': '2026-12-20'
+    batch: 3
+    basis: the DPA and SLA fetched after the vendor was added (scripts/vendor_tranche.py, data/vendor-tranche.yaml)
+  - field: subprocessor_objection
+    was: unclear
+    now: present
+    'on': '2026-12-20'
+    batch: 3
+    basis: the DPA and SLA fetched after the vendor was added (scripts/vendor_tranche.py, data/vendor-tranche.yaml)
+  tranche: '2026-12-20'
+- vendor: Freshworks
+  document: Freshworks Terms of Service
+  url: https://www.freshworks.com/terms/
+  source: vendor page as it stood on 2026-12-20 (http, html)
+  harvested: '2026-12-20'
+  first_harvested: '2026-12-20'
+  truncated: false
+  document_date: 'Effective Date: April 1, 2026'
+  governing_law: California
+  segment: enterprise
+  ai_product: false
+  segment_reason: Business-only terms structured around executed Service Order Forms (order of precedence, SOF-based subscription
+    terms and fees), though also accepted online by sign-up customers.
+  v2_assessed: '2026-12-20'
+  v2_basis: the vendor's published documents as fetched on 2026-12-20, read in full by two readers apart
+  supplements:
+  - name: dpa
+    document: Freshworks Data Processing Addendum
+    url: https://www.freshworks.com/data-processing-addendum/
+    source: vendor page as it stood on 2026-12-20 (http, html)
+    read: '2026-12-20'
+  notes: 'Segment borderline: one business-only document for both online sign-up and signed SOF customers; scored enterprise
+    given SOF structure. SLA unclear: no uptime number in either document, but main refers to ''service credits and refunds
+    payable under this Agreement'' and incorporates Supplemental Terms (not supplied), which may hold an SLA. Suspension scored
+    present: grounds (iii)-(iv) allow suspension with notification only, no prior notice or cure period. Arbitration (JAMS,
+    San Francisco) sits beside an exclusive California court jurisdiction clause. DPA deletion unclear: DPA sends post-termination
+    retention to the ''Data Retention Period as defined in the Agreement'' (main says export 14 days, deletion within 3 months,
+    but DPA rubric reads dpa alone). Fee adjustments at renewal on 30 days'' notice with no cap. No refund on for-cause termination
+    in main (refunds only for warranty failure, IP-claim termination, force majeure). Training: licence to ''provide, maintain,
+    and improve'' does not mention models. (Added 2026-12-20: first reading, corrected where both adjudicators found for the
+    second; data/vendor-tranche.yaml. Outside the seeded audits.)'
+  fields:
+    liability_cap:
+      status: present
+      quote: EACH PARTY’S AGGREGATE LIABILITY AND THAT OF ITS AFFILIATES, OFFICERS, EMPLOYEES, AGENTS, SUPPLIERS, AND LICENSORS,
+        UNDER THIS AGREEMENT WILL NOT EXCEED THE FEES RECEIVED BY OR PAYABLE TO FRESHWORKS IN THE APPLICABLE SOF IN THE TWELVE
+        MONTHS PRECEDING THE CLAIM.
+    auto_renewal:
+      status: present
+      quote: Unless a party gives written notice of non-renewal or downgrade at least thirty (30) days prior to expiration
+        of the relevant Subscription Term, Service Plans will automatically renew
+    customer_tfc:
+      status: absent
+    unilateral_amendment:
+      status: present
+      quote: From time to time, Freshworks may modify this Agreement. Unless otherwise specified by Freshworks, such changes
+        become effective upon Customer’s next renewal of the then-current Subscription Term or entry into a new Service Order
+        Form.
+    arbitration:
+      status: present
+      quote: will first be determined by arbitration in San Francisco, California. The arbitration will be administered by
+        JAMS pursuant to its arbitration rules and procedures. Judgment on the Award may be entered into any court having
+        jurisdiction.
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: Freshworks will defend Customer, and its officers, directors, and employees against any IP Claim, from any third
+        party alleging that Customer’s use of the Freshworks Technology that is accessed or used in accordance with this Agreement
+        infringes
+    warranty_disclaimer:
+      status: present
+      quote: ALL SUCH WARRANTIES ARE HEREBY DISCLAIMED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, TITLE,
+        FITNESS FOR A PARTICULAR PURPOSE, OR NON-INFRINGEMENT.
+    dpa_available:
+      status: present
+      quote: The parties will comply with the terms of the DPA, which is incorporated into this Agreement by this reference,
+        with respect to the provision and processing of Personal Data as defined in the DPA.
+    publicity_rights:
+      status: present
+      quote: Customer agrees its name, logo, and/or use case may be used by Freshworks in marketing materials (“Promotional
+        Materials”).
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: unclear
+    sla_credits_sole_remedy:
+      status: unclear
+    breach_notification:
+      status: present
+      quote: 'Upon becoming aware of a confirmed Data Breach, Freshworks shall: i. Notify Customer of the Data Breach without
+        undue delay;'
+      quote_source: dpa
+    suspension_right:
+      status: present
+      quote: (iv) in the event suspension is deemed necessary by Freshworks to prevent or address the introduction of Malicious
+        Software (as defined in Section 9(b) below), a security incident, or other harm to Customer, Freshworks, or Freshworks’
+        other customers.
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: absent
+    subprocessor_notice:
+      status: present
+      quote: Freshworks shall provide Customer with at least 15 days’ prior notice of any planned changes to the Subprocessor
+        list, through the addition or replacement of Subprocessors.
+      quote_source: dpa
+    subprocessor_objection:
+      status: present
+      quote: Customer can object to the planned addition or replacement of a Subprocessor by notifying Freshworks promptly
+        in writing.
+      quote_source: dpa
+    data_deletion_at_exit:
+      status: unclear
+    customer_audit_right:
+      status: present
+      quote: Freshworks shall, upon reasonable notice, allow for and contribute to inspections of its processing of Personal
+        Data, as well as the technical and organizational measures (“TOMs”) applicable thereto
+      quote_source: dpa
+    audit_reports:
+      status: present
+      quote: Freshworks will make available to Customer a copy of Freshworks’ then-most- recent third-party certifications
+        or audits, as applicable.
+      quote_source: dpa
+    customer_termination_for_cause:
+      status: present
+      quote: 'Either party may terminate this Agreement by written notice to the other party in the event that: (i) such other
+        party materially breaches this Agreement and does not cure such breach within thirty (30) days of such notice'
+      quote_source: main
+    cure_period:
+      status: present
+      quote: 'Either party may terminate this Agreement by written notice to the other party in the event that: (i) such other
+        party materially breaches this Agreement and does not cure such breach within thirty (30) days of such notice'
+      quote_source: main
+    refund_on_termination_for_cause:
+      status: absent
+    vendor_termination_for_convenience:
+      status: absent
+    customer_data_training:
+      value: not-addressed
+    cap_basis: fees-lookback
+    renewal_notice_days: 30
+    cap_lookback_months: 12
+    subprocessor_notice_days: 15
+    cure_period_days: 30
+  dpa_terms:
+    read: '2026-12-20'
+    reader: claude-opus (Agent model "opus")
+    second_reader: claude-sonnet (Agent model "sonnet")
+    document: Freshworks Data Processing Addendum
+    url: https://www.freshworks.com/data-processing-addendum/
+    source: vendor page as it stood on 2026-12-20 (http, html)
+    sha256: cb7c886e24e62166a965306354ea16c326e23f5c75a46a5441ec148badb04fdc
+    tranche: '2026-12-20'
+  termination_terms:
+    read: '2026-12-20'
+    reader: claude-opus (Agent model "opus")
+    second_reader: claude-sonnet (Agent model "sonnet")
+    document: Freshworks Terms of Service
+    url: https://www.freshworks.com/terms/
+    source: vendor page as it stood on 2026-12-20 (http, html)
+    sha256: ab609d3a76afa3efdd804c2b8bbb8d93a7650dc26dade54c86d9e2f5b90310ae
+    tranche: '2026-12-20'
+  tranche: '2026-12-20'
+- vendor: Gong
+  document: Gong Terms and Conditions
+  url: https://www.gong.io/legal/terms-and-conditions
+  source: vendor page as it stood on 2026-12-20 (http, html)
+  harvested: '2026-12-20'
+  first_harvested: '2026-12-20'
+  truncated: false
+  document_date: 'LAST UPDATED: June 2026'
+  governing_law: California
+  segment: enterprise
+  ai_product: true
+  segment_reason: Business terms for the Gong platform bought under signed Order Forms that reference the agreement, with
+    mutual negotiated-style provisions (order forms govern term, fees and pricing).
+  v2_assessed: '2026-12-20'
+  v2_basis: the vendor's published documents as fetched on 2026-12-20, read in full by two readers apart
+  supplements:
+  - name: dpa
+    document: Gong Data Processing Addendum
+    url: https://www.gong.io/legal/data-processing-addendum
+    source: vendor page as it stood on 2026-12-20 (http, html)
+    read: '2026-12-20'
+  notes: 'ai_product true is borderline: Gong is marketed as a Revenue AI platform (call recording, transcription and AI analysis),
+    but the terms themselves never mention AI, models or output, so output_ownership, output_ip_indemnity and model_deprecation_notice
+    are absent. sla_commitment absent: s.1.5 gives only commercially reasonable efforts to maintain the highest availability,
+    no number. suspension_right present: s.1.3 allows immediate suspension for security threats, with only an efforts obligation
+    to give prior notice (s.3.5 also skips the 10-day notice for declined card payments). customer_audit_right present though
+    Gong may satisfy it with third-party reports (DPA s.9.2). Breach notice is limited ''to the extent required under applicable
+    Data Protection Laws''. Publicity: customer may opt out by email. Indemnification obligations are carved out of the cap
+    (no super-cap). DPA dated September 2026; sub-processor list and Information Security Standards referenced but not supplied.
+    (Added 2026-12-20: first reading, corrected where both adjudicators found for the second; data/vendor-tranche.yaml. Outside
+    the seeded audits.)'
+  fields:
+    liability_cap:
+      status: present
+      quote: WILL NOT EXCEED THE FEES ACTUALLY RECEIVED BY GONG FROM CUSTOMER FOR THE SERVICES UNDER THE APPLICABLE ORDER
+        FORM IN THE TWELVE MONTHS PRIOR TO THE ACT THAT GAVE RISE TO THE LIABILITY
+    auto_renewal:
+      status: present
+      quote: subscriptions will automatically renew for additional one-year periods unless either party gives the other written
+        notice (email acceptable) at least 60 days before the end of the relevant subscription term
+    customer_tfc:
+      status: absent
+    unilateral_amendment:
+      status: absent
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: from and against any claim by a third party alleging that the technology underlying the Services, when used as
+        authorized under this Agreement, directly infringes such third party’s copyright, U.S. patent, or trademark
+    warranty_disclaimer:
+      status: present
+      quote: GONG EXPRESSLY DISCLAIMS ALL WARRANTIES OF ANY KIND, WHETHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO
+        THE IMPLIED WARRANTY OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT
+    dpa_available:
+      status: present
+      quote: The terms of the Gong Data Processing Addendum (“DPA”) are hereby incorporated by reference and govern Gong’s
+        Processing of Personal Data included in Customer Data.
+    publicity_rights:
+      status: present
+      quote: Customer grants Gong the right to use its company name and logo as a reference for marketing or promotional purposes
+        on Gong’s website and in other public or private communications
+    output_ownership:
+      status: absent
+    output_ip_indemnity:
+      status: absent
+    model_deprecation_notice:
+      status: absent
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: absent
+    sla_credits_sole_remedy:
+      status: not-applicable
+    breach_notification:
+      status: present
+      quote: will notify Customer without undue delay after becoming aware of a Personal Data Breach affecting Customer Personal
+        Data being Processed hereunder by Gong or any of Gong's Sub-Processors
+      quote_source: dpa
+    suspension_right:
+      status: present
+      quote: Any use of the Services in breach of the foregoing by Customer or Permitted Users that in Gong’s judgment threatens
+        the security, integrity or availability of the Services, may result in Gong’s immediate suspension of the Services
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: present
+      quote: Beta Services are intended for evaluation purposes and not for production use, are not supported, and may be
+        subject to supplemental terms.
+    subprocessor_notice:
+      status: present
+      quote: Gong shall provide notification of any new Sub-Processor(s) before authorizing such new Sub-Processor(s) to Process
+        Customer Personal Data in connection with the provision of the Services.
+      quote_source: dpa
+    subprocessor_objection:
+      status: present
+      quote: Customer may object to the Processing of Customer Personal Data by the New Sub-Processor, for reasonable and
+        explained grounds, by providing a written objection
+      quote_source: dpa
+    data_deletion_at_exit:
+      status: present
+      quote: Upon 30 days following termination or expiration of the Agreement, Gong shall delete all Customer Data in its
+        possession or control.
+      quote_source: dpa
+    customer_audit_right:
+      status: present
+      quote: Gong will allow for and contribute to audits, including inspections, conducted by Customer or a reputable auditor
+        mandated by Customer
+      quote_source: dpa
+    audit_reports:
+      status: present
+      quote: Gong will make available to Customer that is not a Gong competitor (or to a third party auditor on Customer’s
+        behalf, that is not a Gong competitor and subject to the auditor’s execution of Gong’s non-disclosure agreement),
+        the most recent version of third-party security audit
+      quote_source: dpa
+    customer_termination_for_cause:
+      status: present
+      quote: Either party may terminate this Agreement if the other party materially breaches its obligations hereunder
+      quote_source: main
+    cure_period:
+      status: present
+      quote: which default is incapable of cure or which, being capable of cure, has not been cured within 30 days after receipt
+        of written notice from the non-defaulting party
+      quote_source: main
+    refund_on_termination_for_cause:
+      status: present
+      quote: If this Agreement is terminated by Customer in accordance with Section 9.1 above, Gong will refund Customer any
+        prepaid fees covering the remainder of the term of all Order Forms
+      quote_source: main
+    vendor_termination_for_convenience:
+      status: absent
+    customer_data_training:
+      value: not-addressed
+    cap_basis: fees-lookback
+    renewal_notice_days: 60
+    cap_lookback_months: 12
+    data_deletion_days: 30
+    cure_period_days: 30
+  dpa_terms:
+    read: '2026-12-20'
+    reader: claude-opus (Agent model "opus")
+    second_reader: claude-sonnet (Agent model "sonnet")
+    document: Gong Data Processing Addendum
+    url: https://www.gong.io/legal/data-processing-addendum
+    source: vendor page as it stood on 2026-12-20 (http, html)
+    sha256: d166d2dd8b834e86b46faa045f79bf0bc21487e22e74e3211f20b807c27586b6
+    tranche: '2026-12-20'
+  termination_terms:
+    read: '2026-12-20'
+    reader: claude-opus (Agent model "opus")
+    second_reader: claude-sonnet (Agent model "sonnet")
+    document: Gong Terms and Conditions
+    url: https://www.gong.io/legal/terms-and-conditions
+    source: vendor page as it stood on 2026-12-20 (http, html)
+    sha256: 486379d838bd960e4e8144284980a1c895a8beb5369678dc95d40dfc02bbb731
+    tranche: '2026-12-20'
+  tranche: '2026-12-20'
+- vendor: Intercom
+  document: Intercom Terms of Service
+  url: https://www.intercom.com/legal/terms-and-policies
+  source: vendor page as it stood on 2026-12-20 (http, html)
+  harvested: '2026-12-20'
+  first_harvested: '2026-12-20'
+  truncated: false
+  document_date: Effective September 8, 2026
+  governing_law: California
+  segment: self-serve
+  ai_product: true
+  segment_reason: Click-through Terms of Service accepted by accessing the Services or via online registration/payment or
+    an Order Form; the DPA refers to a separate Master SaaS Subscription Agreement for negotiated deals.
+  v2_assessed: '2026-12-20'
+  v2_basis: the vendor's published documents as fetched on 2026-12-20, read in full by two readers apart
+  supplements:
+  - name: dpa
+    document: Intercom Data Processing Addendum
+    url: https://www.intercom.com/legal/data-processing-addendum
+    source: vendor page as it stood on 2026-12-20 (http, html)
+    read: '2026-12-20'
+  - name: sla
+    document: Intercom Service Level Agreement
+    url: https://www.intercom.com/legal/service-level-agreement
+    source: vendor page as it stood on 2026-12-20 (http, html)
+    read: '2026-12-20'
+  notes: 'Borderline: ai_product true because the terms govern Fin AI Agent (covered by the SLA) and grant rights for Intercom
+    AI model training; Intercom is also a helpdesk suite. AI-only fields unclear: Additional Product Terms are incorporated
+    but not supplied, and the main terms are silent on output ownership, output indemnity and model deprecation. Segment borderline
+    (click-through but also Order Forms). Publicity: self-serve customers grant name/logo use; sales-led customers need prior
+    written consent. SLA remedy is termination plus refund of prepaid fees for the terminated portion after two consecutive
+    missed months, stated as sole and exclusive remedy; no service credit, so sla_credit absent and sla_credits_sole_remedy
+    scored present on the exclusive-remedy wording. Suspension for AUP/Agreement violation has no notice requirement. Deletion:
+    180 days auto-deletion after termination (30 days from a written request). Support Policy, AUP, Product Privacy Notice,
+    Regional Data Hosting Addendum not supplied. (Added 2026-12-20: first reading, corrected where both adjudicators found
+    for the second; data/vendor-tranche.yaml. Outside the seeded audits.)'
+  fields:
+    liability_cap:
+      status: present
+      quote: EACH PARTY'S ENTIRE LIABILITY TO THE OTHER ARISING OUT OF OR RELATED TO THIS AGREEMENT SHALL NOT EXCEED THE AMOUNT
+        ACTUALLY PAID OR PAYABLE BY CUSTOMER TO INTERCOM
+    auto_renewal:
+      status: present
+      quote: unless either party gives the other written notice of intent not to renew at least thirty (30) days prior to
+        expiration of the initial Subscription Term
+    customer_tfc:
+      status: absent
+    unilateral_amendment:
+      status: present
+      quote: From time to time, Intercom may modify this Agreement. Unless otherwise specified by Intercom, changes become
+        effective for
+    arbitration:
+      status: present
+      quote: will be resolved through final and and binding arbitration before a neutral arbitrator instead of in a court
+        by a judge or jury
+    class_action_waiver:
+      status: present
+      quote: YOU AGREE THAT ANY ARBITRATION UNDER THIS AGREEMENT WILL TAKE PLACE ON AN INDIVIDUAL BASIS; CLASS ARBITRATIONS
+        AND CLASS ACTIONS ARE NOT PERMITTED
+    vendor_ip_indemnity:
+      status: present
+      quote: Intercom will defend Customer from and against any claim by a third party alleging that a Service when used as
+        authorized under this Agreement infringes any
+    warranty_disclaimer:
+      status: present
+      quote: NEITHER INTERCOM NOR ITS SUPPLIERS MAKES ANY OTHER WARRANTIES, EXPRESS OR IMPLIED, STATUTORY OR OTHERWISE
+    dpa_available:
+      status: present
+      quote: All data processing activities carried out as part of the Services will be governed by the Data Processing Addendum
+    publicity_rights:
+      status: present
+      quote: Customer agrees that Intercom may use Customer's name and/or logo to identify you as an Intercom customer in
+        and on its websites
+    output_ownership:
+      status: unclear
+    output_ip_indemnity:
+      status: unclear
+    model_deprecation_notice:
+      status: unclear
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: present
+      quote: Intercom will use commercially reasonable efforts to make the services identified herein available with an uptime
+        of 99.8% of each
+      quote_source: sla
+    sla_credits_sole_remedy:
+      status: present
+      quote: This termination and refund right is Customer's sole and exclusive remedy, and Intercom's sole and exclusive
+        liability
+      quote_source: sla
+    breach_notification:
+      status: present
+      quote: Upon becoming aware of a Security Breach involving Customer Personal Data processed by Intercom on behalf of
+        Customer under this DPA, Intercom shall notify
+      quote_source: dpa
+    suspension_right:
+      status: present
+      quote: Intercom also reserves the right to suspend Customer's access to the Services, without liability, if Customer's
+        use of the Services is in violation of the AUP or this Agreement.
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: present
+      quote: Intercom will have no liability arising out of or in connection with Beta Offerings and disclaims any warranty,
+        indemnity, support, SLA, or
+    sla_termination_right:
+      status: present
+      quote: in two (2) consecutive months, then Customer may terminate the Service impacted by the failure to meet Target
+        Availability
+      quote_source: sla
+    subprocessor_notice:
+      status: present
+      quote: Intercom will notify Customer if it intends to add or replace Sub-processors from the Sub-Processor Page at least
+        twenty (20) days prior to any such changes.
+      quote_source: dpa
+    subprocessor_objection:
+      status: present
+      quote: If Customer reasonably objects to the appointment of a new Sub-processor within twenty (20) days of receiving
+        such notice
+      quote_source: dpa
+    data_deletion_at_exit:
+      status: present
+      quote: Upon termination or expiry of this Agreement, Intercom will (at Customer's election) delete or return to Customer
+        all Customer Personal Data (including copies)
+      quote_source: dpa
+    customer_audit_right:
+      status: present
+      quote: Intercom shall permit Customer or its Auditor to carry out an audit, at Customer’s cost and expense
+      quote_source: dpa
+    audit_reports:
+      status: present
+      quote: access to reasonably requested documentation evidencing Intercom's compliance with its obligations under this
+        DPA in the form of the relevant audits or certifications
+      quote_source: dpa
+    customer_termination_for_cause:
+      status: present
+      quote: Either party may terminate this Agreement (including all related Order Forms) if the other party (a) fails to
+        cure any material
+      quote_source: main
+    cure_period:
+      status: present
+      quote: fails to cure any material breach of this Agreement (including a failure to pay fees) within thirty (30) days
+        after written notice
+      quote_source: main
+    refund_on_termination_for_cause:
+      status: absent
+    vendor_termination_for_convenience:
+      status: absent
+    customer_data_training:
+      value: permitted
+      quote: during the Term in order to provide and improve our Services, including for Intercom AI model training.
+    cap_basis: fees-lookback
+    sla_plan_scope: all-paid
+    renewal_notice_days: 30
+    cap_lookback_months: 12
+    sla_uptime_pct: 99.8
+    subprocessor_notice_days: 20
+    data_deletion_days: 180
+    cure_period_days: 30
+    sla_obligation: efforts
+    sla_remedy: unclear
+  sla_document: Intercom Service Level Agreement (Effective July 11, 2025), Core Platform and AI Agent (Fin) both 99.8%
+  dpa_terms:
+    read: '2026-12-20'
+    reader: claude-opus (Agent model "opus")
+    second_reader: claude-sonnet (Agent model "sonnet")
+    document: Intercom Data Processing Addendum
+    url: https://www.intercom.com/legal/data-processing-addendum
+    source: vendor page as it stood on 2026-12-20 (http, html)
+    sha256: a87503e24476ba45ddb7be73bcb40111e88c38259ef75fc89d3d53f0b66e11c5
+    tranche: '2026-12-20'
+  termination_terms:
+    read: '2026-12-20'
+    reader: claude-opus (Agent model "opus")
+    second_reader: claude-sonnet (Agent model "sonnet")
+    document: Intercom Terms of Service
+    url: https://www.intercom.com/legal/terms-and-policies
+    source: vendor page as it stood on 2026-12-20 (http, html)
+    sha256: 4db7f07b4c00bde179e51fe9636e72ee4c6d858860139b11e2f7621355ee30c6
+    tranche: '2026-12-20'
+  tranche: '2026-12-20'
+- vendor: Ironclad
+  document: Ironclad Enterprise Services Agreement (Version 2.2)
+  url: https://legal.ironcladapp.com/
+  source: vendor page as it stood on 2026-12-20 (http, html; lines 25-100 of the page as extracted)
+  harvested: '2026-12-20'
+  first_harvested: '2026-12-20'
+  truncated: false
+  governing_law: California
+  segment: enterprise
+  ai_product: false
+  segment_reason: An Enterprise Services Agreement for business customers that takes effect through an Order Form signed by
+    both parties.
+  v2_assessed: '2026-12-20'
+  v2_basis: the vendor's published documents as fetched on 2026-12-20, read in full by two readers apart
+  supplements:
+  - name: sla
+    document: Ironclad Service Level Agreement & Technical Support Schedule (Exhibit A to the Enterprise Services Agreement,
+      Version 2.2)
+    url: https://legal.ironcladapp.com/
+    source: vendor page as it stood on 2026-12-20 (http, html; lines 101-133 of the page as extracted)
+    read: '2026-12-20'
+  - name: dpa
+    document: Ironclad Data Processing Addendum (Version 3.11)
+    url: https://legal.ironcladapp.com/
+    source: vendor page as it stood on 2026-12-20 (http, html; lines 2628-2722 of the page as extracted)
+    read: '2026-12-20'
+  notes: 'No date stated; main is Version 2.2, DPA Version 3.11. ai_product false: a contract lifecycle management SaaS with
+    optional generative AI features governed by an AI Addendum not supplied; borderline. Training scored opt-in from the main
+    terms (admins opt in or out; use on opt-in governed by the unsupplied AI Addendum); borderline against unclear. Auto-renewal
+    unclear: Term is set by the Order Form, not supplied. Max SLA credit omitted: the SLA states 3% of the Annual Subscription
+    Fee, not a share of monthly fees. Clickwrap services carry the same 99.7% target. Refund on termination for cause rests
+    on the warranty remedy (Section 6.a) termination with pro rata refund; the general for-cause clause states no refund;
+    borderline. Price-increase clause gives 60 days'' notice, effective at renewal, no limit. Suspension: vendor makes only
+    reasonable efforts to give prior notice for security/legal suspension. DPA commits to no third-party audit reports. (Added
+    2026-12-20: first reading, corrected where both adjudicators found for the second; data/vendor-tranche.yaml. Outside the
+    seeded audits.)'
+  fields:
+    liability_cap:
+      status: present
+      quote: neither party’s aggregate liability under this Agreement will exceed the amount paid by Customer to Ironclad
+        during the twelve months prior to the event giving rise to liability
+    auto_renewal:
+      status: unclear
+    customer_tfc:
+      status: absent
+    unilateral_amendment:
+      status: absent
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: alleging that the Enterprise Services, as provided by Ironclad and when used by Customer pursuant to this Agreement,
+        infringes any Intellectual Property Right of a third party (the “IP Indemnity”)
+    warranty_disclaimer:
+      status: present
+      quote: IRONCLAD HEREBY DISCLAIMS ANY IMPLIED WARRANTIES OF MERCHANTABILITY, ACCURACY, FITNESS FOR A PARTICULAR PURPOSE
+        AND NON-INFRINGEMENT
+    dpa_available:
+      status: present
+      quote: Ironclad will process and maintain Customer Data consistent with the Data Processing Addendum located at https://legal.ironcladapp.com/#dpa
+        ("DPA") on the Effective Date and hereby incorporated by reference.
+    publicity_rights:
+      status: absent
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: present
+      quote: For any and all Special Claims, Ironclad’s aggregate liability shall be subject to an enhanced liability cap
+        not to exceed three times (3x) the amount paid by Customer to Ironclad during the twelve months
+    sla_commitment:
+      status: present
+      quote: Ironclad will use all commercially reasonable efforts to make the CLM Services available and operational to Customer
+        for 99.7% of the Scheduled Availability Time (the “CLM Target Uptime”)
+      quote_source: sla
+    sla_credits_sole_remedy:
+      status: present
+      quote: Service Credits have no cash value and are Customer's sole and exclusive remedy for any failure by Ironclad to
+        meet the Target Uptime.
+      quote_source: sla
+    breach_notification:
+      status: present
+      quote: Ironclad agrees to provide prompt written notice without undue delay and within the time frame required under
+        Applicable Data Protection Law(s) (but in no event longer than forty-eight (48) hours)
+      quote_source: dpa
+    suspension_right:
+      status: present
+      quote: Ironclad may suspend Customer and/or an Authorized User’s access to the Enterprise Services in the event that
+        (a) Ironclad reasonably determines that Customer, an Authorized User poses a security risk, (b) if required by applicable
+        law
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: present
+      quote: Beta Technology is provided on an “as-is” and “as-available” basis, without warranties of any kind, express or
+        implied
+    sla_termination_right:
+      status: absent
+    subprocessor_notice:
+      status: present
+      quote: Prior to engaging any new Third Parties that Process Customer Personal Data, Ironclad will notify Customer via
+        email and allow Customer thirty (30) days to object.
+      quote_source: dpa
+    subprocessor_objection:
+      status: present
+      quote: If Customer has legitimate objections to the appointment of any new Third Party, the parties will work together
+        in good faith to resolve the grounds for the objection
+      quote_source: dpa
+    data_deletion_at_exit:
+      status: present
+      quote: Within ninety (90) calendar days of the Agreement’s expiration or termination, Ironclad will securely destroy
+        (per subsection (iii) below) all copies of Customer Personal Data
+      quote_source: dpa
+    customer_audit_right:
+      status: present
+      quote: Customer and its regulators shall have the right to inspect Ironclad’s architecture, systems, and documentation
+        which are relevant to the security and integrity of Customer Personal Data
+      quote_source: dpa
+    audit_reports:
+      status: absent
+    customer_termination_for_cause:
+      status: present
+      quote: Either party may terminate this Agreement upon written notice if the other party breaches any material terms
+        of this Agreement
+      quote_source: main
+    cure_period:
+      status: present
+      quote: if the other party breaches any material terms of this Agreement and fails to correct the breach within thirty
+        (30) days following written notice from the non-breaching party specifying the breach
+      quote_source: main
+    refund_on_termination_for_cause:
+      status: present
+      quote: if such non-conformity is not corrected within thirty (30) days, Customer may terminate this Agreement and receive
+        a pro rata refund of prepaid fees for the remaining Term after the termination date
+      quote_source: main
+    vendor_termination_for_convenience:
+      status: absent
+    customer_data_training:
+      value: opt-in
+      quote: Customer's Authorized Users included in the Administrators group shall have the ability to opt in or out of AI
+        training directly in their application settings. If Customer opts in, Ironclad’s use of Customer Data will be subject
+        to our AI Addendum
+    cap_basis: fees-lookback
+    sla_plan_scope: all-paid
+    cap_lookback_months: 12
+    breach_notification_hours: 48
+    sla_uptime_pct: 99.7
+    subprocessor_notice_days: 30
+    data_deletion_days: 90
+    cure_period_days: 30
+    sla_obligation: efforts
+    sla_remedy: credit
+  sla_document: Ironclad Service Level Agreement & Technical Support Schedule (Exhibit A), CLM Target Uptime section
+  dpa_terms:
+    read: '2026-12-20'
+    reader: claude-opus (Agent model "opus")
+    second_reader: claude-sonnet (Agent model "sonnet")
+    document: Ironclad Data Processing Addendum (Version 3.11)
+    url: https://legal.ironcladapp.com/
+    source: vendor page as it stood on 2026-12-20 (http, html; lines 2628-2722 of the page as extracted)
+    sha256: 65fe0357c5f13d9d394b1e988cfb64ecd56acae79ac439015b611580ca1fb12d
+    tranche: '2026-12-20'
+  termination_terms:
+    read: '2026-12-20'
+    reader: claude-opus (Agent model "opus")
+    second_reader: claude-sonnet (Agent model "sonnet")
+    document: Ironclad Enterprise Services Agreement (Version 2.2)
+    url: https://legal.ironcladapp.com/
+    source: vendor page as it stood on 2026-12-20 (http, html; lines 25-100 of the page as extracted)
+    sha256: 565315b00dd2ab07589fd5848c02421c0e369fbfbcb5cdfe6c4d0edd23513756
+    tranche: '2026-12-20'
+  tranche: '2026-12-20'
+- vendor: Klaviyo
+  document: Klaviyo Terms of Service
+  url: https://www.klaviyo.com/legal/terms-of-service
+  source: vendor page as it stood on 2026-12-20 (http, html)
+  harvested: '2026-12-20'
+  first_harvested: '2026-12-20'
+  truncated: false
+  document_date: 'Updated: December 17, 2025'
+  governing_law: Commonwealth of Massachusetts
+  segment: self-serve
+  ai_product: false
+  segment_reason: Click-through Terms of Service accepted by clicking the CREATE ACCOUNT button or registering, for a business
+    marketing platform bought online, with Service Orders optional.
+  v2_assessed: '2026-12-20'
+  v2_basis: the vendor's published documents as fetched on 2026-12-20, read in full by two readers apart
+  supplements:
+  - name: dpa
+    document: Klaviyo Data Processing Agreement
+    url: https://www.klaviyo.com/legal/data-processing-agreement
+    source: vendor page as it stood on 2026-12-20 (http, html)
+    read: '2026-12-20'
+  notes: 'Renewal notice is 5 days on a monthly billing cycle and 30 days on any other cycle; 30 recorded. ai_product false:
+    a marketing CRM with AI Features, not an AI-native product, though marketed heavily around AI agents. Training: the only
+    commitment covers third-party foundation models; silent on Klaviyo''s own models (scored no-training, borderline). audit_reports
+    absent: DPA 7.5 lets ISO 27001/SOC 2 reports replace an audit but does not commit to supply them. Refund on termination
+    for cause worded ''may be entitled'', scored present. No SLA supplied or referenced; 3.3 only acknowledges downtime. Breach
+    notice ''without undue delay'', no hours. Fee increases need 14 days'' notice and apply at next Term, no cap. Not supplied:
+    Acceptable Use Policy, API Terms of Use, EU Data Act Addendum, Australian terms, Service Orders, sub-processor list. Main
+    file repeats the terms in a Markdown copy; same text. (Added 2026-12-20: first reading, corrected where both adjudicators
+    found for the second; data/vendor-tranche.yaml. Outside the seeded audits.)'
+  fields:
+    liability_cap:
+      status: present
+      quote: WILL BE LIMITED TO THE TOTAL AMOUNT PAID BY CUSTOMER UNDER THIS AGREEMENT IN THE SIX (6) MONTHS PRECEDING THE
+        FIRST EVENT GIVING RISE TO LIABILITY.
+    auto_renewal:
+      status: present
+      quote: each applicable Service Order shall automatically renew for successive subscription terms of the same length(each
+        a “Renewal Term”), unless either party provides notice to the other party of its intention not to renew
+    customer_tfc:
+      status: absent
+    unilateral_amendment:
+      status: present
+      quote: Klaviyo may amend the Agreement from time to time due to changes to the Services, to account for developments
+        under the law, or for any other reason.
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: insofar as such suit is based on a claim by any third party alleging that the Services infringe or misappropriate
+        any Intellectual Property Rights in the U.S., Canada, European Union member countries
+    warranty_disclaimer:
+      status: present
+      quote: INCLUDING WITHOUT LIMITATION WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR USE, NON-INFRINGEMENT, OR
+        ERROR-FREE OR UNINTERRUPTED USE OF THE SERVICE
+    dpa_available:
+      status: present
+      quote: in accordance with the requirements set forth in the Data Processing Agreement, which is hereby incorporated
+        into this Agreement by reference.
+    publicity_rights:
+      status: present
+      quote: Customer agrees that Klaviyo may refer to Customer by name, logo and trademark in Klaviyo’s marketing materials
+        and website.
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: absent
+    sla_credits_sole_remedy:
+      status: not-applicable
+    breach_notification:
+      status: present
+      quote: Klaviyo shall notify Customer in writing without undue delay after becoming aware of any Security Incident
+      quote_source: dpa
+    suspension_right:
+      status: present
+      quote: Klaviyo shall be entitled, without liability to Customer, to immediately suspend, terminate or limit Customer’s
+        access to the Services at any time
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: present
+      quote: Klaviyo provides the Pre-GA Versions on an AS-IS basis without any warranty, and Klaviyo disclaims all express
+        or implied warranties to the maximum extent permitted by applicable law
+    subprocessor_notice:
+      status: present
+      quote: Klaviyo shall provide Customer with at least fifteen (15) days’ notice of any proposed additions or replacements
+        to the Sub-processors it uses to process Customer Personal Data.
+      quote_source: dpa
+    subprocessor_objection:
+      status: present
+      quote: Customer may reasonably object to Klaviyo’s use of a new Sub-processor (including when exercising its right to
+        object under clause 9(a) of the SCCs) by providing Klaviyo with written notice of the objection
+      quote_source: dpa
+    data_deletion_at_exit:
+      status: present
+      quote: within 90 days of account closure or expiry of the Agreement, delete and use all reasonable efforts to procure
+        the deletion of all other copies of Customer Personal Data
+      quote_source: dpa
+    customer_audit_right:
+      status: present
+      quote: Customer or its independent third-party auditor reasonably acceptable to Klaviyo (which shall not include any
+        auditors who are not suitably qualified or independent or are a competitor of Klaviyo) may audit Klaviyo’s compliance
+      quote_source: dpa
+    audit_reports:
+      status: absent
+    customer_termination_for_cause:
+      status: present
+      quote: Either party may terminate the Agreement immediately upon notice to the other party if the other party materially
+        breaches this Agreement
+      quote_source: main
+    cure_period:
+      status: present
+      quote: if the other party materially breaches this Agreement, and such breach remains uncured more than thirty (30)
+        days after receipt of written notice of such breach.
+      quote_source: main
+    refund_on_termination_for_cause:
+      status: present
+      quote: or Customer terminates due to Klaviyo’s uncured material breach, in which case Customer may be entitled to a
+        pro-rata refund of any pre-paid and unused Fees advanced to Klaviyo.
+      quote_source: main
+    vendor_termination_for_convenience:
+      status: present
+      quote: Klaviyo may terminate this Agreement at any time without cause and without notice.
+      quote_source: main
+    customer_data_training:
+      value: no-training
+      quote: supplied by third-party providers (“AI Third-Party Providers”). Customer Data will not be used to train third-party
+        foundation models.
+    cap_basis: fees-lookback
+    renewal_notice_days: 30
+    cap_lookback_months: 6
+    subprocessor_notice_days: 15
+    data_deletion_days: 90
+    cure_period_days: 30
+  dpa_terms:
+    read: '2026-12-20'
+    reader: claude-opus (Agent model "opus")
+    second_reader: claude-sonnet (Agent model "sonnet")
+    document: Klaviyo Data Processing Agreement
+    url: https://www.klaviyo.com/legal/data-processing-agreement
+    source: vendor page as it stood on 2026-12-20 (http, html)
+    sha256: 276ed3e4d8907db6ba3ee48a5901ead4e82075a1f9e9ad5a7e483e0afa975340
+    tranche: '2026-12-20'
+  termination_terms:
+    read: '2026-12-20'
+    reader: claude-opus (Agent model "opus")
+    second_reader: claude-sonnet (Agent model "sonnet")
+    document: Klaviyo Terms of Service
+    url: https://www.klaviyo.com/legal/terms-of-service
+    source: vendor page as it stood on 2026-12-20 (http, html)
+    sha256: 3c507a55d0f72c03a09fffc5a5a3649084ca2c1bce196296f9109d4507b2d31d
+    tranche: '2026-12-20'
+  tranche: '2026-12-20'
+- vendor: Legora
+  document: Legora U.S. General Terms and Conditions
+  url: https://legora.com/legal/us-general-terms-and-conditions
+  source: vendor page as it stood on 2026-12-20 (http, html)
+  harvested: '2026-12-20'
+  first_harvested: '2026-12-20'
+  truncated: false
+  document_date: Last updated May 2026
+  governing_law: New York
+  segment: enterprise
+  ai_product: true
+  segment_reason: The GTCs govern Services bought on a signed Order Form (Effective Date is when the Order Form is signed
+    by both Parties), with licence counts and terms set in the Order Form.
+  v2_assessed: '2026-12-20'
+  v2_basis: the vendor's published documents as fetched on 2026-12-20, read in full by two readers apart
+  supplements:
+  - name: dpa
+    document: Legora U.S. Data Processing Agreement
+    url: https://legora.com/legal/us-data-processing-agreement
+    source: vendor page as it stood on 2026-12-20 (http, html)
+    read: '2026-12-20'
+  notes: 'Borderline: customer_tfc absent (3.1.4 contemplates the Subscriber terminating without cause but grants no right,
+    and requires full payment; 10.10.3 exit is only for adverse amendments). suspension_right present: 2.3.3 needs written
+    notice but no cure period where a breach poses immediate risk or cannot be remedied. output_ownership present via Subscriber
+    Content (defined as Input and Output). output_ip_indemnity absent: the 5.1 indemnity covers use of the Services and does
+    not expressly extend to Output. sla_commitment absent: 6.2.1 only ''endeavor to make the Services available 24/7'', no
+    percentage. audit_reports absent in DPA text (ISO 27001 commitment sits in main 7.3.2, not the DPA); DPA appendices (Specification
+    of data processing, Pre-approved sub-processors, Security measures) are named but not supplied. data_deletion_days omitted:
+    DPA states no number (main 4.3.2 gives 30 days). Order Form and Acceptable Use Policy referenced, not supplied. (Added
+    2026-12-20: first reading, corrected where both adjudicators found for the second; data/vendor-tranche.yaml. Outside the
+    seeded audits.)'
+  fields:
+    liability_cap:
+      status: present
+      quote: A PARTY’S AGGREGATE LIABILITY UNDER THE AGREEMENT SHALL NOT EXCEED THE GREATER OF (I) THE TOTAL FEES PAID OR
+        PAYABLE BY THE SUBSCRIBER IN THE 12 MONTHS PRIOR TO THE EVENT THAT GAVE RISE TO THE CLAIM AND (II) $250,000.
+    auto_renewal:
+      status: present
+      quote: Unless terminated by Legora with at least 90 days’ written notice or by Subscriber with at least 30 days’ written
+        notice before the expiry of the then current service period, the Agreement shall automatically renew
+    customer_tfc:
+      status: absent
+    unilateral_amendment:
+      status: present
+      quote: Legora may amend these GTCs (and the resulting Acceptable Use Policy) by posting updated GTCs on its website.
+    arbitration:
+      status: present
+      quote: shall be determined through confidential binding arbitration in New York, New York before 1 arbitrator and administered
+        by the American Arbitration Association (the “AAA”).
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: Legora will defend Subscriber, against any third-party claim alleging that Subscriber’s use of the Services,
+        in accordance with this Agreement, infringes any Intellectual Property Rights of such third party
+    warranty_disclaimer:
+      status: present
+      quote: THE SERVICES ARE PROVIDED ON AN AS-IS BASIS AND LEGORA DISCLAIMS ALL OTHER WARRANTIES EXPRESS OR IMPLIED (EITHER
+        IN FACT OR BY OPERATION OF LAW) OR STATUTORY
+    dpa_available:
+      status: present
+      quote: Legora will process any personal data contained within the Subscriber Content on behalf of the Subscriber in
+        accordance with the Data Processing Agreement.
+    publicity_rights:
+      status: present
+      quote: The Subscriber grants Legora the right to use the Subscriber’s company logo(s), company name(s), trademark(s),
+        and user quotes as reference material for marketing and public relations material
+    output_ownership:
+      status: present
+      quote: As between the parties, the Subscriber, its Affiliates and/or licensors owns all rights, title and interest in
+        and to the Subscriber Content
+    output_ip_indemnity:
+      status: absent
+    model_deprecation_notice:
+      status: absent
+    liability_supercap:
+      status: present
+      quote: FOR ALL ENHANCED CLAIMS, EACH PARTY’S AGGREGATE LIABILITY UNDER THE AGREEMENT SHALL NOT EXCEED THE GREATER OF
+        (I) 2X THE TOTAL FEES PAID OR PAYABLE BY THE SUBSCRIBER IN THE 12 MONTHS
+    sla_commitment:
+      status: absent
+    sla_credits_sole_remedy:
+      status: not-applicable
+    breach_notification:
+      status: present
+      quote: Legora shall inform the Subscriber without undue delay and at the latest within 36 hours from becoming aware
+        of a Personal Data breach.
+      quote_source: dpa
+    suspension_right:
+      status: present
+      quote: Legora may after providing written notice suspend the Subscriber’s (or the individual administrator’s or end
+        user’s) access to the Services if (i) Legora has reasonable grounds to believe that such breach poses an immediate
+        risk of damage to Legora
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: present
+      quote: Beta Features are provided on an as-is and as-available basis with respect to availability and functionality.
+    subprocessor_notice:
+      status: present
+      quote: Legora may not engage a new sub-processor before the 30-day period has ended.
+      quote_source: dpa
+    subprocessor_objection:
+      status: present
+      quote: Legora shall inform the Subscriber of any new sub-processors by updating the subprocessor list and give the Subscriber
+        the opportunity to object to such changes.
+      quote_source: dpa
+    data_deletion_at_exit:
+      status: present
+      quote: Before the expiration of this DPA, Legora shall, at the choice and instruction of the Subscriber, securely delete
+        or return all Personal Data to the Subscriber,
+      quote_source: dpa
+    customer_audit_right:
+      status: present
+      quote: Subscriber shall have the right to perform audits of Legora’s processing of Subscriber’s personal data to verify
+        Legora’s compliance with this DPA and Applicable Data Protection Laws.
+      quote_source: dpa
+    audit_reports:
+      status: absent
+    customer_termination_for_cause:
+      status: present
+      quote: a Party may terminate the Agreement for cause (i) upon 30 days’ written notice to the other Party of a material
+        breach, if the breach remains uncured at the expiration of the notice period
+      quote_source: main
+    cure_period:
+      status: present
+      quote: a Party may terminate the Agreement for cause (i) upon 30 days’ written notice to the other Party of a material
+        breach, if the breach remains uncured at the expiration of the notice period
+      quote_source: main
+    refund_on_termination_for_cause:
+      status: present
+      quote: Where the Subscriber terminates the Agreement for cause due to a material breach by Legora, the Subscriber shall
+        be entitled to a refund of any fees paid in advance
+      quote_source: main
+    vendor_termination_for_convenience:
+      status: absent
+    customer_data_training:
+      value: no-training
+      quote: Legora will not use Subscriber’s Confidential Information to train or fine-tune AI models, nor will it allow
+        its subcontractors to do so.
+    cap_basis: greater-of
+    renewal_notice_days: 30
+    cap_lookback_months: 12
+    breach_notification_hours: 36
+    subprocessor_notice_days: 30
+    cure_period_days: 30
+  dpa_terms:
+    read: '2026-12-20'
+    reader: claude-opus (Agent model "opus")
+    second_reader: claude-sonnet (Agent model "sonnet")
+    document: Legora U.S. Data Processing Agreement
+    url: https://legora.com/legal/us-data-processing-agreement
+    source: vendor page as it stood on 2026-12-20 (http, html)
+    sha256: 70c675d05f47ff0cfe05061494c3997e052df5aafb889d7b53820e7a19acc87f
+    tranche: '2026-12-20'
+  termination_terms:
+    read: '2026-12-20'
+    reader: claude-opus (Agent model "opus")
+    second_reader: claude-sonnet (Agent model "sonnet")
+    document: Legora U.S. General Terms and Conditions
+    url: https://legora.com/legal/us-general-terms-and-conditions
+    source: vendor page as it stood on 2026-12-20 (http, html)
+    sha256: 259c9be978f3c54a3e51bc3f6bb50c2f3de815d020d14d223435626f1b2bb38d
+    tranche: '2026-12-20'
+  tranche: '2026-12-20'
+- vendor: LexisNexis
+  document: LexisNexis General Terms and Conditions (US)
+  url: https://www.lexisnexis.com/en-us/terms/general/default.page
+  source: vendor page as it stood on 2026-12-20 (rendered in a browser)
+  harvested: '2026-12-20'
+  first_harvested: '2026-12-20'
+  truncated: false
+  document_date: 'Effective Date: October 19, 2026 (correction posted November 24, 2026)'
+  governing_law: New York
+  segment: enterprise
+  ai_product: false
+  segment_reason: The GTC are incorporated by reference into a subscription agreement the customer (a legal entity or government
+    agency) has with LN for specific Online Services, and declare the Agreement a commercial, not consumer, transaction.
+  v2_assessed: '2026-12-20'
+  v2_basis: the vendor's published documents as fetched on 2026-12-20, read in full by two readers apart
+  supplements:
+  - name: dpa
+    document: LexisNexis Data Processing Addendum
+    url: https://www.lexisnexis.com/global/privacy/en/processor-terms.page
+    source: vendor page as it stood on 2026-12-20 (http, html)
+    read: '2026-12-20'
+  notes: 'Only the US GTC were supplied; the subscription Agreement (term, renewal, pricing, general termination), Supplemental
+    Terms, Sanctions Clause and the linked DPA were not, so renewal, TfC, price cap, breach notification, the five DPA fields
+    and customer for-cause termination/cure are unclear. Section 9 gives the customer only a change-triggered exit (with a
+    30-day LN cure), not a for-breach right. ai_product false: the GTC govern LexisNexis online research services generally,
+    with AI Services as one feature set; borderline given substantial AI terms (no-training warranty, Output clause). Cap
+    is the lesser of direct damages or 12 months'' fees, scored fees-lookback. Section 4.1 bars remedies for removal of trial/preview
+    ''Alternate Features'' but does not exclude them from warranty, SLA, support or indemnity, so beta_carveout absent. Section
+    4.8 efforts on service levels states no number: sla absent. Section 12.5 bars name use without consent: publicity absent.
+    Jury waiver only; no arbitration. (Added 2026-12-20: first reading, corrected where both adjudicators found for the second;
+    data/vendor-tranche.yaml. Outside the seeded audits.) DPA fetched and read by two readers on 2026-12-20 (batch 3): only
+    the DPA terms and an unclear breach notification were open to change.'
+  fields:
+    liability_cap:
+      status: present
+      quote: EXCEED THE LESSER OF YOUR ACTUAL DIRECT DAMAGES OR THE AMOUNT YOU PAID FOR THE ONLINE SERVICES IN THE 12 MONTH
+        PERIOD IMMEDIATELY PRECEDING THE DATE THE CLAIM AROSE.
+    auto_renewal:
+      status: unclear
+    customer_tfc:
+      status: unclear
+    unilateral_amendment:
+      status: present
+      quote: These GTC, including the Supplemental Terms, the Online Services, and the Materials may be changed by LN without
+        notice to you upon posting on this site,
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: description based on a third party's claim of patent, trademark, service mark, copyright or trade secret infringement
+        related to use of the Online Services or
+    warranty_disclaimer:
+      status: present
+      quote: THE ONLINE SERVICES AND MATERIALS ARE PROVIDED ON AN “AS IS”, “AS AVAILABLE” BASIS AND LN AND EACH THIRD-PARTY
+    dpa_available:
+      status: present
+      quote: To the extent that you or your Authorized Users provide personal data to us for account registration or otherwise,
+        the parties acknowledge and agree that we will process such information in accordance with
+    publicity_rights:
+      status: absent
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: absent
+    sla_credits_sole_remedy:
+      status: not-applicable
+    breach_notification:
+      status: present
+      quote: we will notify you without undue delay after becoming aware of a personal data breach and will reasonably respond
+        to your requests for further information
+      quote_source: dpa
+    suspension_right:
+      status: present
+      quote: If you breach these GTC, LN may, without notice, temporarily suspend or discontinue providing access to the Online
+        Services, as reasonably necessary to
+    renewal_price_increase_cap:
+      status: unclear
+    beta_carveout:
+      status: absent
+    customer_termination_for_cause:
+      status: unclear
+    cure_period:
+      status: unclear
+    refund_on_termination_for_cause:
+      status: not-applicable
+    vendor_termination_for_convenience:
+      status: present
+      quote: LN may terminate your Agreement for convenience with no less than 10 days written notice.
+      quote_source: main
+    customer_data_training:
+      value: no-training
+      quote: LN represents and warrants that Subscriber inputs, including Prompts and Subscriber Files submitted by Subscriber
+        into the AI Services, (i) will not be used by LN to train any large language model(s)
+    cap_basis: fees-lookback
+    cap_lookback_months: 12
+    subprocessor_notice:
+      status: present
+      quote: We will inform you of any changes by updating the list on our website at least 14 days in advance.
+      quote_source: dpa
+    subprocessor_objection:
+      status: present
+      quote: You may object to such changes by notifying us within 14 days after the list is updated and describing your reasons
+        to object.
+      quote_source: dpa
+    data_deletion_at_exit:
+      status: present
+      quote: at your choice, delete or return to you all the personal data after the end of the provision of services relating
+        to processing and delete existing copies unless applicable law requires storage of the personal data;
+      quote_source: dpa
+    customer_audit_right:
+      status: present
+      quote: allow for and contribute to audits, including inspections, conducted by you or another auditor you mandate;
+      quote_source: dpa
+    audit_reports:
+      status: absent
+    subprocessor_notice_days: 14
+  dpa_terms:
+    read: '2026-12-20'
+    reader: claude-opus (Agent model "opus")
+    second_reader: claude-sonnet (Agent model "sonnet")
+    document: LexisNexis Data Processing Addendum
+    url: https://www.lexisnexis.com/global/privacy/en/processor-terms.page
+    source: vendor page as it stood on 2026-12-20 (http, html)
+    sha256: 03c774c54bc27170673df43a8fb382c8e51b2c775791ec5c2e98082370d7eaf0
+    tranche: '2026-12-20'
+  termination_terms:
+    read: '2026-12-20'
+    reader: claude-opus (Agent model "opus")
+    second_reader: claude-sonnet (Agent model "sonnet")
+    document: LexisNexis General Terms and Conditions (US)
+    url: https://www.lexisnexis.com/en-us/terms/general/default.page
+    source: vendor page as it stood on 2026-12-20 (rendered in a browser)
+    sha256: 2034854a8d4030b450e610f6b32e800333b32bd67d15d7a92d5cbaf60f370da7
+    tranche: '2026-12-20'
+  refreshed:
+  - field: audit_reports
+    was: unclear
+    now: absent
+    'on': '2026-12-20'
+    batch: 3
+    basis: the DPA fetched after the vendor was added (scripts/vendor_tranche.py, data/vendor-tranche.yaml)
+  - field: breach_notification
+    was: unclear
+    now: present
+    'on': '2026-12-20'
+    batch: 3
+    basis: the DPA fetched after the vendor was added (scripts/vendor_tranche.py, data/vendor-tranche.yaml)
+  - field: customer_audit_right
+    was: unclear
+    now: present
+    'on': '2026-12-20'
+    batch: 3
+    basis: the DPA fetched after the vendor was added (scripts/vendor_tranche.py, data/vendor-tranche.yaml)
+  - field: data_deletion_at_exit
+    was: unclear
+    now: present
+    'on': '2026-12-20'
+    batch: 3
+    basis: the DPA fetched after the vendor was added (scripts/vendor_tranche.py, data/vendor-tranche.yaml)
+  - field: subprocessor_notice
+    was: unclear
+    now: present
+    'on': '2026-12-20'
+    batch: 3
+    basis: the DPA fetched after the vendor was added (scripts/vendor_tranche.py, data/vendor-tranche.yaml)
+  - field: subprocessor_notice_days
+    was: null
+    now: 14
+    'on': '2026-12-20'
+    batch: 3
+    basis: the DPA fetched after the vendor was added (scripts/vendor_tranche.py, data/vendor-tranche.yaml)
+  - field: subprocessor_objection
+    was: unclear
+    now: present
+    'on': '2026-12-20'
+    batch: 3
+    basis: the DPA fetched after the vendor was added (scripts/vendor_tranche.py, data/vendor-tranche.yaml)
+  tranche: '2026-12-20'
+- vendor: RingCentral
+  document: RingCentral Online Terms of Service (United States)
+  url: https://assets.ringcentral.com/legal/online-terms-of-service/nam/online-tos-us-english.pdf
+  source: vendor page as it stood on 2026-12-20 (http, pdf)
+  harvested: '2026-12-20'
+  first_harvested: '2026-12-20'
+  truncated: false
+  document_date: 'Last updated: August 4, 2025'
+  governing_law: California
+  segment: self-serve
+  ai_product: false
+  segment_reason: 'Online Terms of Service accepted by electronic signature, with Orders submitted on the vendor''s website
+    or Administrative Portal and paid by card at purchase: click-through terms for a business product bought online.'
+  v2_assessed: '2026-12-20'
+  v2_basis: the vendor's published documents as fetched on 2026-12-20, read in full by two readers apart
+  supplements:
+  - name: dpa
+    document: RingCentral Data Processing Addendum (global customer DPA)
+    url: https://assets.ringcentral.com/legal/rc-global-customer-dpa.pdf
+    source: vendor page as it stood on 2026-12-20 (http, pdf)
+    read: '2026-12-20'
+  - name: other1
+    document: RingEX Service Attachment (United States)
+    url: https://assets.ringcentral.com/legal/customer-services-agreements/service-attachment/mvp-office/rc/nam/sa-ringex-rc-us-english.pdf
+    source: vendor page as it stood on 2026-12-20 (http, pdf)
+    read: '2026-12-20'
+  notes: 'Segment borderline: the terms speak of Orders/Order Forms but they are executed online and paid by card; scored
+    self-serve. Publicity scored present: RingCentral may identify Customer as a user, though s.7C bars use of marks/logos
+    without consent and press releases need approval. No vendor IP indemnity (only Customer indemnifies). No SLA in main or
+    the RingEX Service Attachment and none referenced; sla_commitment absent. Price notice 30 days before renewal with no
+    cap. s.14N lets Customer terminate affected services after a materially detrimental update; not counted as TfC. Subprocessor
+    notice: ''reasonable notice'', 30 days is the objection window, so no days recorded. Audit right is conditional on gaps
+    in reports. Referenced but not supplied: Security Addendum, Use Policies, other Service Attachments, AI Assistant Add-On
+    terms, Order Form. DPA says Services may involve AI analytics and ''improving'' via AI (US Annex) but nothing on training.
+    (Added 2026-12-20: first reading, corrected where both adjudicators found for the second; data/vendor-tranche.yaml. Outside
+    the seeded audits.)'
+  fields:
+    liability_cap:
+      status: present
+      quote: THE TOTAL CUMULATIVE LIABILITY OF THE PARTIES UNDER THIS AGREEMENT WILL NOT EXCEED THE AMOUNTS PAID OR PAYABLE
+        UNDER THIS AGREEMENT DURING THE PREVIOUS SIX (6) MONTHS.
+    auto_renewal:
+      status: present
+      quote: recurring Services will automatically renew for successive periods of the same length as the Initial Term (each
+        a “Renewal Term”) unless either Party gives notice of non-renewal at least thirty (30) days before the expiration
+    customer_tfc:
+      status: absent
+    unilateral_amendment:
+      status: present
+      quote: RingCentral may update this Agreement or any of its Equipment, Use Policies and Data Privacy Policies from time
+        to time and will provide notice to Customer at the email address on file with the Account.
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: present
+      quote: the Parties expressly waive any right to bring any action, lawsuit or proceeding as a class or collective action,
+        private attorney general action
+    vendor_ip_indemnity:
+      status: absent
+    warranty_disclaimer:
+      status: present
+      quote: THE SERVICES ARE PROVIDED “AS IS” AND “AS AVAILABLE,” AND RINGCENTRAL MAKES NO OTHER WARRANTIES, EXPRESS OR IMPLIED,
+        INCLUDING BUT NOT LIMITED TO THE IMPLIED WARRANTIES OF MERCHANTABILITY
+    dpa_available:
+      status: present
+      quote: the RingCentral Data Processing Addendum available at https://assets.ringcentral.com/legal/rc- global-customer-dpa.pdf
+        which is hereby incorporated by reference.
+    publicity_rights:
+      status: present
+      quote: Customer may promote their use of RingCentral services and agrees that RingCentral may identify customer as a
+        user of the services.
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: absent
+    sla_credits_sole_remedy:
+      status: not-applicable
+    breach_notification:
+      status: present
+      quote: Upon becoming aware of a Security Incident, RingCentral shall notify Customer without undue delay at the contact
+        information that Customer has provided in the Administrative Portal
+      quote_source: dpa
+    suspension_right:
+      status: present
+      quote: RingCentral may act immediately and without notice to suspend or limit the Services if RingCentral reasonably
+        suspects fraudulent or illegal activity in the Customer’s Account
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: absent
+    subprocessor_notice:
+      status: present
+      quote: RingCentral may, by giving reasonable notice to the Customer, add or replace the Subprocessors.
+      quote_source: dpa
+    subprocessor_objection:
+      status: present
+      quote: If the Customer objects to the appointment of an additional Subprocessor within thirty (30) calendar days of
+        such notice on reasonable grounds relating to the protection of the Customer Personal Data
+      quote_source: dpa
+    data_deletion_at_exit:
+      status: present
+      quote: Upon termination or expiry of the Agreement, RingCentral shall delete Customer Personal Data (including copies)
+        in RingCentral's possession
+      quote_source: dpa
+    customer_audit_right:
+      status: present
+      quote: The audit may be performed by Customer or a third-party auditor (any such third party under strict confidentiality
+        obligations
+      quote_source: dpa
+    audit_reports:
+      status: present
+      quote: Upon Customer request and under Non-Disclosure Agreement, RingCentral will provide a copy of the most recent
+        audit reports (or similar security attestation)
+      quote_source: dpa
+    customer_termination_for_cause:
+      status: present
+      quote: 'Either Party may terminate this Agreement and any Services purchased hereunder in whole or part by giving written
+        notice to the other Party if the other Party: i) breaches any material term'
+      quote_source: main
+    cure_period:
+      status: present
+      quote: breaches any material term of this Agreement and fails to cure such breach within thirty (30) days after receipt
+        of such notice
+      quote_source: main
+    refund_on_termination_for_cause:
+      status: present
+      quote: RingCentral will provide Customer a pro-rata refund of all any prepaid and unused fees or charges paid by Customer
+        for terminated Services.
+      quote_source: main
+    vendor_termination_for_convenience:
+      status: absent
+    customer_data_training:
+      value: not-addressed
+    cap_basis: fees-lookback
+    renewal_notice_days: 30
+    cap_lookback_months: 6
+    cure_period_days: 30
+  dpa_terms:
+    read: '2026-12-20'
+    reader: claude-opus (Agent model "opus")
+    second_reader: claude-sonnet (Agent model "sonnet")
+    document: RingCentral Data Processing Addendum (global customer DPA)
+    url: https://assets.ringcentral.com/legal/rc-global-customer-dpa.pdf
+    source: vendor page as it stood on 2026-12-20 (http, pdf)
+    sha256: 653e79a98d1dce2110d2849ef90e6f9f0d228264d317ce1fd77b4bb696f60bcc
+    tranche: '2026-12-20'
+  termination_terms:
+    read: '2026-12-20'
+    reader: claude-opus (Agent model "opus")
+    second_reader: claude-sonnet (Agent model "sonnet")
+    document: RingCentral Online Terms of Service (United States)
+    url: https://assets.ringcentral.com/legal/online-terms-of-service/nam/online-tos-us-english.pdf
+    source: vendor page as it stood on 2026-12-20 (http, pdf)
+    sha256: 17670d9e1f18c48d4506bb1bfcca50ac19e9744f1211e609930c8347f5e7a1c6
+    tranche: '2026-12-20'
+  tranche: '2026-12-20'
+- vendor: Thomson Reuters (CoCounsel)
+  document: Thomson Reuters General Terms and Conditions (US, Version 6.0)
+  url: https://www.thomsonreuters.com/content/dam/ewp-m/documents/thomsonreuters/en/pdf/other/tr-general-terms-and-conditions-2026-v6-us.pdf
+  source: vendor page as it stood on 2026-12-20 (http, pdf)
+  harvested: '2026-12-20'
+  first_harvested: '2026-12-20'
+  truncated: false
+  document_date: 'Last modified: September 1, 2026'
+  governing_law: New York
+  segment: enterprise
+  ai_product: true
+  segment_reason: The General Terms govern Services bought on an Ordering Document (order form or statement of work) by a
+    company or legal entity named as Customer.
+  v2_assessed: '2026-12-20'
+  v2_basis: the vendor's published documents as fetched on 2026-12-20, read in full by two readers apart
+  supplements:
+  - name: other1
+    document: CoCounsel Core & CoCounsel Drafting Product Specific Terms
+    url: https://www.thomsonreuters.com/content/dam/ewp-m/documents/thomsonreuters/en/pdf/other/cocounselcore-and-drafting-product-specific-terms.pdf
+    source: vendor page as it stood on 2026-12-20 (http, pdf)
+    read: '2026-12-20'
+  - name: dpa
+    document: Thomson Reuters Customer Data Processing Addendum (October 23, 2026) with the Thomson Reuters Data Security
+      Addendum (Version 3.0) it incorporates
+    url: https://www.thomsonreuters.com/content/dam/ewp-m/documents/thomsonreuters/en/pdf/gdpr/thomson-reuters-customer-data-processing-addendum-oct-23-2026.pdf
+    source: vendor page as it stood on 2026-12-20 (http, pdf); followed by the Data Security Addendum, https://www.thomsonreuters.com/content/dam/ewp-m/documents/thomsonreuters/en/pdf/information-security/tr-data-security-addendum-v3.pdf,
+      as it stood on 2026-12-20 (http, pdf)
+    read: '2026-12-20'
+  notes: 'ai_product true because the supplied product terms are for CoCounsel (AI-native legal assistant) and the General
+    Terms carry AI-specific clauses; the General Terms themselves cover all TR Services (borderline). DPA (tr.com/data-processing-addendum)
+    and Data Security Addendum are incorporated but not supplied: breach_notification and the five DPA fields unclear. SLA
+    is an efforts-framed 99.5% target in the General Terms with no credits or termination right. model_deprecation_notice
+    and vendor_termination_for_convenience both rest on s.17.2 (discontinue Services or material components on six months''
+    notice with pro-rated refund): borderline. output_ip_indemnity absent: s.15.1 covers use of Services, not Output. Publicity:
+    use permitted until customer''s written request. GenAI Terms and Third-Party Provider Terms referred to but not supplied.
+    (Added 2026-12-20: first reading, corrected where both adjudicators found for the second; data/vendor-tranche.yaml. Outside
+    the seeded audits.) DPA fetched and read by two readers on 2026-12-20 (batch 2): only the DPA terms and an unclear breach
+    notification were open to change. A document the DPA incorporates was fetched and read with it by two readers on 2026-12-20
+    (batch 4): only the DPA terms and the breach notification were open to change.'
+  fields:
+    liability_cap:
+      status: present
+      quote: EACH PARTY’S TOTAL LIABILITY TO THE OTHER UNDER OR IN CONNECTION WITH THE AGREEMENT WILL NOT EXCEED THE TOTAL
+        AMOUNT PAYABLE BY CUSTOMER FOR THE SERVICES GIVING RISE TO THE LIABILITY IN THE TWELVE (12) MONTHS
+    auto_renewal:
+      status: present
+      quote: the Agreement automatically renews for successive one-year terms unless either party provides the other with
+        at least thirty (30) days’ prior written notice of non-renewal
+    customer_tfc:
+      status: absent
+    unilateral_amendment:
+      status: present
+      quote: Thomson Reuters may, at any time by providing Customer with thirty (30) days’ notice, update these General Terms,
+        any applicable Product Specific Terms, or any additional terms
+    arbitration:
+      status: present
+      quote: either party may submit it to final and binding arbitration administered by the AAA under its Commercial Arbitration
+        Rules
+    class_action_waiver:
+      status: present
+      quote: Neither party shall pursue any dispute as a class action, collective action, mass action or other representative
+        proceeding, whether in arbitration or in court.
+    vendor_ip_indemnity:
+      status: present
+      quote: any third-party claim alleging that Customer’s use of the Services in accordance with the Agreement infringes
+        that third party’s intellectual property rights
+    warranty_disclaimer:
+      status: present
+      quote: NEITHER PARTY MAKES ANY OTHER WARRANTY, EXPRESS, IMPLIED, STATUTORY, OR OTHERWISE, INCLUDING WARRANTIES OF MERCHANTABILITY,
+        FITNESS FOR A PARTICULAR PURPOSE
+    dpa_available:
+      status: present
+      quote: such processing Customer Data shall be governed by the Data Processing Addendum available at https://tr.com/data-
+        processing-addendum (“DPA”)
+    publicity_rights:
+      status: present
+      quote: license during the Term to use Customer’s name, logo, and other brand features solely to (i) identify Customer
+        as a customer of Thomson Reuters on its websites and in marketing or promotional materials
+    output_ownership:
+      status: present
+      quote: As between the parties, Customer owns the Output generated through its use of the AI Functionality
+    output_ip_indemnity:
+      status: absent
+    model_deprecation_notice:
+      status: present
+      quote: Thomson Reuters may discontinue Services in its entirety or material components thereof with at least six (6)
+        months’ prior notice
+    liability_supercap:
+      status: present
+      quote: FOR A PARTY’S BREACH OF ITS CONFIDENTIALITY, DATA PROTECTION, OR INFORMATION SECURITY OBLIGATIONS UNDER THE AGREEMENT
+        (INCLUDING THE DPA OR DSA), THAT PARTY’S TOTAL AGGREGATE LIABILITY IN ANY CALENDAR YEAR WILL NOT EXCEED TWO (2) TIMES
+        THE CAP
+    sla_commitment:
+      status: present
+      quote: Thomson Reuters will use commercially reasonable efforts to ensure a target uptime for the Services of 99.5%,
+        as measured over each calendar month
+    sla_credits_sole_remedy:
+      status: absent
+    breach_notification:
+      status: present
+      quote: Thomson Reuters will, without undue delay but in any event within seventy - two (72) hours, notify Customer of
+        a Security Breach.
+      quote_source: dpa
+    suspension_right:
+      status: present
+      quote: Thomson Reuters may, without prior notice, suspend or limit Customer’s use of the Services due to Customer’s
+        violation of Section 4 (Use of Services)
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: present
+      quote: FREE TRIALS AND PILOT FEATURES ARE PROVIDED ON AN “AS-IS” AND “AS- AVAILABLE” BASIS.
+    sla_termination_right:
+      status: absent
+    customer_termination_for_cause:
+      status: present
+      quote: Either party may terminate the Agreement for cause (i) upon written notice to the other party if such other party
+        materially breaches the Agreement
+      quote_source: main
+    cure_period:
+      status: present
+      quote: if such other party materially breaches the Agreement and such breach remains uncured for thirty (30) days after
+        written notice thereof
+      quote_source: main
+    refund_on_termination_for_cause:
+      status: present
+      quote: If either party is permitted to terminate and validly terminates the Agreement, Customer shall be entitled to
+        a pro-rata refund for any recurring charges paid in advance for Services not yet rendered
+      quote_source: main
+    vendor_termination_for_convenience:
+      status: present
+      quote: Thomson Reuters may discontinue Services in its entirety or material components thereof with at least six (6)
+        months’ prior notice
+      quote_source: main
+    customer_data_training:
+      value: no-training
+      quote: Thomson Reuters will not, and will not permit its third-party providers to, develop, train, or fine-tune any
+        generative artificial intelligence models or large language models using Customer Data or Output
+    cap_basis: fees-lookback
+    sla_plan_scope: all-paid
+    renewal_notice_days: 30
+    cap_lookback_months: 12
+    sla_uptime_pct: 99.5
+    cure_period_days: 30
+    sla_obligation: efforts
+    sla_remedy: none
+    subprocessor_notice:
+      status: absent
+    subprocessor_objection:
+      status: present
+      quote: Thomson Reuters will provide Customer the opportunity to reasonably object to the appointment or replacement
+        of a Subprocessor.
+      quote_source: dpa
+    data_deletion_at_exit:
+      status: present
+      quote: upon conclusion or termination of the Services at the written request of the Customer, Thomson Reuters will securely
+        destroy and, upon request, confirm the destruction of all copies of Customer Data
+      quote_source: dpa
+    customer_audit_right:
+      status: present
+      quote: It will allow for and contribute to audits conducted by Customer or an external auditor selected by Customer
+        in accordance with Section 3 of the Data Security Addendum.
+      quote_source: dpa
+    audit_reports:
+      status: present
+      quote: To the extent Thomson Reuters performs and makes available to customers an independent third - party assessment
+        or certification with respect to that service (e.g., ISO 27001, SOC 2), upon Customer’s request, Customer may review
+        an available executive summary
+      quote_source: dpa
+    breach_notification_hours: 72
+  sla_document: Thomson Reuters General Terms and Conditions, Section 11.1 (Service Level Commitment); no separate SLA supplied
+  dpa_terms:
+    read: '2026-12-20'
+    reader: claude-opus (Agent model "opus")
+    second_reader: claude-sonnet (Agent model "sonnet")
+    document: Thomson Reuters Customer Data Processing Addendum (October 23, 2026) with the Thomson Reuters Data Security
+      Addendum (Version 3.0) it incorporates
+    url: https://www.thomsonreuters.com/content/dam/ewp-m/documents/thomsonreuters/en/pdf/gdpr/thomson-reuters-customer-data-processing-addendum-oct-23-2026.pdf
+    source: vendor page as it stood on 2026-12-20 (http, pdf); followed by the Data Security Addendum, https://www.thomsonreuters.com/content/dam/ewp-m/documents/thomsonreuters/en/pdf/information-security/tr-data-security-addendum-v3.pdf,
+      as it stood on 2026-12-20 (http, pdf)
+    sha256: cd7a66761b5ebe5895499a0ddfc348369678a335a4e82343d4760c2257e8169d
+    tranche: '2026-12-20'
+  termination_terms:
+    read: '2026-12-20'
+    reader: claude-opus (Agent model "opus")
+    second_reader: claude-sonnet (Agent model "sonnet")
+    document: Thomson Reuters General Terms and Conditions (US, Version 6.0)
+    url: https://www.thomsonreuters.com/content/dam/ewp-m/documents/thomsonreuters/en/pdf/other/tr-general-terms-and-conditions-2026-v6-us.pdf
+    source: vendor page as it stood on 2026-12-20 (http, pdf)
+    sha256: ebab837cd926cd42de518f15814f616f25ef41aaa3c59fea3ce5869a373b22b6
+    tranche: '2026-12-20'
+  refreshed:
+  - field: breach_notification
+    was: unclear
+    now: present
+    'on': '2026-12-20'
+    batch: 2
+    basis: the DPA fetched after the vendor was added (scripts/vendor_tranche.py, data/vendor-tranche.yaml)
+  - field: subprocessor_notice
+    was: unclear
+    now: absent
+    'on': '2026-12-20'
+    batch: 2
+    basis: the DPA fetched after the vendor was added (scripts/vendor_tranche.py, data/vendor-tranche.yaml)
+  - field: subprocessor_objection
+    was: unclear
+    now: present
+    'on': '2026-12-20'
+    batch: 2
+    basis: the DPA fetched after the vendor was added (scripts/vendor_tranche.py, data/vendor-tranche.yaml)
+  - field: data_deletion_at_exit
+    was: unclear
+    now: absent
+    'on': '2026-12-20'
+    batch: 2
+    basis: the DPA fetched after the vendor was added (scripts/vendor_tranche.py, data/vendor-tranche.yaml)
+  - field: customer_audit_right
+    was: unclear
+    now: present
+    'on': '2026-12-20'
+    batch: 2
+    basis: the DPA fetched after the vendor was added (scripts/vendor_tranche.py, data/vendor-tranche.yaml)
+  - field: audit_reports
+    was: unclear
+    now: present
+    'on': '2026-12-20'
+    batch: 4
+    basis: the document the DPA incorporates fetched after the vendor was added (scripts/vendor_tranche.py, data/vendor-tranche.yaml)
+  - field: breach_notification_hours
+    was: null
+    now: 72
+    'on': '2026-12-20'
+    batch: 4
+    basis: the document the DPA incorporates fetched after the vendor was added (scripts/vendor_tranche.py, data/vendor-tranche.yaml)
+  - field: data_deletion_at_exit
+    was: absent
+    now: present
+    'on': '2026-12-20'
+    batch: 4
+    basis: the document the DPA incorporates fetched after the vendor was added (scripts/vendor_tranche.py, data/vendor-tranche.yaml)
+  tranche: '2026-12-20'
+- vendor: Qualtrics
+  document: General Terms and Conditions for Qualtrics Services (GTC)
+  url: https://success.qualtrics.com/rs/542-FMF-412/images/Qualtrics%20Online%20GTC%20DPA%20Template%20230816.pdf
+  source: vendor page as it stood on 2026-12-20 (http, pdf; lines 1-382 of the page as extracted)
+  harvested: '2026-12-20'
+  first_harvested: '2026-12-20'
+  truncated: false
+  document_date: April 2024
+  governing_law: Delaware
+  segment: enterprise
+  ai_product: false
+  segment_reason: The GTC governs Cloud Services bought under an Order Form between Qualtrics and a business Customer, with
+    Order Form-defined terms, fees and usage metrics.
+  v2_assessed: '2026-12-20'
+  v2_basis: the vendor's published documents as fetched on 2026-12-20, read in full by two readers apart
+  supplements:
+  - name: dpa
+    document: Qualtrics Data Processing Agreement (Exhibit A to the GTC)
+    url: https://success.qualtrics.com/rs/542-FMF-412/images/Qualtrics%20Online%20GTC%20DPA%20Template%20230816.pdf
+    source: vendor page as it stood on 2026-12-20 (http, pdf; lines 383-941 of the page as extracted)
+    read: '2026-12-20'
+  - name: sla
+    document: Qualtrics Service Level Agreement
+    url: https://www.qualtrics.com/legal/customers/service-level-agreement/
+    source: vendor page as it stood on 2026-12-20 (http, html; lines 2-9 of the page as extracted)
+    read: '2026-12-20'
+  notes: 'Training: GTC 3.5 lets Qualtrics build anonymized, aggregated Analyses from Customer Data and use them for ''training
+    and developing machine learning algorithms''; scored permitted (not mere usage statistics), borderline. Cap: annual fees
+    paid for the applicable service for each 12-month period (anniversary-based), scored fees-lookback 12. Auto-renewal unclear:
+    Subscription Term, ''including all renewals'', is set in the Order Form (not supplied). Sole remedy for SLA breach is
+    credit plus a termination/refund right (GTC 7.3(b)). SLA: one 99.93% level, max credit 10% of monthly fees; free services
+    excluded (7.4(c)). Suspension under 2.5 with prompt notice afterwards, so may be without prior notice. DPA deletion ''not
+    to exceed six months'' = 180 days. Subprocessor notice has no stated advance period (30 days is the objection/termination
+    window). Product Terms and Order Form referenced but not supplied. (Added 2026-12-20: first reading, corrected where both
+    adjudicators found for the second; data/vendor-tranche.yaml. Outside the seeded audits.)'
+  fields:
+    liability_cap:
+      status: present
+      quote: Subject to Section 9.1, the maximum aggregate liability of either party (or its respective
+    auto_renewal:
+      status: unclear
+    customer_tfc:
+      status: absent
+    unilateral_amendment:
+      status: absent
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: Qualtrics will defend and indemnify (as set forth in the next sentence) Customer against claims
+    warranty_disclaimer:
+      status: present
+      quote: Except as expressly provided in the Agreement, Qualtrics makes no representations or
+    dpa_available:
+      status: present
+      quote: Agreement attached hereto as Exhibit A (“DPA”).
+    publicity_rights:
+      status: absent
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: present
+      quote: Qualtrics will ensure that the Cloud Service has an availability level of 99.93%
+      quote_source: sla
+    sla_credits_sole_remedy:
+      status: present
+      quote: Customer’s sole and exclusive remedies for Qualtrics’ breach of the SLA are (1) the issuance of a
+    breach_notification:
+      status: present
+      quote: Qualtrics will notify Customer without undue delay after becoming
+      quote_source: dpa
+    suspension_right:
+      status: present
+      quote: Qualtrics may suspend or limit use of the Cloud Service if continued use
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: absent
+    sla_termination_right:
+      status: present
+      quote: Customer may, by notifying Qualtrics in writing within 30 days after the failure,
+    subprocessor_notice:
+      status: present
+      quote: Qualtrics will inform Customer in advance (by email, the support portal, Documentation, or the
+      quote_source: dpa
+    subprocessor_objection:
+      status: present
+      quote: If Customer objects to the new Subprocessor’s processing of Personal Data based on reasonable
+      quote_source: dpa
+    data_deletion_at_exit:
+      status: present
+      quote: Data remaining on servers hosting the Cloud Service within a reasonable time in line with Data
+      quote_source: dpa
+    customer_audit_right:
+      status: present
+      quote: Customer or its independent third-party auditor reasonably acceptable to Qualtrics
+      quote_source: dpa
+    audit_reports:
+      status: present
+      quote: Qualtrics will provide such documents as are generally available for the Cloud
+      quote_source: dpa
+    customer_termination_for_cause:
+      status: present
+      quote: upon 30 days’ prior written notice if the other party materially breaches the Agreement unless
+      quote_source: main
+    cure_period:
+      status: present
+      quote: upon 30 days’ prior written notice if the other party materially breaches the Agreement unless
+      quote_source: main
+    refund_on_termination_for_cause:
+      status: present
+      quote: a pro-rata refund in the amount of the unused portion of prepaid fees for the terminated
+      quote_source: main
+    vendor_termination_for_convenience:
+      status: absent
+    customer_data_training:
+      value: permitted
+      quote: (4) training and developing machine learning algorithms,
+    cap_basis: fees-lookback
+    sla_plan_scope: all-paid
+    cap_lookback_months: 12
+    sla_uptime_pct: 99.93
+    sla_max_credit_pct: 10
+    data_deletion_days: 180
+    cure_period_days: 30
+    sla_obligation: firm
+    sla_remedy: credit-and-termination
+  sla_document: Qualtrics Service Level Agreement (single SLA for the Cloud Service)
+  dpa_terms:
+    read: '2026-12-20'
+    reader: claude-opus (Agent model "opus")
+    second_reader: claude-sonnet (Agent model "sonnet")
+    document: Qualtrics Data Processing Agreement (Exhibit A to the GTC)
+    url: https://success.qualtrics.com/rs/542-FMF-412/images/Qualtrics%20Online%20GTC%20DPA%20Template%20230816.pdf
+    source: vendor page as it stood on 2026-12-20 (http, pdf; lines 383-941 of the page as extracted)
+    sha256: a88540b62eb5395bf813a728b9d3ce1f3c69cb56d02f6b28b5b0c14729e04f02
+    tranche: '2026-12-20'
+  termination_terms:
+    read: '2026-12-20'
+    reader: claude-opus (Agent model "opus")
+    second_reader: claude-sonnet (Agent model "sonnet")
+    document: General Terms and Conditions for Qualtrics Services (GTC)
+    url: https://success.qualtrics.com/rs/542-FMF-412/images/Qualtrics%20Online%20GTC%20DPA%20Template%20230816.pdf
+    source: vendor page as it stood on 2026-12-20 (http, pdf; lines 1-382 of the page as extracted)
+    sha256: 410327f2eb7867325cf37869357a332b6fc83e0247874304e2d67754b471a6c7
+    tranche: '2026-12-20'
+  tranche: '2026-12-20'

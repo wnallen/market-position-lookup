@@ -1,13 +1,13 @@
 what: 'G-Cloud 15 supplier terms of vendors in the vendor corpus, read under the fixed second-reading rubric and
-  set beside each vendor''s corpus record. Named cases: never counted, never a rate, and no vendor-corpus figure
-  rests on them'
+  set beside each vendor''s corpus record, and of vendors outside it (`corpus_record: null`), which have no record
+  to stand beside. Named cases: never counted, never a rate, and no vendor-corpus figure rests on them'
 rubric: references/vendor-second-reading-rubric.md
 read: '2026-12-19'
 reader: a general-purpose model; one reading per document, no second reader
 against_corpus_record: 'same | moved: <corpus record> -> <G-Cloud terms> | answers: <call> where the corpus record
   is unclear or unread | not in this document: the reader did not find the term here, which says nothing about the
   vendor''s other terms'
-vendors: 10
+vendors: 16
 readings:
 - vendor: Zendesk
   corpus_record: Zendesk
@@ -852,3 +852,478 @@ readings:
     cap_basis: same
     customer_data_training: 'answers: permitted'
     cap_lookback_months: same
+- vendor: Snowflake
+  corpus_record: null
+  supplier: SNOWFLAKE COMPUTING U.K. LIMITED
+  service: Snowflake
+  title: 'Last Updated: January 21, 2026 (Snowflake''s terms of service, as supplied)'
+  url: https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-15/documents/712444/530485868024091-terms-and-conditions-2026-01-29-1734.pdf
+  sha256: 1c88b6335d400f481b8af5ecd13a5981e5985a2280b34afe9d66f67be0f21fe6
+  words: 8737
+  read: '2026-12-20'
+  segment: enterprise
+  ai_product: false
+  fields:
+    liability_cap:
+      status: present
+      quote: TOTAL LIABILITY TO THE OTHER PARTY AND ITS AFFILIATES FOR ALL CLAIMS IN THE AGGREGATE (FOR DAMAGES
+        OR LIABILITY OF ANY TYPE) SHALL NOT EXCEED THE AMOUNT ACTUALLY PAID OR PAYABLE TO SNOWFLAKE IN THE PRIOR
+        12 MONTHS
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: absent
+    unilateral_amendment:
+      status: present
+      quote: 'Modifications to this Agreement: From time to time, Snowflake may modify this Agreement. Unless otherwise
+        specified by Snowflake, changes become effective for Customer upon renewal of the then-current Subscription
+        Term'
+    arbitration:
+      status: present
+      quote: WILL BE DETERMINED SOLELY AND EXCLUSIVELY IN BINDING, INDIVIDUAL ARBITRATION PURSUANT TO THE U.S. FEDERAL
+        ARBITRATION ACT
+    class_action_waiver:
+      status: present
+      quote: AND FEDERAL ARBITRATION LAW AND NOT IN A CLASS, REPRESENTATIVE, OR CONSOLIDATED ACTION OR PROCEEDING
+    vendor_ip_indemnity:
+      status: present
+      quote: Snowflake will defend Customer against any claim by a third party alleging that the Service or any
+        Deliverable, when used in accordance with this Agreement, infringes any intellectual property right of such
+        third party
+    warranty_disclaimer:
+      status: present
+      quote: EACH SNOWFLAKE OFFERING, THE CLIENT SOFTWARE AND SAMPLE DATA ARE PROVIDED “AS IS,” AND SNOWFLAKE MAKES
+        NO OTHER WARRANTIES, EXPRESS OR IMPLIED,
+    dpa_available:
+      status: present
+      quote: 2.3. Data Privacy. The parties shall comply with the DPA.
+    publicity_rights:
+      status: present
+      quote: Snowflake may use and display Customer’s name, logo, trademarks, and service marks on Snowflake’s website
+        and in Snowflake’s marketing materials
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: present
+      quote: SHALL NOT EXCEED TWO TIMES (2X) THE AMOUNT ACTUALLY PAID OR PAYABLE TO SNOWFLAKE IN THE PRIOR TWELVE
+        (12) MONTHS
+    sla_commitment:
+      status: unclear
+    sla_credits_sole_remedy:
+      status: unclear
+    breach_notification:
+      status: unclear
+    suspension_right:
+      status: present
+      quote: 'Snowflake reserves the right to suspend provision of the Snowflake Offerings: (a) if any Fees are
+        thirty (30) days or more overdue'
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: unclear
+    customer_data_training:
+      value: not-addressed
+    cap_basis: fees-lookback
+    cap_lookback_months: 12
+  quotes_not_found: []
+  outside_corpus: public terms tried on 2026-11-29 and 2026-12-02 and not obtained (the site refuses automated clients)
+- vendor: IBM
+  corpus_record: null
+  supplier: IBM UNITED KINGDOM LIMITED
+  service: IBM - Cloud Object Storage
+  title: Client Relationship Agreement for G-Cloud 15
+  url: https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-15/documents/92284/112425584243232-terms-and-conditions-2025-12-24-1750.pdf
+  sha256: debc9ed9df0b26a9028ea61258df88d5d160bf71fc6f104076b232acdd33bf73
+  words: 10326
+  read: '2026-12-20'
+  segment: enterprise
+  ai_product: false
+  fields:
+    liability_cap:
+      status: present
+      quote: IBM's entire liability for all claims related to the Agreement will not exceed the amount of any actual
+        direct damages
+    auto_renewal:
+      status: present
+      quote: For automatic renewal, unless Client provides written notice to not to renew at least 30 days prior
+        to the term
+    customer_tfc:
+      status: present
+      quote: 'If Client terminates without cause or IBM terminates for breach, Client will:'
+    unilateral_amendment:
+      status: present
+      quote: Since this CRA may apply to many future orders, IBM may change this CRA by providing Client at least
+        90
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: copyright, IBM will defend Client against that claim and pay amounts finally awarded by a court against
+        Client or
+    warranty_disclaimer:
+      status: present
+      quote: These warranties are the exclusive warranties from IBM and replace all other warranties, including
+        the implied
+    dpa_available:
+      status: present
+      quote: IBM's Data Processing Addendum (DPA) is detailed in Appendix B. The DPA and applicable DPA Exhibit(s)
+        apply to
+    publicity_rights:
+      status: absent
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: unclear
+    sla_credits_sole_remedy:
+      status: unclear
+    breach_notification:
+      status: present
+      quote: IBM will notify Client without undue delay after becoming aware of a Personal Data Breach with respect
+        to the Services.
+    suspension_right:
+      status: present
+      quote: IBM may suspend or limit, to the extent necessary, Client's use of a Cloud Service if IBM reasonably
+        determines there
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: present
+      quote: Service level agreements, if any, do not apply to preview products. A preview product may not be covered
+        by support
+    customer_data_training:
+      value: not-addressed
+    cap_basis: other
+    renewal_notice_days: 30
+  quotes_not_found: []
+  outside_corpus: public terms tried on 2026-12-02 and not obtained; one signed agreement is in data/signed-agreements.yaml
+- vendor: Box
+  corpus_record: null
+  supplier: BOX.COM (UK) LTD
+  service: 'Box Content Cloud: A Secure Content Management Platform'
+  title: Box Cloud Content Management Terms and Conditions
+  url: https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-15/documents/92839/805999259910908-terms-and-conditions-2026-01-21-1157.pdf
+  sha256: b5ceba94a3bb8838105a7c185f5a824e6d51a5e7ea019ebfe37712c7b8d9095e
+  words: 28420
+  read: '2026-12-20'
+  segment: enterprise
+  ai_product: false
+  fields:
+    liability_cap:
+      status: present
+      quote: shall be limited to one hundred twenty-five percent (125%) of the total fees paid by the Customer for
+        the Box Service in the twelve (12) months preceding the date of the first event
+    auto_renewal:
+      status: present
+      quote: the Order(s) will automatically renew unless either Party provides written notice of non-renewal at
+        least thirty (30) days before the end of the then-current Subscription Period
+    customer_tfc:
+      status: absent
+    unilateral_amendment:
+      status: present
+      quote: Box reserves the right to make updates to the main body of this Agreement or exhibits or documents
+        incorporated therein.
+    arbitration:
+      status: present
+      quote: will be submitted for final determination by arbitration conducted by the London Court of International
+        Arbitration
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: Box will defend Customer against any third-party claim that the Box Service infringes a registered
+        patent, registered trademark, or copyright of a third party
+    warranty_disclaimer:
+      status: present
+      quote: neither party makes any (and each party specifically disclaims all) representations, warranties or
+        conditions of any kind, whether express, implied, statutory or otherwise
+    dpa_available:
+      status: present
+      quote: This Data Processing Addendum (“DPA”) forms part of the Box Service Agreement or other electronic agreement
+        or mutually executed written agreement between Box and Customer
+    publicity_rights:
+      status: present
+      quote: Box may reference Customer as a Box customer in sales and marketing materials and public statements,
+        subject to Customer’s trademark and logo usage guidelines
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: present
+      quote: If Customer has Standard Support Services, Box will use commercially reasonable efforts to meet an
+        Uptime Percentage of at least 99.9%.
+    sla_credits_sole_remedy:
+      status: present
+      quote: The Enhanced SLC Credit is Customer's sole and exclusive remedy for any failure by Box to meet any
+        service level obligations pertaining to the Box Service
+    breach_notification:
+      status: present
+      quote: Box will promptly notify Customer of any confirmed Security Breach. Box will cooperate with Customer’s
+        reasonable requests for information regarding any such Security Breach
+    suspension_right:
+      status: present
+      quote: unless immediate removal, suspension, or disablement is necessary to comply with legal process, law,
+        regulation, or in order to prevent imminent harm to the Box Service or any third party
+    renewal_price_increase_cap:
+      status: present
+      quote: Each such renewal subscription period shall have the same subscription period time length, usage limits
+        and pricing
+    beta_carveout:
+      status: absent
+    sla_termination_right:
+      status: absent
+    customer_data_training:
+      value: opt-in
+      quote: Box will not train Box AI using Customer queries or outputs or other Confidential Information without
+        explicit consent.
+    cap_basis: fees-lookback
+    sla_plan_scope: all-paid
+    cap_lookback_months: 12
+    renewal_notice_days: 30
+    sla_uptime_pct: 99.9
+    sla_max_credit_pct: 50
+  quotes_not_found: []
+  outside_corpus: public terms tried on 2026-12-02 and not obtained
+- vendor: Qualtrics
+  corpus_record: Qualtrics
+  supplier: Qualtrics
+  service: Qualtrics Customer Experience Service
+  title: General Terms and Conditions for Qualtrics Services (“GTC”)
+  url: https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-15/documents/587562/834850891389905-terms-and-conditions-2026-01-23-1705.pdf
+  sha256: 6dfe64439e7561f53fc796cd9b128e169c6a1edf8d4cd9dc2408183124af6aee
+  words: 10311
+  read: '2026-12-20'
+  segment: enterprise
+  ai_product: false
+  fields:
+    liability_cap:
+      status: present
+      quote: of connected events) arising in any 12-month period will not exceed the annual fees paid for the
+    auto_renewal:
+      status: unclear
+    customer_tfc:
+      status: absent
+    unilateral_amendment:
+      status: absent
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: Qualtrics will defend and indemnify (as set forth in the next sentence) Customer against claims
+    warranty_disclaimer:
+      status: present
+      quote: warranties, express or implied, statutory or otherwise, regarding any matter, including non-infringement
+    dpa_available:
+      status: present
+      quote: compliance with applicable data privacy and protection laws. The DPA will govern the processing of
+        any
+    publicity_rights:
+      status: absent
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: unclear
+    sla_credits_sole_remedy:
+      status: present
+      quote: Customer’s sole and exclusive remedies for Qualtrics’ breach of the SLA are (1) the issuance of a
+    breach_notification:
+      status: present
+      quote: Personal Data Breach Notification. Qualtrics will notify Customer without undue delay after becoming
+    suspension_right:
+      status: present
+      quote: Suspension of Cloud Service. Qualtrics may suspend or limit use of the Cloud Service if continued use
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: absent
+    customer_data_training:
+      value: permitted
+      quote: training and developing machine learning algorithms,
+    cap_basis: fees-lookback
+    cap_lookback_months: 12
+  quotes_not_found: []
+  against_corpus_record:
+    liability_cap: same
+    customer_tfc: same
+    unilateral_amendment: same
+    arbitration: same
+    class_action_waiver: same
+    vendor_ip_indemnity: same
+    warranty_disclaimer: same
+    dpa_available: same
+    publicity_rights: same
+    liability_supercap: same
+    sla_credits_sole_remedy: same
+    breach_notification: same
+    suspension_right: same
+    renewal_price_increase_cap: same
+    beta_carveout: same
+    cap_basis: same
+    customer_data_training: same
+    cap_lookback_months: same
+- vendor: Freshworks
+  corpus_record: Freshworks
+  supplier: FRESHWORKS INC.
+  service: 'Freshworks Customer Service Suite: Customer Experience Software (CX)'
+  title: Main Services Agreement
+  url: https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-15/documents/715453/363928709073394-terms-and-conditions-2026-01-29-1154.pdf
+  sha256: 12c1be16462bb3e8f1dc8d9d9499a1d65dc8dbcc94cf34b484ba0a4076fb1f3e
+  words: 6901
+  read: '2026-12-20'
+  segment: enterprise
+  ai_product: false
+  fields:
+    liability_cap:
+      status: present
+      quote: OBLIGATIONSEACH PARTY’S AGGREGATE
+    auto_renewal:
+      status: present
+      quote: Plans will automatically renew at the same number of
+    customer_tfc:
+      status: absent
+    unilateral_amendment:
+      status: absent
+    arbitration:
+      status: present
+      quote: determined by arbitration in San Francisco, California. The
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: Agreement infringes such third party’s patent, copyright
+    warranty_disclaimer:
+      status: present
+      quote: WARRANTIES, EXPRESS OR IMPLIED,
+    dpa_available:
+      status: present
+      quote: comply with the terms of the DPA, which is incorporated
+    publicity_rights:
+      status: present
+      quote: its name, logo, and/or use case may be used by Freshworks
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: absent
+    sla_credits_sole_remedy:
+      status: not-applicable
+    breach_notification:
+      status: unclear
+    suspension_right:
+      status: present
+      quote: Restrictions); or (iv) in the event suspension is deemed
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: absent
+    customer_data_training:
+      value: not-addressed
+    cap_basis: fees-lookback
+    cap_lookback_months: 12
+    renewal_notice_days: 30
+  quotes_not_found: []
+  against_corpus_record:
+    liability_cap: same
+    auto_renewal: same
+    customer_tfc: same
+    unilateral_amendment: not in this document
+    arbitration: same
+    class_action_waiver: same
+    vendor_ip_indemnity: same
+    warranty_disclaimer: same
+    dpa_available: same
+    publicity_rights: same
+    liability_supercap: same
+    sla_commitment: not in this document
+    suspension_right: same
+    renewal_price_increase_cap: same
+    beta_carveout: same
+    cap_basis: same
+    customer_data_training: same
+    cap_lookback_months: same
+    renewal_notice_days: same
+- vendor: Akamai
+  corpus_record: null
+  supplier: AKAMAI TECHNOLOGIES LIMITED
+  service: Akamai Cloud & Application Protection Platform
+  title: G-Cloud 15 Call-Off Contract Alignment Statement
+  url: https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-15/documents/93584/497734614420579-terms-and-conditions-2026-01-30-0752.pdf
+  sha256: 22639af65e2ffc8a91376b113ceb7427ffbf4c25d6826cb618912214ff8d44ce
+  words: 583
+  read: '2026-12-20'
+  segment: enterprise
+  ai_product: false
+  fields:
+    liability_cap:
+      status: unclear
+    auto_renewal:
+      status: unclear
+    customer_tfc:
+      status: unclear
+    unilateral_amendment:
+      status: unclear
+    arbitration:
+      status: unclear
+    class_action_waiver:
+      status: unclear
+    vendor_ip_indemnity:
+      status: unclear
+    warranty_disclaimer:
+      status: unclear
+    dpa_available:
+      status: unclear
+    publicity_rights:
+      status: unclear
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: unclear
+    sla_commitment:
+      status: unclear
+    sla_credits_sole_remedy:
+      status: unclear
+    breach_notification:
+      status: unclear
+    suspension_right:
+      status: unclear
+    renewal_price_increase_cap:
+      status: unclear
+    beta_carveout:
+      status: unclear
+    customer_data_training:
+      value: unclear
+  quotes_not_found: []
+  outside_corpus: in the repository only as signed agreements (EDGAR exhibits); no public terms in the vendor corpus

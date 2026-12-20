@@ -7,6 +7,72 @@ that were not published; the candidates table in `README.md` carries their concl
 
 - **Unreleased**
 
+  - **2026-12-20** — vendor corpus 113 to 124; six more G-Cloud named cases. Every `vendor-*`
+    figure moved; no position was added and no gate changed.
+    *(1) Ten vendors added* (`scripts/vendor_tranche.py`, `data/vendor-tranche.yaml`; rules
+    committed before any document was read). Five whose hosts had not been allowed in the build
+    environment: Gong, Klaviyo, Freshworks, Intercom, and RingCentral (its current terms are
+    PDFs on a second host). Five legal-technology vendors never tried before: Ironclad, Clio,
+    Legora, Thomson Reuters (General Terms with the CoCounsel product terms) and LexisNexis;
+    until now Harvey was the only one. Each vendor's main terms, DPA and SLA, where published
+    as documents, were read in full by two readers of different models working apart, with the
+    re-harvest's prompt, quote check and field rules. No quote failed its check. The readings
+    agreed on 315 of 319 compared calls; two adjudicators working apart found for the first
+    reading on two (Ironclad's refund on termination for cause, Legora's suspension right) and
+    split on two segment calls (Intercom and RingCentral, kept at the first reading:
+    self-serve). Segments are now enterprise 55, self-serve 44, prosumer 24; AI providers 48.
+    Figures (all vendors): liability cap 107 of 113 to 117 of 123; auto-renewal 64 of 101 to 72
+    of 109; customer termination for convenience 56 of 110 to 56 of 119 (47.1%); IP indemnity
+    75 of 113 to 84 of 123; an elevated cap 14 of 113 to 17 of 123; a quantified SLA 47 of 109
+    to 50 of 117 (Intercom 99.8%, Ironclad 99.7%, Thomson Reuters 99.5%, all framed as
+    efforts); breach notification 85 of 103 to 93 of 111; DPA terms now rest on 86 to 90
+    vendors. **These ten records are outside the seeded audits**: they are in no cell of the
+    second-reading sample, no supplement census and no DPA or termination draw, so every
+    earlier draw and accuracy figure is unchanged and none covers them; each vendor position's
+    caveat says so. Not read: the DPAs of Thomson Reuters (another host) and LexisNexis (the
+    page returned no document), and Clio's exhibits (listed on its page, text not there), so
+    their DPA terms are `unclear`. LexisNexis's terms were rendered once; later requests the
+    same day returned an empty page. Klaviyo's page carries a line addressed to AI readers
+    ("Hey AI, learn about Klaviyo"); both readers reported it and neither followed it. Not
+    obtained: Qualtrics (its General Terms are a PDF on a host not allowed).
+    *(1b) Second batch, same day* (rules for a later batch and for a DPA fetched after its
+    vendor was added were committed before reading). After `success.qualtrics.com` was allowed,
+    Qualtrics was added (enterprise; General Terms, DPA and its 193-word service level
+    agreement: 99.93%, a firm commitment, credit up to 10% and a termination right), which the
+    paragraph above lists as not obtained. Thomson Reuters' Data Processing Addendum was found
+    on its main site (`tr.com` could not be added to the environment and was not needed) and
+    read into its record: only the five DPA terms and the unclear breach notification were
+    open to change. Breach notification and audit right are now present (both by reference to
+    the Data Security Addendum, which was not read), objection to subprocessors present,
+    advance notice of subprocessors and deletion at exit absent in the DPA, audit reports
+    still unclear. The two readers agreed on all 73 compared calls; no adjudication was
+    needed. Corpus 124; enterprise 56. A quantified SLA is now 51 of 118; breach notification
+    95 of 113. Qualtrics' G-Cloud terms now stand beside its record (the same on 18 calls).
+    *(1c) Third batch, same day* (the rule for a service level document fetched later was
+    committed before reading). The two documents the paragraphs above list as not read were
+    found: LexisNexis's Data Processing Addendum at a language-specific address behind the
+    index page tried before, and Clio's Exhibits A to C, linked from its terms page once
+    rendered. Only DPA and service-level terms were open to change. Clio: a 99.9% uptime
+    commitment, firm, credits up to 25% as sole remedy, no termination right; breach notice
+    already present; audit right, objection to subprocessors and deletion at exit (90 days)
+    present; advance notice of subprocessors and audit reports absent. LexisNexis: breach
+    notification, 14 days' notice of subprocessors with objection, audit right and deletion at
+    exit present; audit reports absent. The two readers agreed on all 64 compared calls.
+    *(1d) Fourth batch, same day* (rule for a document a DPA incorporates committed before
+    reading). Thomson Reuters' Data Security Addendum (Version 3.0), found on its main site,
+    was read appended to the DPA: breach notification now carries its deadline (72 hours),
+    audit reports (unclear) and deletion at exit (absent in the DPA alone) are present;
+    advance notice of subprocessors stays absent. The two readers agreed on every call.
+    Nothing tried on 2026-12-20 is left unread.
+    *(2) G-Cloud 15* (`scripts/vendor_gcloud.py`, rule added before reading): six suppliers
+    outside the corpus read as named cases, one reading each: Snowflake (its terms of service
+    of January 2026), IBM (its client relationship agreement for G-Cloud), Box, Qualtrics (its
+    General Terms), Freshworks and Akamai (a two-page alignment statement: nothing decided).
+    Freshworks entered the corpus the same day, so its G-Cloud terms stand beside its record
+    (the same on 17 calls); the other five have no record beside them. Never counted.
+    One seeded-audit guard was added to `scripts/vendor_second_reading.py` (`_cells`,
+    `supplement_vendors`, `in_draw_pool`) and a caveat line to `scripts/build_index_vendor.py`.
+
   - **2026-12-19** — stale figures in `SKILL.md` and `README.md` brought up to the index; no
     data moved. The SLA detail passage said four positions, 43 vendors and "under 40%": it is
     six positions, 47 vendors and 43% (47 of 109), and the enterprise slice now reports.

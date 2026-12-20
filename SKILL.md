@@ -216,9 +216,9 @@ COVERAGE line means some records were never assessed for the field, so the n is 
 corpus; (b) `vendor-output-*`, `vendor-model-deprecation-notice` and
 `vendor-sla-credits-sole-remedy` are CONDITIONAL (of AI providers / of vendors with an SLA),
 and so are the DPA terms (subprocessor notice and objection, deletion at exit, audit right,
-audit reports: of vendors that offer a DPA, read from the 79 to 83 DPAs that were read);
-(c) the corpus is not a balanced sample: 113 vendors, of which 49 enterprise agreements, 40
-self-serve and 24 prosumer terms, and 44 AI providers — say which slice you are quoting, and
+audit reports: of vendors that offer a DPA, read from the 86 to 90 DPAs that were read);
+(c) the corpus is not a balanced sample: 124 vendors, of which 56 enterprise agreements, 44
+self-serve and 24 prosumer terms, and 48 AI providers — say which slice you are quoting, and
 check the `segment-*` and `ai-provider` strata (a stratum gates INSUFFICIENT until it reaches
 n=30: `segment-enterprise`, `segment-self-serve` and `ai-provider` report on most positions,
 `segment-prosumer` on none). A REFERENCE FORMS block lists what the Common Paper and
@@ -604,7 +604,7 @@ python3 scripts/build_index_ex10_payment.py build --into data/market-index.yaml
 python3 scripts/build_index_ex10_indemnity.py build --into data/market-index.yaml
 python3 scripts/build_index_nda_edgar.py build --into data/market-index.yaml
 python3 scripts/build_index_private_edgar.py build --into data/market-index.yaml
-python3 scripts/query_market.py validate    # expect 304 positions across 14 corpora (113 vendors; 275 EX-10 relationships)
+python3 scripts/query_market.py validate    # expect 304 positions across 14 corpora (124 vendors; 275 EX-10 relationships)
 python3 scripts/build_exemplars_acord.py --acord-dir "ACORD Dataset & ReadMe (external)"
 python3 scripts/build_workbench.py          # the shipped workbench must follow the index
 python3 scripts/rebuild_check.py            # the whole recipe in a scratch copy, compared with what is shipped
@@ -675,7 +675,7 @@ there when the history matters, not here.
   terms against the market from the customer's seat (push, already on your side, numbers,
   what they signed beside their opening paper); `moves` lists every field where a signed
   agreement differs from the same vendor's opening paper. The workbench has a page for each
-  of the 113 vendors.
+  of the 124 vendors.
 - **v0.28.0** — retrieval only; no figure moved. Known gaps: 31 provisions the index does not
   measure answer KNOWN GAP with the reason and the nearest (different) positions, in `query`,
   `check`, `brief`, `--json` (`known_gap`) and the workbench; `gaps` lists them. Matching is

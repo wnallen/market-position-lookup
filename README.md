@@ -45,7 +45,7 @@ python3 $Q query nda-18 --stratum sec-filed          # the full market read
 python3 $Q query cuad-most-favored-nation --posture resist   # read it from the resisting side
 python3 $Q check cuad-renewal-notice-magnitude "45 days"     # is THIS number market?
 python3 $Q check vendor-governing-law NY                     # or THIS formulation ("NY", "English law")
-python3 $Q query cuad-cap-on-liability --brief               # same figures and warnings, shorter lists
+python3 $Q query edgar-ex10-cap-on-liability --brief         # same figures and warnings, shorter lists
 python3 $Q query "step-in rights"                    # KNOWN GAP: not measured, why, and the nearest positions
 python3 $Q gaps                                      # everything the index knows it does not measure
 python3 $Q vendor "Salesforce"                       # the paper across the table: where to push, what they signed

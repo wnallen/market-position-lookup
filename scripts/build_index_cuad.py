@@ -582,11 +582,20 @@ def build(cuad_json, out_path, audit_sample):
     # P1.1 cross-reference: the presence label conflates ceilings with damages exclusions
     if "cuad-cap-on-liability" in positions:
         positions["cuad-cap-on-liability"]["see_also"] = "cuad-cap-structure"
+        # the CUAD category name reads as "has a cap"; the label says what is counted
+        positions["cuad-cap-on-liability"]["short_description"] = (
+            "Addresses liability limits — cap or damages exclusion (CUAD 'Cap On Liability')")
+        # broad label, mixed contract types: while a closer-fit lens lands in another band
+        # the engine makes no call from this figure and sends the user to that lens
+        positions["cuad-cap-on-liability"]["read_defers_to"] = [
+            "edgar-ex10-cap-on-liability", "vendor-liability-cap"]
         positions["cuad-cap-on-liability"]["caveat"] = (
             "Presence means the contract ADDRESSES liability limits — including pure "
             "consequential-damages exclusions with no monetary ceiling. Roughly four in ten of "
             "these documents state a ceiling with a visible basis. Query cuad-cap-structure before citing "
-            "this figure as 'has a cap'.")
+            "this figure as 'has a cap'. The corpus mixes contract types (a third are marketing and "
+            "alliance agreements): for a services or technology deal, read whether a cap is market "
+            "from edgar-ex10-cap-on-liability or vendor-liability-cap, not from this figure.")
 
     index = {
         "schema_version": INDEX_SCHEMA_VERSION,

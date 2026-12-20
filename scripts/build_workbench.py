@@ -399,6 +399,8 @@ def shared_texts():
              "resist": {b: qm.resist_read(v) for b, v in probe.items()}}
     for (posture, band), text in qm.FLOOR_READS.items():   # declared (floor) corpora
         reads[posture][band] = text
+    for posture, text in qm.DEFERRED_READS.items():        # a broad label that defers to a closer lens
+        reads[posture][qm.DEFERRED_BAND] = text
     contra = {"ask": qm.negotiation_read(0.9, 0.5)[len(reads["ask"]["standard-ask"]):].strip(),
               "resist": qm.resist_read(0.9, 0.5)[len(reads["resist"]["standard-ask"]):].strip()}
     cond = qm.posture_block(0.9, [0.8, 0.95], 0, "ask", True)["framing"]["say"][

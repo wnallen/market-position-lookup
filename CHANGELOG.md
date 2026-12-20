@@ -7,6 +7,32 @@ that were not published; the candidates table in `README.md` carries their concl
 
 - **Unreleased**
 
+  - **2026-12-20** — The CUAD liability-cap figure no longer makes a market call on its own.
+    No count or percentage changed; one position's label, caveat and read did (index
+    fingerprint 37bce0fcd06acaa0).
+    *Why.* `cuad-cap-on-liability` reads 53.9% (275 of 510), which printed "COMMON, NOT
+    UNIVERSAL — do NOT claim it is 'market'". The figure is right and the read misled in both
+    directions. CUAD is every contract type (171 of 510 are marketing and alliance
+    agreements); on services and technology paper a cap is in 91.3% of the 2022-onward signed
+    agreements (n=275) and 95.2% of vendor terms (n=124). And CUAD's category counts pure
+    consequential-damages exclusions: 115 of the 275 are exclusion-only, 111 state a ceiling
+    with a visible basis and 21 one whose figure is redacted, so a monetary ceiling is in at
+    most 132 of 510 (26%).
+    *What changed.* (1) The position is labelled "Addresses liability limits — cap or damages
+    exclusion (CUAD 'Cap On Liability')". (2) It names the closer lenses in a new field,
+    `read_defers_to` (`edgar-ex10-cap-on-liability`, `vendor-liability-cap`). While one of
+    them, gated OK, lands in another framing band than the stratum queried, the engine prints
+    NO CALL FROM THIS LENS, a READ INSTEAD line with each closer lens's figure, no leverage
+    call, and SAY / AVOID lines that make no market claim (`--json`: band `deferred`,
+    `read_deferred_to`; `brief`: a flag; workbench: "No call (read the closer lens)"). A
+    stratum in the same band as the closer lenses (pre-2010, distribution) still makes its own
+    call, and the read returns by itself if the lenses come to agree. (3) Queried from the
+    other side, the closer lenses no longer list the CUAD position as "a different call": it
+    makes none. It stays in the list of other measurements, as a figure. (4) `validate`
+    refuses a `read_defers_to` that names no other presence position. (5) The README example
+    and the first row of the workbench's example sheet use `edgar-ex10-cap-on-liability`.
+    Only this one position carries the field; every other lens divergence reads as before.
+
   - **2026-12-20** — Audit fixes. No figure, gate or position changed (index fingerprint
     3efc914f7244a08b, as before).
     *Hostile files.* The HTML-to-text step of the EDGAR and vendor readers took quadratic time

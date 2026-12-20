@@ -103,7 +103,9 @@ def negotiation_read(prev, contra_share=0.0, floor=False):
 BAND_LINES = (0.25, 0.60)
 BAND_ORDER = ["genuine-ask", "common-not-universal", "standard-ask"]
 FLOOR_BANDS = ("floor-only", "floor-common")
+DEFERRED_BAND = "deferred"
 BAND_LABELS = {"floor-common": "At least common (floor)", "floor-only": "Floor only",
+               DEFERRED_BAND: "No call (read the closer lens)",
                "standard-ask": "Standard", "common-not-universal": "Common, not universal",
                "genuine-ask": "Minority position"}
 
@@ -156,12 +158,31 @@ def resist_read(prev, contra_share=0.0, floor=False):
     return base
 
 
+# A position whose label is broader than the question it is usually asked (CUAD's "Cap On
+# Liability" also counts pure damages exclusions, across every contract type) names, in
+# `read_defers_to`, the narrower lenses on the same concept. While one of those lands in
+# another framing band, this position makes NO call: its figure is still reported, but the
+# read, the leverage and the wording are withheld and the user is sent to the closer lens.
+# A middling figure from a broad label would otherwise print "do not claim it is market"
+# beside two closer lenses that both read "standard".
+DEFERRED_READS = {
+    "ask": ("NO CALL FROM THIS LENS — this figure's label is broader than the question, and a "
+            "closer-fit lens on the same concept lands in a different band. Take the market read "
+            "and the wording from the lens that fits the deal; this figure supports neither "
+            "'standard' nor 'not market' on its own."),
+    "resist": ("NO CALL FROM THIS LENS — this figure's label is broader than the question, and a "
+               "closer-fit lens on the same concept lands in a different band. Take the market "
+               "read and the wording from the lens that fits the deal; this figure supports "
+               "neither 'unusual' nor 'standard' on its own."),
+}
+
 LEVERAGE = {("ask", "standard-ask"): "strong", ("ask", "common-not-universal"): "contested",
             ("ask", "genuine-ask"): "weak", ("resist", "standard-ask"): "weak",
             ("resist", "common-not-universal"): "contested", ("resist", "genuine-ask"): "strong",
             # floors: a lower bound cannot hand either side the word 'unusual'
             ("ask", "floor-common"): "contested", ("resist", "floor-common"): "contested",
-            ("ask", "floor-only"): "none", ("resist", "floor-only"): "none"}
+            ("ask", "floor-only"): "none", ("resist", "floor-only"): "none",
+            ("ask", DEFERRED_BAND): "none", ("resist", DEFERRED_BAND): "none"}
 
 # Counterparty-facing language carries framing words only — never a percentage, an interval,
 # or a corpus name (hard rule 4). Bracketed slots are for the deal-specific reason the user
@@ -197,12 +218,22 @@ FRAMING = {
     ("resist", "floor-only"): {
         "say": "This provision does not fit this deal because [reason].",
         "avoid": "'Unusual' or 'not customary' — the data here cannot show that, and the claim may be rebutted."},
+    ("ask", DEFERRED_BAND): {
+        "say": "We are asking for this because [operational or protective reason].",
+        "avoid": "Any appeal to market practice drawn from this figure, in either direction — take the wording from the closer-fit lens."},
+    ("resist", DEFERRED_BAND): {
+        "say": "This provision does not fit this deal because [reason].",
+        "avoid": "'Unusual' or 'not customary' on this figure — a closer-fit lens reads differently; take the wording from it."},
 }
 
 
-def posture_block(prev, ci, contra, posture, conditional=False, floor=False):
+def posture_block(prev, ci, contra, posture, conditional=False, floor=False, deferred=False):
     """Everything posture-dependent for one presence figure: the read, the leverage call,
-    and counterparty-safe framing. Framing and leverage use the conservative band."""
+    and counterparty-safe framing. Framing and leverage use the conservative band. A
+    deferred read (see DEFERRED_READS) makes no call at all."""
+    if deferred:
+        return {"read": DEFERRED_READS[posture], "leverage": LEVERAGE[(posture, DEFERRED_BAND)],
+                "framing_band": DEFERRED_BAND, "framing": dict(FRAMING[(posture, DEFERRED_BAND)])}
     cband = conservative_band(prev, ci, posture, floor)
     f = dict(FRAMING[(posture, cband)])
     if conditional:
@@ -395,6 +426,12 @@ def cmd_validate(ix):
             corpus = {}
         if not isinstance(p.get("short_description"), str):
             errors.append(f"{pid}: missing short_description")
+        for o in p.get("read_defers_to") or []:
+            op = ix.get("positions", {}).get(o)
+            if not isinstance(op, dict) or o == pid:
+                errors.append(f"{pid}: read_defers_to names no other position ({o!r})")
+            elif "presence" not in str(p.get("kind")) or "presence" not in str(op.get("kind")):
+                errors.append(f"{pid}: read_defers_to joins presence figures only ({o})")
         kind = p.get("kind")
         if kind not in ("presence-nli", "presence", "distribution", "categorical"):
             errors.append(f"{pid}: unknown kind {kind}")
@@ -662,6 +699,27 @@ def _kind_class(p):
     return "presence" if p["kind"] in ("presence", "presence-nli") else p["kind"]
 
 
+def read_deferred_to(ix, pid, p, s):
+    """The closer-fit lenses this presence figure defers to, when the position names any
+    (`read_defers_to`) and one of them, gated OK, lands in another framing band than this
+    stratum does. Empty when the lenses agree: then the figure makes its own call."""
+    names = p.get("read_defers_to") or []
+    if not names or not s or _kind_class(p) != "presence" or is_census(ix, p) or is_floor(ix, p):
+        return []
+    prev, _ci, n, _ = prevalence_of(p, s)
+    if tier(n) == "INSUFFICIENT":
+        return []
+    out = []
+    for o in names:
+        op = ix["positions"].get(o)
+        if not op or _kind_class(op) != "presence" or is_floor(ix, op):
+            continue
+        d = sibling_summary(ix, o)
+        if d["gate"] == "OK" and d["band"] != band_of(prev):
+            out.append(o)
+    return out
+
+
 def lens_divergence(ix, pid, p, s):
     """Sibling lenses (data/concepts.yaml) whose gated 'all' figure makes a DIFFERENT CALL
     from this stratum's: another framing band for a presence figure, another median for a
@@ -669,7 +727,8 @@ def lens_divergence(ix, pid, p, s):
     vocabulary. A sibling listed at the foot of the output is easy to miss, and when it
     lands in another band the wording the user takes to the table depends on which lens
     they happened to hit. This names the other lens; it never merges the two figures.
-    Floors and census positions make no call and are left out on both sides."""
+    Floors and census positions make no call and are left out on both sides; a sibling
+    whose own read is deferred makes none either and is left out as the OTHER lens."""
     if is_census(ix, p) or is_floor(ix, p) or not s:
         return []
     kc = _kind_class(p)
@@ -678,6 +737,8 @@ def lens_divergence(ix, pid, p, s):
         if tier(n) == "INSUFFICIENT":
             return []
         own, own_label = band_of(prev), BAND_LABELS[band_of(prev)]
+        if read_deferred_to(ix, pid, p, s):
+            own_label = BAND_LABELS[DEFERRED_BAND]   # the figure sits in a band; the lens makes no call
     elif kc == "distribution":
         if s.get("n_parsed", 0) < MIN_DIST_N:
             return []
@@ -695,6 +756,8 @@ def lens_divergence(ix, pid, p, s):
         d = sibling_summary(ix, o)
         if d["gate"] != "OK":
             continue
+        if read_deferred_to(ix, o, op, op["strata"].get("all")):
+            continue  # that lens makes no call of its own: it defers (often to this one)
         if kc == "presence":
             other, other_label = d["band"], BAND_LABELS[d["band"]]
         elif kc == "distribution":
@@ -723,6 +786,11 @@ def _other_call(d):
     a modal formulation is already the whole call)."""
     return d["summary"] if d["other_lens"] in d["summary"] or d["other_lens"].startswith(
         "median") else f"{d['summary']} — {d['other_lens']}"
+
+
+def _deferred_line(ix, o):
+    d = sibling_summary(ix, o)
+    return f"{o} [{d['corpus']}, {d['measurement']}]: {d['summary']} — {BAND_LABELS[d['band']]}"
 
 
 def print_lens_divergence(ix, pid, p, s):
@@ -1224,14 +1292,19 @@ def build_query_payload(ix, pid, p, stratum):
             payload["gate"] = "OK"
             payload["confidence"] = tier(n)
             payload["stats"] = s
-            payload["negotiation_band"] = band_of(prev, floor)
-            payload["negotiation_read"] = negotiation_read(prev, contra, floor)
+            deferred = read_deferred_to(ix, pid, p, s)
+            if deferred:
+                payload["read_deferred_to"] = deferred
+            payload["negotiation_band"] = DEFERRED_BAND if deferred else band_of(prev, floor)
+            payload["negotiation_read"] = (DEFERRED_READS["ask"] if deferred
+                                           else negotiation_read(prev, contra, floor))
             payload["contradiction_caution"] = contra >= 0.15
-            edge = None if floor else band_edge_of(ci)
+            edge = None if floor or deferred else band_edge_of(ci)
             if edge:
                 payload["band_edge"] = edge
             cond = bool(s.get("not_applicable"))
-            payload["postures"] = {k: posture_block(prev, ci, contra, k, cond, floor)
+            payload["postures"] = {k: posture_block(prev, ci, contra, k, cond, floor,
+                                                    bool(deferred))
                                    for k in ("ask", "resist")}
             divs = []
             for oname, o in p["strata"].items():
@@ -1447,16 +1520,21 @@ def query_presence(ix, pid, p, s, stratum, posture="ask"):
                   "the market read is stratum-sensitive; pick the stratum matching the deal context "
                   "and say which one you used.")
     print_lens_divergence(ix, pid, p, s)
-    edge = None if floor else band_edge_of(ci)
+    deferred = read_deferred_to(ix, pid, p, s)
+    edge = None if floor or deferred else band_edge_of(ci)
     if edge:
         print(f"BAND EDGE  the 95% interval spans the {edge['line']:.0%} framing line — the sample "
               f"cannot separate '{BAND_LABELS[edge['upper_band']].lower()}' from "
               f"'{BAND_LABELS[edge['lower_band']].lower()}'. Frame from the band that concedes more "
               "to the other side if the claim may be tested.")
-    pb = posture_block(prev, ci, contra, posture, bool(s.get("not_applicable")), floor)
+    pb = posture_block(prev, ci, contra, posture, bool(s.get("not_applicable")), floor,
+                       bool(deferred))
     label = "NEGOTIATION READ" if posture == "ask" else "NEGOTIATION READ (resisting)"
     print(f"{label}  {pb['read']}")
-    if pb["leverage"] == "none":
+    if deferred:
+        print(f"READ INSTEAD  {'; '.join(_deferred_line(ix, o) for o in deferred)}")
+        print("LEVERAGE  NO CALL — read leverage from the closer-fit lens, not from this figure")
+    elif pb["leverage"] == "none":
         print("LEVERAGE  NO CALL — a floor this low gives neither side a market argument")
     else:
         print(f"LEVERAGE  {pb['leverage'].upper()} for the party "
@@ -2086,7 +2164,7 @@ def build_brief_payload(ix, asks, resists):
                 row |= {"prevalence": prev, "wilson95": ci, "n": n,
                         "band": q["negotiation_band"], "leverage": pb["leverage"],
                         "say": pb["framing"]["say"], "avoid": pb["framing"]["avoid"]}
-                for k in ("band_edge", "divergence", "caveat"):
+                for k in ("band_edge", "divergence", "caveat", "read_deferred_to"):
                     if q.get(k):
                         row[k] = q[k]
                 if s.get("not_applicable"):
@@ -2205,6 +2283,9 @@ def _brief_flags(r):
     out = []
     if r.get("caveat"):
         out.append(r["caveat"])
+    if r.get("read_deferred_to"):
+        out.append("no call from this lens — its label is broader than the question; read "
+                   f"leverage and wording from {', '.join(r['read_deferred_to'])}")
     if r.get("band_edge"):
         out.append(f"interval spans the {r['band_edge']['line']:.0%} framing line — leverage and "
                    "framing use the conservative band")

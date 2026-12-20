@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # Copyright (C) 2026 Warren Allen. Part of market-position-lookup; see LICENSE and NOTICE.
 """Invariants the skill's hard rules depend on. Run: python3 -m unittest discover tests"""
+import copy
 import html
 import json
 import os
@@ -412,6 +413,84 @@ class Cli(unittest.TestCase):
             if r["gate"] != "OK":
                 self.assertFalse(FIGURE_KEYS & set(r))
         self.assertEqual(run("brief", "--ask", "cuad-anti-assignment")[0], 0)
+
+
+class DeferredRead(unittest.TestCase):
+    """A position whose label is broader than the question (CUAD's "Cap On Liability" counts
+    pure damages exclusions, across every contract type) makes no call while a closer-fit
+    lens it names lands in another band: the figure is reported, the wording is not."""
+    PID = "cuad-cap-on-liability"
+
+    def payload(self, ix=IX, stratum="all"):
+        return qm.build_query_payload(ix, self.PID, ix["positions"][self.PID], stratum)[0]
+
+    def test_no_call_while_the_closer_lenses_disagree(self):
+        q = self.payload()
+        self.assertEqual(q["read_deferred_to"], ["edgar-ex10-cap-on-liability", "vendor-liability-cap"])
+        self.assertEqual(q["negotiation_band"], qm.DEFERRED_BAND)
+        self.assertNotIn("band_edge", q)
+        self.assertAlmostEqual(q["stats"]["prevalence"], 0.5392)   # the figure itself is untouched
+        for posture in ("ask", "resist"):
+            pb = q["postures"][posture]
+            self.assertEqual((pb["leverage"], pb["framing_band"]), ("none", qm.DEFERRED_BAND))
+            self.assertIn("NO CALL FROM THIS LENS", pb["read"])
+            self.assertNotRegex(pb["framing"]["say"], r"standard|customary|commonly|unusual")
+        rc, out = run("query", self.PID)
+        self.assertEqual(rc, 0)
+        self.assertIn("READ INSTEAD  edgar-ex10-cap-on-liability", out)
+        self.assertIn("LEVERAGE  NO CALL", out)
+        self.assertNotIn("do NOT claim it is 'market'", out)
+        self.assertNotIn("Common, not universal", out)
+        self.assertIn("53.9% (275/510)", out)
+
+    def test_the_label_says_what_is_counted(self):
+        self.assertIn("Addresses liability limits", IX["positions"][self.PID]["short_description"])
+
+    def test_a_stratum_in_the_same_band_makes_its_own_call(self):
+        q = self.payload(stratum="vintage-pre-2010")
+        self.assertNotIn("read_deferred_to", q)
+        self.assertEqual(q["negotiation_band"], "standard-ask")
+
+    def test_the_read_returns_when_the_lenses_agree(self):
+        ix = copy.deepcopy(IX)
+        s = ix["positions"][self.PID]["strata"]["all"]
+        s.update(present=459, absent=51, prevalence=0.9, wilson95=[0.871, 0.923])
+        q = self.payload(ix)
+        self.assertNotIn("read_deferred_to", q)
+        self.assertEqual(q["postures"]["ask"]["leverage"], "strong")
+
+    def test_a_deferring_lens_is_not_the_other_call(self):
+        for o in IX["positions"][self.PID]["read_defers_to"]:
+            p = IX["positions"][o]
+            got = [d["position"] for d in qm.lens_divergence(IX, o, p, p["strata"]["all"])]
+            self.assertNotIn(self.PID, got, o)
+            self.assertIn(self.PID, qm.concept_siblings(IX, o))   # still listed, as a figure
+
+    def test_the_deal_sheet_flags_it(self):
+        rc, out = run("brief", "--ask", self.PID)
+        self.assertIn("no call from this lens", out)
+        self.assertIn("edgar-ex10-cap-on-liability", out)
+
+    def test_validate_refuses_a_dangling_or_mixed_link(self):
+        import yaml
+        with tempfile.TemporaryDirectory() as tmp:
+            for target in ("no-such-position", "cuad-cap-structure", self.PID):
+                ix = copy.deepcopy(IX)
+                ix["positions"][self.PID]["read_defers_to"] = [target]
+                path = os.path.join(tmp, "edited.yaml")
+                with open(path, "w") as f:
+                    yaml.safe_dump(ix, f, sort_keys=False)
+                rc, out = run("validate", "--index", path)
+                self.assertEqual(rc, 1, target)
+                self.assertIn("read_defers_to", out, target)
+
+    def test_the_page_has_the_words_for_it(self):
+        import build_workbench as bw
+        t = bw.shared_texts()
+        for posture in ("ask", "resist"):
+            self.assertEqual(t["reads"][posture][qm.DEFERRED_BAND], qm.DEFERRED_READS[posture])
+            self.assertIn(f"{posture}|{qm.DEFERRED_BAND}", t["framing"])
+        self.assertIn(qm.DEFERRED_BAND, t["band_labels"])
 
 
 class Disclaimer(unittest.TestCase):

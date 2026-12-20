@@ -2428,7 +2428,25 @@ vendors:
     source: vendor page as it stood on 2026-12-20 (rendered in a browser)
     words: 9356
     sha256: a5afb77a25b68fbcf56d9c624b9dffdd0b078bd364d1a1f311da67e010b5e052
-  quotes_found: 10/10
+  - role: sla
+    document: 'Clio Terms of Service, Exhibit A: Service Level Commitments and Support Services'
+    url: https://www.clio.com/tos/service-level-commitments/
+    source: vendor page as it stood on 2026-12-20 (rendered in a browser)
+    words: 1182
+    sha256: 253e174ca0d2ba85acdd127dcd4b4a8f6db21b75a51d8d8ebddf2bcbaf076299
+  - role: dpa
+    document: 'Clio Terms of Service, Exhibit B: Data Protection Addendum for GDPR Compliance'
+    url: https://www.clio.com/tos/data-protection-addendum/
+    source: vendor page as it stood on 2026-12-20 (rendered in a browser)
+    words: 2081
+    sha256: 7fc098c2ae5bf63225c617d48aefd9022d262d38e5037a5c7d7c1fb1c7bac29b
+  - role: other1
+    document: 'Clio Terms of Service, Exhibit C: Authorized Subprocessors'
+    url: https://www.clio.com/tos/subprocessors/
+    source: vendor page as it stood on 2026-12-20 (rendered in a browser)
+    words: 1098
+    sha256: d4a8e112e2a432896438737de4846a17ece419c2c431ecf78b064bef11cbfb65
+  quotes_found: 15/15
   quotes_not_found: []
   text_verified: true
 - vendor: Freshworks
@@ -2554,7 +2572,13 @@ vendors:
     source: vendor page as it stood on 2026-12-20 (rendered in a browser)
     words: 6591
     sha256: 2034854a8d4030b450e610f6b32e800333b32bd67d15d7a92d5cbaf60f370da7
-  quotes_found: 8/8
+  - role: dpa
+    document: LexisNexis Data Processing Addendum
+    url: https://www.lexisnexis.com/global/privacy/en/processor-terms.page
+    source: vendor page as it stood on 2026-12-20 (http, html)
+    words: 2039
+    sha256: 03c774c54bc27170673df43a8fb382c8e51b2c775791ec5c2e98082370d7eaf0
+  quotes_found: 13/13
   quotes_not_found: []
   text_verified: true
 - vendor: RingCentral

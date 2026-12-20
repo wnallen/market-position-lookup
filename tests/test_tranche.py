@@ -94,9 +94,15 @@ class Applied(unittest.TestCase):
                     # only the DPA terms, and a breach notice that was unclear, follow from this batch
                     moved = {x["field"] for x in rec["refreshed"] if x["batch"] == n}
                     self.assertEqual(sorted(moved), sorted(note["refreshed"]))
-                    self.assertLessEqual(moved, set(t.DPA_KEYS) | {"breach_notification"})
-                    for key in moved | (set(t.DPA_KEYS) & set(rh.PRESENCE)):
+                    roles = note.get("fetched_later") or ["dpa"]
+                    open_keys = (set(t.DPA_KEYS) | {"breach_notification"} if "dpa" in roles else set()) \
+                        | (set(t.SLA_KEYS) if "sla" in roles else set())
+                    self.assertLessEqual(moved, open_keys)
+                    for key in (moved | (open_keys - {"breach_notification"})) & set(rh.PRESENCE):
                         self.assertEqual(rh._status(rec["fields"], key), rh._status(new["fields"], key), (name, key))
+                    if "sla" in roles and rh._status(rec["fields"], "sla_commitment") == "present":
+                        self.assertEqual((rec["fields"]["sla_obligation"], rec["fields"]["sla_remedy"]),
+                                         t.sla_fields(rec["fields"], a, b)[:2])
                     self.assertEqual(rec["dpa_terms"]["sha256"],
                                      [d["sha256"] for d in part["texts"][name] if d["role"] == "dpa"][0])
                     self.assertEqual([d["sha256"] for d in man[name]["documents"]],
@@ -112,7 +118,7 @@ class Applied(unittest.TestCase):
                     self.assertEqual([d["sha256"] for d in man[name]["documents"]],
                                      [d["sha256"] for d in part["texts"][name]])
                 self.assertEqual(man[name]["quotes_not_found"], [])
-                if rh._status(rec["fields"], "sla_commitment") == "present":
+                if rh._status(rec["fields"], "sla_commitment") == "present" and "sla_commitment" not in later:
                     self.assertEqual((rec["fields"]["sla_obligation"], rec["fields"]["sla_remedy"]),
                                      t.sla_fields(rec["fields"], a, b)[:2])
 

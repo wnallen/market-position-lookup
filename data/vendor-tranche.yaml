@@ -3037,15 +3037,6 @@ not_obtained:
   reason: 'not read: tr.com could not be added to the build environment. The Data Processing Addendum was found
     on www.thomsonreuters.com and read in batch 2; it refers to the Data Security Addendum for audits and security
     measures'
-- vendor: LexisNexis
-  document: Data Processing Addendum
-  tried: https://www.lexisnexis.com/global/privacy/processing-terms.page
-  reason: the page returned no document to a rendered request; the record's DPA terms are unclear. The General Terms
-    were rendered once on 2026-12-20 and later requests the same day returned an empty page
-- vendor: Clio
-  document: Exhibits A to C (service levels, data protection addendum, subprocessors)
-  tried: https://www.clio.com/tos/
-  reason: the page lists the exhibits and does not hold their text
 batches:
   2:
     date: '2026-12-06'
@@ -3752,3 +3743,676 @@ batches:
     note: Qualtrics, listed as not obtained in batch 1, was fetched after success.qualtrics.com was allowed. Thomson
       Reuters' Data Processing Addendum was found on www.thomsonreuters.com, linked from the vendor's contracting
       page.
+  3:
+    date: '2026-12-06'
+    texts:
+      Clio:
+      - role: main
+        document: Clio Terms of Service (North America)
+        url: https://www.clio.com/tos/
+        source: vendor page as it stood on 2026-12-20 (rendered in a browser)
+        words: 9356
+        sha256: a5afb77a25b68fbcf56d9c624b9dffdd0b078bd364d1a1f311da67e010b5e052
+      - role: sla
+        document: 'Clio Terms of Service, Exhibit A: Service Level Commitments and Support Services'
+        url: https://www.clio.com/tos/service-level-commitments/
+        source: vendor page as it stood on 2026-12-20 (rendered in a browser)
+        words: 1182
+        sha256: 253e174ca0d2ba85acdd127dcd4b4a8f6db21b75a51d8d8ebddf2bcbaf076299
+      - role: dpa
+        document: 'Clio Terms of Service, Exhibit B: Data Protection Addendum for GDPR Compliance'
+        url: https://www.clio.com/tos/data-protection-addendum/
+        source: vendor page as it stood on 2026-12-20 (rendered in a browser)
+        words: 2081
+        sha256: 7fc098c2ae5bf63225c617d48aefd9022d262d38e5037a5c7d7c1fb1c7bac29b
+      - role: other1
+        document: 'Clio Terms of Service, Exhibit C: Authorized Subprocessors'
+        url: https://www.clio.com/tos/subprocessors/
+        source: vendor page as it stood on 2026-12-20 (rendered in a browser)
+        words: 1098
+        sha256: d4a8e112e2a432896438737de4846a17ece419c2c431ecf78b064bef11cbfb65
+      LexisNexis:
+      - role: main
+        document: LexisNexis General Terms and Conditions (US)
+        url: https://www.lexisnexis.com/en-us/terms/general/default.page
+        source: vendor page as it stood on 2026-12-20 (rendered in a browser)
+        words: 6591
+        sha256: 2034854a8d4030b450e610f6b32e800333b32bd67d15d7a92d5cbaf60f370da7
+      - role: dpa
+        document: LexisNexis Data Processing Addendum
+        url: https://www.lexisnexis.com/global/privacy/en/processor-terms.page
+        source: vendor page as it stood on 2026-12-20 (http, html)
+        words: 2039
+        sha256: 03c774c54bc27170673df43a8fb382c8e51b2c775791ec5c2e98082370d7eaf0
+    first:
+    - vendor: Clio
+      read: '2026-12-20'
+      reader_model: claude-opus (Agent model "opus")
+      documents_read:
+      - main
+      - sla
+      - dpa
+      - other1
+      segment: self-serve
+      segment_reason: Click-through online terms accepted by registering for the Service, for a business (legal-professional)
+        subscription bought online with free trials and in-app plan changes.
+      ai_product: false
+      governing_law: British Columbia, Canada
+      document_date: 'EFFECTIVE DATE: AUGUST 4, 2026'
+      sla_document: 'Exhibit A: Themis Service Level Commitments and Support Services (single SLA covering the Service)'
+      notes: 'ai_product false: practice-management SaaS with AI features (s.14), not AI-native. Training: s.14.6
+        bars training generalized LLMs on Confidential Information but allows de-identified aggregated Content/Output
+        to improve AI Services; scored no-training. customer_tfc absent: cancellation takes effect only at end of
+        term (non-renewal). Cap 11.2 = fees paid in prior six months; 11.1 carve-outs are not an elevated cap. subprocessor_notice
+        absent: DPA 3.2 says Themis will notify ''from time to time'' of Subprocessors engaged, with a 30-day objection
+        window, but no commitment to notify before processing starts; SCC Clause 9(a) only by reference. audit_reports
+        absent in DPA (SOC2 report offered only in main 5.4(d)). Termination: main has no customer right to terminate
+        for breach; vendor may discontinue without notice for material violation creating a Security Emergency (10.5),
+        so cure_period absent; 10.6 30-day cure leads only to suspension. Product Specific Terms (URL) and Privacy
+        Policy referred to but not supplied. DPA governed by Irish law.'
+      fields:
+        liability_cap:
+          status: present
+          quote: WILL NOT EXCEED THE TOTAL AMOUNT YOU HAVE PAID FOR THE SERVICE PURSUANT TO THE AGREEMENT WITHIN
+            THE SIX MONTH PERIOD BEFORE THE DATE THE CLAIM AROSE
+        auto_renewal:
+          status: present
+          quote: After the initial term, your subscription will automatically renew for successive terms equal in
+            length to your initial term, until cancelled in accordance with this Agreement.
+        customer_tfc:
+          status: absent
+        unilateral_amendment:
+          status: present
+          quote: Themis reserves the right to amend this Agreement. In the event of material changes to the Agreement,
+            Themis will notify Subscribers, by email, or by other reasonable means of these changes prior to their
+            enactment.
+        arbitration:
+          status: absent
+        class_action_waiver:
+          status: absent
+        vendor_ip_indemnity:
+          status: present
+          quote: 'Themis shall defend, indemnify and hold Subscriber harmless against any loss, damage or costs
+            (including reasonable attorneys’ fees) in connection with claims, demands, suits, or proceedings (“Claims”)
+            made or brought against Subscriber by a third party:'
+        warranty_disclaimer:
+          status: present
+          quote: THEMIS HEREBY DISCLAIMS ALL WARRANTIES OF ANY KIND, WHETHER EXPRESS, IMPLIED OR STATUTORY, INCLUDING,
+            BUT NOT LIMITED TO THE IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE
+        dpa_available:
+          status: present
+          quote: The parties agree to comply with the provisions of the Data Protection Addendum set out in Exhibit
+            B.
+        publicity_rights:
+          status: absent
+        output_ownership:
+          status: not-applicable
+        output_ip_indemnity:
+          status: not-applicable
+        model_deprecation_notice:
+          status: not-applicable
+        liability_supercap:
+          status: absent
+        sla_commitment:
+          status: present
+          quote: in the event the Service experiences an Uptime Percentage of less than 99.9% in any calendar month,
+            Themis will provide to Subscriber a credit (“SLC Credit”)
+          quote_source: sla
+        sla_credits_sole_remedy:
+          status: present
+          quote: The SLC Credit is Subscriber’s sole and exclusive remedy for any failure by Themis to meet any
+            performance obligations pertaining to the Service
+          quote_source: sla
+        breach_notification:
+          status: present
+          quote: Themis shall make such report within 72 hours after learning of the Security Breach.
+        suspension_right:
+          status: present
+          quote: Themis in its sole discretion has the right to suspend or discontinue providing the Service to
+            any Subscriber without notice for actions that are (a) in material violation of this Agreement and (b)
+            create a Security Emergency.
+        renewal_price_increase_cap:
+          status: absent
+        beta_carveout:
+          status: present
+          quote: Beta Services are provided “as is”, without warranty of any kind and without service levels or
+            support obligations.
+        sla_termination_right:
+          status: absent
+        subprocessor_notice:
+          status: absent
+        subprocessor_objection:
+          status: present
+          quote: If Subscriber (acting reasonably) objects to a new Subprocessor on grounds related to the protection
+            of Subscriber Personal Data only, then without prejudice to any right to terminate the Agreement
+          quote_source: dpa
+        data_deletion_at_exit:
+          status: present
+          quote: 'Themis will, at Subscriber’s election and within 90 (ninety) days of the date of termination of
+            the Agreement:'
+          quote_source: dpa
+        customer_audit_right:
+          status: present
+          quote: allow for and contribute to audits, including inspections, conducted by Subscriber (or a third
+            party auditor on Subscriber’s behalf and mandated by Subscriber)
+          quote_source: dpa
+        audit_reports:
+          status: absent
+        customer_termination_for_cause:
+          status: absent
+        cure_period:
+          status: absent
+        refund_on_termination_for_cause:
+          status: not-applicable
+        vendor_termination_for_convenience:
+          status: absent
+        customer_data_training:
+          value: no-training
+          quote: Subscriber’s use of AI Services does not grant Themis the right to use any of Subscriber’s Confidential
+            Information for the purpose of training generalized LLMs.
+        cap_basis: fees-lookback
+        sla_plan_scope: all-paid
+        cap_lookback_months: 6
+        breach_notification_hours: 72
+        sla_uptime_pct: 99.9
+        sla_max_credit_pct: 25
+        data_deletion_days: 90
+      instruction_like_text: []
+      quotes_not_found_recorded_unclear: []
+      rule_changes: []
+      sla_answers:
+        obligation:
+          value: firm
+          quote: 3. Scheduled Downtime and Guaranteed Uptime
+          quote_source: sla
+        credit:
+          status: present
+          quote: Themis will provide to Subscriber a credit (“SLC Credit”) equal to the credit percentage identified
+            in the table SLC Credits table below
+          quote_source: sla
+    - vendor: LexisNexis
+      read: '2026-12-20'
+      reader_model: claude-opus (Agent model "opus")
+      documents_read:
+      - main
+      - dpa
+      segment: enterprise
+      segment_reason: The GTC govern online services supplied under a separate subscription agreement with LN that
+        incorporates them by reference, for legal entities or government agencies.
+      ai_product: false
+      governing_law: New York
+      document_date: 'Effective Date: October 19, 2026.'
+      sla_document: null
+      notes: 'Cap is the LESSER of direct damages or fees paid in the prior 12 months (scored fees-lookback). Term,
+        renewal and pricing sit in the subscription Agreement (not supplied): auto_renewal and price cap unclear.
+        Main GTC give the customer only a change-triggered exit (9.1, with 30-day LN cure) and no for-breach right;
+        customer_tfc and customer_termination_for_cause scored absent on the GTC''s own termination section, though
+        the unsupplied Agreement may add rights. cure_period absent: the only breach-based vendor right (9.3) is
+        suspension/discontinuance without notice. No uptime figure anywhere; 4.8 efforts to maintain ''same service
+        levels'' on failover and 4.7''s reference to service credits under the Agreement suggest levels in the unsupplied
+        Agreement. ai_product false: research platform with AI features, not AI-native. Beta ''Alternate Features''
+        (4.1) only exclude remedies for removal, not warranties: absent. DPA annex points to LATAM, MEAA and US
+        addenda not supplied; Supplemental Terms, Sanctions Clause, BAA also not supplied.'
+      fields:
+        liability_cap:
+          status: present
+          quote: UNDER NO CIRCUMSTANCES WILL THE AGGREGATE LIABILITY OF THE COVERED PARTIES IN CONNECTION WITH ANY
+            CLAIM ARISING OUT OF OR RELATING TO THE ONLINE SERVICES OR MATERIALS OR THIS AGREEMENT EXCEED THE LESSER
+            OF YOUR ACTUAL DIRECT DAMAGES OR THE AMOUNT YOU PAID
+        auto_renewal:
+          status: unclear
+        customer_tfc:
+          status: absent
+        unilateral_amendment:
+          status: present
+          quote: These GTC, including the Supplemental Terms, the Online Services, and the Materials may be changed
+            by LN without notice to you upon posting on this site, provided that such changes will only be applied
+            prospectively
+        arbitration:
+          status: absent
+        class_action_waiver:
+          status: absent
+        vendor_ip_indemnity:
+          status: present
+          quote: LN at its option and expense, shall either defend or settle any action, and indemnify and hold
+            you harmless against, proceedings or damages of any kind or description based on a third party's claim
+            of patent, trademark, service mark, copyright or trade secret infringement
+        warranty_disclaimer:
+          status: present
+          quote: THE ONLINE SERVICES AND MATERIALS ARE PROVIDED ON AN “AS IS”, “AS AVAILABLE” BASIS AND LN AND EACH
+            THIRD-PARTY SUPPLIER OF MATERIALS EXPRESSLY DISCLAIMS ALL OTHER WARRANTIES WHATSOEVER.
+        dpa_available:
+          status: present
+          quote: Terms used but not defined in this section shall have the meanings ascribed to them in the DPA.
+        publicity_rights:
+          status: absent
+        output_ownership:
+          status: not-applicable
+        output_ip_indemnity:
+          status: not-applicable
+        model_deprecation_notice:
+          status: not-applicable
+        liability_supercap:
+          status: absent
+        sla_commitment:
+          status: absent
+        sla_credits_sole_remedy:
+          status: not-applicable
+        breach_notification:
+          status: present
+          quote: we will notify you without undue delay after becoming aware of a personal data breach and will
+            reasonably respond to your requests for further information
+          quote_source: dpa
+        suspension_right:
+          status: present
+          quote: If you breach these GTC, LN may, without notice, temporarily suspend or discontinue providing access
+            to the Online Services, as reasonably necessary to protect LN’s rights and interests under these GTC.
+        renewal_price_increase_cap:
+          status: unclear
+        beta_carveout:
+          status: absent
+        subprocessor_notice:
+          status: present
+          quote: We will inform you of any changes by updating the list on our website at least 14 days in advance.
+          quote_source: dpa
+        subprocessor_objection:
+          status: present
+          quote: You may object to such changes by notifying us within 14 days after the list is updated and describing
+            your reasons to object.
+          quote_source: dpa
+        data_deletion_at_exit:
+          status: present
+          quote: at your choice, delete or return to you all the personal data after the end of the provision of
+            services relating to processing and delete existing copies unless applicable law requires storage of
+            the personal data;
+          quote_source: dpa
+        customer_audit_right:
+          status: present
+          quote: allow for and contribute to audits, including inspections, conducted by you or another auditor
+            you mandate;
+          quote_source: dpa
+        audit_reports:
+          status: absent
+        customer_termination_for_cause:
+          status: absent
+        cure_period:
+          status: absent
+        refund_on_termination_for_cause:
+          status: not-applicable
+        vendor_termination_for_convenience:
+          status: present
+          quote: LN may terminate your Agreement for convenience with no less than 10 days written notice.
+          quote_source: main
+        customer_data_training:
+          value: no-training
+          quote: LN represents and warrants that Subscriber inputs, including Prompts and Subscriber Files submitted
+            by Subscriber into the AI Services, (i) will not be used by LN to train any large language model(s)
+        cap_basis: fees-lookback
+        cap_lookback_months: 12
+        subprocessor_notice_days: 14
+      instruction_like_text: []
+      quotes_not_found_recorded_unclear: []
+      rule_changes: []
+    second:
+    - vendor: Clio
+      read: '2026-12-20'
+      reader_model: claude-sonnet (Agent model "sonnet")
+      documents_read:
+      - main
+      - sla
+      - dpa
+      - other1
+      segment: self-serve
+      segment_reason: Click-through online terms (Terms of Service accepted by registering use) for a subscription
+        product bought online or on an order document; Clio has a separate Enterprise Subscription Agreement.
+      ai_product: false
+      governing_law: British Columbia, Canada
+      document_date: 'EFFECTIVE DATE: AUGUST 4, 2026'
+      sla_document: 'Exhibit A: Service Level Commitments and Support Services, section 3 (single SLA for the Service)'
+      notes: 'ai_product false: practice-management software with AI features (s14), so AI-only fields n/a. Training:
+        s14.6 bars training generalized LLMs but allows de-identified aggregated Content/Output to improve AI Services;
+        scored no-training. SLA: heading ''Guaranteed Uptime''; efforts wording governs only downtime notice; firm.
+        DPA 3.2 says Themis notifies of subprocessors ''from time to time'' with no advance commitment: absent.
+        Main has no customer for-cause termination; 10.5 vendor discontinuation is immediate (cure absent); 10.6
+        is suspension only. Refund on cause n/a. DPA applies to EEA/UK data only; dated 2022.'
+      fields:
+        liability_cap:
+          status: present
+          quote: SUBSCRIBER AGREES THAT THE LIABILITY OF THEMIS ARISING OUT OF ANY CLAIM IN ANY WAY CONNECTED WITH
+            THE SERVICE WILL NOT EXCEED THE TOTAL AMOUNT YOU HAVE PAID FOR THE SERVICE PURSUANT TO THE AGREEMENT
+            WITHIN THE SIX MONTH PERIOD BEFORE THE DATE THE CLAIM AROSE.
+        auto_renewal:
+          status: present
+          quote: After the initial term, your subscription will automatically renew for successive terms equal in
+            length to your initial term, until cancelled in accordance with this Agreement.
+        customer_tfc:
+          status: absent
+        unilateral_amendment:
+          status: present
+          quote: Themis reserves the right to amend this Agreement. In the event of material changes to the Agreement,
+            Themis will notify Subscribers, by email, or by other reasonable means of these changes prior to their
+            enactment.
+        arbitration:
+          status: absent
+        class_action_waiver:
+          status: absent
+        vendor_ip_indemnity:
+          status: present
+          quote: alleging that the Service, or use of the Service as contemplated hereunder (in each case excluding
+            Materials (as defined below) or Output), infringes a copyright, a U.S. patent issued as of the date
+            of final execution of this Agreement, or a trademark of a third party
+        warranty_disclaimer:
+          status: present
+          quote: THEMIS HEREBY DISCLAIMS ALL WARRANTIES OF ANY KIND, WHETHER EXPRESS, IMPLIED OR STATUTORY, INCLUDING,
+            BUT NOT LIMITED TO THE IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE
+        dpa_available:
+          status: present
+          quote: The parties agree to comply with the provisions of the Data Protection Addendum set out in Exhibit
+            B.
+        publicity_rights:
+          status: absent
+        output_ownership:
+          status: not-applicable
+        output_ip_indemnity:
+          status: not-applicable
+        model_deprecation_notice:
+          status: not-applicable
+        liability_supercap:
+          status: absent
+        sla_commitment:
+          status: present
+          quote: in the event the Service experiences an Uptime Percentage of less than 99.9% in any calendar month,
+            Themis will provide to Subscriber a credit (“SLC Credit”) equal to the credit percentage
+          quote_source: sla
+        sla_credits_sole_remedy:
+          status: present
+          quote: The SLC Credit is Subscriber’s sole and exclusive remedy for any failure by Themis to meet any
+            performance obligations pertaining to the Service, including, without limitation, any support obligations
+          quote_source: sla
+        breach_notification:
+          status: present
+          quote: Themis shall report to Subscriber, with all relevant details (except those which could prejudice
+            the security of data uploaded by other customers), any event that Themis reasonably believes represents
+            unauthorized access to, disclosure of, use of, or damage to Content
+        suspension_right:
+          status: present
+          quote: Themis in its sole discretion has the right to suspend or discontinue providing the Service to
+            any Subscriber without notice for actions that are (a) in material violation of this Agreement and (b)
+            create a Security Emergency.
+        renewal_price_increase_cap:
+          status: absent
+        beta_carveout:
+          status: present
+          quote: Beta Services are provided “as is”, without warranty of any kind and without service levels or
+            support obligations.
+        sla_termination_right:
+          status: absent
+        subprocessor_notice:
+          status: absent
+        subprocessor_objection:
+          status: present
+          quote: If Subscriber (acting reasonably) objects to a new Subprocessor on grounds related to the protection
+            of Subscriber Personal Data only, then without prejudice to any right to terminate the Agreement
+          quote_source: dpa
+        data_deletion_at_exit:
+          status: present
+          quote: 'Subject to 7.2 below, Themis will, at Subscriber’s election and within 90 (ninety) days of the
+            date of termination of the Agreement:'
+          quote_source: dpa
+        customer_audit_right:
+          status: present
+          quote: Themis will, upon Subscriber’s reasonable request and at Subscriber’s expense, allow for and contribute
+            to audits, including inspections, conducted by Subscriber
+          quote_source: dpa
+        audit_reports:
+          status: absent
+        customer_termination_for_cause:
+          status: absent
+        cure_period:
+          status: absent
+        refund_on_termination_for_cause:
+          status: not-applicable
+        vendor_termination_for_convenience:
+          status: absent
+        customer_data_training:
+          value: no-training
+          quote: Subscriber’s use of AI Services does not grant Themis the right to use any of Subscriber’s Confidential
+            Information for the purpose of training generalized LLMs.
+        cap_basis: fees-lookback
+        sla_plan_scope: all-paid
+        cap_lookback_months: 6
+        breach_notification_hours: 72
+        sla_uptime_pct: 99.9
+        sla_max_credit_pct: 25
+        data_deletion_days: 90
+      instruction_like_text: []
+      quotes_not_found_recorded_unclear: []
+      rule_changes: []
+      sla_answers:
+        obligation:
+          value: firm
+          quote: in the event the Service experiences an Uptime Percentage of less than 99.9% in any calendar month,
+            Themis will provide to Subscriber a credit (“SLC Credit”) equal to the credit percentage
+          quote_source: sla
+        credit:
+          status: present
+          quote: Themis will issue SLC Credits, as determined in its sole discretion, either on future billing cycles
+            or as a refund against annual fees paid.
+          quote_source: sla
+    - vendor: LexisNexis
+      read: '2026-12-20'
+      reader_model: claude-sonnet (Agent model "sonnet")
+      documents_read:
+      - main
+      - dpa
+      segment: enterprise
+      segment_reason: General terms incorporated into a subscription agreement that LexisNexis signs with business
+        and government customers.
+      ai_product: false
+      governing_law: New York
+      document_date: 'Effective Date: October 19, 2026.'
+      sla_document: null
+      notes: 'Main GTC incorporates a separate subscription Agreement (not supplied): auto_renewal and renewal price
+        cap are unclear. No SLA text or uptime figure; 4.8 efforts language has no number. ai_product false: legal
+        research service with AI features. Cap is lesser of direct damages or 12 months'' fees. Customer may terminate
+        only after a Section 8 change (9.1), not for breach; 9.3 lets LN discontinue access for breach without notice
+        (scored cure absent). Section 4.1 trial features: no refund/remedy, not scored as beta carve-out. Training:
+        no-training covers inputs/prompts/files.'
+      fields:
+        liability_cap:
+          status: present
+          quote: UNDER NO CIRCUMSTANCES WILL THE AGGREGATE LIABILITY OF THE COVERED PARTIES IN CONNECTION WITH ANY
+            CLAIM ARISING OUT OF OR RELATING TO THE ONLINE SERVICES OR MATERIALS OR THIS AGREEMENT EXCEED THE LESSER
+            OF YOUR ACTUAL DIRECT DAMAGES OR THE AMOUNT YOU PAID FOR THE ONLINE SERVICES IN THE 12 MONTH
+        auto_renewal:
+          status: unclear
+        customer_tfc:
+          status: absent
+        unilateral_amendment:
+          status: present
+          quote: These GTC, including the Supplemental Terms, the Online Services, and the Materials may be changed
+            by LN without notice to you upon posting on this site
+        arbitration:
+          status: absent
+        class_action_waiver:
+          status: absent
+        vendor_ip_indemnity:
+          status: present
+          quote: LN at its option and expense, shall either defend or settle any action, and indemnify and hold
+            you harmless against, proceedings or damages of any kind or description based on a third party's claim
+            of patent, trademark
+        warranty_disclaimer:
+          status: present
+          quote: THE ONLINE SERVICES AND MATERIALS ARE PROVIDED ON AN “AS IS”, “AS AVAILABLE” BASIS AND LN AND EACH
+            THIRD-PARTY SUPPLIER OF MATERIALS EXPRESSLY DISCLAIMS ALL OTHER WARRANTIES WHATSOEVER.
+        dpa_available:
+          status: present
+          quote: we will process such information in accordance with the data protection laws, the LexisNexis Privacy
+            Policy at https://www.lexisnexis.com/global/privacy/privacy-policy.page and the LexisNexis Data Processing
+            Addendum
+        publicity_rights:
+          status: absent
+        output_ownership:
+          status: not-applicable
+        output_ip_indemnity:
+          status: not-applicable
+        model_deprecation_notice:
+          status: not-applicable
+        liability_supercap:
+          status: absent
+        sla_commitment:
+          status: absent
+        sla_credits_sole_remedy:
+          status: not-applicable
+        breach_notification:
+          status: present
+          quote: we will notify you without undue delay after becoming aware of a personal data breach and will
+            reasonably respond to your requests for further information
+          quote_source: dpa
+        suspension_right:
+          status: present
+          quote: If you breach these GTC, LN may, without notice, temporarily suspend or discontinue providing access
+            to the Online Services, as reasonably necessary to protect LN’s rights and interests under these GTC.
+        renewal_price_increase_cap:
+          status: unclear
+        beta_carveout:
+          status: absent
+        subprocessor_notice:
+          status: present
+          quote: We will inform you of any changes by updating the list on our website at least 14 days in advance.
+          quote_source: dpa
+        subprocessor_objection:
+          status: present
+          quote: You may object to such changes by notifying us within 14 days after the list is updated and describing
+            your reasons to object.
+          quote_source: dpa
+        data_deletion_at_exit:
+          status: present
+          quote: at your choice, delete or return to you all the personal data after the end of the provision of
+            services relating to processing and delete existing copies unless applicable law requires storage of
+            the personal data
+          quote_source: dpa
+        customer_audit_right:
+          status: present
+          quote: allow for and contribute to audits, including inspections, conducted by you or another auditor
+            you mandate
+          quote_source: dpa
+        audit_reports:
+          status: absent
+        customer_termination_for_cause:
+          status: absent
+        cure_period:
+          status: absent
+        refund_on_termination_for_cause:
+          status: not-applicable
+        vendor_termination_for_convenience:
+          status: present
+          quote: LN may terminate your Agreement for convenience with no less than 10 days written notice.
+          quote_source: main
+        customer_data_training:
+          value: no-training
+          quote: LN represents and warrants that Subscriber inputs, including Prompts and Subscriber Files submitted
+            by Subscriber into the AI Services, (i) will not be used by LN to train any large language model(s)
+        cap_basis: fees-lookback
+        cap_lookback_months: 12
+        subprocessor_notice_days: 14
+      instruction_like_text: []
+      quotes_not_found_recorded_unclear: []
+      rule_changes: []
+    adjudicators: {}
+    calls: []
+    applied:
+      'on': '2026-12-20'
+      vendors:
+        Clio:
+          dpa_fetched_later: true
+          fetched_later:
+          - dpa
+          - sla
+          refreshed:
+          - audit_reports
+          - customer_audit_right
+          - data_deletion_at_exit
+          - data_deletion_days
+          - sla_commitment
+          - sla_credits_sole_remedy
+          - sla_max_credit_pct
+          - sla_plan_scope
+          - sla_termination_right
+          - sla_uptime_pct
+          - subprocessor_notice
+          - subprocessor_objection
+          unresolved_recorded_unclear: []
+          other_calls_compared_not_applied:
+            calls: 26
+            first_reading_agrees: 26
+            second_reading_agrees: 26
+            differing: []
+          sla:
+            obligation:
+            - firm
+            - firm
+            credit:
+            - present
+            - present
+        LexisNexis:
+          dpa_fetched_later: true
+          fetched_later:
+          - dpa
+          refreshed:
+          - audit_reports
+          - breach_notification
+          - customer_audit_right
+          - data_deletion_at_exit
+          - subprocessor_notice
+          - subprocessor_notice_days
+          - subprocessor_objection
+          unresolved_recorded_unclear: []
+          other_calls_compared_not_applied:
+            calls: 28
+            first_reading_agrees: 25
+            second_reading_agrees: 25
+            differing:
+            - field: customer_tfc
+              record: unclear
+              first: absent
+              second: absent
+            - field: customer_termination_for_cause
+              record: unclear
+              first: absent
+              second: absent
+            - field: cure_period
+              record: unclear
+              first: absent
+              second: absent
+    census:
+      what: 'the two readings of each vendor added on 2026-12-20 compared, every difference adjudicated twice: a
+        census of the vendors added, not a draw. It never enters the per-field accuracy of the seeded audits.'
+      first_reader:
+      - claude-opus (Agent model "opus")
+      second_reader:
+      - claude-sonnet (Agent model "sonnet")
+      adjudicators: {}
+      vendors:
+        Clio:
+          compared: 36
+          agreed: 36
+          resolved_for_first: 0
+          resolved_for_second: 0
+          unresolved: 0
+        LexisNexis:
+          compared: 28
+          agreed: 28
+          resolved_for_first: 0
+          resolved_for_second: 0
+          unresolved: 0
+      total:
+        compared: 64
+        agreed: 64
+        resolved_for_first: 0
+        resolved_for_second: 0
+        unresolved: 0
+    note: 'LexisNexis''s Data Processing Addendum is at a language-specific address (/global/privacy/en/processor-terms.page)
+      linked from the page tried in batch 1, which is a language index. Clio''s three exhibits are linked from its
+      terms page once it is rendered in a browser. Main terms were not fetched again: the texts read in batch 1
+      were used (same SHA-256).'

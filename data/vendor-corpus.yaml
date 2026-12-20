@@ -19990,6 +19990,22 @@ vendors:
     accepted by registering and paid by card, though they also refer to Order Documents.
   v2_assessed: '2026-12-20'
   v2_basis: the vendor's published documents as fetched on 2026-12-20, read in full by two readers apart
+  supplements:
+  - name: sla
+    document: 'Clio Terms of Service, Exhibit A: Service Level Commitments and Support Services'
+    url: https://www.clio.com/tos/service-level-commitments/
+    source: vendor page as it stood on 2026-12-20 (rendered in a browser)
+    read: '2026-12-20'
+  - name: dpa
+    document: 'Clio Terms of Service, Exhibit B: Data Protection Addendum for GDPR Compliance'
+    url: https://www.clio.com/tos/data-protection-addendum/
+    source: vendor page as it stood on 2026-12-20 (rendered in a browser)
+    read: '2026-12-20'
+  - name: other1
+    document: 'Clio Terms of Service, Exhibit C: Authorized Subprocessors'
+    url: https://www.clio.com/tos/subprocessors/
+    source: vendor page as it stood on 2026-12-20 (rendered in a browser)
+    read: '2026-12-20'
   notes: 'Only the main terms were supplied. Exhibit A (Service Level Commitments), Exhibit B (DPA), Exhibit C (subprocessors)
     and the Product Specific Terms are incorporated but absent, so SLA and all five DPA fields are unclear (main 5.4(d) offers
     SOC2/SOC3 reports, 8.2/10.7 give 90-day retrieval then deletion, but DPA fields are read from dpa alone). ai_product false:
@@ -19998,7 +20014,9 @@ vendors:
     LLMs''; de-identified aggregate use to improve AI Services treated as not training. No customer termination-for-breach
     right; cure_period scored on vendor''s immediate discontinuation right in 10.5 (10.6 30-day path is suspension only).
     Liability cap carve-outs (confidentiality, security, indemnity) are exclusions, not a super-cap. (Added 2026-12-20: first
-    reading, corrected where both adjudicators found for the second; data/vendor-tranche.yaml. Outside the seeded audits.)'
+    reading, corrected where both adjudicators found for the second; data/vendor-tranche.yaml. Outside the seeded audits.)
+    DPA and SLA fetched and read by two readers on 2026-12-20 (batch 3): only their own terms (and, with a DPA, an unclear
+    breach notification) were open to change.'
   fields:
     liability_cap:
       status: present
@@ -20040,10 +20058,6 @@ vendors:
       status: not-applicable
     liability_supercap:
       status: absent
-    sla_commitment:
-      status: unclear
-    sla_credits_sole_remedy:
-      status: unclear
     breach_notification:
       status: present
       quote: Themis shall make such report within 72 hours after learning of the Security Breach.
@@ -20056,16 +20070,6 @@ vendors:
     beta_carveout:
       status: present
       quote: Beta Services are provided “as is”, without warranty of any kind and without service levels or support obligations.
-    subprocessor_notice:
-      status: unclear
-    subprocessor_objection:
-      status: unclear
-    data_deletion_at_exit:
-      status: unclear
-    customer_audit_right:
-      status: unclear
-    audit_reports:
-      status: unclear
     customer_termination_for_cause:
       status: absent
     cure_period:
@@ -20081,6 +20085,52 @@ vendors:
     cap_basis: fees-lookback
     cap_lookback_months: 6
     breach_notification_hours: 72
+    subprocessor_notice:
+      status: absent
+    subprocessor_objection:
+      status: present
+      quote: If Subscriber (acting reasonably) objects to a new Subprocessor on grounds related to the protection of Subscriber
+        Personal Data only, then without prejudice to any right to terminate the Agreement
+      quote_source: dpa
+    data_deletion_at_exit:
+      status: present
+      quote: 'Themis will, at Subscriber’s election and within 90 (ninety) days of the date of termination of the Agreement:'
+      quote_source: dpa
+    customer_audit_right:
+      status: present
+      quote: allow for and contribute to audits, including inspections, conducted by Subscriber (or a third party auditor
+        on Subscriber’s behalf and mandated by Subscriber)
+      quote_source: dpa
+    audit_reports:
+      status: absent
+    data_deletion_days: 90
+    sla_commitment:
+      status: present
+      quote: in the event the Service experiences an Uptime Percentage of less than 99.9% in any calendar month, Themis will
+        provide to Subscriber a credit (“SLC Credit”)
+      quote_source: sla
+    sla_credits_sole_remedy:
+      status: present
+      quote: The SLC Credit is Subscriber’s sole and exclusive remedy for any failure by Themis to meet any performance obligations
+        pertaining to the Service
+      quote_source: sla
+    sla_termination_right:
+      status: absent
+    sla_plan_scope: all-paid
+    sla_uptime_pct: 99.9
+    sla_max_credit_pct: 25
+    sla_obligation: firm
+    sla_remedy: credit
+  sla_document: 'Exhibit A: Themis Service Level Commitments and Support Services (single SLA covering the Service)'
+  dpa_terms:
+    read: '2026-12-20'
+    reader: claude-opus (Agent model "opus")
+    second_reader: claude-sonnet (Agent model "sonnet")
+    document: 'Clio Terms of Service, Exhibit B: Data Protection Addendum for GDPR Compliance'
+    url: https://www.clio.com/tos/data-protection-addendum/
+    source: vendor page as it stood on 2026-12-20 (rendered in a browser)
+    sha256: 7fc098c2ae5bf63225c617d48aefd9022d262d38e5037a5c7d7c1fb1c7bac29b
+    tranche: '2026-12-20'
   termination_terms:
     read: '2026-12-20'
     reader: claude-opus (Agent model "opus")
@@ -20090,6 +20140,79 @@ vendors:
     source: vendor page as it stood on 2026-12-20 (rendered in a browser)
     sha256: a5afb77a25b68fbcf56d9c624b9dffdd0b078bd364d1a1f311da67e010b5e052
     tranche: '2026-12-20'
+  refreshed:
+  - field: audit_reports
+    was: unclear
+    now: absent
+    'on': '2026-12-20'
+    batch: 3
+    basis: the DPA and SLA fetched after the vendor was added (scripts/vendor_tranche.py, data/vendor-tranche.yaml)
+  - field: customer_audit_right
+    was: unclear
+    now: present
+    'on': '2026-12-20'
+    batch: 3
+    basis: the DPA and SLA fetched after the vendor was added (scripts/vendor_tranche.py, data/vendor-tranche.yaml)
+  - field: data_deletion_at_exit
+    was: unclear
+    now: present
+    'on': '2026-12-20'
+    batch: 3
+    basis: the DPA and SLA fetched after the vendor was added (scripts/vendor_tranche.py, data/vendor-tranche.yaml)
+  - field: data_deletion_days
+    was: null
+    now: 90
+    'on': '2026-12-20'
+    batch: 3
+    basis: the DPA and SLA fetched after the vendor was added (scripts/vendor_tranche.py, data/vendor-tranche.yaml)
+  - field: sla_commitment
+    was: unclear
+    now: present
+    'on': '2026-12-20'
+    batch: 3
+    basis: the DPA and SLA fetched after the vendor was added (scripts/vendor_tranche.py, data/vendor-tranche.yaml)
+  - field: sla_credits_sole_remedy
+    was: unclear
+    now: present
+    'on': '2026-12-20'
+    batch: 3
+    basis: the DPA and SLA fetched after the vendor was added (scripts/vendor_tranche.py, data/vendor-tranche.yaml)
+  - field: sla_max_credit_pct
+    was: null
+    now: 25
+    'on': '2026-12-20'
+    batch: 3
+    basis: the DPA and SLA fetched after the vendor was added (scripts/vendor_tranche.py, data/vendor-tranche.yaml)
+  - field: sla_plan_scope
+    was: null
+    now: all-paid
+    'on': '2026-12-20'
+    batch: 3
+    basis: the DPA and SLA fetched after the vendor was added (scripts/vendor_tranche.py, data/vendor-tranche.yaml)
+  - field: sla_termination_right
+    was: null
+    now: absent
+    'on': '2026-12-20'
+    batch: 3
+    basis: the DPA and SLA fetched after the vendor was added (scripts/vendor_tranche.py, data/vendor-tranche.yaml)
+  - field: sla_uptime_pct
+    was: null
+    now: 99.9
+    'on': '2026-12-20'
+    batch: 3
+    basis: the DPA and SLA fetched after the vendor was added (scripts/vendor_tranche.py, data/vendor-tranche.yaml)
+  - field: subprocessor_notice
+    was: unclear
+    now: absent
+    'on': '2026-12-20'
+    batch: 3
+    basis: the DPA and SLA fetched after the vendor was added (scripts/vendor_tranche.py, data/vendor-tranche.yaml)
+  - field: subprocessor_objection
+    was: unclear
+    now: present
+    'on': '2026-12-20'
+    batch: 3
+    basis: the DPA and SLA fetched after the vendor was added (scripts/vendor_tranche.py, data/vendor-tranche.yaml)
   tranche: '2026-12-20'
 - vendor: Freshworks
   document: Freshworks Terms of Service
@@ -21110,6 +21233,12 @@ vendors:
     agency) has with LN for specific Online Services, and declare the Agreement a commercial, not consumer, transaction.
   v2_assessed: '2026-12-20'
   v2_basis: the vendor's published documents as fetched on 2026-12-20, read in full by two readers apart
+  supplements:
+  - name: dpa
+    document: LexisNexis Data Processing Addendum
+    url: https://www.lexisnexis.com/global/privacy/en/processor-terms.page
+    source: vendor page as it stood on 2026-12-20 (http, html)
+    read: '2026-12-20'
   notes: 'Only the US GTC were supplied; the subscription Agreement (term, renewal, pricing, general termination), Supplemental
     Terms, Sanctions Clause and the linked DPA were not, so renewal, TfC, price cap, breach notification, the five DPA fields
     and customer for-cause termination/cure are unclear. Section 9 gives the customer only a change-triggered exit (with a
@@ -21119,7 +21248,8 @@ vendors:
     ''Alternate Features'' but does not exclude them from warranty, SLA, support or indemnity, so beta_carveout absent. Section
     4.8 efforts on service levels states no number: sla absent. Section 12.5 bars name use without consent: publicity absent.
     Jury waiver only; no arbitration. (Added 2026-12-20: first reading, corrected where both adjudicators found for the second;
-    data/vendor-tranche.yaml. Outside the seeded audits.)'
+    data/vendor-tranche.yaml. Outside the seeded audits.) DPA fetched and read by two readers on 2026-12-20 (batch 3): only
+    the DPA terms and an unclear breach notification were open to change.'
   fields:
     liability_cap:
       status: present
@@ -21163,7 +21293,10 @@ vendors:
     sla_credits_sole_remedy:
       status: not-applicable
     breach_notification:
-      status: unclear
+      status: present
+      quote: we will notify you without undue delay after becoming aware of a personal data breach and will reasonably respond
+        to your requests for further information
+      quote_source: dpa
     suspension_right:
       status: present
       quote: If you breach these GTC, LN may, without notice, temporarily suspend or discontinue providing access to the Online
@@ -21172,16 +21305,6 @@ vendors:
       status: unclear
     beta_carveout:
       status: absent
-    subprocessor_notice:
-      status: unclear
-    subprocessor_objection:
-      status: unclear
-    data_deletion_at_exit:
-      status: unclear
-    customer_audit_right:
-      status: unclear
-    audit_reports:
-      status: unclear
     customer_termination_for_cause:
       status: unclear
     cure_period:
@@ -21198,6 +21321,36 @@ vendors:
         into the AI Services, (i) will not be used by LN to train any large language model(s)
     cap_basis: fees-lookback
     cap_lookback_months: 12
+    subprocessor_notice:
+      status: present
+      quote: We will inform you of any changes by updating the list on our website at least 14 days in advance.
+      quote_source: dpa
+    subprocessor_objection:
+      status: present
+      quote: You may object to such changes by notifying us within 14 days after the list is updated and describing your reasons
+        to object.
+      quote_source: dpa
+    data_deletion_at_exit:
+      status: present
+      quote: at your choice, delete or return to you all the personal data after the end of the provision of services relating
+        to processing and delete existing copies unless applicable law requires storage of the personal data;
+      quote_source: dpa
+    customer_audit_right:
+      status: present
+      quote: allow for and contribute to audits, including inspections, conducted by you or another auditor you mandate;
+      quote_source: dpa
+    audit_reports:
+      status: absent
+    subprocessor_notice_days: 14
+  dpa_terms:
+    read: '2026-12-20'
+    reader: claude-opus (Agent model "opus")
+    second_reader: claude-sonnet (Agent model "sonnet")
+    document: LexisNexis Data Processing Addendum
+    url: https://www.lexisnexis.com/global/privacy/en/processor-terms.page
+    source: vendor page as it stood on 2026-12-20 (http, html)
+    sha256: 03c774c54bc27170673df43a8fb382c8e51b2c775791ec5c2e98082370d7eaf0
+    tranche: '2026-12-20'
   termination_terms:
     read: '2026-12-20'
     reader: claude-opus (Agent model "opus")
@@ -21207,6 +21360,49 @@ vendors:
     source: vendor page as it stood on 2026-12-20 (rendered in a browser)
     sha256: 2034854a8d4030b450e610f6b32e800333b32bd67d15d7a92d5cbaf60f370da7
     tranche: '2026-12-20'
+  refreshed:
+  - field: audit_reports
+    was: unclear
+    now: absent
+    'on': '2026-12-20'
+    batch: 3
+    basis: the DPA fetched after the vendor was added (scripts/vendor_tranche.py, data/vendor-tranche.yaml)
+  - field: breach_notification
+    was: unclear
+    now: present
+    'on': '2026-12-20'
+    batch: 3
+    basis: the DPA fetched after the vendor was added (scripts/vendor_tranche.py, data/vendor-tranche.yaml)
+  - field: customer_audit_right
+    was: unclear
+    now: present
+    'on': '2026-12-20'
+    batch: 3
+    basis: the DPA fetched after the vendor was added (scripts/vendor_tranche.py, data/vendor-tranche.yaml)
+  - field: data_deletion_at_exit
+    was: unclear
+    now: present
+    'on': '2026-12-20'
+    batch: 3
+    basis: the DPA fetched after the vendor was added (scripts/vendor_tranche.py, data/vendor-tranche.yaml)
+  - field: subprocessor_notice
+    was: unclear
+    now: present
+    'on': '2026-12-20'
+    batch: 3
+    basis: the DPA fetched after the vendor was added (scripts/vendor_tranche.py, data/vendor-tranche.yaml)
+  - field: subprocessor_notice_days
+    was: null
+    now: 14
+    'on': '2026-12-20'
+    batch: 3
+    basis: the DPA fetched after the vendor was added (scripts/vendor_tranche.py, data/vendor-tranche.yaml)
+  - field: subprocessor_objection
+    was: unclear
+    now: present
+    'on': '2026-12-20'
+    batch: 3
+    basis: the DPA fetched after the vendor was added (scripts/vendor_tranche.py, data/vendor-tranche.yaml)
   tranche: '2026-12-20'
 - vendor: RingCentral
   document: RingCentral Online Terms of Service (United States)

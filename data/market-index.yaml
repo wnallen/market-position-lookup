@@ -16144,14 +16144,14 @@ positions:
     hypothesis: 'The vendor''s public customer terms contain: Quantified service-level commitment (SLA).'
     strata:
       all:
-        n: 118
-        present: 51
+        n: 119
+        present: 52
         absent: 67
-        unclear_excluded: 6
-        prevalence: 0.4322
+        unclear_excluded: 5
+        prevalence: 0.437
         wilson95:
-        - 0.3464
-        - 0.5223
+        - 0.3512
+        - 0.5267
         vendors:
           absent:
           - 37signals
@@ -16231,6 +16231,7 @@ positions:
           - Baseten
           - Berget AI
           - Brevo
+          - Clio
           - Cohere
           - Confluent
           - Coupa
@@ -16275,7 +16276,6 @@ positions:
           - Zuora
           unclear:
           - Cisco
-          - Clio
           - Freshworks
           - Groq
           - Modal
@@ -16350,14 +16350,14 @@ positions:
           - Modal
           - Zendesk
       segment-self-serve:
-        n: 42
-        present: 16
+        n: 43
+        present: 17
         absent: 26
-        unclear_excluded: 2
-        prevalence: 0.381
+        unclear_excluded: 1
+        prevalence: 0.3953
         wilson95:
-        - 0.25
-        - 0.5319
+        - 0.2637
+        - 0.5442
         vendors:
           absent:
           - AI21 Labs
@@ -16391,6 +16391,7 @@ positions:
           - AssemblyAI
           - Berget AI
           - Brevo
+          - Clio
           - Confluent
           - Fastly
           - Google Cloud Platform
@@ -16404,7 +16405,6 @@ positions:
           - Twilio
           - WP Engine
           unclear:
-          - Clio
           - Groq
       segment-prosumer:
         n: 24
@@ -16520,6 +16520,8 @@ positions:
       Berget AI: Berget will use commercially reasonable efforts to maintain a Monthly Uptime Percentage of at least
         99.5%
       Brevo: We will endeavor to maintain an average monthly availability of 99.8% of the Software.
+      Clio: in the event the Service experiences an Uptime Percentage of less than 99.9% in any calendar month,
+        Themis will provide to Subscriber a credit (“SLC Credit”)
       Cohere: Cohere will use commercially reasonable efforts to make the Cohere API SaaS Services available on
         a 24 x 7 x 365 basis with an objective of
       Confluent: During Customer’s use of the Cloud Service, Confluent will use commercially reasonable efforts
@@ -16719,14 +16721,14 @@ positions:
       The vendor''s public customer terms contain: Service credits as sole remedy for SLA failure.'
     strata:
       all:
-        n: 51
-        present: 40
+        n: 52
+        present: 41
         absent: 11
-        unclear_excluded: 6
-        prevalence: 0.7843
+        unclear_excluded: 5
+        prevalence: 0.7885
         wilson95:
-        - 0.6537
-        - 0.8751
+        - 0.6597
+        - 0.8776
         not_applicable: 67
         vendors:
           not-applicable:
@@ -16804,6 +16806,7 @@ positions:
           - AssemblyAI
           - Atlassian
           - Berget AI
+          - Clio
           - Cohere
           - Confluent
           - Coupa
@@ -16852,7 +16855,6 @@ positions:
           - ZoomInfo
           unclear:
           - Cisco
-          - Clio
           - Freshworks
           - Groq
           - Modal
@@ -16929,14 +16931,14 @@ positions:
           - Modal
           - Zendesk
       segment-self-serve:
-        n: 16
-        present: 13
+        n: 17
+        present: 14
         absent: 3
-        unclear_excluded: 2
-        prevalence: 0.8125
+        unclear_excluded: 1
+        prevalence: 0.8235
         wilson95:
-        - 0.5699
-        - 0.9341
+        - 0.5897
+        - 0.9381
         not_applicable: 26
         vendors:
           not-applicable:
@@ -16970,6 +16972,7 @@ positions:
           - Amazon Web Services
           - AssemblyAI
           - Berget AI
+          - Clio
           - Confluent
           - Google Cloud Platform
           - HubSpot
@@ -16985,7 +16988,6 @@ positions:
           - Fastly
           - Sourcegraph
           unclear:
-          - Clio
           - Groq
       segment-prosumer:
         n: 1
@@ -17099,6 +17101,8 @@ positions:
       Atlassian: Service Credits are Customer’s exclusive remedy and Atlassian’s entire liability for Atlassian’s
         failure to meet the Service Level Commitment
       Berget AI: The compensation in Section 7 is the Customer’s sole remedy for any interruption of the Services
+      Clio: The SLC Credit is Subscriber’s sole and exclusive remedy for any failure by Themis to meet any performance
+        obligations pertaining to the Service
       Cohere: The Service Level Credits are Customer’s sole and exclusive remedy and Cohere’s sole and entire obligation
         and liability in respect of any failure of Cohere to
       Confluent: Service Credits are Customer’s sole and exclusive remedy for any unavailability of the Cloud Service
@@ -17292,14 +17296,14 @@ positions:
     hypothesis: 'The vendor''s public customer terms contain: Security-incident / data-breach notification commitment.'
     strata:
       all:
-        n: 113
-        present: 95
+        n: 114
+        present: 96
         absent: 18
-        unclear_excluded: 11
-        prevalence: 0.8407
+        unclear_excluded: 10
+        prevalence: 0.8421
         wilson95:
-        - 0.7622
-        - 0.8968
+        - 0.7642
+        - 0.8977
         vendors:
           present:
           - 37signals
@@ -17352,6 +17356,7 @@ positions:
           - Klaviyo
           - LaunchDarkly
           - Legora
+          - LexisNexis
           - Linear
           - Microsoft
           - Miro
@@ -17405,7 +17410,6 @@ positions:
           - Elastic
           - HackerOne
           - Intric
-          - LexisNexis
           - Meta (Llama API)
           - Scribe
           - Tresorit
@@ -17429,13 +17433,13 @@ positions:
           - Together AI
           - Vimeo
       segment-enterprise:
-        n: 50
-        present: 49
+        n: 51
+        present: 50
         absent: 1
-        unclear_excluded: 6
-        prevalence: 0.98
+        unclear_excluded: 5
+        prevalence: 0.9804
         wilson95:
-        - 0.895
+        - 0.897
         - 0.9965
         vendors:
           present:
@@ -17465,6 +17469,7 @@ positions:
           - Ironclad
           - LaunchDarkly
           - Legora
+          - LexisNexis
           - Microsoft
           - Modal
           - New Relic
@@ -17494,7 +17499,6 @@ positions:
           - Elastic
           - HackerOne
           - Intric
-          - LexisNexis
           absent:
           - Scale AI
       segment-self-serve:
@@ -17751,6 +17755,8 @@ positions:
         becomes aware without undue delay and in any event no later than seventy-two (72) hours following such confirmation.
       Legora: Legora shall inform the Subscriber without undue delay and at the latest within 36 hours from becoming
         aware of a Personal Data breach.
+      LexisNexis: we will notify you without undue delay after becoming aware of a personal data breach and will
+        reasonably respond to your requests for further information
       Linear: In the event of a Personal Data Breach, Linear shall, without undue delay, inform Customer of the
         Personal Data Breach
       Microsoft: Microsoft will promptly and without undue delay (1) notify Customer of the Security Incident
@@ -20137,14 +20143,14 @@ positions:
       customer terms contain: DPA: advance notice of new subprocessors.'
     strata:
       all:
-        n: 91
-        present: 89
-        absent: 2
-        unclear_excluded: 12
-        prevalence: 0.978
+        n: 93
+        present: 90
+        absent: 3
+        unclear_excluded: 10
+        prevalence: 0.9677
         wilson95:
-        - 0.9234
-        - 0.994
+        - 0.9094
+        - 0.989
         not_applicable: 21
         vendors:
           present:
@@ -20196,6 +20202,7 @@ positions:
           - Klaviyo
           - LaunchDarkly
           - Legora
+          - LexisNexis
           - Linear
           - Microsoft
           - Miro
@@ -20240,10 +20247,8 @@ positions:
           unclear:
           - AI21 Labs
           - Automattic (WordPress.com)
-          - Clio
           - DeepL
           - Intric
-          - LexisNexis
           - Meta (Llama API)
           - Plausible Analytics
           - Scribe
@@ -20274,16 +20279,17 @@ positions:
           - Vimeo
           absent:
           - Better Stack
+          - Clio
           - Thomson Reuters (CoCounsel)
       segment-enterprise:
-        n: 49
-        present: 48
+        n: 50
+        present: 49
         absent: 1
-        unclear_excluded: 3
-        prevalence: 0.9796
+        unclear_excluded: 2
+        prevalence: 0.98
         wilson95:
-        - 0.8931
-        - 0.9964
+        - 0.895
+        - 0.9965
         not_applicable: 4
         vendors:
           present:
@@ -20313,6 +20319,7 @@ positions:
           - Ironclad
           - LaunchDarkly
           - Legora
+          - LexisNexis
           - Microsoft
           - Modal
           - New Relic
@@ -20343,23 +20350,21 @@ positions:
           unclear:
           - DeepL
           - Intric
-          - LexisNexis
           absent:
           - Thomson Reuters (CoCounsel)
       segment-self-serve:
-        n: 34
+        n: 35
         present: 33
-        absent: 1
-        unclear_excluded: 6
-        prevalence: 0.9706
+        absent: 2
+        unclear_excluded: 5
+        prevalence: 0.9429
         wilson95:
-        - 0.8508
-        - 0.9948
+        - 0.8139
+        - 0.9842
         not_applicable: 4
         vendors:
           unclear:
           - AI21 Labs
-          - Clio
           - Meta (Llama API)
           - Plausible Analytics
           - Scribe
@@ -20400,6 +20405,7 @@ positions:
           - WP Engine
           absent:
           - Better Stack
+          - Clio
           not-applicable:
           - Cursor (Anysphere)
           - DeepSeek
@@ -20609,6 +20615,7 @@ positions:
         authorizes such Subprocessor to Process Personal Data (or in the case of an emergency, as soon as reasonably
         practicable).
       Legora: Legora may not engage a new sub-processor before the 30-day period has ended.
+      LexisNexis: We will inform you of any changes by updating the list on our website at least 14 days in advance.
       Linear: At least thirty (30) days before enabling any third party other than existing Authorized Sub-Processors
         to access or participate in the processing of Personal Data, Linear will add such third party to the List
         and notify Customer via email.
@@ -20728,13 +20735,13 @@ positions:
       customer terms contain: DPA: customer may object to a new subprocessor.'
     strata:
       all:
-        n: 92
-        present: 91
+        n: 94
+        present: 93
         absent: 1
-        unclear_excluded: 11
-        prevalence: 0.9891
+        unclear_excluded: 9
+        prevalence: 0.9894
         wilson95:
-        - 0.941
+        - 0.9422
         - 0.9981
         not_applicable: 21
         vendors:
@@ -20754,6 +20761,7 @@ positions:
           - Brevo
           - Cerebras
           - Cisco
+          - Clio
           - Cloudflare
           - Cognition (Windsurf)
           - Cohere
@@ -20787,6 +20795,7 @@ positions:
           - Klaviyo
           - LaunchDarkly
           - Legora
+          - LexisNexis
           - Linear
           - Microsoft
           - Miro
@@ -20833,10 +20842,8 @@ positions:
           unclear:
           - AI21 Labs
           - Automattic (WordPress.com)
-          - Clio
           - DeepL
           - Intric
-          - LexisNexis
           - Meta (Llama API)
           - Scribe
           - Tresorit
@@ -20867,13 +20874,13 @@ positions:
           absent:
           - Better Stack
       segment-enterprise:
-        n: 49
-        present: 49
+        n: 50
+        present: 50
         absent: 0
-        unclear_excluded: 3
+        unclear_excluded: 2
         prevalence: 1.0
         wilson95:
-        - 0.9273
+        - 0.9287
         - 1.0
         not_applicable: 4
         vendors:
@@ -20904,6 +20911,7 @@ positions:
           - Ironclad
           - LaunchDarkly
           - Legora
+          - LexisNexis
           - Microsoft
           - Modal
           - New Relic
@@ -20935,21 +20943,19 @@ positions:
           unclear:
           - DeepL
           - Intric
-          - LexisNexis
       segment-self-serve:
-        n: 35
-        present: 34
+        n: 36
+        present: 35
         absent: 1
-        unclear_excluded: 5
-        prevalence: 0.9714
+        unclear_excluded: 4
+        prevalence: 0.9722
         wilson95:
-        - 0.8547
-        - 0.9949
+        - 0.8583
+        - 0.9951
         not_applicable: 4
         vendors:
           unclear:
           - AI21 Labs
-          - Clio
           - Meta (Llama API)
           - Scribe
           - xAI
@@ -20959,6 +20965,7 @@ positions:
           - AssemblyAI
           - Berget AI
           - Brevo
+          - Clio
           - Cloudflare
           - Cognition (Windsurf)
           - Confluent
@@ -21127,6 +21134,8 @@ positions:
       Cerebras: addition or replacement of any Sub-processors, thereby giving Customer the opportunity to object
       Cisco: and/or by email upon Your subscription at Cisco’s Trust Portal) and an opportunity to object. If within
         10 days
+      Clio: If Subscriber (acting reasonably) objects to a new Subprocessor on grounds related to the protection
+        of Subscriber Personal Data only, then without prejudice to any right to terminate the Agreement
       Cloudflare: If Customer objects to any new or replacement sub-Processor on reasonable grounds related to data
         protection, it shall notify Cloudflare of such objections in writing within ten (10) days of the notification
         and the parties will seek to resolve the matter in good faith.
@@ -21197,6 +21206,8 @@ positions:
         business days after receipt of LaunchDarkly’s notice
       Legora: Legora shall inform the Subscriber of any new sub-processors by updating the subprocessor list and
         give the Subscriber the opportunity to object to such changes.
+      LexisNexis: You may object to such changes by notifying us within 14 days after the list is updated and describing
+        your reasons to object.
       Linear: Customer may object to such an engagement by informing Linear within thirty (30) days of receipt of
         the aforementioned notice by Customer
       Microsoft: If Customer does not approve of a new Subprocessor for an Online Service or Professional Services,
@@ -21313,14 +21324,14 @@ positions:
       customer terms contain: DPA: deletion or return of the data at termination.'
     strata:
       all:
-        n: 89
-        present: 88
+        n: 91
+        present: 90
         absent: 1
-        unclear_excluded: 14
-        prevalence: 0.9888
+        unclear_excluded: 12
+        prevalence: 0.989
         wilson95:
-        - 0.9391
-        - 0.998
+        - 0.9404
+        - 0.9981
         not_applicable: 21
         vendors:
           present:
@@ -21340,6 +21351,7 @@ positions:
           - Brevo
           - Cerebras
           - Cisco
+          - Clio
           - Cloudflare
           - Cognition (Windsurf)
           - Cohere
@@ -21372,6 +21384,7 @@ positions:
           - Klaviyo
           - LaunchDarkly
           - Legora
+          - LexisNexis
           - Linear
           - Microsoft
           - Miro
@@ -21415,11 +21428,9 @@ positions:
           unclear:
           - AI21 Labs
           - Automattic (WordPress.com)
-          - Clio
           - DeepL
           - Freshworks
           - Intric
-          - LexisNexis
           - Meta (Llama API)
           - Scribe
           - Smartsheet
@@ -21452,13 +21463,13 @@ positions:
           absent:
           - Thomson Reuters (CoCounsel)
       segment-enterprise:
-        n: 46
-        present: 45
+        n: 47
+        present: 46
         absent: 1
-        unclear_excluded: 6
-        prevalence: 0.9783
+        unclear_excluded: 5
+        prevalence: 0.9787
         wilson95:
-        - 0.8866
+        - 0.8889
         - 0.9962
         not_applicable: 4
         vendors:
@@ -21488,6 +21499,7 @@ positions:
           - Ironclad
           - LaunchDarkly
           - Legora
+          - LexisNexis
           - Microsoft
           - Modal
           - New Relic
@@ -21517,25 +21529,23 @@ positions:
           - DeepL
           - Freshworks
           - Intric
-          - LexisNexis
           - Smartsheet
           - Zendesk
           absent:
           - Thomson Reuters (CoCounsel)
       segment-self-serve:
-        n: 35
-        present: 35
+        n: 36
+        present: 36
         absent: 0
-        unclear_excluded: 5
+        unclear_excluded: 4
         prevalence: 1.0
         wilson95:
-        - 0.9011
+        - 0.9036
         - 1.0
         not_applicable: 4
         vendors:
           unclear:
           - AI21 Labs
-          - Clio
           - Meta (Llama API)
           - Scribe
           - xAI
@@ -21546,6 +21556,7 @@ positions:
           - Berget AI
           - Better Stack
           - Brevo
+          - Clio
           - Cloudflare
           - Cognition (Windsurf)
           - Confluent
@@ -21716,6 +21727,8 @@ positions:
       Cerebras: will without unreasonable delay at the expiration or termination of the Agreement or
       Cisco: control, or (ii) securely delete or permanently render unreadable or inaccessible existing copies of
         the
+      Clio: 'Themis will, at Subscriber’s election and within 90 (ninety) days of the date of termination of the
+        Agreement:'
       Cloudflare: following termination or expiry of the Main Agreement or completion of the Service, at the choice
         of Customer, delete or return all Personal Data (including copies thereof) processed pursuant to this DPA;
       Cognition (Windsurf): Upon termination of this DPA, Licensor will direct each Subprocessor to delete Customer
@@ -21784,6 +21797,9 @@ positions:
         law.
       Legora: Before the expiration of this DPA, Legora shall, at the choice and instruction of the Subscriber,
         securely delete or return all Personal Data to the Subscriber,
+      LexisNexis: at your choice, delete or return to you all the personal data after the end of the provision of
+        services relating to processing and delete existing copies unless applicable law requires storage of the
+        personal data;
       Linear: Following completion of the Services, at Customer’s choice, Linear shall return or delete Customer’s
         Personal Data, unless further storage of such Personal Data is required or authorized by applicable law.
       Microsoft: After the 90-day retention period ends, Microsoft will disable Customer’s account and delete the
@@ -21903,14 +21919,14 @@ positions:
       customer terms contain: DPA: customer may audit or inspect the vendor.'
     strata:
       all:
-        n: 90
-        present: 76
+        n: 92
+        present: 78
         absent: 14
-        unclear_excluded: 13
-        prevalence: 0.8444
+        unclear_excluded: 11
+        prevalence: 0.8478
         wilson95:
-        - 0.7557
-        - 0.905
+        - 0.7606
+        - 0.9071
         not_applicable: 21
         vendors:
           absent:
@@ -21940,6 +21956,7 @@ positions:
           - Berget AI
           - Braze
           - Cerebras
+          - Clio
           - Cloudflare
           - Cognition (Windsurf)
           - Cohere
@@ -21969,6 +21986,7 @@ positions:
           - Klaviyo
           - LaunchDarkly
           - Legora
+          - LexisNexis
           - Linear
           - Microsoft
           - Miro
@@ -22008,11 +22026,9 @@ positions:
           unclear:
           - AI21 Labs
           - Automattic (WordPress.com)
-          - Clio
           - DeepL
           - Harvey
           - Intric
-          - LexisNexis
           - Meta (Llama API)
           - Scribe
           - Smartsheet
@@ -22042,14 +22058,14 @@ positions:
           - Together AI
           - Vimeo
       segment-enterprise:
-        n: 47
-        present: 40
+        n: 48
+        present: 41
         absent: 7
-        unclear_excluded: 5
-        prevalence: 0.8511
+        unclear_excluded: 4
+        prevalence: 0.8542
         wilson95:
-        - 0.7231
-        - 0.9259
+        - 0.7283
+        - 0.9275
         not_applicable: 4
         vendors:
           present:
@@ -22074,6 +22090,7 @@ positions:
           - Ironclad
           - LaunchDarkly
           - Legora
+          - LexisNexis
           - Microsoft
           - Modal
           - New Relic
@@ -22110,22 +22127,20 @@ positions:
           - DeepL
           - Harvey
           - Intric
-          - LexisNexis
           - Smartsheet
       segment-self-serve:
-        n: 35
-        present: 29
+        n: 36
+        present: 30
         absent: 6
-        unclear_excluded: 5
-        prevalence: 0.8286
+        unclear_excluded: 4
+        prevalence: 0.8333
         wilson95:
-        - 0.6732
-        - 0.919
+        - 0.6811
+        - 0.9213
         not_applicable: 4
         vendors:
           unclear:
           - AI21 Labs
-          - Clio
           - Meta (Llama API)
           - Scribe
           - xAI
@@ -22140,6 +22155,7 @@ positions:
           - Anthropic
           - AssemblyAI
           - Berget AI
+          - Clio
           - Cloudflare
           - Cognition (Windsurf)
           - Confluent
@@ -22296,6 +22312,8 @@ positions:
       Braze: Such Audit may be conducted by Customer or Customer’s independent, third-party auditor that is not
         a competitor of Braze
       Cerebras: protection authorities) and allow for and contribute to audits, including inspections,
+      Clio: allow for and contribute to audits, including inspections, conducted by Subscriber (or a third party
+        auditor on Subscriber’s behalf and mandated by Subscriber)
       Cloudflare: then Cloudflare shall enable Customer to request one onsite audit per annual period during the
         Term (as defined in the Main Agreement) to verify Cloudflare’s compliance with its obligations under this
         DPA in accordance with clause 5.3.
@@ -22359,6 +22377,8 @@ positions:
         audits (including inspections) to verify LaunchDarkly’s compliance with its obligations under this DPA
       Legora: Subscriber shall have the right to perform audits of Legora’s processing of Subscriber’s personal
         data to verify Legora’s compliance with this DPA and Applicable Data Protection Laws.
+      LexisNexis: allow for and contribute to audits, including inspections, conducted by you or another auditor
+        you mandate;
       Linear: allow Customer’s independent third party representative to conduct an audit or inspection of Linear’s
         data security infrastructure and procedures that is sufficient to demonstrate Linear’s compliance with its
         obligations under Data Protection Laws
@@ -22465,14 +22485,14 @@ positions:
       customer terms contain: DPA: third-party audit reports or certifications made available.'
     strata:
       all:
-        n: 87
+        n: 89
         present: 68
-        absent: 19
-        unclear_excluded: 16
-        prevalence: 0.7816
+        absent: 21
+        unclear_excluded: 14
+        prevalence: 0.764
         wilson95:
-        - 0.6839
-        - 0.8555
+        - 0.6661
+        - 0.8402
         not_applicable: 21
         vendors:
           present:
@@ -22547,12 +22567,10 @@ positions:
           unclear:
           - AI21 Labs
           - Automattic (WordPress.com)
-          - Clio
           - Cognition (Windsurf)
           - DeepL
           - Harvey
           - Intric
-          - LexisNexis
           - Meta (Llama API)
           - OpenAI
           - Scribe
@@ -22587,6 +22605,7 @@ positions:
           - Berget AI
           - Better Stack
           - Cerebras
+          - Clio
           - CrowdStrike
           - Dynatrace
           - Elastic
@@ -22595,6 +22614,7 @@ positions:
           - Klaviyo
           - LaunchDarkly
           - Legora
+          - LexisNexis
           - Mistral AI
           - OpenRouter
           - Oracle
@@ -22604,14 +22624,14 @@ positions:
           - WeTransfer
           - ZoomInfo
       segment-enterprise:
-        n: 45
+        n: 46
         present: 35
-        absent: 10
-        unclear_excluded: 7
-        prevalence: 0.7778
+        absent: 11
+        unclear_excluded: 6
+        prevalence: 0.7609
         wilson95:
-        - 0.6373
-        - 0.8746
+        - 0.6206
+        - 0.8609
         not_applicable: 4
         vendors:
           present:
@@ -22657,6 +22677,7 @@ positions:
           - Ironclad
           - LaunchDarkly
           - Legora
+          - LexisNexis
           - Oracle
           - PagerDuty
           - Runway
@@ -22670,24 +22691,22 @@ positions:
           - DeepL
           - Harvey
           - Intric
-          - LexisNexis
           - OpenAI
           - Smartsheet
           - Thomson Reuters (CoCounsel)
       segment-self-serve:
-        n: 34
+        n: 35
         present: 29
-        absent: 5
-        unclear_excluded: 6
-        prevalence: 0.8529
+        absent: 6
+        unclear_excluded: 5
+        prevalence: 0.8286
         wilson95:
-        - 0.6987
-        - 0.9355
+        - 0.6732
+        - 0.919
         not_applicable: 4
         vendors:
           unclear:
           - AI21 Labs
-          - Clio
           - Cognition (Windsurf)
           - Meta (Llama API)
           - Scribe
@@ -22725,6 +22744,7 @@ positions:
           absent:
           - Berget AI
           - Better Stack
+          - Clio
           - Klaviyo
           - Mistral AI
           - Plausible Analytics
@@ -25784,9 +25804,9 @@ positions:
     source_presence_position: vendor-breach-notification
     strata:
       all:
-        n_present: 95
+        n_present: 96
         n_parsed: 39
-        coverage: 0.4105
+        coverage: 0.4062
         unit: hours
         p25: 48.0
         p50: 48.0
@@ -25845,9 +25865,9 @@ positions:
           '36':
           - Legora
       segment-enterprise:
-        n_present: 49
+        n_present: 50
         n_parsed: 24
-        coverage: 0.4898
+        coverage: 0.48
         unit: hours
         p25: 48.0
         p50: 48.0
@@ -26010,9 +26030,9 @@ positions:
     source_presence_position: vendor-subprocessor-notice
     strata:
       all:
-        n_present: 89
-        n_parsed: 66
-        coverage: 0.7416
+        n_present: 90
+        n_parsed: 67
+        coverage: 0.7444
         unit: days
         p25: 15.0
         p50: 30.0
@@ -26026,9 +26046,12 @@ positions:
           - 9
         - - 10
           - 8
+        - - 14
+          - 2
         vendors:
           '14':
           - Adobe
+          - LexisNexis
           '10':
           - Airtable
           - Asana
@@ -26101,11 +26124,11 @@ positions:
           '21':
           - New Relic
       segment-enterprise:
-        n_present: 48
-        n_parsed: 36
-        coverage: 0.75
+        n_present: 49
+        n_parsed: 37
+        coverage: 0.7551
         unit: days
-        p25: 27.8
+        p25: 21.0
         p50: 30.0
         p75: 30.0
         min: 10
@@ -26117,9 +26140,12 @@ positions:
           - 4
         - - 10
           - 3
+        - - 14
+          - 2
         vendors:
           '14':
           - Adobe
+          - LexisNexis
           '10':
           - Airtable
           - Asana
@@ -26304,9 +26330,9 @@ positions:
     source_presence_position: vendor-data-deletion-at-exit
     strata:
       all:
-        n_present: 88
-        n_parsed: 33
-        coverage: 0.375
+        n_present: 90
+        n_parsed: 34
+        coverage: 0.3778
         unit: days
         p25: 30.0
         p50: 90.0
@@ -26317,7 +26343,7 @@ positions:
         - - 30
           - 15
         - - 90
-          - 10
+          - 11
         - - 180
           - 5
         vendors:
@@ -26341,6 +26367,7 @@ positions:
           - Braze
           '90':
           - Brevo
+          - Clio
           - CrowdStrike
           - Ironclad
           - Klaviyo
@@ -26361,9 +26388,9 @@ positions:
           '1080':
           - WeTransfer
       segment-enterprise:
-        n_present: 45
+        n_present: 46
         n_parsed: 14
-        coverage: 0.3111
+        coverage: 0.3043
         unit: days
         p25: 30.0
         p50: 75.0
@@ -26398,9 +26425,9 @@ positions:
           - Microsoft
           - Qualtrics
       segment-self-serve:
-        n_present: 35
-        n_parsed: 16
-        coverage: 0.4571
+        n_present: 36
+        n_parsed: 17
+        coverage: 0.4722
         unit: days
         p25: 30.0
         p50: 90.0
@@ -26411,7 +26438,7 @@ positions:
         - - 30
           - 7
         - - 90
-          - 6
+          - 7
         - - 180
           - 3
         vendors:
@@ -26425,6 +26452,7 @@ positions:
           - Twilio
           '90':
           - Brevo
+          - Clio
           - Klaviyo
           - Sinch Email (Mailjet/Mailgun)
           - Sourcegraph
@@ -26842,8 +26870,8 @@ positions:
     source_presence_position: vendor-sla-commitment
     strata:
       all:
-        n_present: 51
-        n_parsed: 51
+        n_present: 52
+        n_parsed: 52
         coverage: 1.0
         unit: percent
         p25: 99.8
@@ -26853,7 +26881,7 @@ positions:
         max: 100
         top_values:
         - - 99.9
-          - 16
+          - 17
         - - 99.5
           - 9
         - - 99.99
@@ -26872,6 +26900,7 @@ positions:
           - AssemblyAI
           - Atlassian
           - Baseten
+          - Clio
           - GitLab
           - Glean
           - LaunchDarkly
@@ -26994,11 +27023,11 @@ positions:
           '99.999':
           - Zscaler
       segment-self-serve:
-        n_present: 16
-        n_parsed: 16
+        n_present: 17
+        n_parsed: 17
         coverage: 1.0
         unit: percent
-        p25: 99.875
+        p25: 99.9
         p50: 99.95
         p75: 99.99
         min: 99.5
@@ -27008,11 +27037,11 @@ positions:
           - 4
         - - 99.99
           - 4
+        - - 99.9
+          - 3
         - - 99.5
           - 2
         - - 99.8
-          - 2
-        - - 99.9
           - 2
         vendors:
           '99.99':
@@ -27022,6 +27051,7 @@ positions:
           - Sinch Email (Mailjet/Mailgun)
           '99.9':
           - AssemblyAI
+          - Clio
           - monday.com
           '99.5':
           - Berget AI
@@ -27121,12 +27151,12 @@ positions:
     source_presence_position: vendor-sla-commitment
     strata:
       all:
-        n_present: 51
-        n_parsed: 35
-        coverage: 0.6863
+        n_present: 52
+        n_parsed: 36
+        coverage: 0.6923
         unit: percent of monthly fees
         p25: 25.0
-        p50: 50.0
+        p50: 40.0
         p75: 100.0
         min: 10
         max: 100
@@ -27137,9 +27167,9 @@ positions:
           - 8
         - - 30
           - 6
-        - - 10
-          - 4
         - - 25
+          - 5
+        - - 10
           - 4
         - - 20
           - 3
@@ -27147,6 +27177,7 @@ positions:
           '25':
           - Adobe
           - Berget AI
+          - Clio
           - LaunchDarkly
           - Zuora
           '100':
@@ -27238,11 +27269,11 @@ positions:
           - Weights & Biases
           - Writer
       segment-self-serve:
-        n_present: 16
-        n_parsed: 12
-        coverage: 0.75
+        n_present: 17
+        n_parsed: 13
+        coverage: 0.7647
         unit: percent of monthly fees
-        p25: 28.75
+        p25: 25.0
         p50: 50.0
         p75: 100.0
         min: 10
@@ -27253,6 +27284,8 @@ positions:
         - - 50
           - 3
         - - 10
+          - 2
+        - - 25
           - 2
         vendors:
           '100':
@@ -27266,6 +27299,7 @@ positions:
           - Twilio
           '25':
           - Berget AI
+          - Clio
           '50':
           - Fastly
           - Pinecone
@@ -27350,15 +27384,15 @@ positions:
       the commitment.'
     strata:
       all:
-        n: 51
+        n: 52
         present: 8
-        absent: 43
-        prevalence: 0.1569
+        absent: 44
+        prevalence: 0.1538
         wilson95:
-        - 0.0817
-        - 0.2801
+        - 0.0801
+        - 0.2752
         not_applicable: 67
-        unclear_excluded: 6
+        unclear_excluded: 5
         vendors:
           not-applicable:
           - 37signals
@@ -27446,6 +27480,7 @@ positions:
           - Baseten
           - Berget AI
           - Brevo
+          - Clio
           - Cohere
           - Confluent
           - Coupa
@@ -27483,7 +27518,6 @@ positions:
           - Zuora
           unclear:
           - Cisco
-          - Clio
           - Freshworks
           - Groq
           - Modal
@@ -27560,15 +27594,15 @@ positions:
           - Modal
           - Zendesk
       segment-self-serve:
-        n: 16
+        n: 17
         present: 2
-        absent: 14
-        prevalence: 0.125
+        absent: 15
+        prevalence: 0.1176
         wilson95:
-        - 0.035
-        - 0.3602
+        - 0.0329
+        - 0.3434
         not_applicable: 26
-        unclear_excluded: 2
+        unclear_excluded: 1
         vendors:
           not-applicable:
           - AI21 Labs
@@ -27602,6 +27636,7 @@ positions:
           - AssemblyAI
           - Berget AI
           - Brevo
+          - Clio
           - Confluent
           - Google Cloud Platform
           - HubSpot
@@ -27612,12 +27647,11 @@ positions:
           - Sourcegraph
           - Twilio
           - WP Engine
-          unclear:
-          - Clio
-          - Groq
           present:
           - Fastly
           - Intercom
+          unclear:
+          - Groq
       segment-prosumer:
         n: 1
         present: 0
@@ -27770,12 +27804,12 @@ positions:
       (''plan-gated'').'
     strata:
       all:
-        n: 51
+        n: 52
         counts:
           plan-gated: 19
-          all-paid: 32
+          all-paid: 33
         not_applicable: 67
-        unclear_excluded: 6
+        unclear_excluded: 5
         vendors:
           plan-gated:
           - Adobe
@@ -27802,6 +27836,7 @@ positions:
           - AssemblyAI
           - Baseten
           - Brevo
+          - Clio
           - Cohere
           - Confluent
           - Coupa
@@ -27875,17 +27910,18 @@ positions:
           - ZoomInfo
           - Zscaler
       segment-self-serve:
-        n: 16
+        n: 17
         counts:
-          all-paid: 10
+          all-paid: 11
           plan-gated: 6
         not_applicable: 26
-        unclear_excluded: 2
+        unclear_excluded: 1
         vendors:
           all-paid:
           - Amazon Web Services
           - AssemblyAI
           - Brevo
+          - Clio
           - Confluent
           - Google Cloud Platform
           - HubSpot
@@ -27966,17 +28002,18 @@ positions:
       (''efforts'': commercially reasonable efforts, reasonable endeavours, a target or an objective).'
     strata:
       all:
-        n: 49
+        n: 50
         counts:
-          firm: 24
+          firm: 25
           efforts: 25
         not_applicable: 67
-        unclear_excluded: 8
+        unclear_excluded: 7
         vendors:
           firm:
           - Adobe
           - Airtable
           - Atlassian
+          - Clio
           - Coupa
           - Datadog
           - Dynatrace
@@ -28069,12 +28106,12 @@ positions:
           - Vercel
           - Writer
       segment-self-serve:
-        n: 15
+        n: 16
         counts:
           efforts: 10
-          firm: 5
+          firm: 6
         not_applicable: 26
-        unclear_excluded: 3
+        unclear_excluded: 2
         vendors:
           efforts:
           - Amazon Web Services
@@ -28088,6 +28125,7 @@ positions:
           - MongoDB
           - Pinecone
           firm:
+          - Clio
           - monday.com
           - Sinch Email (Mailjet/Mailgun)
           - Sourcegraph
@@ -28137,14 +28175,14 @@ positions:
       the customer is left with the general remedies of the agreement).'
     strata:
       all:
-        n: 47
+        n: 48
         counts:
-          credit: 36
+          credit: 37
           credit-and-termination: 5
           none: 5
           termination: 1
         not_applicable: 67
-        unclear_excluded: 10
+        unclear_excluded: 9
         vendors:
           credit-and-termination:
           - Adobe
@@ -28159,6 +28197,7 @@ positions:
           - Atlassian
           - Baseten
           - Berget AI
+          - Clio
           - Cohere
           - Confluent
           - Coupa
@@ -28245,17 +28284,18 @@ positions:
           termination:
           - New Relic
       segment-self-serve:
-        n: 14
+        n: 15
         counts:
-          credit: 12
+          credit: 13
           none: 2
         not_applicable: 26
-        unclear_excluded: 4
+        unclear_excluded: 3
         vendors:
           credit:
           - Amazon Web Services
           - AssemblyAI
           - Berget AI
+          - Clio
           - Confluent
           - Google Cloud Platform
           - HubSpot

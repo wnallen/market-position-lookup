@@ -48,6 +48,17 @@ that were not published; the candidates table in `README.md` carries their concl
     still unclear. The two readers agreed on all 73 compared calls; no adjudication was
     needed. Corpus 124; enterprise 56. A quantified SLA is now 51 of 118; breach notification
     95 of 113. Qualtrics' G-Cloud terms now stand beside its record (the same on 18 calls).
+    *(1c) Third batch, same day* (the rule for a service level document fetched later was
+    committed before reading). The two documents the paragraphs above list as not read were
+    found: LexisNexis's Data Processing Addendum at a language-specific address behind the
+    index page tried before, and Clio's Exhibits A to C, linked from its terms page once
+    rendered. Only DPA and service-level terms were open to change. Clio: a 99.9% uptime
+    commitment, firm, credits up to 25% as sole remedy, no termination right; breach notice
+    already present; audit right, objection to subprocessors and deletion at exit (90 days)
+    present; advance notice of subprocessors and audit reports absent. LexisNexis: breach
+    notification, 14 days' notice of subprocessors with objection, audit right and deletion at
+    exit present; audit reports absent. The two readers agreed on all 64 compared calls.
+    Still not read: Thomson Reuters' Data Security Addendum.
     *(2) G-Cloud 15* (`scripts/vendor_gcloud.py`, rule added before reading): six suppliers
     outside the corpus read as named cases, one reading each: Snowflake (its terms of service
     of January 2026), IBM (its client relationship agreement for G-Cloud), Box, Qualtrics (its

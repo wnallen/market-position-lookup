@@ -269,7 +269,12 @@ python3 "$Q" check cuad-governing-law delaware               # is THIS formulati
 `check` places a proposed number against a magnitude distribution (inside or outside the
 p25-p75 band, whether it is a focal value and which focal values are nearest) or a
 formulation against a categorical breakdown (share and rank). It uses only the index's own
-statistics — never an interpolated percentile — and the same gates apply.
+statistics — never an interpolated percentile — and the same gates apply. A formulation is
+matched by whole words ("NY", "English law" are read; letters inside another word are not). A
+period in business or working days is read as calendar time and the output carries a NOTE
+saying so: pass that NOTE on. `--brief` on `query` and `vendor` shortens the vendor and
+precedent lists and keeps every figure, warning and caveat. `vendor NAME` may end with
+PUBLIC-BUYER CASES: counts of named cases and the command that prints them, never a rate.
 
 Exit codes: 2 = no match (out-of-corpus path, rule 3), 3 = ambiguous (ask the one question),
 4 = insufficient evidence (rule 2), 5 = `brief` with at least one row that could not be stated.

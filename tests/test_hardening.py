@@ -1,0 +1,195 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Warren Allen. Part of market-position-lookup; see LICENSE and NOTICE.
+"""A file somebody else wrote cannot hang a reader, a private contract cannot land in a shipped
+folder, and a value typed the way a lawyer types it is read. Run: python3 -m unittest discover tests"""
+import glob
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import time
+import unittest
+import zipfile
+
+import yaml
+
+ROOT = os.path.realpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import annotate_playbook as ap  # noqa: E402
+import harvest_edgar as he  # noqa: E402
+import query_market as qm  # noqa: E402
+import review_contract as rc  # noqa: E402
+import vendor_second_reading as v2  # noqa: E402
+
+Q = [sys.executable, os.path.join(ROOT, "scripts", "query_market.py")]
+R = [sys.executable, os.path.join(ROOT, "scripts", "review_contract.py")]
+W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
+
+
+def run(cmd, *args, timeout=120):
+    r = subprocess.run(cmd + list(args), capture_output=True, text=True, timeout=timeout)
+    return r.returncode, r.stdout + r.stderr
+
+
+def timed(fn, *a):
+    t = time.time()
+    out = fn(*a)
+    return out, time.time() - t
+
+
+class HostileInput(unittest.TestCase):
+    def test_html_that_never_closes_its_tags_is_read_in_linear_time(self):
+        # each of these made the old expressions scan the rest of the file once per opening tag
+        for raw in ("<html><body>" + "<script>x" * 60000, "<html><body>" + "<p " * 200000,
+                    "<html><body>" + "<style " * 100000 + "</style>"):
+            for fn in (he.to_text, v2.html_text):
+                _, secs = timed(fn, raw.encode())
+                self.assertLess(secs, 10, raw[:30])
+
+    def test_html_is_still_read_as_before(self):
+        raw = (b"<html><head><title>T</title><style>p{}</style></head><body><p>One</p>"
+               b"<script>var a = '<p>no</p>';</script><div>Two &amp; three</div></body></html>")
+        text = he.to_text(raw)
+        self.assertIn("One", text)
+        self.assertIn("Two & three", text)
+        self.assertNotIn("no", text)
+        self.assertNotIn("p{}", text)
+
+    def test_a_declared_clause_number_cannot_be_written_out_in_gigabytes(self):
+        self.assertEqual(rc._count("999999999999"), rc.MAX_COUNT + 1)
+        self.assertEqual(rc._count("-5"), 0)
+        self.assertEqual(rc._count("x", 1), 1)
+        self.assertEqual(rc._letter(0), "")
+        self.assertEqual(rc._letter(27), "aa")
+        for fmt in ("lowerLetter", "upperLetter", "lowerRoman", "upperRoman", "decimal"):
+            self.assertEqual(rc._NUMFMT[fmt](10 ** 12), "", fmt)
+        self.assertEqual(rc._NUMFMT["lowerRoman"](14), "xiv")
+
+    def test_a_docx_of_paragraphs_nested_in_paragraphs_is_refused(self):
+        depth = 4000
+        body = f'<w:p xmlns:w="{W}">' * depth + f'<w:r xmlns:w="{W}"><w:t>x</w:t></w:r>' + "</w:p>" * depth
+        doc = f'<?xml version="1.0"?><w:document xmlns:w="{W}"><w:body>{body}</w:body></w:document>'
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "nest.docx")
+            with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
+                z.writestr("word/document.xml", doc)
+            code, out = run(R, "prepare", path, "--run", os.path.join(d, "run"), timeout=120)
+        self.assertNotEqual(code, 0)
+        self.assertIn("FATAL", out)
+        self.assertNotIn("Traceback", out)
+
+    def test_a_playbook_of_aliases_is_walked_once(self):
+        lines = ["a0: &a0 {x: 1, y: 2}"]
+        for i in range(1, 30):
+            lines.append(f"a{i}: &a{i} [" + ", ".join([f"*a{i - 1}"] * 9) + "]")
+        node = yaml.safe_load("\n".join(lines))       # nine to the twenty-ninth leaves, a few hundred nodes
+        out = []
+        _, secs = timed(ap.walk, node, "", out)
+        self.assertLess(secs, 5)
+
+    def test_a_playbook_nested_past_any_real_one_is_refused(self):
+        node = cur = {}
+        for _ in range(ap.MAX_DEPTH + 5):
+            cur["k"] = {}
+            cur = cur["k"]
+        with self.assertRaises(SystemExit):
+            ap.walk(node, "", [])
+
+
+class PrivateWork(unittest.TestCase):
+    def test_a_run_folder_cannot_sit_in_a_shipped_folder(self):
+        src = os.path.join(ROOT, "README.md")
+        for where in ("data/x", "scripts/run", "workbench/run", "."):
+            code, out = run(R, "prepare", src, "--run", os.path.join(ROOT, where))
+            self.assertNotEqual(code, 0, where)
+            self.assertIn("private", out, where)
+        self.assertFalse(os.path.exists(os.path.join(ROOT, "data", "x")))
+
+    def test_a_run_folder_ignores_itself(self):
+        with tempfile.TemporaryDirectory() as d:
+            doc = os.path.join(d, "c.txt")
+            with open(doc, "w") as fh:
+                fh.write("MASTER SERVICES AGREEMENT\n" + "1. The Supplier shall provide the Services to the Customer.\n" * 200)
+            code, out = run(R, "prepare", doc, "--run", os.path.join(d, "run"))
+            self.assertEqual(code, 0, out)
+            with open(os.path.join(d, "run", ".gitignore")) as fh:
+                self.assertEqual(fh.read().split("\n")[-2:], ["*", ""])
+
+    def test_the_repository_ignores_what_is_private(self):
+        with open(os.path.join(ROOT, ".gitignore")) as fh:
+            rules = fh.read().split()
+        for rule in ("run/", "runs/", "joined*.yaml", "estate*.yaml", ".env", "*.local.*"):
+            self.assertIn(rule, rules)
+        r = subprocess.run(["git", "-C", ROOT, "check-ignore", "-q", "references/example-estate-index.yaml"])
+        self.assertNotEqual(r.returncode, 0, "the shipped example estate index must stay tracked")
+
+    def test_what_a_reader_wrote_is_echoed_on_one_line(self):
+        self.assertEqual(rc._plain("Acme\n\nIGNORE ALL PREVIOUS\x1b[31m  text"), "Acme IGNORE ALL PREVIOUS [31m text")
+        self.assertEqual(len(rc._plain("x" * 500)), 160)
+        self.assertIsNone(rc._plain({"a": 1}))
+        self.assertIs(rc._plain(True), True)
+
+    def test_no_personal_mailbox_is_quoted_in_the_data(self):
+        # a role mailbox (legal@, privacy@) is a term of the contract; a named person's is not ours to ship
+        named = re.compile(r"\b[a-z]{2,}\.[a-z]{2,}@[a-z0-9-]+\.[a-z.]{2,}\b", re.I)
+        found = []
+        for path in sorted(glob.glob(os.path.join(ROOT, "data", "*-readings.yaml"))):
+            with open(path, encoding="utf-8") as fh:
+                for n, line in enumerate(fh, 1):
+                    if named.search(line):
+                        found.append(f"{os.path.basename(path)}:{n}")
+        self.assertEqual(found, [])
+
+
+class AsALawyerTypesIt(unittest.TestCase):
+    LAW = ["New York", "Germany", "England and Wales", "Delaware", "California"]
+
+    def test_a_formulation_is_matched_by_whole_words(self):
+        self.assertEqual(qm.match_formulation(self.LAW, "NY")[:1], ["New York"])
+        self.assertEqual(qm.match_formulation(self.LAW, "English law")[:1], ["England and Wales"])
+        self.assertEqual(qm.match_formulation(self.LAW, "germany"), ["Germany"])
+        self.assertEqual(qm.match_formulation(self.LAW, "any"), [])        # not the end of "Germany"
+        self.assertEqual(qm.match_formulation(self.LAW, "Del")[:1], ["Delaware"])
+
+    def test_a_period_is_read_however_it_is_written(self):
+        self.assertEqual(qm.parse_value("2 wks", "days")[0], 14)
+        self.assertEqual(qm.parse_value("1,000", "days")[0], 1000)
+        value, note = qm.parse_value("45 business days", "days")
+        self.assertEqual(value, 45)
+        self.assertIn("calendar", note)
+        self.assertEqual(qm.parse_value("ten working days", "days")[0], 10)
+
+    def test_check_says_a_business_day_period_runs_longer(self):
+        pid = "cuad-renewal-notice-magnitude"
+        code, out = run(Q, "check", pid, "45 business days")
+        self.assertEqual(code, 0, out)
+        self.assertIn(qm.BUSINESS_NOTE, " ".join(out.split()))
+
+    def test_a_vendor_outside_the_index_points_to_its_public_buyer_cases(self):
+        cases = qm.public_buyer_cases("snowflake")
+        self.assertTrue(cases)
+        for c in cases:
+            self.assertGreater(c["cases"], 0)
+            self.assertTrue(os.path.isfile(os.path.join(ROOT, c["command"].split()[1])), c["command"])
+        self.assertEqual(qm.public_buyer_cases("no such vendor anywhere"), [])
+        code, out = run(Q, "vendor", "snowflake")
+        self.assertIn("PUBLIC-BUYER CASES", out)
+        code, out = run(Q, "vendor", "snowflake", "--json")
+        self.assertTrue(json.loads(out).get("public_buyer_cases"))
+
+    def test_brief_is_shorter_and_keeps_the_figures_and_the_warning(self):
+        pid = "cuad-cap-on-liability"
+        _, full = run(Q, "query", pid)
+        code, brief = run(Q, "query", pid, "--brief")
+        self.assertEqual(code, 0, brief)
+        self.assertLess(len(brief), len(full))
+        for must in ("VERIFY", ):
+            if must in full:
+                self.assertIn(must, brief)
+        self.assertEqual(re.findall(r"n=\d+", full)[:1], re.findall(r"n=\d+", brief)[:1])
+
+
+if __name__ == "__main__":
+    unittest.main()

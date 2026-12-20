@@ -130,6 +130,7 @@ import yaml
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "..", "data")
 sys.path.insert(0, HERE)
+import harvest_edgar  # noqa: E402
 import ota_sync  # noqa: E402
 import build_index_vendor as biv  # noqa: E402
 from reader_error import wilson_ci  # noqa: E402
@@ -223,7 +224,7 @@ def slug(name):
 
 # -------------------------------------------------------------------------------------- texts
 
-_DROP = re.compile(r"<(script|style|noscript|svg|head|template)\b.*?</\1\s*>", re.I | re.S)
+_DROP = ("script", "style", "noscript", "svg", "head", "template")
 _BLOCK = re.compile(r"</?(p|div|br|li|ul|ol|h[1-6]|tr|table|section|article|header|footer|blockquote|dd|dt)\b[^>]*>", re.I)
 _TAG = re.compile(r"<[^>]+>")
 
@@ -231,9 +232,9 @@ _TAG = re.compile(r"<[^>]+>")
 def html_text(raw):
     import html
     s = raw.decode("utf-8", "replace")
-    s = _DROP.sub(" ", s).replace("\r", " ").replace("\n", " ")
+    s = harvest_edgar.drop_elements(s, _DROP).replace("\r", " ").replace("\n", " ")
     s = re.sub(r"</t[dh]\s*>", " ", s, flags=re.I)
-    s = _TAG.sub("", _BLOCK.sub("\n", s))
+    s = harvest_edgar.sub_tags(_TAG, "", harvest_edgar.sub_tags(_BLOCK, "\n", s))
     s = html.unescape(s).replace("\xa0", " ").replace("​", "")
     lines = [re.sub(r"[ \t\f\v]+", " ", ln).strip() for ln in s.split("\n")]
     return "\n".join(ln for ln in lines if ln)

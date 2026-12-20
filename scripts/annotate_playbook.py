@@ -93,16 +93,32 @@ def best_id(node, path):
     return path
 
 
-def walk(node, path, out):
+MAX_DEPTH = 40             # no playbook nests this deep
+MAX_NODES = 200_000        # nor holds this many values
+
+
+def walk(node, path, out, depth=0, seen=None):
+    """Every position block under `node`. A playbook is a file someone else may have written: YAML
+    anchors let a few lines stand for billions of nodes, so a node reached a second time through
+    an alias is not walked again, and the walk has a bound on its depth and on its size."""
+    seen = {"ids": set(), "n": 0} if seen is None else seen
+    if not isinstance(node, (dict, list)):
+        return
+    seen["n"] += 1
+    if depth > MAX_DEPTH or seen["n"] > MAX_NODES:
+        sys.exit("FATAL: the playbook is nested too deeply or is too large to read")
+    if isinstance(node, dict) and is_position(node):     # a block shared through an alias is listed each time
+        out.append((path, node))
+        return
+    if id(node) in seen["ids"]:
+        return
+    seen["ids"].add(id(node))
     if isinstance(node, dict):
-        if is_position(node):
-            out.append((path, node))
-            return
         for k, v in node.items():
-            walk(v, f"{path}.{k}" if path else str(k), out)
-    elif isinstance(node, list):
+            walk(v, f"{path}.{k}" if path else str(k), out, depth + 1, seen)
+    else:
         for i, v in enumerate(node):
-            walk(v, f"{path}[{i}]", out)
+            walk(v, f"{path}[{i}]", out, depth + 1, seen)
 
 
 def suite_files(suite):

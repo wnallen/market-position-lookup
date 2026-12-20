@@ -1,3 +1,17 @@
 __pycache__/
 *.pyc
 .edgar-cache/
+.ruff_cache/
+
+# private material never belongs here: a contract under review and its reading (a run folder also
+# writes its own .gitignore), a joined index of your own book, a workbench built from it, secrets
+run/
+runs/
+run-*/
+*-run/
+*.local.*
+joined*.yaml
+estate*.yaml
+!references/example-estate-index.yaml
+.env
+.env.*

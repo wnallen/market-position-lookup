@@ -144,9 +144,13 @@ def field_bucket(f):
 def build(estate_path, out_path):
     with open(estate_path) as f:
         estate = yaml.safe_load(f)
+    if not isinstance(estate, dict) or not isinstance(estate.get("contracts", []), list):
+        sys.exit("FATAL: estate index is not a mapping with a `contracts` list")
     records = [r for r in estate.get("contracts", [])]
     if not records:
         sys.exit("FATAL: estate index has no contracts")
+    if not all(isinstance(r, dict) for r in records):
+        sys.exit("FATAL: estate index: every entry under `contracts` must be a mapping")
     def is_superseded(r):
         return str(r.get("status", "")).lower() == "superseded"
     superseded = [r for r in records if is_superseded(r)]

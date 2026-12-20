@@ -111,7 +111,39 @@ PROFILES = {
 _BLOCK = re.compile(r"</?(?:p|div|tr|br|h[1-6]|li|table|center|title|hr)\b[^>]*>", re.I)
 _CELL = re.compile(r"</t[dh]\s*>", re.I)
 _TAG = re.compile(r"<[^>]+>")
-_DROP = re.compile(r"<(script|style|head)\b.*?</\1\s*>", re.I | re.S)
+
+
+def sub_tags(pattern, repl, s):
+    """`pattern.sub(repl, s)` for a pattern that can only match text ending in `>`. Nothing after
+    the last `>` can match, and leaving that tail out keeps a page of unclosed tags from being
+    scanned to its end once per `<`."""
+    cut = s.rfind(">") + 1
+    return pattern.sub(repl, s[:cut]) + s[cut:]
+
+
+def drop_elements(s, names):
+    """`s` with each `<name ...> ... </name>` element replaced by a space, for the element names
+    given. It does what the pattern `<(name|...)\\b.*?</\\1\\s*>` does and gives the same text, in one
+    pass: the pattern scans to the end of the page from every opening tag that is never closed,
+    so a page of unclosed `<script` tags took time quadratic in its length."""
+    opener = re.compile(r"<(%s)\b" % "|".join(names), re.I)
+    closers = {n: re.compile(r"</%s\s*>" % n, re.I) for n in names}
+    out, kept, at, unclosed = [], 0, 0, set()
+    while True:
+        m = opener.search(s, at)
+        if not m:
+            break
+        name = m.group(1).lower()
+        end = None if name in unclosed else closers[name].search(s, m.end())
+        if end is None:                       # no closing tag from here on: nor for any later opener
+            unclosed.add(name)
+            at = m.end()
+            continue
+        out += [s[kept:m.start()], " "]
+        kept = at = end.end()
+    out.append(s[kept:])
+    return "".join(out)
+
 
 
 def to_text(raw):
@@ -120,11 +152,10 @@ def to_text(raw):
         return ""
     s = raw.decode("utf-8", "replace")
     if "<" in s[:4000] and re.search(r"<(html|body|div|p|font|table|document)\b", s[:20000], re.I):
-        s = _DROP.sub(" ", s)
+        s = drop_elements(s, ("script", "style", "head"))
         s = s.replace("\r", " ").replace("\n", " ")
         s = _CELL.sub(" ", s)
-        s = _BLOCK.sub("\n", s)
-        s = _TAG.sub("", s)
+        s = sub_tags(_TAG, "", sub_tags(_BLOCK, "\n", s))
         s = html.unescape(s)
     s = s.replace("\xa0", " ").replace("​", "")
     lines = [re.sub(r"[ \t\f\v]+", " ", ln).strip() for ln in s.split("\n")]

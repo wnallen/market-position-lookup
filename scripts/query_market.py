@@ -1019,6 +1019,14 @@ def print_named_cases(p, s):
         print(f"  - [{q['vendor']}] \"{q['quote']}\"")
 
 
+BRIEF = False        # query --brief: the read itself in full, the supporting lists as counts
+
+
+def _some(names, keep=8):
+    names = list(names)
+    return "; ".join(names[:keep]) + (f"; and {len(names) - keep} more" if len(names) > keep else "")
+
+
 def print_vendors(p, s, unit=None):
     """Name the vendors behind a vendor-corpus figure — '9.4% (6/64)' begs the question
     which six. Names and quotes are records of each vendor's public OPENING paper as
@@ -1030,9 +1038,11 @@ def print_vendors(p, s, unit=None):
           "harvested; sources and dates in vendor-corpus.yaml):")
     for label, names in groups:
         head = f"{label} {unit}" if unit else label
-        print(f"  {head} ({len(names)}): {'; '.join(names)}")
+        print(f"  {head} ({len(names)}): {_some(names) if BRIEF else '; '.join(names)}")
     qs = vendor_quotes_of(p, s)
-    if qs:
+    if qs and BRIEF:
+        print(f"VENDOR LANGUAGE  {len(qs)} verbatim excerpts, left out of the brief read")
+    elif qs:
         more = len(qs) - VENDOR_QUOTES_SHOWN
         print("VENDOR LANGUAGE  verbatim excerpts from the named vendor's public terms (brief "
               "quotes for audit)" + (f"; {more} more in --json and the workbench" if more > 0 else "") + ":")
@@ -1045,6 +1055,10 @@ def print_reference_forms(p):
     for the reader, never a record, never in a numerator, denominator or stratum."""
     refs = p.get("reference_forms")
     if not refs:
+        return
+    if BRIEF:
+        print("REFERENCE FORMS  (context only, never counted)  "
+              + "; ".join(f"{r['form']}: {r['position']}" for r in refs))
         return
     print("REFERENCE FORMS  standard-form defaults (committee-drafted templates; context only — "
           "not vendors, not counted in any figure above):")
@@ -1086,6 +1100,9 @@ def print_drafting_precedents(pid):
     precs = drafting_precedents(pid)
     if not precs:
         return
+    if BRIEF:
+        print(f"DRAFTING PRECEDENTS  {len(precs)} attorney-rated clauses, left out of the brief read")
+        return
     print("DRAFTING PRECEDENTS  attorney-rated clauses for a drafting query (ACORD, CC BY 4.0) — "
           "language to draft from, not evidence of how common the clause is:")
     for e in precs:
@@ -1098,6 +1115,14 @@ def print_signed_agreements(p):
     Individual cases beside a figure about OPENING paper — never counted, never a rate."""
     rows = p.get("signed_agreements")
     if not rows:
+        return
+    if BRIEF:
+        tally = {}
+        for r in rows:
+            tally[r["position"]] = tally.get(r["position"], 0) + 1
+        print(f"SIGNED AGREEMENTS  {len(rows)} executed agreements as named cases, never a rate ("
+              + "; ".join(f"{v} read {k}" for k, v in sorted(tally.items(), key=lambda kv: -kv[1]))
+              + "): " + _some((r["agreement"] for r in rows), 4))
         return
     print("SIGNED AGREEMENTS  executed contracts (public procurement records; SEC-filed exhibits, "
           "where the filer may omit figures as [***]) — negotiated outcomes for named "
@@ -1781,20 +1806,55 @@ _WORD_NUMS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "s
 def parse_value(raw, unit):
     """'45', '45 days', '3 months', 'twelve months' -> (value in the position's unit, note).
     Cross-unit conversion uses the 30-day month / 365-day year convention and says so."""
-    m = re.fullmatch(r"\s*([0-9]+(?:\.[0-9]+)?|[a-z]+)\s*(?:business\s+)?([a-z]*)\s*", str(raw).lower())
+    m = re.fullmatch(r"\s*([0-9][0-9,]*(?:\.[0-9]+)?|[a-z]+)\s*(business\s+|working\s+)?([a-z]*)\s*", str(raw).lower())
     if not m:
         return None, None
-    num = _WORD_NUMS.get(m.group(1)) if m.group(1).isalpha() else float(m.group(1))
+    num = _WORD_NUMS.get(m.group(1)) if m.group(1).isalpha() else float(m.group(1).replace(",", ""))
     if num is None:
         return None, None
-    given = m.group(2)
+    given = _UNIT_SHORT.get(m.group(3), m.group(3))
+    # the corpora count calendar time: a period in business days is placed as the same number of
+    # calendar days, and the reader is told, because it runs about seven days to every five
+    business = BUSINESS_NOTE if m.group(2) else ""
     if not given or given.rstrip("s") == str(unit).rstrip("s"):
-        return float(num), ""
+        return float(num), business
     if given not in _UNIT_DAYS or str(unit) not in _UNIT_DAYS:
         return None, None
     v = round(num * _UNIT_DAYS[given] / _UNIT_DAYS[str(unit)], 2)
     return v, (f"converted {fmt_val(num)} {given} -> {fmt_val(v)} {unit} "
-               "(30-day month / 365-day year convention)")
+               "(30-day month / 365-day year convention)") + (". " + business if business else "")
+
+
+BUSINESS_NOTE = ("read as calendar time: the market figures count calendar days, and a period in "
+                 "business days runs longer (about seven calendar days to every five)")
+_UNIT_SHORT = {"wk": "weeks", "wks": "weeks", "hr": "hours", "hrs": "hours", "mos": "months"}
+
+# How lawyers abbreviate a governing law, for testing a formulation. A formulation is matched as
+# whole words (or the start of one), never as letters inside a word: "NY" is not in "Germany".
+FORMULATION_ALIASES = {
+    "ny": "new york", "n.y.": "new york", "ca": "california", "calif": "california", "cal": "california",
+    "de": "delaware", "del": "delaware", "tx": "texas", "wa": "washington", "ma": "massachusetts",
+    "uk": "england", "english": "england", "england & wales": "england and wales",
+    "us": "united states", "usa": "united states"}
+
+
+def match_formulation(keys, raw):
+    """The category labels a proposed formulation names, most to least exact: the label itself,
+    then labels holding it as whole words, then labels with a word that starts with it."""
+    want = " ".join(str(raw).lower().split())
+    want = re.sub(r"\s+law$", "", want) or want
+    want = FORMULATION_ALIASES.get(want, want)
+    if not want:
+        return []
+    exact = [k for k in keys if k.lower() == want]
+    if exact:
+        return exact
+    whole = re.compile(r"(?<![a-z0-9])" + re.escape(want) + r"(?![a-z0-9])")
+    hit = [k for k in keys if whole.search(k.lower())]
+    if hit or len(want) < 3:
+        return hit
+    start = re.compile(r"(?<![a-z0-9])" + re.escape(want))
+    return [k for k in keys if start.search(k.lower())]
 
 
 PLACE_READS = {
@@ -1903,10 +1963,8 @@ def build_check_payload(ix, term, raw_value, stratum):
             base["base_rate"] = q["base_rate"]
         return base, 0
     # categorical: match the proposed formulation against the category labels
-    want = str(raw_value).lower().strip()
     ranked = sorted(s["counts"].items(), key=lambda kv: -kv[1])
-    cands = [k for k, _ in ranked if k.lower() == want] or \
-            [k for k, _ in ranked if want in k.lower()]
+    cands = match_formulation([k for k, _ in ranked], raw_value)
     if len(cands) != 1:
         return base | {"gate": "NO_SUCH_VALUE" if not cands else "AMBIGUOUS_VALUE",
                        "matches": cands, "available": [k for k, _ in ranked]}, 2 if not cands else 3
@@ -2494,6 +2552,40 @@ def _print_signed(payload):
                 print(f"    {label}  {'; '.join(r['topic'] for r in g[key] if r.get('topic'))}")
 
 
+_PUBLIC_BUYER = (            # file, list key, what a row is, the script whose `show` prints them
+    ("vendor-gsa-readings.yaml", "readings", "GSA-approved supplier agreement", "vendor_gsa.py"),
+    ("vendor-gcloud-readings.yaml", "readings", "G-Cloud 15 supplier terms", "vendor_gcloud.py"),
+    ("vendor-uk-readings.yaml", "readings", "contract signed with a UK public body", "vendor_uk.py"),
+    ("vendor-uk-orderforms.yaml", "entries", "G-Cloud order form (its liability row)", "vendor_uk_orderforms.py"))
+
+
+def public_buyer_cases(name):
+    """Where else the repository holds this vendor's paper: terms a public buyer approved or
+    signed. Counts of named cases and the command that prints them; never a figure. They are
+    read from their own files, which the index does not carry."""
+    key, out = party_key(name), []
+    if not key:
+        return out
+    data = os.path.dirname(DEFAULT_SIGNED)
+    for fname, rows, what, script in _PUBLIC_BUYER:
+        hits = [r for r in _load_sidecar(os.path.join(data, fname), rows) if isinstance(r, dict) and any(
+            k and (k == key or k.startswith(key + " ") or key.startswith(k + " "))
+            for k in (party_key(r.get("vendor")), party_key(r.get("supplier"))))]
+        if hits:
+            out.append({"what": what, "cases": len(hits),
+                        "vendor": sorted({str(r.get("vendor")) for r in hits})[0],
+                        "command": f'python3 scripts/{script} show "{sorted({str(r.get("vendor")) for r in hits})[0]}"'})
+    return out
+
+
+def _print_public_buyer(cases):
+    if cases:
+        print("\nPUBLIC-BUYER CASES  the same vendor's paper as a public buyer approved or signed it "
+              "(named cases, never counted and never a rate; also on the vendor's workbench page):")
+        for c in cases:
+            print(f"  {c['cases']} × {c['what']}  —  {c['command']}")
+
+
 def cmd_vendor(ix, term, as_json=False):
     corpus, signed = resolve_vendor(ix, term)
     if len(corpus) > 1:
@@ -2518,10 +2610,12 @@ def cmd_vendor(ix, term, as_json=False):
         near = difflib.get_close_matches(term, vendor_names(ix), n=5, cutoff=0.6)
         if as_json:
             emit_json({"command": "vendor", "term": term, "gate": "NO_MATCH",
-                              "did_you_mean": near, "signed_matches": signed})
+                              "did_you_mean": near, "signed_matches": signed,
+                              "public_buyer_cases": public_buyer_cases(term)})
             return 2
         print(f"NO MATCH: no vendor named '{term}' among the {len(vendor_names(ix))} in the corpus. "
-              "No claim can be made about this vendor's paper from the index.")
+              "No claim can be made about this vendor's public opening paper from the index.")
+        _print_public_buyer(public_buyer_cases(term))
         if len(keys) > 1:
             print(f"Signed agreements name several parties matching it — name one: {'; '.join(signed)}")
         if near:
@@ -2574,6 +2668,7 @@ def cmd_vendor(ix, term, as_json=False):
     if payload["as_buyer"]:
         print("\nAS A BUYER  agreements this company signed as the customer: "
               + "; ".join(g["agreement"] for g in payload["as_buyer"]))
+    _print_public_buyer(public_buyer_cases(payload["vendor"]))
     return 0
 
 
@@ -2673,7 +2768,12 @@ def main():
     ap.add_argument("--json", action="store_true",
                     help="machine-readable output (same gates and exit codes)")
     ap.add_argument("--md", action="store_true", help="brief: Markdown table")
+    ap.add_argument("--brief", action="store_true",
+                    help="query: the read in full, with the named vendors, quoted language and signed "
+                         "agreements as counts (for a narrow screen)")
     args = ap.parse_args()
+    global BRIEF
+    BRIEF = args.brief
     ix = load_index(args.index)
     if args.command == "compare" and not args.term:
         sys.exit("compare requires a TERM (e.g. cap-on-liability)")

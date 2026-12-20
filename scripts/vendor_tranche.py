@@ -56,9 +56,24 @@ Rules fixed on 2026-12-20, before any of these documents was read:
   * NOT OBTAINED. A vendor tried and not fetched is listed under `not_obtained` with what was
     tried; it gets no record.
 
+Added on 2026-12-20 after the first batch was applied, before any document of a later batch
+was read. The rules above are unchanged:
+
+  * LATER BATCHES. A later batch runs with `--batch N` and is kept under `batches` in
+    data/vendor-tranche.yaml, the first batch's entries untouched (as the re-harvest keeps its
+    batches); each batch has its own census.
+  * A DPA FETCHED LATER. A vendor added by an earlier batch whose DPA was not obtained then may
+    enter a later batch once the DPA is fetched from the vendor's own site. It is read again in
+    full by two readers with the DPA beside the texts already read (same SHA-256), but `apply`
+    writes only the five DPA terms and their two periods, the `dpa_terms` block, the
+    supplement and the manifest entry, and `breach_notification` with its deadline only where
+    the record has it `unclear` and the settled reading quotes it from the DPA. Every other
+    call stays as the earlier batch left it, even where the new readings differ; what moves
+    is listed under `refreshed`.
+
     python3 scripts/vendor_tranche.py fetch --plan FILE --store DIR
-    python3 scripts/vendor_tranche.py prepare --store DIR --run DIR [--second]
-    python3 scripts/vendor_tranche.py collect --run DIR --model NAME [--second]
+    python3 scripts/vendor_tranche.py prepare --store DIR --run DIR [--second] [--batch N]
+    python3 scripts/vendor_tranche.py collect --run DIR --model NAME [--second] [--batch N]
     python3 scripts/vendor_tranche.py docket --store DIR --run DIR
     python3 scripts/vendor_tranche.py judge --run DIR --adjudicator a|b [--model NAME]
     python3 scripts/vendor_tranche.py apply --store DIR [--not-obtained FILE]
@@ -180,15 +195,32 @@ The `sla_obligation` quote must contain the words that make it firm or efforts; 
     return p.replace(anchor, add + anchor)
 
 
-def prepare(store, run, second=False):
-    _ensure()
-    corpus = {r["vendor"] for r in rh.load(v.CORPUS)["vendors"]}
+def dpa_later(rec, docs, earlier):
+    """Is this a vendor of an earlier batch, read then without its DPA, whose DPA is now among `docs`?"""
+    if not (rec and rec.get(MARK) and not rec.get("dpa_terms") and earlier):
+        return False
+    now = {d["role"]: d["sha256"] for d in docs}
+    return "dpa" in now and all(now.get(d["role"]) == d["sha256"] for d in earlier)
+
+
+def earlier_texts(whole, name, batch):
+    """The texts an earlier batch read for this vendor, or None."""
+    for n, b in sorted(rh.batches_of(whole).items()):
+        if n < batch and name in (b.get("applied") or {}).get("vendors", {}):
+            return b["texts"][name]
+    return None
+
+
+def prepare(store, run, second=False, batch=1):
+    whole = _file(_ensure())
+    corpus = {r["vendor"]: r for r in rh.load(v.CORPUS)["vendors"]}
     for e in rh.store_texts(store):
-        if e["vendor"] in corpus:
+        if e["vendor"] in corpus and not (batch > 1 and dpa_later(corpus[e["vendor"]], e["documents"],
+                                                                  earlier_texts(whole, e["vendor"], batch))):
             sys.exit(f"FATAL: {e['vendor']} is already in the corpus: that is a re-harvest")
         if e["documents"][0]["role"] != "main" or e["documents"][0]["words"] < MIN_MAIN_WORDS:
             sys.exit(f"FATAL: {e['vendor']}: no main terms of {MIN_MAIN_WORDS} words")
-    rh.prepare(store, run, second)
+    rh.prepare(store, run, second, batch)
     with open(os.path.join(run, "prompt.txt"), "w", encoding="utf-8") as fh:
         fh.write(reader_prompt())
 
@@ -222,13 +254,13 @@ def sla_answers(raw, texts):
     return out
 
 
-def collect(run, model, second=False, path=None):
+def collect(run, model, second=False, path=None, batch=1):
     path = _ensure(path)
-    rh.collect(run, model, second, path)
+    rh.collect(run, model, second, path, batch)
     with open(os.path.join(run, "keymap.json")) as fh:
         km = json.load(fh)["keymap"]
     whole = rh.load(path)
-    by = {r["vendor"]: r for r in whole["second" if second else "first"]}
+    by = {r["vendor"]: r for r in rh.bucket(whole, batch)["second" if second else "first"]}
     for name, meta in km.items():
         with open(os.path.join(run, meta["batch"], "out", name + ".json")) as fh:
             raw = json.load(fh)
@@ -309,25 +341,78 @@ def build_record(name, a, b, calls, docs, texts):
     return rh._order(rec), note, entry
 
 
-def apply(store, not_obtained=None, corpus_path=None, manifest_path=None, path=None):
+DPA_KEYS = rh.DPA_PRESENCE + list(rh.DPA_NUMBERS)
+
+
+def add_dpa(rec, name, a, b, calls, docs, texts, batch):
+    """(record, note, manifest entry): an earlier batch's record with the DPA fetched later."""
+    new, unresolved, kept, resolved_second = rh._corrected_reading(name, a, b, calls)
+    old, rec = rh._calls_of(rec), copy.deepcopy(rec)
+    f, nf = rec["fields"], new["fields"]
+    for k in DPA_KEYS:
+        f.pop(k, None)
+        if k in nf:
+            f[k] = copy.deepcopy(nf[k])
+    bn = nf.get("breach_notification") or {}
+    if rh._status(f, "breach_notification") == "unclear" and bn.get("status") == "present" \
+            and bn.get("quote_source") == "dpa":
+        f["breach_notification"] = copy.deepcopy(bn)
+        if "breach_notification_hours" in nf:
+            f["breach_notification_hours"] = nf["breach_notification_hours"]
+    d = next(x for x in docs if x["role"] == "dpa")
+    rec["dpa_terms"] = {"read": DATE, "reader": a["reader_model"], "second_reader": b["reader_model"],
+                        **{k: d[k] for k in ("document", "url", "source", "sha256")}, MARK: DATE}
+    rec["supplements"] = (rec.get("supplements") or []) + [
+        {"name": "dpa", "document": d["document"], "url": d["url"], "source": d["source"], "read": DATE}]
+    rh.settle({"fields": f, "ai_product": rec["ai_product"]}, [x["role"] for x in docs], groups=("dpa",))
+    now = rh._calls_of(rec)
+    marks = [{"field": k, "was": old[k], "now": now[k], "on": DATE, "batch": batch,
+              "basis": "the DPA fetched after the vendor was added (scripts/vendor_tranche.py, data/vendor-tranche.yaml)"}
+             for k in old if not rh._same_or_none(old[k], now[k])]
+    open_keys = set(DPA_KEYS) | {"breach_notification", "breach_notification_hours"}
+    if any(m["field"] not in open_keys for m in marks):
+        sys.exit(f"FATAL: {name}: a call outside the DPA terms would move")
+    rec["refreshed"] = (rec.get("refreshed") or []) + marks
+    rec["notes"] = (rec.get("notes") or "") + (f" DPA fetched and read by two readers on {DATE} (batch {batch}): only "
+                                               "the DPA terms and an unclear breach notification were open to change.")
+    q = ota_sync.check_quotes(texts, ota_sync.record_quotes(rec))
+    ok = sum(1 for _, o in q if o)
+    entry = {"vendor": name, "documents": [{k: x[k] for k in ("role", "document", "url", "source", "words", "sha256")}
+                                           for x in docs],
+             "quotes_found": f"{ok}/{len(q)}", "quotes_not_found": sorted(k for k, o in q if not o),
+             "text_verified": bool(q) and ok / len(q) >= v.QUOTES_FLOOR and docs[0]["words"] >= MIN_MAIN_WORDS}
+    note = {"dpa_fetched_later": True, "refreshed": [m["field"] for m in marks],
+            "unresolved_recorded_unclear": [u for u in unresolved if u["field"] in open_keys],
+            "other_calls_compared_not_applied": rh._compare_with(rec, a, b, [k for k in old if k not in open_keys])}
+    return rh._order(rec), note, entry
+
+
+def apply(store, not_obtained=None, corpus_path=None, manifest_path=None, path=None, batch=1):
     corpus_path, manifest_path, path = corpus_path or v.CORPUS, manifest_path or v.MANIFEST, path or TRANCHE
-    reh = _file(path)
+    whole = _file(path)
+    reh = rh.bucket(whole, batch)
     if reh.get("applied"):
-        sys.exit("FATAL: this tranche has already been applied: apply runs once")
+        sys.exit("FATAL: this batch has already been applied: apply runs once per batch")
     calls = {(c["vendor"], c["field"]): c for c in reh.get("calls") or []}
     now = {e["vendor"]: e for e in rh.store_texts(store)}
     header = rh._header(corpus_path)
     corpus = rh.load(corpus_path)
-    have = {r["vendor"] for r in corpus["vendors"]}
+    have = {r["vendor"]: r for r in corpus["vendors"]}
     man = rh.load(manifest_path)
     applied = {}
     for name, a, b in rh._pairs(reh):
-        if name in have:
-            sys.exit(f"FATAL: {name} is already in {corpus_path}: that is a re-harvest")
         docs = reh["texts"][name]
         if [(d["role"], d["sha256"]) for d in docs] != [(d["role"], d["sha256"]) for d in now[name]["documents"]]:
             sys.exit(f"FATAL: {name}: the store does not hold the texts that were read")
         texts = ota_sync.norm(" ".join(rh.read_store(store, now[name]["slug"], d["role"]) for d in docs))
+        if name in have:
+            if not (batch > 1 and dpa_later(have[name], docs, earlier_texts(whole, name, batch))):
+                sys.exit(f"FATAL: {name} is already in {corpus_path}: that is a re-harvest")
+            rec, note, entry = add_dpa(have[name], name, a, b, calls, docs, texts, batch)
+            corpus["vendors"] = [rec if r["vendor"] == name else r for r in corpus["vendors"]]
+            man["vendors"] = [entry if e["vendor"] == name else e for e in man["vendors"]]
+            applied[name] = note
+            continue
         rec, note, entry = build_record(name, a, b, calls, docs, texts)
         corpus["vendors"].append(rec)
         man["vendors"].append(entry)
@@ -342,8 +427,11 @@ def apply(store, not_obtained=None, corpus_path=None, manifest_path=None, path=N
     if not_obtained:
         with open(not_obtained, encoding="utf-8") as fh:
             reh["not_obtained"] = json.load(fh)
-    rh.dump(reh, path)
+    rh.dump(whole, path)
     for n, note in applied.items():
+        if note.get("dpa_fetched_later"):
+            print(f"{n}: DPA read; moved: {', '.join(note['refreshed']) or 'nothing'}")
+            continue
         print(f"{n}: added; {len(note['resolved_for_second'])} calls corrected to the second reading, "
               f"{len(note['unresolved_recorded_unclear'])} unresolved recorded unclear, "
               f"{len(note['unresolved_kept_first_reading'])} kept at the first reading")
@@ -376,20 +464,22 @@ def main():
     a = sub.add_parser("apply")
     a.add_argument("--store", required=True)
     a.add_argument("--not-obtained")
+    for x in (p, c, d, j, a):
+        x.add_argument("--batch", type=int, default=1)
     sub.add_parser("rebuild-index")
     args = ap.parse_args()
     if args.cmd == "fetch":
         fetch(args.plan, args.store)
     elif args.cmd == "prepare":
-        prepare(args.store, args.run, args.second)
+        prepare(args.store, args.run, args.second, args.batch)
     elif args.cmd == "collect":
-        collect(args.run, args.model, args.second)
+        collect(args.run, args.model, args.second, batch=args.batch)
     elif args.cmd == "docket":
-        rh.docket(args.store, args.run, _ensure())
+        rh.docket(args.store, args.run, _ensure(), args.batch)
     elif args.cmd == "judge":
-        rh.judge(args.run, args.adjudicator, args.model, _ensure())
+        rh.judge(args.run, args.adjudicator, args.model, _ensure(), args.batch)
     elif args.cmd == "apply":
-        apply(args.store, args.not_obtained)
+        apply(args.store, args.not_obtained, batch=args.batch)
     else:
         rh.rebuild_index()
 

@@ -58,7 +58,12 @@ that were not published; the candidates table in `README.md` carries their concl
     present; advance notice of subprocessors and audit reports absent. LexisNexis: breach
     notification, 14 days' notice of subprocessors with objection, audit right and deletion at
     exit present; audit reports absent. The two readers agreed on all 64 compared calls.
-    Still not read: Thomson Reuters' Data Security Addendum.
+    *(1d) Fourth batch, same day* (rule for a document a DPA incorporates committed before
+    reading). Thomson Reuters' Data Security Addendum (Version 3.0), found on its main site,
+    was read appended to the DPA: breach notification now carries its deadline (72 hours),
+    audit reports (unclear) and deletion at exit (absent in the DPA alone) are present;
+    advance notice of subprocessors stays absent. The two readers agreed on every call.
+    Nothing tried on 2026-12-20 is left unread.
     *(2) G-Cloud 15* (`scripts/vendor_gcloud.py`, rule added before reading): six suppliers
     outside the corpus read as named cases, one reading each: Snowflake (its terms of service
     of January 2026), IBM (its client relationship agreement for G-Cloud), Box, Qualtrics (its

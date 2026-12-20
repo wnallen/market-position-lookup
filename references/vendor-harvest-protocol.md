@@ -87,7 +87,8 @@ carries a verbatim quote for auditability, and the builder refuses records witho
    DPA is fetched later is read again in full by both readers, and only its five DPA terms, the
    two DPA periods and a breach notification that was `unclear` are written; the moves are
    listed under the record's `refreshed`. A service level document fetched later is treated the
-   same way for a record whose `sla_commitment` is `unclear` (rule added before batch 3). A document cut out of a page by a named line range
+   same way for a record whose `sla_commitment` is `unclear` (rule added before batch 3), and a
+   document a DPA incorporates by reference is appended to that DPA and read with it (before batch 4). A document cut out of a page by a named line range
    may be marked `short` in the fetch plan and then passes at 50 words instead of 200.
 
 ## Fields

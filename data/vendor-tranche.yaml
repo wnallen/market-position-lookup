@@ -3030,13 +3030,7 @@ census:
     resolved_for_first: 2
     resolved_for_second: 0
     unresolved: 2
-not_obtained:
-- vendor: Thomson Reuters (CoCounsel)
-  document: Data Security Addendum
-  tried: tr.com/trdsa (address given in the General Terms)
-  reason: 'not read: tr.com could not be added to the build environment. The Data Processing Addendum was found
-    on www.thomsonreuters.com and read in batch 2; it refers to the Data Security Addendum for audits and security
-    measures'
+not_obtained: []
 batches:
   2:
     date: '2026-12-06'
@@ -4416,3 +4410,403 @@ batches:
       linked from the page tried in batch 1, which is a language index. Clio''s three exhibits are linked from its
       terms page once it is rendered in a browser. Main terms were not fetched again: the texts read in batch 1
       were used (same SHA-256).'
+  4:
+    date: '2026-12-06'
+    texts:
+      Thomson Reuters (CoCounsel):
+      - role: main
+        document: Thomson Reuters General Terms and Conditions (US, Version 6.0)
+        url: https://www.thomsonreuters.com/content/dam/ewp-m/documents/thomsonreuters/en/pdf/other/tr-general-terms-and-conditions-2026-v6-us.pdf
+        source: vendor page as it stood on 2026-12-20 (http, pdf)
+        words: 9798
+        sha256: ebab837cd926cd42de518f15814f616f25ef41aaa3c59fea3ce5869a373b22b6
+      - role: other1
+        document: CoCounsel Core & CoCounsel Drafting Product Specific Terms
+        url: https://www.thomsonreuters.com/content/dam/ewp-m/documents/thomsonreuters/en/pdf/other/cocounselcore-and-drafting-product-specific-terms.pdf
+        source: vendor page as it stood on 2026-12-20 (http, pdf)
+        words: 781
+        sha256: e8744694ef51a3548998788fd7b7880e6c5f0b9ab086ae3cf4e653cb65331949
+      - role: dpa
+        document: Thomson Reuters Customer Data Processing Addendum (October 23, 2026) with the Thomson Reuters
+          Data Security Addendum (Version 3.0) it incorporates
+        url: https://www.thomsonreuters.com/content/dam/ewp-m/documents/thomsonreuters/en/pdf/gdpr/thomson-reuters-customer-data-processing-addendum-oct-23-2026.pdf
+        source: vendor page as it stood on 2026-12-20 (http, pdf); followed by the Data Security Addendum, https://www.thomsonreuters.com/content/dam/ewp-m/documents/thomsonreuters/en/pdf/information-security/tr-data-security-addendum-v3.pdf,
+          as it stood on 2026-12-20 (http, pdf)
+        words: 5663
+        sha256: cd7a66761b5ebe5895499a0ddfc348369678a335a4e82343d4760c2257e8169d
+    first:
+    - vendor: Thomson Reuters (CoCounsel)
+      read: '2026-12-20'
+      reader_model: claude-opus (Agent model "opus")
+      documents_read:
+      - main
+      - other1
+      - dpa
+      segment: enterprise
+      segment_reason: General terms for business customers buying Services on an Ordering Document (order form or
+        statement of work) issued by Thomson Reuters.
+      ai_product: true
+      governing_law: New York
+      document_date: 'Last modified: September 1, 2026'
+      sla_document: Thomson Reuters General Terms and Conditions, Section 11.1 (Service Level Commitment); no separate
+        SLA supplied
+      notes: 'ai_product true: the supplied set governs CoCounsel (other1), an AI-native legal application, and
+        the General Terms contain AI Functionality terms. SLA is in main s.11.1 (efforts, 99.5% target), no credit
+        or termination remedy; 17.1 pro-rata credit relates to suspension, not uptime. output_ip_indemnity absent:
+        s.15.1 covers use of the Services and does not expressly reach Output. model_deprecation_notice and vendor_termination_for_convenience
+        both rest on s.17.2 (6 months'' notice to discontinue Services or material components, with refund) - borderline.
+        subprocessor_notice absent: DPA 3.7.1 says updates ''can be found'' on webpages with no commitment to advance
+        notice, though an objection right exists. customer_audit_right present on DPA 3.8 wording, though DSA s.3
+        itself provides only questionnaires and report summaries. Deletion days: none in DPA/DSA (main 17.6 says
+        90 days). Not supplied: Ordering Document, GenAI Terms, AI Usage Policy, Third-Party Provider Terms.'
+      fields:
+        liability_cap:
+          status: present
+          quote: EACH PARTY’S TOTAL LIABILITY TO THE OTHER UNDER OR IN CONNECTION WITH THE AGREEMENT WILL NOT EXCEED
+            THE TOTAL AMOUNT PAYABLE BY CUSTOMER FOR THE SERVICES GIVING RISE TO THE LIABILITY IN THE TWELVE (12)
+            MONTHS
+        auto_renewal:
+          status: present
+          quote: the Agreement automatically renews for successive one-year terms unless either party provides the
+            other with at least thirty (30) days’ prior written notice of non-renewal
+        customer_tfc:
+          status: absent
+        unilateral_amendment:
+          status: present
+          quote: Thomson Reuters may, at any time by providing Customer with thirty (30) days’ notice, update these
+            General Terms, any applicable Product Specific Terms, or any additional terms incorporated into these
+            General Terms
+        arbitration:
+          status: present
+          quote: either party may submit it to final and binding arbitration administered by the AAA under its Commercial
+            Arbitration Rules
+        class_action_waiver:
+          status: present
+          quote: Neither party shall pursue any dispute as a class action, collective action, mass action or other
+            representative proceeding, whether in arbitration or in court.
+        vendor_ip_indemnity:
+          status: present
+          quote: Thomson Reuters shall indemnify, defend, and hold harmless Customer, its Affiliates, and their
+            respective officers, directors, employees, and agents from and against any damages, losses, fines, penalties,
+            and expenses arising out of any third-party claim
+        warranty_disclaimer:
+          status: present
+          quote: NEITHER PARTY MAKES ANY OTHER WARRANTY, EXPRESS, IMPLIED, STATUTORY, OR OTHERWISE, INCLUDING WARRANTIES
+            OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE
+        dpa_available:
+          status: present
+          quote: such processing Customer Data shall be governed by the Data Processing Addendum available at https://tr.com/data-
+            processing-addendum (“DPA”)
+        publicity_rights:
+          status: present
+          quote: Customer grants Thomson Reuters a non-exclusive, worldwide, royalty- free license during the Term
+            to use Customer’s name, logo, and other brand features solely to (i) identify Customer as a customer
+            of Thomson Reuters on its websites and in marketing or promotional materials
+        output_ownership:
+          status: present
+          quote: As between the parties, Customer owns the Output generated through its use of the AI Functionality
+        output_ip_indemnity:
+          status: absent
+        model_deprecation_notice:
+          status: present
+          quote: Thomson Reuters may discontinue Services in its entirety or material components thereof with at
+            least six (6) months’ prior notice
+        liability_supercap:
+          status: present
+          quote: FOR A PARTY’S BREACH OF ITS CONFIDENTIALITY, DATA PROTECTION, OR INFORMATION SECURITY OBLIGATIONS
+            UNDER THE AGREEMENT (INCLUDING THE DPA OR DSA), THAT PARTY’S TOTAL AGGREGATE LIABILITY IN ANY CALENDAR
+            YEAR WILL NOT EXCEED TWO (2) TIMES THE CAP
+        sla_commitment:
+          status: present
+          quote: Thomson Reuters will use commercially reasonable efforts to ensure a target uptime for the Services
+            of 99.5%, as measured over each calendar month
+        sla_credits_sole_remedy:
+          status: absent
+        breach_notification:
+          status: present
+          quote: Thomson Reuters will, without undue delay but in any event within seventy - two (72) hours, notify
+            Customer of a Security Breach.
+          quote_source: dpa
+        suspension_right:
+          status: present
+          quote: Thomson Reuters may, without prior notice, suspend or limit Customer’s use of the Services due
+            to Customer’s violation of Section 4 (Use of Services) or Section 6
+        renewal_price_increase_cap:
+          status: absent
+        beta_carveout:
+          status: present
+          quote: FREE TRIALS AND PILOT FEATURES ARE PROVIDED ON AN “AS-IS” AND “AS- AVAILABLE” BASIS.
+        sla_termination_right:
+          status: absent
+        subprocessor_notice:
+          status: absent
+        subprocessor_objection:
+          status: present
+          quote: Thomson Reuters will provide Customer the opportunity to reasonably object to the appointment or
+            replacement of a Subprocessor.
+          quote_source: dpa
+        data_deletion_at_exit:
+          status: present
+          quote: upon conclusion or termination of the Services at the written request of the Customer, Thomson
+            Reuters will securely destroy and, upon request, confirm the destruction of all copies of Customer Data
+          quote_source: dpa
+        customer_audit_right:
+          status: present
+          quote: It will allow for and contribute to audits conducted by Customer or an external auditor selected
+            by Customer in accordance with Section 3 of the Data Security Addendum.
+          quote_source: dpa
+        audit_reports:
+          status: present
+          quote: To the extent Thomson Reuters performs and makes available to customers an independent third -
+            party assessment or certification with respect to that service (e.g., ISO 27001, SOC 2), upon Customer’s
+            request, Customer may review an available executive summary
+          quote_source: dpa
+        customer_termination_for_cause:
+          status: present
+          quote: Either party may terminate the Agreement for cause (i) upon written notice to the other party if
+            such other party materially breaches the Agreement
+          quote_source: main
+        cure_period:
+          status: present
+          quote: if such other party materially breaches the Agreement and such breach remains uncured for thirty
+            (30) days after written notice thereof
+          quote_source: main
+        refund_on_termination_for_cause:
+          status: present
+          quote: If either party is permitted to terminate and validly terminates the Agreement, Customer shall
+            be entitled to a pro-rata refund for any recurring charges paid in advance for Services not yet rendered
+          quote_source: main
+        vendor_termination_for_convenience:
+          status: present
+          quote: Thomson Reuters may discontinue Services in its entirety or material components thereof with at
+            least six (6) months’ prior notice, unless earlier discontinuation is required to comply with laws
+          quote_source: main
+        customer_data_training:
+          value: no-training
+          quote: Thomson Reuters will not, and will not permit its third-party providers to, develop, train, or
+            fine-tune any generative artificial intelligence models or large language models using Customer Data
+            or Output
+        cap_basis: fees-lookback
+        sla_plan_scope: all-paid
+        renewal_notice_days: 30
+        cap_lookback_months: 12
+        breach_notification_hours: 72
+        sla_uptime_pct: 99.5
+        cure_period_days: 30
+      instruction_like_text: []
+      quotes_not_found_recorded_unclear: []
+      rule_changes: []
+      sla_answers:
+        obligation:
+          value: efforts
+          quote: Thomson Reuters will use commercially reasonable efforts to ensure a target uptime for the Services
+            of 99.5%
+          quote_source: main
+        credit:
+          status: absent
+    second:
+    - vendor: Thomson Reuters (CoCounsel)
+      read: '2026-12-20'
+      reader_model: claude-sonnet (Agent model "sonnet")
+      documents_read:
+      - main
+      - other1
+      - dpa
+      segment: enterprise
+      segment_reason: General Terms and Conditions for business customers buying Thomson Reuters services on an
+        Ordering Document.
+      ai_product: true
+      governing_law: New York
+      document_date: 'Last modified: September 1, 2026'
+      sla_document: General Terms and Conditions, Section 11.1 (Service Level Commitment); no separate SLA supplied
+      notes: 'ai_product true is borderline: general terms for TR services with AI Functionality; other1 covers
+        CoCounsel (AI-native). SLA 99.5% is a target under commercially reasonable efforts; no credit or termination
+        remedy stated. subprocessor_notice absent: DPA 3.7.1 only says the list and updates can be found on webpages
+        or in other notices, no advance-notice commitment; objection right is present. vendor_termination_for_convenience
+        present is borderline: 17.2 allows discontinuing Services on 6 months notice with pro-rata refund. Deletion
+        at exit: DPA 3.6 is on request; DSA 2.12 ties it to termination; no day count in the dpa document. Beta
+        carve-out is for Pilot Features/Free Trials.'
+      fields:
+        liability_cap:
+          status: present
+          quote: IN ANY CALENDAR YEAR, EACH PARTY’S TOTAL LIABILITY TO THE OTHER UNDER OR IN CONNECTION WITH THE
+            AGREEMENT WILL NOT EXCEED THE TOTAL AMOUNT PAYABLE BY CUSTOMER FOR THE SERVICES GIVING RISE TO THE LIABILITY
+            IN THE TWELVE (12) MONTHS
+        auto_renewal:
+          status: present
+          quote: the Agreement automatically renews for successive one-year terms unless either party provides the
+            other with at least thirty (30) days’ prior written notice of non-renewal
+        customer_tfc:
+          status: absent
+        unilateral_amendment:
+          status: present
+          quote: Thomson Reuters may, at any time by providing Customer with thirty (30) days’ notice, update these
+            General Terms, any applicable Product Specific Terms
+        arbitration:
+          status: present
+          quote: either party may submit it to final and binding arbitration administered by the AAA under its Commercial
+            Arbitration Rules.
+        class_action_waiver:
+          status: present
+          quote: Neither party shall pursue any dispute as a class action, collective action, mass action or other
+            representative proceeding, whether in arbitration or in court.
+        vendor_ip_indemnity:
+          status: present
+          quote: arising out of any third-party claim alleging that Customer’s use of the Services in accordance
+            with the Agreement infringes that third party’s intellectual property rights
+        warranty_disclaimer:
+          status: present
+          quote: EXCEPT AS EXPRESSLY PROVIDED IN THE AGREEMENT, THE PROFESSIONAL SERVICES, SERVICES, AND THOMSON
+            REUTERS CONTENT ARE PROVIDED “AS-IS”.
+        dpa_available:
+          status: present
+          quote: and such processing Customer Data shall be governed by the Data Processing Addendum available at
+        publicity_rights:
+          status: present
+          quote: license during the Term to use Customer’s name, logo, and other brand features solely to (i) identify
+            Customer as a customer of Thomson Reuters
+        output_ownership:
+          status: present
+          quote: As between the parties, Customer owns the Output generated through its use of the AI Functionality
+        output_ip_indemnity:
+          status: absent
+        model_deprecation_notice:
+          status: present
+          quote: Thomson Reuters may discontinue Services in its entirety or material components thereof with at
+            least six (6) months’ prior notice
+        liability_supercap:
+          status: present
+          quote: FOR A PARTY’S BREACH OF ITS CONFIDENTIALITY, DATA PROTECTION, OR INFORMATION SECURITY OBLIGATIONS
+            UNDER THE AGREEMENT (INCLUDING THE DPA OR DSA), THAT PARTY’S TOTAL AGGREGATE LIABILITY IN ANY CALENDAR
+            YEAR WILL NOT EXCEED TWO (2) TIMES THE CAP
+        sla_commitment:
+          status: present
+          quote: Thomson Reuters will use commercially reasonable efforts to ensure a target uptime for the Services
+            of 99.5%, as measured over each calendar month
+        sla_credits_sole_remedy:
+          status: absent
+        breach_notification:
+          status: present
+          quote: Thomson Reuters will, without undue delay but in any event within seventy - two (72) hours, notify
+            Customer of a Security Breach.
+          quote_source: dpa
+        suspension_right:
+          status: present
+          quote: Thomson Reuters may, without prior notice, suspend or limit Customer’s use of the Services due
+            to Customer’s violation of Section 4
+        renewal_price_increase_cap:
+          status: absent
+        beta_carveout:
+          status: present
+          quote: Unless separately agreed in writing, Section 11.1 (Service Level Commitment) does not apply to
+            Pilot Features.
+        sla_termination_right:
+          status: absent
+        subprocessor_notice:
+          status: absent
+        subprocessor_objection:
+          status: present
+          quote: Thomson Reuters will provide Customer the opportunity to reasonably object to the appointment or
+            replacement of a Subprocessor.
+          quote_source: dpa
+        data_deletion_at_exit:
+          status: present
+          quote: upon conclusion or termination of the Services at the written request of the Customer, Thomson
+            Reuters will securely destroy and, upon request, confirm the destruction of all copies of
+          quote_source: dpa
+        customer_audit_right:
+          status: present
+          quote: It will allow for and contribute to audits conducted by Customer or an external auditor selected
+            by Customer in accordance with Section 3 of the Data Security Addendum.
+          quote_source: dpa
+        audit_reports:
+          status: present
+          quote: To the extent Thomson Reuters performs and makes available to customers an independent third -
+            party assessment or certification with respect to that service (e.g., ISO 27001, SOC 2)
+          quote_source: dpa
+        customer_termination_for_cause:
+          status: present
+          quote: Either party may terminate the Agreement for cause (i) upon written notice to the other party if
+            such other party materially breaches the Agreement
+          quote_source: main
+        cure_period:
+          status: present
+          quote: upon written notice to the other party if such other party materially breaches the Agreement and
+            such breach remains uncured for thirty (30) days after written notice thereof
+          quote_source: main
+        refund_on_termination_for_cause:
+          status: present
+          quote: If either party is permitted to terminate and validly terminates the Agreement, Customer shall
+            be entitled to a pro-rata refund for any recurring charges paid in advance for Services not yet rendered
+          quote_source: main
+        vendor_termination_for_convenience:
+          status: present
+          quote: Thomson Reuters may discontinue Services in its entirety or material components thereof with at
+            least six (6) months’ prior notice
+          quote_source: main
+        customer_data_training:
+          value: no-training
+          quote: Thomson Reuters will not, and will not permit its third-party providers to, develop, train, or
+            fine-tune any generative artificial intelligence models or large language models using Customer Data
+            or Output, unless agreed separately in writing.
+        cap_basis: fees-lookback
+        sla_plan_scope: all-paid
+        renewal_notice_days: 30
+        cap_lookback_months: 12
+        breach_notification_hours: 72
+        sla_uptime_pct: 99.5
+        cure_period_days: 30
+      instruction_like_text: []
+      quotes_not_found_recorded_unclear: []
+      rule_changes: []
+      sla_answers:
+        obligation:
+          value: efforts
+          quote: Thomson Reuters will use commercially reasonable efforts to ensure a target uptime for the Services
+            of 99.5%, as measured over each calendar month
+          quote_source: main
+        credit:
+          status: absent
+    adjudicators: {}
+    calls: []
+    applied:
+      'on': '2026-12-20'
+      vendors:
+        Thomson Reuters (CoCounsel):
+          dpa_fetched_later: true
+          fetched_later:
+          - dpa
+          - annex
+          refreshed:
+          - audit_reports
+          - breach_notification_hours
+          - data_deletion_at_exit
+          unresolved_recorded_unclear: []
+          other_calls_compared_not_applied:
+            calls: 33
+            first_reading_agrees: 33
+            second_reading_agrees: 33
+            differing: []
+    census:
+      what: 'the two readings of each vendor added on 2026-12-20 compared, every difference adjudicated twice: a
+        census of the vendors added, not a draw. It never enters the per-field accuracy of the seeded audits.'
+      first_reader:
+      - claude-opus (Agent model "opus")
+      second_reader:
+      - claude-sonnet (Agent model "sonnet")
+      adjudicators: {}
+      vendors:
+        Thomson Reuters (CoCounsel):
+          compared: 40
+          agreed: 40
+          resolved_for_first: 0
+          resolved_for_second: 0
+          unresolved: 0
+      total:
+        compared: 40
+        agreed: 40
+        resolved_for_first: 0
+        resolved_for_second: 0
+        unresolved: 0
+    note: Thomson Reuters' Data Security Addendum (Version 3.0) was found on www.thomsonreuters.com and read appended
+      to the DPA that incorporates it.

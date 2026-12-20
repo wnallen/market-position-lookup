@@ -90,23 +90,26 @@ class Applied(unittest.TestCase):
                 note = part["applied"]["vendors"][name]
                 self.assertEqual(note["unresolved_recorded_unclear"], unresolved)
                 later = {x["field"] for x in rec.get("refreshed") or [] if x["batch"] > n}
+                again = any(m > n and name in p["applied"]["vendors"] for m, p in batches.items())
                 if note.get("dpa_fetched_later"):
                     # only the DPA terms, and a breach notice that was unclear, follow from this batch
                     moved = {x["field"] for x in rec["refreshed"] if x["batch"] == n}
                     self.assertEqual(sorted(moved), sorted(note["refreshed"]))
                     roles = note.get("fetched_later") or ["dpa"]
-                    open_keys = (set(t.DPA_KEYS) | {"breach_notification"} if "dpa" in roles else set()) \
+                    open_keys = (set(t.DPA_KEYS) | {"breach_notification", "breach_notification_hours"}
+                                 if "dpa" in roles else set()) \
                         | (set(t.SLA_KEYS) if "sla" in roles else set())
                     self.assertLessEqual(moved, open_keys)
-                    for key in (moved | (open_keys - {"breach_notification"})) & set(rh.PRESENCE):
+                    for key in ((moved | (open_keys - {"breach_notification"})) & set(rh.PRESENCE)) - later:  # noqa: E501
                         self.assertEqual(rh._status(rec["fields"], key), rh._status(new["fields"], key), (name, key))
                     if "sla" in roles and rh._status(rec["fields"], "sla_commitment") == "present":
                         self.assertEqual((rec["fields"]["sla_obligation"], rec["fields"]["sla_remedy"]),
                                          t.sla_fields(rec["fields"], a, b)[:2])
-                    self.assertEqual(rec["dpa_terms"]["sha256"],
-                                     [d["sha256"] for d in part["texts"][name] if d["role"] == "dpa"][0])
-                    self.assertEqual([d["sha256"] for d in man[name]["documents"]],
-                                     [d["sha256"] for d in part["texts"][name]])
+                    if not again:
+                        self.assertEqual(rec["dpa_terms"]["sha256"],
+                                         [d["sha256"] for d in part["texts"][name] if d["role"] == "dpa"][0])
+                        self.assertEqual([d["sha256"] for d in man[name]["documents"]],
+                                         [d["sha256"] for d in part["texts"][name]])
                     continue
                 self.assertEqual(note["resolved_for_second"], second)
                 self.assertEqual((rec["segment"], rec["ai_product"]), (new["segment"], new["ai_product"]))
@@ -114,7 +117,7 @@ class Applied(unittest.TestCase):
                 for key in rh.PRESENCE:
                     if key in new["fields"] and key not in later:
                         self.assertEqual(rh._status(rec["fields"], key), rh._status(new["fields"], key), (name, key))
-                if not later:
+                if not again:
                     self.assertEqual([d["sha256"] for d in man[name]["documents"]],
                                      [d["sha256"] for d in part["texts"][name]])
                 self.assertEqual(man[name]["quotes_not_found"], [])

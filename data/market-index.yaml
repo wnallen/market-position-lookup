@@ -17814,8 +17814,8 @@ positions:
         a Data Security Incident
       SurveyMonkey: SurveyMonkey will take reasonable steps to notify you without undue delay.
       Synthesia: Security Incidents. Synthesia shall notify Customer without undue delay of any Security
-      Thomson Reuters (CoCounsel): Breach Notification. It will report a Security Breach as required and in accordance
-        with Section 4 of the Data Security Addendum
+      Thomson Reuters (CoCounsel): Thomson Reuters will, without undue delay but in any event within seventy - two
+        (72) hours, notify Customer of a Security Breach.
       Twilio: Twilio will notify Customer of any Security Incident involving Customer Personal Data that Twilio
         processes as a processor or sub-processor, without undue delay
       Vercel: To the extent required by Applicable Data Protection Laws, upon becoming aware of a confirmed Security
@@ -21325,13 +21325,13 @@ positions:
     strata:
       all:
         n: 91
-        present: 90
-        absent: 1
+        present: 91
+        absent: 0
         unclear_excluded: 12
-        prevalence: 0.989
+        prevalence: 1.0
         wilson95:
-        - 0.9404
-        - 0.9981
+        - 0.9595
+        - 1.0
         not_applicable: 21
         vendors:
           present:
@@ -21415,6 +21415,7 @@ positions:
           - Superhuman (formerly Grammarly)
           - SurveyMonkey
           - Synthesia
+          - Thomson Reuters (CoCounsel)
           - Twilio
           - Vercel
           - Weights & Biases
@@ -21460,17 +21461,15 @@ positions:
           - Stability AI
           - Together AI
           - Vimeo
-          absent:
-          - Thomson Reuters (CoCounsel)
       segment-enterprise:
         n: 47
-        present: 46
-        absent: 1
+        present: 47
+        absent: 0
         unclear_excluded: 5
-        prevalence: 0.9787
+        prevalence: 1.0
         wilson95:
-        - 0.8889
-        - 0.9962
+        - 0.9244
+        - 1.0
         not_applicable: 4
         vendors:
           present:
@@ -21513,6 +21512,7 @@ positions:
           - Sana
           - Splunk
           - Superhuman (formerly Grammarly)
+          - Thomson Reuters (CoCounsel)
           - Vercel
           - Weights & Biases
           - Workday
@@ -21531,8 +21531,6 @@ positions:
           - Intric
           - Smartsheet
           - Zendesk
-          absent:
-          - Thomson Reuters (CoCounsel)
       segment-self-serve:
         n: 36
         present: 36
@@ -21631,13 +21629,13 @@ positions:
           - Vimeo
       ai-provider:
         n: 31
-        present: 30
-        absent: 1
+        present: 31
+        absent: 0
         unclear_excluded: 5
-        prevalence: 0.9677
+        prevalence: 1.0
         wilson95:
-        - 0.8381
-        - 0.9943
+        - 0.8897
+        - 1.0
         not_applicable: 12
         vendors:
           unclear:
@@ -21675,6 +21673,7 @@ positions:
           - Sourcegraph
           - Superhuman (formerly Grammarly)
           - Synthesia
+          - Thomson Reuters (CoCounsel)
           - Weights & Biases
           - Writer
           not-applicable:
@@ -21690,8 +21689,6 @@ positions:
           - Scale AI
           - Stability AI
           - Together AI
-          absent:
-          - Thomson Reuters (CoCounsel)
     vendor_quotes:
       37signals: Upon termination of the Agreement, 37signals shall return Personal Data to Customer and, to the
         extent allowed by applicable law, delete Personal Data in accordance with the procedures and timeframes
@@ -21866,6 +21863,9 @@ positions:
         on request from the Customer following receipt of a request from a data subject or regulatory body: (1)
         all Customer Data shall be securely destroyed within 3 months'
       Synthesia: which Synthesia is Processing Relevant Personal Data, Synthesia shall, after ninety (90) days,
+      Thomson Reuters (CoCounsel): upon conclusion or termination of the Services at the written request of the
+        Customer, Thomson Reuters will securely destroy and, upon request, confirm the destruction of all copies
+        of Customer Data
       Twilio: automatically delete any stored Customer Content thirty (30) days after the termination effective
         date
       Vercel: Termination or expiration of the Agreement serves as instruction for Vercel to delete all Customer
@@ -22485,14 +22485,14 @@ positions:
       customer terms contain: DPA: third-party audit reports or certifications made available.'
     strata:
       all:
-        n: 89
-        present: 68
+        n: 90
+        present: 69
         absent: 21
-        unclear_excluded: 14
-        prevalence: 0.764
+        unclear_excluded: 13
+        prevalence: 0.7667
         wilson95:
-        - 0.6661
-        - 0.8402
+        - 0.6695
+        - 0.842
         not_applicable: 21
         vendors:
           present:
@@ -22555,6 +22555,7 @@ positions:
           - Superhuman (formerly Grammarly)
           - SurveyMonkey
           - Synthesia
+          - Thomson Reuters (CoCounsel)
           - Twilio
           - Vercel
           - Weights & Biases
@@ -22575,7 +22576,6 @@ positions:
           - OpenAI
           - Scribe
           - Smartsheet
-          - Thomson Reuters (CoCounsel)
           - Tresorit
           - xAI
           - Zoom
@@ -22624,14 +22624,14 @@ positions:
           - WeTransfer
           - ZoomInfo
       segment-enterprise:
-        n: 46
-        present: 35
+        n: 47
+        present: 36
         absent: 11
-        unclear_excluded: 6
-        prevalence: 0.7609
+        unclear_excluded: 5
+        prevalence: 0.766
         wilson95:
-        - 0.6206
-        - 0.8609
+        - 0.6278
+        - 0.864
         not_applicable: 4
         vendors:
           present:
@@ -22663,6 +22663,7 @@ positions:
           - Sana
           - Splunk
           - Superhuman (formerly Grammarly)
+          - Thomson Reuters (CoCounsel)
           - Vercel
           - Weights & Biases
           - Workday
@@ -22693,7 +22694,6 @@ positions:
           - Intric
           - OpenAI
           - Smartsheet
-          - Thomson Reuters (CoCounsel)
       segment-self-serve:
         n: 35
         present: 29
@@ -22793,14 +22793,14 @@ positions:
           - OpenRouter
           - WeTransfer
       ai-provider:
-        n: 27
-        present: 20
+        n: 28
+        present: 21
         absent: 7
-        unclear_excluded: 9
-        prevalence: 0.7407
+        unclear_excluded: 8
+        prevalence: 0.75
         wilson95:
-        - 0.5532
-        - 0.8683
+        - 0.5664
+        - 0.8732
         not_applicable: 12
         vendors:
           unclear:
@@ -22811,7 +22811,6 @@ positions:
           - Intric
           - Meta (Llama API)
           - OpenAI
-          - Thomson Reuters (CoCounsel)
           - xAI
           present:
           - Anthropic
@@ -22832,6 +22831,7 @@ positions:
           - Sourcegraph
           - Superhuman (formerly Grammarly)
           - Synthesia
+          - Thomson Reuters (CoCounsel)
           - Weights & Biases
           - Writer
           not-applicable:
@@ -22981,6 +22981,9 @@ positions:
       SurveyMonkey: SurveyMonkey agrees, subject to any appropriate and reasonable confidentiality restrictions,
         to provide evidence of any certifications and compliance standards it maintains
       Synthesia: to demonstrate compliance with the obligations set forth in this DPA in the form of the
+      Thomson Reuters (CoCounsel): To the extent Thomson Reuters performs and makes available to customers an independent
+        third - party assessment or certification with respect to that service (e.g., ISO 27001, SOC 2), upon Customer’s
+        request, Customer may review an available executive summary
       Twilio: Twilio will make available to Customer a summary copy of Twilio’s most recent Audit Report.
       Vercel: Vercel will make available to Customer a copy of Vercel's most recent Audit Report.
       Weights & Biases: Weights and Biases, LLC is AICPA SOC 2 Type II compliant and a copy of our most recent SOC
@@ -25805,8 +25808,8 @@ positions:
     strata:
       all:
         n_present: 96
-        n_parsed: 39
-        coverage: 0.4062
+        n_parsed: 40
+        coverage: 0.4167
         unit: hours
         p25: 48.0
         p50: 48.0
@@ -25815,7 +25818,7 @@ positions:
         max: 72
         top_values:
         - - 72
-          - 18
+          - 19
         - - 48
           - 17
         - - 24
@@ -25840,6 +25843,7 @@ positions:
           - OpenRouter
           - Smartsheet
           - Sourcegraph
+          - Thomson Reuters (CoCounsel)
           '48':
           - Amplitude
           - Anthropic
@@ -25866,8 +25870,8 @@ positions:
           - Legora
       segment-enterprise:
         n_present: 50
-        n_parsed: 24
-        coverage: 0.48
+        n_parsed: 25
+        coverage: 0.5
         unit: hours
         p25: 48.0
         p50: 48.0
@@ -25878,7 +25882,7 @@ positions:
         - - 48
           - 12
         - - 72
-          - 9
+          - 10
         - - 24
           - 2
         vendors:
@@ -25892,6 +25896,7 @@ positions:
           - Glean
           - LaunchDarkly
           - Smartsheet
+          - Thomson Reuters (CoCounsel)
           '48':
           - Amplitude
           - Baseten
@@ -25962,8 +25967,8 @@ positions:
           - Fireworks AI
       ai-provider:
         n_present: 32
-        n_parsed: 16
-        coverage: 0.5
+        n_parsed: 17
+        coverage: 0.5312
         unit: hours
         p25: 48.0
         p50: 48.0
@@ -25974,7 +25979,7 @@ positions:
         - - 48
           - 8
         - - 72
-          - 6
+          - 7
         vendors:
           '48':
           - Anthropic
@@ -25994,6 +25999,7 @@ positions:
           - Jasper
           - OpenRouter
           - Sourcegraph
+          - Thomson Reuters (CoCounsel)
           '36':
           - Legora
     caveat: 'MODEL-READ. 36 sampled vendors, and 33 more whose record carries an SLA or a breach-notification deadline,
@@ -26330,9 +26336,9 @@ positions:
     source_presence_position: vendor-data-deletion-at-exit
     strata:
       all:
-        n_present: 90
+        n_present: 91
         n_parsed: 34
-        coverage: 0.3778
+        coverage: 0.3736
         unit: days
         p25: 30.0
         p50: 90.0
@@ -26388,9 +26394,9 @@ positions:
           '1080':
           - WeTransfer
       segment-enterprise:
-        n_present: 46
+        n_present: 47
         n_parsed: 14
-        coverage: 0.3043
+        coverage: 0.2979
         unit: days
         p25: 30.0
         p50: 75.0
@@ -26482,9 +26488,9 @@ positions:
           '1080':
           - WeTransfer
       ai-provider:
-        n_present: 30
+        n_present: 31
         n_parsed: 15
-        coverage: 0.5
+        coverage: 0.4839
         unit: days
         p25: 30.0
         p50: 30.0

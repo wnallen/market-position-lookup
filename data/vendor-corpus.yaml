@@ -21588,9 +21588,11 @@ vendors:
     source: vendor page as it stood on 2026-12-20 (http, pdf)
     read: '2026-12-20'
   - name: dpa
-    document: Thomson Reuters Customer Data Processing Addendum (October 23, 2026)
+    document: Thomson Reuters Customer Data Processing Addendum (October 23, 2026) with the Thomson Reuters Data Security
+      Addendum (Version 3.0) it incorporates
     url: https://www.thomsonreuters.com/content/dam/ewp-m/documents/thomsonreuters/en/pdf/gdpr/thomson-reuters-customer-data-processing-addendum-oct-23-2026.pdf
-    source: vendor page as it stood on 2026-12-20 (http, pdf)
+    source: vendor page as it stood on 2026-12-20 (http, pdf); followed by the Data Security Addendum, https://www.thomsonreuters.com/content/dam/ewp-m/documents/thomsonreuters/en/pdf/information-security/tr-data-security-addendum-v3.pdf,
+      as it stood on 2026-12-20 (http, pdf)
     read: '2026-12-20'
   notes: 'ai_product true because the supplied product terms are for CoCounsel (AI-native legal assistant) and the General
     Terms carry AI-specific clauses; the General Terms themselves cover all TR Services (borderline). DPA (tr.com/data-processing-addendum)
@@ -21601,7 +21603,8 @@ vendors:
     use permitted until customer''s written request. GenAI Terms and Third-Party Provider Terms referred to but not supplied.
     (Added 2026-12-20: first reading, corrected where both adjudicators found for the second; data/vendor-tranche.yaml. Outside
     the seeded audits.) DPA fetched and read by two readers on 2026-12-20 (batch 2): only the DPA terms and an unclear breach
-    notification were open to change.'
+    notification were open to change. A document the DPA incorporates was fetched and read with it by two readers on 2026-12-20
+    (batch 4): only the DPA terms and the breach notification were open to change.'
   fields:
     liability_cap:
       status: present
@@ -21663,8 +21666,8 @@ vendors:
       status: absent
     breach_notification:
       status: present
-      quote: Breach Notification. It will report a Security Breach as required and in accordance with Section 4 of the Data
-        Security Addendum
+      quote: Thomson Reuters will, without undue delay but in any event within seventy - two (72) hours, notify Customer of
+        a Security Breach.
       quote_source: dpa
     suspension_right:
       status: present
@@ -21717,23 +21720,33 @@ vendors:
         of a Subprocessor.
       quote_source: dpa
     data_deletion_at_exit:
-      status: absent
+      status: present
+      quote: upon conclusion or termination of the Services at the written request of the Customer, Thomson Reuters will securely
+        destroy and, upon request, confirm the destruction of all copies of Customer Data
+      quote_source: dpa
     customer_audit_right:
       status: present
       quote: It will allow for and contribute to audits conducted by Customer or an external auditor selected by Customer
         in accordance with Section 3 of the Data Security Addendum.
       quote_source: dpa
     audit_reports:
-      status: unclear
+      status: present
+      quote: To the extent Thomson Reuters performs and makes available to customers an independent third - party assessment
+        or certification with respect to that service (e.g., ISO 27001, SOC 2), upon Customer’s request, Customer may review
+        an available executive summary
+      quote_source: dpa
+    breach_notification_hours: 72
   sla_document: Thomson Reuters General Terms and Conditions, Section 11.1 (Service Level Commitment); no separate SLA supplied
   dpa_terms:
     read: '2026-12-20'
     reader: claude-opus (Agent model "opus")
     second_reader: claude-sonnet (Agent model "sonnet")
-    document: Thomson Reuters Customer Data Processing Addendum (October 23, 2026)
+    document: Thomson Reuters Customer Data Processing Addendum (October 23, 2026) with the Thomson Reuters Data Security
+      Addendum (Version 3.0) it incorporates
     url: https://www.thomsonreuters.com/content/dam/ewp-m/documents/thomsonreuters/en/pdf/gdpr/thomson-reuters-customer-data-processing-addendum-oct-23-2026.pdf
-    source: vendor page as it stood on 2026-12-20 (http, pdf)
-    sha256: dddcb3892b241b93ff758e8492bcfee8769c9a019945b379361168b786467ddd
+    source: vendor page as it stood on 2026-12-20 (http, pdf); followed by the Data Security Addendum, https://www.thomsonreuters.com/content/dam/ewp-m/documents/thomsonreuters/en/pdf/information-security/tr-data-security-addendum-v3.pdf,
+      as it stood on 2026-12-20 (http, pdf)
+    sha256: cd7a66761b5ebe5895499a0ddfc348369678a335a4e82343d4760c2257e8169d
     tranche: '2026-12-20'
   termination_terms:
     read: '2026-12-20'
@@ -21775,6 +21788,24 @@ vendors:
     'on': '2026-12-20'
     batch: 2
     basis: the DPA fetched after the vendor was added (scripts/vendor_tranche.py, data/vendor-tranche.yaml)
+  - field: audit_reports
+    was: unclear
+    now: present
+    'on': '2026-12-20'
+    batch: 4
+    basis: the document the DPA incorporates fetched after the vendor was added (scripts/vendor_tranche.py, data/vendor-tranche.yaml)
+  - field: breach_notification_hours
+    was: null
+    now: 72
+    'on': '2026-12-20'
+    batch: 4
+    basis: the document the DPA incorporates fetched after the vendor was added (scripts/vendor_tranche.py, data/vendor-tranche.yaml)
+  - field: data_deletion_at_exit
+    was: absent
+    now: present
+    'on': '2026-12-20'
+    batch: 4
+    basis: the document the DPA incorporates fetched after the vendor was added (scripts/vendor_tranche.py, data/vendor-tranche.yaml)
   tranche: '2026-12-20'
 - vendor: Qualtrics
   document: General Terms and Conditions for Qualtrics Services (GTC)

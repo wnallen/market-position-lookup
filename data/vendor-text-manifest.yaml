@@ -2619,12 +2619,14 @@ vendors:
     words: 781
     sha256: e8744694ef51a3548998788fd7b7880e6c5f0b9ab086ae3cf4e653cb65331949
   - role: dpa
-    document: Thomson Reuters Customer Data Processing Addendum (October 23, 2026)
+    document: Thomson Reuters Customer Data Processing Addendum (October 23, 2026) with the Thomson Reuters Data
+      Security Addendum (Version 3.0) it incorporates
     url: https://www.thomsonreuters.com/content/dam/ewp-m/documents/thomsonreuters/en/pdf/gdpr/thomson-reuters-customer-data-processing-addendum-oct-23-2026.pdf
-    source: vendor page as it stood on 2026-12-20 (http, pdf)
-    words: 2202
-    sha256: dddcb3892b241b93ff758e8492bcfee8769c9a019945b379361168b786467ddd
-  quotes_found: 23/23
+    source: vendor page as it stood on 2026-12-20 (http, pdf); followed by the Data Security Addendum, https://www.thomsonreuters.com/content/dam/ewp-m/documents/thomsonreuters/en/pdf/information-security/tr-data-security-addendum-v3.pdf,
+      as it stood on 2026-12-20 (http, pdf)
+    words: 5663
+    sha256: cd7a66761b5ebe5895499a0ddfc348369678a335a4e82343d4760c2257e8169d
+  quotes_found: 25/25
   quotes_not_found: []
   text_verified: true
 - vendor: Qualtrics

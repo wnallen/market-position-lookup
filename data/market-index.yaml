@@ -642,6 +642,55 @@ corpora:
       frame.'
     - The same agreement filed twice is counted once; an agreement later amended and restated counts as restated.
       11 sampled exhibit(s) the reader did not call a purchase agreement are left out.
+  edgar-licdist-2022:
+    name: EDGAR licence and distribution agreements, 2022 onward
+    measurement: model-extracted
+    citation: EX-10 exhibits filed on SEC EDGAR from 2022-01-01 to 2026-12-20, listed by full-text search under
+      the name of a licence or a distribution agreement (exclusive, patent, software, trademark and technology licence;
+      licence and distribution; exclusive distribution, distributor, reseller, supply and distribution, franchise);
+      a random sample screened by title and read under references/licdist-reading-rubric.md; reader checked against
+      CUAD (Hendrycks et al. 2021)
+    license: facts extracted from public SEC filings; quotes are brief excerpts for audit
+    n_documents: 120
+    contract_type: signed licence, distribution, reseller and franchise agreements filed as material contracts (US
+      filers)
+    exhibits_read: 135
+    fields_passed: 11
+    fields_failed:
+    - change_of_control
+    - liquidated_damages
+    - minimum_commitment
+    - non_compete
+    - post_termination_services
+    - price_restrictions
+    - source_code_escrow
+    - uncapped_liability
+    strata_definitions:
+      all: 'All 120 relationships read: two half-samples side by side, not a population mix'
+      licensing: The exhibit's title names a licence (CUAD's rule for its licensing stratum), n=68
+      distribution-reseller: The exhibit's title names distribution, a reseller or a franchise (CUAD's rule), n=60
+    calibration_notes:
+    - 'A SAMPLE. Full-text search listed 3186 EX-10 exhibits containing one of the names; 1534 were downloaded:
+      400 of the 2052 under a licence name, drawn at random (seed 20261220), and all 1134 under a distribution name;
+      271 of those are distinct exhibits whose own title names a licence or a distribution agreement (not an amendment),
+      which puts about 880 such exhibits in the listing. 135 of them, taken in a seeded random order, 70 to a stratum,
+      were read. A year whose search returned 10,000 hits is listed only to that limit, in the search''s own order
+      (see search_documents_total in the manifest).'
+    - 'MODEL-READ: a model read each agreement in full under a fixed rubric using CUAD''s own category definitions.
+      Every ''present'' rests on a quote found verbatim in the filed text; a ''present'' whose quote was not found
+      is not counted. ''Absent'' has no quote behind it and is the weaker call.'
+    - 'The same readers read 50 CUAD licence and distribution contracts blind. A field is in the index only at 90%
+      agreement with CUAD''s experts; withheld: change_of_control, liquidated_damages, minimum_commitment, non_compete,
+      post_termination_services, price_restrictions, source_code_escrow, uncapped_liability. 50 contracts give each
+      agreement rate an interval of about 8 points either way. Reader-expert disagreements were not adjudicated.'
+    - 'Population: agreements a public company judged material enough to file. By a keyword count, about four in
+      ten of the licences read are drug or medical-product licences; distribution includes franchise agreements,
+      as CUAD''s stratum does. Exhibits already listed by the technology searches (edgar-ex10-2022) were not taken.'
+    - 'The unit is a relationship between two parties: several exhibits between them count once. Amendments and
+      side letters filed without the governing terms are left out.'
+    - Filers may omit terms under Item 601(b)(10)(iv); a clause with an omitted figure still counts as present.
+    - The nearest like-for-like comparison is the same stratum of the cuad-* twin (same title rule), which is mostly
+      older filings.
 built: '2026-12-20'
 positions:
   nda-1:
@@ -44785,3 +44834,622 @@ positions:
       as a material acquisition or disposal: larger and more heavily negotiated than private deals at large, and
       no private target bought by merger.'
     source_presence_position: edgar-pd-reps-survive
+  edgar-ld-anti-assignment:
+    corpus: edgar-licdist-2022
+    kind: presence
+    short_description: Anti-assignment (licence and distribution agreements, 2022 onward)
+    hypothesis: Consent or notice is required to assign the agreement.
+    strata:
+      all:
+        n: 120
+        present: 109
+        absent: 11
+        unclear_excluded: 0
+        prevalence: 0.9083
+        wilson95:
+        - 0.8433
+        - 0.948
+      licensing:
+        n: 68
+        present: 64
+        absent: 4
+        unclear_excluded: 0
+        prevalence: 0.9412
+        wilson95:
+        - 0.8583
+        - 0.9769
+      distribution-reseller:
+        n: 60
+        present: 53
+        absent: 7
+        unclear_excluded: 0
+        prevalence: 0.8833
+        wilson95:
+        - 0.7782
+        - 0.9423
+    caveat: 'MODEL-READ from a random sample: 120 relationships out of about 880 listed exhibits, so quote the interval.
+      On 50 CUAD licence and distribution contracts read blind under the same rubric the reader agreed with CUAD''s
+      experts on 96% (95% interval 87%-99%): 1 reader-yes/expert-no, 1 reader-no/expert-yes, none adjudicated. The
+      interval on the figure is sampling error only. Agreements a public company filed as material, with many drug
+      and medical-product licences among them; not a sample of all licence or distribution paper. Use the `licensing`
+      or `distribution-reseller` stratum, not `all`, which only mixes the two halves of the sample.'
+    reader_check:
+      agreement: 0.96
+      compared: 50
+      false_yes: 1
+      false_no: 1
+    see_also: cuad-anti-assignment
+    exemplars:
+    - doc_id: 0001493152-26-052601:ex10-18.htm
+      stratum: licensing
+      filer: DTSQ Purchaser Inc.
+      text: Licensee may not assign or transfer any of its rights or obligations under this Agreement without Licensor’s
+        prior written consent.
+    - doc_id: 0001493152-26-050246:ex10-7.htm
+      stratum: distribution-reseller
+      filer: Rainmaker Worldwide Inc.  (RAKR)
+      text: Neither Party may assign its rights or delegate its obligations under this Agreement without the prior
+        written consent of the other Party, except in the case of a merger, acquisition, or sale of substantially
+        all of a Party’s assets.
+  edgar-ld-audit-rights:
+    corpus: edgar-licdist-2022
+    kind: presence
+    short_description: Audit rights (licence and distribution agreements, 2022 onward)
+    hypothesis: A party may audit the other's books, records or premises for compliance.
+    strata:
+      all:
+        n: 120
+        present: 87
+        absent: 33
+        unclear_excluded: 0
+        prevalence: 0.725
+        wilson95:
+        - 0.6391
+        - 0.797
+      licensing:
+        n: 68
+        present: 51
+        absent: 17
+        unclear_excluded: 0
+        prevalence: 0.75
+        wilson95:
+        - 0.6356
+        - 0.8376
+      distribution-reseller:
+        n: 60
+        present: 43
+        absent: 17
+        unclear_excluded: 0
+        prevalence: 0.7167
+        wilson95:
+        - 0.5923
+        - 0.8149
+    caveat: 'MODEL-READ from a random sample: 120 relationships out of about 880 listed exhibits, so quote the interval.
+      On 50 CUAD licence and distribution contracts read blind under the same rubric the reader agreed with CUAD''s
+      experts on 98% (95% interval 90%-100%): 1 reader-yes/expert-no, 0 reader-no/expert-yes, none adjudicated.
+      The interval on the figure is sampling error only. Agreements a public company filed as material, with many
+      drug and medical-product licences among them; not a sample of all licence or distribution paper. Use the `licensing`
+      or `distribution-reseller` stratum, not `all`, which only mixes the two halves of the sample.'
+    reader_check:
+      agreement: 0.98
+      compared: 50
+      false_yes: 1
+      false_no: 0
+    see_also: cuad-audit-rights
+    exemplars:
+    - doc_id: 0001493152-26-052601:ex10-18.htm
+      stratum: licensing
+      filer: DTSQ Purchaser Inc.
+      text: Licensor (or its representative) may inspect Licensee’s facilities, on reasonable notice and during
+        normal business hours
+    - doc_id: 0001493152-26-050246:ex10-7.htm
+      stratum: distribution-reseller
+      filer: Rainmaker Worldwide Inc.  (RAKR)
+      text: Miranda reserves the right to audit the Distributor’s records once per calendar year to ensure compliance
+        with the terms of this Agreement.
+  edgar-ld-cap-on-liability:
+    corpus: edgar-licdist-2022
+    kind: presence
+    short_description: Cap on liability (licence and distribution agreements, 2022 onward)
+    hypothesis: 'The agreement limits a party''s liability: a monetary cap, a time limit on claims, or (as CUAD''s
+      annotators also counted) an exclusion of consequential damages.'
+    strata:
+      all:
+        n: 120
+        present: 87
+        absent: 33
+        unclear_excluded: 0
+        prevalence: 0.725
+        wilson95:
+        - 0.6391
+        - 0.797
+      licensing:
+        n: 68
+        present: 51
+        absent: 17
+        unclear_excluded: 0
+        prevalence: 0.75
+        wilson95:
+        - 0.6356
+        - 0.8376
+      distribution-reseller:
+        n: 60
+        present: 44
+        absent: 16
+        unclear_excluded: 0
+        prevalence: 0.7333
+        wilson95:
+        - 0.6099
+        - 0.8287
+    caveat: 'MODEL-READ from a random sample: 120 relationships out of about 880 listed exhibits, so quote the interval.
+      On 50 CUAD licence and distribution contracts read blind under the same rubric the reader agreed with CUAD''s
+      experts on 98% (95% interval 90%-100%): 1 reader-yes/expert-no, 0 reader-no/expert-yes, none adjudicated.
+      The interval on the figure is sampling error only. Agreements a public company filed as material, with many
+      drug and medical-product licences among them; not a sample of all licence or distribution paper. Use the `licensing`
+      or `distribution-reseller` stratum, not `all`, which only mixes the two halves of the sample.'
+    reader_check:
+      agreement: 0.98
+      compared: 50
+      false_yes: 1
+      false_no: 0
+    see_also: cuad-cap-on-liability
+    exemplars:
+    - doc_id: 0001493152-26-052601:ex10-18.htm
+      stratum: licensing
+      filer: DTSQ Purchaser Inc.
+      text: NEITHER PARTY WILL BE LIABLE TO THE OTHER PARTY OR ANY THIRD PARTY FOR ANY CONSEQUENTIAL, INCIDENTAL,
+        INDIRECT, EXEMPLARY, SPECIAL, OR PUNITIVE DAMAGES RELATING TO THIS AGREEMENT OR USE OF THE LICENSED MARKS
+        HEREUNDER
+    - doc_id: 0001493152-26-050246:ex10-7.htm
+      stratum: distribution-reseller
+      filer: Rainmaker Worldwide Inc.  (RAKR)
+      text: Each Party’s liability for direct damages shall be limited to the amount paid under this Agreement.
+  edgar-ld-exclusivity:
+    corpus: edgar-licdist-2022
+    kind: presence
+    short_description: Exclusivity (licence and distribution agreements, 2022 onward)
+    hypothesis: The agreement contains an exclusive-dealing commitment.
+    strata:
+      all:
+        n: 120
+        present: 94
+        absent: 26
+        unclear_excluded: 0
+        prevalence: 0.7833
+        wilson95:
+        - 0.7015
+        - 0.8476
+      licensing:
+        n: 68
+        present: 52
+        absent: 16
+        unclear_excluded: 0
+        prevalence: 0.7647
+        wilson95:
+        - 0.6514
+        - 0.8497
+      distribution-reseller:
+        n: 60
+        present: 50
+        absent: 10
+        unclear_excluded: 0
+        prevalence: 0.8333
+        wilson95:
+        - 0.7197
+        - 0.9069
+    caveat: 'MODEL-READ from a random sample: 120 relationships out of about 880 listed exhibits, so quote the interval.
+      On 50 CUAD licence and distribution contracts read blind under the same rubric the reader agreed with CUAD''s
+      experts on 92% (95% interval 81%-97%): 4 reader-yes/expert-no, 0 reader-no/expert-yes, none adjudicated. The
+      interval on the figure is sampling error only. Agreements a public company filed as material, with many drug
+      and medical-product licences among them; not a sample of all licence or distribution paper. Use the `licensing`
+      or `distribution-reseller` stratum, not `all`, which only mixes the two halves of the sample.'
+    reader_check:
+      agreement: 0.92
+      compared: 50
+      false_yes: 4
+      false_no: 0
+    see_also: cuad-exclusivity
+    exemplars:
+    - doc_id: 0001493152-26-050246:ex10-7.htm
+      stratum: distribution-reseller
+      filer: Rainmaker Worldwide Inc.  (RAKR)
+      text: The Distributor will have exclusivity for direct sales of Miranda products within the United States
+        and Mexico, either through the Distributor’s staff or Miranda staff working under the Distributor’s direction.
+    - doc_id: 0001193125-26-375323:filename7.htm
+      stratum: licensing
+      filer: Boundless Bio, Inc.  (BOLD)
+      text: Licensor hereby grants to Company an exclusive (even as to Licensor and its Affiliates), royalty-bearing,
+        non-transferable (except in accordance with Section 13.3) license, with the right to grant sublicenses through
+        multiple tiers
+  edgar-ld-insurance:
+    corpus: edgar-licdist-2022
+    kind: presence
+    short_description: Insurance requirement (licence and distribution agreements, 2022 onward)
+    hypothesis: A party must maintain insurance for the other's benefit.
+    strata:
+      all:
+        n: 120
+        present: 68
+        absent: 52
+        unclear_excluded: 0
+        prevalence: 0.5667
+        wilson95:
+        - 0.4773
+        - 0.6519
+      licensing:
+        n: 68
+        present: 39
+        absent: 29
+        unclear_excluded: 0
+        prevalence: 0.5735
+        wilson95:
+        - 0.4552
+        - 0.684
+      distribution-reseller:
+        n: 60
+        present: 35
+        absent: 25
+        unclear_excluded: 0
+        prevalence: 0.5833
+        wilson95:
+        - 0.4573
+        - 0.6994
+    caveat: 'MODEL-READ from a random sample: 120 relationships out of about 880 listed exhibits, so quote the interval.
+      On 50 CUAD licence and distribution contracts read blind under the same rubric the reader agreed with CUAD''s
+      experts on 98% (95% interval 90%-100%): 1 reader-yes/expert-no, 0 reader-no/expert-yes, none adjudicated.
+      The interval on the figure is sampling error only. Agreements a public company filed as material, with many
+      drug and medical-product licences among them; not a sample of all licence or distribution paper. Use the `licensing`
+      or `distribution-reseller` stratum, not `all`, which only mixes the two halves of the sample.'
+    reader_check:
+      agreement: 0.98
+      compared: 50
+      false_yes: 1
+      false_no: 0
+    see_also: cuad-insurance
+    exemplars:
+    - doc_id: 0001104659-26-121980:tm2628889d1_ex10-1.htm
+      stratum: distribution-reseller
+      filer: Profound Medical Corp.  (PROF)
+      text: Supplier shall obtain and maintain insurance in the amounts and of the types set forth in Exhibit B.
+        Supplier shall provide Cook with proof of such insurance
+    - doc_id: 0001193125-26-375323:filename7.htm
+      stratum: licensing
+      filer: Boundless Bio, Inc.  (BOLD)
+      text: Each Party shall procure and maintain insurance, including product liability insurance, with respect
+        to its activities hereunder that is consistent with normal business practices of prudent companies similarly
+        situated
+  edgar-ld-ip-ownership-assignment:
+    corpus: edgar-licdist-2022
+    kind: presence
+    short_description: IP ownership assignment (licence and distribution agreements, 2022 onward)
+    hypothesis: Intellectual property created by one party becomes the other's property.
+    strata:
+      all:
+        n: 120
+        present: 54
+        absent: 66
+        unclear_excluded: 0
+        prevalence: 0.45
+        wilson95:
+        - 0.3639
+        - 0.5392
+      licensing:
+        n: 68
+        present: 34
+        absent: 34
+        unclear_excluded: 0
+        prevalence: 0.5
+        wilson95:
+        - 0.3844
+        - 0.6156
+      distribution-reseller:
+        n: 60
+        present: 27
+        absent: 33
+        unclear_excluded: 0
+        prevalence: 0.45
+        wilson95:
+        - 0.3309
+        - 0.5751
+    caveat: 'MODEL-READ from a random sample: 120 relationships out of about 880 listed exhibits, so quote the interval.
+      On 50 CUAD licence and distribution contracts read blind under the same rubric the reader agreed with CUAD''s
+      experts on 94% (95% interval 84%-98%): 3 reader-yes/expert-no, 0 reader-no/expert-yes, none adjudicated. The
+      interval on the figure is sampling error only. Agreements a public company filed as material, with many drug
+      and medical-product licences among them; not a sample of all licence or distribution paper. Use the `licensing`
+      or `distribution-reseller` stratum, not `all`, which only mixes the two halves of the sample.'
+    reader_check:
+      agreement: 0.94
+      compared: 50
+      false_yes: 3
+      false_no: 0
+    see_also: cuad-ip-ownership-assignment
+    exemplars:
+    - doc_id: 0001493152-26-052601:ex10-18.htm
+      stratum: licensing
+      filer: DTSQ Purchaser Inc.
+      text: provided that Licensee shall make all such filings in Licensor’s name and Licensor shall own all resulting
+        registrations and related rights.
+    - doc_id: 0001437749-26-027684:ex_997691.htm
+      stratum: distribution-reseller
+      filer: Eton Pharmaceuticals, Inc.  (ETON)
+      text: Distributor hereby unconditionally and irrevocably assigns to Knight all of Distributor’s right, title,
+        and interest in, to and under any and all IP Improvements.
+  edgar-ld-most-favored-nation:
+    corpus: edgar-licdist-2022
+    kind: presence
+    short_description: Most-favoured-nation clause (licence and distribution agreements, 2022 onward)
+    hypothesis: The buyer is entitled to better terms given to a third party.
+    strata:
+      all:
+        n: 120
+        present: 11
+        absent: 109
+        unclear_excluded: 0
+        prevalence: 0.0917
+        wilson95:
+        - 0.052
+        - 0.1567
+      licensing:
+        n: 68
+        present: 5
+        absent: 63
+        unclear_excluded: 0
+        prevalence: 0.0735
+        wilson95:
+        - 0.0318
+        - 0.1609
+      distribution-reseller:
+        n: 60
+        present: 9
+        absent: 51
+        unclear_excluded: 0
+        prevalence: 0.15
+        wilson95:
+        - 0.081
+        - 0.2611
+    caveat: 'MODEL-READ from a random sample: 120 relationships out of about 880 listed exhibits, so quote the interval.
+      On 50 CUAD licence and distribution contracts read blind under the same rubric the reader agreed with CUAD''s
+      experts on 100% (95% interval 93%-100%): 0 reader-yes/expert-no, 0 reader-no/expert-yes, none adjudicated.
+      The interval on the figure is sampling error only. Agreements a public company filed as material, with many
+      drug and medical-product licences among them; not a sample of all licence or distribution paper. Use the `licensing`
+      or `distribution-reseller` stratum, not `all`, which only mixes the two halves of the sample.'
+    reader_check:
+      agreement: 1.0
+      compared: 50
+      false_yes: 0
+      false_no: 0
+    see_also: cuad-most-favored-nation
+    exemplars:
+    - doc_id: 0001104659-26-092305:tm2622152d1_ex10-1.htm
+      stratum: licensing
+      filer: YUM BRANDS INC  (YUM)
+      text: terms and conditions no less favorable to Licensee than those then offered by Licensor to other third
+        parties
+    - doc_id: 0001437749-26-019366:ex_971834.htm
+      stratum: distribution-reseller
+      filer: TaoWeave, Inc.  (TWAV)
+      text: Manako shall not enter into any agreement on terms materially more favorable than TaoWeave’s last offer
+        without first giving TaoWeave ten (10) business days to match
+  edgar-ld-no-solicit-of-employees:
+    corpus: edgar-licdist-2022
+    kind: presence
+    short_description: No-solicit of employees (licence and distribution agreements, 2022 onward)
+    hypothesis: A party may not solicit or hire the other's employees or contractors.
+    strata:
+      all:
+        n: 120
+        present: 12
+        absent: 108
+        unclear_excluded: 0
+        prevalence: 0.1
+        wilson95:
+        - 0.0581
+        - 0.1667
+      licensing:
+        n: 68
+        present: 3
+        absent: 65
+        unclear_excluded: 0
+        prevalence: 0.0441
+        wilson95:
+        - 0.0151
+        - 0.1219
+      distribution-reseller:
+        n: 60
+        present: 9
+        absent: 51
+        unclear_excluded: 0
+        prevalence: 0.15
+        wilson95:
+        - 0.081
+        - 0.2611
+    caveat: 'MODEL-READ from a random sample: 120 relationships out of about 880 listed exhibits, so quote the interval.
+      On 50 CUAD licence and distribution contracts read blind under the same rubric the reader agreed with CUAD''s
+      experts on 100% (95% interval 93%-100%): 0 reader-yes/expert-no, 0 reader-no/expert-yes, none adjudicated.
+      The interval on the figure is sampling error only. Agreements a public company filed as material, with many
+      drug and medical-product licences among them; not a sample of all licence or distribution paper. Use the `licensing`
+      or `distribution-reseller` stratum, not `all`, which only mixes the two halves of the sample.'
+    reader_check:
+      agreement: 1.0
+      compared: 50
+      false_yes: 0
+      false_no: 0
+    see_also: cuad-no-solicit-of-employees
+    exemplars:
+    - doc_id: 0001493152-26-050246:ex10-7.htm
+      stratum: distribution-reseller
+      filer: Rainmaker Worldwide Inc.  (RAKR)
+      text: Solicit employees or customers of Miranda without prior written consent.
+    - doc_id: 0001213900-26-014257:ea027619201ex10-2_larosa.htm
+      stratum: licensing
+      filer: La Rosa Holdings Corp.  (LRHC)
+      text: Licensee shall not, directly or indirectly, solicit, recruit, hire, or attempt to solicit or recruit
+        any La Rosa agents, managers, regional leaders, recruiters, corporate employees, executives, or independent
+        contractors for any business not affiliated with Licensor.
+  edgar-ld-renewal-term:
+    corpus: edgar-licdist-2022
+    kind: presence
+    short_description: Renewal or extension term (licence and distribution agreements, 2022 onward)
+    hypothesis: The agreement provides for renewal or extension after the initial term.
+    strata:
+      all:
+        n: 120
+        present: 53
+        absent: 67
+        unclear_excluded: 0
+        prevalence: 0.4417
+        wilson95:
+        - 0.356
+        - 0.531
+      licensing:
+        n: 68
+        present: 12
+        absent: 56
+        unclear_excluded: 0
+        prevalence: 0.1765
+        wilson95:
+        - 0.1039
+        - 0.2836
+      distribution-reseller:
+        n: 60
+        present: 46
+        absent: 14
+        unclear_excluded: 0
+        prevalence: 0.7667
+        wilson95:
+        - 0.6456
+        - 0.8556
+    caveat: 'MODEL-READ from a random sample: 120 relationships out of about 880 listed exhibits, so quote the interval.
+      On 50 CUAD licence and distribution contracts read blind under the same rubric the reader agreed with CUAD''s
+      experts on 96% (95% interval 87%-99%): 1 reader-yes/expert-no, 1 reader-no/expert-yes, none adjudicated. The
+      interval on the figure is sampling error only. Agreements a public company filed as material, with many drug
+      and medical-product licences among them; not a sample of all licence or distribution paper. Use the `licensing`
+      or `distribution-reseller` stratum, not `all`, which only mixes the two halves of the sample.'
+    reader_check:
+      agreement: 0.96
+      compared: 50
+      false_yes: 1
+      false_no: 1
+    see_also: cuad-renewal-term
+    exemplars:
+    - doc_id: 0001493152-26-050246:ex10-7.htm
+      stratum: distribution-reseller
+      filer: Rainmaker Worldwide Inc.  (RAKR)
+      text: The Agreement will be automatically extended for another 10-year term unless contested by one of the
+        Parties.
+    - doc_id: 0001104659-26-092305:tm2622152d1_ex10-1.htm
+      stratum: licensing
+      filer: YUM BRANDS INC  (YUM)
+      text: Agreement and each Brand license granted hereunder shall automatically be renewed for additional consecutive
+        successive renewal terms of fifty (50) years each
+  edgar-ld-termination-for-convenience:
+    corpus: edgar-licdist-2022
+    kind: presence
+    short_description: Termination for convenience (licence and distribution agreements, 2022 onward)
+    hypothesis: A party may terminate without cause on notice.
+    strata:
+      all:
+        n: 120
+        present: 62
+        absent: 58
+        unclear_excluded: 0
+        prevalence: 0.5167
+        wilson95:
+        - 0.4281
+        - 0.6042
+      licensing:
+        n: 68
+        present: 39
+        absent: 29
+        unclear_excluded: 0
+        prevalence: 0.5735
+        wilson95:
+        - 0.4552
+        - 0.684
+      distribution-reseller:
+        n: 60
+        present: 26
+        absent: 34
+        unclear_excluded: 0
+        prevalence: 0.4333
+        wilson95:
+        - 0.3157
+        - 0.559
+    caveat: 'MODEL-READ from a random sample: 120 relationships out of about 880 listed exhibits, so quote the interval.
+      On 50 CUAD licence and distribution contracts read blind under the same rubric the reader agreed with CUAD''s
+      experts on 90% (95% interval 79%-96%): 3 reader-yes/expert-no, 2 reader-no/expert-yes, none adjudicated. The
+      interval on the figure is sampling error only. Agreements a public company filed as material, with many drug
+      and medical-product licences among them; not a sample of all licence or distribution paper. Use the `licensing`
+      or `distribution-reseller` stratum, not `all`, which only mixes the two halves of the sample.'
+    reader_check:
+      agreement: 0.9
+      compared: 50
+      false_yes: 3
+      false_no: 2
+    see_also: cuad-termination-for-convenience
+    exemplars:
+    - doc_id: 0001493152-26-052601:ex10-18.htm
+      stratum: licensing
+      filer: DTSQ Purchaser Inc.
+      text: Licensee may terminate this Agreement at any time without cause, and without incurring any additional
+        obligation, liability, or penalty, by providing at least ninety (90) days’ prior written notice to Licensor.
+    - doc_id: 0001493152-26-050246:ex10-7.htm
+      stratum: distribution-reseller
+      filer: Rainmaker Worldwide Inc.  (RAKR)
+      text: This Agreement may be terminated by either Party with 180 days’ written notice or for cause if the breach
+        is not remedied within 20 business days of written notification by the non-breaching Party.
+  edgar-ld-warranty-duration:
+    corpus: edgar-licdist-2022
+    kind: presence
+    short_description: Stated warranty duration (licence and distribution agreements, 2022 onward)
+    hypothesis: The agreement states a duration for a warranty against defects or errors.
+    strata:
+      all:
+        n: 120
+        present: 24
+        absent: 96
+        unclear_excluded: 0
+        prevalence: 0.2
+        wilson95:
+        - 0.1382
+        - 0.2804
+      licensing:
+        n: 68
+        present: 6
+        absent: 62
+        unclear_excluded: 0
+        prevalence: 0.0882
+        wilson95:
+        - 0.0411
+        - 0.1794
+      distribution-reseller:
+        n: 60
+        present: 23
+        absent: 37
+        unclear_excluded: 0
+        prevalence: 0.3833
+        wilson95:
+        - 0.2709
+        - 0.5098
+    caveat: 'MODEL-READ from a random sample: 120 relationships out of about 880 listed exhibits, so quote the interval.
+      On 50 CUAD licence and distribution contracts read blind under the same rubric the reader agreed with CUAD''s
+      experts on 94% (95% interval 84%-98%): 1 reader-yes/expert-no, 2 reader-no/expert-yes, none adjudicated. The
+      interval on the figure is sampling error only. Agreements a public company filed as material, with many drug
+      and medical-product licences among them; not a sample of all licence or distribution paper. Use the `licensing`
+      or `distribution-reseller` stratum, not `all`, which only mixes the two halves of the sample.'
+    reader_check:
+      agreement: 0.94
+      compared: 50
+      false_yes: 1
+      false_no: 2
+    see_also: cuad-warranty-duration
+    exemplars:
+    - doc_id: 0001493152-26-050246:ex10-7.htm
+      stratum: distribution-reseller
+      filer: Rainmaker Worldwide Inc.  (RAKR)
+      text: Miranda warrants that the Products sold under this Agreement are free from defects in materials and
+        workmanship for a period of one year from the date of delivery, unless otherwise agreed to.
+    - doc_id: 0001213900-25-092660:ea022504509ex10-4_sharewow.htm
+      stratum: licensing
+      filer: Sharewow Ltd
+      text: 1 Suxiang HD camera module matrix 1 year 1 Set 2 Aluminum structural frame 1 year 1 Pair

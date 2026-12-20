@@ -168,6 +168,21 @@ that a figure does not depend on how the agreements were found. Say "model-read"
 reader's agreement rate from the CAVEAT line, and say these are deals a public company
 judged material enough to file. There is no `edgar-ex10` termination-for-convenience
 position: the reader fell under the 90% check on it, so use `cuad-termination-for-convenience`.
+Questions about a LICENCE or a DISTRIBUTION, reseller or franchise
+agreement ("is exclusivity market in a distribution agreement", "do licences have audit
+rights", "does a distributor agreement usually auto-renew", "can a licensee terminate for
+convenience") route to the `edgar-ld-*` positions: 120 relationships filed as SEC material
+contracts since 2022, a random sample, model-read under CUAD's definitions and checked blind
+against 50 CUAD licence and distribution contracts. Always quote the `licensing` (n=68) or
+`distribution-reseller` (n=60) stratum, never `all`, which only mixes the two halves of the
+sample; the strata use CUAD's own title rule, so the same stratum of the `cuad-*` twin is the
+like-for-like older figure: give both when they differ. Say "model-read", give the reader's
+agreement rate from the CAVEAT line, say it is a sample (quote the interval) and that these
+are agreements a public company filed as material, with many drug and medical-product
+licences among them. Eleven CUAD categories are indexed; change of control, liquidated
+damages, minimum commitment, non-compete, post-termination services, price restrictions,
+source code escrow and uncapped liability fell under the check or had too few expert
+examples, so use the `cuad-*` position for those.
 Questions about the TERMS of a signed technology deal ("what cap multiple do signed SaaS
 deals land on", "is gross negligence carved out of the cap", "do signed deals have a
 super-cap", "does the customer indemnify", "72-hour breach notice", "are service credits the
@@ -618,7 +633,7 @@ python3 scripts/build_index_ledgar.py --jsonl sec_corpus_2016-2019.jsonl --out /
     --audit data/ledgar-audit.json --cuad-json CUADv1.json     # 1.4 GB raw file, ~2 min
 python3 scripts/merge_indexes.py /tmp/cnli.yaml /tmp/cuad.yaml /tmp/vendor.yaml /tmp/caps.yaml \
     /tmp/maud.yaml /tmp/ledgar.yaml --out data/market-index.yaml
-# the eight EDGAR corpora are not fragments: splice them into the merged index, or it ships 120 short
+# the nine EDGAR corpora are not fragments: splice them into the merged index, or it ships 131 short
 python3 scripts/build_index_merger_edgar.py build --from-readings --into data/market-index.yaml
 python3 scripts/build_index_ex10_edgar.py build --into data/market-index.yaml
 python3 scripts/build_index_ex10_terms.py build --into data/market-index.yaml   # after the line above: it reads that lens's relationships
@@ -627,7 +642,8 @@ python3 scripts/build_index_ex10_payment.py build --into data/market-index.yaml
 python3 scripts/build_index_ex10_indemnity.py build --into data/market-index.yaml
 python3 scripts/build_index_nda_edgar.py build --into data/market-index.yaml
 python3 scripts/build_index_private_edgar.py build --into data/market-index.yaml
-python3 scripts/query_market.py validate    # expect 304 positions across 14 corpora (124 vendors; 275 EX-10 relationships)
+python3 scripts/build_index_licdist_edgar.py build --into data/market-index.yaml
+python3 scripts/query_market.py validate    # expect 315 positions across 15 corpora (124 vendors; 275 EX-10 relationships)
 python3 scripts/build_exemplars_acord.py --acord-dir "ACORD Dataset & ReadMe (external)"
 python3 scripts/build_workbench.py          # the shipped workbench must follow the index
 python3 scripts/rebuild_check.py            # the whole recipe in a scratch copy, compared with what is shipped

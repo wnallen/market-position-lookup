@@ -728,6 +728,70 @@ class EdgarCorpora(unittest.TestCase):
         self.assertEqual(h.overlap(a, h.sketch("entirely different words in another order altogether " * 40)), 0.0)
 
 
+class LicDistCorpus(unittest.TestCase):
+    """The model-read licence and distribution lens: audit and figures follow from the committed
+    readings, and every exhibit read comes from the frame's own title screen."""
+
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, SCRIPTS)
+        import build_index_licdist_edgar as b
+        cls.b = b
+        cls.readings = b._load(b.READINGS)["readings"]
+        cls.calib = b._load(b.CALIB)["readings"]
+        cls.manifest = b._load("edgar-licdist-manifest.yaml")
+        with open(os.path.join(ROOT, "data", b.AUDIT)) as f:
+            cls.audit = json.load(f)
+        cls.pos = {k: v for k, v in P.items() if v["corpus"] == b.CORPUS_ID}
+
+    def test_audit_follows_from_the_calibration_readings(self):
+        again = json.loads(json.dumps(self.b.first.audit_of(self.calib)))
+        for k in ("contracts", "fields", "passed", "failed", "quotes", "governing_law"):
+            self.assertEqual(again[k], self.audit[k], k)
+        self.assertEqual(len({r["title"] for r in self.calib}), self.b.CALIBRATION)
+        with open(os.path.join(ROOT, "data", "ex10-calibration-readings.yaml")) as f:
+            used = {r["title"] for r in yaml.safe_load(f)["readings"]}
+        for r in self.calib:    # a fresh draw, from the two title families only
+            self.assertNotIn(r["title"], used)
+            self.assertRegex(r["title"].lower(), self.b.CUAD_TITLES)
+        for k, f in self.audit["fields"].items():
+            self.assertEqual(f["passed"], f["agreement"] >= 0.90 and f["expert_yes_total"] >= 5, k)
+        self.assertTrue(self.audit["failed"])
+        for k in self.audit["failed"]:
+            self.assertNotIn("edgar-ld-" + k.replace("_", "-"), P)
+
+    def test_figures_follow_from_the_readings(self):
+        b, corpus = self.b, C[self.b.CORPUS_ID]
+        units = b.relationships(self.readings)
+        pop = self.audit["corpus"]["estimated_such_exhibits_in_the_listing"]
+        positions, strata = b.build_positions(units, self.audit, pop)
+        self.assertEqual(positions, self.pos)
+        self.assertEqual(len(units), corpus["n_documents"])
+        self.assertEqual(corpus["measurement"], "model-extracted")
+        self.assertEqual({k.replace("edgar-ld-", "").replace("-", "_") for k in self.pos},
+                         set(self.audit["passed"]))
+        for name in ("licensing", "distribution-reseller"):
+            self.assertGreaterEqual(len(strata[name]), b.MIN_STRATUM, name)
+        self.assertEqual(self.audit["corpus"]["present_answers_quote_not_found"], 0)
+
+    def test_every_exhibit_read_passed_the_title_screen(self):
+        eligible = {r["id"] for r in self.b.eligible(self.manifest)}
+        elsewhere = set()
+        for frame in ("dpa", "tech", "tech2"):
+            with open(os.path.join(ROOT, "data", f"edgar-{frame}-manifest.yaml")) as f:
+                elsewhere |= {r["id"] for r in yaml.safe_load(f)["exhibits"]}
+        for r in self.readings:
+            self.assertIn(r["id"], eligible)
+            self.assertNotIn(r["id"], elsewhere)
+            self.assertGreaterEqual(r["filed"], "2022-01-01")
+            for field, said in r["answers"].items():   # a 'present' carries its quote
+                if said:
+                    self.assertGreaterEqual(len(r["quotes"][field]), 20, (r["id"], field))
+        sm = self.manifest["sampled"]
+        self.assertEqual(sm["downloaded"]["distribution"], sm["listed"]["distribution"])
+        self.assertLess(sm["downloaded"]["licence"], sm["listed"]["licence"])
+
+
 class Ex10Corpus(unittest.TestCase):
     """The model-read EX-10 corpus: audit and figures must follow from the committed readings."""
 

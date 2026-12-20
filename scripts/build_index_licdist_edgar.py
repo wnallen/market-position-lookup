@@ -260,8 +260,8 @@ def build_positions(units, audit, pop):
                           f"{a['agreement_wilson95'][0]:.0%}-{a['agreement_wilson95'][1]:.0%}): "
                           f"{a['reader_yes_expert_no']} reader-yes/expert-no, {a['reader_no_expert_yes']} "
                           "reader-no/expert-yes, none adjudicated. The interval on the figure is sampling "
-                          "error only. Agreements a public company filed as material: biotech and "
-                          "pharmaceutical licences and small filers are over-represented; not a sample of "
+                          "error only. Agreements a public company filed as material, with many "
+                          "drug and medical-product licences among them; not a sample of "
                           "all licence or distribution paper. Use the `licensing` or `distribution-reseller` "
                           "stratum, not `all`, which only mixes the two halves of the sample."),
                "reader_check": {"agreement": a["agreement"], "compared": a["compared"],
@@ -345,8 +345,8 @@ def build(into):
             f"{', '.join(audit['failed']) or 'none'}. {audit['contracts']} contracts give each agreement rate "
             f"an interval of about {round(100 * 1.96 * math.sqrt(0.09 / max(1, audit['contracts'])))} points "
             "either way. Reader-expert disagreements were not adjudicated.",
-            "Population: agreements a public company judged material enough to file. Licences are largely "
-            "biotech and pharmaceutical in-licences; distribution includes franchise agreements, as CUAD's "
+            "Population: agreements a public company judged material enough to file. By a keyword count, about four in ten "
+            "of the licences read are drug or medical-product licences; distribution includes franchise agreements, as CUAD's "
             "stratum does. Exhibits already listed by the technology searches (edgar-ex10-2022) were not taken.",
             "The unit is a relationship between two parties: several exhibits between them count once. "
             "Amendments and side letters filed without the governing terms are left out.",

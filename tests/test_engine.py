@@ -372,7 +372,11 @@ class Cli(unittest.TestCase):
             rc, out = run("query", term)
             self.assertEqual(rc, 3, term)
             self.assertIn(want, out, term)
-        self.assertIn("POSITION  cuad-most-favored-nation", run("query", "most favoured nation")[1])
+        # the British spelling reaches CUAD's position, now beside its 2022-onward twin
+        mfn = run("query", "most favoured nation")[1]
+        self.assertIn("cuad-most-favored-nation", mfn)
+        self.assertIn("edgar-ld-most-favored-nation", mfn)
+        self.assertIn("POSITION  cuad-most-favored-nation", run("query", "cuad-most-favored-nation")[1])
         # the page files the negotiated agreements with the other commercial paper, under a
         # tab label short enough to leave the Signed agreements tab on screen
         with open(qm.DEFAULT_INDEX, "rb") as f:

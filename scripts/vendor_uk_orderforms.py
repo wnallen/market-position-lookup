@@ -29,7 +29,7 @@ downloaded:
     has no row beginning "Limit on Parties" (any apostrophe) is listed apart, unread;
   * the row is copied from that label to the next Order Form label (LABELS below), at most
     ROW_CHARS characters, whitespace collapsed; nothing is corrected;
-  * it is split into sentences at "The annual total liability". A sentence naming "other
+  * it is split into sentences at "The [annual|aggregate] [total] liability". A sentence naming "other
     Defaults", "all Defaults" or "excluding liability for" is the all-other limb; otherwise
     one naming "Buyer Data Defaults" is the Buyer Data limb; the rest is property. In each the
     figures are read by pattern: percentages, and sums in pounds or dollars. No limb is
@@ -65,7 +65,7 @@ START = re.compile(r"Limit on Parties[’'`]?(?:\s*liability)?", re.I)
 STRAY = re.compile(r"(?m)^\s*liability\s{2,}")  # the label's second word, where a PDF keeps the columns
 END = re.compile(r"(?m)^\s*(?:" + "|".join(re.escape(x) for x in LABELS) + r")\b")
 PCT = re.compile(r"(\d{1,3}(?:\.\d+)?)\s*(?:%|per\s*cent)", re.I)
-SENTENCE = re.compile(r"(?i)(?=the annual total liability)")
+SENTENCE = re.compile(r"(?i)(?=the (?:annual |aggregate )?(?:total )?liability)")
 OTHER = re.compile(r"other defaults|all defaults|excluding liability for")
 GBP = re.compile(r"([£$])\s?(\d[\d,]*(?:\.\d+)?)\s*(million|m\b|k\b)?", re.I)
 

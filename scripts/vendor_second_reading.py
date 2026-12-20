@@ -200,9 +200,11 @@ def in_draw_pool(rec, block):
     """Did this record carry `block` (dpa_terms, termination_terms) when the seeded draw was made?
     A block written at a later re-harvest (scripts/vendor_reharvest.py) is marked `reharvest`; it
     counts only where it replaced a block that was there (`replaces`). A block written by the DPA
-    re-check of 2026-12-19 (scripts/vendor_dpa_recheck.py, marked `recheck`) was not there either."""
+    re-check of 2026-12-19 (scripts/vendor_dpa_recheck.py, marked `recheck`) was not there either,
+    nor was the block of a vendor added later (scripts/vendor_tranche.py, marked `tranche`)."""
     b = rec.get(block)
-    return bool(b) and not b.get("recheck") and (not b.get("reharvest") or bool(b.get("replaces")))
+    return (bool(b) and not b.get("recheck") and not b.get("tranche")
+            and (not b.get("reharvest") or bool(b.get("replaces"))))
 
 
 def load(path):
@@ -376,7 +378,7 @@ def texts(store, clone_dirs, only=None):
 def _cells(records):
     cells = collections.defaultdict(list)
     for r in sorted(records, key=lambda r: r["vendor"].lower()):
-        if r.get("v2_assessed"):
+        if r.get("v2_assessed") and not r.get("tranche"):     # a vendor added later is in no cell of the draw
             cells[(bool(r["ai_product"]), r["segment"])].append(r["vendor"])
     return cells
 
@@ -425,8 +427,8 @@ def supplement_vendors(records, sampled, man):
     chosen, out = [], []
     for r in sorted(records, key=lambda r: r["vendor"].lower()):
         f = r["fields"]
-        if r["vendor"] in sampled or not (_status(f, "sla_commitment") == "present"
-                                          or "breach_notification_hours" in f):
+        if r["vendor"] in sampled or r.get("tranche") or not (_status(f, "sla_commitment") == "present"
+                                                              or "breach_notification_hours" in f):
             continue
         e = man.get(r["vendor"])
         if e and e["text_verified"]:

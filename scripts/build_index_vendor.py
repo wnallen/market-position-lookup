@@ -887,6 +887,14 @@ def build(corpus_path, out_path):
                         f" {rechecked} more DPAs were read on 2026-12-19 at a re-check, each by two readers of "
                         "different models working apart, a call written only where they agreed; those records "
                         "are outside the second-reading draw above and have no accuracy check.")
+        # vendors added after the audits were drawn (scripts/vendor_tranche.py) are outside every seeded draw
+        added = sum(1 for r in records if r.get("tranche"))
+        if added:
+            for p in positions.values():
+                p["caveat"] += (
+                    f" {added} of the records were added after the second reading was drawn, each read by two "
+                    "readers of different models working apart with every difference adjudicated twice; they are "
+                    "outside the audit above and have no accuracy check.")
         rescore_path = os.path.join(os.path.dirname(os.path.abspath(corpus_path)), "vendor-sla-rescore.yaml")
         if os.path.exists(rescore_path):
             with open(rescore_path) as f:

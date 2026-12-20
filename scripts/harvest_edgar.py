@@ -29,6 +29,13 @@ Profiles (all set by the 2026-11-30 survey of EDGAR full-text search):
           (mostly financings) and "purchase and sale agreement" (mostly real estate and oil and
           gas).
 
+  licdist EX-10 exhibits found by the name of a licence or a distribution agreement, filed
+          2022-01-01 on: the two CUAD contract families (licensing; distribution, reseller and
+          franchise) that had no dated lens. Too many hits to download, so the listed EX-10
+          hits are SAMPLED at random, the same number from the licence queries and from the
+          distribution queries, and only the sample is downloaded and screened by title. An
+          exhibit one of the technology manifests already lists is not taken.
+
 A full-text hit only says the phrase occurs somewhere in the exhibit, so nothing is counted
 from the hit. Every exhibit is downloaded once (cached), reduced to text, titled from its own
 first page, classified by that title, and fingerprinted so the same agreement filed twice
@@ -98,6 +105,17 @@ PROFILES = {
                             '"Unit Purchase Agreement" "Closing Date"',
                             '"Asset Purchase Agreement" "Closing Date"'],
                 "forms": "8-K", "exhibit": "EX-2", "by_year": True, "same_form_once": False},
+    # set 2026-12-20 from hit counts alone, before any exhibit was opened. `groups` gives each
+    # query's side; `sample` exhibits are drawn from each side's listed EX-10 hits (seed fixed)
+    "licdist": {"queries": ['"exclusive license agreement"', '"patent license agreement"',
+                            '"software license agreement"', '"trademark license agreement"',
+                            '"technology license agreement"', '"license and distribution agreement"',
+                            '"exclusive distribution agreement"', '"distributor agreement"',
+                            '"reseller agreement"', '"supply and distribution agreement"',
+                            '"franchise agreement"'],
+                "groups": ["licence"] * 6 + ["distribution"] * 5,
+                "sample": 400, "seed": 20261220, "not_in": ["dpa", "tech", "tech2"],
+                "forms": None, "exhibit": "EX-10", "by_year": True, "same_form_once": True},
     # root form types are searched one at a time (the endpoint takes one list, but a hit's
     # schedule matters here); (d) is the bidder's exhibit letter, (e) the target's
     "nda": {"queries": ['"confidentiality agreement"', '"non-disclosure agreement"',
@@ -253,6 +271,29 @@ def dpa_family(title, text=""):
     return "other"
 
 
+_AMENDMENT = DPA_FAMILIES[0][1]
+
+
+def licdist_family(title, text=""):
+    """A first screen by title, on CUAD's own rule for its two families: a title that names a
+    licence is licensing, one that names distribution, a reseller or a franchise is
+    distribution. A title may name both."""
+    if not title:
+        return "untitled"
+    t = title.lower()
+    if re.search(_AMENDMENT, t) and "amended and restated" not in t:
+        return "amendment-only"
+    lic = bool(re.search(r"licen[sc]", t))
+    dist = bool(re.search(r"distribut|reseller|franchise", t))
+    if lic and dist:
+        return "licence-and-distribution"
+    if lic:
+        return "licence"
+    if dist:
+        return "distribution"
+    return "other"
+
+
 def merger_family(title, text=""):
     fam = _merger_family(title) if title else "untitled"
     if fam in ("untitled", "other"):
@@ -392,6 +433,7 @@ def collect_hits(profile, end, cache):
     else:
         spans = [(START, end)]
     seen, hits, totals = set(), [], {}
+    groups = dict(zip(prof["queries"], prof.get("groups") or []))
     form_sets = prof["forms"] if isinstance(prof["forms"], list) else [prof["forms"]]
     wanted = re.compile(prof["exhibit"] if isinstance(prof["forms"], list)
                         else re.escape(prof["exhibit"]), re.I)
@@ -409,6 +451,8 @@ def collect_hits(profile, end, cache):
                     if hit["id"] in seen or not wanted.match(hit["file_type"]):
                         continue
                     seen.add(hit["id"])
+                    if groups:
+                        hit["group"] = groups[query]
                     hits.append(hit)
     return hits, totals
 
@@ -416,7 +460,23 @@ def collect_hits(profile, end, cache):
 def harvest(profile, end, cache):
     hits, totals = collect_hits(profile, end, cache)
     hits.sort(key=lambda h: (h["filed"] or "", h["id"]))
-    family = {"dpa": dpa_family, "tech": dpa_family, "tech2": dpa_family, "merger": merger_family,
+    sampled = None
+    if PROFILES[profile].get("sample"):
+        import random
+        here = os.path.dirname(os.path.abspath(__file__))
+        taken = set()
+        for other in PROFILES[profile]["not_in"]:
+            with open(os.path.join(here, "..", "data", f"edgar-{other}-manifest.yaml")) as fh:
+                taken |= {r["id"] for r in yaml.safe_load(fh)["exhibits"]}
+        sampled = {"seed": PROFILES[profile]["seed"], "per_side": PROFILES[profile]["sample"],
+                   "listed": {}, "already_in_a_technology_manifest": sum(h["id"] in taken for h in hits)}
+        rng, pick = random.Random(PROFILES[profile]["seed"]), []
+        for g in sorted(set(PROFILES[profile]["groups"])):
+            pool = [h for h in hits if h["group"] == g and h["id"] not in taken]
+            sampled["listed"][g] = len(pool)
+            pick += rng.sample(pool, min(PROFILES[profile]["sample"], len(pool)))
+        listed_all, hits = len(hits), sorted(pick, key=lambda h: (h["filed"] or "", h["id"]))
+    family = {"licdist": licdist_family, "dpa": dpa_family, "tech": dpa_family, "tech2": dpa_family, "merger": merger_family,
               "nda": nda_family, "private": private_family}[profile]
     rows, kept, by_id, unreadable = [], [], {}, 0
     # exhibits another manifest already holds: the same file is recognised by its id, the same
@@ -444,7 +504,7 @@ def harvest(profile, end, cache):
             continue
         text = to_text(raw)
         title = title_of(text) if text else None
-        row = {"id": hit["id"], "cik": int(cik), "filer": re.sub(r"\s+\(CIK.*", "", hit["filer"]),
+        row = {"id": hit["id"], **({"side": hit["group"]} if "group" in hit else {}), "cik": int(cik), "filer": re.sub(r"\s+\(CIK.*", "", hit["filer"]),
                "form": hit["form"], "exhibit": hit["file_type"], "filed": hit["filed"],
                "url": url, "sha1": hashlib.sha1(raw).hexdigest(), "words": len(text.split()),
                "title": title, "family": family(title, text) if text else "not-text"}
@@ -495,7 +555,8 @@ def harvest(profile, end, cache):
         "filed_from": START, "filed_to": end,
         "harvested": datetime.date.today().isoformat(),
         "search_documents_total": totals,
-        "exhibits_listed": len(hits),
+        "exhibits_listed": len(hits) if sampled is None else listed_all,
+        **({"sampled": sampled, "exhibits_sampled": len(hits)} if sampled else {}),
         "exhibits_unreadable": unreadable,
         "exhibits_unique": len(unique),
         **({"exhibits_already_in_manifest": {"+".join(PROFILES[profile]["also_in"]):

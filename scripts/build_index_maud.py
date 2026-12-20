@@ -306,6 +306,16 @@ def build(csv_path, out_path):
                            "short_description": short, "hypothesis": hyp,
                            "strata": per_stratum}
 
+    # MAUD's deals were signed in 2020 and 2021, when nearly every pandemic carve-out named
+    # COVID-19. While the 2022-onward lens lands in another band the engine makes no call
+    # from this figure (query_market.DEFERRED_READS); the figure is reported either way.
+    if "maud-mae-covid-reference" in positions:
+        positions["maud-mae-covid-reference"]["read_defers_to"] = ["edgar-ma-mae-covid-reference"]
+        positions["maud-mae-covid-reference"]["caveat"] = (
+            "VINTAGE: these agreements were signed in 2020 and 2021, at the height of the "
+            "pandemic. For a deal signed now, read whether naming COVID-19 is market from "
+            "edgar-ma-mae-covid-reference (2022 onward), not from this figure.")
+
     for slug, (col, short, hyp) in CATEGORICAL.items():
         per_stratum = {}
         for s in strata:

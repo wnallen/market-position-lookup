@@ -76,8 +76,16 @@ asks for a document, produce exactly that document.
    2022-onward negotiated agreements), report both lenses by name and let the user choose the
    one that fits the deal before using either band's wording; never average them, and never
    pick the friendlier one silently. `--json` carries it as `lens_divergence`; `brief` flags it.
-   One position goes further: `cuad-cap-on-liability` names the closer lenses it defers to
-   (`read_defers_to`) and, while they disagree with it, makes NO call (see "Cap positions").
+   Eight positions go further: each names the closer lenses it defers to (`read_defers_to`)
+   and, while one of them lands in another band, makes NO call — the script prints NO CALL
+   FROM THIS LENS and READ INSTEAD, with no leverage call and no market wording
+   (`read_deferred_to` in `--json`, band `deferred`; `brief` flags it). They are seven CUAD
+   categories (cap on liability, uncapped liability, audit rights, IP ownership assignment,
+   liquidated damages, no-solicit of employees, renewal term: CUAD is every contract type and
+   mostly older filings) and `maud-mae-covid-reference` (2020-21 deals). Report the figure
+   if asked, name the closer lens, and take the read and the wording from that lens. Where
+   READ INSTEAD says "of documents with the underlying provision", say so (carve-outs are a
+   share of agreements that have a cap).
 5. **Stratum transparency.** Always name the stratum used. If the script flags DIVERGENCE across
    strata, surface it — a no-solicit runs ~7% in web forms and ~46% in SEC-filed NDAs; which
    number is "market" depends on the deal, and the user decides, not you.
@@ -333,7 +341,7 @@ When the user brings an issues list ("we want audit rights and a cap, they want 
 and MFN, renewal notice is 45 days — where do we stand?"), run ONE command instead of N queries:
 
 ```bash
-python3 "$Q" brief --ask "audit rights" --ask "cuad-anti-assignment@licensing" \
+python3 "$Q" brief --ask edgar-ex10-audit-rights --ask "cuad-anti-assignment@licensing" \
     --resist "non-compete" --resist cuad-most-favored-nation \
     --ask "cuad-renewal-notice-magnitude=45 days" --ask "cuad-governing-law=delaware"
 ```

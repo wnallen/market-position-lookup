@@ -422,6 +422,18 @@ def top_values(vals, limit=6):
     return top[:limit] or None
 
 
+# CUAD category -> the closer-fit lenses on the same concept (2022-onward signed services and
+# technology agreements; vendor paper). See query_market.DEFERRED_READS.
+READ_DEFERS_TO = {
+    "cuad-audit-rights": ["edgar-ex10-audit-rights"],
+    "cuad-ip-ownership-assignment": ["edgar-ex10-ip-ownership-assignment"],
+    "cuad-liquidated-damages": ["edgar-ex10-liquidated-damages"],
+    "cuad-no-solicit-of-employees": ["edgar-ex10-no-solicit-of-employees"],
+    "cuad-renewal-term": ["edgar-ex10-renewal-term", "vendor-auto-renewal"],
+    "cuad-uncapped-liability": ["edgar-tech-cap-carveouts"],
+}
+
+
 def build(cuad_json, out_path, audit_sample):
     data = json.load(open(cuad_json))["data"]
     n_docs = len(data)
@@ -596,6 +608,17 @@ def build(cuad_json, out_path, audit_sample):
             "this figure as 'has a cap'. The corpus mixes contract types (a third are marketing and "
             "alliance agreements): for a services or technology deal, read whether a cap is market "
             "from edgar-ex10-cap-on-liability or vendor-liability-cap, not from this figure.")
+
+    # The same deferral for the other categories where the closer 2022-onward lens lands in
+    # another band (CUAD is every contract type, mostly pre-2016 filings). The engine applies
+    # it only while the bands differ; the figure is reported either way.
+    for pid, closer in READ_DEFERS_TO.items():
+        if pid in positions:
+            positions[pid]["read_defers_to"] = list(closer)
+            positions[pid]["caveat"] = (
+                "CUAD mixes contract types (a third are marketing and alliance agreements) and "
+                "skews to older filings. For a services or technology deal, read whether this is "
+                f"market from {' or '.join(closer)}, not from this figure.")
 
     index = {
         "schema_version": INDEX_SCHEMA_VERSION,

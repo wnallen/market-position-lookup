@@ -50,7 +50,7 @@ python3 $Q query "step-in rights"                    # KNOWN GAP: not measured, 
 python3 $Q gaps                                      # everything the index knows it does not measure
 python3 $Q vendor "Salesforce"                       # the paper across the table: where to push, what they signed
 python3 $Q moves                                     # signed deals beside the same vendor's opening paper
-python3 $Q brief --ask "audit rights" --resist cuad-most-favored-nation \
+python3 $Q brief --ask edgar-ex10-audit-rights --resist cuad-most-favored-nation \
                  --ask "cuad-renewal-notice-magnitude=45"    # the whole issues list, ranked by leverage
 python3 -m unittest discover tests                   # the gates, pinned
 ```

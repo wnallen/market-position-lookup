@@ -365,6 +365,10 @@ details.vq blockquote.ex { margin-bottom: 10px; }
 .grp > h2 { font-size: .875rem; display: flex; gap: 8px; align-items: center; }
 .grp > p { color: var(--muted); font-size: .875rem; max-width: 70ch; }
 .banner { font-size: .8125rem; color: var(--muted); border: 1px dashed var(--rule); border-radius: 6px; padding: 6px 10px; width: fit-content; max-width: 100%; }
+#pane h1:focus { outline: none; }
+.toast.act { display: flex; gap: 14px; align-items: center; }
+.toast.act button { border: 1px solid currentColor; background: none; color: inherit; border-radius: 6px; padding: 4px 12px; font-weight: 700; min-height: 32px; }
+.item .hole-t { font-weight: 600; }
 .toast { position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--ink);
   color: var(--surface); padding: 8px 14px; border-radius: 8px; font-weight: 600; z-index: 20; max-width: calc(100vw - 32px); }
 textarea.fallback { width: 100%; min-height: 140px; font: .8125rem/1.4 var(--mono); background: var(--bg); color: var(--ink); border: 1px solid var(--rule); border-radius: 6px; padding: 8px; }
@@ -543,6 +547,9 @@ table.grid th[aria-sort="ascending"] button::after { content: " ↑"; }
 .hit .ln { font-size: .8125rem; color: var(--muted); }
 .hit a { color: var(--ink); font-weight: 600; text-decoration: none; } @media (hover: hover) { .hit a:hover { color: var(--pencil); } }
 .hit .alt { font-size: .8125rem; color: var(--muted); }
+.hit .ln span { opacity: .8; }
+.hit .holepick { display: flex; gap: 6px; align-items: center; margin-top: 4px; }
+.pal-fix { padding: 8px 10px; font-size: .8125rem; color: var(--muted); border-bottom: 1px solid var(--rule); }
 .hit .alt button { border: 0; background: none; color: var(--pencil); padding: 0; font-size: .8125rem; text-align: left; }
 .hit .r { text-align: right; font-size: .8125rem; color: var(--muted); white-space: nowrap; }
 .hit .r b { color: var(--ink); font-size: .9375rem; }
@@ -608,7 +615,7 @@ table.grid th[aria-sort="ascending"] button::after { content: " ↑"; }
   <p>Informational and workflow support only; not legal advice. Figures are statistical summaries of public corpora and may be incomplete,
   outdated, or inapplicable to a particular transaction. Empirical prevalence is not a legal standard and does not establish
   reasonableness or enforceability. Have a qualified attorney review anything before it reaches a counterparty.</p>
-  <p class="noprint">This page makes no network requests. Three things are kept, in this browser only and unencrypted: your deal sheets (a sheet built from a vendor's paper is named for that vendor), the last eight pages you opened, and your display choices. <button class="btn quiet" id="forget" type="button" style="font-size:.8125rem;padding:0 4px;text-decoration:underline">Forget the pages I opened</button></p>
+  <p class="noprint">This page makes no network requests. Three things are kept, in this browser only and unencrypted: your deal sheets (a sheet built from a vendor's paper is named for that vendor), the last eight pages you opened, and your display choices. <button class="btn quiet" id="forget" type="button" style="font-size:.8125rem;padding:0 4px;text-decoration:underline">Forget the pages I opened</button> <button class="btn quiet" id="erase" type="button" style="font-size:.8125rem;padding:0 4px;text-decoration:underline">Erase everything kept here</button></p>
   <p>Market Workbench is part of market-position-lookup, copyright (C) 2026 Warren Allen: free software under the GNU Affero General Public License,
   version 3 only, with no warranty. Source: https://github.com/wnallen/market-position-lookup. Quoted language and the documents measured belong
   to their owners and stay under their own terms, named beside each quote; the licence does not cover them.</p>
@@ -621,10 +628,11 @@ table.grid th[aria-sort="ascending"] button::after { content: " ↑"; }
 "use strict";
 var D = JSON.parse(document.getElementById("mpl-data").textContent);
 var T = D.texts, TH = D.thresholds;
-var P = {}; D.positions.forEach(function (p) { P[p.id] = p; });
+/* lookups keyed by ids that arrive from the address bar and from storage: no prototype, so "constructor" is not an id */
+var P = Object.create(null); D.positions.forEach(function (p) { P[p.id] = p; });
 var LS_KEY = "mpl-sheet-v1", LS_DEALS = "mpl-deals-v2";
 /* signed agreements (individual cases, never counted), topics (reading lists, never a blend) */
-var A = {}, AN = {}, TP = {}, TOPICS_OF = {}, FPID = {}, FL = D.field_labels || {}, FG = D.field_groups || [];
+var A = Object.create(null), AN = Object.create(null), TP = Object.create(null), TOPICS_OF = Object.create(null), FPID = Object.create(null), FL = D.field_labels || {}, FG = D.field_groups || [];
 (D.agreements || []).forEach(function (a) { A[a.id] = a; AN[a.name] = a;
   Object.keys(a.fields).forEach(function (f) { if (a.fields[f].pid) FPID[f] = a.fields[f].pid; }); });
 (D.topics || []).forEach(function (t) { TP[t.id] = t;
@@ -670,7 +678,20 @@ applyTheme();
 function isPhone() { return window.matchMedia("(max-width: 880px)").matches; }
 /* the deal sheet: several named deals, kept in this browser only. A v1 sheet becomes the first deal. */
 var FIRST_DEAL = "My deal", store = { cur: FIRST_DEAL, deals: {} };
-function cleanItems(a) { return (Array.isArray(a) ? a : []).filter(function (it) { return it && P[it.id]; }); }
+/* what storage holds is not trusted: every field is checked against what this page can show. An item is a
+   position, or a "hole": a point of the user's own wording that the index has no figure for. */
+function cleanItem(it) {
+  if (!it || typeof it !== "object") return null;
+  var str = function (v, n) { return typeof v === "string" ? v.slice(0, n) : ""; }, side = it.posture === "resist" ? "resist" : "ask";
+  if (typeof it.hole === "string" && it.hole.trim()) return { hole: it.hole.trim().slice(0, 200), posture: side, note: str(it.note, 4000) };
+  if (typeof it.id !== "string" || !P[it.id]) return null;
+  var o = { id: it.id, stratum: typeof it.stratum === "string" && has(P[it.id].strata, it.stratum) ? it.stratum : "all", posture: side, value: str(it.value, 80) };
+  if (it.theirs) o.theirs = str(it.theirs, 80);
+  if (it.note) o.note = str(it.note, 4000);
+  if (it.example) o.example = true;
+  return o;
+}
+function cleanItems(a) { return (Array.isArray(a) ? a : []).map(cleanItem).filter(Boolean); }
 function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
 try {
   var saved = JSON.parse(localStorage.getItem(LS_DEALS));
@@ -744,18 +765,19 @@ function framing(s, posture, conditional) {
   var f = T.framing[posture + "|" + s.postures[posture].framing_band];
   return { say: f.say + (conditional ? " " + T.conditional_say : ""), avoid: f.avoid };
 }
-var UNIT_DAYS = { day: 1, days: 1, d: 1, week: 7, weeks: 7, month: 30, months: 30, mo: 30, year: 365, years: 365, yr: 365, yrs: 365 };
+var UNIT_SHORT = { wk: "weeks", wks: "weeks", hr: "hours", hrs: "hours", mos: "months" };
+var UNIT_DAYS = { hour: 1 / 24, hours: 1 / 24, day: 1, days: 1, d: 1, week: 7, weeks: 7, month: 30, months: 30, mo: 30, year: 365, years: 365, yr: 365, yrs: 365 };
 var WORDS = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, twelve: 12, thirty: 30, sixty: 60, ninety: 90 };
 function parseValue(raw, unit) {  /* mirrors query_market.parse_value */
-  var m = /^\s*([0-9]+(?:\.[0-9]+)?|[a-z]+)\s*(?:business\s+)?([a-z]*)\s*$/.exec(String(raw).toLowerCase());
+  var m = /^\s*([0-9][0-9,]*(?:\.[0-9]+)?|[a-z]+)\s*(business\s+|working\s+)?([a-z]*)\s*$/.exec(String(raw).toLowerCase());
   if (!m) return null;
-  var n = /^[a-z]+$/.test(m[1]) ? WORDS[m[1]] : parseFloat(m[1]);
+  var n = /^[a-z]+$/.test(m[1]) ? WORDS[m[1]] : parseFloat(m[1].replace(/,/g, ""));
   if (n == null || isNaN(n)) return null;
-  var g = m[2];
-  if (!g || g.replace(/s$/, "") === String(unit).replace(/s$/, "")) return { v: n, note: "" };
+  var g = UNIT_SHORT[m[3]] || m[3], biz = m[2] ? "Business days are r" + T.business_note.slice(1) + "." : "";
+  if (!g || g.replace(/s$/, "") === String(unit).replace(/s$/, "")) return { v: n, note: biz };
   if (!UNIT_DAYS[g] || !UNIT_DAYS[unit]) return null;
   var v = Math.round(n * UNIT_DAYS[g] / UNIT_DAYS[unit] * 100) / 100;
-  return { v: v, note: "Converted " + num(n) + " " + g + " to " + num(v) + " " + unit + " (30-day month, 365-day year)." };
+  return { v: v, note: "Converted " + num(n) + " " + g + " to " + num(v) + " " + unit + " (30-day month, 365-day year)." + (biz ? " " + biz : "") };
 }
 function placeValue(x, v) {  /* mirrors query_market.place_value */
   var zone, where;
@@ -777,16 +799,25 @@ function placeValue(x, v) {  /* mirrors query_market.place_value */
   return out;
 }
 function matchCategory(x, raw) {
-  var want = String(raw).toLowerCase().trim(); if (!want) return null;
+  /* mirrors query_market.match_formulation: whole words or the start of a word, never letters inside one ("NY" is not in "Germany") */
+  var want = String(raw).toLowerCase().replace(/\s+/g, " ").trim(); if (!want) return null;
+  want = want.replace(/\s+law$/, "") || want;
+  if (has(T.formulation_aliases, want)) want = T.formulation_aliases[want];
   var keys = Object.keys(x.counts).sort(function (a, b) { return x.counts[b] - x.counts[a] || (a < b ? -1 : 1); });
-  var c = keys.filter(function (k) { return k.toLowerCase() === want; });
-  if (!c.length) c = keys.filter(function (k) { return k.toLowerCase().indexOf(want) >= 0; });
+  var lit = want.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), c = keys.filter(function (k) { return k.toLowerCase() === want; });
+  if (!c.length) { var whole = new RegExp("(^|[^a-z0-9])" + lit + "(?![a-z0-9])"); c = keys.filter(function (k) { return whole.test(k.toLowerCase()); }); }
+  if (!c.length && want.length >= 3) { var start = new RegExp("(^|[^a-z0-9])" + lit); c = keys.filter(function (k) { return start.test(k.toLowerCase()); }); }
   if (c.length !== 1) return { err: c.length ? "Matches several formulations: " + c.slice(0, 5).join("; ") : "No formulation in this breakdown matches." };
   var cnt = x.counts[c[0]], rank = keys.map(function (k) { return x.counts[k]; }).indexOf(cnt) + 1;
   return { key: c[0], count: cnt, share: cnt / x.n, rank: rank, of: keys.length };
 }
 /* one sheet item -> a fully-gated row (same shape of judgement as `brief`) */
 function evalItem(it) {
+  if (it.hole) {   /* the user's own point, kept in view with no figure beside it */
+    var hg = gapOf(it.hole);
+    return { it: it, hole: true, p: { desc: it.hole, id: null, kind: "hole" }, s: {}, c: { name: "Not in the index", measurement: "no figure" }, lev: "none", ok: false,
+      fig: hg ? "Known gap: " + hg.title + ". The index does not measure this, so nothing here supports a market claim on it." : "Nothing in the index measures this. No empirical basis for a market claim: anything said on it is judgement, labelled as such." };
+  }
   var p = P[it.id], s = p.strata[it.stratum] || p.strata.all, c = corpus(p);
   var r = { it: it, p: p, s: s, c: c, lev: "none", fig: "", ok: s.gate === "OK" && !c.census };
   if (c.census) { r.fig = "Your book (census). Not a market figure; open it for the book-vs-market compare."; return r; }
@@ -799,7 +830,7 @@ function evalItem(it) {
     r.say = framing(s, it.posture, !!s.stats.not_applicable);
   } else if (p.kind === "distribution") {
     var x = s.stats;
-    r.fig = "p25 / median / p75 = " + num(x.p25) + " / " + num(x.p50) + " / " + num(x.p75) + " " + x.unit + " (parsed n=" + x.n_parsed + ")";
+    r.fig = "Median " + num(x.p50) + " " + x.unit + "; the middle half run " + (x.p25 === x.p75 ? "at " + num(x.p25) : num(x.p25) + " to " + num(x.p75)) + " (" + x.n_parsed + " documents with a readable figure)";
     var pv = it.value ? parseValue(it.value, x.unit) : null;
     if (pv) { var pl = placeValue(x, pv.v); r.lev = pl.inBand ? "in-band" : "off-band"; r.fig += ". Your " + num(pv.v) + " " + x.unit + " sits " + pl.where; r.note = pl.read; }
     var tv = it.theirs ? parseValue(it.theirs, x.unit) : null;
@@ -887,6 +918,46 @@ function visible(raw, lens, kind) {
   }
   return out;
 }
+/* Every word the index uses, by first letter: what a misspelt query word is measured against. */
+var VOCAB = Object.create(null);
+D.positions.forEach(function (p) { p._hay.split(/[^a-z0-9]+/).forEach(function (w) { if (w.length > 3 && !/[0-9]/.test(w)) (VOCAB[w.charAt(0)] = VOCAB[w.charAt(0)] || Object.create(null))[w] = 1; }); });
+function editDistance(a, b, max) {
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  var prev = [], i, j; for (j = 0; j <= b.length; j++) prev[j] = j;
+  for (i = 1; i <= a.length; i++) {
+    var cur = [i], low = i;
+    for (j = 1; j <= b.length; j++) {
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1));
+      if (i > 1 && j > 1 && a.charAt(i - 1) === b.charAt(j - 2) && a.charAt(i - 2) === b.charAt(j - 1)) cur[j] = Math.min(cur[j], prev[j - 2 < 0 ? 0 : j - 2] + 1);
+      if (cur[j] < low) low = cur[j];
+    }
+    if (low > max) return max + 1;
+    prev = cur;
+  }
+  return prev[b.length];
+}
+/* The query with each unknown word replaced by the nearest word the index uses, or null if nothing changes.
+   A suggestion, shown as one: the reader sees what was searched in place of what was typed. */
+function respell(raw) {
+  var changed = false;
+  var out = String(raw).toLowerCase().split(/([^a-z0-9]+)/).map(function (w) {
+    if (w.length < 5 || !/^[a-z]+$/.test(w) || STOP[w]) return w;
+    var pool = VOCAB[w.charAt(0)] || {}, max = w.length > 7 ? 2 : 1, best = null, bd = max + 1;
+    if (pool[w]) return w;
+    for (var k in pool) { var d = editDistance(w, k, max); if (d < bd || (d === bd && best && k.length < best.length)) { bd = d; best = k; } }
+    if (best && bd <= max) { changed = true; return best; }
+    return w;
+  }).join("");
+  return changed ? out : null;
+}
+/* A search that finds nothing as typed is tried once more with its spelling put right. */
+function findProvisions(raw) {
+  var vis = visible(raw, "All", "all").sort(byScore);
+  if (vis.length) return { vis: vis, q: raw, fixed: null };
+  var fx = respell(raw); if (!fx) return { vis: vis, q: raw, fixed: null };
+  var v2 = visible(fx, "All", "all").sort(byScore);
+  return v2.length ? { vis: v2, q: fx, fixed: fx } : { vis: vis, q: raw, fixed: null };
+}
 function byScore(a, b) { return b.sc - a.sc || sortKey(b.p) - sortKey(a.p); }
 function topicsFor(raw) {
   var tq = String(raw || "").toLowerCase().trim();
@@ -945,11 +1016,23 @@ function zones() {
     h("span", { style: "left:" + a + "%;width:" + (b - a) + "%" }, "Common", h("b", null, a + " to " + b + "%")),
     h("span", { style: "left:" + b + "%;width:" + (100 - b) + "%" }, "Standard", h("b", null, b + "% and over")));
 }
-function toast(msg) {
-  var t = h("div", { class: "toast", "aria-hidden": "true" }, msg);
-  document.getElementById("live").textContent = msg;   /* a region that was already on the page is the one a screen reader announces */
-  document.body.appendChild(t); setTimeout(function () { t.remove(); }, 1800);
+function toast(msg, undo) {
+  Array.prototype.forEach.call(document.querySelectorAll(".toast"), function (o) { o.remove(); });
+  var t = h("div", { class: "toast" + (undo ? " act" : ""), "aria-hidden": undo ? null : "true" }, h("span", null, msg),
+    undo ? h("button", { type: "button", onclick: function () { t.remove(); undo(); } }, "Undo") : null);
+  document.getElementById("live").textContent = msg + (undo ? ". Undo is available." : "");   /* a region that was already on the page is the one a screen reader announces */
+  document.body.appendChild(t); setTimeout(function () { t.remove(); }, undo ? 9000 : 1800);
 }
+/* A file for the user to keep, made in the page from what is already in it: nothing is requested from anywhere. */
+function download(name, mime, text) {
+  try {
+    var url = URL.createObjectURL(new Blob([text], { type: mime })), a = h("a", { href: url, download: name, style: "display:none" });
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+    toast("Saved " + name);
+  } catch (e) { copy(text); }
+}
+/* quoted language with where it comes from, so a clause pasted into a memo can be traced */
+function cite(text, src) { return "“" + text + "”\n— " + src.filter(Boolean).join("; "); }
 function copy(text, host) {
   function fallback() {
     var ta = h("textarea", { class: "fallback", readonly: true }); ta.value = text;
@@ -1106,8 +1189,15 @@ function renderPal() {
     if ((D.agreements || []).length) { el.appendChild(palItem("#agreements", "Signed deals", "executed contracts, field by field"));
       el.appendChild(palItem("#moves", "What moved in signing", "opening paper beside the signed text")); }
   } else {
-    var vis = visible(q, "All", "all").sort(byScore), gap = gapOf(q), tops = topicsFor(q), ql = q.toLowerCase();
-    var vs = q.length < 2 ? [] : (D.vendors || []).filter(function (v) { return v.name.toLowerCase().indexOf(ql) >= 0; });
+    var ql = q.toLowerCase(), named = null;
+    /* "salesforce liability cap": a vendor's name with a provision after it searches the provision and offers the vendor's page */
+    (D.vendors || []).forEach(function (v) { var nm = v.name.toLowerCase().replace(/\s*\(.*$/, "");
+      if (nm.length > 2 && ql.length > nm.length + 2 && (" " + ql + " ").indexOf(" " + nm + " ") >= 0 && (!named || nm.length > named[1].length)) named = [v, nm]; });
+    var pq = named ? (" " + ql + " ").replace(" " + named[1] + " ", " ").trim() : q;
+    var found = findProvisions(pq), vis = found.vis, gap = gapOf(pq), tops = topicsFor(found.q);
+    var vs = named ? [named[0]] : q.length < 2 ? [] : (D.vendors || []).filter(function (v) { return v.name.toLowerCase().indexOf(ql) >= 0; });
+    if (!vs.length && q.length > 4) { var vfix = null, vd = 3; (D.vendors || []).forEach(function (v) { var d = editDistance(ql, v.name.toLowerCase(), 2); if (d < vd) { vd = d; vfix = v; } }); if (vfix) vs = [vfix]; }
+    if (found.fixed) el.appendChild(h("div", { class: "pal-fix" }, "Nothing matches “" + pq + "”. Showing ", h("b", null, found.fixed), "."));
     var ag = q.length < 3 ? [] : (D.agreements || []).filter(function (a) { return (a.name + " " + (a.buyer || "") + " " + (a.vendor || "")).toLowerCase().indexOf(ql) >= 0; });
     if (gap) el.appendChild(gapNote(gap, vis.length > 0));
     if (vis.length) {
@@ -1116,13 +1206,16 @@ function renderPal() {
         el.appendChild(palItem("#" + x.p.id, x.p.desc, (c.short || c.name) + " · " + c.measurement + (c.vintage ? " · to " + c.vintage.end : ""), f[0], f[1])); });
       if (vis.length > MAXP) el.appendChild(palItem("#browse", "All " + vis.length + " matching provisions, in the map", null, "", "", function () { st.q = q; st.kind = "all"; }));
     }
+    if (!tops.length && vis.length) { var seen = {}; vis.slice(0, 3).forEach(function (x) { (TOPICS_OF[x.p.id] || []).forEach(function (t) { if (!seen[t.id] && tops.length < 2) { seen[t.id] = 1; tops.push(t); } }); }); }
     if (tops.length) { head("Issues"); tops.forEach(function (t) { el.appendChild(palItem("#t/" + t.id, t.title, "reading list across sources", "", t.positions.length + " provisions")); }); }
     if (vs.length) { head("Counterparties"); vs.slice(0, 6).forEach(function (v) { el.appendChild(palItem("#v/" + v.id, v.name, "their public terms against the market", "", (v.push || []).length + " to push")); }); }
     if (ag.length) { head("Signed deals"); ag.slice(0, 5).forEach(function (a) { el.appendChild(palItem("#a/" + a.id, a.name, agrMeta(a))); }); }
     if (!vis.length && !tops.length && !vs.length && !ag.length && !gap) el.appendChild(h("div", { class: "empty", style: "padding:14px 10px" }, h("b", null, "Nothing in the index matches “" + q + "”."),
       "There is no empirical basis here for a market claim on this. Say so rather than improvise one; any view you add is professional judgement, labelled as such."));
   }
-  el.appendChild(h("div", { class: "pal-f" }, h("span", null, h("kbd", null, "↑"), " ", h("kbd", null, "↓"), " to move"), h("span", null, h("kbd", null, "Enter"), " to open"), h("span", null, h("kbd", null, "Esc"), " to close")));
+  var nres = el.querySelectorAll(".pal-i").length;
+  el.appendChild(h("div", { class: "pal-f" }, nres ? [h("span", null, h("kbd", null, "↑"), " ", h("kbd", null, "↓"), " to move"), h("span", null, h("kbd", null, "Enter"), " to open")] : null, h("span", null, h("kbd", null, "Esc"), " to close")));
+  if (q) document.getElementById("live").textContent = nres ? nres + (nres === 1 ? " result" : " results") : "No results";
   el.hidden = false; qEl.setAttribute("aria-expanded", "true"); palI = 0; palMark();
 }
 function palItems() { return palEl.querySelectorAll(".pal-i"); }
@@ -1377,7 +1470,7 @@ function vendorBlock(p, s) {
       quoted.map(function (n) {
         var bq = h("blockquote", { class: "ex" }, h("p", null, quotes[n]));
         bq.appendChild(h("footer", null, h("span", null, n + " · public terms, brief excerpt for audit"),
-          h("button", { class: "btn quiet", type: "button", onclick: function () { copy(quotes[n], bq); } }, "Copy")));
+          h("button", { class: "btn quiet", type: "button", title: "Copies the language with its source", onclick: function () { copy(cite(quotes[n], [n + ", public terms as harvested", corpus(p).name]), bq); } }, "Copy with source")));
         return bq;
       })));
   }
@@ -1550,9 +1643,11 @@ function renderPosition() {
     kids.push(h("section", { class: "blk", "data-nav": "Market language" }, h("h2", null, "Market language", h("small", null, "verbatim from the corpus; this slice first")),
       exs.map(function (e) {
         var u = safeUrl(e.source_url), bq = h("blockquote", { class: "ex" }, h("p", null, e.text));
-        bq.appendChild(h("footer", null, h("span", null, (e.stratum || e.document_type || "") + " · doc " + e.doc_id + " · " + c.name + ", " + c.license),
+        var filer = e.filer ? String(e.filer).replace(/\s+\([^)]*\)\s*$/, "") : "";
+        bq.appendChild(h("footer", null, h("span", null, (filer ? filer + (e.filed ? ", filed " + e.filed : "") : (e.stratum ? sliceLabel(e.stratum) : e.document_type || "") + " · doc " + e.doc_id) + " · " + c.name + ", " + c.license),
           u ? h("a", { href: u, target: "_blank", rel: "noopener noreferrer" }, "source") : null,
-          h("button", { class: "btn quiet", type: "button", onclick: function () { copy(e.text, bq); } }, "Copy")));
+          h("button", { class: "btn quiet", type: "button", title: "Copies the language with its source", onclick: function () {
+            copy(cite(e.text, [filer || "document " + e.doc_id, e.filed ? "filed " + e.filed : "", c.name, u, c.license]), bq); } }, "Copy with source")));
         return bq;
       })));
   }
@@ -1665,46 +1760,70 @@ function renderHome() {
 /* ---------- reading pane: deal sheet ---------- */
 var EXAMPLE = [["cuad-cap-on-liability", "ask"], ["cuad-audit-rights", "ask"], ["cuad-anti-assignment", "ask"], ["cuad-termination-for-convenience", "ask"],
   ["cuad-non-compete", "resist"], ["cuad-most-favored-nation", "resist"], ["cuad-exclusivity", "resist"], ["cuad-renewal-notice-magnitude", "ask", "45"], ["cuad-governing-law", "ask", "Delaware"]];
-function sliceOf(r) { return sliceLabel(r.it.stratum) + " · " + r.c.name + " (" + r.c.measurement + (r.c.vintage ? "; " + r.c.vintage.label : "") + ")"; }
+function sliceOf(r) { return r.hole ? "none" : (r.it.stratum === "all" ? "" : sliceLabel(r.it.stratum) + " · ") + r.c.name + " (" + r.c.measurement + (r.c.vintage ? "; " + r.c.vintage.label : "") + ")"; }
 function sheetCols(r) {
-  return [r.p.desc, r.it.posture === "ask" ? "propose" : "resist", (LEV[r.lev] || LEV.none)[1], r.fig, r.their || "", r.it.note || "", sliceOf(r)];
+  var ours = !r.hole && !isPresence(r.p) && r.it.value ? "Ours: " + r.it.value + ". " : "";
+  return [r.p.desc, r.it.posture === "ask" ? "propose" : "resist", r.fig, ours + (r.their || ""), r.it.note || "", sliceOf(r)];
 }
-var SHEET_HEAD = ["Issue", "You", "Leverage", "Market figure", "Their position", "Notes", "Slice · lens"];
-var SHEET_WARN = "internal calibration only. Never quote figures, intervals, or corpus names to a counterparty.";
+var SHEET_HEAD = ["Issue", "You", "Market figure", "Ours and theirs", "Notes", "Source"];
+var SHEET_WARN = "Internal calibration only. Never quote figures, intervals, or corpus names to a counterparty.";
+var SHEET_GROUPS = [
+  ["Strong ground", "The data is with you. Hold these, or trade them at full price.", function (r) { return r.ok && (r.lev === "strong" || r.lev === "in-band" || r.lev === "modal"); }, "strong"],
+  ["Contested", "Neither side owns the word market. These turn on deal-specific reasons; prepare them.", function (r) { return r.ok && r.lev === "contested"; }, "contested"],
+  ["Uphill", "The data is with them. Narrow, trade, or concede early for credit elsewhere.", function (r) { return r.ok && (r.lev === "weak" || r.lev === "off-band" || r.lev === "minority-formulation"); }, "weak"],
+  ["Reference", "Magnitudes and formulations without a number of yours to test. Open one to test a value.", function (r) { return r.ok && r.lev === "none"; }, "none"],
+  ["No empirical support", "The index cannot state a position here. Anything said on these is judgement, labelled as such.", function (r) { return !r.ok; }, "none"]];
+/* What must be read before a figure is used. A caveat that several issues share is given once, with the issues it covers. */
 function sheetFlags(rows) {
-  var flags = [];
+  var shared = [], at = {}, flags = [];
   rows.forEach(function (r) {
     if (!r.ok) return;
-    if (r.p.caveat) flags.push(r.p.desc + ": " + r.p.caveat);
+    if (r.p.caveat) { if (at[r.p.caveat] == null) { at[r.p.caveat] = shared.length; shared.push({ text: r.p.caveat, issues: [] }); } shared[at[r.p.caveat]].issues.push(r.p.desc); }
     if (r.s.band_edge) flags.push(r.p.desc + ": interval spans the " + pct(r.s.band_edge.line, 0) + " framing line; leverage uses the conservative band.");
     (r.s.divergence || []).forEach(function (d) { flags.push(r.p.desc + ": slice " + sliceLabel(d.stratum) + " diverges at " + pct(d.prevalence) + " (n=" + d.n + ")."); });
-    if (r.s.missingness_caution) flags.push(r.p.desc + ": parse coverage below 50%; percentiles describe the parseable subset only.");
+    if (r.s.missingness_caution) flags.push(r.p.desc + ": fewer than half the documents state a readable figure; the range describes those that do.");
     (r.s.lens_divergence || []).forEach(function (d) { if (P[d.position]) flags.push(r.p.desc + ": another lens makes a different call. " + lensDivText(d)); });
     if (isDated(r.c)) flags.push(r.p.desc + ": " + r.c.name + " is dated (" + r.c.vintage.label + "); practice may have moved.");
   });
-  return flags;
+  return shared.map(function (c) { return c.issues.join("; ") + ": " + c.text; }).concat(flags);
+}
+function today() { var d = new Date(), z = function (n) { return (n < 10 ? "0" : "") + n; }; return d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate()); }
+/* the sheet as a document, in the order the page shows it; the two exports below only dress it */
+function sheetDoc(rows) {
+  return { title: store.cur + ": negotiation prep sheet", warn: SHEET_WARN,
+    meta: "Prepared " + today() + " from the index built " + D.built + ". " + rows.length + (rows.length === 1 ? " issue." : " issues."),
+    groups: SHEET_GROUPS.map(function (g) { return { name: g[0], blurb: g[1], rows: rows.filter(g[2]).map(sheetCols) }; }).filter(function (g) { return g.rows.length; }),
+    lines: rows.filter(function (r) { return r.say; }).map(function (r) { return [r.p.desc + " (" + (r.it.posture === "ask" ? "our ask" : "their ask") + ")", r.say.say]; }),
+    flags: sheetFlags(rows), disclaimer: T.disclaimer };
 }
 function sheetMarkdown(rows) {
   var cellMd = function (t) { return String(t).replace(/\|/g, "/").replace(/\s*\n\s*/g, " "); };
-  var L = ["**" + store.cur + ": " + SHEET_WARN + "**", "", "Index built " + D.built + ".", "",
-    "| " + SHEET_HEAD.join(" | ") + " |", "|" + SHEET_HEAD.map(function () { return "---"; }).join("|") + "|"];
-  rows.forEach(function (r) { L.push("| " + sheetCols(r).map(cellMd).join(" | ") + " |"); });
-  var flags = sheetFlags(rows);
-  if (flags.length) { L.push("", "Flags:"); L = L.concat(flags.map(function (f) { return "- " + f; })); }
+  var d = sheetDoc(rows), L = ["# " + cellMd(d.title), "", "**" + d.warn + "**", "", d.meta];
+  d.groups.forEach(function (g) {
+    L.push("", "## " + g.name + " (" + g.rows.length + ")", "", "_" + g.blurb + "_", "", "| " + SHEET_HEAD.join(" | ") + " |", "|" + SHEET_HEAD.map(function () { return "---"; }).join("|") + "|");
+    g.rows.forEach(function (c) { L.push("| " + c.map(cellMd).join(" | ") + " |"); });
+  });
+  if (d.lines.length) { L.push("", "## Lines to say (framing only, no figures)", ""); d.lines.forEach(function (x) { L.push("- **" + cellMd(x[0]) + ":** " + x[1]); }); }
+  if (d.flags.length) { L.push("", "## Read before citing", ""); d.flags.forEach(function (f) { L.push("- " + f); }); }
+  L.push("", "---", "", "_" + d.disclaimer + "_");
   return L.join("\n");
 }
-/* A formatted table for pasting into Word or an email. It goes to the clipboard only, never into this page. */
+/* A formatted document for Word or an email: copied to the clipboard or saved as a file, never sent anywhere. */
 function esc(t) { return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
 function sheetRich(rows) {
-  var td = ' style="border:1px solid #999;padding:4px 8px;vertical-align:top"';
-  var out = "<p><b>" + esc(store.cur) + ": " + SHEET_WARN + "</b></p><p>Index built " + esc(D.built) + ".</p><table style=\"border-collapse:collapse\"><tr>" +
-    SHEET_HEAD.map(function (c) { return "<th" + td + ">" + esc(c) + "</th>"; }).join("") + "</tr>";
-  rows.forEach(function (r) { out += "<tr>" + sheetCols(r).map(function (c) { return "<td" + td + ">" + esc(c) + "</td>"; }).join("") + "</tr>"; });
-  out += "</table>";
-  var flags = sheetFlags(rows);
-  if (flags.length) out += "<p><b>Flags</b></p><ul>" + flags.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + "</ul>";
-  return out;
+  var td = ' style="border:1px solid #999;padding:4px 8px;vertical-align:top"', d = sheetDoc(rows);
+  var out = "<h1>" + esc(d.title) + "</h1><p><b>" + esc(d.warn) + "</b></p><p>" + esc(d.meta) + "</p>";
+  d.groups.forEach(function (g) {
+    out += "<h2>" + esc(g.name) + " (" + g.rows.length + ")</h2><p><i>" + esc(g.blurb) + "</i></p><table style=\"border-collapse:collapse\"><tr>" +
+      SHEET_HEAD.map(function (c) { return "<th" + td + ">" + esc(c) + "</th>"; }).join("") + "</tr>";
+    g.rows.forEach(function (c) { out += "<tr>" + c.map(function (x) { return "<td" + td + ">" + esc(x) + "</td>"; }).join("") + "</tr>"; });
+    out += "</table>";
+  });
+  if (d.lines.length) out += "<h2>Lines to say (framing only, no figures)</h2><ul>" + d.lines.map(function (x) { return "<li><b>" + esc(x[0]) + ":</b> " + esc(x[1]) + "</li>"; }).join("") + "</ul>";
+  if (d.flags.length) out += "<h2>Read before citing</h2><ul>" + d.flags.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + "</ul>";
+  return out + "<hr><p><i>" + esc(d.disclaimer) + "</i></p>";
 }
+function sheetFileName(ext) { return (store.cur.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "deal") + "-prep-sheet-" + today() + "." + ext; }
 function copyRich(rich, text, host) {
   try {
     navigator.clipboard.write([new ClipboardItem({ "text/html": new Blob([rich], { type: "text/html" }), "text/plain": new Blob([text], { type: "text/plain" }) })])
@@ -1737,7 +1856,10 @@ function renderSheet() {
       var i = names.length + 1; while (has(store.deals, "Deal " + i)) i++;
       store.deals["Deal " + i] = []; useDeal("Deal " + i); } }, "New deal"),
     names.length > 1 ? h("button", { class: "btn quiet", type: "button", onclick: function () {
-      delete store.deals[store.cur]; useDeal(Object.keys(store.deals)[0]); toast("Deal deleted"); } }, "Delete this deal") : null));
+      var gone = store.cur, kept = store.deals[gone], order = Object.keys(store.deals);
+      delete store.deals[gone]; useDeal(Object.keys(store.deals)[0]);
+      toast("Deleted “" + gone + "”", function () { var back = {}; order.forEach(function (k) { back[k] = k === gone ? kept : store.deals[k]; }); store.deals = back; useDeal(gone); });
+    } }, "Delete this deal") : null));
   if (!sheet.length) {
     pane.appendChild(h("div", { class: "hero" }, h("p", { class: "read" }, "Nothing here yet. Open a position, set the slice and your side, and add it. Issues the data cannot support stay on the sheet as explicit holes."),
       h("div", { class: "actions" }, h("button", { class: "btn primary", type: "button", onclick: function () {
@@ -1757,22 +1879,22 @@ function renderSheet() {
     h("div", { class: "tile" }, h("b", null, n.weak), h("span", null, "uphill")), h("div", { class: "tile" }, h("b", null, n.hole), h("span", null, "no empirical support"))));
   pane.appendChild(h("div", { class: "actions" },
     h("button", { class: "btn", type: "button", onclick: function () { copyRich(sheetRich(rows), sheetMarkdown(rows), pane); } }, "Copy for Word"),
+    h("button", { class: "btn", type: "button", onclick: function () { download(sheetFileName("doc"), "application/msword",
+      "<html><head><meta charset=\"utf-8\"><title>" + esc(store.cur) + "</title></head><body style=\"font-family:Calibri,Arial,sans-serif;font-size:11pt\">" + sheetRich(rows) + "</body></html>"); } }, "Save as a Word file"),
     h("button", { class: "btn", type: "button", onclick: function () { copy(sheetMarkdown(rows), pane); } }, "Copy sheet as Markdown"),
+    h("button", { class: "btn", type: "button", onclick: function () { download(sheetFileName("md"), "text/markdown", sheetMarkdown(rows)); } }, "Save as Markdown"),
     h("button", { class: "btn", type: "button", onclick: function () { copy(talkingPoints(rows), pane); } }, "Copy talking points (no figures)"),
     h("a", { class: "btn", href: "#intake" }, "Add from an issues list"),
-    h("button", { class: "btn quiet", type: "button", onclick: function () { sheet = []; saveSheet(); renderSheetCount(); renderPane(); } }, "Clear sheet")));
-  var groups = [
-    ["Strong ground", "The data is with you. Hold these, or trade them at full price.", function (r) { return r.ok && (r.lev === "strong" || r.lev === "in-band" || r.lev === "modal"); }, "strong"],
-    ["Contested", "Neither side owns the word market. These turn on deal-specific reasons; prepare them.", function (r) { return r.ok && r.lev === "contested"; }, "contested"],
-    ["Uphill", "The data is with them. Narrow, trade, or concede early for credit elsewhere.", function (r) { return r.ok && (r.lev === "weak" || r.lev === "off-band" || r.lev === "minority-formulation"); }, "weak"],
-    ["Reference", "Magnitudes and formulations without a number of yours to test. Open one to test a value.", function (r) { return r.ok && r.lev === "none"; }, "none"],
-    ["No empirical support", "The index cannot state a position here. Anything said on these is judgement, labelled as such.", function (r) { return !r.ok; }, "none"]];
+    h("button", { class: "btn quiet", type: "button", onclick: function () { var kept = sheet; sheet = []; saveSheet(); renderSheetCount(); renderPane();
+      toast("Sheet cleared", function () { sheet = kept; saveSheet(); renderSheetCount(); renderPane(); }); } }, "Clear sheet")));
+  var groups = SHEET_GROUPS;
   groups.forEach(function (g) {
     var rs = rows.filter(g[2]); if (!rs.length) return;
     pane.appendChild(h("section", { class: "grp" }, h("h2", null, levChip(g[3] === "none" ? "none" : g[3]).firstChild, g[0] + " (" + rs.length + ")"), h("p", null, g[1]), rs.map(function (r) {
       var it = r.it, card = h("div", { class: "item" },
-        h("div", { class: "ih" }, h("div", null, h("a", { href: "#" + it.id }, r.p.desc), h("div", { class: "sub" }, r.c.name + " · " + r.c.measurement + " · slice: " + sliceLabel(it.stratum) + (r.c.vintage ? " · " + (isDated(r.c) ? "dated: " : "") + r.c.vintage.label : ""))),
-          h("button", { class: "btn quiet", type: "button", "aria-label": "Remove " + r.p.desc, onclick: function () { sheet = sheet.filter(function (o) { return o !== it; }); saveSheet(); renderSheetCount(); renderPane(); } }, "Remove")),
+        h("div", { class: "ih" }, h("div", null, r.hole ? h("span", { class: "hole-t" }, r.p.desc) : h("a", { href: "#" + it.id }, r.p.desc), h("div", { class: "sub" }, r.hole ? "Your wording · no figure in the index" : r.c.name + " · " + r.c.measurement + " · slice: " + sliceLabel(it.stratum) + (r.c.vintage ? " · " + (isDated(r.c) ? "dated: " : "") + r.c.vintage.label : ""))),
+          h("button", { class: "btn quiet", type: "button", "aria-label": "Remove " + r.p.desc, onclick: function () { var kept = sheet; sheet = sheet.filter(function (o) { return o !== it; }); saveSheet(); renderSheetCount(); renderPane();
+            toast("Removed", function () { sheet = kept; saveSheet(); renderSheetCount(); renderPane(); }); } }, "Remove")),
         h("div", { class: "irow" }, r.ok && r.lev !== "none" ? levChip(r.lev) : null, h("span", { class: "figline num" }, r.fig)));
       if (isPresence(r.p) && !r.c.census) card.appendChild(h("div", { class: "seg" }, [["ask", "Proposing"], ["resist", "Resisting"]].map(function (o) {
         return h("button", { type: "button", "aria-pressed": String(it.posture === o[0]), onclick: function () { it.posture = o[0]; saveSheet(); renderPane(); } }, o[1]); })));
@@ -1837,7 +1959,7 @@ function renderTopics() {
 }
 
 /* ---------- reading pane: one vendor's paper against the market ---------- */
-var V = {}; (D.vendors || []).forEach(function (v) { V[v.id] = v; });
+var V = Object.create(null); (D.vendors || []).forEach(function (v) { V[v.id] = v; });
 var SEG = { "segment-enterprise": "Enterprise terms", "segment-self-serve": "Self-serve terms", "segment-prosumer": "Prosumer terms", "ai-provider": "AI provider" };
 function sliceName(s) { return s === "all" ? "all vendors" : (SEG[s] || s).toLowerCase(); }
 function vendorRow(v, r, withLev) {
@@ -1950,7 +2072,7 @@ function sheetFromVendor(v) {
   var items = store.deals[name], n = 0;
   (v.push || []).forEach(function (r) {
     if (!P[r.p] || items.some(function (it) { return it.id === r.p; })) return;
-    items.push({ id: r.p, stratum: P[r.p].strata[r.s] ? r.s : "all", posture: r.st === "resist" ? "resist" : "ask", value: "" }); n++; });
+    items.push({ id: r.p, stratum: has(P[r.p].strata, r.s) ? r.s : "all", posture: r.st === "resist" ? "resist" : "ask", value: "" }); n++; });
   store.cur = name; sheet = items; saveSheet(); renderSheetCount(true);
   toast(n ? n + " issues on “" + name + "”" : "Already on “" + name + "”");
   location.hash = "deal-sheet";
@@ -2073,6 +2195,36 @@ function renderMoves() {
 /* An issues list, one per line, run through the same search and the same known-gap check as the ask-bar.
    A match is a pointer to a provision to read, not a reading of the user's clause. */
 function intakeLines() { return st.intake.split(/\n/).map(function (l) { return l.replace(/^\s*(?:[-*•·]|\d+[.)])\s*/, "").trim(); }).filter(Boolean).slice(0, 60); }
+var ISSUE_NUM = /(?:\b(?:one|two|three|four|five|six|seven|eight|nine|ten|twelve|thirty|sixty|ninety)\b|\d[\d,]*(?:\.\d+)?)\s*(?:\(\d+\)\s*)?(?:business\s+|working\s+|calendar\s+)?(?:days?|weeks?|wks?|months?|mos?|years?|yrs?|hours?|hrs?)\b/i;
+var ISSUE_FILL = /\b(?:within|at least|at most|no more than|no less than|not less than|not more than|up to|prior|written|advance|minimum|maximum|max|min|of|for|after|before|notice period)\s*$/i;
+/* An issues-list line as a lawyer writes it ("Auto-renewal / 60 days notice", "Governing law: New York") holds more
+   than a provision's name. This gives the ways to read it, most literal first, with the number and the words after a colon. */
+function parseIssue(line) {
+  var m = ISSUE_NUM.exec(line), colon = /^([^:]{3,}?):\s*(\S.*)$/.exec(line);
+  var bare = line.replace(/\([^)]*\)/g, " ").replace(new RegExp(ISSUE_NUM.source, "gi"), " ").replace(/\s+/g, " ").trim();
+  while (ISSUE_FILL.test(bare)) bare = bare.replace(ISSUE_FILL, "").trim();
+  var headOf = function (t) { return t.split(/\s*(?::|;|\(|,|\s[-–—]\s|\s*\/\s*)\s*/)[0].trim(); };
+  var seen = {}, cands = [line, bare, headOf(line), headOf(bare)].filter(function (c) { c = c.toLowerCase(); if (c.length < 3 || seen[c]) return false; seen[c] = 1; return true; });
+  return { cands: cands, value: m ? m[0].replace(/\s+/g, " ").replace(/\s*\(\d+\)/, "").replace(/calendar /i, "") : "", tail: colon ? colon[2].trim() : "" };
+}
+/* The best reading of a line: the first way of reading it that names a provision outright, else the one with the best match. */
+function matchIssue(line) {
+  var pi = parseIssue(line), best = null;
+  pi.cands.forEach(function (c) {
+    var f = findProvisions(c); if (!f.vis.length) return;
+    if (!best || f.vis[0].sc > best.vis[0].sc) best = { vis: f.vis, read: c, fixed: f.fixed };
+  });
+  var gap = null; pi.cands.forEach(function (c) { gap = gap || gapOf(c); });
+  return { vis: best ? best.vis : [], read: best ? best.read : line, fixed: best && best.fixed, gap: gap, value: pi.value, tail: pi.tail };
+}
+/* what a matched line puts on the sheet: its number where the provision is a magnitude, the words after a colon where it is a formulation */
+function issueItem(k, posture) {
+  if (k.asHole) return { hole: k.line, posture: posture, note: "" };
+  var p = P[k.id], it = { id: k.id, stratum: "all", posture: posture, value: "" }, s = p.strata.all;
+  if (s && s.gate === "OK" && p.kind === "distribution" && k.value && parseValue(k.value, s.stats.unit)) it.value = k.value;
+  else if (s && s.gate === "OK" && p.kind === "categorical" && k.tail) { var mc = matchCategory(s.stats, k.tail); if (mc && !mc.err) it.value = mc.key; }
+  return it;
+}
 var STRONG = 55;   /* the line is a provision's own name or one of its aliases; anything looser is offered, not taken */
 /* the same point in each source that measures it: the hit and its concept siblings, the chosen deal type first */
 function sourcesOf(p) {
@@ -2083,25 +2235,35 @@ function renderIntake() {
   var out = h("div", { "aria-live": "polite" });
   var ta = h("textarea", { id: "intake-list", placeholder: "Limitation of liability\nIndemnification for IP infringement\nAuto-renewal and notice\nGoverning law\nAudit rights", "aria-label": "Issues, one per line" });
   ta.value = st.intake;
-  function chosen() { var ids = []; intakeLines().forEach(function (l, i) { var k = st.pick[i + "|" + l]; if (k && k.on && P[k.id] && ids.indexOf(k.id) < 0) ids.push(k.id); }); return ids; }
+  function chosen() { var out = [], got = {}; intakeLines().forEach(function (l, i) { var k = st.pick[i + "|" + l]; if (!k) return;
+    if (k.on && k.id && P[k.id]) { if (!got[k.id]) { got[k.id] = 1; out.push(k); } }
+    else if (k.hole) { var hk = "hole:" + l.toLowerCase(); if (!got[hk]) { got[hk] = 1; out.push({ asHole: true, line: l }); } } }); return out; }
+  function fresh(k) { return k.asHole ? !sheet.some(function (it) { return it.hole && it.hole.toLowerCase() === k.line.toLowerCase(); }) : !onSheet(k.id); }
   function results() {
     out.textContent = "";
     var lines = intakeLines(); if (!lines.length) return;
     lines.forEach(function (l, i) {
-      var key = i + "|" + l, vis = visible(l, "All", "all").sort(byScore), gap = gapOf(l);
+      var key = i + "|" + l, mi = matchIssue(l), vis = mi.vis, gap = mi.gap;
       if (!has(st.pick, key) || st.pick[key].lens !== st.lens) {
         var first = vis.length ? vis[0].p : null;
         if (first && st.lens !== "All") first = sourcesOf(first).filter(function (o) { return corpus(o).lens === st.lens; })[0] || first;
-        st.pick[key] = { id: first && first.id, on: !!first && !gap && vis[0].sc >= STRONG, lens: st.lens };
+        var strong = !!first && !gap && vis[0].sc >= STRONG;
+        /* a line the index cannot answer (nothing matches, or it names a known gap) stays on the sheet as a point with no figure */
+        st.pick[key] = { id: first && first.id, on: strong, hole: !first || !!gap, lens: st.lens, value: mi.value, tail: mi.tail, line: l };
       }
       var k = st.pick[key], p = k.id && P[k.id], f = p ? figShort(p) : null, c = p ? corpus(p) : null;
-      var cb = h("input", { type: "checkbox", checked: !!(p && k.on), disabled: !p, "aria-label": "Include " + l });
-      cb.addEventListener("change", function () { k.on = cb.checked; results(); });
+      var cb = h("input", { type: "checkbox", checked: p ? !!k.on : !!k.hole, "aria-label": (p ? "Include " : "Keep on the sheet with no figure: ") + l });
+      cb.addEventListener("change", function () { if (p) k.on = cb.checked; else k.hole = cb.checked; results(); });
       var srcs = p ? sourcesOf(p) : [], sib = {}; srcs.forEach(function (o) { sib[o.id] = 1; });
       var alts = vis.filter(function (x) { return !sib[x.p.id]; }).slice(0, 3);
+      var carried = p && k.on ? issueItem(k, st.posture).value : "";
+      var holeCb = null;
+      if (p && !k.on) { holeCb = h("input", { type: "checkbox", checked: !!k.hole, "aria-label": "Keep on the sheet with no figure: " + l });
+        holeCb.addEventListener("change", function () { k.hole = holeCb.checked; results(); }); }
       out.appendChild(h("div", { class: "hit" }, cb,
-        h("div", null, h("div", { class: "ln" }, l),
+        h("div", null, h("div", { class: "ln" }, l, mi.read.toLowerCase() !== l.toLowerCase() && p ? h("span", null, "  ·  read as “" + mi.read + "”") : null),
           p ? [h("a", { href: "#" + p.id }, p.desc),
+              carried ? h("div", { class: "alt" }, "Your figure, " + carried + ", goes on the sheet with it.") : null,
               !k.on ? h("div", { class: "alt" }, gap ? "A neighbour of a known gap: left off unless you tick it." : vis[0].sc >= STRONG ? "Left off the sheet." : "A loose match on wording: left off unless you tick it.") : null,
               h("div", { class: "seg", style: "margin-top:6px", role: "group", "aria-label": "Which documents" }, srcs.map(function (o) { var oc = corpus(o), of = figShort(o);
                 return h("button", { type: "button", "aria-pressed": String(o.id === p.id), title: oc.name + " · " + oc.measurement,
@@ -2109,16 +2271,19 @@ function renderIntake() {
               srcs.length > 1 ? h("div", { class: "alt" }, "Different documents answer differently. Choose the set closest to your deal; the sheet reads leverage from it alone.") : null]
             : h("div", null, gap ? "" : "Nothing in the index matches. No empirical basis for a market claim on this."),
           gap ? h("div", { class: "alt" }, h("b", null, "Known gap: " + gap.title + ". "), "The index does not measure this." + (vis.length ? " The match is a neighbour, not an answer." : "")) : null,
+          !p ? h("div", { class: "alt" }, k.hole ? "Goes on the sheet in your words, under “No empirical support”, so the point is not lost." : "Left off the sheet.") : null,
+          holeCb ? h("label", { class: "alt holepick" }, holeCb, " Keep it on the sheet in my words, with no figure") : null,
           alts.length ? h("div", { class: "alt" }, "Or a different provision: ", alts.map(function (x, j) { return [j ? " · " : "", h("button", { type: "button", onclick: function () { k.id = x.p.id; k.on = true; results(); } },
             x.p.desc + " (" + (corpus(x.p).short || corpus(x.p).name) + ")")]; })) : null),
         p ? h("div", { class: "r num" }, f[0] ? h("b", null, f[0]) : null, h("div", null, f[1]), h("div", null, c.short || c.name)) : h("span")));
     });
-    var n = chosen().length;
+    var picked = chosen(), n = picked.length, holes = picked.filter(function (k) { return k.asHole; }).length;
+    var label = "Add " + n + (holes ? " (" + holes + " with no figure)" : "");
     out.appendChild(h("div", { class: "actions", style: "border-top:1px solid var(--rule);padding-top:14px" },
-      h("button", { class: "btn primary", type: "button", onclick: function () { var k = 0; chosen().forEach(function (id) { if (!onSheet(id)) { sheet.push({ id: id, stratum: "all", posture: st.posture, value: "" }); k++; } });
-        saveSheet(); renderSheetCount(true); toast(k + " added to “" + store.cur + "”"); location.hash = "deal-sheet"; } }, "Add " + n + " to “" + store.cur + "”"),
+      h("button", { class: "btn primary", type: "button", onclick: function () { var k = 0; chosen().forEach(function (c) { if (fresh(c)) { sheet.push(issueItem(c, st.posture)); k++; } });
+        saveSheet(); renderSheetCount(true); toast(k + " added to “" + store.cur + "”"); location.hash = "deal-sheet"; } }, label + " to “" + store.cur + "”"),
       h("button", { class: "btn", type: "button", onclick: function () { var i = Object.keys(store.deals).length + 1; while (has(store.deals, "Deal " + i)) i++;
-        store.deals["Deal " + i] = chosen().map(function (id) { return { id: id, stratum: "all", posture: st.posture, value: "" }; });
+        store.deals["Deal " + i] = chosen().map(function (c) { return issueItem(c, st.posture); });
         store.cur = "Deal " + i; sheet = store.deals[store.cur]; saveSheet(); renderSheetCount(true); location.hash = "deal-sheet"; } }, "Put them on a new deal sheet")));
   }
   ta.addEventListener("input", function () { st.intake = ta.value; results(); });
@@ -2126,7 +2291,7 @@ function renderIntake() {
   return h("div", { class: "pane-in intake" },
     h("div", { class: "head" }, h("a", { class: "back", href: "#browse" }, "← Provisions"), h("span", { class: "eyebrow" }, "From a redline or an issues memo"),
       h("h1", { class: "title" }, "Paste an issues list"),
-      h("p", { class: "hyp" }, "One issue per line. A line that names a provision is matched and ticked; a looser match is shown and left for you to tick. Where several sets of documents measure the point, pick the set closest to your deal. Then send the ticked ones to a deal sheet. Nothing you type leaves this page.")),
+      h("p", { class: "hyp" }, "One issue per line, as you would write it: “Auto-renewal / 60 days notice”, “Governing law: New York”. A line that names a provision is matched and ticked, and its number or formulation goes with it; a looser match is shown and left for you to tick. A point the index cannot answer stays on the sheet in your words, with no figure. Where several sets of documents measure the point, pick the set closest to your deal. Nothing you type leaves this page.")),
     h("div", { class: "controls" }, h("div", { class: "ctl" }, h("span", { class: "eyebrow" }, "Your deal, to choose the documents"), h("div", { class: "seg" }, Object.keys(lensCounts()).filter(function (l) { return l !== "Your book"; }).map(function (l) {
       return h("button", { type: "button", "aria-pressed": String(st.lens === l), onclick: function () { st.lens = l; renderList(); renderPane(); } }, l === "All" ? "Not set" : l); }))),
     h("div", { class: "ctl" }, h("span", { class: "eyebrow" }, "Your side on these, to start with"), h("div", { class: "seg" }, [["ask", "I'm proposing them"], ["resist", "I'm resisting them"]].map(function (o) {
@@ -2279,7 +2444,14 @@ function renderPane() {
   pane.textContent = "";
   var VIEWS = { pos: renderPosition, sheet: renderSheet, topic: renderTopic, agrs: renderAgreements, agr: renderAgreement, cmp: renderCompare, vendors: renderVendors, vendor: renderVendor,
     vs: renderVs, moves: renderMoves, intake: renderIntake, topics: renderTopics, browse: renderTopics };
-  pane.appendChild((VIEWS[st.view] || renderHome)());
+  try { pane.appendChild((VIEWS[st.view] || renderHome)()); }
+  catch (e) {   /* never a blank page: say so, and drop the address from the pages remembered */
+    pane.textContent = "";
+    pane.appendChild(h("div", { class: "pane-in" }, h("div", { class: "head" }, h("h1", { class: "title" }, "This page could not be shown"),
+      h("p", { class: "hyp" }, "Something at this address, or kept in this browser for it, could not be read. Your deal sheets are untouched."),
+      h("div", { class: "actions" }, h("a", { class: "btn", href: "#" }, "Back to the overview")))));
+    var bad = hashText().replace(/^#/, ""); prefs.recent = prefs.recent.filter(function (x) { return x !== bad; }); savePrefs();
+  }
   document.getElementById("sheet-btn").setAttribute("aria-current", String(st.view === "sheet"));
   fitGrid();
 }
@@ -2297,7 +2469,7 @@ function remember(hsh) {
 function hashText() { try { return decodeURIComponent(location.hash); } catch (e) { return ""; } }
 function route() {
   var hsh = hashText().replace(/^#/, "");
-  var prev = st.pid, phone = isPhone(), lst = document.getElementById("list"), was = st.view;
+  var prev = st.pid, phone = isPhone(), lst = document.getElementById("list"), was = st.view, lost = null;
   if (phone && was === "browse") st.listY = window.scrollY;   /* leaving the map on a phone: remember the place */
   st.pid = null;
   if (hsh === "deal-sheet") st.view = "sheet";
@@ -2320,14 +2492,19 @@ function route() {
       var on = sheet.filter(function (it) { return it.id === hsh; })[0];
       st.stratum = on ? on.stratum : "all"; st.posture = on ? on.posture : st.posture; st.value = on ? on.value || "" : "";
     }
-  } else st.view = "home";
+  } else { st.view = "home"; if (hsh) lost = hsh; }
   closePal(); if (document.activeElement === qEl) qEl.blur();
   document.getElementById("tip").hidden = true;   /* the mark under the pointer is about to be replaced */
   qEl.value = "";
   document.body.setAttribute("data-layout", SPLIT[st.view] ? "split" : "full");
   setView(st.view === "browse" ? "list" : "pane");   /* a phone shows one of the two: the map at its own address, a page everywhere else */
   renderNav(); measureTop(); renderList(); renderPane();
-  if (phone && st.view === "browse") window.scrollTo(0, st.listY); else window.scrollTo(0, 0);
+  var h1 = document.querySelector("#pane h1"), backY = history.state && typeof history.state.y === "number" ? history.state.y : 0;
+  document.title = (h1 && st.view !== "home" ? h1.textContent + " · " : "") + "Market Workbench";
+  if (phone && st.view === "browse") window.scrollTo(0, st.listY); else window.scrollTo(0, backY);   /* Back and Forward return to the place left; a new page opens at its top */
+  if (routed && h1 && st.view !== "browse") { h1.setAttribute("tabindex", "-1"); try { h1.focus({ preventScroll: true }); } catch (e) {} }
+  routed = true;
+  if (lost) toast("No page at “" + lost.slice(0, 40) + "”. Showing the overview.");
   var cur = lst.querySelector('.row[aria-current="true"]');
   /* scroll the map, never the page, to the open row */
   if (cur && !phone) {
@@ -2335,6 +2512,10 @@ function route() {
     if (top < lst.scrollTop + 150 || top > lst.scrollTop + lst.clientHeight - 60) lst.scrollTop = Math.max(0, top - lst.clientHeight / 3);
   }
 }
+var routed = false, scrollNote = 0;
+/* the place on each page is kept with its entry in the browser's history, so Back returns to it */
+window.addEventListener("scroll", function () { clearTimeout(scrollNote); scrollNote = setTimeout(function () {
+  try { history.replaceState({ y: window.scrollY }, ""); } catch (e) {} }, 150); }, { passive: true });
 window.addEventListener("hashchange", route);
 document.getElementById("sheet-btn").addEventListener("click", function () { location.hash = st.view === "sheet" ? "" : "deal-sheet"; });
 var qEl = document.getElementById("q");
@@ -2388,6 +2569,16 @@ function showHelp() {
 }
 document.getElementById("help-btn").addEventListener("click", showHelp);
 document.getElementById("forget").addEventListener("click", function () { prefs.recent = []; savePrefs(); toast("Forgotten"); if (st.view === "home") renderPane(); });
+/* everything this page keeps, gone in one step; the sheets come back with Undo, for a few seconds, and then not at all */
+document.getElementById("erase").addEventListener("click", function () {
+  var kept = JSON.stringify(store), n = Object.keys(store.deals).length;
+  store = { cur: FIRST_DEAL, deals: {} }; store.deals[FIRST_DEAL] = []; sheet = store.deals[FIRST_DEAL]; prefs.recent = [];
+  try { localStorage.removeItem(LS_DEALS); localStorage.removeItem(LS_KEY); localStorage.removeItem(LS_PREFS); } catch (e) {}
+  renderSheetCount(); renderPane();
+  toast("Erased " + n + (n === 1 ? " deal sheet" : " deal sheets") + " and the pages opened", function () {
+    var back = JSON.parse(kept); store = { cur: back.cur, deals: {} }; Object.keys(back.deals).forEach(function (k) { store.deals[k] = cleanItems(back.deals[k]); });
+    sheet = store.deals[store.cur]; saveSheet(); renderSheetCount(); renderPane(); });
+});
 function step(d) {
   if (!mapOrder.length) { location.hash = "browse"; return; }
   var i = mapOrder.indexOf(st.pid), nx = mapOrder[i < 0 ? 0 : i + d];

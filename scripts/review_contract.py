@@ -190,6 +190,18 @@ def _val(el, tag):
     return c.get(_W + "val") if c is not None else None
 
 
+MAX_COUNT = 100_000        # no clause number is larger; a .docx can declare any start value
+MAX_VISITS = 5_000_000     # elements looked at in one document: paragraphs nested in paragraphs multiply
+
+
+def _count(s, default=0):
+    """A number Word wrote as an attribute, as an int within what a clause number can be."""
+    try:
+        return max(0, min(int(s), MAX_COUNT + 1))
+    except (TypeError, ValueError):
+        return default
+
+
 def _roman(n):
     out = ""
     for v, r in ((1000, "m"), (900, "cm"), (500, "d"), (400, "cd"), (100, "c"), (90, "xc"), (50, "l"),
@@ -200,12 +212,21 @@ def _roman(n):
 
 
 def _letter(n):
+    if n < 1:
+        return ""
     return chr(96 + (n - 1) % 26 + 1) * ((n - 1) // 26 + 1)
 
 
-_NUMFMT = {"decimal": str, "decimalZero": lambda n: f"{n:02d}", "lowerLetter": _letter,
-           "upperLetter": lambda n: _letter(n).upper(), "lowerRoman": _roman,
-           "upperRoman": lambda n: _roman(n).upper()}
+def _bounded(fmt):
+    # a letter label repeats its letter n/26 times and a roman one adds an "m" per thousand, so a
+    # declared start in the billions would be written out in gigabytes: past the bound, no label
+    return lambda n: fmt(n) if n <= MAX_COUNT else ""
+
+
+_NUMFMT = {k: _bounded(f) for k, f in {
+    "decimal": str, "decimalZero": lambda n: f"{n:02d}", "lowerLetter": _letter,
+    "upperLetter": lambda n: _letter(n).upper(), "lowerRoman": _roman,
+    "upperRoman": lambda n: _roman(n).upper()}.items()}
 
 
 class _Numbering:
@@ -221,8 +242,8 @@ class _Numbering:
         for an in root.iter(_W + "abstractNum"):
             lv = {}
             for lvl in an.iter(_W + "lvl"):
-                lv[int(lvl.get(_W + "ilvl", 0))] = {
-                    "start": int(_val(lvl, "start") or 1), "fmt": _val(lvl, "numFmt") or "decimal",
+                lv[_count(lvl.get(_W + "ilvl", 0))] = {
+                    "start": _count(_val(lvl, "start") or 1, 1), "fmt": _val(lvl, "numFmt") or "decimal",
                     "text": _val(lvl, "lvlText") or "", "style": _val(lvl, "pStyle")}
             self.abstract[an.get(_W + "abstractNumId")] = lv
         for num in root.iter(_W + "num"):
@@ -230,7 +251,7 @@ class _Numbering:
             for o in num.iter(_W + "lvlOverride"):
                 st = _val(o, "startOverride")
                 if st is not None:
-                    over[int(o.get(_W + "ilvl", 0))] = int(st)
+                    over[_count(o.get(_W + "ilvl", 0))] = _count(st, 1)
             self.nums[num.get(_W + "numId")] = (_val(num, "abstractNumId"), over)
         st = _xml(z, "word/styles.xml")
         raw = {}
@@ -259,7 +280,7 @@ class _Numbering:
         levels = self.abstract.get(abs_id) or {}
         if ilvl is None:                      # a heading style: the level is the one that names it
             ilvl = next((k for k, v in levels.items() if v["style"] in (sid, owner)), 0)
-        ilvl = int(ilvl)
+        ilvl = _count(ilvl, -1)
         if ilvl not in levels:
             return ""
         c = self.counters.setdefault(abs_id, {})
@@ -291,10 +312,13 @@ def _docx_text(path):
         if root is None:
             raise KeyError("word/document.xml")
         numbering = _Numbering(z)
-    lines, numbered = [], 0
+    lines, numbered, visits = [], 0, 0
     for p in root.iter(_W + "p"):
         parts = []
         for el in p.iter():
+            visits += 1
+            if visits > MAX_VISITS:           # paragraphs nested in paragraphs are read once per level
+                sys.exit("FATAL: the .docx nests its paragraphs too deeply to read")
             if el.tag == _W + "t":
                 parts.append(el.text or "")
             elif el.tag in (_W + "tab", _W + "br", _W + "cr"):
@@ -312,7 +336,12 @@ def _pdf_text(path):
         sys.exit("FATAL: reading a PDF needs `pdftotext` (poppler-utils) on PATH; or convert the "
                  "file to .docx or .txt first")
     # the path is user-held: `--` keeps an option-shaped name from reaching pdftotext
-    r = subprocess.run([exe, "-enc", "UTF-8", "--", path, "-"], capture_output=True, timeout=300)
+    try:
+        r = subprocess.run([exe, "-enc", "UTF-8", "--", path, "-"], capture_output=True, timeout=300)
+    except subprocess.TimeoutExpired:
+        sys.exit("FATAL: pdftotext did not finish reading the file in five minutes")
+    if len(r.stdout) > MAX_UNZIPPED:
+        sys.exit("FATAL: the document is too large to read")
     if r.returncode != 0:
         sys.exit("FATAL: pdftotext could not read the file: " + r.stderr.decode("utf-8", "replace")[:200])
     return r.stdout.decode("utf-8", "replace")
@@ -323,6 +352,8 @@ def extract_text(path):
     'page_starts' = for a PDF, the 1-based line of the text on which each page begins."""
     ext = os.path.splitext(path)[1].lower()
     info = {}
+    if os.path.getsize(path) > MAX_UNZIPPED:
+        sys.exit("FATAL: the document is too large to read")
     if ext == ".docx":
         try:
             text, info["numbered"] = _docx_text(path)
@@ -352,6 +383,10 @@ def extract_text(path):
     return "\n".join(lines) + "\n", info
 
 
+# the folders this project ships: a run folder inside one would sit beside files that are committed
+SHIPPED_DIRS = ("data", "scripts", "references", "tests", "workbench", "review", ".github")
+
+
 def guess_type(text):
     head = text[:3000].lower()
     if re.search(r"non-?\s?disclosure|confidentiality agreement|confidential disclosure agreement", head):
@@ -363,9 +398,13 @@ def prepare(path, run, kind):
     if not os.path.isfile(path):
         sys.exit(f"FATAL: no file at {path}")
     here = os.path.realpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-    if os.path.realpath(run).startswith(os.path.join(here, "data") + os.sep) \
-            or os.path.realpath(run) == os.path.join(here, "data"):
-        sys.exit("FATAL: a contract under review is private; the run folder must not be inside data/")
+    real = os.path.realpath(run)
+    for shipped in SHIPPED_DIRS:
+        d = os.path.join(here, shipped)
+        if real == d or real.startswith(d + os.sep):
+            sys.exit(f"FATAL: a contract under review is private; the run folder must not be inside {shipped}/")
+    if real == here:
+        sys.exit("FATAL: a contract under review is private; give the run a folder of its own")
     text, info = extract_text(path)
     words = len(text.split())
     if words < MIN_WORDS:
@@ -385,6 +424,9 @@ def prepare(path, run, kind):
     os.makedirs(os.path.join(run, "docs"), exist_ok=True)
     os.makedirs(out_dir, exist_ok=True)
     os.makedirs(os.path.join(run, "prompts"), exist_ok=True)
+    # the folder holds a private contract: if it sits in a git work tree, git is told to pass it by
+    with open(os.path.join(run, ".gitignore"), "w", encoding="utf-8") as fh:
+        fh.write("# a contract under review and its reading: never committed\n*\n")
     if not same:                 # the same text is left alone, so its readings do not turn stale
         with open(tpath, "w", encoding="utf-8") as fh:
             fh.write(text)
@@ -970,6 +1012,7 @@ def build_review(run, index=qm.DEFAULT_INDEX, stratum=None, nda_lens=None, force
     if typ in OUTSIDE[kind]:
         warnings.append(f"FORCED: the reading calls this {OUTSIDE[kind][typ]}; the lenses were not built "
                         "for it and every figure here is context at best.")
+    payload["reading"] = {k: _plain(v) for k, v in payload["reading"].items()}
     if payload["reading"].get("scope") == "order-or-sow-only":
         warnings.append("The reading calls this an order form, statement of work or amendment whose governing "
                         "terms are elsewhere: an absence here says little. Review it with its governing terms.")
@@ -1151,6 +1194,18 @@ def _would(fs):
     """For --brief: the terms in a section that flags nothing which would otherwise have been flagged."""
     w = [f["label"] for f in fs if f["status"] in FLAGS]
     return f"; {len(w)} would otherwise be flagged: " + "; ".join(w) if w else ""
+
+
+def _plain(v, limit=160):
+    """A value a reader wrote, made safe to print on one line. The reader is a model that has just
+    read a document nobody vouches for, and what it writes here is echoed to whoever (or whatever
+    model) reads the report: so one line, no control characters, and no longer than a name is."""
+    if isinstance(v, bool) or v is None:
+        return v
+    if not isinstance(v, (str, int, float)):
+        return None
+    v = " ".join("".join(ch if ch.isprintable() else " " for ch in str(v)).split())
+    return v if len(v) <= limit else v[:limit - 1] + "…"
 
 
 def _read_as(p):

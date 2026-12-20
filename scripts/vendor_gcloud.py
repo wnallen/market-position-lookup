@@ -73,7 +73,14 @@ def load(path):
         return yaml.safe_load(fh)
 
 
+def _hex(s, n=64):
+    """True where `s` is `n` lower-case hex digits: it names a file, so nothing else will do."""
+    return isinstance(s, str) and len(s) == n and not set(s) - set("0123456789abcdef")
+
+
 def _pdf(store, e):
+    if not _hex(e["sha256"]):
+        sys.exit(f"FATAL: not a SHA-256 in the manifest: {e['sha256']!r}")
     return os.path.join(store, e["sha256"][:16] + ".pdf")
 
 

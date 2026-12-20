@@ -7,6 +7,41 @@ that were not published; the candidates table in `README.md` carries their concl
 
 - **Unreleased**
 
+  - **2026-12-20** — Audit fixes. No figure, gate or position changed (index fingerprint
+    3efc914f7244a08b, as before).
+    *Hostile files.* The HTML-to-text step of the EDGAR and vendor readers took quadratic time
+    on tags that never close (a 1.6 MB file ran past a minute; now 0.1 s, output unchanged on
+    110,000 random cases). `review_contract.py` bounds a .docx's declared list numbers, its
+    nesting, and the size of any input, and stops with a FATAL line instead of running out of
+    memory. `annotate_playbook.py` walks an aliased YAML node once and bounds depth and size.
+    `build_index_estate.py` rejects an index of the wrong shape. The GSA, G-Cloud and UK
+    fetchers check a manifest's hash is 64 hex characters before using it as a file name.
+    *Private work.* A run folder may not sit inside a shipped folder or the repository root,
+    and writes its own `.gitignore`; the repository ignores run folders, joined and estate
+    indexes and `.env`. What a reading model wrote about a contract is echoed on one line with
+    no control characters. One exemplar quote that named a person and a mailbox is shortened
+    (`data/edgar-ex10-payment-readings.yaml`); a test keeps named mailboxes out of the readings.
+    *As a lawyer types it.* `check` reads "NY", "English law", "2 wks", "1,000" and "45 business
+    days" (with a note that the figures count calendar days), and matches a formulation by
+    whole words, so "NY" is no longer found inside "Germany". `--brief` shortens the vendor and
+    precedent lists and keeps every figure and warning. `vendor NAME` counts the vendor's
+    GSA, G-Cloud and UK cases and names the command that prints them, also where the index
+    holds none of its opening paper.
+    *Workbench.* A pasted issues list reads a number or formulation on the line, puts a
+    misspelling right and says so, and keeps a line the index cannot answer as a point with no
+    figure (before, it was dropped). The sheet groups by strength, adds "No empirical support",
+    and saves as a Word file or Markdown with title, date, caveats and disclaimer. Undo on
+    delete, clear and remove; "Erase everything kept here" in the footer. Search tolerates
+    misspellings and "vendor + provision". An address that names no page opens the overview
+    and says so (before, `#constructor` and the like raised an error). Each page has its own
+    title, focus moves to the heading, and Back restores the scroll position. Quotes copy with
+    their source; SEC-filed exemplars name filer and date and link to sec.gov. Stored data is
+    validated on load.
+    *Housekeeping.* Dependabot for pip and Actions; `SECURITY.md` scope names every reader and
+    network client; `NOTICE` gains the G-Cloud 15 supplier terms and Kleister-NDA; the
+    data-residency gap note reflects the DPA terms now read; "exit assistance" and "termination
+    assistance" find the post-termination services position. `tests/test_hardening.py` pins the above.
+
   - **2026-12-20** — Workbench: the 41 GSA-approved agreements and 19 UK contracts join Signed
     deals as agreement pages and grid rows, each tagged by source, with filters ("Negotiated
     deals", "US federal schedule", "UK register"). "What moved in signing" lists their

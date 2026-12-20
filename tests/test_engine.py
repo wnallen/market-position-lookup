@@ -133,14 +133,41 @@ INTERACT_DRIVER = """
   if (v) { go("v/" + v.id); $("#pane .actions .btn.primary").click(); hop();
     ok("a vendor's paper becomes a deal sheet", location.hash === "#deal-sheet" && $$("#pane .item").length === v.push.length && $(".deal input").value === v.name); }
 
-  /* the issues list: a named provision is ticked, a loose match is offered and left off */
-  go("intake"); type($("#intake-list"), "Limitation of liability\\nsome renewal wording\\nzzzz no such clause");
+  /* the issues list: a named provision is ticked, a loose match is offered and left off, and a line the
+     index cannot answer goes on the sheet in the user's words with no figure */
+  go("intake"); type($("#intake-list"), "Limitation of liability\\nPayment terms net 30\\nzzzz no such clause\\nGoverning law: New York\\nRenewal notice period / 45 days\\nStep-in rights");
   var hits = $$("#pane .hit");
-  ok("one row per line", hits.length === 3);
+  ok("one row per line", hits.length === 6);
   ok("a named provision is ticked", hits[0] && hits[0].querySelector("input").checked);
-  ok("a loose match is left off", hits[1] && !hits[1].querySelector("input").checked);
-  ok("no match cannot be ticked", hits[2] && hits[2].querySelector("input").disabled);
+  ok("a loose match is left off", hits[1] && !!hits[1].querySelector("a") && !hits[1].querySelector("input").checked);
+  ok("no match is kept as a point with no figure", hits[2] && !hits[2].querySelector("a") && hits[2].querySelector("input").checked && !hits[2].querySelector("input").disabled);
   ok("the sources are offered", hits[0] && hits[0].querySelectorAll(".seg button").length > 1);
+  ok("a line with a formulation after a colon is read", hits[3] && hits[3].querySelector("input").checked && /New York/.test(hits[3].textContent.replace("Governing law: New York", "")));
+  ok("a line with a number is read", hits[4] && hits[4].querySelector("input").checked && /45 days/.test(hits[4].textContent.replace("Renewal notice period / 45 days", "")));
+  ok("a known gap is kept as a point with no figure", hits[5] && /Known gap/.test(hits[5].textContent) && hits[5].querySelector("input").checked);
+  $("#pane .intake .btn.primary").nextSibling.click(); hop();   /* onto a new deal sheet */
+  var cards = $$("#pane .item"), holes = $$("#pane .item .hole-t");
+  ok("the sheet holds the ticked lines and the two with no figure", cards.length === 5 && holes.length === 2);
+  ok("no figure is shown beside a point the index cannot answer", Array.prototype.every.call(holes, function (e) { return !/[0-9]%/.test(e.closest(".item").textContent); }));
+  ok("the number went with its line", Array.prototype.some.call($$("#pane input.v"), function (i) { return i.value === "45 days"; }));
+  /* clearing a sheet can be undone */
+  var clear = Array.prototype.filter.call($$("#pane .actions .btn"), function (x) { return x.textContent === "Clear sheet"; })[0];
+  clear.click(); ok("the sheet clears", $$("#pane .item").length === 0);
+  $(".toast button").click(); ok("and comes back with Undo", $$("#pane .item").length === 5);
+
+  /* a formulation is matched by whole words: "NY" is New York, not the end of Germany */
+  if (data.positions.some(function (p) { return p.id === "vendor-governing-law"; })) {
+    go("vendor-governing-law"); type($("#pane .tester input"), "NY");
+    ok("NY reads as New York", /New York/.test($("#pane .tester .out").textContent) && !/Germany/.test($("#pane .tester .out").textContent));
+  }
+  /* an address that names nothing, or a property every object has, opens the overview and says so */
+  ["constructor", "a/constructor", "t/toString", "v/__proto__"].forEach(function (bad) {
+    go(bad); ok("#" + bad + " opens the overview", !!$("#pane h1") && /No page at/.test(($(".toast") || {}).textContent || "")); });
+  ok("a bad address is not remembered", !/constructor|toString|__proto__/.test(localStorage.getItem("mpl-prefs-v1") || ""));
+  go("deal-sheet"); ok("each page has its own title", /^Deal sheet/.test(document.title));
+  /* a misspelt search is put right, and says so */
+  type($("#q"), "indemnifcation"); ok("a misspelling still finds the provision", /Showing/.test($("#pal").textContent) && $$("#pal .pal-i").length > 0);
+  type($("#q"), ""); go("");
 
   /* what is remembered can be forgotten */
   ok("opened pages are remembered", /recent":\\["/.test(localStorage.getItem("mpl-prefs-v1") || ""));

@@ -102,6 +102,33 @@ def stratum_record(ix, pid, p, stratum):
     return rec
 
 
+_EDGAR = {}
+
+
+def edgar_source(e):
+    """Where a quoted EDGAR exhibit is filed, and when: its address on sec.gov from the manifest
+    that lists it, so language copied from the page can be cited. Empty for any other source."""
+    if e.get("source_url") or ":" not in str(e.get("doc_id", "")):
+        return {}
+    if not _EDGAR:
+        data = os.path.dirname(qm.DEFAULT_INDEX)
+        for name in sorted(os.listdir(data)):
+            if name.startswith("edgar-") and name.endswith("-manifest.yaml"):
+                with open(os.path.join(data, name), encoding="utf-8") as f:
+                    doc = yaml.load(f, Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader)) or {}
+                for x in doc.get("exhibits") or []:
+                    _EDGAR[str(x.get("id"))] = x
+        _EDGAR.setdefault("", {})
+    x = _EDGAR.get(str(e["doc_id"]))
+    if not x or not str(x.get("cik", "")).isdigit():
+        return {}
+    accession, _, name = str(e["doc_id"]).partition(":")
+    if not re.fullmatch(r"[0-9-]+", accession) or not re.fullmatch(r"[A-Za-z0-9._-]+", name):
+        return {}
+    return {"source_url": f"https://www.sec.gov/Archives/edgar/data/{int(x['cik'])}/{accession.replace('-', '')}/{name}",
+            "filed": str(x.get("filed") or "")}
+
+
 def load_yaml(path):
     try:
         with open(path, encoding="utf-8") as f:
@@ -377,6 +404,8 @@ def shared_texts():
     cond = qm.posture_block(0.9, [0.8, 0.95], 0, "ask", True)["framing"]["say"][
         len(qm.FRAMING[("ask", "standard-ask")]["say"]):].strip()
     return {
+        "formulation_aliases": qm.FORMULATION_ALIASES, "business_note": qm.BUSINESS_NOTE,
+        "disclaimer": qm.DISCLAIMER,
         "vendor_call_order": list(qm.VENDOR_CALL_ORDER),
         "vendor_no_quote": list(qm.VENDOR_NO_QUOTE),
         "reads": reads, "contra": contra, "conditional_say": cond,
@@ -444,8 +473,8 @@ def build_data(ix, index_bytes):
         # exemplars are quotable language, shown only where the position has a citable stratum
         if p.get("exemplars") and any(s["gate"] == "OK" for s in strata.values()):
             rec["exemplars"] = [{k: e[k] for k in ("text", "doc_id", "stratum", "document_type",
-                                                   "source_url") if e.get(k) is not None}
-                                for e in p["exemplars"]]
+                                                   "source_url", "filer") if e.get(k) is not None}
+                                | edgar_source(e) for e in p["exemplars"]]
         # vendor quotes are shown beside a reporting stratum's named vendors only
         if p.get("vendor_quotes") and any(s["gate"] == "OK" for s in strata.values()):
             ok_names = {n for name, s in strata.items() if s["gate"] == "OK"

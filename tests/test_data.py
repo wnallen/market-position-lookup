@@ -971,6 +971,20 @@ class NdaCorpus(unittest.TestCase):
                 for a in n["attachments"]:
                     self.assertTrue(a["url"].startswith("https://www.contractsfinder.service.gov.uk/Notice/Attachment/"))
 
+    def test_uk_order_form_rows_follow_from_their_rules(self):
+        """Every limb figure can be re-derived from the verbatim row; counts add up."""
+        sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
+        import vendor_uk_orderforms as uo
+        with open(uo.OUT, encoding="utf-8") as fh:
+            d = yaml.safe_load(fh)
+        es = d["entries"]
+        self.assertEqual(d["contracts"], len(es))
+        self.assertEqual(len({e["sha256"] for e in es}), len(es))
+        for e in es:
+            self.assertEqual(uo.entry(e["row"]), {k: e[k] for k in ("limbs", "default_other", "redacted", "row")})
+            self.assertTrue(e["url"].startswith(uo.HOST) and e["notice"].startswith(uo.NOTICE))
+        self.assertEqual(d["rows_marked_redacted"], sum(e["redacted"] for e in es))
+
     def test_uk_signed_contracts_follow_from_their_readings(self):
         sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
         import vendor_uk as u

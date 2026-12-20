@@ -39,6 +39,9 @@ downloaded:
     states a sum, GBP 500,000: the framework's own figure, so nothing was negotiated there;
   * vendor, buyer and award date come from the notice, not the file.
 
+Found after the build (2026-12-20), rules unchanged: 13 rows carry no figure and no redaction
+mark, because the figure was blanked silently or is given in words; the file counts them.
+
 What this is not. A reading of the contract: the Supplier Terms beneath the framework, and
 any special term elsewhere in the Order Form that reaches liability (Microsoft's do), are
 not captured. The row's wording is often a half-edited template ("the greater of 125% ...
@@ -148,7 +151,12 @@ def build(cache):
             "rules": "scripts/vendor_uk_orderforms.py", "harvested": "2026-12-20",
             "framework_default": "clause 24.1: the greater of GBP 500,000 or 125% of the Charges in the Year, "
                                  "unless the Order Form states otherwise",
-            "files_with_text": files, "contracts": len(out), "call_offs_without_the_row": bare, "entries": out}
+            "files_with_text": files, "contracts": len(out),
+            "rows_marked_redacted": sum(e["redacted"] for e in out),
+            "rows_with_no_figure_and_no_mark": sum(not e["redacted"] and not any(any(v.values()) for v in e["limbs"].values()) for e in out),
+            "caution": "a row with no figure is usually blacked out without a mark, or states its cap in words "
+                       "('3x', 'the contract value') or by pointing at the supplier's own agreement: read `row`. "
+                       "Where a limb lists several figures the template's alternatives were left in: read `row`", "call_offs_without_the_row": bare, "entries": out}
     with open(OUT, "w", encoding="utf-8") as fh:
         yaml.safe_dump(head, fh, sort_keys=False, width=110, allow_unicode=True)
     print(f"{files} files with text; {len(out)} G-Cloud order forms with the row, {len(bare)} without")

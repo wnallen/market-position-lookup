@@ -7,6 +7,19 @@ that were not published; the candidates table in `README.md` carries their concl
 
 - **Unreleased**
 
+  - **2026-12-20** — UK G-Cloud order forms: the liability row of 125 signed call-offs
+    (`data/vendor-uk-orderforms.yaml`, `scripts/vendor_uk_orderforms.py`). No figure, gate or
+    position changed. Every attachment of every candidate notice was taken (500 files, 484 with
+    text, fetched one at a time with the maintainer's leave); 136 are G-Cloud call-off contracts
+    and 125 carry the row "Limit on Parties' liability", copied verbatim with the percentages and
+    sums in each limb. Rules were committed before the files beyond those already held were
+    downloaded. In the all-other-Defaults limb: Microsoft states 100% of the charges alone in 22
+    order forms and the framework's 125% in 1 (9 blanked); MongoDB 100% in 13, the default in 2;
+    Freshworks 100% in 8; Workday the default in 6 of 10. 16 rows are marked redacted and 13 more
+    carry no figure and no mark (blanked silently, or stated in words): the limb figures are a
+    pattern read, and `row` is the evidence. Named cases: what buyers chose to attach, one
+    framework, never a rate of the market.
+
   - **2026-12-20** — UK signed contracts as named cases: 19 read
     (`data/vendor-uk-manifest.yaml`, `data/vendor-uk-readings.yaml`, `scripts/vendor_uk.py`).
     No figure, gate or position changed. With the maintainer's leave the attachments were

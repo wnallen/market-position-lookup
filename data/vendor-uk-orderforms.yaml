@@ -1,0 +1,3787 @@
+what: 'the Order Form row ''Limit on Parties'' liability'' of G-Cloud call-off contracts signed by vendors in their
+  own name, copied verbatim from attachments on Contracts Finder, with the figures in each limb. Named cases: one
+  row a contract, never a rate of the market'
+rules: scripts/vendor_uk_orderforms.py
+harvested: '2026-12-20'
+framework_default: 'clause 24.1: the greater of GBP 500,000 or 125% of the Charges in the Year, unless the Order
+  Form states otherwise'
+files_with_text: 484
+contracts: 125
+rows_marked_redacted: 16
+rows_with_no_figure_and_no_mark: 13
+caution: 'a row with no figure is usually blacked out without a mark, or states its cap in words (''3x'', ''the
+  contract value'') or by pointing at the supplier''s own agreement: read `row`. Where a limb lists several figures
+  the template''s alternatives were left in: read `row`'
+call_offs_without_the_row:
+- vendor: Amazon Web Services
+  supplier: Amazon Web Services, Inc.
+  buyer: TRANSPORT FOR LONDON
+  awarded: '2016-08-30'
+  framework: G-Cloud 8
+  notice: https://www.contractsfinder.service.gov.uk/Notice/a1ba511b-ac12-4f77-80a8-02deb371983a
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/52fd589a-33de-42ee-865d-13338cba56de
+  sha256: 782595dc0346bc14d3aba74a93c95f6889cd15f2feb11614309f86a8dfc425d8
+- vendor: Amazon Web Services
+  supplier: Amazon Web Services, Inc.
+  buyer: TRANSPORT FOR LONDON
+  awarded: '2016-08-30'
+  framework: G-Cloud 8
+  notice: https://www.contractsfinder.service.gov.uk/Notice/a1ba511b-ac12-4f77-80a8-02deb371983a
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/af3a1e1a-4454-471b-a45d-321bde699e22
+  sha256: 06e97e9d926cb73440faf1e55c3813c6ddb42af8594ec9b65339c624f23f613f
+- vendor: Amazon Web Services
+  supplier: AMAZON WEB SERVICES EMEA SARL UK BRANCH
+  buyer: NHS North of England Commissioning Support Unit (hosted by NHS England)
+  awarded: '2025-07-30'
+  framework: G-Cloud 14
+  notice: https://www.contractsfinder.service.gov.uk/Notice/25f000b7-0967-4e8e-9f51-6729205c37a0
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/248716f2-7bbc-4f4f-beaf-387ba88acbd9
+  sha256: fd68a93977477c52dd3701d90b13b3bea424180be7cc88853d508516b18d3727
+- vendor: Cloudflare
+  supplier: Cloudflare Inc
+  buyer: Department of Health and Social Care
+  awarded: '2020-04-20'
+  framework: G-Cloud 11
+  notice: https://www.contractsfinder.service.gov.uk/Notice/6bdb9938-3b6c-47c8-8597-71db4b3379b4
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/dcc715a6-49da-4263-b7fc-aaec383bf39c
+  sha256: abfe9565986e30163ff49d4d8af24df61d4366ebef98240c2b10df2353e7dc4c
+- vendor: Dynatrace
+  supplier: Dynatrace
+  buyer: Department for Work and Pensions
+  awarded: '2020-12-15'
+  framework: G-Cloud 12
+  notice: https://www.contractsfinder.service.gov.uk/Notice/53c4ff0d-7391-4d5d-869a-c1db02be74e3
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/e45514f5-a3ee-4fbc-8f1e-219f140852ea
+  sha256: 63196a260499a87c45fb29ce23ccd54f97379131a79ec0c87dc152f2737eda7c
+- vendor: Freshworks
+  supplier: Freshworks Inc.
+  buyer: NHS England
+  awarded: '2025-03-28'
+  framework: G-Cloud 14
+  notice: https://www.contractsfinder.service.gov.uk/Notice/1e63790e-b288-41e2-be67-ac02912e8905
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/af8c53fc-3856-4b5e-9355-ad2f537d779e
+  sha256: ddab0d0492dac7d5017963f6eb86d655908e3040b2dfd2551b187a477e3cab6b
+- vendor: Freshworks
+  supplier: Freshworks Inc.
+  buyer: Department of Health and Social Care
+  awarded: '2026-03-27'
+  framework: G-Cloud 14
+  notice: https://www.contractsfinder.service.gov.uk/Notice/eb454634-a480-4b71-9953-dcc27b9918b1
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/ddc2ad59-2ec9-4588-b593-2efa6935b3ad
+  sha256: f34d5058cbdd3e7b87394211371388b8686b702cdbf871649a6837086aed07c6
+- vendor: Microsoft
+  supplier: Microsoft Limited
+  buyer: Defra Network eTendering Portal
+  awarded: '2022-06-20'
+  framework: G-Cloud 12
+  notice: https://www.contractsfinder.service.gov.uk/Notice/8cf1a475-65ff-4ea5-af8e-4a03c4b2f852
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/be007247-3d05-48b9-9686-a8f4d309c752
+  sha256: 838cbb197079964b87f963282c79ddbbe7a449dd01dd0aa2afdc0856e086500a
+- vendor: Workday
+  supplier: Workday Limited
+  buyer: Department for Education
+  awarded: '2021-06-21'
+  framework: G-Cloud 12
+  notice: https://www.contractsfinder.service.gov.uk/Notice/fe55b894-8441-4742-9b31-2aac789962d7
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/f85dedf6-db2d-495b-9e0e-d992d90d7502
+  sha256: 48e6c02082ac6e509c1417543a95704d002237a866d9bd9831af524fe373f8d9
+- vendor: Zendesk
+  supplier: Zendesk, Inc.
+  buyer: H M GOVERNMENT CABINET OFFICE
+  awarded: '2017-06-23'
+  framework: G-Cloud 9
+  notice: https://www.contractsfinder.service.gov.uk/Notice/22945aad-119e-43d4-9f6e-d5fc75722d46
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/55b3b84e-6941-4c1a-9a3b-664516e760c5
+  sha256: d4fbedda54ba3eafbcc657866711d51d77b5d410ab4b3e6667ccf04936465bc3
+- vendor: Zendesk
+  supplier: Zendesk Inc
+  buyer: Department for International Trade
+  awarded: '2023-12-19'
+  framework: G-Cloud 13
+  notice: https://www.contractsfinder.service.gov.uk/Notice/fea34fa3-fc33-4d6b-a3bb-30b615969799
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/380a7d3a-adee-46f7-8634-8d0a9045b84d
+  sha256: 050d196ac24da688dc75442f7da5aecd7c785befa775be56b361e2a6008f8c97
+entries:
+- vendor: Amazon Web Services
+  supplier: Amazon Web Services EMEA SARL
+  buyer: MINISTRY OF HOUSING, COMMUNITIES & LOCAL GOVERNMENT
+  awarded: '2019-04-03'
+  framework: G-Cloud 10
+  notice: https://www.contractsfinder.service.gov.uk/Notice/3b08a637-59b8-40cb-87fb-db236249544d
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/a16a901b-fd38-4eaf-8204-14992d588e60
+  sha256: 136ea332ab30ffc22c3d2e30384c81c983a81dbada5ca0327e363979811cc866
+  limbs:
+    property:
+      pct: []
+      gbp: []
+    buyer_data:
+      pct: []
+      gbp:
+      - 0
+    other:
+      pct: []
+      gbp: []
+  default_other: false
+  redacted: false
+  row: 'The annual total liability of either Party for all Property defaults will not exceed liability: the actual
+    amount paid under this Call-Off Contract for the Service(s) that gave rise to the claim during the 12 months
+    preceding the claim. G-Cloud 10 Call-Off Contract – RM1557.10 18-06-2018 https://www.gov.uk/government/publications/g-cloud-10-call-off-contract
+    Page 5 of 58 The annual total liability for Buyer Data defaults will not exceed nil (£0.00- zero i.e., Supplier
+    has no liability for direct loss, destruction, corruption, degradation or damage to the Buyer Data or the Buyer
+    Personal Data or any copy of such Buyer Data). The annual total liability for all other defaults will not exceed
+    the actual amount paid under this Call-Off Contract for the Service(s) that gave rise to the claim during the
+    12 months preceding the claim. Supplier will have obligations and liability under Clause 11.5 for an IPR Claim
+    (where a final award has been made by a competent court of law) caused solely by the infringement of an unaffiliated
+    third party’s intellectual property rights solely by the Services (i.e. no obligations or liability for infringement
+    by combinations of the Services with any other product, service, software, data or method not supplied by Supplier).
+    Further, Supplier will have no obligations or liability under Section 11.5 for an IPR Claim arising from: (i)
+    Buyer’s use of the Services after Supplier has notified Buyer to discontinue such use; (ii) any unauthorized
+    use or modification of the Services; (iii) any use of the Services, or any other act, by Buyer that is in breach
+    of this Agreement; (iv) any claim of inducement or contributory infringement; or (v) any claim of wilful infringement
+    directed at anyone other than Supplier.'
+- vendor: Amazon Web Services
+  supplier: Amazon Web Services EMEA
+  buyer: Ministry of Justice.
+  awarded: '2021-04-12'
+  framework: G-Cloud 12
+  notice: https://www.contractsfinder.service.gov.uk/Notice/728ea9cc-969e-41df-a3b3-c2e7825d8240
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/3cca88bb-6bbf-49d5-894d-b07ee89e40d0
+  sha256: b1be8d870a3242a34fad037849e10476449e03d44cdc257b87d3b4c935d0325b
+  limbs:
+    property:
+      pct: []
+      gbp: []
+    buyer_data:
+      pct: []
+      gbp: []
+    other:
+      pct: []
+      gbp: []
+  default_other: false
+  redacted: true
+  row: 'The annual total liability of either Party for all Property Defaults will not exceed REDACTED FOI SECTION
+    43 The annual total liability for Buyer Data Defaults will not exceed REDACTED FOI SECTION 43 The annual total
+    liability for all other Defaults will not exceed REDACTED FOI SECTION 43 Supplier will have obligations and
+    liability under Clause 11.5 for an IPR Claim (where a final award has been made by a competent court of law)
+    caused solely by the infringement of an unaffiliated third party’s intellectual property rights solely by the
+    Services (i.e. no obligations or liability for infringement by combinations of the Services with any other product,
+    service, software, data or method not supplied by Supplier). Further, Supplier will have no obligations or liability
+    under Section 11.5 for an IPR Claim arising from: (i) Buyer’s use of the Services after Supplier has notified
+    Buyer to discontinue such use; (ii) any unauthorized use or modification of the Services; (iii) any use of the
+    Services, or any other act, by Buyer that is in breach of this Agreement; (iv) any claim of inducement or contributory
+    infringement; or (v) any claim of wilful infringement directed at anyone other than Supplier.'
+- vendor: Amazon Web Services
+  supplier: Amazon Web Services EMEA SARL
+  buyer: NHS Arden and Greater East Midlands Commissioning Support Unit
+  awarded: '2023-09-22'
+  framework: G-Cloud 13
+  notice: https://www.contractsfinder.service.gov.uk/Notice/faa94c1f-59a3-4975-aea8-440a06a435fd
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/03f23173-4c31-48a7-9e21-5823f452a4d5
+  sha256: 8715ce901008d63443981b868f9f79cd1e63e997de0ba9d8aa0c37cf2060daf6
+  limbs:
+    property:
+      pct: []
+      gbp: []
+    buyer_data:
+      pct: []
+      gbp: []
+    other:
+      pct: []
+      gbp: []
+  default_other: false
+  redacted: false
+  row: '8 Supplier will have obligations and liability under Clause 11.6 for an IPR Claim (where a final award has
+    been made by a competent court of law) caused solely by the infringement of an unaffiliated third party’s intellectual
+    property rights solely by the Services (i.e. no obligations or liability for infringement by combinations of
+    the Ser- vices with any other product, service, software, data or method not supplied by Supplier). Further,
+    Supplier will have no obligations or liability under Section 11.7 for an IPR Claim arising from: (i) Buyer’s
+    use of the Services after Supplier has notified Buyer to discontinue such use; (ii) any unauthorized use or
+    modification of the Services; (iii) any use of the Services, or any other act, by Buyer that is in breach of
+    this Agreement; (iv) any claim of inducement or contributory infringement; or (v) any claim of wilful infringement
+    directed at anyone other than Supplier.'
+- vendor: Amazon Web Services
+  supplier: AMAZON WEB SERVICES EMEA SARL
+  buyer: COMPETITION AND MARKETS AUTHORITY
+  awarded: '2024-04-24'
+  framework: G-Cloud 13
+  notice: https://www.contractsfinder.service.gov.uk/Notice/91936239-43e0-414d-99e5-7b44e2d9fd4e
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/77df2e13-9812-4cbf-883e-a1865afe9e5e
+  sha256: 26e0b7d225665044c81a966b3e36d3b83a505a644c3d75bb0d787f463f9cd4a7
+  limbs:
+    property:
+      pct: []
+      gbp: []
+    buyer_data:
+      pct: []
+      gbp: []
+    other:
+      pct: []
+      gbp: []
+  default_other: false
+  redacted: false
+  row: '8'
+- vendor: Cloudflare
+  supplier: Cloudflare Inc
+  buyer: Intellectual Property Office
+  awarded: '2025-06-25'
+  framework: G-Cloud 14
+  notice: https://www.contractsfinder.service.gov.uk/Notice/aaf72988-b36e-4455-b0f7-410dcfe0a13a
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/81036451-fa55-4424-9117-2f9a494d05a1
+  sha256: 6391037ba6dde627ecc93a16cf2a41e86c9c04da5f003a35a4d224ec63694588
+  limbs:
+    property:
+      pct:
+      - 125
+      gbp: []
+    buyer_data:
+      pct:
+      - 125
+      gbp: []
+    other:
+      pct:
+      - 125
+      gbp: []
+  default_other: true
+  redacted: false
+  row: Defaults by either party resulting in direct loss or damage to the property (including technical infrastructure,
+    assets or equipment but excluding any loss or damage to Buyer Data) of the other Party will not exceed 125%
+    per year. The annual total liability of the Supplier for Buyer Data Defaults resulting in direct loss, destruction,
+    corruption, degradation of or damage to any Buyer Data will not exceed 125% of the Charges payable by the Buyer
+    to the Supplier during the Call- Off Contract Term (whichever is the greater). The annual total liability of
+    the Supplier for all other Defaults will not exceed the greater of 125% of the Charges payable by the Buyer
+    to the Supplier during the Call-Off Contract Term (whichever is the greater).
+- vendor: Databricks
+  supplier: Databricks
+  buyer: Cabinet Office
+  awarded: '2025-04-11'
+  framework: G-Cloud 14
+  notice: https://www.contractsfinder.service.gov.uk/Notice/c6f8a470-1cd2-4784-b8c9-d369d9a9a911
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/2986f259-b114-431e-9c9d-de74076d5e82
+  sha256: a5c9684e1b2641b30371206b1563a59ddc444a58370379deed068d315e3cb38a
+  limbs:
+    property:
+      pct: []
+      gbp:
+      - 1000000
+    buyer_data:
+      pct:
+      - 150
+      gbp: []
+    other:
+      pct:
+      - 150
+      gbp: []
+  default_other: false
+  redacted: false
+  row: Defaults by either party resulting in direct loss or damage to the property (including technical infrastructure,
+    assets or equipment but excluding any loss or damage to Buyer Data) of the other Party will not exceed £1,000,000
+    per year. The annual total liability of the Supplier for Buyer Data Defaults resulting in direct loss, destruction,
+    corruption, degradation of or damage to any Buyer Data will not exceed or 150% of the Charges payable by the
+    Buyer to the Supplier during the Call-Off Contract Term (whichever is the greater). The annual total liability
+    of the Supplier for all other Defaults will not exceed the greater of 150% of the Charges payable by the Buyer
+    to the Supplier during the Call-Off Contract Term (whichever is the greater).
+- vendor: Databricks
+  supplier: Databricks Inc
+  buyer: DHSC
+  awarded: '2026-08-28'
+  framework: G-Cloud 14
+  notice: https://www.contractsfinder.service.gov.uk/Notice/bb455a26-0797-441c-a0f6-b89c514c37b5
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/479e1fdb-1dd0-4c97-b962-6820ae24f425
+  sha256: 4e67131b65393f1e3a706089cf4c0f58329746d0a643174c36bb50a51affb8a7
+  limbs:
+    property:
+      pct: []
+      gbp: []
+      usd:
+      - 153999
+    buyer_data:
+      pct: []
+      gbp: []
+      usd:
+      - 153999
+    other:
+      pct: []
+      gbp: []
+      usd:
+      - 153999
+  default_other: false
+  redacted: false
+  row: Defaults by either party resulting in direct loss or damage to the property (including technical infrastructure,
+    assets or equipment but excluding any loss or damage to Buyer Data) of the other Party will not exceed $153,999
+    per year. The annual total liability of the Supplier for Buyer Data Defaults resulting in direct loss, destruction,
+    corruption, degradation of or damage to any Buyer Data will not exceed $153,999 payable by the Buyer to the
+    Supplier during the Call-Off Contract Term. The annual total liability of the Supplier for all other Defaults
+    will not exceed the $153,999 payable by the Buyer to the Supplier during the Call-Off Contract Term. 7
+- vendor: Dynatrace
+  supplier: Dynatrace Limited
+  buyer: Ministry of Justice.
+  awarded: '2020-02-04'
+  framework: G-Cloud 11
+  notice: https://www.contractsfinder.service.gov.uk/Notice/7899d315-f4a8-428e-9634-93ff44217f60
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/a462caf8-b27f-4faa-839b-26df330bbbd3
+  sha256: 5375e2a528fd24587bd6286dee607e50790afc719b17983bf33243c8600b45bc
+  limbs:
+    property:
+      pct: []
+      gbp: []
+    buyer_data:
+      pct: []
+      gbp: []
+    other:
+      pct: []
+      gbp: []
+  default_other: false
+  redacted: false
+  row: ': xxxx'
+- vendor: Dynatrace
+  supplier: DYNATRACE LIMITED
+  buyer: H M Revenue & Customs
+  awarded: '2021-09-23'
+  framework: G-Cloud 12
+  notice: https://www.contractsfinder.service.gov.uk/Notice/8bc9ccf0-96b1-4bd1-b499-cde1cd1e11c8
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/dbd43f1a-df7e-4cae-8a9c-6d737ebb5dab
+  sha256: 8067b387b95082df309e44e3950c7f43456a59b1bb0739133d26c47886232e5e
+  limbs:
+    property:
+      pct: []
+      gbp: []
+    buyer_data:
+      pct: []
+      gbp: []
+    other:
+      pct: []
+      gbp: []
+  default_other: false
+  redacted: true
+  row: '| [REDACTED] | | +-----------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+---+
+    | Insurance | [REDACTED] | | +-----------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+---+
+    | Force majeure | A Party may End this Call-Off Contract if the Other Party is affected by a Force Majeure Event
+    that lasts for more than 30 consecutive days. | | +-----------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+---+
+    | Audit | N/A | | +-----------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+---+
+    | Buyer’s responsibilities | The Buyer is responsible for: | | | | | | | | i. The Buyer shall provide reasonable
+    and timely access to all personnel, sites and documentation required by the supplier in the course of meeting
+    any mutually agreed objectives from time to time during the course of the agreement. | | | | | | | | ii. The
+    Buyer shall provide the supplier with reasonable access to whatsoever necessary premises and ICT systems required
+    by the supplier in the course of meeting any mutually agreed objectives from time to time during the course
+    of the agreement. | | +-----------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+---+
+    | Buyer’s equipment | The Buyer’s equipment to be used with this Call-Off Contract includes a Surface Pro device
+    to be used by Dynatrace Velocity consultant to support the services as defined in the service agreement. | |
+    +-----------------------------+--------------'
+- vendor: Dynatrace
+  supplier: Dynatrace Limited
+  buyer: Ministry of Justice
+  awarded: '2022-04-01'
+  framework: G-Cloud 12
+  notice: https://www.contractsfinder.service.gov.uk/Notice/8252a03a-f97e-4761-a5b8-9947dff62295
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/f8c9d7dd-567a-4ed6-a100-a8ce047bc255
+  sha256: b6c122b4100691f52e43c3f4396ed6eb0344066ea880267fb3626d71a8942b52
+  limbs:
+    property:
+      pct: []
+      gbp: []
+    buyer_data:
+      pct: []
+      gbp: []
+    other:
+      pct: []
+      gbp: []
+  default_other: false
+  redacted: true
+  row: The annual total liability of either Party for all Property Defaults will not exceed [REDACTED] The annual
+    total liability for Buyer Data Defaults will not exceed [REDACTED] The annual total liability for all other
+    Defaults will not exceed the greater [REDACTED]
+- vendor: Dynatrace
+  supplier: Dynatrace Limited
+  buyer: Ministry of Defence
+  awarded: '2022-10-24'
+  framework: G-Cloud 12
+  notice: https://www.contractsfinder.service.gov.uk/Notice/0b816fac-6ce6-4892-bcc3-a6c5a0a521d4
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/59e6e0d4-556e-4e54-abd7-cf6f26b2a921
+  sha256: 5e27e89c23ac784f5844ddeaa2dbaa32909e7d3e29d83fc524f1415da752a179
+  limbs:
+    property:
+      pct: []
+      gbp:
+      - 108367.15
+    buyer_data:
+      pct: []
+      gbp: []
+    other:
+      pct: []
+      gbp: []
+  default_other: false
+  redacted: false
+  row: The annual total liability of either Party for all Property Defaults will not exceed £108,367.15.
+- vendor: Dynatrace
+  supplier: Dynatrace Limited
+  buyer: Ministry of Justice
+  awarded: '2024-04-08'
+  framework: G-Cloud 13
+  notice: https://www.contractsfinder.service.gov.uk/Notice/4ac511b2-ecae-4f26-9898-a02bcedacf9d
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/71387f27-c815-415b-93b6-518f5e94fc8a
+  sha256: cddb50ee3e52dd6598e1983b074b33e1e139df5e5dfeca140567df9bb5c0cde0
+  limbs:
+    property:
+      pct: []
+      gbp: []
+    buyer_data:
+      pct: []
+      gbp: []
+    other:
+      pct: []
+      gbp: []
+  default_other: false
+  redacted: true
+  row: '[REDACTED] 7'
+- vendor: Dynatrace
+  supplier: Dynatrace Limited
+  buyer: Department for Work and Pensions
+  awarded: '2024-11-08'
+  framework: G-Cloud 13
+  notice: https://www.contractsfinder.service.gov.uk/Notice/fdb56036-ee55-4a52-b04c-d3f08186bed1
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/067d3eb9-ddfb-4a50-9248-e2e4f10a3a31
+  sha256: 4284ae6349225212a554c708a61015e0b702544767ae7beeb219fe324e8e9f2f
+  limbs:
+    property:
+      pct:
+      - 125
+      gbp:
+      - 5000000
+    buyer_data:
+      pct:
+      - 125
+      gbp:
+      - 5000000
+    other:
+      pct: []
+      gbp:
+      - 2000000
+      - 1000000
+      - 5000000
+  default_other: false
+  redacted: true
+  row: 'Defaults by either party resulting in direct loss to the property (including technical infrastructure, assets
+    or equipment but excluding any loss or damage to Buyer Data) of the other Party will not exceed £5,000,000 per
+    year or 125% of the cumulative charges payable buy the Buyer to the Supplier during the Call-Off Contract Term.
+    (Whichever is the greater) The annual total liability of the Supplier for Buyer Data Defaults resulting in direct
+    loss, destruction, corruption, degradation or damage to any Buyer Data will not exceed £5,000,000 or 125% of
+    the Charges payable by the Buyer to the Supplier during the Call-Off Contract Term (whichever is the greater).
+    The annual total liability of the Supplier for all other Defaults will not exceed £2,000,000. 7 Official - DWP
+    Use Only Docusign Envelope ID: E0093081-E62F-4FED-8991-A0BC4A53C77C Official - DWP Use Only 3.12 Insurance The
+    Supplier insurance(s) required will be: ● a minimum insurance period of 6 years following the expiration or
+    Ending of this Call-Off Contract ● professional indemnity insurance cover to be held by the Supplier and by
+    any agent, Subcontractor or consultant involved in the supply of the G-Cloud Services. This professional indemnity
+    insurance cover will have a minimum limit of indemnity of £1,000,000 for each individual claim or any higher
+    limit the Buyer requires (and as required by Law) ● employers'' liability insurance with a minimum limit of
+    £5,000,000 or any higher minimum limit required by Law 3.13 Buyer’s Not relevant for the purpose of this Call-Off
+    Contract responsibilities 3.14 Buyer’s Not relevant for the purpose of this Call-Off Contract equipment 4 Supplier’s
+    information 4.1 Subcontractors or Not relevant for the purpose of this Call-Off Contract partners 8 Official
+    - DWP Use Only Docusign Envelope ID: E0093081-E62F-4FED-8991-A0BC4A53C77C Official - DWP Use Only 5 Call-Off
+    Contract charges and payment The Call-Off Contract charges and payment details are in the table below. See Schedule
+    2 for a full breakdown. 5.1 Payment method The payment method for this Call-Off Contract is via invoice and
+    BACS 5.2 Payment profile REDACTED REDACTED 9 Official - DWP Use Only Docusign Envelope ID: E0093081-E62F-4FED-8991-A0BC4A53C77C
+    Official - DWP Use Only 5.3 Invoice details The Supplier will issue electronic invoices annually, at the start
+    of each contract year. The Buyer will pay the Supplier within 30 days of receipt of a valid undisputed invoice.
+    5.4 Who and where to send invoices to RE'
+- vendor: Dynatrace
+  supplier: Dynatrace Limited
+  buyer: Intellectual Property Office
+  awarded: '2024-12-30'
+  framework: G-Cloud 14
+  notice: https://www.contractsfinder.service.gov.uk/Notice/72809897-f68b-4d97-82b0-86ddf505dd5c
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/c6779191-4d6f-4b7a-a04d-2b0b55005ff7
+  sha256: dd4ff95f0001831ceaba9edb104427e6322e42246e0bc9e621c3ab2be7b7e850
+  limbs:
+    property:
+      pct: []
+      gbp: []
+    buyer_data:
+      pct: []
+      gbp: []
+    other:
+      pct:
+      - 125
+      gbp: []
+  default_other: true
+  redacted: false
+  row: The annual total liability of the Supplier for all other Defaults will not exceed the greater of 125% of
+    the Charges payable by the Buyer to the Supplier during the Call-Off Contract Term (whichever is the greater).
+- vendor: Dynatrace
+  supplier: Dynatrace Limited
+  buyer: Ministry of Justice
+  awarded: '2025-04-25'
+  framework: G-Cloud 14
+  notice: https://www.contractsfinder.service.gov.uk/Notice/78a3c360-ae69-4053-8153-0784bdd956b1
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/dbb4d6b7-1e0f-4d24-a4dc-126f32ca84d3
+  sha256: fe5e0b5e682a308e02411556b199e5688505c259de8ee98a60549abe91662396
+  limbs:
+    property:
+      pct: []
+      gbp:
+      - 1000000
+    buyer_data:
+      pct:
+      - 125
+      gbp:
+      - 5000000
+    other:
+      pct:
+      - 125
+      gbp:
+      - 800000
+  default_other: false
+  redacted: false
+  row: Defaults by either party resulting in direct loss or damage to the property (including technical infrastructure,
+    assets or equipment but excluding any loss or damage to Buyer Data) of the other Party will not exceed £1,000,000.00
+    per year. The annual total liability of the Supplier for Buyer Data Defaults resulting in direct loss, destruction,
+    corruption, degradation of or damage to any Buyer Data will not exceed £5,000,000.00 125% of the Charges payable
+    by the Buyer to the Supplier during the Call-Off Contract Term (whichever is the greater). The annual total
+    liability of the Supplier for all other Defaults will not exceed the greater of £800,000.00 or 125% of the Charges
+    payable by the Buyer to the Supplier during the Call-Off Contract Term (whichever is the greater).
+- vendor: Dynatrace
+  supplier: DYNATRACE LIMITED
+  buyer: Ministry of Defence
+  awarded: '2025-09-30'
+  framework: G-Cloud 14
+  notice: https://www.contractsfinder.service.gov.uk/Notice/cbe465db-30fe-44ec-ac8b-3ad161390ed6
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/b2b83339-c57c-4530-ada2-a9a59bb9565d
+  sha256: 4df4d18131156fdc2763c7bbd7e99a54009ef66ad6d0d73666e21088962e627c
+  limbs:
+    property:
+      pct: []
+      gbp: []
+    buyer_data:
+      pct: []
+      gbp: []
+    other:
+      pct:
+      - 125
+      gbp: []
+  default_other: true
+  redacted: false
+  row: The annual total liability of the Supplier for all other Defaults will not exceed the greater 125% of the
+    Charges payable by the Buyer to the Supplier during the Call-Off Contract Term (whichever is the greater).
+- vendor: Dynatrace
+  supplier: Dynatrace Limited
+  buyer: DSIT
+  awarded: '2026-09-17'
+  framework: G-Cloud 14
+  notice: https://www.contractsfinder.service.gov.uk/Notice/06cd6297-36c5-4c01-9c48-fa382c25b725
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/ec78d83f-7bf2-4881-96ee-71d077c8973d
+  sha256: 615d7b8273e0b091e52270fa268e445571ccb10fafbf75d8ed0f7547ec13514b
+  limbs:
+    property:
+      pct:
+      - 125
+      gbp: []
+    buyer_data:
+      pct:
+      - 125
+      gbp: []
+    other:
+      pct:
+      - 125
+      gbp: []
+  default_other: true
+  redacted: false
+  row: 'For the purposes of clause 24 of Part B of the Call Off Contract: 1. The annual total liability of either
+    Party for all Property Defaults will not exceed 125% of the Charges payable by the Buyer to the Supplier during
+    the Call-Off Contract Term The annual total liability for Buyer Data Defaults will not exceed 125% of the Charges
+    payable by the Buyer to the Supplier during the Call-Off Contract Term. The annual total liability for all other
+    Defaults will not exceed 125% of the Charges payable by the Buyer to the Supplier during the Call-Off Contract
+    Term.'
+- vendor: Dynatrace
+  supplier: Dynatrace Limited
+  buyer: Ministry of Defence
+  awarded: '2026-10-14'
+  framework: G-Cloud 14
+  notice: https://www.contractsfinder.service.gov.uk/Notice/c56b73f8-c134-4602-aa25-77c3baaeb2f9
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/23a2c946-5686-4a42-8efe-ef43def88214
+  sha256: 1d39b23fc0b71c09e04dbf18f83da826392ebd49e1b7b7da6806da5b57deab6f
+  limbs:
+    property:
+      pct: []
+      gbp:
+      - 1000000
+    buyer_data:
+      pct:
+      - 125
+      gbp: []
+    other:
+      pct:
+      - 125
+      gbp: []
+  default_other: true
+  redacted: false
+  row: Defaults by either party resulting in direct loss or damage to the property (including technical infrastructure,
+    assets or equipment but excluding any loss or damage to Buyer Data) of the other Party will not exceed £1M per
+    year. The annual total liability of the Supplier for Buyer Data Defaults resulting in direct loss, destruction,
+    corruption, degradation of or damage to any Buyer Data will not exceed 125% of the Charges payable by the Buyer
+    to the Supplier during the Call- Off Contract Term (whichever is the greater). The annual total liability of
+    the Supplier for all other Defaults will not exceed the greater of 125% of the Charges payable by the Buyer
+    to the Supplier during the Call-Off Contract Term (whichever is the greater).
+- vendor: Freshworks
+  supplier: Freshworks Technologies UK Limited
+  buyer: Crown Commercial Service
+  awarded: '2017-11-30'
+  framework: G-Cloud 9
+  notice: https://www.contractsfinder.service.gov.uk/Notice/3479d5b1-3e9f-425b-abaf-e0c39ccb8d78
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/fef4e1ea-b3b7-4344-b5ef-b52c0151973f
+  sha256: 3c57a677240f854148ba6ce15ff1a67d9c2085567e7d3eb56e686317b93f548b
+  limbs:
+    property:
+      pct: []
+      gbp: []
+    buyer_data:
+      pct: []
+      gbp: []
+    other:
+      pct:
+      - 125
+      - 125
+      - 125
+      gbp:
+      - 100000
+  default_other: false
+  redacted: false
+  row: ': -The annual aggregate liability of either Party for all defaults resulting in direct loss of or damage
+    to the property of the other Party (including technical infrastructure, assets, equipment or IPR but excluding
+    any loss or damage to the Customer Data or Customer Personal Data) under or in connection with this Call–Off
+    Agreement shall in no event exceed one hundred and twenty five percent (125%) of the Charges payable by the
+    Customer to the Supplier during the Call–Off Agreement Period. -The annual aggregate liability for all defaults
+    resulting in direct loss, destruction, corruption, degradation or damage to the Customer Data or the Customer
+    Personal Data or any copy of such Customer Data, caused by the Supplier''s default under or in connection with
+    this Call–Off Agreement shall in no event exceed one hundred and twenty five percent (125%) of the Charges payable
+    by the Customer to the Supplier during the Call–Off Agreement Period. -The annual aggregate liability under
+    this Call–Off Agreement of either Party for all defaults shall in no event exceed the greater of £100,000 or
+    one hundred and twenty five percent (125%) per cent of the Charges payable by the Customer to the Supplier during
+    the Call–Off Agreement Period.'
+- vendor: Freshworks
+  supplier: Freshworks Inc.
+  buyer: MINISTRY OF HOUSING, COMMUNITIES & LOCAL GOVERNMENT
+  awarded: '2020-06-05'
+  framework: G-Cloud 11
+  notice: https://www.contractsfinder.service.gov.uk/Notice/22e361a1-a3d5-4cee-98b3-c961096f5d89
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/9e645e17-9ba5-4757-8321-ddc6ba4c5065
+  sha256: e1103f546bfc8836d8ab6fc9494ceddd4a297009e51eddd9798a1191485e344f
+  limbs:
+    property:
+      pct: []
+      gbp:
+      - 1000000
+    buyer_data:
+      pct: []
+      gbp:
+      - 46740
+    other:
+      pct: []
+      gbp:
+      - 46740
+  default_other: false
+  redacted: false
+  row: 'The annual total liability of either Party for all Property defaults will not liability: exceed £1,000,000.00.
+    The annual total liability for Buyer Data defaults will not exceed £46,740.00 during the Call-Off Contract Term.
+    The annual total liability for all other defaults will not exceed £46,740.00 during the Call-Off Contract Term.'
+- vendor: Freshworks
+  supplier: Freshworks Inc.
+  buyer: MINISTRY OF HOUSING, COMMUNITIES & LOCAL GOVERNMENT
+  awarded: '2020-07-15'
+  framework: G-Cloud 11
+  notice: https://www.contractsfinder.service.gov.uk/Notice/1808cce4-b576-4cfd-9f03-5ee0e137b057
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/25252936-2fdd-448b-83ee-8497e3874044
+  sha256: f0755cd79f12cccd02c5158f41555235826d434e72dc01df0edab1549ce5760a
+  limbs:
+    property:
+      pct: []
+      gbp:
+      - 1000000
+      - 18870
+    buyer_data:
+      pct: []
+      gbp: []
+    other:
+      pct: []
+      gbp:
+      - 18870
+  default_other: false
+  redacted: false
+  row: 'The annual total liability of either Party for all Property defaults will not exceed £1,000,000.00. The
+    annual total liability for Buyer Data liability: defaults will not exceed £18,870.00 during the Call-Off Contract
+    Term. The annual total liability for all other defaults will not exceed £18,870.00 during the Call-Off Contract
+    Term.'
+- vendor: Freshworks
+  supplier: Freshworks Inc.
+  buyer: ADVISORY, CONCILIATION AND ARBITRATION SERVICE
+  awarded: '2020-11-04'
+  framework: G-Cloud 12
+  notice: https://www.contractsfinder.service.gov.uk/Notice/873d61af-a7aa-44c0-83f1-6ee0f5cb3f91
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/d6f1bfed-933a-40f2-8d81-a5ffb6923911
+  sha256: 6e4423efaec7f23cfae1977ad49a299dcdfab3fae4e667c9c72c8a06aafd53d3
+  limbs:
+    property:
+      pct:
+      - 100
+      gbp: []
+    buyer_data:
+      pct:
+      - 100
+      gbp: []
+    other:
+      pct:
+      - 100
+      gbp: []
+  default_other: false
+  redacted: false
+  row: The annual total liability of either Party for all Property Defaults will not exceed 100% of the Charges
+    payable by the Buyer to the Supplier during the Call-Off Contract Term. The annual total liability for Buyer
+    Data Defaults will not exceed 100% of the Charges payable by the Buyer to the Supplier during the Call-Off Contract
+    Term. The annual total liability for all other Defaults will not exceed 100% of the Charges payable by the Buyer
+    to the Supplier during the Call-Off Contract Term
+- vendor: Freshworks
+  supplier: Freshworks Inc
+  buyer: Cabinet Office
+  awarded: '2020-11-30'
+  framework: G-Cloud 12
+  notice: https://www.contractsfinder.service.gov.uk/Notice/1116e9aa-f42c-4341-86b1-757ba21e14b3
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/40bace56-5dbe-4889-919d-8395ab6553f9
+  sha256: e63b5f55ca6245dc05406a3fab8f9dc02e7f4bdca8d3862dbd491b8d8a569663
+  limbs:
+    property:
+      pct:
+      - 125
+      gbp: []
+    buyer_data:
+      pct:
+      - 125
+      gbp: []
+    other:
+      pct:
+      - 100
+      gbp: []
+  default_other: false
+  redacted: false
+  row: The annual total liability of either Party for all Property Defaults will not exceed 125% of the Charges
+    payable by the Buyer to the Supplier during the Call-Off Contract Term. The annual total liability for Buyer
+    Data Defaults will not exceed 125% of the Charges payable by the Buyer to the Supplier during the Call-Off Contract
+    Term. The annual total liability for all other Defaults will not exceed 100% of the Charges payable by the Buyer
+    to the Supplier during the Call-Off Contract Term.
+- vendor: Freshworks
+  supplier: Freshworks Inc.
+  buyer: Health Education England
+  awarded: '2022-03-04'
+  framework: G-Cloud 12
+  notice: https://www.contractsfinder.service.gov.uk/Notice/a01a5625-f930-44b5-9fa3-a86aeca3d606
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/21951706-7f60-49c4-87f6-172b15ae56cb
+  sha256: 150fe67fb77cd133ac861f154c0807aadeede3a5b17108044e2e02ab68064e02
+  limbs:
+    property:
+      pct:
+      - 100
+      gbp: []
+    buyer_data:
+      pct:
+      - 100
+      gbp: []
+    other:
+      pct:
+      - 100
+      gbp: []
+  default_other: false
+  redacted: false
+  row: 'The annual total liability of either Party for all Property Defaults will not exceed 100% of the Charges
+    payable by the Buyer to the Supplier during the Call-Off Contract Term. The annual total liability for Buyer
+    Data Defaults will not exceed 100% of the Charges payable by the Buyer to the Supplier during the Call-Off Contract
+    Term. The annual total liability for all other Defaults will not exceed100%. of the Charges payable by the Buyer
+    to the Supplier during the Call-Off Contract Term . DocuSign Envelope ID: 24B58FC9-985C-4F9F-B6EF-16198801701C'
+- vendor: Freshworks
+  supplier: Freshworks Inc.
+  buyer: Department of Health and Social Care (DHSC)
+  awarded: '2022-04-25'
+  framework: G-Cloud 12
+  notice: https://www.contractsfinder.service.gov.uk/Notice/f5fba2b1-0208-4c8b-90db-57c3c6bbcd65
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/c3c3014a-b20f-4311-b363-c9df975c9001
+  sha256: 56b95118473800e41b936b857b0e92d82339011c91c91334737bc0b9a713d765
+  limbs:
+    property:
+      pct:
+      - 125
+      gbp: []
+    buyer_data:
+      pct:
+      - 125
+      gbp: []
+    other:
+      pct:
+      - 125
+      gbp: []
+  default_other: true
+  redacted: false
+  row: "lia- The annual total liability of either Party for all Property Defaults will bility not exceed 125%. The\
+    \ annual total liability for Buyer Data Defaults will not exceed 125% of the Charges payable by the Buyer to\
+    \ the Supplier during the Call-Off Contract Term (whichever is the greater). The annual total liability for\
+    \ all other Defaults will not exceed the greater of 125% of the Charges payable by the Buyer to the Supplier\
+    \ during the Call-Off Contract Term (whichever is the greater). \x10\e\x15 \x14\x18\x17\x1A\x01\x11\x1A \x16\
+    \x19\e \x16\x01\x13\x10 \x01\x03 \b \a\x06 \x02 \x06\x0F\x02\a \x04 \x02\x0E \x03\x0F\x02 \x12\x06\x05 \x03\x05\
+    \x04\x0E\x0F\x0E"
+- vendor: Freshworks
+  supplier: Freshworks Inc.
+  buyer: DEPARTMENT FOR LEVELLING UP, HOUSING AND COMMUNITIES
+  awarded: '2022-09-23'
+  framework: G-Cloud 12
+  notice: https://www.contractsfinder.service.gov.uk/Notice/12738760-9ada-444a-b0c5-89f8649e0730
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/0ddadd6e-889a-47f8-b56e-2a4760ad9b6e
+  sha256: bf9b8ac3752938cfdeda1887f0d99cc1ddf8537c70e5f0973c413d1c90b9c490
+  limbs:
+    property:
+      pct: []
+      gbp: []
+    buyer_data:
+      pct: []
+      gbp: []
+    other:
+      pct: []
+      gbp: []
+  default_other: false
+  redacted: true
+  row: '[REDACTED] liability'
+- vendor: Freshworks
+  supplier: Freshworks Inc.
+  buyer: Crown Commercial Service
+  awarded: '2022-11-25'
+  framework: G-Cloud 12
+  notice: https://www.contractsfinder.service.gov.uk/Notice/190f12ad-cc1a-4538-a2c7-2f88d0efb908
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/99fec1c7-bdfb-43d6-9848-e39028555520
+  sha256: 27182c5a1878033e10db5301ab2c69fc4c72469a7a3abf886bb82e69f5c92560
+  limbs:
+    property:
+      pct:
+      - 125
+      gbp: []
+    buyer_data:
+      pct:
+      - 125
+      gbp: []
+    other:
+      pct:
+      - 100
+      gbp:
+      - 1000000
+      - 5000000
+  default_other: false
+  redacted: false
+  row: '| The annual total liability of either Party for all Property Defaults will not exceed 125% of the Charges
+    payable by the Buyer to the Supplier during the Call-Off Contract Term. | | | | | | | | The annual total liability
+    for Buyer Data Defaults will not exceed 125% of the Charges payable by the Buyer to the Supplier during the
+    Call-Off Contract Term. | | | | | | | | The annual total liability for all other Defaults will not exceed 100%
+    of the Charges payable by the Buyer to the Supplier during the Call-Off Contract Term. | | +-----------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+---+
+    | Insurance | The insurance(s) required will be: | | | | | | | | 6 years following the expiration or Ending
+    of this Call-Off Contract | | | | | | | | To comply with its obligations under this Call-Off Agreement and as
+    a minimum, where requested by the Customer in writing the Supplier shall ensure that: - Professional indemnity
+    insurance is held by the Supplier and by any agent, SubContractor or consultant involved in the supply of the
+    G-Cloud Services and that such professional indemnity insurance has a minimum limit of indemnity of one million
+    pounds’ sterling (£1,000,000) for each individual claim or such higher limit as the Customer may reasonably
+    require (and as required by Law) from time to time; - employers'' liability insurance with a minimum limit of
+    five million pounds’ sterling (£5,000,000) or such higher minimum limit as required by Law from time to time.
+    | | +-----------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+- vendor: Freshworks
+  supplier: Freshworks Inc.
+  buyer: Health Education England
+  awarded: '2023-02-23'
+  framework: G-Cloud 13
+  notice: https://www.contractsfinder.service.gov.uk/Notice/27028798-8544-415c-a59f-4eca2bfd202d
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/7d0bf089-8760-49ff-b52f-ae612a4ef065
+  sha256: 0cdd838c8726b312a4f13ef3b7d01a51778b47793365b12518582d94c4c6dc0d
+  limbs:
+    property:
+      pct:
+      - 100
+      gbp: []
+    buyer_data:
+      pct:
+      - 200
+      gbp: []
+    other:
+      pct:
+      - 100
+      gbp: []
+  default_other: false
+  redacted: false
+  row: Defaults by either party resulting in direct loss to the property (including technical infrastructure, assets
+    or equipment but excluding any loss or damage to Buyer Data) of the other Party will not exceed 100% of the
+    Charges payable by the Buyer to the Supplier during the Call-Off Contract Term. . The annual total liability
+    of the Supplier for Buyer Data Defaults resulting in, destruction, corruption, degradation or damage to any
+    Buyer Data will not exceed or 200% of the Charges payable by the Buyer to the Supplier during the Call-Off Contract
+    Term. The annual total liability of the Supplier for all other Defaults will not exceed 100% of the Charges
+    payable by the Buyer to the Supplier during the Call- Off Contract Term.
+- vendor: Freshworks
+  supplier: Freshworks Inc.
+  buyer: HEE
+  awarded: '2023-03-28'
+  framework: G-Cloud 11
+  notice: https://www.contractsfinder.service.gov.uk/Notice/9dada658-c529-4a26-9d30-5fb1735233cb
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/9406e05d-0369-4953-a8fc-b9ca82b22373
+  sha256: 9ee70b11f044f563448681717e1e5047a67668427054a1c8b709f779505cc78f
+  limbs:
+    property:
+      pct: []
+      gbp:
+      - 60912
+    buyer_data:
+      pct: []
+      gbp:
+      - 60912
+    other:
+      pct: []
+      gbp:
+      - 60912
+  default_other: false
+  redacted: false
+  row: 'The annual total liability of either Party for all Property defaults will liability: not exceed [£60,912]
+    or the annual Charges payable by the Buyer to the Supplier during the Call-Off Contract Term. The annual total
+    liability for Buyer Data defaults will not exceed [£60,912] or the annual Charges payable by the Buyer to the
+    Supplier during the Call-Off Contract Term (whichever is the greater). The annual total liability for all other
+    defaults will not exceed the greater of [£60,912,] or the annual Charges payable by the Buyer to the Supplier
+    during the Call-Off Contract Term. (whichever is the greater).'
+- vendor: Freshworks
+  supplier: Freshworks Technologies UK Limited
+  buyer: NHS England
+  awarded: '2024-05-29'
+  framework: G-Cloud 13
+  notice: https://www.contractsfinder.service.gov.uk/Notice/b2ef5dfa-5e74-4ec2-afe1-59338d96ff5d
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/dda415e3-4336-4b74-8ef7-fbb3e4aceea6
+  sha256: 44fcd7ab6c3cad0e275473b79ebbd53c74707ea953f907c723e155612f01c8c2
+  limbs:
+    property:
+      pct:
+      - 100
+      gbp: []
+    buyer_data:
+      pct:
+      - 100
+      gbp: []
+    other:
+      pct:
+      - 100
+      gbp: []
+  default_other: false
+  redacted: false
+  row: The annual total liability of either Party for all Property Defaults will not exceed 100% of the Charges
+    payable by the Buyer to the Supplier during the Call-Off Contract Term. The annual total liability for Buyer
+    Data Defaults will not exceed 100% of the Charges payable by the Buyer to the Supplier during the Call-Off Contract
+    Term. The annual total liability for all other Defaults will not exceed 100% of the Charges payable by the Buyer
+    to the Supplier during the Call-Off Contract Term.
+- vendor: Freshworks
+  supplier: Freshworks Inc.
+  buyer: Cabinet Office
+  awarded: '2024-11-28'
+  framework: G-Cloud 14
+  notice: https://www.contractsfinder.service.gov.uk/Notice/4ef91f24-10e8-4437-82cc-a1d18909046e
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/c8d613f8-338d-4b87-9ce2-f1185700d8bb
+  sha256: b66d0760e3b61e19438bedd1a4db975020bc5003b6694346faa1471c0f0330de
+  limbs:
+    property:
+      pct:
+      - 100
+      gbp: []
+    buyer_data:
+      pct:
+      - 100
+      gbp: []
+    other:
+      pct:
+      - 100
+      gbp: []
+  default_other: false
+  redacted: false
+  row: The annual total liability of either Party for all Property Defaults will not exceed 100% of the Charges
+    payable by the Buyer to the Supplier during the Call-Off Contract Term. The annual total liability of the Supplier
+    for Buyer Data Defaults resulting in direct loss, destruction, corruption, degradation of or damage to any Buyer
+    Data will not exceed 100% of the Charges payable by the Buyer to the Supplier during the Call- Off Contract
+    Term (whichever is the greater). The annual total liability of the Supplier for all other Defaults will not
+    exceed the greater of 100% of the Charges payable by the Buyer to the Supplier during the Call-Off Contract
+    Term.
+- vendor: Freshworks
+  supplier: Freshworks Inc.
+  buyer: NHS England
+  awarded: '2025-03-26'
+  framework: G-Cloud 14
+  notice: https://www.contractsfinder.service.gov.uk/Notice/ae1beb49-c08c-4db9-9b79-41ebe8de5160
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/00fdf764-56b6-46e1-a8e8-9e5f628217d1
+  sha256: edde89559393bb9212b07cc26d3747dfc33311bfd569874084011512116afae7
+  limbs:
+    property:
+      pct: []
+      gbp: []
+    buyer_data:
+      pct: []
+      gbp: []
+    other:
+      pct: []
+      gbp: []
+  default_other: false
+  redacted: false
+  row: 'Defaults by either party resulting in direct loss or damage to the property (including technical infrastructure,
+    assets or equipment but excluding any loss or damage to Buyer Data) of the other Party will not exceed . The
+    annual total liability of the Supplier for Buyer Data Defaults resulting in direct loss, destruction, corruption,
+    degradation of or damage to any Buyer Data will not exceed . The annual total liability of the Supplier for
+    all other Defaults will Docusign Envelope ID: .'
+- vendor: Freshworks
+  supplier: Freshworks Inc.
+  buyer: Cabinet Office
+  awarded: '2025-12-14'
+  framework: G-Cloud 14
+  notice: https://www.contractsfinder.service.gov.uk/Notice/aa71bc60-668c-40b8-89b7-a0af4d23f059
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/8c540115-a13a-4384-8da6-3635a9919aa4
+  sha256: 759803a7dfcc85fdfac4fe036c024a2eba4c03b6b435ecb9497ab8d72bbf92df
+  limbs:
+    property:
+      pct: []
+      gbp: []
+    buyer_data:
+      pct: []
+      gbp: []
+    other:
+      pct: []
+      gbp: []
+  default_other: false
+  redacted: true
+  row: 'Defaults by either party resulting in direct loss or damage to the property (including technical infrastructure,
+    assets or equipment but excluding any loss or damage to Buyer Data) of the other Party will not exceed REDACTED
+    TEXT under FOIA Section 43(2), Commercial Interests of the Charges payable by the Buyer to the Supplier during
+    the Call-Off Contract Term. The annual total liability of the Supplier for Buyer Data Defaults resulting in
+    direct loss, destruction, corruption, degradation of or damage to any Buyer Data will not exceed REDACTED TEXT
+    under FOIA Section 43(2), Commercial Interests of the Charges payable by the Buyer to the Supplier during the
+    Call-Off Contract Term. The annual total liability of the Supplier for all other Defaults will not exceed REDACTED
+    TEXT under FOIA Section 43(2), Commercial Interests of the Charges payable by the Buyer to the Supplier during
+    the Call-Off Contract Term. OFFICIAL 7 Docusign Envelope ID: REDACTED TEXT under FOIA Section 43 (2), Commercial
+    Information'
+- vendor: Freshworks
+  supplier: Freshworks Inc.
+  buyer: Cabinet Office
+  awarded: '2026-10-23'
+  framework: G-Cloud 14
+  notice: https://www.contractsfinder.service.gov.uk/Notice/2f385e23-86cd-40ee-88ea-34ad0b0c8e93
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/617359c8-89d5-4ee1-9232-93cfb33798ef
+  sha256: 6be56772422d467ce0d7efdda4217a0ef495552aae5cc2fcc4377e55c23a2384
+  limbs:
+    property:
+      pct:
+      - 125
+      - 125
+      gbp: []
+    buyer_data:
+      pct: []
+      gbp: []
+    other:
+      pct:
+      - 125
+      gbp: []
+  default_other: true
+  redacted: false
+  row: Defaults by either party resulting in direct loss or damage to the property (including technical infrastructure,
+    assets or equipment but excluding any loss or damage to Buyer Data) of the other Party will not exceed 125%
+    of the Call-Off Contract Value. The annual total liability of the Supplier for Buyer Data, Defaults resulting
+    in direct loss, destruction, corruption, degradation of or damage to any Buyer Data will not exceed 125% of
+    the Charges payable by the Buyer to the Supplier during the Call- Off Contract Term. The annual total liability
+    of the Supplier for all other Defaults will not exceed the greater of 125% of the Charges payable by the Buyer
+    to the Supplier during the Call-Off Contract Term.
+- vendor: Freshworks
+  supplier: Freshworks Inc
+  buyer: Cabinet Office
+  awarded: '2028-08-10'
+  framework: G-Cloud 13
+  notice: https://www.contractsfinder.service.gov.uk/Notice/21ffe936-fc84-46be-9da4-af938156366a
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/89dc314b-d3b6-403e-8f04-380b63b70a87
+  sha256: eade433e5e1379b469e086ff70fe8ea4e1c8454b0f2b7f372266b6a7963c9fe9
+  limbs:
+    property:
+      pct: []
+      gbp: []
+    buyer_data:
+      pct:
+      - 100
+      gbp: []
+    other:
+      pct:
+      - 100
+      gbp: []
+  default_other: false
+  redacted: false
+  row: 'Defaults by either party resulting in direct loss to the property (including technical infrastructure, assets
+    or equipment but ex- cluding any loss or damage to Buyer Data) of the other Party will not exceed the contract
+    value per year. The annual total liability of the Supplier for Buyer Data Defaults resulting in direct loss,
+    destruction, corruption, degradation or damage to any Buyer Data will not exceed 100% of the Charg- es payable
+    by the Buyer to the Supplier during the Call-Off Contract Term (whichever is the greater). The annual total
+    liability of the Supplier for all other Defaults will not exceed the greater of 100 % of the Charges payable
+    by the Buyer to the Supplier during the Call-Off Contract Term (whichever is the greater). 7 Docu ign Envelope
+    ID: DocuSign D: 62B14B36-8BB3-4C35-877F-0DA3CB3BF5D7'
+- vendor: Google Cloud Platform
+  supplier: Google Cloud EMEA Limited
+  buyer: Government Digital Service
+  awarded: '2022-02-07'
+  framework: G-Cloud 12
+  notice: https://www.contractsfinder.service.gov.uk/Notice/30f69453-1425-4d04-9973-49620627955f
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/53194fed-f7d7-4fa6-877d-32089093b819
+  sha256: 5f353d4f02fbcec9802600f1fd46c253c007b14eaea5195019c4633fc38d668d
+  limbs:
+    property:
+      pct: []
+      gbp:
+      - 1000000
+    buyer_data:
+      pct: []
+      gbp: []
+    other:
+      pct:
+      - 125
+      - 125
+      gbp:
+      - 1000000
+      - 136400
+  default_other: false
+  redacted: false
+  row: The annual total liability of either Party for all Property Defaults will not exceed £1,000,000. The annual
+    total liability for Buyer Data Defaults will not exceed £1,000,000 or 125 % of the Charges payable by the Buyer
+    to the Supplier during the Call-Off Contract Term (whichever is the greater). The annual aggregate liability
+    for all other Defaults will not exceed 125% of the Estimated Contract Charges payable by the Buyer to the Supplier
+    during the Call-Off Contract Term (whichever is the greater). Per the Call Off Contract Value in the Order Form,
+    “Estimated Contract Charges” means no more than £136,400 over 24 months. WP1987 G-Cloud 12 Call-Off Contract
+    v0.5 5
+- vendor: Google Cloud Platform
+  supplier: Google Cloud EMEA Limited
+  buyer: Government Digital Service
+  awarded: '2024-01-12'
+  framework: G-Cloud 13
+  notice: https://www.contractsfinder.service.gov.uk/Notice/61babe54-42e0-45b9-9eaa-0838c43a4720
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/3b8702fd-3208-421e-939d-cf641479423e
+  sha256: fa5c90c3160f7430be53a866b3286c4f0d289ea0c817dc6457f4bedbbae55b17
+  limbs:
+    property:
+      pct: []
+      gbp:
+      - 1000000
+    buyer_data:
+      pct:
+      - 125
+      gbp:
+      - 1000000
+    other:
+      pct:
+      - 125
+      gbp:
+      - 1000000
+  default_other: false
+  redacted: false
+  row: Defaults by either party resulting in direct loss to the property (including technical infrastructure, assets
+    or equipment but excluding any loss or damage to Buyer Data) of the other Party will not exceed £1,000,000.
+    The annual total liability of the Supplier for Buyer Data Defaults resulting in direct loss, destruction, corruption,
+    degradation or damage to any Buyer Data will not exceed £1,000,000 or 125% of the Charges payable by the Buyer
+    to the Supplier during the Call-Off Contract Term (whichever is the greater). The annual total liability of
+    the Supplier for all other Defaults will not exceed the greater of £1,000,000 or 125% of the Charges payable
+    by the Buyer to the Supplier during the Call-Off Contract Term (whichever is the greater).
+- vendor: Google Cloud Platform
+  supplier: Google Cloud EMEA Limited
+  buyer: ICS on behalf of DSIT and DESNZ
+  awarded: '2026-10-25'
+  framework: G-Cloud 14
+  notice: https://www.contractsfinder.service.gov.uk/Notice/2e7e27c2-8c03-4540-af8b-d0ecb9d5844a
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/deb08246-6cde-4914-a88a-6283a75f2eb0
+  sha256: 5c4905c2d1e7c0c1899bcb04e1ae9b15dd6ad2dfc9b2fd77103c0e73c9ef7b48
+  limbs:
+    property:
+      pct: []
+      gbp:
+      - 25000
+    buyer_data:
+      pct:
+      - 125
+      gbp:
+      - 25000
+    other:
+      pct:
+      - 125
+      gbp:
+      - 25000
+  default_other: false
+  redacted: false
+  row: 'Defaults by either party resulting in direct loss or damage to the property (including technical infrastructure,
+    assets or equipment but excluding any loss or damage to Buyer Data) of the other Party will not exceed £25,000
+    per year. The annual total liability of the Supplier for Buyer Data Defaults resulting in direct loss, destruction,
+    corruption, degradation of or damage to any Buyer Data will not exceed £25,000 or 125% of the Charges payable
+    by the Buyer to the Supplier during the Call-Off Contract Term (whichever is the greater). The annual total
+    liability of the Supplier for all other Defaults will not exceed the greater of £25,000 or 125% of the Charges
+    payable by the Buyer to the Supplier during the Call-Off Contract Term (whichever is the greater). In accordance
+    with clause 1.10 of the Supplier Terms, both Parties agree that the indemnity set out in clause 10 of the Call-Off
+    Contract terms does not apply to any claim by the Buyer related to Buyer Personal Data. All claims by the Buyer
+    related to Buyer Personal Data are subject to the limitations of the Data Protection Liability Cap. Buyer’s
+    The Buyer is responsible for complying with the Buyer obligations and responsibilities responsibilities specified
+    or referred to in this Call-Off Contract (including its Schedules) as well as the Supplier Terms, and the Buyer
+    confirms that it has read and understood these Supplier Terms. Where the Buyer uses the Services listed in Schedule
+    1 the Supplier shall invoice the Buyer at the rates published on the Platform unless agreed otherwise, and the
+    Buyer agrees that the Charges shall be calculated and paid in accordance with Schedule 2 (Call-Off Contract
+    Charges). Out of Scope Services: If the Buyer uses any Supplier services which are not listed in Schedule 1,
+    Section 1 of this Call-Off Contract (“Out of Scope Services”), the Buyer understands and agrees that its use
+    of Out Scope Services will not be governed by this Call-Off Contract or the Framework Agreement. If the Buyer
+    wishes to use Out of Scope Services, then where Out of Scope Services are: ● available on the Platform, the
+    Parties will need to agree and enter into a separate call-off contract governed by the Framework Agreement;
+    or ● not available on the Platform, the Buyer understands and agrees that use of Out of Scope Services will
+    solely be subject to the Supplier’s applicable standard terms for the Out of Scope Services. 6 OFFICIAL-SENSITIVE
+    - COMMERCIAL OFFICIAL-SENSITIVE - COMMERCIAL Continued u'
+- vendor: LexisNexis
+  supplier: LexisNexis is a trading name of RELX (UK) LIMITED
+  buyer: Home Office
+  awarded: '2024-08-16'
+  framework: G-Cloud 13
+  notice: https://www.contractsfinder.service.gov.uk/Notice/f4b5f5b9-7678-4cb3-9753-b91126c980cc
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/b485f0e1-21d4-424a-87b6-f62051db3e22
+  sha256: 299ff5ae93f081742caa6603dfb15e3dfbc4f0c6e01294efb82b00f06501503e
+  limbs:
+    property:
+      pct: []
+      gbp: []
+    buyer_data:
+      pct: []
+      gbp: []
+    other:
+      pct: []
+      gbp: []
+  default_other: false
+  redacted: false
+  row: The annual total liability of the Supplier for Buyer Data Defaults resulting in direct loss, destruction,
+    corruption, degradation or damage to any Buyer Data will not exceed 3x of the Charges payable by the Buyer to
+    the Supplier during the Call-Off Contract Term (whichever is the greater). The annual total liability of the
+    Supplier for all other Defaults will not exceed the greater of 3x of the Charges payable by the Buyer to the
+    Supplier during the Call-Off Contract Term (whichever is the greater).
+- vendor: Microsoft
+  supplier: Microsoft Limited
+  buyer: Department for Work and Pensions
+  awarded: '2020-09-30'
+  framework: G-Cloud 11
+  notice: https://www.contractsfinder.service.gov.uk/Notice/8ecbd220-64c6-4ce7-b198-ba67c0e398f5
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/586e9e49-68e7-46f9-91b3-6e61f501453c
+  sha256: 5a90924fbf90decdeb78a63e6996ee669cfd5b1f5ed2dd8ae0232c333bf75022
+  limbs:
+    property:
+      pct:
+      - 100
+      gbp: []
+    buyer_data:
+      pct:
+      - 100
+      gbp: []
+    other:
+      pct:
+      - 100
+      gbp: []
+  default_other: false
+  redacted: false
+  row: 'The annual total liability of either Party for all Property defaults will not liability: exceed 100% of
+    the Charges payable by the Buyer to the Supplier under each SOW or Phase during the Call-Off Contract Term.
+    The annual total liability for Buyer Data defaults will not exceed 100% of the Charges payable by the Buyer
+    to the under each SOW or Phase during the Call- Off Contract Term. The annual total liability for all other
+    defaults will not exceed 100% of the Charges payable by the Buyer to the Supplier under each SOW or Phase during
+    the Call-Off Contract Term.'
+- vendor: Microsoft
+  supplier: Microsoft Limited
+  buyer: Public Health England
+  awarded: '2021-05-17'
+  framework: G-Cloud 12
+  notice: https://www.contractsfinder.service.gov.uk/Notice/53646e87-0711-4ffd-8565-307fdbb05c7c
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/035f75be-7739-473b-a6d4-b0533b41631d
+  sha256: f07e6719612f1859e286fd75f85ede099600c7609f85f72e12de0c11e610f819
+  limbs:
+    property:
+      pct:
+      - 100
+      gbp: []
+    buyer_data:
+      pct:
+      - 100
+      gbp: []
+    other:
+      pct:
+      - 100
+      gbp: []
+  default_other: false
+  redacted: false
+  row: The annual total liability of either Party for all Property Defaults will not exceed 100% of the charges
+    payable by the Buyer to the Supplier during the Call-Off Contract Term. The annual total liability for Buyer
+    Data Defaults will not exceed 100% of the Charges payable by the Buyer to the Supplier during the Call-Off Contract
+    Term. The annual total liability for all other Defaults will not exceed 100% of the Charges payable by the Buyer
+    to the Supplier during the Call-Off Contract Term. 5
+- vendor: Microsoft
+  supplier: Microsoft Limited
+  buyer: Cabinet Office
+  awarded: '2021-06-29'
+  framework: G-Cloud 12
+  notice: https://www.contractsfinder.service.gov.uk/Notice/34ce0969-557e-4a9a-9c00-7eb6402f83ce
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/79e1e245-4984-43a2-8905-c40ae5344746
+  sha256: 734a24fcbccf105539c6c46576e85fdce7d927e1c2f4c9826013c6708b4953a9
+  limbs:
+    property:
+      pct:
+      - 100
+      gbp: []
+    buyer_data:
+      pct:
+      - 100
+      gbp: []
+    other:
+      pct:
+      - 100
+      gbp: []
+  default_other: false
+  redacted: false
+  row: The annual total liability of either Party for all Property Defaults will not exceed 100% of the charges
+    payable by the Buyer to the Supplier during the Call-Off Contract Term. The annual total liability for Buyer
+    Data Defaults will not exceed 100% of the Charges payable by the Buyer to the Supplier during the Call-Off Contract
+    Term. The annual total liability for all other Defaults will not exceed 100% of the Charges payable by the Buyer
+    to the Supplier during the Call-Off Contract Term.
+- vendor: Microsoft
+  supplier: Microsoft Limited
+  buyer: Department for Work and Pensions
+  awarded: '2021-09-29'
+  framework: G-Cloud 12
+  notice: https://www.contractsfinder.service.gov.uk/Notice/f74e9205-eb58-451b-812c-bcdb8bc0dde7
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/71138683-d2cd-4c67-b24c-6ef0b877c907
+  sha256: bb0f556e1f0a1c569cd4f96f501ee358896f8519f18d9a4c2d30f583f4d31f4d
+  limbs:
+    property:
+      pct:
+      - 100
+      gbp: []
+    buyer_data:
+      pct:
+      - 100
+      gbp: []
+    other:
+      pct:
+      - 100
+      gbp: []
+  default_other: false
+  redacted: false
+  row: The annual total liability of either Party for all Property Defaults will not exceed 100% of the charges
+    payable by the Buyer to the Supplier during the Call-Off Contract Term. The annual total liability for Buyer
+    Data Defaults will not exceed 100% of the Charges payable by the Buyer to the Supplier during the Call-Off Contract
+    Term. The annual total liability for all other Defaults will not exceed 100% of the Charges payable by the Buyer
+    to the Supplier during the Call-Off Contract Term. 4
+- vendor: Microsoft
+  supplier: Microsoft Limited
+  buyer: H M Revenue & Customs
+  awarded: '2021-12-15'
+  framework: G-Cloud 12
+  notice: https://www.contractsfinder.service.gov.uk/Notice/1dd23491-3a4c-4f28-8452-4f01bc74556b
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/04f49848-eb63-4651-b14a-9676dd318a8a
+  sha256: 8c905afd89d151325f9b0d44122f18d47f173aedc354ce2d1cce0f9b001597db
+  limbs:
+    property:
+      pct: []
+      gbp: []
+    buyer_data:
+      pct: []
+      gbp: []
+    other:
+      pct: []
+      gbp: []
+  default_other: false
+  redacted: false
+  row: The annual total liability of either Party for all Property Defaults will not exceed XXXX of the charges
+    payable by the Buyer to the Supplier during the Call-Off Contract Term. The annual total liability for Buyer
+    Data Defaults will not exceed XXXX of the Charges payable by the Buyer to the Supplier during the Call-Off Contract
+    Term. The annual total liability for all other Defaults will not exceed XXXX of the Charges payable by the Buyer
+    to the Supplier during the Call-Off Contract Term.
+- vendor: Microsoft
+  supplier: Microsoft Limited
+  buyer: Ministry of Justice
+  awarded: '2022-05-20'
+  framework: G-Cloud 12
+  notice: https://www.contractsfinder.service.gov.uk/Notice/8bc81af7-04f9-4555-bd2b-b6606f7b906e
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/2dbda590-aa48-4391-b61c-910f59395a52
+  sha256: 1a4d1fc0e7d51e25d70e1ef364cf5498122db8d76ca9a7c5e6d2104a6915c2f9
+  limbs:
+    property:
+      pct:
+      - 100
+      gbp: []
+    buyer_data:
+      pct:
+      - 100
+      gbp: []
+    other:
+      pct:
+      - 100
+      gbp: []
+  default_other: false
+  redacted: false
+  row: The annual total liability of either Party for all Property Defaults will not exceed 100% of the charges
+    payable by the Buyer to the Supplier during the Call-Off Contract Term. The annual total liability for Buyer
+    Data Defaults will not exceed 100% of the Charges payable by the Buyer to the Supplier during the Call-Off Contract
+    Term. The annual total liability for all other Defaults will not exceed 100% of the Charges payable by the Buyer
+    to the Supplier during the Call-Off Contract Term.
+- vendor: Microsoft
+  supplier: Microsoft Limited
+  buyer: Cabinet Office
+  awarded: '2022-10-05'
+  framework: G-Cloud 12
+  notice: https://www.contractsfinder.service.gov.uk/Notice/3ca61b40-afb5-45be-82ef-9728e9ce613f
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/171ac627-ddae-4310-84d5-c445d0268aaf
+  sha256: 22f60b12edd77bc18dc217388487c24ada51c29737610ff28226785758c48d0a
+  limbs:
+    property:
+      pct:
+      - 100
+      gbp: []
+    buyer_data:
+      pct:
+      - 100
+      gbp: []
+    other:
+      pct:
+      - 100
+      gbp: []
+  default_other: false
+  redacted: false
+  row: The annual total liability of either Party for all Property Defaults will not exceed 100% of the charges
+    payable by the Buyer to the Supplier during the Call-Off Contract Term. The annual total liability for Buyer
+    Data Defaults will not exceed 100% of the Charges payable by the Buyer to the Supplier during the Call-Off Contract
+    Term. The annual total liability for all other Defaults will not exceed 100% of the Charges payable by the Buyer
+    to the Supplier during the Call-Off Contract Term.
+- vendor: Microsoft
+  supplier: Microsoft Limited
+  buyer: H M Revenue & Customs
+  awarded: '2022-12-22'
+  framework: G-Cloud 13
+  notice: https://www.contractsfinder.service.gov.uk/Notice/eb9a8f59-d1ac-4cda-80e1-fe4345696d06
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/35c319fb-9a6b-42e5-ae0e-bc90a4c27434
+  sha256: fa7df3f4f08ff733c6963ff723b0977fcb34407a79ca042c4003e64caae75059
+  limbs:
+    property:
+      pct:
+      - 125
+      gbp: []
+    buyer_data:
+      pct:
+      - 125
+      gbp: []
+    other:
+      pct:
+      - 125
+      gbp: []
+  default_other: true
+  redacted: false
+  row: 'Defaults by either party resulting in direct loss to the property (including technical infrastructure, assets
+    or equipment but excluding any loss or damage to Buyer Data) of the other Party will not exceed 125% of the
+    charges payable by the Buyer to the Supplier during the Call-Off Contract Term. The total liability of the Supplier
+    for Buyer Data Defaults resulting in direct loss, destruction, corruption, degradation or damage to any Buyer
+    Data will not exceed 125% of the charges payable by the Buyer to the Supplier during the Call- Off Contract
+    Term. The aggregate liability of the Supplier for all Defaults will in no event exceed 125% of the charges payable
+    by the Buyer to the Supplier during the Call-Off Contract Term. 5 DocuSign Envelope ID: 4B78E289-733E-4237-962F-36E530CC26B6'
+- vendor: Microsoft
+  supplier: Microsoft Limited
+  buyer: Department for Education
+  awarded: '2023-03-29'
+  framework: G-Cloud 13
+  notice: https://www.contractsfinder.service.gov.uk/Notice/ccf07807-2acb-4497-a9a4-91acb7e577c2
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/dee06366-267b-467f-bb34-36dfeea132ff
+  sha256: 92487b9babcd1c41077d8bdcf4bb52340d1e3cb6794c9a5bb73ea8e174d24f9f
+  limbs:
+    property:
+      pct: []
+      gbp: []
+    buyer_data:
+      pct: []
+      gbp: []
+    other:
+      pct: []
+      gbp: []
+  default_other: false
+  redacted: true
+  row: Defaults by either party resulting in direct loss to the property (including technical infrastructure, assets
+    or equipment but excluding any loss or damage to Buyer Data) of the other Party will not exceed REDACTED of
+    the charges payable by the Buyer to the Supplier during the Call-Off Contract Term. The total liability of the
+    Supplier for Buyer Data Defaults resulting in direct loss, destruction, corruption, degradation or damage to
+    any Buyer Data will not exceed REDACTED of the charges payable by the Buyer to the Supplier during the Call-Off
+    Contract Term. The aggregate liability of the Supplier for all Defaults will in no event exceed REDACTED of
+    the charges payable by the Buyer to the Supplier during the Call-Off Contract Term.
+- vendor: Microsoft
+  supplier: Microsoft Limited
+  buyer: DVSA - Driver and Vehicle Standards Agency
+  awarded: '2023-03-31'
+  framework: G-Cloud 13
+  notice: https://www.contractsfinder.service.gov.uk/Notice/c6e94429-16a4-4bb5-8fb9-cb36a58468f4
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/3afbcfb4-bb59-4c0c-98f1-7bb3a9519153
+  sha256: ef7e9fb1748457052c1566c7528d6663619c8c865ff2862dad21f6106fdc7f8b
+  limbs:
+    property:
+      pct: []
+      gbp: []
+    buyer_data:
+      pct: []
+      gbp: []
+    other:
+      pct: []
+      gbp: []
+  default_other: false
+  redacted: false
+  row: Defaults by either party resulting in direct loss to the property (including technical infrastructure, assets
+    or equipment but excluding any loss or damage to Buyer Data) of the other Party will not exceed Redacted under
+    FOIA Section 43, Commercial Interest % of the charges payable by the Buyer to the Supplier during the Call-Off
+    Contract Term. The total liability of the Supplier for Buyer Data Defaults resulting in direct loss, destruction,
+    corruption, degradation or damage to any Buyer Data will not exceed Redacted under FOIA Section 43, Commercial
+    Interest % of the charges payable by the Buyer to the Supplier during the Call-Off Contract Term. The aggregate
+    liability of the Supplier for all Defaults will in no event exceed Redacted under FOIA Section 43, Commercial
+    Interest % of the charges payable by the Buyer to the Supplier during the Call-Off Contract Term. 5
+- vendor: Microsoft
+  supplier: MICROSOFT LTD
+  buyer: Home Office
+  awarded: '2023-03-31'
+  framework: G-Cloud 13
+  notice: https://www.contractsfinder.service.gov.uk/Notice/247f7599-721b-42f5-b8b5-c405120b2ba8
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/e9e2286a-cceb-46c9-895f-03a32d5ebae2
+  sha256: 7a9e1db98ff01e4bbf1a814bb4c0a83e79d6116a8c51f1cd1291b175f17684cf
+  limbs:
+    property:
+      pct: []
+      gbp: []
+    buyer_data:
+      pct: []
+      gbp: []
+    other:
+      pct: []
+      gbp: []
+  default_other: false
+  redacted: false
+  row: Defaults by either party resulting in direct loss to the property (including technical infrastructure, assets
+    or equipment but excluding any loss or damage to Buyer Data) of the other Party will not exceed of the charges
+    payable by the Buyer to the Supplier during the Call-Off Contract Term. The total liability of the Supplier
+    for Buyer Data Defaults resulting in direct loss, destruction, corruption, degradation or damage to any Buyer
+    Data will not exceed of the charges payable by the Buyer to the Supplier during the Call-Off Contract Term.
+    The aggregate liability of the Supplier for all Defaults will in no event exceed of the charges payable by the
+    Buyer to the Supplier during the Call-Off Contract Term.
+- vendor: Microsoft
+  supplier: Microsoft Limited
+  buyer: NHS England
+  awarded: '2023-05-26'
+  framework: G-Cloud 13
+  notice: https://www.contractsfinder.service.gov.uk/Notice/75a33b2f-ecb9-4fc7-b401-9a5c5dedf650
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/5c5b6115-4a4f-4bb3-94d5-eb16d04f0bb6
+  sha256: dc219c9cc040a2feb7f4ab408f0e3365bab1e75a3aaa26fd8b61f42a526f85d3
+  limbs:
+    property:
+      pct:
+      - 100
+      gbp: []
+    buyer_data:
+      pct:
+      - 100
+      gbp: []
+    other:
+      pct:
+      - 100
+      gbp: []
+  default_other: false
+  redacted: false
+  row: Defaults by either party resulting in direct loss to the property (including technical infrastructure, assets
+    or equipment but excluding any loss or damage to Buyer Data) of the other Party will not exceed 100% of the
+    charges payable by the Buyer to the Supplier during the Call-Off Contract Term. The total liability of the Supplier
+    for Buyer Data Defaults resulting in direct loss, destruction, corruption, degradation or damage to any Buyer
+    Data will not exceed 100% of the charges payable by the Buyer to the Supplier during the Call-Off Contract Term.
+    The aggregate liability of the Supplier for all Defaults will in no event exceed 100% of the charges payable
+    by the Buyer to the Supplier during the Call-Off Contract Term.
+- vendor: Microsoft
+  supplier: MICROSOFT LIMITED
+  buyer: Crown Commercial Service
+  awarded: '2023-10-11'
+  framework: G-Cloud 13
+  notice: https://www.contractsfinder.service.gov.uk/Notice/3c3f836d-8638-40dc-b78b-460be5411c05
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/61f4a3de-9a6d-4045-8c72-5aad8bf72bc9
+  sha256: 35ca09e037b59b9a3588a830e026f8c16b9bf7bbc9fb573b63b76cff4433b2b2
+  limbs:
+    property:
+      pct:
+      - 100
+      gbp: []
+    buyer_data:
+      pct:
+      - 100
+      gbp: []
+    other:
+      pct:
+      - 100
+      gbp: []
+  default_other: false
+  redacted: false
+  row: Defaults by either party resulting in direct loss to the property (including technical infrastructure, assets
+    or equipment but excluding any loss or damage to Buyer Data) of the other Party will not exceed 100% of the
+    charges payable by the Buyer to the Supplier during the Call-Off Contract Term. The total liability of the Supplier
+    for Buyer Data Defaults resulting in direct loss, destruction, corruption, degradation or damage to any Buyer
+    Data will not exceed 100% of the charges payable by the Buyer to the Supplier during the Call-Off Contract Term.
+    The aggregate liability of the Supplier for all Defaults will in no event exceed 100% of the charges payable
+    by the Buyer to the Supplier during the Call-Off Contract Term.
+- vendor: Microsoft
+  supplier: Microsoft Limited
+  buyer: H M Revenue & Customs
+  awarded: '2023-12-29'
+  framework: G-Cloud 13
+  notice: https://www.contractsfinder.service.gov.uk/Notice/dc851cf7-a9ac-412c-9fec-5158ae87337b
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/d4eea0a7-99af-4065-b4dd-2889f3c811cc
+  sha256: 2993b4f12f0f24f67497554660d7b72ec308e847f9a2dd0d6eba14a2802721d7
+  limbs:
+    property:
+      pct: []
+      gbp: []
+    buyer_data:
+      pct: []
+      gbp: []
+    other:
+      pct: []
+      gbp: []
+  default_other: false
+  redacted: true
+  row: 'Defaults by either party resulting in direct loss to the property (including technical infrastructure, assets
+    or equipment but excluding any loss or damage to Buyer Data) of the other Party will not exceed XXXXXX of the
+    charges payable by the Buyer to the Supplier during the Call-Off Contract Term. The total liability of the Supplier
+    for Buyer Data Defaults resulting in direct loss, destruction, corruption, degradation or damage to any Buyer
+    Data will not exceed XXXXXX of the charges payable by the Buyer to the Supplier during the Call- Off Contract
+    Term. The aggregate liability of the Supplier for all Defaults will in no event exceed XXXXXX of the charges
+    payable by the Buyer to the Supplier during the Call-Off Contract Term. Main Document Only. 6 OFFICIAL DocuSign
+    Envelope ID: B3BBB0FA-A584-4CA8-8537-0AFF8823D6B7'
+- vendor: Microsoft
+  supplier: Microsoft Limited
+  buyer: Ministry of Justice
+  awarded: '2024-01-05'
+  framework: G-Cloud 13
+  notice: https://www.contractsfinder.service.gov.uk/Notice/e4fc100c-9a74-49a7-acf5-96f0437c9e10
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/99bcf445-cfa5-4515-99b9-9b4b3c24c34e
+  sha256: 0aa38545241aacc9a0f9e273fb88df2fa85d79f72453d2db69f0c2d3b67e7921
+  limbs:
+    property:
+      pct: []
+      gbp: []
+    buyer_data:
+      pct: []
+      gbp: []
+    other:
+      pct: []
+      gbp: []
+  default_other: false
+  redacted: true
+  row: '[REDACTED] 5'
+- vendor: Microsoft
+  supplier: Microsoft Limited
+  buyer: HM TREASURY
+  awarded: '2024-03-14'
+  framework: G-Cloud 13
+  notice: https://www.contractsfinder.service.gov.uk/Notice/d992ed4d-00f6-4660-a482-ae14d087d25e
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/995ec23b-bf34-4553-a2bf-c0168ef028dc
+  sha256: 7079322ca934d7d3ba6088a0218cd732560e861c432d520b3c4d4312cbbfc226
+  limbs:
+    property:
+      pct:
+      - 100
+      gbp: []
+    buyer_data:
+      pct:
+      - 100
+      gbp: []
+    other:
+      pct:
+      - 100
+      gbp: []
+  default_other: false
+  redacted: false
+  row: Defaults by either party resulting in direct loss to the property (including technical infrastructure, assets
+    or equipment but excluding any loss or damage to Buyer Data) of the other Party will not exceed 100% of the
+    charges payable by the Buyer to the Supplier during the Call-Off Contract Term. The total liability of the Supplier
+    for Buyer Data Defaults resulting in direct loss, destruction, corruption, degradation or damage to any Buyer
+    Data will not exceed 100% of the charges payable by the Buyer to the Supplier during the Call-Off Contract Term.
+    The aggregate liability of the Supplier for all Defaults will in no event exceed 100% of the charges payable
+    by the Buyer to the Supplier during the Call-Off Contract Term. 4
+- vendor: Microsoft
+  supplier: Microsoft Limited
+  buyer: Department for Education
+  awarded: '2024-04-03'
+  framework: G-Cloud 13
+  notice: https://www.contractsfinder.service.gov.uk/Notice/1282f38f-c158-4818-be45-addba073c518
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/c221b172-6338-4748-be3f-79483de36ba8
+  sha256: d77f49b46293f2e399fcf849c730278ef4287ca4d47909811b0d2919406c7f4e
+  limbs:
+    property:
+      pct: []
+      gbp: []
+    buyer_data:
+      pct: []
+      gbp: []
+    other:
+      pct: []
+      gbp: []
+  default_other: false
+  redacted: true
+  row: Defaults by either party resulting in direct loss to the property (including technical infrastructure, assets
+    or equipment but excluding any loss or damage to Buyer Data) of the other Party will not exceed REDACTED of
+    the charges payable by the Buyer to the Supplier during the Call-Off Contract Term. The total liability of the
+    Supplier for Buyer Data Defaults resulting in direct loss, destruction, corruption, degradation or damage to
+    any Buyer Data will not exceed REDACTED of the charges payable by the Buyer to the Supplier during the Call-Off
+    Contract Term. The aggregate liability of the Supplier for all Defaults will in no event exceed REDACTED of
+    the charges payable by the Buyer to the Supplier during the Call-Off Contract Term.
+- vendor: Microsoft
+  supplier: Microsoft Limited
+  buyer: DVSA - Driver and Vehicle Standards Agency
+  awarded: '2024-04-19'
+  framework: G-Cloud 13
+  notice: https://www.contractsfinder.service.gov.uk/Notice/0daa7285-0e42-421c-9d4c-e74b54699bdb
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/76f50b65-001d-4419-9e08-d279e151b571
+  sha256: b9f375e88c8684fa2b29f3d000819e302d9ded1d258b605dcdcf46a236e5edd4
+  limbs:
+    property:
+      pct:
+      - 100
+      gbp: []
+    buyer_data:
+      pct:
+      - 100
+      gbp: []
+    other:
+      pct:
+      - 100
+      gbp: []
+  default_other: false
+  redacted: false
+  row: Defaults by either party resulting in direct loss to the property (including technical infrastructure, assets
+    or equipment but excluding any loss or damage to Buyer Data) of the other Party will not exceed 100% of the
+    charges payable by the Buyer to the Supplier during the Call-Off Contract Term. The total liability of the Supplier
+    for Buyer Data Defaults resulting in direct loss, destruction, corruption, degradation or damage to any Buyer
+    Data will not exceed 100% of the charges payable by the Buyer to the Supplier during the Call-Off Contract Term.
+    The aggregate liability of the Supplier for all Defaults will in no event exceed 100% of the charges payable
+    by the Buyer to the Supplier during the Call-Off Contract Term.
+- vendor: Microsoft
+  supplier: MICROSOFT LIMITED
+  buyer: NHS Midlands & Lancashire Commissioning Support Unit
+  awarded: '2024-04-24'
+  framework: G-Cloud 13
+  notice: https://www.contractsfinder.service.gov.uk/Notice/209fce01-a006-4dd6-9fd5-3079cdf4803c
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/1ec843ad-1ac7-43ca-96a2-7d4df3e746b7
+  sha256: 34ec3b50e7d96a823075a78a0a0dc2af043d38c6a0f311eba746eb4bf15082ae
+  limbs:
+    property:
+      pct:
+      - 100
+      gbp: []
+    buyer_data:
+      pct:
+      - 100
+      gbp: []
+    other:
+      pct:
+      - 100
+      gbp: []
+  default_other: false
+  redacted: false
+  row: Defaults by either party resulting in direct loss to the property (including technical infrastructure, assets
+    or equipment but excluding any loss or damage to Buyer Data) of the other Party will not exceed 100% of the
+    charges payable by the Buyer to the Supplier during the Call-Off Contract Term. The total liability of the Supplier
+    for Buyer Data Defaults resulting in direct loss, destruction, corruption, degradation or damage to any Buyer
+    Data will not exceed 100% of the charges payable by the Buyer to the Supplier during the Call-Off Contract Term.
+    The aggregate liability of the Supplier for all Defaults will in no event exceed 100% of the charges payable
+    by the Buyer to the Supplier during the Call-Off Contract Term.
+- vendor: Microsoft
+  supplier: Microsoft Limited
+  buyer: Ministry of Justice
+  awarded: '2024-06-14'
+  framework: G-Cloud 13
+  notice: https://www.contractsfinder.service.gov.uk/Notice/f85c2878-0e5b-444c-b896-3e85c7ec98db
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/e24312bb-b5bb-4d85-a815-6e142b6d4898
+  sha256: 7cd3e22175451e5e369cc78675508cc0c002383c977a6ebcfccd14d58741f0af
+  limbs:
+    property:
+      pct:
+      - 100
+      gbp: []
+    buyer_data:
+      pct:
+      - 100
+      gbp: []
+    other:
+      pct:
+      - 100
+      gbp: []
+  default_other: false
+  redacted: false
+  row: Defaults by either party resulting in direct loss to the property (including technical infrastructure, assets
+    or equipment but excluding 4 any loss or damage to Buyer Data) of the other Party will not exceed 100% of the
+    charges payable by the Buyer to the Supplier during the Call-Off Contract Term. The total liability of the Supplier
+    for Buyer Data Defaults resulting in direct loss, destruction, corruption, degradation or damage to any Buyer
+    Data will not exceed 100% of the charges payable by the Buyer to the Supplier during the Call-Off Contract Term.
+    The aggregate liability of the Supplier for all Defaults will in no event exceed 100% of the charges payable
+    by the Buyer to the Supplier during the Call-Off Contract Term.
+- vendor: Microsoft
+  supplier: Microsoft Limited
+  buyer: COMPETITION AND MARKETS AUTHORITY
+  awarded: '2025-01-23'
+  framework: G-Cloud 14
+  notice: https://www.contractsfinder.service.gov.uk/Notice/d6171d1b-8885-436b-8699-8fd1504d7a48
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/f80e9b37-ebdc-4360-b4db-96697642e40f
+  sha256: b2d658e3f5ead4b7fe603e74ef0d3b09eba7f4df06e76def205233852d5e5cbc
+  limbs:
+    property:
+      pct:
+      - 100
+      gbp: []
+    buyer_data:
+      pct:
+      - 100
+      gbp: []
+    other:
+      pct:
+      - 100
+      gbp: []
+  default_other: false
+  redacted: false
+  row: Defaults by either party resulting in direct loss or damage to the property (including technical infrastructure,
+    assets or equipment but excluding any loss or damage to Buyer Data) of the other Party will not exceed 100%
+    of the Charges payable by the Buyer to the Supplier during the Call-Off Contract Term. The total liability of
+    the Supplier for Buyer Data Defaults resulting in direct loss, destruction, corruption, degradation of or damage
+    to any Buyer Data will not exceed 100% of the Charges payable by the Buyer to the Supplier during the Call-Off
+    Contract Term. The aggregate total liability of the Supplier for all Defaults will in no event exceed 100% of
+    the Charges payable by the Buyer to the Supplier during the Call-Off Contract Term.
+- vendor: Microsoft
+  supplier: Microsoft Limited
+  buyer: NHS SOUTH, CENTRAL AND WEST COMMISSIONING SUPPORT UNIT
+  awarded: '2025-02-26'
+  framework: G-Cloud 14
+  notice: https://www.contractsfinder.service.gov.uk/Notice/514faded-09ff-41e0-8b0a-1144fa0828e0
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/6f6705d8-1a81-4b27-ae11-2ac78e1c7b66
+  sha256: d5b44314dd14d563543531787636d9a212999598699660f4872c3447c48f9bb8
+  limbs:
+    property:
+      pct:
+      - 100
+      gbp: []
+    buyer_data:
+      pct:
+      - 100
+      gbp: []
+    other:
+      pct:
+      - 100
+      gbp: []
+  default_other: false
+  redacted: false
+  row: Defaults by either party resulting in direct loss or damage to the property (including technical infrastructure,
+    assets or equipment but excluding any loss or damage to Buyer Data) of the other Party will not exceed 100%
+    of the Charges payable by the Buyer to the Supplier during the Call-Off Contract Term. The total liability of
+    the Supplier for Buyer Data Defaults resulting in direct loss, destruction, corruption, degradation of or damage
+    to any Buyer Data will not exceed 100% of the Charges payable by the Buyer to the Supplier during the Call-Off
+    Contract Term. The aggregate total liability of the Supplier for all Defaults will in no event exceed 100% of
+    the Charges payable by the Buyer to the Supplier during the Call-Off Contract Term.
+- vendor: Microsoft
+  supplier: Microsoft Limited
+  buyer: HM TREASURY
+  awarded: '2025-03-28'
+  framework: G-Cloud 14
+  notice: https://www.contractsfinder.service.gov.uk/Notice/7b17f461-8e77-414e-a86c-a900ade0d1fc
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/59621014-9c6a-4a4f-9775-a938dd2e5434
+  sha256: 7773e34427b331cb799a89bc3f40d0e922093afa3e0c2f5437a7724c55fa87c2
+  limbs:
+    property:
+      pct:
+      - 100
+      gbp: []
+    buyer_data:
+      pct:
+      - 100
+      gbp: []
+    other:
+      pct:
+      - 100
+      gbp: []
+  default_other: false
+  redacted: false
+  row: Defaults by either party resulting in direct loss or damage to the property (including technical infrastructure,
+    assets or equipment but excluding any loss or damage to Buyer Data) of the other Party will not exceed 100%
+    of the Charges payable by the Buyer to the Supplier during the Call-Off Contract Term. The total liability of
+    the Supplier for Buyer Data Defaults resulting in direct loss, destruction, corruption, degradation of or damage
+    to any Buyer Data will not exceed 100% of the Charges payable by the Buyer to the Supplier during the Call-Off
+    Contract Term. The aggregate total liability of the Supplier for all Defaults will in no event exceed 100% of
+    the Charges payable by the Buyer to the Supplier during the Call-Off Contract Term.
+- vendor: Microsoft
+  supplier: Microsoft Limited
+  buyer: Department for Education
+  awarded: '2025-04-05'
+  framework: G-Cloud 14
+  notice: https://www.contractsfinder.service.gov.uk/Notice/401ae757-1e2d-4f3e-8e00-221f8268e955
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/4598a2e1-788f-418e-8f21-06e5806e67a1
+  sha256: 4137049241dcf2fb0df601a95c280868d51ed76cabe91f119019338b22d16e62
+  limbs:
+    property:
+      pct:
+      - 100
+      gbp: []
+    buyer_data:
+      pct:
+      - 100
+      gbp: []
+    other:
+      pct:
+      - 100
+      gbp: []
+  default_other: false
+  redacted: false
+  row: '| Defaults by either party resulting in direct loss or damage to the property (including technical infrastructure,
+    assets or equipment but excluding any loss or damage to Buyer Data) of the other Party will not exceed 100%
+    of the Charges payable by the Buyer to the Supplier during the Call-Off Contract Term. | | | | | | The total
+    liability of the Supplier for Buyer Data Defaults resulting in direct loss, destruction, corruption, degradation
+    of or damage to any Buyer Data will not exceed 100% of the Charges payable by the Buyer to the Supplier during
+    the Call-Off Contract Term. | | | | | | The aggregate total liability of the Supplier for all Defaults will
+    in no event exceed 100% of the Charges payable by the Buyer to the Supplier during the Call-Off Contract Term.
+    | +===============================+=======================================================================================================================================================================================================================================================================================================================+
+    | Buyer’s responsibilities | The Buyer''s responsibilities shall be referenced in Schedule 1 (Services). | +-------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+    | Buyer’s equipment | The Buyer’s equipment to be used with this Call-Off Contract shall be referenced in Schedule
+    1 (Services). | +-------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+'
+- vendor: Microsoft
+  supplier: Microsoft Limited
+  buyer: DVSA - Driver and Vehicle Standards Agency
+  awarded: '2025-04-16'
+  framework: G-Cloud 14
+  notice: https://www.contractsfinder.service.gov.uk/Notice/833bddb9-b5c2-4baa-bb32-58bc8a1f5ea1
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/b7e81a9e-7487-4035-854f-a42f11bcb465
+  sha256: 5815ade1726bf9105bd51ba308a34730b66e6494d5a6f31a9cc776917dda4004
+  limbs:
+    property:
+      pct:
+      - 100
+      gbp: []
+    buyer_data:
+      pct:
+      - 100
+      gbp: []
+    other:
+      pct:
+      - 100
+      gbp: []
+  default_other: false
+  redacted: false
+  row: Defaults by either party resulting in direct loss or damage to the property (including technical infrastructure,
+    assets or equipment but excluding any loss or damage to Buyer Data) of the other Party will not exceed 100%
+    of the Charges payable by the Buyer to the Supplier during the Call-Off Contract Term. The total liability of
+    the Supplier for Buyer Data Defaults resulting in direct loss, destruction, corruption, degradation of or damage
+    to any Buyer Data will not exceed 100% of the Charges payable by the Buyer to the Supplier during the Call-Off
+    Contract Term. The aggregate total liability of the Supplier for all Defaults will in no event exceed 100% of
+    the Charges payable by the Buyer to the Supplier during the Call-Off Contract Term.
+- vendor: Microsoft
+  supplier: Microsoft Limited
+  buyer: NHS England
+  awarded: '2025-05-23'
+  framework: G-Cloud 14
+  notice: https://www.contractsfinder.service.gov.uk/Notice/0604890c-4394-41c8-83c5-93bdb0c4889c
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/41d44c15-0550-4374-bd98-717c6573db92
+  sha256: d5bc4c8506dfb73c29ddfd5734f7535004dd55bc093acbe36d66fcd1e1a4d759
+  limbs:
+    property:
+      pct: []
+      gbp: []
+    buyer_data:
+      pct: []
+      gbp: []
+    other:
+      pct: []
+      gbp: []
+  default_other: false
+  redacted: false
+  row: Defaults by either party resulting in direct loss or damage to the property (including technical infrastructure,
+    assets or equipment but excluding any loss or damage to Buyer Data) of the other Party will not exceed of the
+    Charges payable by the Buyer to the Supplier during the Call-Off Contract Term. The total liability of the Supplier
+    for Buyer Data Defaults resulting in direct loss, destruction, corruption, degradation of or damage to any Buyer
+    Data will not exceed of the Charges payable by the Buyer to the Supplier during the Call-Off Contract Term.
+    The aggregate total liability of the Supplier for all Defaults will in no event exceed of the Charges payable
+    by the Buyer to the Supplier during the Call-Off Contract Term.
+- vendor: Microsoft
+  supplier: Microsoft Limited
+  buyer: Cabinet Office
+  awarded: '2025-10-31'
+  framework: G-Cloud 14
+  notice: https://www.contractsfinder.service.gov.uk/Notice/f49eab3c-5ef9-463c-a6e9-545fd3c7485b
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/764b9101-016d-4b4e-95bd-829a1fadc8f7
+  sha256: d0e7929bdda35810855a09d3bd8282ece6d415f7283ebd422a10fafb77427f7c
+  limbs:
+    property:
+      pct:
+      - 100
+      gbp: []
+    buyer_data:
+      pct:
+      - 100
+      gbp: []
+    other:
+      pct:
+      - 100
+      gbp: []
+  default_other: false
+  redacted: false
+  row: Defaults by either party resulting in direct loss or damage to the property (including technical infrastructure,
+    assets or equipment but excluding any loss or damage to Buyer Data) of the other Party will not exceed 100%
+    of the Charges payable by the Buyer to the Supplier during the Call-Off Contract Term. The total liability of
+    the Supplier for Buyer Data Defaults resulting in direct loss, destruction, corruption, degradation of or damage
+    to any Buyer Data will not exceed 100% of the Charges payable by the Buyer to the Supplier during the Call-Off
+    Contract Term. The aggregate total liability of the Supplier for all Defaults will in no event exceed 100% of
+    the Charges payable by the Buyer to the Supplier during the Call-Off Contract Term.
+- vendor: Microsoft
+  supplier: Microsoft Limited
+  buyer: NHS SOUTH, CENTRAL AND WEST COMMISSIONING SUPPORT UNIT
+  awarded: '2026-02-18'
+  framework: G-Cloud 14
+  notice: https://www.contractsfinder.service.gov.uk/Notice/9ca6445d-23ae-435a-9695-4747c17bd32b
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/4c081554-eb8e-49e3-8da3-1de409ae5b00
+  sha256: c070c6d1dde335084dd84c0d799d6990a3012f12ebb0ea01a6b138b1414793fc
+  limbs:
+    property:
+      pct:
+      - 100
+      gbp: []
+    buyer_data:
+      pct:
+      - 100
+      gbp: []
+    other:
+      pct:
+      - 100
+      gbp: []
+  default_other: false
+  redacted: false
+  row: Defaults by either party resulting in direct loss or damage to the property (including technical infrastructure,
+    assets or equipment but excluding any loss or damage to Buyer Data) of the other Party will not exceed 100%
+    of the Charges payable by the Buyer to the Supplier during the Call-Off Contract Term. The total liability of
+    the Supplier for Buyer Data Defaults resulting in direct loss, destruction, corruption, degradation of or damage
+    to any Buyer Data will not exceed 100% of the Charges payable by the Buyer to the Supplier during the Call-
+    Off Contract Term. The aggregate total liability of the Supplier for all Defaults will in no event exceed 100%
+    of the Charges payable by the Buyer to the Supplier during the Call-Off Contract Term.
+- vendor: Microsoft
+  supplier: Microsoft Ltd
+  buyer: DVSA - Driver and Vehicle Standards Agency
+  awarded: '2026-04-13'
+  framework: G-Cloud 14
+  notice: https://www.contractsfinder.service.gov.uk/Notice/9d0d51ee-e570-490c-b990-44939e20eea4
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/fa9c9b9a-1320-41c1-9ff5-eb1d943fae8b
+  sha256: 7da4d796eda3ff216ce0eb87576bff4f18e0d4ea521976f81c9487796259a9ce
+  limbs:
+    property:
+      pct:
+      - 100
+      gbp: []
+    buyer_data:
+      pct:
+      - 100
+      gbp: []
+    other:
+      pct:
+      - 100
+      gbp: []
+  default_other: false
+  redacted: false
+  row: Defaults by either party resulting in direct loss or damage to the property (including technical infrastructure,
+    assets or equipment but excluding any loss or damage to Buyer Data) of the other Party will not exceed 100%
+    of the Charges payable by the Buyer to the Supplier during the Call-Off Contract Term. The total liability of
+    the Supplier for Buyer Data Defaults resulting in direct loss, destruction, corruption, degradation of or damage
+    to any Buyer Data will not exceed 100% of the Charges payable by the Buyer to the Supplier during the Call-Off
+    Contract Term. The aggregate total liability of the Supplier for all Defaults will in no event exceed 100% of
+    the Charges payable by the Buyer to the Supplier during the Call-Off Contract Term.
+- vendor: Microsoft
+  supplier: Microsoft
+  buyer: The Insolvency Service
+  awarded: '2026-06-29'
+  framework: G-Cloud 14
+  notice: https://www.contractsfinder.service.gov.uk/Notice/66a6930f-72d1-44d2-9e29-b7d776e1f62e
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/83efb988-e889-48d6-9ef4-a7a8e3cc44eb
+  sha256: bdf0b7dfe417b950543a9fc9da3a190669455af5af8709a0ab7f81ef8d0b7cbb
+  limbs:
+    property:
+      pct:
+      - 100
+      gbp: []
+    buyer_data:
+      pct:
+      - 100
+      gbp: []
+    other:
+      pct:
+      - 100
+      gbp: []
+  default_other: false
+  redacted: false
+  row: Defaults by either party resulting in direct loss or damage to the property (including technical infrastructure,
+    assets or equipment but excluding any loss or damage to Buyer Data) of the other Party will not exceed 100%
+    of the Charges payable by the Buyer to the Supplier during the Call-Off Contract Term. The total liability of
+    the Supplier for Buyer Data Defaults resulting in direct loss, destruction, corruption, degradation of or damage
+    to any Buyer Data will not exceed 100% of the Charges payable by the Buyer to the Supplier during the Call-Off
+    Contract Term. The aggregate total liability of the Supplier for all Defaults will in no event exceed 100% of
+    the Charges payable by the Buyer to the Supplier during the Call-Off Contract Term.
+- vendor: Microsoft
+  supplier: Microsoft Limited
+  buyer: Intellectual Property Office
+  awarded: '2026-06-29'
+  framework: G-Cloud 14
+  notice: https://www.contractsfinder.service.gov.uk/Notice/bdfc6514-a358-4016-b3cb-beabccf969e5
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/fe686340-f2ca-47cf-aec1-aed1b5c61b07
+  sha256: caafd1b9f4ba1eb4efa2c4927bd2b298e8fd073b8b0ecb80c759c7b094b655de
+  limbs:
+    property:
+      pct: []
+      gbp: []
+    buyer_data:
+      pct: []
+      gbp: []
+    other:
+      pct: []
+      gbp: []
+  default_other: false
+  redacted: true
+  row: '| REDACTED | +===============================+==============================================================================================================+
+    | Buyer’s responsibilities | The Buyer''s responsibilities shall be referenced in Schedule 1 (Services). | +-------------------------------+--------------------------------------------------------------------------------------------------------------+
+    | Buyer’s equipment | The Buyer’s equipment to be used with this Call-Off Contract shall be referenced in Schedule
+    1 (Services). | +-------------------------------+--------------------------------------------------------------------------------------------------------------+'
+- vendor: Microsoft
+  supplier: Microsoft Limited
+  buyer: DVLA - Driver & Vehicle Licensing Agency
+  awarded: '2026-08-05'
+  framework: G-Cloud 14
+  notice: https://www.contractsfinder.service.gov.uk/Notice/14d0de24-a1c1-4891-ac42-5b3ecea8f629
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/6f62e12b-39de-4b28-a6c7-f1acc6cf17ed
+  sha256: c5293b101f2281705a9e25748e20fb0d1f5ce21a9bcefc60765d61bf361f55d1
+  limbs:
+    property:
+      pct:
+      - 100
+      gbp: []
+    buyer_data:
+      pct:
+      - 100
+      gbp: []
+    other:
+      pct:
+      - 100
+      gbp: []
+  default_other: false
+  redacted: false
+  row: Defaults by either party resulting in direct loss or damage to the property (including technical infrastructure,
+    assets or equipment but excluding any loss or damage to Buyer Data) of the other Party will not exceed 100%
+    of the Charges payable by the Buyer to the Supplier during the Call-Off Contract Term. The total liability of
+    the Supplier for Buyer Data Defaults resulting in direct loss, destruction, corruption, degradation of or damage
+    to any Buyer Data will not exceed 100% of the Charges payable by the Buyer to the Supplier during the Call-Off
+    Contract Term. The aggregate total liability of the Supplier for all Defaults will in no event exceed 100% of
+    the Charges payable by the Buyer to the Supplier during the Call-Off Contract Term.
+- vendor: MongoDB
+  supplier: MONGODB LIMITED
+  buyer: HM REVENUE & CUSTOMS
+  awarded: '2018-11-11'
+  framework: G-Cloud 10
+  notice: https://www.contractsfinder.service.gov.uk/Notice/37687aa6-fe47-4cc9-adac-a12bdb3b1174
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/578b9919-314e-41e1-8d43-8828a0cc7085
+  sha256: 41e5fdd4ae5d7662d3a27d426547a31de564c52c3f6f8bfb0b98c8e1ea78396c
+  limbs:
+    property:
+      pct: []
+      gbp: []
+    buyer_data:
+      pct: []
+      gbp: []
+    other:
+      pct:
+      - 125
+      gbp:
+      - 1000000
+      - 5000000
+  default_other: false
+  redacted: false
+  row: ': | The annual total liability of either party for all Property defaults will not exceed the charges payable
+    by the Buyer to the supplier during the call-off contract term. | | | | | | The annual total liability for Buyer
+    Data defaults will not exceed the charges payable by the buyer to the supplier during the Call off contract
+    term. | | | | | | The annual total liability for all other defaults will not exceed 125% of the Charges payable
+    by the Buyer to the Supplier during the Call-Off Contract Term. | +------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+    | Insurance: | The insurance(s) required will be: | | | | | | - [a minimum insurance period of [6 years] following
+    the expiration or Ending of this Call-Off Contract] | | | | | | - [Professional indemnity insurance cover to
+    be held by the Supplier and by any agent, Subcontractor or consultant involved in the supply of the G-Cloud
+    Services. This professional indemnity insurance cover will have a minimum limit of indemnity of £1,000,000 for
+    each individual claim or any higher limit the Buyer requires (and as required by Law)] | | | | | | - [employers''
+    liability insurance with a minimum limit of £5,000,000 or any higher minimum limit required by Law] | +------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+    | Force majeure: | A Party may End this Call-Off Contract if the Other Party is affected by a Force Majeure
+    Event that lasts for more than 15 consecutive days. | +------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+    | Audit:'
+- vendor: MongoDB
+  supplier: MONGODB LIMITED
+  buyer: THE DEPARTMENT FOR TRANSPORT
+  awarded: '2020-10-31'
+  framework: G-Cloud 12
+  notice: https://www.contractsfinder.service.gov.uk/Notice/e1375e67-26ca-4f20-afa8-ac963592beb4
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/9b63015e-a718-41c2-87ba-3042f21cc716
+  sha256: 4cd51c0fb311b2c8f5d0f5b7298b1261c394367dc07c68e3d938556159fff3ef
+  limbs:
+    property:
+      pct: []
+      gbp: []
+    buyer_data:
+      pct:
+      - 125
+      gbp: []
+    other:
+      pct:
+      - 125
+      gbp: []
+  default_other: true
+  redacted: false
+  row: The annual total liability of either Party for all Property defaults will not exceed two times this Call-Off
+    Value. The annual total liability for Buyer Data defaults will not exceed 125% the Charges payable by the Buyer
+    to the Supplier during the Call-Off Contract Term. The annual total liability for all other defaults will not
+    exceed the greater of 125% of the Charges payable by the Buyer to the Supplier during the Call-Off Contract
+    Term.
+- vendor: MongoDB
+  supplier: MongoDB Limited
+  buyer: Department for Work and Pensions
+  awarded: '2021-11-07'
+  framework: G-Cloud 12
+  notice: https://www.contractsfinder.service.gov.uk/Notice/8e1cb37e-ea61-4a94-bfe7-65da308a493e
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/0c4adfbf-3c8e-4801-9354-c15e18f5f5dc
+  sha256: 66ddf174ed06e3ebbce1284bb661ca3a98f46a5d6a4415f569dda365c7c3c1f3
+  limbs:
+    property:
+      pct: []
+      gbp:
+      - 1000000
+    buyer_data:
+      pct:
+      - 100
+      gbp: []
+    other:
+      pct:
+      - 100
+      gbp:
+      - 1000000
+      - 1000000
+      - 5000000
+  default_other: false
+  redacted: false
+  row: '| The annual total liability of either Party for all Property Defaults will not exceed £1 million. | | |
+    | | | The annual total liability for Buyer Data Defaults will not exceed 100% of the Charges payable by the
+    Buyer to the Supplier during the Call-Off Contract Term (whichever is the greater). | | | | | | The annual total
+    liability for all other Defaults will not exceed the greater of £1 million or 100% of the Charges payable by
+    the Buyer to the Supplier during the Call-Off Contract Term (whichever is the greater). | +=============================+================================================================================================================================================================================================================================================================================================================================================================+
+    | Insurance | The insurance(s) required will be: | | | | | | - a minimum insurance period of 6 years following
+    the expiration or Ending of this Call-Off Contract | | | | | | - professional indemnity insurance cover to be
+    held by the Supplier and by any agent, Subcontractor or consultant involved in the supply of the G-Cloud Services.
+    This professional indemnity insurance cover will have a minimum limit of indemnity of £1,000,000 for each individual
+    claim or any higher limit the Buyer requires (and as required by Law) | | | | | | - employers'' liability insurance
+    with a minimum limit of £5,000,000 or any higher minimum limit required by | | | | | | Law | +-----------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+    | Force majeure | A Party may End this Call-Off Contract if the Other Party is affected by a Force Majeure Event
+    that lasts for more than 60 consecutive days. | +-----------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+- vendor: MongoDB
+  supplier: MongoDB
+  buyer: Department for Work and Pensions
+  awarded: '2022-03-31'
+  framework: G-Cloud 12
+  notice: https://www.contractsfinder.service.gov.uk/Notice/8922f5d2-505a-498a-9bf7-5fc279c8ad9c
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/f7a2ccff-d749-4e0f-943f-60225a3f786c
+  sha256: 86712841bf84340f1059fa67cdeefaf9111cbac207062fc7a6edf5c580d969b5
+  limbs:
+    property:
+      pct: []
+      gbp:
+      - 1000000
+    buyer_data:
+      pct:
+      - 100
+      gbp: []
+    other:
+      pct:
+      - 100
+      gbp:
+      - 1000000
+  default_other: false
+  redacted: false
+  row: The annual total liability of either Party for all Property Defaults will not exceed £1 million. The annual
+    total liability for Buyer Data Defaults will not exceed 100% of the Charges payable by the Buyer to the Supplier
+    during the Call-Off Contract Term. The annual total liability for all other Defaults will not exceed the greater
+    of £1 million or 100% of the Charges payable by the Buyer to the Supplier during the Call-Off Contract Term.
+- vendor: MongoDB
+  supplier: MongoDB lIMITED
+  buyer: Department for Work and Pensions
+  awarded: '2022-04-01'
+  framework: G-Cloud 12
+  notice: https://www.contractsfinder.service.gov.uk/Notice/37c8f29f-7318-4347-9ec7-aca99042c198
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/d43e6f3a-76a5-4c93-a7bc-a870fb26017c
+  sha256: 53bfb156a129f0c93c8b2a4c0fb68eaae2e4cc8a848369cab45453e49fcb1a3a
+  limbs:
+    property:
+      pct: []
+      gbp:
+      - 1000000
+    buyer_data:
+      pct:
+      - 100
+      gbp: []
+    other:
+      pct:
+      - 100
+      gbp:
+      - 1000000
+  default_other: false
+  redacted: false
+  row: The annual total liability of either Party for all Property Defaults will not exceed £1 million. The annual
+    total liability for Buyer Data Defaults will not exceed 100% of the Charges payable by the Buyer to the Supplier
+    during the Call-Off Contract Term. The annual total liability for all other Defaults will not exceed the greater
+    of £1 million or 100% of the Charges payable by the Buyer to the Supplier during the Call-Off Contract Term.
+- vendor: MongoDB
+  supplier: MongoDB Limited
+  buyer: Health Education England
+  awarded: '2022-08-08'
+  framework: G-Cloud 12
+  notice: https://www.contractsfinder.service.gov.uk/Notice/56bbd3d7-179f-4332-8de1-83840ee747f6
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/ee7b634d-9464-4373-8b47-b5383e24ea56
+  sha256: 758aee0dae752524098ab321596ecc723697ff23b68382639842e03fd7a756d9
+  limbs:
+    property:
+      pct: []
+      gbp:
+      - 1000000
+    buyer_data:
+      pct:
+      - 100
+      gbp:
+      - 100
+    other:
+      pct:
+      - 100
+      gbp: []
+  default_other: false
+  redacted: false
+  row: The annual total liability of either Party for all Property Defaults will not exceed £1,000,000.00 The annual
+    total liability for Buyer Data Defaults will not exceed £100% of the Charges payable by the Buyer to the Supplier
+    during the Call-Off Contract Term. The annual total liability for all other Defaults will not exceed 100% of
+    the Charges payable by the Buyer to the Supplier during the Call-Off Contract Term.
+- vendor: MongoDB
+  supplier: MongoDB LIMITED
+  buyer: Manchester University NHS Foundation Trust
+  awarded: '2023-03-24'
+  framework: G-Cloud 13
+  notice: https://www.contractsfinder.service.gov.uk/Notice/93ef1af4-4e20-4c08-803b-1f0a8ae368da
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/3dc35011-d529-4b0b-b450-31730023d0fe
+  sha256: dd9857b07c1d1f4398484ac6f2d245da7dfa34d6f6d98748088e09bb6cc679b9
+  limbs:
+    property:
+      pct: []
+      gbp: []
+    buyer_data:
+      pct:
+      - 100
+      gbp: []
+    other:
+      pct:
+      - 100
+      gbp: []
+  default_other: false
+  redacted: false
+  row: 'Notwithstanding Section 24 hereof: The annual total liability of either Party for all Property Defaults
+    will not exceed twice the fees payable by the Buyer to the Supplier during the Call-Off Contract Term The annual
+    total liability for Buyer Data Defaults will not exceed 100% of the Charges payable by the Buyer to the Supplier
+    during the Call-Off Contract Term. The annual total liability of the Supplier for all other Defaults will not
+    exceed 100% of the Charges payable by the Buyer to the Supplier during the Call-Off Contract Term.'
+- vendor: MongoDB
+  supplier: MongoDB Limited
+  buyer: Department for Work and Pensions
+  awarded: '2023-04-01'
+  framework: G-Cloud 13
+  notice: https://www.contractsfinder.service.gov.uk/Notice/f992a986-cf2f-4dc5-8536-bd2807365c46
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/56c921b1-c5d5-42f3-a5d1-6c31b80f93fe
+  sha256: f40264f557356d47574d3e354105d944fc56f1490b0ae703f89d67d6f2cdca4e
+  limbs:
+    property:
+      pct: []
+      gbp: []
+    buyer_data:
+      pct:
+      - 100
+      gbp: []
+    other:
+      pct:
+      - 100
+      gbp: []
+  default_other: false
+  redacted: false
+  row: 'Notwithstanding Section 24 hereof: The annual total liability of either Party for all Property Defaults
+    will not exceed twice the fees payable by the Buyer to the Supplier during the Call-Off Contract Term. The annual
+    total liability for Buyer Data Defaults will not exceed 100% of the Charges payable by the Buyer to the Supplier
+    during the Call-Off Contract Term. The annual total liability of the Supplier for all other Defaults will not
+    exceed 100% of the Charges payable by the Buyer to the Supplier during the Call-Off Contract Term. 6'
+- vendor: MongoDB
+  supplier: MongoDB Limited
+  buyer: Department for Work and Pensions
+  awarded: '2023-04-01'
+  framework: G-Cloud 13
+  notice: https://www.contractsfinder.service.gov.uk/Notice/f054f2ab-b6d1-4de9-ae98-ba437db784e3
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/65e604cb-7a84-41c2-aec2-dcfa421a74d5
+  sha256: 5c0a348c0e48cf859e4d02571b8688076f0b804f6a2e41ffbc901249cc2b59ef
+  limbs:
+    property:
+      pct: []
+      gbp: []
+    buyer_data:
+      pct:
+      - 100
+      gbp: []
+    other:
+      pct:
+      - 100
+      gbp: []
+  default_other: false
+  redacted: false
+  row: 'Notwithstanding Section 24 hereof: The annual total liability of either Party for all Property Defaults
+    will not exceed twice the fees payable by the Buyer to the Supplier during the Call-Off Contract Term. The annual
+    total liability for Buyer Data Defaults will not exceed 100% of the Charges payable by the Buyer to the Supplier
+    during the Call-Off Contract Term. The annual total liability of the Supplier for all other Defaults will not
+    exceed 100% of the Charges payable by the Buyer to the Supplier during the Call-Off Contract Term. 7'
+- vendor: MongoDB
+  supplier: MongoDB Ltd
+  buyer: DVLA - Driver & Vehicle Licensing Agency
+  awarded: '2023-06-19'
+  framework: G-Cloud 13
+  notice: https://www.contractsfinder.service.gov.uk/Notice/a667a419-a297-40de-8c88-e96aaa2cb469
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/95497fc7-814b-49cb-828f-88c24dc5345d
+  sha256: 78d2cd7b589cf5a004cb53fccb833d95c816dd4a18b5a5571e97eacd7d960cd1
+  limbs:
+    property:
+      pct: []
+      gbp: []
+    buyer_data:
+      pct:
+      - 100
+      gbp: []
+    other:
+      pct:
+      - 100
+      gbp: []
+  default_other: false
+  redacted: false
+  row: 'Notwithstanding Section 24 hereof: Defaults by either party resulting in direct loss to the property (including
+    technical infrastructure, assets or equipment but excluding any loss or damage to Buyer Data) of the other Party
+    will not exceed twice the fees payable by the Buyer to the Supplier during the Call-Off Contract Term. The annual
+    total liability of the Supplier for Buyer Data Defaults resulting in direct loss, destruction, corruption, degradation
+    or damage to any Buyer Data will not exceed 100%e of the Charges payable by the Buyer to the Supplier during
+    the Call- Off Contract Term (whichever is the greater). The annual total liability of the Supplier for all other
+    Defaults will not exceed 100% of the Charges payable by the Buyer to the Supplier during the Call-Off Contract
+    Term (whichever is the greater). 6'
+- vendor: MongoDB
+  supplier: MongoDB Limited
+  buyer: NHS England
+  awarded: '2023-08-04'
+  framework: G-Cloud 13
+  notice: https://www.contractsfinder.service.gov.uk/Notice/d8783890-a21a-453c-bdba-66a69b16b51a
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/be75c4a5-72db-4e3d-b8cb-f47d07931e37
+  sha256: 129d64cdebc4419240e10bdc9d6782096c838c8530c4ed25175e24095147e0b8
+  limbs:
+    property:
+      pct: []
+      gbp:
+      - 1000000
+    buyer_data:
+      pct:
+      - 125
+      gbp: []
+    other:
+      pct:
+      - 125
+      gbp: []
+  default_other: true
+  redacted: false
+  row: Defaults by either party resulting in direct loss to the property (including technical infrastructure, assets
+    or equipment but excluding any loss or damage to Buyer Data) of the other Party will not exceed £1,000,000.00
+    per year. The annual total liability of the Supplier for Buyer Data Defaults resulting in direct loss, destruction,
+    corruption, degradation or damage to any Buyer Data will not exceed 125% of the Charges payable by the Buyer
+    to the Supplier during the Call- Off Contract Term. The annual total liability of the Supplier for all other
+    Defaults will not exceed the greater of 125% of the Charges payable by the Buyer to the Supplier during the
+    Call-Off Contract Term.
+- vendor: MongoDB
+  supplier: MongoDB Limited
+  buyer: Department for Work and Pensions
+  awarded: '2024-02-01'
+  framework: G-Cloud 13
+  notice: https://www.contractsfinder.service.gov.uk/Notice/873d43cc-6d4c-437a-8680-91b5d7ac6b47
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/8fcfdfc7-3378-48a9-b461-1d7381b7bf4e
+  sha256: f755a886b08832bb2497a575a6f65bef3d7360acb8e35b17decc5394e0ca2e97
+  limbs:
+    property:
+      pct: []
+      gbp: []
+    buyer_data:
+      pct:
+      - 100
+      gbp: []
+    other:
+      pct:
+      - 100
+      gbp: []
+  default_other: false
+  redacted: false
+  row: 'Notwithstanding Section 24 of Part B: Defaults by either party resulting in direct loss to the property
+    (including technical infrastructure, assets or equipment but excluding any loss or damage to Buyer Data) of
+    the other Party will not exceed twice the fees payable by the Buyer to the Supplier during the Call-Off Contract
+    Term. The annual total liability of the Supplier for Buyer Data Defaults resulting in direct loss, destruction,
+    corruption, degradation or damage to any Buyer Data will not exceed 100% of the Charges payable by the Buyer
+    to the Supplier during the Call-Off Contract Term. The annual total liability of the Supplier for all other
+    Defaults will not exceed 100% of the Charges payable by the Buyer to the Supplier during the Call-Off Contract
+    Term.'
+- vendor: MongoDB
+  supplier: MongoDB Ltd
+  buyer: Manchester University NHS Foundation Trust
+  awarded: '2024-03-04'
+  framework: G-Cloud 13
+  notice: https://www.contractsfinder.service.gov.uk/Notice/426e49cb-049c-4040-8ecc-263be5407a6b
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/d49e40e8-956d-443f-973c-d477f4c2469e
+  sha256: 00296941f78a3ea4fb2294eeae66bf26186d22cac69e13a099fb47e960dd15e2
+  limbs:
+    property:
+      pct: []
+      gbp: []
+    buyer_data:
+      pct:
+      - 100
+      gbp: []
+    other:
+      pct:
+      - 100
+      gbp: []
+  default_other: false
+  redacted: false
+  row: Defaults by either party resulting in direct loss to the property (including technical infrastructure, assets
+    or equipment but excluding any loss or damage to Buyer Data) of the other Party will not exceed twice the fees
+    payable by the Buyer to the Supplier during the Call-Off Contract Term. The annual total liability of the Supplier
+    for Buyer Data Defaults resulting in direct loss, destruction, corruption, degradation or damage to any Buyer
+    Data will not exceed 100% of the Charges payable by the Buyer to the Supplier during the Call- Off Contract
+    Term . The annual total liability of the Supplier for all other Defaults will not exceed 100% of the Charges
+    payable by the Buyer to the Supplier during the Call-Off Contract Term . 7
+- vendor: MongoDB
+  supplier: MongoDB UK Limited
+  buyer: DVLA - Driver & Vehicle Licensing Agency
+  awarded: '2024-05-13'
+  framework: G-Cloud 13
+  notice: https://www.contractsfinder.service.gov.uk/Notice/7096056f-f4d8-470d-bf04-c81e1991545e
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/61c473a8-f9e2-4989-8684-8fa4d3b8ea34
+  sha256: 4f911ae7640963b38692dd5c0152ba3f2d2b1de3f82054f681e99f270f9e41f6
+  limbs:
+    property:
+      pct: []
+      gbp: []
+    buyer_data:
+      pct:
+      - 100
+      gbp: []
+    other:
+      pct:
+      - 100
+      gbp: []
+  default_other: false
+  redacted: false
+  row: 'Notwithstanding Section 24 hereof: Defaults by either party resulting in direct loss to the property (including
+    technical infrastructure, assets or equipment but excluding any loss or damage to Buyer Data) of the other Party
+    will not exceed twice the fees payable by the Buyer to the Supplier during the Call-Off Contract Term. The annual
+    total liability of the Supplier for Buyer Data Defaults resulting in direct loss, destruction, corruption, degradation
+    or damage to any Buyer Data will not exceed 100%e of the Charges payable by the Buyer to the Supplier during
+    the Call- Off Contract Term (whichever is the greater). The annual total liability of the Supplier for all other
+    Defaults will not exceed 100% of the Charges payable by the Buyer to the Supplier during the Call-Off Contract
+    Term (whichever is the greater).'
+- vendor: MongoDB
+  supplier: MongoDB Limited
+  buyer: NHS England
+  awarded: '2024-10-08'
+  framework: G-Cloud 13
+  notice: https://www.contractsfinder.service.gov.uk/Notice/b208ea4f-90f8-468a-9d0f-c04974d4e8c6
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/ffbaf955-2dab-482e-b6bc-d750fd23d4a8
+  sha256: 5835f1dfb9f06e3fdef51a678167ad73ae2129f96fb5e4fe0e56474844b00298
+  limbs:
+    property:
+      pct: []
+      gbp: []
+    buyer_data:
+      pct: []
+      gbp: []
+    other:
+      pct: []
+      gbp: []
+  default_other: false
+  redacted: false
+  row: The annual total liability of either Party for all Property Defaults will not exceed payable by the Buyer
+    to the Supplier during the Call-Off Contract Term. The annual total liability for Buyer Data Defaults will not
+    exceed of the Charges payable by the Buyer to the Supplier during the Call-Off Contract Term (whichever is the
+    greater). The annual total liability for all other Defaults will not exceed the greater of of the Charges payable
+    by the Buyer to the Supplier during the Call-Off Contract Term.
+- vendor: MongoDB
+  supplier: MongoDB Ltd
+  buyer: H M REVENUE & CUSTOMS
+  awarded: '2024-10-31'
+  framework: G-Cloud 13
+  notice: https://www.contractsfinder.service.gov.uk/Notice/5f64593d-1219-417e-9eb9-cb0f5c6ca3b5
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/4f008550-a221-487c-9bc8-9ceaa95359a7
+  sha256: bfc6638e7169447e93067c6c0c8e7bb05a73dce6bbc8fdc4639e368397894e88
+  limbs:
+    property:
+      pct: []
+      gbp: []
+    buyer_data:
+      pct:
+      - 100
+      gbp: []
+    other:
+      pct:
+      - 100
+      gbp: []
+  default_other: false
+  redacted: false
+  row: Defaults by either party resulting in direct loss to the property (including technical infrastructure, assets
+    or equipment but excluding any loss or damage to Buyer Data) of the other Party will not exceed twice the fees
+    payable by the Buyer to the Supplier during the Call-Off Contract Term. The annual total liability of the Supplier
+    for Buyer Data Defaults resulting in direct loss, destruction, corruption, degradation or damage to any Buyer
+    Data will not exceed 100% of the Charges payable by the Buyer to the Supplier during the Call- Off Contract
+    Term. The annual total liability of the Supplier for all other Defaults will not exceed the greater 100% of
+    the Charges payable by the Buyer to the Supplier during the Call-Off Contract Term (whichever is the greater).
+- vendor: MongoDB
+  supplier: MongoDB Limited
+  buyer: DVLA - Driver & Vehicle Licensing Agency
+  awarded: '2025-06-10'
+  framework: G-Cloud 14
+  notice: https://www.contractsfinder.service.gov.uk/Notice/db439243-fe80-45f0-9cb6-c4a656c6d0a0
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/b9c8704d-9429-4a2d-b685-69264321f5f0
+  sha256: 739c8486d5952d038b83ca8450213338feed962c6fade4587305a90b9f4f775d
+  limbs:
+    property:
+      pct: []
+      gbp: []
+    buyer_data:
+      pct:
+      - 100
+      gbp: []
+    other:
+      pct:
+      - 100
+      gbp: []
+  default_other: false
+  redacted: false
+  row: 'Notwithstanding Section 24 hereof: Defaults by either party resulting in direct loss or damage to the property
+    (including technical infrastructure, assets or equipment but excluding any loss or damage to Buyer Data) of
+    the other Party will not exceed twice the Charges payable by the Buyer to the Supplier during the Call-Off Contract
+    Term. The annual total liability of the Supplier for Buyer Data Defaults resulting in direct loss, destruction,
+    corruption, degradation or damage to any Buyer Data will not exceed 100% of the Charges payable by the Buyer
+    to the Supplier during the Call- Off Contract Term (whichever is the greater). The annual total liability of
+    the Supplier for all other Defaults will not exceed 100% of the Charges payable by the Buyer to the Supplier
+    during the Call-Off Contract Term.'
+- vendor: Oracle
+  supplier: Oracle Corporation UK Limited
+  buyer: Foreign Commonwealth and Development Office
+  awarded: '2026-08-19'
+  framework: G-Cloud 14
+  notice: https://www.contractsfinder.service.gov.uk/Notice/f44f84b4-0de0-4c61-960d-c1fc49898e16
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/90e9fa10-8496-4c51-bcd3-2c272df7adc5
+  sha256: 51453b1f7fbeebee9936aa8d77ae0f758d819425bbe904c0ee7af7cc069ecd69
+  limbs:
+    property:
+      pct:
+      - 50
+      gbp: []
+    buyer_data:
+      pct:
+      - 125
+      gbp: []
+    other:
+      pct:
+      - 125
+      gbp: []
+  default_other: true
+  redacted: false
+  row: Defaults by either party resulting in direct loss or damage to the property (including technical infrastructure,
+    assets or equipment but excluding any loss or damage to Buyer Data) of the other Party will not exceed fifty
+    percent (50%) of the Charges payable by the Buyer to the Supplier during the Call- Off Contract Term. The annual
+    total liability of the Supplier for Buyer Data Defaults resulting in direct loss, destruction, corruption, degradation
+    of or damage to any Buyer Data will not exceed one hundred and twenty-five percent (125%) of the Charges payable
+    by the Buyer to the Supplier during the Call-Off Contract Term. The annual total liability of the Supplier for
+    all other Defaults will not exceed one hundred and twenty-five percent (125%) of the Charges payable by the
+    Buyer to the Supplier during the Call-Off Contract Term. Buyer’s The Buyer is responsible for matters specified
+    in the Supplier Terms. In responsibilities addition, the Buyer must comply with the obligations set out below
+    in Schedule 1.
+- vendor: Qualtrics
+  supplier: Qualtrics LLC
+  buyer: Department of Health and Social Care (T&T)
+  awarded: '2020-12-19'
+  framework: G-Cloud 12
+  notice: https://www.contractsfinder.service.gov.uk/Notice/0cce7412-cf49-4890-9cdf-f912d8ea6930
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/05cdc050-abec-460f-a42f-52394a3d8f5f
+  sha256: 5e428df872064fd463046503ccaa4cfd59c1ef9329d63f1b12a624930ad4af95
+  limbs:
+    property:
+      pct: []
+      gbp: []
+    buyer_data:
+      pct: []
+      gbp: []
+    other:
+      pct: []
+      gbp: []
+  default_other: false
+  redacted: false
+  row: Defaults will not exceed not exceed of the Charges payable by the Buyer to the Supplier during the Call-Off
+    Contract Term . The annual total liability for Buyer Data Defaults will not exceed of the Charges payable by
+    the Buyer to the Supplier during the Call-Off Contract Term (whichever is the greater). 7
+- vendor: Qualtrics
+  supplier: Qualtrics, LLC
+  buyer: 'Cabinet Office : Cabinet Office'
+  awarded: '2021-03-31'
+  framework: G-Cloud 12
+  notice: https://www.contractsfinder.service.gov.uk/Notice/cb226da1-c2fe-4a9b-b166-75c2910ea99b
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/c9bf51ce-cac8-45af-945e-b3cc2bc9764c
+  sha256: f427d89dda55091a3159015f577310a9856c4a6e36bec320157b375d0e94fa0b
+  limbs:
+    property:
+      pct: []
+      gbp: []
+    buyer_data:
+      pct:
+      - 125
+      gbp: []
+    other:
+      pct: []
+      gbp: []
+  default_other: false
+  redacted: false
+  row: The annual total liability for Buyer Data Defaults will not exceed 125% of the Charges payable by the Buyer
+    to the Supplier during the Call-Off Contract Term.
+- vendor: Qualtrics
+  supplier: Qualtrics LLC
+  buyer: Department of Health and Social Care (T&T)
+  awarded: '2021-08-20'
+  framework: G-Cloud 12
+  notice: https://www.contractsfinder.service.gov.uk/Notice/2861e5b0-a199-442e-9e07-8cf2e08ba74f
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/41cd8d31-a16b-4883-9d57-133964273d22
+  sha256: 97ba1d58e2609da25fd2ee616b7d647a1cc22d372a2a50c193fb735512354f38
+  limbs:
+    property:
+      pct: []
+      gbp: []
+    buyer_data:
+      pct:
+      - 100
+      gbp: []
+    other:
+      pct:
+      - 100
+      gbp: []
+  default_other: false
+  redacted: false
+  row: The total liability for Buyer Data Defaults will not exceed 100% of the Charges payable by the Buyer to the
+    Supplier during the Call-Off Contract Term (whichever is the greater). The total liability for all other Defaults
+    will not exceed 100% of the Charges payable by the Buyer to the Supplier during the Call-Off Contract Term (whichever
+    is the greater).
+- vendor: Qualtrics
+  supplier: Qualtrics, LLC
+  buyer: H M Revenue & Customs
+  awarded: '2022-11-16'
+  framework: G-Cloud 12
+  notice: https://www.contractsfinder.service.gov.uk/Notice/0348d7d1-5343-48e8-8f2a-1e28dfa67bbd
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/d2895035-bec8-4ce2-96fb-23a2f8bfb8ac
+  sha256: 37cf185f119fe36e9705a3473ad3bcc34f6a585510ad76cb92a0ea1d89af5a55
+  limbs:
+    property:
+      pct: []
+      gbp: []
+    buyer_data:
+      pct: []
+      gbp: []
+    other:
+      pct:
+      - 100
+      gbp:
+      - 1000000
+      - 1000000
+  default_other: false
+  redacted: false
+  row: The annual aggregate liability of either Party for all defaults resulting in direct loss of or damage to
+    the property of the other Party (including technical infrastructure, assets, equip- ment or IPR but excluding
+    any loss or damage to the Cus- tomer Data or Customer Personal Data) under or in connec- tion with this Call–Off
+    Agreement shall in no event exceed £1 million. The annual aggregate liability for all defaults resulting in
+    direct loss, destruction, corruption, degradation or damage to the Customer Data or the Customer Personal Data
+    or any copy of such Customer Data, caused by the Supplier's default under or in connection with this Call– Off
+    Agreement shall in no event exceed £1million of the Charges payable by the Cus- tomer to the Supplier during
+    the Call–Off Agreement Period. The annual aggregate liability under this Call–Off Agreement of either Party
+    for all defaults shall in no event exceed the greater of one hundred percent (100%) per cent of the Charges
+    payable by the Customer to the Supplier during the Call–Off Agreement Period.
+- vendor: Qualtrics
+  supplier: Qualtrics LLC
+  buyer: Home Office
+  awarded: '2023-03-31'
+  framework: G-Cloud 13
+  notice: https://www.contractsfinder.service.gov.uk/Notice/6c1cdd3f-bfcd-4e8d-b503-adf6653cacca
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/f72116b2-5f31-4f17-837a-a0e4c5fb8143
+  sha256: cb49531e3fda1f8b8d13478568672cd02bd43fa4c6a66f3b9f56f8435e3fa9f3
+  limbs:
+    property:
+      pct: []
+      gbp: []
+    buyer_data:
+      pct: []
+      gbp: []
+    other:
+      pct: []
+      gbp: []
+  default_other: false
+  redacted: false
+  row: Defaults by either party resulting in direct loss to the property (including technical infrastructure, assets
+    or equipment but excluding any loss or damage to Buyer Data) of the other Party will not exceed per year. The
+    annual total liability of the Supplier for Buyer Data Defaults resulting in direct loss, destruction, corruption,
+    degradation, or damage to any Buyer Data will not exceed or of the Charges payable by the Buyer to the Supplier
+    during the Call-Off Contract Term (whichever is the greater). The annual total liability of the Supplier for
+    all other Defaults will not exceed the greater of or of the Charges payable by the Buyer to the Supplier during
+    the Call-Off Contract Term (whichever is the greater).
+- vendor: Qualtrics
+  supplier: Qualtrics
+  buyer: Competition & Markets Authority
+  awarded: '2023-04-25'
+  framework: G-Cloud 13
+  notice: https://www.contractsfinder.service.gov.uk/Notice/c7f48957-4e81-4891-ac13-dfb2c0b85592
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/b751abf2-a7f7-4572-86ec-85d3a07112c2
+  sha256: 1647c36c0c1776e2d1b5b271959989976eb33abce22b51c75c68dc76babb34c7
+  limbs:
+    property:
+      pct: []
+      gbp: []
+    buyer_data:
+      pct:
+      - 125
+      gbp: []
+    other:
+      pct:
+      - 125
+      gbp: []
+  default_other: true
+  redacted: false
+  row: The annual total liability of the Supplier for Buyer Data Defaults resulting in direct loss, destruction,
+    corruption, degradation or damage to any Buyer Data will not exceed 125% of the Charges payable by the Buyer
+    to the Supplier during the Call- Off Contract Term (whichever is the greater). The annual total liability of
+    the Supplier for all other Defaults will not exceed 125% of the Charges payable by the Buyer to the Supplier
+    during the Call-Off Contract Term (whichever is the greater). 7
+- vendor: Qualtrics
+  supplier: Qualtrics, LLC
+  buyer: Government Commercial Agency
+  awarded: '2023-05-30'
+  framework: G-Cloud 13
+  notice: https://www.contractsfinder.service.gov.uk/Notice/c5a6366b-667e-43fc-837c-51cccac086e9
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/56f18ba4-3612-4154-b2ca-5acd75e4aacd
+  sha256: 31cef4dd21c5caa2dfcab0669e2aa7bc2563dece98b7fa5f224cc3055aa37d8b
+  limbs:
+    property:
+      pct: []
+      gbp:
+      - 397000
+    buyer_data:
+      pct: []
+      gbp:
+      - 397000
+    other:
+      pct: []
+      gbp:
+      - 397000
+      - 1000000
+      - 5000000
+  default_other: false
+  redacted: false
+  row: '| Defaults by either party resulting in direct loss to the property (including technical infrastructure,
+    assets or equipment but excluding any loss or damage to Buyer Data) of the other Party will not exceed £397,000.00
+    per year. | | | | | | The annual total liability of the Supplier for Buyer Data Defaults resulting in direct
+    loss, destruction, corruption, degradation or damage to any Buyer Data will not exceed £397,000.00 of the Charges
+    payable by the Buyer to the Supplier during the Call- Off Contract Term (whichever is the greater). | | | |
+    | | The annual total liability of the Supplier for all other Defaults will not exceed the greater of £397,000.00
+    of the Charges payable by the Buyer to the Supplier during the Call-Off Contract Term (whichever is the greater).
+    | +-------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+    +----------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+    | Insurance | The Supplier insurance(s) required will be: | | | | | | - [a minimum insurance period of [6 years]
+    following the expiration or Ending of this Call-Off Contract] | | | | | | - [professional indemnity insurance
+    cover to be held by the Supplier and by any agent, Subcontractor or consultant involved in the supply of the
+    G-Cloud Services. This professional indemnity insurance cover will have a minimum limit of indemnity of £1,000,000
+    for each individual claim or any higher limit the Buyer requires (and as required by Law)] | | | | | | - employers''
+    liability insurance with a minimum limit of | | | | | | £5,000,000 or any higher minimum limit required by Law
+    | +============================+================================================================================================================================================================================================================================================================================================='
+- vendor: Qualtrics
+  supplier: Qualtrics LLC
+  buyer: UK Health Security Agency
+  awarded: '2023-08-07'
+  framework: G-Cloud 13
+  notice: https://www.contractsfinder.service.gov.uk/Notice/5a259ee9-98fa-4760-b567-778efc43a1f7
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/112dfd82-a986-4d12-a084-efbf2cb928c1
+  sha256: c27f478b768dc99a03c372e29e75d9f46525ff8641a4c1fcc57cbc189ee0954f
+  limbs:
+    property:
+      pct: []
+      gbp: []
+    buyer_data:
+      pct:
+      - 100
+      gbp: []
+    other:
+      pct:
+      - 100
+      gbp: []
+  default_other: false
+  redacted: false
+  row: The annual total liability of the Supplier for Buyer Data Defaults resulting in direct loss, destruction,
+    corruption, degradation or damage to any Buyer Data will not exceed 100% of the Charges payable by the Buyer
+    to the Supplier during the Call- Off Contract Term (whichever is the greater). The annual total liability of
+    the Supplier for all other Defaults will not exceed the greater of 100% of the Charges payable by the Buyer
+    to the Supplier during the Call-Off Contract Term (whichever is the greater).
+- vendor: Qualtrics
+  supplier: Qualtrics, LLC
+  buyer: UK SHARED BUSINESS SERVICES LIMITED
+  awarded: '2023-09-29'
+  framework: G-Cloud 13
+  notice: https://www.contractsfinder.service.gov.uk/Notice/e1a02691-0701-4edd-abfe-4b02f80ee395
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/aba3261a-eae5-4502-81ff-14a6ce4b732e
+  sha256: 4ccd1d235b39ddc0b645a3cb49c7bbd0286d292933e2d6eb62499801180b82c0
+  limbs:
+    property:
+      pct: []
+      gbp:
+      - 14618.75
+    buyer_data:
+      pct:
+      - 125
+      gbp:
+      - 14618.75
+    other:
+      pct:
+      - 125
+      gbp:
+      - 14618.75
+  default_other: false
+  redacted: false
+  row: 'Defaults by either party resulting in direct loss to the property (including technical infrastructure, assets
+    or equipment but excluding any loss or damage to Buyer Data) of the other Party will not exceed £14,618.75 per
+    year. The annual total liability of the Supplier for Buyer Data Defaults resulting in direct loss, destruction,
+    corruption, degradation or damage to any Buyer Data will not exceed £14,618.75 or 125% of the Charges payable
+    by the Buyer to the Supplier during the Call-Off Contract Term (whichever is the greater). The annual total
+    liability of the Supplier for all other Defaults will not exceed the greater of £14,618.75 or 125% of the Charges
+    payable by the Buyer to the Supplier during the Call-Off Contract Term (whichever is the greater). OFFFFIICCIIAALL
+    UK OFFICIAL DocuSign Envelope DocuSign DocuSign Envelope ID: Envelope ID: 43DF98F6-0019-4908-8D2F-B3520D4F70D3
+    43DF98F6-0019-4908-8D2F-B3520D4F70D3 776D545B-B9DB-42FA-8A00-EB4A67B6FF09 OFFFFICCIIAALL UK OFFICIAL'
+- vendor: Qualtrics
+  supplier: Qualtrics, LLC
+  buyer: UK SHARED BUSINESS SERVICES LIMITED
+  awarded: '2023-10-03'
+  framework: G-Cloud 13
+  notice: https://www.contractsfinder.service.gov.uk/Notice/e66203b9-e861-4799-9689-a311b938447b
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/58469225-44ee-457e-911c-9751a10f4837
+  sha256: 39025596f01ab7e02fc4f8eaf4121e18467a2c05e5b9bca326b5515cbdd78968
+  limbs:
+    property:
+      pct: []
+      gbp:
+      - 22245
+    buyer_data:
+      pct:
+      - 125
+      gbp:
+      - 22245
+    other:
+      pct:
+      - 125
+      gbp:
+      - 22245
+  default_other: false
+  redacted: false
+  row: 'Defaults by either party resulting in direct loss to the property (including technical infrastructure, assets
+    or equipment but excluding any loss or damage to Buyer Data) of the other Party will not exceed £22,245.00 per
+    year. The annual total liability of the Supplier for Buyer Data Defaults resulting in direct loss, destruction,
+    corruption, degradation or damage to any Buyer Data will not exceed £22,245.00 or 125% of the Charges payable
+    by the Buyer to the Supplier during the Call-Off Contract Term (whichever is the greater). The annual total
+    liability of the Supplier for all other Defaults will not exceed the greater of £22,245.00 or 125% of the Charges
+    payable by the Buyer to the Supplier during the Call-Off Contract Term (whichever is the greater). UK OFFICIAL
+    DocuSign Envelope DocuSign DocuSign Envelope ID: Envelope ID: F0E1B0A9-96F4-4115-8508-D000DD3C2DF5 F0E1B0A9-96F4-4115-8508-D000DD3C2DF5
+    9039BABC-74C3-45F5-88AB-A45390BBF2ED UK OFFICIAL'
+- vendor: Qualtrics
+  supplier: Qualtrics LLC
+  buyer: NHS England
+  awarded: '2023-10-31'
+  framework: G-Cloud 13
+  notice: https://www.contractsfinder.service.gov.uk/Notice/19d8174c-6dbe-42be-98cb-2bf91257e8cf
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/b88cb76b-832c-4f0d-8ace-57aad96a625d
+  sha256: 21c414bcce367d77425be08fe00a0e1e450447b8fabb99a082f7a3c77852d630
+  limbs:
+    property:
+      pct:
+      - 100
+      gbp: []
+    buyer_data:
+      pct:
+      - 100
+      gbp: []
+    other:
+      pct:
+      - 100
+      gbp: []
+  default_other: false
+  redacted: false
+  row: Defaults by either party resulting in direct loss to the property (including technical infrastructure, assets
+    or equipment but excluding any loss or damage to Buyer Data) of the other Party will not exceed 100% of the
+    annual Charges payable by the Buyer to the Supplier. The annual total liability of the Supplier for Buyer Data
+    Defaults resulting in direct loss, destruction, corruption, degradation or damage to any Buyer Data will not
+    exceed 100% of the annual Charges payable by the Buyer to the Supplier. The annual total liability of the Supplier
+    for all other Defaults will not exceed 100% of the annual Charges payable by the Buyer to the Supplier. LEGAL\64373370v1
+- vendor: Qualtrics
+  supplier: Qualtrics, LLC
+  buyer: Crown Commercial Service
+  awarded: '2024-02-27'
+  framework: G-Cloud 13
+  notice: https://www.contractsfinder.service.gov.uk/Notice/5a934834-d175-4f93-8994-e4af7d6562c5
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/3106ca77-4ae8-4221-861e-1e8023c69483
+  sha256: 6cc13f9611d0842f9a4cc58a27595ac4c264e85074d76873181127eaad34ea40
+  limbs:
+    property:
+      pct:
+      - 125
+      gbp: []
+    buyer_data:
+      pct:
+      - 125
+      gbp: []
+    other:
+      pct:
+      - 125
+      gbp:
+      - 1000000
+      - 5000000
+  default_other: false
+  redacted: false
+  row: '| Defaults by either party resulting in direct loss to the property (including technical infrastructure,
+    assets or equipment but excluding any loss or damage to Buyer Data) of the other Party will not exceed 125%
+    of the Charges payable by the Buyer to the Supplier during the Call-Off Contract Term. | | | | | | The annual
+    total liability of the Supplier for Buyer Data Defaults resulting in direct loss, destruction, corruption, degradation
+    or damage to any Buyer Data will not exceed 125% of the Charges payable by the Buyer to the Supplier during
+    the Call- Off Contract Term. | | | | | | The annual total liability of the Supplier for all other Defaults will
+    not exceed 125% of the Charges payable by the Buyer to the Supplier during the Call-Off Contract Term (whichever
+    is the greater). | +===============================+==================================================================================================================================================================================================================================================================================================================================================================+
+    | Insurance | The Supplier insurance(s) required will be: | | | | | | - [a minimum insurance period of [6 years]
+    following the expiration or Ending of this Call-Off Contract] | | | | | | - [professional indemnity insurance
+    cover to be held by the Supplier and by any agent, Subcontractor or consultant involved in the supply of the
+    G-Cloud Services. This professional indemnity insurance cover will have a minimum limit of indemnity of £1,000,000
+    for each individual claim or any higher limit the Buyer requires (and as required by Law)] | | | | | | - employers''
+    liability insurance with a minimum limit of | | | | | | £5,000,000 or any higher minimum limit required by Law
+    | +-------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+    | Buyer’s responsibilities | N/A | +-------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+- vendor: Qualtrics
+  supplier: Qualtrics LLC
+  buyer: Government Digital Service
+  awarded: '2024-05-24'
+  framework: G-Cloud 13
+  notice: https://www.contractsfinder.service.gov.uk/Notice/2790b90f-693e-4616-b56e-14d3817de0dd
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/ba8cec52-aca4-41ba-a6cf-3c946885289a
+  sha256: 08fff5a6a304eac8733407097b02d83bc763eeff258cd3dfbdbc5a0781295da6
+  limbs:
+    property:
+      pct: []
+      gbp: []
+    buyer_data:
+      pct:
+      - 125
+      gbp:
+      - 1000000
+    other:
+      pct:
+      - 125
+      gbp:
+      - 1000000
+  default_other: false
+  redacted: false
+  row: The annual total liability of the Supplier for Buyer Data Defaults resulting in direct loss, destruction,
+    corruption, degradation or damage to any Buyer Data will not exceed £1,000,000 or 125% of the Charges payable
+    by the Buyer to the Supplier during the Call-Off Contract Term (whichever is the greater). The annual total
+    liability of the Supplier for all other Defaults will not exceed £1,000,000 or 125% of the Charges payable by
+    the Buyer to the Supplier during the Call-Off Contract Term (whichever is the greater).
+- vendor: RingCentral
+  supplier: RingCentral UK Limited
+  buyer: RAVEN HOUSING TRUST LIMITED
+  awarded: '2021-01-26'
+  framework: G-Cloud 12
+  notice: https://www.contractsfinder.service.gov.uk/Notice/c46b0650-1c56-4c22-94f6-91c392a94832
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/d708e540-9d4a-49c0-8c0a-894231a81c37
+  sha256: b4cbe7a1c408176b849873533e561668e289ed4299bb5f46fe2bb8945b4695e0
+  limbs:
+    property:
+      pct: []
+      gbp:
+      - 100000
+    buyer_data:
+      pct:
+      - 50
+      gbp:
+      - 150000
+    other:
+      pct:
+      - 50
+      gbp:
+      - 100000
+  default_other: false
+  redacted: false
+  row: The annual total liability of either Party for all Property Defaults will not exceed One Hundred Thousand
+    Pounds (£100,000). The annual total liability for Buyer Data Defaults will not exceed One Hundred and Fifty
+    Thousand Pounds (£150,000) or Fifty Percent (50%) of the Charges payable by the Buyer to the Supplier during
+    the Call-Off Contract Term (whichever is the greater). The annual total liability for either Party (excluding
+    liability for Property Defaults and Buyer Data Defaults) will not exceed the greater One Hundred Thousand Pounds
+    (£100,000) or Fifty Percent (50%) of the Charges payable by the Buyer to the Supplier during the Call-Off Contract
+    Term (whichever is the greater).
+- vendor: Thomson Reuters (CoCounsel)
+  supplier: Thomson Reuters (Professional) UK Limited
+  buyer: Ministry of Justice
+  awarded: '2018-05-31'
+  framework: G-Cloud 9
+  notice: https://www.contractsfinder.service.gov.uk/Notice/6fab94d2-3a08-4c2a-82c4-7ec39263369e
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/bb7628ce-2667-46e7-934a-7afc2c8ea888
+  sha256: b8a5b8a085286652cd22c68d87a16540190cdd5ca367973eb7e7c4cb7522336d
+  limbs:
+    property:
+      pct: []
+      gbp: []
+    buyer_data:
+      pct: []
+      gbp: []
+    other:
+      pct: []
+      gbp: []
+  default_other: false
+  redacted: true
+  row: ': [REDACTED]'
+- vendor: Thomson Reuters (CoCounsel)
+  supplier: Thomson Reuters
+  buyer: HIGHWAYS ENGLAND COMPANY LIMITED
+  awarded: '2020-12-21'
+  framework: G-Cloud 11
+  notice: https://www.contractsfinder.service.gov.uk/Notice/28c68e01-84c4-4976-99fc-b488a646fc25
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/7a65b9e5-5935-4943-a9e4-ed6de694e8bb
+  sha256: 7e87b3d33f17e7b035406c05e96cb39d71ef1c04b51006312e54419cd2e17c29
+  limbs:
+    property:
+      pct: []
+      gbp: []
+    buyer_data:
+      pct: []
+      gbp: []
+    other:
+      pct:
+      - 300
+      gbp: []
+  default_other: false
+  redacted: false
+  row: 'The annual total liability of either Party for all Property defaults liability: Buyer Data defaults or other
+    defaults will not exceed 300% of the Charges payable by the Buyer to the Supplier during the 12 month period
+    immediately preceding the incident (or the first incident in a series) giving rise to any claim for those damages.'
+- vendor: Thomson Reuters (CoCounsel)
+  supplier: Thomson Reuters (Professional) UK Limited
+  buyer: Ministry of Justice
+  awarded: '2022-04-25'
+  framework: G-Cloud 12
+  notice: https://www.contractsfinder.service.gov.uk/Notice/c0f2f8be-8389-49a3-821b-fa39aeea1942
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/e5c9a2e1-e758-4298-bddd-091c00d82641
+  sha256: 65aed431b069fc7ff85b84be8367daee3374c7c877fff8505c7205a92d4bdc75
+  limbs:
+    property:
+      pct:
+      - 125
+      gbp: []
+    buyer_data:
+      pct:
+      - 125
+      gbp: []
+    other:
+      pct:
+      - 125
+      gbp: []
+  default_other: true
+  redacted: false
+  row: The annual total liability of either Party for all Property Defaults will not exceed 125% The annual total
+    liability for Buyer Data Defaults will not exceed 125% of the Charges payable by the Buyer to the Supplier during
+    the Call-Off Contract Term (whichever is the greater). The annual total liability for all other Defaults will
+    not exceed 125% of the Charges payable by the Buyer to the Supplier during the Call-Off Contract Term (whichever
+    is the greater).
+- vendor: Thomson Reuters (CoCounsel)
+  supplier: THOMSON REUTERS (PROFESSIONAL) UK LIMITED
+  buyer: DVSA - Driver and Vehicle Standards Agency
+  awarded: '2023-09-01'
+  framework: G-Cloud 13
+  notice: https://www.contractsfinder.service.gov.uk/Notice/ba4e3b45-5f43-4938-b800-cc593115cdd0
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/25850780-625b-4bd9-b7e2-701789482fb7
+  sha256: 911cb424d06173bd04eeec65ae01424bc6d13f9591980041b7d421176c60f899
+  limbs:
+    property:
+      pct: []
+      gbp: []
+    buyer_data:
+      pct: []
+      gbp: []
+    other:
+      pct:
+      - 125
+      gbp:
+      - 1000000
+      - 5000000
+  default_other: false
+  redacted: false
+  row: '| The annual total liability of the Supplier for all Defaults will not exceed | | | | | | 125% of the Charges
+    payable by the Buyer to the Supplier within the last | | | | | | 12 months of the Call-Off Contract Term | +-------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+    | Insurance | The Supplier insurance(s) required will be: | | | | | | - [a minimum insurance period of [6 years]
+    following the expiration or Ending of this Call-Off Contract] | | | | | | - [professional indemnity insurance
+    cover to be held by the Supplier and by any agent, Subcontractor or consultant involved in the supply of the
+    G-Cloud Services. This professional indemnity insurance cover will have a minimum limit of indemnity of £1,000,000
+    for each individual claim or any higher limit the Buyer requires (and as required by Law)] | | | | | | - employers''
+    liability insurance with a minimum limit of | | | | | | £5,000,000 or any higher minimum limit required by Law
+    | +-------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+    | Buyer’s responsibilities | N/A. | +-------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+    | Buyer’s equipment | N/A. | +-------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------'
+- vendor: Thomson Reuters (CoCounsel)
+  supplier: Thomson Reuters (Professional) UK Limited
+  buyer: Ministry of Justice
+  awarded: '2023-10-02'
+  framework: G-Cloud 13
+  notice: https://www.contractsfinder.service.gov.uk/Notice/92840eaf-fb2a-4e7f-8f69-c15f828e0d05
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/9760ed85-95f9-4c20-ab40-08bf83f4c5c1
+  sha256: ff570a96b18329b729945fa656fb7f35254fa44d60ece09e4fd536b088055350
+  limbs:
+    property:
+      pct: []
+      gbp: []
+    buyer_data:
+      pct: []
+      gbp: []
+    other:
+      pct: []
+      gbp: []
+  default_other: false
+  redacted: true
+  row: '[REDACTED]'
+- vendor: Thomson Reuters (CoCounsel)
+  supplier: Thomson Reuters (Professional) UK Limited
+  buyer: Ministry of Justice
+  awarded: '2024-06-07'
+  framework: G-Cloud 13
+  notice: https://www.contractsfinder.service.gov.uk/Notice/56587a6b-395d-4c7c-9e7c-54f553ecab8b
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/cc0b6ed5-58e7-4d2b-b578-18c622a48484
+  sha256: b20ef60bc503e76446c96236299dd9af9861409fb35177e5316f875ead6130f4
+  limbs:
+    property:
+      pct:
+      - 125
+      gbp: []
+    buyer_data:
+      pct:
+      - 125
+      gbp: []
+    other:
+      pct:
+      - 125
+      gbp: []
+  default_other: true
+  redacted: false
+  row: The annual total liability of either Party for all Property Defaults will not exceed 125%. The annual total
+    liability for Buyer Data Defaults will not exceed 125% of the Charges payable by the Buyer to the Supplier during
+    the Call-Off Contract Term (whichever is the greater). The annual total liability for all other Defaults will
+    not exceed 125% of the Charges payable by the Buyer to the Supplier during the Call-Off Contract Term (whichever
+    is the greater).
+- vendor: Workday
+  supplier: Workday
+  buyer: Crown Commercial Service
+  awarded: '2018-02-28'
+  framework: G-Cloud 9
+  notice: https://www.contractsfinder.service.gov.uk/Notice/e64ca8a4-7cd3-4c48-ab9e-7a6bbf2f87b5
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/e8d77d79-a1c4-4bca-a6be-b4fcdf3eed9a
+  sha256: 0f9cce73dde119f0ab34931011921d1572f780997a2b42338d260e4c6db3a535
+  limbs:
+    property:
+      pct:
+      - 125
+      gbp: []
+    buyer_data:
+      pct:
+      - 125
+      gbp: []
+    other:
+      pct:
+      - 125
+      gbp: []
+  default_other: true
+  redacted: false
+  row: ': The annual total liability of either Party for all Property defaults will not exceed 125% of the Charges
+    payable by the Buyer to the Supplier during the Call-Off Contract Term (whichever is the greater). The annual
+    total liability for Buyer Data defaults will not exceed 125% of the Charges payable by the Buyer to the Supplier
+    during the Call-Off Contract Term (whichever is the greater). The annual total liability for all other defaults
+    will not exceed the greater of 125% of the Charges payable by the Buyer to the Supplier during the Call-Off
+    Contract Term (whichever is the greater).'
+- vendor: Workday
+  supplier: Workday
+  buyer: Crown Commercial Service
+  awarded: '2018-03-14'
+  framework: G-Cloud 9
+  notice: https://www.contractsfinder.service.gov.uk/Notice/d788f372-36ab-4bb8-b0a0-3e159ffb65ec
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/e76123fc-a54a-429c-8aa3-db4779790484
+  sha256: 7f5dc2d98b06cf96b014bc56a3198c109cc67cd0163485a3f676ba8d0a3ba549
+  limbs:
+    property:
+      pct:
+      - 125
+      gbp: []
+    buyer_data:
+      pct:
+      - 125
+      gbp: []
+    other:
+      pct:
+      - 125
+      gbp: []
+  default_other: true
+  redacted: false
+  row: 'The annual total liability of either Party for all Property defaults will not exceed 125% of the Charges
+    payable by the Buyer to the Supplier during the Call-Off Contract Term. liability: The annual total liability
+    for Buyer Data defaults will not exceed 125% of the Charges payable by the Buyer to the Supplier during the
+    Call-Off Contract Term. The annual total liability for all other defaults will not exceed 125% of the Charges
+    payable by the Buyer to the Supplier during the Call-Off Contract Term.'
+- vendor: Workday
+  supplier: Workday
+  buyer: 'Cabinet Office : Cabinet Office'
+  awarded: '2018-07-31'
+  framework: G-Cloud 10
+  notice: https://www.contractsfinder.service.gov.uk/Notice/9471c1cc-cd7c-426a-8c30-6399f67c1c89
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/e11a6c29-fbdb-4e17-aac6-cf803b8514ac
+  sha256: cd30fbc8192680045de4d303d7827873b921906f82f7482829ac105a36d49501
+  limbs:
+    property:
+      pct:
+      - 125
+      gbp: []
+    buyer_data:
+      pct:
+      - 125
+      gbp: []
+    other:
+      pct:
+      - 125
+      gbp: []
+  default_other: true
+  redacted: false
+  row: 'The annual total liability of either Party for all Property defaults will not exceed 125% of the Charges
+    payable by the Buyer to the Supplier during the Call-Off liability: Contract Term. The annual total liability
+    for Buyer Data defaults will not exceed 125% of the Charges payable by the Buyer to the Supplier during the
+    Call-Off Contract Term. The annual total liability for all other defaults will not exceed 125% of the Charges
+    payable by the Buyer to the Supplier during the Call-Off Contract Term.'
+- vendor: Workday
+  supplier: Workday
+  buyer: 'Cabinet Office : Cabinet Office'
+  awarded: '2018-09-26'
+  framework: G-Cloud 10
+  notice: https://www.contractsfinder.service.gov.uk/Notice/d0c49dc0-c280-4e0c-a333-851886a5cb4f
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/ceb8b61f-a871-4a90-96ef-32793c084cdd
+  sha256: 4480e32c84924f4acf0ef431280d38fdbdac7676c86e1d32aa5242e1eddaafb5
+  limbs:
+    property:
+      pct:
+      - 125
+      gbp: []
+    buyer_data:
+      pct:
+      - 125
+      gbp: []
+    other:
+      pct:
+      - 125
+      gbp: []
+  default_other: true
+  redacted: false
+  row: 'The annual total liability of either Party for all Property defaults will liability: not exceed 125% of
+    the Charges payable by the Buyer to the Supplier during the Call-Off Contract Term. The annual total liability
+    for Buyer Data defaults will not exceed 125% of the Charges payable by the Buyer to the Supplier during the
+    Call- Off Contract Term. The annual total liability for all other defaults will not exceed of 125% of the Charges
+    payable by the Buyer to the Supplier during the Call- Off Contract Term.'
+- vendor: Workday
+  supplier: Workday
+  buyer: 'Cabinet Office : Cabinet Office'
+  awarded: '2018-10-26'
+  framework: G-Cloud 10
+  notice: https://www.contractsfinder.service.gov.uk/Notice/4db9c7a0-5473-477d-9455-0c5bb5f0ba07
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/c5a7df1d-7626-4dcf-8302-9b61bb6512a7
+  sha256: 8a17b5c6cdea45a62772fd08bdf8ed9c2daaf16be20341b13c1cf975d4ef9c27
+  limbs:
+    property:
+      pct:
+      - 125
+      gbp: []
+    buyer_data:
+      pct:
+      - 125
+      gbp: []
+    other:
+      pct:
+      - 125
+      gbp: []
+  default_other: true
+  redacted: false
+  row: 'The annual total liability of either Party for all Property defaults will not exceed liability: 125% of
+    the Charges payable by the Buyer to the Supplier during the Call-Off Contract Term. The annual total liability
+    for Buyer Data defaults will not exceed 125% of the Charges payable by the Buyer to the Supplier during the
+    Call-Off Contract Term. G-Cloud 10 Call-Off Contract – RM1557.10 18-06-2018 https://www.gov.uk/government/publications/g-cloud-10-call-off-contract
+    Page 4 of 37 The annual total liability for all other defaults will not exceed of 125% of the Charges payable
+    by the Buyer to the Supplier during the Call-Off Contract Term.'
+- vendor: Workday
+  supplier: WORKDAY LIMITED
+  buyer: Department For Education
+  awarded: '2019-02-04'
+  framework: G-Cloud 10
+  notice: https://www.contractsfinder.service.gov.uk/Notice/08258b49-91e7-4088-b074-daf1b7805a9a
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/ca3a4667-0e3c-4eb2-9e24-302711a9b17a
+  sha256: f4f1f976574c9459312177c57582b234dc3981ae78fa4250d72fb8f340c7dfd0
+  limbs:
+    property:
+      pct:
+      - 125
+      gbp: []
+    buyer_data:
+      pct:
+      - 125
+      gbp: []
+    other:
+      pct:
+      - 100
+      gbp: []
+  default_other: false
+  redacted: true
+  row: ': | The annual total liability of either Party for all Property defaults will not exceed 125% of the Charges
+    payable by the Buyer to the Supplier during the Call-Off Contract Term (whichever is the greater). | | | | |
+    | The annual total liability for Buyer Data defaults will not exceed <REDACTED>or 125% of the Charges payable
+    by the Buyer to the Supplier during the Call-Off Contract Term (whichever is the greater). | | | | | | The annual
+    total liability for all other defaults will not exceed the greater of <REDACTED>or 100% of the Charges payable
+    by the Buyer to the Supplier during the Call-Off Contract Term (whichever is the greater). | +------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+    | Insurance: | The insurance(s) required will be: | | | | | | - A minimum insurance period of 6 years following
+    the expiration or Ending of this Call-Off Contract | | | | | | - Professional indemnity insurance cover to be
+    held by the Supplier and by any agent, Subcontractor or consultant involved in the supply of the G-Cloud Services.
+    This professional indemnity insurance cover will have a minimum limit of indemnity of <REDACTED> for each individual
+    claim or any higher limit the Buyer requires (and as required by Law) | | | | | | - Employers’ liability insurance
+    with a minimum limit of <REDACTED> or any higher minimum limit required by Law | +------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+    | Force majeure: | A Party may End this Call-Off Contract if the Other Party is affected by a Force Majeure
+    Event that lasts for more than 30 consecutive days. | +------------------------------+--------------------------------------------'
+- vendor: Workday
+  supplier: Workday Limited
+  buyer: 'Crown Commercial Service : Cabinet Office'
+  awarded: '2019-07-12'
+  framework: G-Cloud 10
+  notice: https://www.contractsfinder.service.gov.uk/Notice/2dd1de26-7e56-4cd0-a6da-14d5a315baf6
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/734193b4-4f20-4cf5-90cd-100a4f6a639e
+  sha256: 4223758bc3050d5740738f9fb8f413e68f3d6fd0c18a3817f23a3d8d21b41670
+  limbs:
+    property:
+      pct: []
+      gbp:
+      - 1000000
+    buyer_data:
+      pct:
+      - 125
+      gbp:
+      - 1000000
+    other:
+      pct:
+      - 100
+      gbp:
+      - 500000
+  default_other: false
+  redacted: false
+  row: 'The annual total liability of either Party for all Property defaults will not liability: exceed £1,000,000
+    (one million). The annual total liability for Buyer Data defaults will not exceed £1,000,000 (one million) or
+    125% of the Charges payable by the Buyer to the Supplier during the Call-Off Contract Term (whichever is the
+    greater). G-Cloud 10 Call-Off Contract – RM1557.10 18-06-2018 https://www.gov.uk/government/publications/g-cloud-10-call-off-contract
+    Page 4 of 55 The annual total liability for all other defaults will not exceed the greater of £500,000 (five
+    hundred thousand) or 100% of the Charges payable by the Buyer to the Supplier during the Call-Off Contract Term
+    (whichever is the greater).'
+- vendor: Workday
+  supplier: Workday Limited
+  buyer: 'Crown Commercial Service : Cabinet Office'
+  awarded: '2021-04-13'
+  framework: G-Cloud 12
+  notice: https://www.contractsfinder.service.gov.uk/Notice/437cfd36-b870-4186-90c6-187e13dab21c
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/e9f0b770-6fe1-4b43-b534-6767e042a97b
+  sha256: e416d57b751ac9e84453b5e62ad3c67b06e8bd521556eb92fab69c5effdd5d0c
+  limbs:
+    property:
+      pct: []
+      gbp: []
+    buyer_data:
+      pct: []
+      gbp: []
+    other:
+      pct: []
+      gbp: []
+  default_other: false
+  redacted: false
+  row: The annual total liability of either Party is as set out in Clause 8 of the Master Subscription Agreement,
+    forming part of the Supplier Terms. Supplier shall maintain, at its own expense, the types of
+- vendor: Workday
+  supplier: Workday Limited
+  buyer: Crown Commercial Service
+  awarded: '2022-02-28'
+  framework: G-Cloud 12
+  notice: https://www.contractsfinder.service.gov.uk/Notice/25e04a25-e646-4f4f-b686-bbc536b85533
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/939c48f5-d70d-4665-95e2-f7b45474bb6e
+  sha256: 2f600552f51db7d3bc0a6d068bd9aa3ca0adb16265989ebb7e80b9940812bb12
+  limbs:
+    property:
+      pct: []
+      gbp:
+      - 1000000
+      - 5000000
+    buyer_data:
+      pct: []
+      gbp: []
+    other:
+      pct: []
+      gbp: []
+  default_other: false
+  redacted: true
+  row: '| REDACTED | +-----------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+    | Insurance | The insurance(s) required will be: | | | | | | - A minimum insurance period of 6 years following
+    the expiration or Ending of this Call-Off Contract | | | | | | - Professional indemnity insurance cover to be
+    held by the Supplier and by any agent, Subcontractor or consultant involved in the supply of the G-Cloud Services.
+    This professional indemnity insurance cover will have a minimum limit of indemnity of £1,000,000 for each individual
+    claim or any higher limit the Buyer requires (and as required by Law) | | | | | | - Employers'' liability insurance
+    with a minimum limit of | | | | | | £5,000,000 or any higher minimum limit required by Law | +-----------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+    | Force majeure | A Party may End this Call-Off Contract if the Other Party is affected by a Force Majeure Event
+    that lasts for more than 30 consecutive days. | +-----------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+    | Audit | REDACTED | +-----------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+    | Buyer’s responsibilities | REDACTED | +-----------------------------+---------------------------------'
+- vendor: Workday
+  supplier: WORKDAY LIMITED
+  buyer: Crown Commercial Service
+  awarded: '2026-01-09'
+  framework: G-Cloud 14
+  notice: https://www.contractsfinder.service.gov.uk/Notice/4e19c982-ddae-4634-b73b-1f2a89fa357b
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/d4107c01-a1e4-4191-b875-119e45ab9384
+  sha256: 5211931d656ea2a6c234a95a8279769c202c18226ed75811623e960733674f7a
+  limbs:
+    property:
+      pct:
+      - 125
+      gbp: []
+    buyer_data:
+      pct:
+      - 125
+      gbp:
+      - 500000
+    other:
+      pct:
+      - 125
+      gbp:
+      - 500000
+  default_other: true
+  redacted: false
+  row: '| Defaults by either party resulting in direct loss or damage to the property (including technical infrastructure,
+    assets or equipment but excluding any loss or damage to Buyer Data) of the other Party will not exceed 125%
+    of the Charges payable by the Buyer to the Supplier per year. | | | | | | The annual total liability of the
+    Supplier for Buyer Data Defaults resulting in direct loss, destruction, corruption, degradation of or damage
+    to any Buyer Data will not exceed £500,000 or 125% of the Charges payable by the Buyer to the Supplier during
+    the Call-Off Contract Term (whichever is the greater). | | | | | | The annual total liability of the Supplier
+    for all other Defaults will | | | | | | not exceed the greater of £500,000 or 125% of the Charges payable by
+    the Buyer to the Supplier during the Call-Off Contract Term (whichever is the greater). | +-----------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+    | Buyer’s responsibilities | As per the Supplier Terms. | +-----------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+    | Buyer’s equipment | N/A | +-----------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+'
+- vendor: Zendesk
+  supplier: Zendesk Inc
+  buyer: Department for International Trade
+  awarded: '2021-10-06'
+  framework: G-Cloud 12
+  notice: https://www.contractsfinder.service.gov.uk/Notice/00f26feb-933e-4b63-b7c2-c7ee9ca16481
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/70579e9f-62dd-4a81-a0b7-9afa956b0a7c
+  sha256: 8ef0351e85d68c911501bd7d6e0bfaade3074887ed6baa31414877d10cdc1cdd
+  limbs:
+    property:
+      pct: []
+      gbp:
+      - 1000000
+    buyer_data:
+      pct:
+      - 125
+      gbp: []
+    other:
+      pct:
+      - 125
+      gbp: []
+  default_other: true
+  redacted: false
+  row: 'The annual total liability of either Party for all Property Defaults will not exceed £1,000,000.00. The
+    annual total liability for Buyer Data Defaults will not exceed or 125% of the Charges payable by the Buyer to
+    the Supplier during the Call-Off Contract Term (whichever is the greater). Clause 24.1 in Part B below applies
+    for a more in-depth definition of Buyer Data Defaults, while still maintaining the definitions and meanings
+    of Buyer Data and Default in Schedule 6: Glossary and Interpretations below. The annual total liability for
+    all other Defaults will not exceed the greater of or 125% of the Charges payable by the Buyer to the Supplier
+    during the Call-Off Contract Term (whichever is the greater). Clause 24.1 in Part B below provides a definition
+    of Other Defaults. COMMERCIAL - SENSITIVE'
+- vendor: Zendesk
+  supplier: ZENDESK UK LIMITED
+  buyer: Crown Commercial Service
+  awarded: '2022-10-27'
+  framework: G-Cloud 12
+  notice: https://www.contractsfinder.service.gov.uk/Notice/eb28f946-02b1-46a1-89aa-99ba5b8ade23
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/db19b4d0-c5cb-4d71-820f-af2664cfa55d
+  sha256: 61957d758347416b219b04ed121776589682cfe58e9c10baae9eddcf00b46dfd
+  limbs:
+    property:
+      pct:
+      - 100
+      gbp: []
+    buyer_data:
+      pct:
+      - 100
+      gbp: []
+    other:
+      pct:
+      - 100
+      gbp:
+      - 1000000
+  default_other: false
+  redacted: false
+  row: '| The annual total liability of either Party for all Property Defaults will not exceed 100% of the Charges
+    payable by the Buyer to the Supplier during the Call Off term. | | | | | | | | The annual total liability for
+    Buyer Data Defaults will not exceed 100% of the Charges payable by the Buyer to the Supplier during the Call-Off
+    Contract Term. | | | | | | | | The annual total liability for all other Defaults will not exceed the greater
+    of 100% of the Charges payable by the Buyer to the Supplier during the Call-Off Contract Term. Clause 24.1 in
+    Part B below provides a definition of Other Defaults. | | +-----------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+---+
+    | Insurance | The insurance(s) required will be: | | | | | | | | ● a minimum insurance period of 6 years following
+    the expiration or Ending of this Call-Off Contract | | | | | | | | ● professional indemnity insurance cover
+    to be held by the Supplier and by any agent, Subcontractor or consultant involved in the supply of the G-Cloud
+    Services. This professional indemnity insurance cover will have a minimum limit of indemnity of £1,000,000 for
+    each individual claim or any higher limit the Buyer requires (and as required by Law) | | | |'
+- vendor: Zendesk
+  supplier: Zendesk Inc
+  buyer: Government Digital Service
+  awarded: '2023-06-25'
+  framework: G-Cloud 13
+  notice: https://www.contractsfinder.service.gov.uk/Notice/603f830b-25ca-4a67-8445-f26f35caef4b
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/4e93f845-4ab9-44a1-9189-7066cd3d9448
+  sha256: 9e56866d4e60442189fe3e8c3a2eb6990621c5340ca7e4f330e863a0c75a8796
+  limbs:
+    property:
+      pct: []
+      gbp:
+      - 1000000
+    buyer_data:
+      pct:
+      - 125
+      gbp:
+      - 1000000
+    other:
+      pct:
+      - 125
+      gbp:
+      - 1000000
+  default_other: false
+  redacted: false
+  row: The annual total liability of either Party for all Property defaults will not exceed £1,000,000. The annual
+    total liability for Buyer Data defaults will not exceed £1,000,000 or 125% of the Charges payable by the Buyer
+    to the Supplier during the Call-Off Contract Term (whichever is the greater). The annual total liability for
+    all other defaults will not exceed the greater of £1,000,000 or 125% of the Charges payable by the Buyer to
+    the Supplier during the Call-Off Contract Term (whichever is the greater).
+- vendor: Zendesk
+  supplier: Zendesk, Inc.
+  buyer: Crown Commercial Service
+  awarded: '2023-10-31'
+  framework: G-Cloud 13
+  notice: https://www.contractsfinder.service.gov.uk/Notice/8730cef6-1079-47c4-9067-ecead5883d75
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/60b16e99-fea5-4921-a427-ebc355df741d
+  sha256: 15673ca71f2172ca87641fb2d98665c3d9a3c74a99fa2e0be2eda017dd82d025
+  limbs:
+    property:
+      pct:
+      - 125
+      gbp:
+      - 100000000
+    buyer_data:
+      pct:
+      - 100
+      gbp: []
+    other:
+      pct:
+      - 100
+      gbp:
+      - 1000000
+      - 5000000
+  default_other: false
+  redacted: false
+  row: '| Defaults by either party resulting in direct loss to the property (including technical infrastructure,
+    assets or equipment but excluding any loss or damage to Buyer Data) of the other Party will not exceed £100,000,000
+    per year or or 125% of the Charges payable by the Buyer to the Supplier during the Call-Off Contract Term (whichever
+    is the greater). | | | | | | The annual total liability of the Supplier for Buyer Data Defaults resulting in
+    direct loss, destruction, corruption, degradation or damage to any Buyer Data will not exceed 100% of the Charges
+    payable by the Buyer to the Supplier during the Call-Off Contract Term (whichever is the greater). | | | | |
+    | The annual total liability of the Supplier for all other Defaults will | | | | | | not exceed 100% of the
+    Charges payable by the Buyer to the Supplier during the Call-Off Contract Term (whichever is the greater). |
+    +-----------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+    | Insurance | The Supplier insurance(s) required will be: | | | | | | - [a minimum insurance period of [6 years]
+    following the expiration or Ending of this Call-Off Contract] | | | | | | - [professional indemnity insurance
+    cover to be held by the Supplier and by any agent, Subcontractor or consultant involved in the supply of the
+    G-Cloud Services. This professional indemnity insurance cover will have a minimum limit of indemnity of £1,000,000
+    for each individual claim or any higher limit the Buyer requires (and as required by Law)] | | | | | | - employers''
+    liability insurance with a minimum limit of | | | | | | £5,000,000 or any higher minimum limit required by Law
+    | +-----------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+    | Buyer’s responsibilities | The Buyer is responsible for ensuring the Supplier has the information required
+    in order to ensure successful delivery of the Contract'
+- vendor: Zendesk
+  supplier: Zendesk Inc.
+  buyer: Department for International Trade
+  awarded: '2024-10-30'
+  framework: G-Cloud 13
+  notice: https://www.contractsfinder.service.gov.uk/Notice/27d70489-cfb0-4a99-91d2-6a836cea7c01
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/c070fa2d-9b37-46fd-badd-264b569c28fc
+  sha256: 5d5438107356d68077ed6f30ec4cd5d5692750e4b20d233084ecd298c47cbdfc
+  limbs:
+    property:
+      pct: []
+      gbp:
+      - 1000000
+    buyer_data:
+      pct:
+      - 125
+      gbp: []
+    other:
+      pct:
+      - 125
+      gbp: []
+  default_other: true
+  redacted: false
+  row: Defaults by either party resulting in direct loss to the property (including technical infrastructure, assets
+    or equipment but excluding any loss or damage to Buyer Data) of the other Party will not exceed £1,000,000 per
+    year. The annual total liability of the Supplier for Buyer Data Defaults resulting in direct loss, destruction,
+    corruption, degradation or damage to any Buyer Data will not exceed 125% of the Charges payable by the Buyer
+    to the Supplier during the Call-Off Contract Term (whichever is the greater). The annual total liability of
+    the Supplier for all other Defaults will not exceed the greater of 125% of the Charges payable by the Buyer
+    to the Supplier during the Call-Off Contract Term (whichever is the greater).
+- vendor: Zoom
+  supplier: Zoom Video Communications
+  buyer: Cabinet Office
+  awarded: '2021-07-16'
+  framework: G-Cloud 12
+  notice: https://www.contractsfinder.service.gov.uk/Notice/8c25044a-56f1-4d2c-a0a1-71fd394ee6a4
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/c23ab1eb-b0e0-4572-9f40-bbf71e728c6a
+  sha256: 70b26caaaf3af55ffa07917745433c67b6155e1a567f5d079574053fdc0cb171
+  limbs:
+    property:
+      pct: []
+      gbp:
+      - 100000
+    buyer_data:
+      pct:
+      - 125
+      gbp: []
+    other:
+      pct:
+      - 125
+      gbp:
+      - 100000
+  default_other: false
+  redacted: false
+  row: The annual total liability of either Party for all Property Defaults will not exceed £100,000. The annual
+    total liability for Buyer Data Defaults will not exceed 125% of the Charges payable by the Buyer to the Supplier
+    during the Call-Off Contract Term (whichever is the greater). The annual total liability for all other Defaults
+    will not exceed the greater of £100,000 or 125% of the Charges payable by the Buyer to the Supplier during the
+    Call-Off Contract Term.

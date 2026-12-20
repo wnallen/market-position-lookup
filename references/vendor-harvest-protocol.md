@@ -72,6 +72,17 @@ carries a verbatim quote for auditability, and the builder refuses records witho
    so stays out of the seeded DPA pool), the supplement's entry and the manifest entry; every
    other call stays, and the new readings' comparison with it is reported.
 
+8. **New vendors after the audits** (`scripts/vendor_tranche.py`; rules fixed on 2026-12-20,
+   before any of the documents was read; its docstring holds them in full). A vendor with no
+   record is fetched from its own site and read in full by two readers of different models,
+   exactly as a re-harvest is read (step 7), every difference adjudicated twice. Its record and
+   its `dpa_terms` and `termination_terms` blocks carry `tranche: <date>`: such a record is in
+   no cell of the second-reading sample, no supplement census and no seeded draw, so every
+   draw made before it is unchanged and no accuracy figure covers it. `sla_obligation` is the
+   two readers' common answer, otherwise `unclear`; `sla_remedy` follows from their common
+   answer on the credit and the record's termination right. The readings, the adjudication and
+   what was tried and not obtained are in `data/vendor-tranche.yaml`.
+
 ## Fields
 
 | field | type | rule |

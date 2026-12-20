@@ -1,7 +1,8 @@
 what: the G-Cloud 15 supplier-terms PDF read for each vendor of the vendor corpus that is itself a G-Cloud 15 supplier
 added: '2026-12-20: six vendors outside the vendor corpus (`corpus_record: null`), each a G-Cloud 15 supplier under
-  its own name, found by a name search of the catalogue: five whose public terms were tried and not obtained
-  (Snowflake, IBM, Box, Qualtrics, Freshworks) and Akamai, held only as signed agreements. Looked for the same way
+  its own name, found by a name search of the catalogue: four whose public terms were tried and not obtained
+  (Snowflake, IBM, Box, Qualtrics) and Akamai, held only as signed agreements; and Freshworks, whose own terms
+  entered the corpus the same day, so its reading stands beside its record. Looked for the same way
   and not found as suppliers under their own name: Notion, Canva, SentinelOne, JFrog, CircleCI, Sentry, Contentful,
   Five9, RingCentral, Intercom, Gong, Klaviyo (sold through resellers or not listed); ServiceNow and SAP were not
   found in the first 150 results of 785 and 1,010 and are unconfirmed; Wiz Digital Services Ltd is a namesake'
@@ -181,8 +182,7 @@ vendors:
   sha256: 6dfe64439e7561f53fc796cd9b128e169c6a1edf8d4cd9dc2408183124af6aee
   bytes: 239943
 - vendor: Freshworks
-  corpus_record: null
-  outside_corpus: public terms tried on 2026-12-02 and not obtained (host not allowed in the build environment)
+  corpus_record: Freshworks
   supplier: FRESHWORKS INC.
   service: 'Freshworks Customer Service Suite: Customer Experience Software (CX)'
   services_sharing_this_pdf: 2

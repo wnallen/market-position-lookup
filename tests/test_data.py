@@ -941,11 +941,17 @@ class NdaCorpus(unittest.TestCase):
             self.assertEqual((r["sha256"], r["url"]), (e["sha256"], e["url"]))
             self.assertTrue(e["url"].startswith(g.HOST))
             self.assertEqual(r["quotes_not_found"], [])
-            self.assertEqual(g.compare(recs[r["corpus_record"]], r["fields"], e.get("not_comparable", ())),
-                             r["against_corpus_record"])
             for k, v in r["fields"].items():
                 if isinstance(v, dict) and v.get("status") == "present":
                     self.assertTrue(v.get("quote"), (r["vendor"], k))
+            self.assertEqual(r["corpus_record"], e["corpus_record"])
+            if not r["corpus_record"]:          # outside the corpus: nothing to stand beside, and it says why
+                self.assertNotIn(r["vendor"], recs)
+                self.assertNotIn("against_corpus_record", r)
+                self.assertTrue(r["outside_corpus"] and r["outside_corpus"] == e["outside_corpus"])
+                continue
+            self.assertEqual(g.compare(recs[r["corpus_record"]], r["fields"], e.get("not_comparable", ())),
+                             r["against_corpus_record"])
             # an overlay's silence is never a move away from the record
             self.assertFalse([v for v in r["against_corpus_record"].values() if v.endswith("-> absent")])
         self.assertNotIn("gcloud", json.dumps(sorted(IX["corpora"])))     # named cases: no corpus, no figure
@@ -1017,7 +1023,8 @@ class NdaCorpus(unittest.TestCase):
         import vendor_sla_rescore as r
         doc = r.load(r.RESCORE)
         recs = {v["vendor"]: v for v in r.load(r.CORPUS)["vendors"]}
-        self.assertEqual({e["vendor"] for e in doc["vendors"]}, set(recs))
+        # the re-score read the corpus as it stood on 2026-12-19; a vendor added later was read under the amended rule
+        self.assertEqual({e["vendor"] for e in doc["vendors"]}, {n for n, v in recs.items() if not v.get("tranche")})
         moved = []
         for e in doc["vendors"]:
             f = recs[e["vendor"]]["fields"]

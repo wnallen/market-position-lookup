@@ -294,8 +294,10 @@ def build(into):
     types = collections.Counter(r["agreement_type"] for r in readings)
     # what the listing holds: the title screen's share of the downloaded sample, scaled up
     sampled, elig = manifest["exhibits_sampled"], len(eligible(manifest))
-    listed = sum(manifest["sampled"]["listed"].values())
-    pop = int(round(listed * elig / sampled, -2))
+    sm = manifest["sampled"]
+    listed = sum(sm["listed"].values())
+    by_side = collections.Counter(r["side"] for r in eligible(manifest))
+    pop = int(round(sum(sm["listed"][g] * by_side[g] / sm["downloaded"][g] for g in sm["listed"]), -1))
     audit["corpus"] = {"exhibits_listed": listed, "exhibits_downloaded": sampled,
                        "titled_licence_or_distribution_and_distinct": elig,
                        "estimated_such_exhibits_in_the_listing": pop,
@@ -328,8 +330,9 @@ def build(into):
                                      f"n={len(strata['distribution-reseller'])}"},
         "calibration_notes": [
             f"A SAMPLE. Full-text search listed {listed} EX-10 exhibits containing one of the names; "
-            f"{sampled} were drawn at random (seed {manifest['sampled']['seed']}, the same number from the "
-            f"licence and the distribution queries) and downloaded; {elig} of those are distinct exhibits "
+            f"{sampled} were downloaded: {sm['downloaded']['licence']} of the {sm['listed']['licence']} under a "
+            f"licence name, drawn at random (seed {sm['seed']}), and all {sm['downloaded']['distribution']} "
+            f"under a distribution name; {elig} of those are distinct exhibits "
             "whose own title names a licence or a distribution agreement (not an amendment), which puts "
             f"about {pop} such exhibits in the listing. {len(readings)} of them, taken in a seeded random "
             f"order, {PER_SIDE} to a stratum, were read. A year whose search returned 10,000 hits is listed "

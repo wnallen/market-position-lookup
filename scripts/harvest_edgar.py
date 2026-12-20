@@ -32,8 +32,8 @@ Profiles (all set by the 2026-11-30 survey of EDGAR full-text search):
   licdist EX-10 exhibits found by the name of a licence or a distribution agreement, filed
           2022-01-01 on: the two CUAD contract families (licensing; distribution, reseller and
           franchise) that had no dated lens. Too many hits to download, so the listed EX-10
-          hits are SAMPLED at random, the same number from the licence queries and from the
-          distribution queries, and only the sample is downloaded and screened by title. An
+          hits of the licence queries are SAMPLED at random and only the sample is downloaded
+          and screened by title; the distribution queries' hits are fewer and all are taken. An
           exhibit one of the technology manifests already lists is not taken.
 
 A full-text hit only says the phrase occurs somewhere in the exhibit, so nothing is counted
@@ -114,7 +114,10 @@ PROFILES = {
                             '"reseller agreement"', '"supply and distribution agreement"',
                             '"franchise agreement"'],
                 "groups": ["licence"] * 6 + ["distribution"] * 5,
-                "sample": 400, "seed": 20261220, "not_in": ["dpa", "tech", "tech2"],
+                # widened the same day, on the title screen's counts alone (no exhibit read): 400
+                # distribution hits held only 46 distinct distribution-titled exhibits, so the
+                # rest of that side's listing was downloaded too
+                "sample": 400, "take_all": ["distribution"], "seed": 20261220, "not_in": ["dpa", "tech", "tech2"],
                 "forms": None, "exhibit": "EX-10", "by_year": True, "same_form_once": True},
     # root form types are searched one at a time (the endpoint takes one list, but a hit's
     # schedule matters here); (d) is the bidder's exhibit letter, (e) the target's
@@ -474,7 +477,11 @@ def harvest(profile, end, cache):
         for g in sorted(set(PROFILES[profile]["groups"])):
             pool = [h for h in hits if h["group"] == g and h["id"] not in taken]
             sampled["listed"][g] = len(pool)
-            pick += rng.sample(pool, min(PROFILES[profile]["sample"], len(pool)))
+            drawn = rng.sample(pool, min(PROFILES[profile]["sample"], len(pool)))
+            if g in PROFILES[profile].get("take_all", []):
+                drawn = pool
+            sampled.setdefault("downloaded", {})[g] = len(drawn)
+            pick += drawn
         listed_all, hits = len(hits), sorted(pick, key=lambda h: (h["filed"] or "", h["id"]))
     family = {"licdist": licdist_family, "dpa": dpa_family, "tech": dpa_family, "tech2": dpa_family, "merger": merger_family,
               "nda": nda_family, "private": private_family}[profile]

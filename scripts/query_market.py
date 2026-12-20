@@ -2581,7 +2581,7 @@ def public_buyer_cases(name):
 def _print_public_buyer(cases):
     if cases:
         print("\nPUBLIC-BUYER CASES  the same vendor's paper as a public buyer approved or signed it "
-              "(named cases, never counted and never a rate; also on the vendor's workbench page):")
+              "(named cases, never a rate; also on the vendor's workbench page):")
         for c in cases:
             print(f"  {c['cases']} × {c['what']}  —  {c['command']}")
 

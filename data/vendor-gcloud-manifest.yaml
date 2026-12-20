@@ -1,4 +1,10 @@
 what: the G-Cloud 15 supplier-terms PDF read for each vendor of the vendor corpus that is itself a G-Cloud 15 supplier
+added: '2026-12-20: six vendors outside the vendor corpus (`corpus_record: null`), each a G-Cloud 15 supplier under
+  its own name, found by a name search of the catalogue: five whose public terms were tried and not obtained
+  (Snowflake, IBM, Box, Qualtrics, Freshworks) and Akamai, held only as signed agreements. Looked for the same way
+  and not found as suppliers under their own name: Notion, Canva, SentinelOne, JFrog, CircleCI, Sentry, Contentful,
+  Five9, RingCentral, Intercom, Gong, Klaviyo (sold through resellers or not listed); ServiceNow and SAP were not
+  found in the first 150 results of 785 and 1,010 and are unconfirmed; Wiz Digital Services Ltd is a namesake'
 source: UK Digital Marketplace, G-Cloud 15 (applytosupply.digitalmarketplace.service.gov.uk); 3,157 suppliers listed
   on 2026-12-19
 harvested: '2026-12-19'
@@ -15,6 +21,11 @@ not_read:
   on the Workspace terms inside it; the corpus record is scored on the platform''s, so those fields are not compared'
 - 'Oracle: the PDF is the framework''s order form template as Oracle completed it, with Oracle''s cloud services
   terms brought in by link'
+- 'IBM: four terms PDFs across 243 services; the one read is attached to 218. The others (attached to 15, 8 and 2
+  services, all consulting or security services) were not read'
+- 'Box: two PDFs; the one read is the Box Content Cloud service''s. The Box Consulting PDF was not read'
+- 'Akamai: the PDF is a two-page statement aligning Akamai''s terms to the call-off contract; the terms it refers
+  to are not in it'
 vendors:
 - vendor: Zendesk
   corpus_record: Zendesk
@@ -125,3 +136,69 @@ vendors:
   url: https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-15/documents/721659/939837799273649-terms-and-conditions-2026-01-29-1734.pdf
   sha256: 792ee3f129a5fa38e2eb342aab46b7ed42617eec028ec8d67fe891e31a4e946f
   bytes: 139259
+- vendor: Snowflake
+  corpus_record: null
+  outside_corpus: public terms tried on 2026-11-29 and 2026-12-02 and not obtained (the site refuses automated clients)
+  supplier: SNOWFLAKE COMPUTING U.K. LIMITED
+  service: Snowflake
+  services_sharing_this_pdf: 2
+  supplier_services_found: 2
+  title: 'Last Updated: January 21, 2026 (Snowflake''s terms of service, as supplied)'
+  url: https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-15/documents/712444/530485868024091-terms-and-conditions-2026-01-29-1734.pdf
+  sha256: 1c88b6335d400f481b8af5ecd13a5981e5985a2280b34afe9d66f67be0f21fe6
+  bytes: 246939
+- vendor: IBM
+  corpus_record: null
+  outside_corpus: public terms tried on 2026-12-02 and not obtained; one signed agreement is in data/signed-agreements.yaml
+  supplier: IBM UNITED KINGDOM LIMITED
+  service: IBM - Cloud Object Storage
+  services_sharing_this_pdf: 218
+  supplier_services_found: 243
+  title: Client Relationship Agreement for G-Cloud 15
+  url: https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-15/documents/92284/112425584243232-terms-and-conditions-2025-12-24-1750.pdf
+  sha256: debc9ed9df0b26a9028ea61258df88d5d160bf71fc6f104076b232acdd33bf73
+  bytes: 258546
+- vendor: Box
+  corpus_record: null
+  outside_corpus: public terms tried on 2026-12-02 and not obtained
+  supplier: BOX.COM (UK) LTD
+  service: 'Box Content Cloud: A Secure Content Management Platform'
+  services_sharing_this_pdf: 1
+  supplier_services_found: 2
+  title: Box Cloud Content Management Terms and Conditions
+  url: https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-15/documents/92839/805999259910908-terms-and-conditions-2026-01-21-1157.pdf
+  sha256: b5ceba94a3bb8838105a7c185f5a824e6d51a5e7ea019ebfe37712c7b8d9095e
+  bytes: 1289038
+- vendor: Qualtrics
+  corpus_record: null
+  outside_corpus: public terms tried on 2026-12-02 and not obtained (host not allowed in the build environment)
+  supplier: Qualtrics
+  service: Qualtrics Customer Experience Service
+  services_sharing_this_pdf: 3
+  supplier_services_found: 3
+  title: General Terms and Conditions for Qualtrics Services (“GTC”)
+  url: https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-15/documents/587562/834850891389905-terms-and-conditions-2026-01-23-1705.pdf
+  sha256: 6dfe64439e7561f53fc796cd9b128e169c6a1edf8d4cd9dc2408183124af6aee
+  bytes: 239943
+- vendor: Freshworks
+  corpus_record: null
+  outside_corpus: public terms tried on 2026-12-02 and not obtained (host not allowed in the build environment)
+  supplier: FRESHWORKS INC.
+  service: 'Freshworks Customer Service Suite: Customer Experience Software (CX)'
+  services_sharing_this_pdf: 2
+  supplier_services_found: 2
+  title: Main Services Agreement
+  url: https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-15/documents/715453/363928709073394-terms-and-conditions-2026-01-29-1154.pdf
+  sha256: 12c1be16462bb3e8f1dc8d9d9499a1d65dc8dbcc94cf34b484ba0a4076fb1f3e
+  bytes: 315490
+- vendor: Akamai
+  corpus_record: null
+  outside_corpus: in the repository only as signed agreements (EDGAR exhibits); no public terms in the vendor corpus
+  supplier: AKAMAI TECHNOLOGIES LIMITED
+  service: Akamai Cloud & Application Protection Platform
+  services_sharing_this_pdf: 6
+  supplier_services_found: 6
+  title: G-Cloud 15 Call-Off Contract Alignment Statement
+  url: https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-15/documents/93584/497734614420579-terms-and-conditions-2026-01-30-0752.pdf
+  sha256: 22639af65e2ffc8a91376b113ceb7427ffbf4c25d6826cb618912214ff8d44ce
+  bytes: 379769

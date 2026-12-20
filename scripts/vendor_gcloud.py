@@ -15,7 +15,7 @@ supplier's terms sit under the G-Cloud call-off contract, which overrides them w
 conflict, so a term here is the vendor's offer, not what a buyer ends up with.
 
     python3 scripts/vendor_gcloud.py fetch   --store <dir>     # PDFs by pinned URL; sha256 checked
-    python3 scripts/vendor_gcloud.py prepare --store <dir> --run <dir>   # needs pdftotext
+    python3 scripts/vendor_gcloud.py prepare --store <dir> --run <dir> [--new]   # needs pdftotext
     python3 scripts/vendor_gcloud.py collect --run <dir>
     python3 scripts/vendor_gcloud.py show [VENDOR]
 
@@ -32,6 +32,18 @@ Rules fixed before reading:
     link. So a term the reader did not find here is recorded as "not in this document" and
     never as a move away from the corpus record: only a term that IS here, with its quote,
     or a stated value, can differ from or add to the record.
+
+Added on 2026-12-20, before any of these documents was read. The rules above are unchanged:
+  * OUTSIDE THE CORPUS. A vendor whose public terms the corpus could not obtain, or holds only
+    as signed agreements, and which is itself a G-Cloud 15 supplier, is read the same way
+    under the same rubric. Its manifest entry has `corpus_record: null` and says why under
+    `outside_corpus`. There is no record to set it beside, so its reading carries no
+    `against_corpus_record`; `show` prints what the document decides. It is one vendor's UK
+    public-sector paper and stands for nothing else: it is not a vendor record, enters no
+    denominator, and is never a substitute for the vendor's own published terms.
+  * LATER READINGS ARE ADDED. `prepare --new` lays out only the manifest entries that have no
+    reading yet, and `collect` keeps every reading already in the file as it stands (the
+    comparison with the corpus record is recomputed for all, as the test does).
 """
 import argparse
 import datetime
@@ -86,9 +98,12 @@ def _text(store, e):
                           capture_output=True).stdout.decode("utf-8", "replace")
 
 
-def prepare(store, run):
+def prepare(store, run, new=False):
     keymap, shared, nxt = {}, {b: 0 for b in BATCHES}, len(BATCHES) + 1
+    have = {r["vendor"] for r in load(READINGS)["readings"]} if new and os.path.exists(READINGS) else set()
     for i, e in enumerate(load(MANIFEST)["vendors"]):
+        if e["vendor"] in have:
+            continue
         text = _text(store, e)
         words = len(text.split())
         batch = next((b for b in BATCHES if shared[b] + words <= BATCHES[b]), None)
@@ -132,7 +147,9 @@ def collect(run):
         km = json.load(fh)
     man = {e["vendor"]: e for e in load(MANIFEST)["vendors"]}
     recs = {r["vendor"]: r for r in load(vsr.CORPUS)["vendors"]}
-    out, missing = [], []
+    old = load(READINGS) if os.path.exists(READINGS) else {}
+    kept = {r["vendor"]: r for r in old.get("readings") or [] if r["vendor"] not in {m["vendor"] for m in km.values()}}
+    today, new, missing = datetime.date.today().isoformat(), {}, []
     for name, meta in sorted(km.items()):
         p = os.path.join(run, meta["batch"], "out", name + ".json")
         if not os.path.exists(p):
@@ -144,16 +161,31 @@ def collect(run):
             ntext = ota_sync.norm(fh.read())
         fields, bad = vsr._clean_reading(raw, ntext)
         e = man[meta["vendor"]]
-        out.append({"vendor": e["vendor"], "corpus_record": e["corpus_record"], "supplier": e["supplier"],
-                    "service": e["service"], "title": e["title"], "url": e["url"], "sha256": e["sha256"],
-                    "words": meta["words"], "fields": fields, "quotes_not_found": bad,
-                    "against_corpus_record": compare(recs[e["corpus_record"]], fields,
-                                                     e.get("not_comparable", ()))})
+        new[e["vendor"]] = {"vendor": e["vendor"], "corpus_record": e["corpus_record"], "supplier": e["supplier"],
+                            "service": e["service"], "title": e["title"], "url": e["url"], "sha256": e["sha256"],
+                            "words": meta["words"], **({"read": today} if old else {}),
+                            **({"segment": raw["segment"]} if raw.get("segment") in ("enterprise", "self-serve",
+                                                                                     "prosumer") else {}),
+                            **({"ai_product": raw["ai_product"]} if isinstance(raw.get("ai_product"), bool) else {}),
+                            "fields": fields, "quotes_not_found": bad}
+    out = []
+    for e in man.values():              # manifest order; every comparison recomputed
+        r = new.get(e["vendor"]) or kept.get(e["vendor"])
+        if not r:
+            continue
+        r.pop("against_corpus_record", None)
+        r["corpus_record"] = e["corpus_record"]
+        if e["corpus_record"]:
+            r["against_corpus_record"] = compare(recs[e["corpus_record"]], r["fields"], e.get("not_comparable", ()))
+        else:
+            r["outside_corpus"] = e["outside_corpus"]
+        out.append(r)
     head = {"what": "G-Cloud 15 supplier terms of vendors in the vendor corpus, read under the fixed "
-                    "second-reading rubric and set beside each vendor's corpus record. Named cases: never "
-                    "counted, never a rate, and no vendor-corpus figure rests on them",
+                    "second-reading rubric and set beside each vendor's corpus record, and of vendors "
+                    "outside it (`corpus_record: null`), which have no record to stand beside. Named cases: "
+                    "never counted, never a rate, and no vendor-corpus figure rests on them",
             "rubric": "references/vendor-second-reading-rubric.md",
-            "read": datetime.date.today().isoformat(),
+            "read": old.get("read") or today,
             "reader": "a general-purpose model; one reading per document, no second reader",
             "against_corpus_record": "same | moved: <corpus record> -> <G-Cloud terms> | answers: <call> where the "
                                      "corpus record is unclear or unread | not in this document: the reader did "
@@ -168,6 +200,17 @@ def show(vendor=None):
     d = load(READINGS)
     for r in d["readings"]:
         if vendor and vendor.lower() not in r["vendor"].lower():
+            continue
+        if not r["corpus_record"]:
+            f = r["fields"]
+            print(f"{r['vendor']}  ({r['title']}; {r['words']} words)  outside the corpus: {r['outside_corpus']}")
+            for k, x in f.items():
+                st = x.get("status") or x.get("value") if isinstance(x, dict) else x
+                if st in (None, "absent", "unclear", "not-applicable", "not-addressed"):
+                    continue
+                q = x.get("quote") if isinstance(x, dict) else None
+                print(f"  {k}: {st}" + (f'  "{q[:140]}"' if q else ""))
+            print("  absent: " + ", ".join(k for k, x in f.items() if isinstance(x, dict) and x.get("status") == "absent"))
             continue
         c = r["against_corpus_record"]
         print(f"{r['vendor']}  ({r['title']}; {r['words']} words)  same on {sum(v == 'same' for v in c.values())}")
@@ -185,13 +228,14 @@ def main():
     p = sub.add_parser("prepare")
     p.add_argument("--store", required=True)
     p.add_argument("--run", required=True)
+    p.add_argument("--new", action="store_true", help="only the manifest entries with no reading yet")
     sub.add_parser("collect").add_argument("--run", required=True)
     sub.add_parser("show").add_argument("vendor", nargs="?")
     a = ap.parse_args()
     if a.cmd == "fetch":
         fetch(a.store)
     elif a.cmd == "prepare":
-        prepare(a.store, a.run)
+        prepare(a.store, a.run, a.new)
     elif a.cmd == "collect":
         collect(a.run)
     else:

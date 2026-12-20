@@ -971,6 +971,34 @@ class NdaCorpus(unittest.TestCase):
                 for a in n["attachments"]:
                     self.assertTrue(a["url"].startswith("https://www.contractsfinder.service.gov.uk/Notice/Attachment/"))
 
+    def test_uk_signed_contracts_follow_from_their_readings(self):
+        sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
+        import vendor_uk as u
+        import vendor_gsa as g
+        import vendor_second_reading as vsr
+        man = {e["vendor"]: e for e in u.load(u.MANIFEST)["vendors"]}
+        d = u.load(u.READINGS)
+        recs = {r["vendor"]: r for r in u.load(vsr.CORPUS)["vendors"]}
+        self.assertEqual([r["vendor"] for r in d["readings"]], list(man))
+        for r in d["readings"]:
+            e = man[r["vendor"]]
+            for k in u.KEEP:
+                self.assertEqual(r[k], e[k], (r["vendor"], k))
+            self.assertTrue(e["url"].startswith(u.HOST) and e["notice"].startswith(u.NOTICE))
+            self.assertIn(e["paper"], u.PAPERS)
+            self.assertIn(e["form"], u.FORMS)
+            self.assertEqual(r["quotes_not_found"], [], r["vendor"])
+            for k, x in r["fields"].items():
+                if isinstance(x, dict) and x.get("status") == "present":
+                    self.assertTrue(x.get("quote"), (r["vendor"], k))
+            if e["corpus_record"]:
+                self.assertEqual(r["against_corpus_record"], g.compare(recs[e["corpus_record"]], r["fields"], e["form"]))
+                if e["form"] == "overlay":
+                    self.assertFalse([v for v in r["against_corpus_record"].values() if v.endswith("-> absent")])
+            else:
+                self.assertNotIn("against_corpus_record", r)
+                self.assertTrue(r["outside_corpus"])
+
     def test_gsa_named_cases_follow_from_their_readings(self):
         sys.path.insert(0, SCRIPTS)
         import vendor_gsa as g

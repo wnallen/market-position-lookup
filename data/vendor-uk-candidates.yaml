@@ -5,9 +5,8 @@ source: https://www.contractsfinder.service.gov.uk (search API, status Awarded, 
   OCDS release)
 harvested: '2026-12-20'
 licence: Open Government Licence v3.0 (the register's notice data)
-not_read: no attachment was read. The register serves its search and release APIs to a plain client and refuses
-  that client on its pages and attachment links (HTTP 403); the build session did not go round the refusal. The
-  attachment links below open in a browser
+read: one contract a vendor was later read, with the maintainer's leave to fetch attachments (data/vendor-uk-manifest.yaml and
+  data/vendor-uk-readings.yaml); everything else listed here is unread
 dropped: notices awarded to several suppliers; name collisions (Harvey Nash, Runway Apprenticeships, Linear building
   firms, Jasper Products, Sana Modular, Modal Shift, Wiz Training, Amplitude Clinical Services, Zoom Cambridge Cars,
   Elastic Case, Confluent Law Group, Intercom Trust, Miro Analytical, Stripe OLT, Oracle Practice Business Solutions);

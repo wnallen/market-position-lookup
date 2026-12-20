@@ -197,6 +197,11 @@ def collect(run):
             "paper": "vendor: the vendor's own agreement | framework: a call-off under a public framework, whose "
                      "terms sit above the supplier's | buyer: the public body's conditions. On framework and buyer "
                      "paper a difference is the buyer's paper at work, not the vendor rewriting its own",
+            "caution": "a G-Cloud call-off keeps the supplier's own terms beneath the framework's, and they are "
+                       "rarely in the file: a `-> absent` on a disclaimer, beta carve-out, class waiver or data "
+                       "training means 'not in this file'. What the file does show is the framework's own terms "
+                       "(the buyer's 30-day exit, no suspension, change only by agreed variation) and whatever "
+                       "the Order Form varied, liability above all",
             "licence": "Contracts Finder content is published under the Open Government Licence v3.0; the "
                        "attached contracts are the parties' documents, quoted briefly so each call can be checked",
             "vendors": len(out), "readings": out}
@@ -232,7 +237,8 @@ def show(vendor=None):
             q = f.get(k)
             print(f"  {k}: {v}" + (f'  "{q["quote"][:140]}"' if isinstance(q, dict) and q.get("quote") else ""))
     print("NAMED CASES  what one UK public body signed with the vendor; never a share of anything. On framework or "
-          "buyer paper a difference is the buyer's terms at work, not the vendor rewriting its own.")
+          "buyer paper a difference is the buyer's terms at work, not the vendor rewriting its own. In a G-Cloud call-off the "
+          "supplier's terms sit beneath and are rarely in the file: a `-> absent` there often means 'not in this file'.")
 
 
 def main():

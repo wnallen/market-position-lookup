@@ -7,6 +7,31 @@ that were not published; the candidates table in `README.md` carries their concl
 
 - **Unreleased**
 
+  - **2026-12-20** — UK signed contracts as named cases: 19 read
+    (`data/vendor-uk-manifest.yaml`, `data/vendor-uk-readings.yaml`, `scripts/vendor_uk.py`).
+    No figure, gate or position changed. With the maintainer's leave the attachments were
+    fetched with the repo's browser-style client name, newest award first per vendor, one
+    request every 2.5 seconds, stopping at the first file that passed the screen fixed
+    beforehand. Nineteen vendors have one (17 beside corpus records; SAP and ServiceNow
+    outside); sixteen have only scans or short notices; Amplitude's awards were another
+    company's. One reading each, no second reader; every quote matched the text.
+    *What they are*: fourteen G-Cloud call-offs, two other framework order forms (Oracle,
+    Salesforce), two on vendor paper (SAP with HMRC, LexisNexis with a government body), two
+    on buyer paper (ServiceNow with DWP, Qualtrics with Dstl).
+    *What they show*: on G-Cloud every vendor signed the framework's terms: the buyer may
+    leave on 30 days' notice, the supplier may not suspend, and change is by agreed variation.
+    The negotiation is in the Order Form's liability line. Against the default (the greater
+    of £500,000 or 125% of yearly charges): Microsoft, MongoDB and Freshworks 100% of
+    charges; Google a £25,000 floor; Zoom a £100,000 floor; RingCentral £100,000 or 50%;
+    Databricks the contract sum; Zendesk, Dynatrace, Cloudflare, Workday and Thomson Reuters
+    at or near the default (AWS's order form is redacted). Microsoft's order form also disapplies the buyer's 30-day exit. On its own
+    paper SAP kept a twelve-month fee cap, no exit for convenience and a capped renewal
+    increase (figure redacted); LexisNexis kept auto-renewal on 90 days' notice and a 15%
+    renewal ceiling. ServiceNow signed 150% of yearly charges, 200% for wilful default.
+    *Caution*: a call-off keeps the supplier's terms beneath the framework's and they are
+    rarely in the file, so a `-> absent` on a disclaimer, beta carve-out or training often
+    means "not in this file". Many files are redacted. One buyer each, 2015 to 2026.
+
   - **2026-12-20** — UK contract registers: awards listed, no contract read
     (`data/vendor-uk-candidates.yaml`, `scripts/vendor_uk.py`). No figure, gate or position
     changed. Contracts Finder's search API was run on each vendor's name and each notice's

@@ -289,7 +289,7 @@ page still matches the index.
   as REFERENCE FORMS — a committee default to compare the market against, never a record and
   never in a denominator.
 - **Signed agreements:** `data/signed-agreements.yaml` holds executed agreements from two
-  sources: public procurement records (Texas DIR with AWS and Oracle; the NASPO ValuePoint
+  sources: public procurement records (Texas DIR with AWS, Oracle and Cisco; the NASPO ValuePoint
   master agreements signed by 24 and 55 suppliers) and thirty-five exhibits filed on SEC EDGAR
   (Google Cloud with Block.one, Snap, Planet Labs and Workiva; Google Maps with Uber; an AWS
   pricing addendum with VTEX; Salesforce reseller agreements with nCino and Veeva; Palantir
@@ -538,6 +538,8 @@ Sources considered for the index, and where each one stands.
 | ACORD | Shipped v0.16.0 as drafting precedents | No document denominator, so never prevalence |
 | Common Paper, Bonterms forms | Shipped v0.15.0 as reference forms | One document each, never counted |
 | Texas DIR, NASPO ValuePoint agreements | Shipped v0.16.0 as signed agreements | Named cases, never a rate |
+| Texas DIR, the whole active list | Shipped 2026-12-20: Cisco added; the source is exhausted for vendors' own paper | All 930 active DIR contracts were listed on 2026-12-20 and the titles of their documents screened (916 carry documents). Almost all are resellers' contracts on the State's terms with no manufacturer agreement attached: corpus vendors appear as brands (Okta on 18 contracts, Microsoft 17, AWS 14, Zoom 13, Cloudflare 12) but only AWS, Oracle and Cisco sign in their own name with their own agreement as an appendix. Cisco (DIR-CPO-5347) is now a signed case. IBM's contract attaches a services agreement template and was not read. Nine large outsourcing master agreements (Accenture, Atos, Capgemini, Deloitte, KPMG, SAIC, Tyler, Xerox, Fiserv) carry service levels, change control and continuity schedules: a possible source for those known gaps, not read |
+| GSA Schedule supplier agreements | Open; hosts not reachable from the build session on 2026-12-20 | The schedule price lists on GSA Advantage are reachable, but resellers' lists (Carahsoft, EC America, DLT, CDW-G) do not print the manufacturers' agreements: Carahsoft's points to its own site for the agreements GSA approved. Florida FACTS, UK Contracts Finder and Find a Tender were not reachable either |
 | EDGAR EX-10 cloud agreements | Shipped v0.18.0 (signed cases), v0.25.0 and v0.27.0 (negotiated-agreement lens) | Exhibit downloads need a declared contact in the request header (`EDGAR_USER_AGENT`) |
 | Microsoft | Shipped 2026-11-29 (Customer Agreement, DPA, SLA) | Sample agreements are published as files on the licensing documents site |
 | Stale-record refresh of 2026-12-04 | Shipped; one item open | All sixteen queued records were re-harvested live. Automattic's DPA is accepted from account settings and its text is not published, so breach notification stays unclear there. The nine other records older than 90 days were re-harvested the same day: no record is now dated before 2026-11-28. Tresorit's DPA is available only inside its application, so breach notification stays unclear there too |

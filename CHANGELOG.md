@@ -7,6 +7,23 @@ that were not published; the candidates table in `README.md` carries their concl
 
 - **Unreleased**
 
+  - **2026-12-20** — signed agreements: Texas DIR × Cisco (DIR-CPO-5347) added, 39 to 40 cases.
+    No figure, gate or position changed; fifteen `vendor-*` positions gained the case under
+    SIGNED AGREEMENTS and `vendor Cisco` now has WHAT THEY SIGNED. Against Cisco's public
+    terms: termination for convenience on 30 days added, the vendor's right to change the terms
+    removed, Texas law for California, and the cap moved from twelve months' fees to twice the
+    whole order value, with a data breach inside that cap where the public terms give data
+    claims a higher one. Departures quoted include US-only data location, most-favoured
+    pricing and a data-breach indemnity with listed remedies. Read once; all 26 quotes were
+    matched mechanically against the text of the PDFs; no second reading.
+    *How it was found*: all 930 active DIR contracts were listed and their document titles
+    screened. Only AWS, Oracle and Cisco among corpus vendors sign in their own name with
+    their own agreement attached; the rest appear as brands on resellers' contracts. Texas
+    DIR is therefore exhausted as a source of vendors' own negotiated paper. GSA Advantage
+    price lists were fetched for four resellers and hold no manufacturer agreements;
+    Carahsoft's list points to its own site, which the build session could not reach, as it
+    could not reach Florida FACTS or the UK contract registers (README, status table).
+
   - **2026-12-20** — workbench: a legibility and touch pass (`scripts/workbench_template.html`).
     No figure, gate or position changed; the page shows what it showed.
     *(1) Type.* Every font size is in rem on a scale one step larger (body 14px to 15px, the

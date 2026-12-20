@@ -343,6 +343,7 @@ details.cal ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); displ
 
 details.vq { display: grid; gap: 10px; }
 details.vq summary { cursor: pointer; font-size: .875rem; font-weight: 600; color: var(--pencil); padding: 6px 0; }
+details.vrow summary { cursor: pointer; font-size: .9rem; }
 details.vq[open] summary { margin-bottom: 8px; }
 details.vq blockquote.ex { margin-bottom: 10px; }
 
@@ -1894,7 +1895,53 @@ function renderVendor() {
   } else sg.appendChild(h("p", { class: "hyp" }, "No executed agreement with this vendor is in the index."));
   if ((v.buyer || []).length) sg.appendChild(h("p", { class: "hyp" }, "As a buyer, this company signed: ", v.buyer.map(function (b, i) { return [i ? " · " : "", b.id ? h("a", { href: "#a/" + b.id }, b.name) : b.name]; })));
   kids.push(sg);
+  var pb = publicBlock(v); if (pb) kids.push(pb);
   return h("div", { class: "pane-in" }, kids);
+}
+/* What the vendor signed with public buyers: its GSA-approved agreement, one UK contract read in full, and the liability row of its G-Cloud order forms. Cases, shown one by one; nothing is counted. */
+function movedRows(box, moved) {
+  (moved || []).forEach(function (m) {
+    box.appendChild(h("div", { class: "vm" }, h("b", null, "Moved: "), m.f + ". Opening paper to signed: " + m.how + "."));
+    if (m.q) box.appendChild(quoteBlock(m.q)); });
+  if (!(moved || []).length) box.appendChild(h("div", { class: "vm" }, "No scored field differs from the opening paper."));
+}
+function srcLink(url, text) { return safeUrl(url) ? h("a", { href: safeUrl(url), target: "_blank", rel: "noopener noreferrer" }, text) : null; }
+function publicBlock(v) {
+  var pu = v.public || {}, N = D.public_notes || {};
+  if (!pu.gsa && !pu.uk && !(pu.of || []).length) return null;
+  var sec = h("section", { class: "blk", "data-nav": "Public buyers" }, h("h2", null, "Signed with public buyers", h("small", null, "US federal schedule and UK registers; cases, never a rate")));
+  if (pu.gsa) {
+    var g = pu.gsa, b = h("div", { class: "vrow" }, h("div", { class: "vh" }, "US federal (GSA Schedule): " + (g.title || "approved supplier agreement"),
+      h("span", { class: "tag" }, g.form === "overlay" ? "addendum to their terms" : "whole agreement"), g.ocr ? h("span", { class: "tag" }, "read by OCR") : null));
+    movedRows(b, g.moved);
+    if ((g.rule || []).length) b.appendChild(h("div", { class: "vm" }, h("b", null, "Dropped under the federal rule, not by negotiation: "), g.rule.join(" · ")));
+    if (srcLink(g.url, "x")) b.appendChild(h("div", { class: "vm" }, srcLink(g.url, "Open the approved agreement")));
+    sec.appendChild(b);
+    if (N.gsa) sec.appendChild(h("p", { class: "hyp" }, N.gsa));
+  }
+  if (pu.uk) {
+    var u = pu.uk, PAPER = { framework: "on the framework's paper", vendor: "on the vendor's paper", buyer: "on the buyer's paper" };
+    var c = h("div", { class: "vrow" }, h("div", { class: "vh" }, "UK: " + u.buyer, u.date ? h("span", { class: "tag" }, u.date) : null, h("span", { class: "tag" }, PAPER[u.paper] || u.paper)));
+    movedRows(c, u.moved);
+    if (u.note) c.appendChild(h("div", { class: "vm" }, u.note));
+    c.appendChild(h("div", { class: "vm" }, srcLink(u.url, "Open the contract"), " · ", srcLink(u.notice, "Award notice")));
+    sec.appendChild(c);
+    if (N.uk) sec.appendChild(h("p", { class: "hyp" }, N.uk));
+  }
+  if ((pu.of || []).length) {
+    sec.appendChild(h("h3", null, "Liability cap in each G-Cloud order form"));
+    sec.appendChild(h("p", { class: "hyp" }, "Framework default: " + (N["default"] || "") + ". " + (N.of || "")));
+    pu.of.forEach(function (e) {
+      var cap = e.def ? "framework default (" + e.o + ")" : e.o ? e.o : e.red ? "redacted" : "no figure in the row";
+      var d = h("details", { class: "vrow" }, h("summary", null, h("b", null, cap), " · " + e.buyer + " · " + e.date + " · " + e.fw,
+        e.red && e.o ? h("span", { class: "tag" }, "partly redacted") : null));
+      d.appendChild(h("div", { class: "vm" }, "Buyer data: " + (e.d || "–") + " · Property: " + (e.p || "–") + " · figures read by pattern from the row below"));
+      d.appendChild(quoteBlock(e.row));
+      if (srcLink(e.url, "x")) d.appendChild(h("div", { class: "vm" }, srcLink(e.url, "Open the order form")));
+      sec.appendChild(d);
+    });
+  }
+  return sec;
 }
 /* A deal named for the counterparty, holding every point their paper puts against you, each on the side you would take. */
 function sheetFromVendor(v) {
@@ -1939,7 +1986,7 @@ function renderVendors() {
     return h("tr", null, h("td", { class: "who" }, h("div", { class: "wl" }, h("label", { class: "ck" }, cb), h("span", null, h("a", { href: "#v/" + v.id }, v.name), h("small", null, seg)))),
       h("td", null, h("span", { class: "lv num", title: n.strong + " on strong ground, " + n.contested + " contested, " + n.weak + " uphill" }, cell("s", "▲", "strong"), cell("c", "◆", "contested"), cell("w", "▼", "weak"))),
       h("td", { class: "num" }, (v.holds || []).length || "–"),
-      h("td", null, (v.signed || []).length ? h("a", { href: "#v/" + v.id }, "on file") : h("span", { class: "cell na" }, "–")),
+      h("td", null, ((v.signed || []).length || v.public) ? h("a", { href: "#v/" + v.id }, "on file") : h("span", { class: "cell na" }, "–")),
       h("td", { class: "num" }, (v.doc || {}).harvested || "–", staleDays((v.doc || {}).harvested) > STALE_AFTER_DAYS ? h("span", { class: "tag stale", style: "margin-left:6px" }, "stale") : null));
   }));
   var search = h("input", { class: "filter", type: "search", placeholder: "Filter by name", value: st.vq, "aria-label": "Filter vendors by name" });

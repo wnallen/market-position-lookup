@@ -7,6 +7,11 @@ that were not published; the candidates table in `README.md` carries their concl
 
 - **Unreleased**
 
+  - **2026-12-20** — Workbench: each vendor page gains "Signed with public buyers": the
+    vendor's GSA-approved agreement and its UK contract, each beside the opening paper, and the
+    liability row of every G-Cloud order form, verbatim. Cases shown one by one; the page counts
+    none and derives no rate. No figure, gate or position changed.
+
   - **2026-12-20** — UK G-Cloud order forms: the liability row of 125 signed call-offs
     (`data/vendor-uk-orderforms.yaml`, `scripts/vendor_uk_orderforms.py`). No figure, gate or
     position changed. Every attachment of every candidate notice was taken (500 files, 484 with

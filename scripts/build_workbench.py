@@ -48,6 +48,8 @@ CSP = ("default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline
        "base-uri 'none'; form-action 'none'")
 LAYOUT = os.path.join(HERE, "..", "data", "workbench.yaml")
 SIGNED = os.path.join(HERE, "..", "data", "signed-agreements.yaml")
+PUBLIC = {k: os.path.join(HERE, "..", "data", f"vendor-{k}.yaml")
+          for k in ("gsa-readings", "uk-readings", "uk-orderforms")}
 CORPORATE = re.compile(r"\b(inc|llc|corp|corporation|ltd|co|lp|plc|as|pty|d/b/a.*)\b\.?", re.I)
 
 # Deal-context lens for each corpus contract_type; unknown types get their own lens.
@@ -135,7 +137,56 @@ def party_key(name):
     return re.sub(r"[^a-z0-9]+", " ", CORPORATE.sub("", str(name or "").lower())).strip()
 
 
-def build_vendors(ix, agreements):
+def _moved(r, labels):
+    """The fields of one reading that differ from the vendor's corpus record, with the quote."""
+    out = []
+    for f, how in (r.get("against_corpus_record") or {}).items():
+        if not str(how).startswith("moved: "):
+            continue
+        cell = (r.get("fields") or {}).get(f)
+        row = {"f": labels.get(f, f.replace("_", " ")), "how": str(how)[7:]}
+        if isinstance(cell, dict) and cell.get("quote"):
+            row["q"] = str(cell["quote"])
+        out.append(row)
+    return out
+
+
+def _figs(limb):
+    return " / ".join([f"{x}%" for x in limb["pct"]] + [f"£{x:,}" for x in limb["gbp"]]
+                      + [f"${x:,}" for x in limb.get("usd", [])])
+
+
+def build_public(labels):
+    """What each vendor signed with public buyers, by corpus vendor name: its GSA-approved
+    agreement, one UK contract read in full, and the liability row of its G-Cloud order forms.
+    Named cases, shown one by one: the page counts none of them and derives no rate."""
+    out = {}
+    for r in load_yaml(PUBLIC["gsa-readings"]).get("readings") or []:
+        if r.get("corpus_record"):
+            out.setdefault(r["corpus_record"], {})["gsa"] = {
+                "title": str(r.get("title") or ""), "form": r.get("form"), "url": r.get("url"),
+                "ocr": r.get("text") == "ocr", "rule": [labels.get(f, f.replace("_", " ")) for f in r.get("federal_rule") or []],
+                "moved": _moved(r, labels)}
+    for r in load_yaml(PUBLIC["uk-readings"]).get("readings") or []:
+        if r.get("corpus_record"):
+            out.setdefault(r["corpus_record"], {})["uk"] = {
+                "buyer": r.get("buyer"), "date": str(r.get("awarded") or ""), "paper": r.get("paper"),
+                "form": r.get("form"), "url": r.get("url"), "notice": r.get("notice"),
+                "note": r.get("note"), "moved": _moved(r, labels)}
+    of = load_yaml(PUBLIC["uk-orderforms"])
+    for e in of.get("entries") or []:
+        lb = e["limbs"]
+        out.setdefault(e["vendor"], {}).setdefault("of", []).append({k: x for k, x in {
+            "buyer": e["buyer"], "date": str(e["awarded"]), "fw": e["framework"], "url": e["url"],
+            "o": _figs(lb["other"]), "d": _figs(lb["buyer_data"]), "p": _figs(lb["property"]),
+            "def": e["default_other"], "red": e["redacted"], "row": e["row"]}.items() if x not in ("", False)})
+    notes = {"default": of.get("framework_default"), "of": of.get("caution"),
+             "gsa": load_yaml(PUBLIC["gsa-readings"]).get("caution"),
+             "uk": load_yaml(PUBLIC["uk-readings"]).get("caution")}
+    return out, {k: str(v) for k, v in notes.items() if v}
+
+
+def build_vendors(ix, agreements, public=None):
     """One compact record per vendor in the public-terms corpus, for the vendor pages: the
     engine's counterparty view (qm.build_vendor_payload), so the gate is applied before the
     data reaches the page. Presence rows carry no figure of their own — the page reads it
@@ -166,7 +217,8 @@ def build_vendors(ix, agreements):
                          | {"f": qm._vendor_fig(r).replace("market: ", "", 1)} for r in v["terms"]],
                "unread": [{"p": r["position"], "t": r["theirs"]} for r in v["unread"]],
                "signed": signed,
-               "buyer": [{"name": g["agreement"], "id": agr_id.get(g["agreement"])} for g in v["as_buyer"]]}
+               "buyer": [{"name": g["agreement"], "id": agr_id.get(g["agreement"])} for g in v["as_buyer"]],
+               "public": (public or {}).get(name) or {}}
         out.append({k: x for k, x in rec.items() if x not in ([], {})})
     return out
 
@@ -333,8 +385,10 @@ def build_data(ix, index_bytes):
              "related": [r for r in (g.get("related") or []) if r in ix["positions"]],
              "note": g.get("related_note") or ""}
             for g in qm.load_gaps() if isinstance(g, dict)]
+    public, public_notes = build_public(layout.get("field_labels") or {})
     return {
-        "vendors": build_vendors(ix, agreements), "vendor_note": qm.OPENING_CAVEAT,
+        "vendors": build_vendors(ix, agreements, public), "public_notes": public_notes,
+        "vendor_note": qm.OPENING_CAVEAT,
         "gaps": gaps,
         "topics": build_topics(ix, layout), "agreements": agreements,
         "field_groups": field_groups, "field_labels": field_labels,

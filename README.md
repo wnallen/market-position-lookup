@@ -88,7 +88,11 @@ number, and verbatim market language. Counterparties is a sortable table of the 
 a page for each, up to four vendors' paper side by side, and a button that turns one vendor's
 paper into a deal sheet. Signed deals has a grid of the executed agreements, a page for each,
 a side-by-side comparison of up to four, and every recorded difference between a signed
-agreement and the same vendor's opening paper. Paste an issues list to match it to the index
+agreement and the same vendor's opening paper. The grid also carries the GSA-approved
+agreements and UK contracts, tagged by source and filterable; a vendor's page lists them with
+the liability row of each of its G-Cloud order forms. The `vendor` and `moves` commands do not
+print these public-buyer cases: the page and the `vendor_gsa.py`, `vendor_uk.py` and
+`vendor_uk_orderforms.py` `show` commands do. Paste an issues list to match it to the index
 in one pass. The deal sheet sorts issues into strong ground, contested, and uphill, with your
 number, theirs and your notes on each, kept as named deals and exported for Word or as
 Markdown. Each figure shows how old its documents are. The page

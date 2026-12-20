@@ -72,13 +72,13 @@ corpora:
     citation: Public customer agreements (ToS/MSA) of SaaS and AI vendors, from vendor websites, vendor repositories
       and the Open Terms Archive; see per-record sources and harvest dates in vendor-corpus.yaml
     license: facts extracted from public documents; quotes are brief excerpts for audit
-    n_documents: 123
+    n_documents: 124
     contract_type: saas and ai vendor public terms
     oldest_record: '2026-11-28'
     newest_record: '2026-12-20'
     ota_pinned: 44
     ota_verified: 38
-    v2_assessed: 123
+    v2_assessed: 124
     reference_forms:
     - Common Paper Cloud Service Agreement
     - Common Paper Data Processing Agreement
@@ -131,9 +131,9 @@ corpora:
       Letter)
     - Prevail InfoWorks × BriaCell (Master Service and Technology Agreement)
     strata_definitions:
-      all: All 123 harvested vendors
+      all: All 124 harvested vendors
       segment-enterprise: Document segment 'enterprise' (terms written for business customers buying on an order
-        form, quote or signed agreement), n=55
+        form, quote or signed agreement), n=56
       segment-self-serve: Document segment 'self-serve' (click-through terms for a business or developer product
         bought online), n=44
       segment-prosumer: Document segment 'prosumer' (one set of terms for consumers and businesses alike), n=24
@@ -152,7 +152,7 @@ corpora:
       The SLA details and the breach-notification deadline were checked on 33 further vendors that carry them. The
       segment and AI-product labels the strata rest on were re-read too (segment 92%, AI product 100%). The second
       reader and the adjudicators are models, not experts: this bounds accuracy from above. Per-term figures: data/vendor-reader-audit.json.'
-    - 'Field set v2 (AI-era and operational terms) is assessed on 123 of 123 records; the rest are ''not assessed'',
+    - 'Field set v2 (AI-era and operational terms) is assessed on 124 of 124 records; the rest are ''not assessed'',
       excluded from those denominators and counted per position. AI-only positions and the SLA sole-remedy position
       are conditional: their denominator is the applicable subset.'
     - 'The sample is not balanced across segments or product types: AI providers and self-serve terms are over-represented
@@ -6230,14 +6230,14 @@ positions:
     hypothesis: 'The vendor''s public customer terms contain: Liability cap (vendor aggregate liability capped).'
     strata:
       all:
-        n: 123
-        present: 117
+        n: 124
+        present: 118
         absent: 6
         unclear_excluded: 0
-        prevalence: 0.9512
+        prevalence: 0.9516
         wilson95:
-        - 0.8977
-        - 0.9775
+        - 0.8984
+        - 0.9776
         vendors:
           absent:
           - 37signals
@@ -6330,6 +6330,7 @@ positions:
           - PagerDuty
           - Perplexity
           - Pinecone
+          - Qualtrics
           - Replicate
           - RingCentral
           - Runway
@@ -6365,13 +6366,13 @@ positions:
           - Zscaler
           - Zuora
       segment-enterprise:
-        n: 55
-        present: 55
+        n: 56
+        present: 56
         absent: 0
         unclear_excluded: 0
         prevalence: 1.0
         wilson95:
-        - 0.9347
+        - 0.9358
         - 1.0
         vendors:
           present:
@@ -6414,6 +6415,7 @@ positions:
           - OpenAI
           - Oracle
           - PagerDuty
+          - Qualtrics
           - Runway
           - Salesforce
           - Sana
@@ -6790,6 +6792,7 @@ positions:
       Pinecone: EACH PARTY’S CUMULATIVE AND AGGREGATE LIABILITY FOR ALL CLAIMS ARISING OUT OF OR RELATING TO THIS
         AGREEMENT SHALL NOT EXCEED THE TOTAL FEES PAID TO PINECONE BY CUSTOMER FOR SERVICES IN THE 12 MONTHS PRECEDING
         THE EVENT GIVING RISE TO THE LIABILITY.
+      Qualtrics: Subject to Section 9.1, the maximum aggregate liability of either party (or its respective
       Replicate: EXCEED THE LOWER OF THE TOTAL AMOUNTS PAID OR PAYABLE TO REPLICATE UNDER THESE TERMS BY CUSTOMER
         IN THE 6 MONTH PERIOD PRECEDING THE EVENT GIVING RISE TO THE CLAIM OR US$100
       RingCentral: THE TOTAL CUMULATIVE LIABILITY OF THE PARTIES UNDER THIS AGREEMENT WILL NOT EXCEED THE AMOUNTS
@@ -7216,7 +7219,7 @@ positions:
       the two readings agreed on 36 of 36 compared calls: first-reading accuracy 100% (95% interval 90%-100%), against
       a pass rule of 90%. Both readings and the adjudicators are models, not experts: two readings that agree in
       error are not detected, so this is an upper bound on accuracy. The interval on the figure is sampling error
-      only. 10 of the records were added after the second reading was drawn, each read by two readers of different
+      only. 11 of the records were added after the second reading was drawn, each read by two readers of different
       models working apart with every difference adjudicated twice; they are outside the audit above and have no
       accuracy check.'
     reader_check:
@@ -7241,7 +7244,7 @@ positions:
         n: 109
         present: 72
         absent: 37
-        unclear_excluded: 14
+        unclear_excluded: 15
         prevalence: 0.6606
         wilson95:
         - 0.5675
@@ -7299,6 +7302,7 @@ positions:
           - Mistral AI
           - OpenAI
           - Oracle
+          - Qualtrics
           - ZoomInfo
           present:
           - Amplitude
@@ -7377,7 +7381,7 @@ positions:
         n: 44
         present: 32
         absent: 12
-        unclear_excluded: 11
+        unclear_excluded: 12
         prevalence: 0.7273
         wilson95:
         - 0.5815
@@ -7407,6 +7411,7 @@ positions:
           - LexisNexis
           - OpenAI
           - Oracle
+          - Qualtrics
           - ZoomInfo
           present:
           - Amplitude
@@ -7969,7 +7974,7 @@ positions:
       the two readings agreed on 31 of 31 compared calls: first-reading accuracy 100% (95% interval 89%-100%), against
       a pass rule of 90%. Both readings and the adjudicators are models, not experts: two readings that agree in
       error are not detected, so this is an upper bound on accuracy. The interval on the figure is sampling error
-      only. 10 of the records were added after the second reading was drawn, each read by two readers of different
+      only. 11 of the records were added after the second reading was drawn, each read by two readers of different
       models working apart with every difference adjudicated twice; they are outside the audit above and have no
       accuracy check.'
     reader_check:
@@ -7991,14 +7996,14 @@ positions:
     hypothesis: 'The vendor''s public customer terms contain: Customer termination for convenience.'
     strata:
       all:
-        n: 119
+        n: 120
         present: 56
-        absent: 63
+        absent: 64
         unclear_excluded: 4
-        prevalence: 0.4706
+        prevalence: 0.4667
         wilson95:
-        - 0.3832
-        - 0.5598
+        - 0.3798
+        - 0.5556
         vendors:
           present:
           - 37signals
@@ -8099,6 +8104,7 @@ positions:
           - OVHcloud
           - PagerDuty
           - Pinecone
+          - Qualtrics
           - RingCentral
           - Runway
           - Salesforce
@@ -8127,14 +8133,14 @@ positions:
           - Together AI
           - xAI
       segment-enterprise:
-        n: 54
+        n: 55
         present: 10
-        absent: 44
+        absent: 45
         unclear_excluded: 1
-        prevalence: 0.1852
+        prevalence: 0.1818
         wilson95:
-        - 0.1038
-        - 0.3084
+        - 0.1019
+        - 0.3033
         vendors:
           absent:
           - Adobe
@@ -8168,6 +8174,7 @@ positions:
           - OpenAI
           - Oracle
           - PagerDuty
+          - Qualtrics
           - Runway
           - Salesforce
           - Smartsheet
@@ -8639,7 +8646,7 @@ positions:
       0 for the record, 0 against it (corrected) and split on 1 (counted against it): first-reading accuracy 97%
       (95% interval 85%-99%), against a pass rule of 90%. Both readings and the adjudicators are models, not experts:
       two readings that agree in error are not detected, so this is an upper bound on accuracy. The interval on
-      the figure is sampling error only. 10 of the records were added after the second reading was drawn, each read
+      the figure is sampling error only. 11 of the records were added after the second reading was drawn, each read
       by two readers of different models working apart with every difference adjudicated twice; they are outside
       the audit above and have no accuracy check.'
     reader_check:
@@ -8661,14 +8668,14 @@ positions:
     hypothesis: 'The vendor''s public customer terms contain: Vendor unilateral amendment right.'
     strata:
       all:
-        n: 122
+        n: 123
         present: 106
-        absent: 16
+        absent: 17
         unclear_excluded: 1
-        prevalence: 0.8689
+        prevalence: 0.8618
         wilson95:
-        - 0.7975
-        - 0.9176
+        - 0.7898
+        - 0.9119
         vendors:
           present:
           - 37signals
@@ -8790,6 +8797,7 @@ positions:
           - Ironclad
           - Modal
           - Okta
+          - Qualtrics
           - Salesforce
           - Vercel
           - ZoomInfo
@@ -8797,14 +8805,14 @@ positions:
           unclear:
           - Together AI
       segment-enterprise:
-        n: 55
+        n: 56
         present: 39
-        absent: 16
+        absent: 17
         unclear_excluded: 0
-        prevalence: 0.7091
+        prevalence: 0.6964
         wilson95:
-        - 0.5786
-        - 0.8123
+        - 0.5666
+        - 0.801
         vendors:
           absent:
           - Adobe
@@ -8819,6 +8827,7 @@ positions:
           - Ironclad
           - Modal
           - Okta
+          - Qualtrics
           - Salesforce
           - Vercel
           - ZoomInfo
@@ -9439,7 +9448,7 @@ positions:
       0 for the record, 1 against it (corrected) and split on 1 (counted against it): first-reading accuracy 94%
       (95% interval 82%-98%), against a pass rule of 90%. Both readings and the adjudicators are models, not experts:
       two readings that agree in error are not detected, so this is an upper bound on accuracy. The interval on
-      the figure is sampling error only. 10 of the records were added after the second reading was drawn, each read
+      the figure is sampling error only. 11 of the records were added after the second reading was drawn, each read
       by two readers of different models working apart with every difference adjudicated twice; they are outside
       the audit above and have no accuracy check.'
     reader_check:
@@ -9461,14 +9470,14 @@ positions:
     hypothesis: 'The vendor''s public customer terms contain: Binding arbitration.'
     strata:
       all:
-        n: 122
+        n: 123
         present: 45
-        absent: 77
+        absent: 78
         unclear_excluded: 1
-        prevalence: 0.3689
+        prevalence: 0.3659
         wilson95:
-        - 0.2885
-        - 0.4573
+        - 0.286
+        - 0.4538
         vendors:
           absent:
           - 37signals
@@ -9529,6 +9538,7 @@ positions:
           - Perplexity
           - Pinecone
           - Plausible Analytics
+          - Qualtrics
           - RingCentral
           - Runway
           - Salesforce
@@ -9597,14 +9607,14 @@ positions:
           unclear:
           - Figma
       segment-enterprise:
-        n: 54
+        n: 55
         present: 14
-        absent: 40
+        absent: 41
         unclear_excluded: 1
-        prevalence: 0.2593
+        prevalence: 0.2545
         wilson95:
-        - 0.1612
-        - 0.3893
+        - 0.1581
+        - 0.383
         vendors:
           absent:
           - Adobe
@@ -9636,6 +9646,7 @@ positions:
           - New Relic
           - Okta
           - Oracle
+          - Qualtrics
           - Runway
           - Salesforce
           - Sana
@@ -10141,7 +10152,7 @@ positions:
       the two readings agreed on 36 of 36 compared calls: first-reading accuracy 100% (95% interval 90%-100%), against
       a pass rule of 90%. Both readings and the adjudicators are models, not experts: two readings that agree in
       error are not detected, so this is an upper bound on accuracy. The interval on the figure is sampling error
-      only. 10 of the records were added after the second reading was drawn, each read by two readers of different
+      only. 11 of the records were added after the second reading was drawn, each read by two readers of different
       models working apart with every difference adjudicated twice; they are outside the audit above and have no
       accuracy check.'
     reader_check:
@@ -10163,14 +10174,14 @@ positions:
     hypothesis: 'The vendor''s public customer terms contain: Class action waiver.'
     strata:
       all:
-        n: 122
+        n: 123
         present: 43
-        absent: 79
+        absent: 80
         unclear_excluded: 1
-        prevalence: 0.3525
+        prevalence: 0.3496
         wilson95:
-        - 0.2734
-        - 0.4406
+        - 0.271
+        - 0.4373
         vendors:
           absent:
           - 37signals
@@ -10236,6 +10247,7 @@ positions:
           - Perplexity
           - Pinecone
           - Plausible Analytics
+          - Qualtrics
           - Salesforce
           - Sana
           - Scale AI
@@ -10299,14 +10311,14 @@ positions:
           unclear:
           - Figma
       segment-enterprise:
-        n: 54
+        n: 55
         present: 9
-        absent: 45
+        absent: 46
         unclear_excluded: 1
-        prevalence: 0.1667
+        prevalence: 0.1636
         wilson95:
-        - 0.0902
-        - 0.2874
+        - 0.0886
+        - 0.2826
         vendors:
           absent:
           - Adobe
@@ -10344,6 +10356,7 @@ positions:
           - Okta
           - Oracle
           - PagerDuty
+          - Qualtrics
           - Salesforce
           - Sana
           - Scale AI
@@ -10813,7 +10826,7 @@ positions:
       the two readings agreed on 36 of 36 compared calls: first-reading accuracy 100% (95% interval 90%-100%), against
       a pass rule of 90%. Both readings and the adjudicators are models, not experts: two readings that agree in
       error are not detected, so this is an upper bound on accuracy. The interval on the figure is sampling error
-      only. 10 of the records were added after the second reading was drawn, each read by two readers of different
+      only. 11 of the records were added after the second reading was drawn, each read by two readers of different
       models working apart with every difference adjudicated twice; they are outside the audit above and have no
       accuracy check.'
     reader_check:
@@ -10835,14 +10848,14 @@ positions:
     hypothesis: 'The vendor''s public customer terms contain: Vendor IP indemnity to customer.'
     strata:
       all:
-        n: 123
-        present: 84
+        n: 124
+        present: 85
         absent: 39
         unclear_excluded: 0
-        prevalence: 0.6829
+        prevalence: 0.6855
         wilson95:
-        - 0.5962
-        - 0.7586
+        - 0.5992
+        - 0.7606
         vendors:
           absent:
           - 37signals
@@ -10944,6 +10957,7 @@ positions:
           - PagerDuty
           - Perplexity
           - Pinecone
+          - Qualtrics
           - Runway
           - Salesforce
           - Sana
@@ -10970,13 +10984,13 @@ positions:
           - Zscaler
           - Zuora
       segment-enterprise:
-        n: 55
-        present: 54
+        n: 56
+        present: 55
         absent: 1
         unclear_excluded: 0
-        prevalence: 0.9818
+        prevalence: 0.9821
         wilson95:
-        - 0.9039
+        - 0.9055
         - 0.9968
         vendors:
           present:
@@ -11018,6 +11032,7 @@ positions:
           - OpenAI
           - Oracle
           - PagerDuty
+          - Qualtrics
           - Runway
           - Salesforce
           - Sana
@@ -11351,6 +11366,7 @@ positions:
       Pinecone: defend Customer against any claim, demand, suit or proceeding (each, an “Action”) made or brought
         against Customer by a third party alleging that Services being used by Customer, when used in accordance
         with this Agreement, infringe such third party’s United States patent or copyright
+      Qualtrics: Qualtrics will defend and indemnify (as set forth in the next sentence) Customer against claims
       Runway: Runway will defend and indemnify Customer for damages and reasonable attorneys’ fees finally awarded
         against Customer arising out of a lawsuit or proceeding brought by a third party alleging that the Services
         infringes such third party’s intellectual property rights (“Claim”).
@@ -11684,7 +11700,7 @@ positions:
       the two readings agreed on 36 of 36 compared calls: first-reading accuracy 100% (95% interval 90%-100%), against
       a pass rule of 90%. Both readings and the adjudicators are models, not experts: two readings that agree in
       error are not detected, so this is an upper bound on accuracy. The interval on the figure is sampling error
-      only. 10 of the records were added after the second reading was drawn, each read by two readers of different
+      only. 11 of the records were added after the second reading was drawn, each read by two readers of different
       models working apart with every difference adjudicated twice; they are outside the audit above and have no
       accuracy check.'
     reader_check:
@@ -11706,13 +11722,13 @@ positions:
     hypothesis: 'The vendor''s public customer terms contain: Warranty disclaimer (AS-IS).'
     strata:
       all:
-        n: 123
-        present: 123
+        n: 124
+        present: 124
         absent: 0
         unclear_excluded: 0
         prevalence: 1.0
         wilson95:
-        - 0.9697
+        - 0.97
         - 1.0
         vendors:
           present:
@@ -11804,6 +11820,7 @@ positions:
           - Perplexity
           - Pinecone
           - Plausible Analytics
+          - Qualtrics
           - Replicate
           - RingCentral
           - Runway
@@ -11840,13 +11857,13 @@ positions:
           - Zscaler
           - Zuora
       segment-enterprise:
-        n: 55
-        present: 55
+        n: 56
+        present: 56
         absent: 0
         unclear_excluded: 0
         prevalence: 1.0
         wilson95:
-        - 0.9347
+        - 0.9358
         - 1.0
         vendors:
           present:
@@ -11889,6 +11906,7 @@ positions:
           - OpenAI
           - Oracle
           - PagerDuty
+          - Qualtrics
           - Runway
           - Salesforce
           - Sana
@@ -12239,6 +12257,7 @@ positions:
       Pinecone: ALL SERVICES AND ANY SOFTWARE, SAMPLE DATA, LIBRARIES, AND/OR OTHER MATERIAL ARE PROVIDED BY PINECONE
         ON AN “AS IS” AND “AS AVAILABLE” BASIS.
       Plausible Analytics: The service is provided on an \"as is\" and \"as available\" basis
+      Qualtrics: Except as expressly provided in the Agreement, Qualtrics makes no representations or
       Replicate: WITHOUT WARRANTY OF ANY KIND, EITHER EXPRESS OR IMPLIED, AND REPLICATE AND ITS LICENSORS DO NOT
         MAKE ANY OTHER REPRESENTATIONS OR WARRANTIES OF ANY KIND WHATSOEVER IN CONNECTION WITH THE SERVICES
       RingCentral: THE SERVICES ARE PROVIDED “AS IS” AND “AS AVAILABLE,” AND RINGCENTRAL MAKES NO OTHER WARRANTIES,
@@ -12610,7 +12629,7 @@ positions:
       the two readings agreed on 36 of 36 compared calls: first-reading accuracy 100% (95% interval 90%-100%), against
       a pass rule of 90%. Both readings and the adjudicators are models, not experts: two readings that agree in
       error are not detected, so this is an upper bound on accuracy. The interval on the figure is sampling error
-      only. 10 of the records were added after the second reading was drawn, each read by two readers of different
+      only. 11 of the records were added after the second reading was drawn, each read by two readers of different
       models working apart with every difference adjudicated twice; they are outside the audit above and have no
       accuracy check.'
     reader_check:
@@ -12632,14 +12651,14 @@ positions:
     hypothesis: 'The vendor''s public customer terms contain: DPA linked/incorporated.'
     strata:
       all:
-        n: 121
-        present: 100
+        n: 122
+        present: 101
         absent: 21
         unclear_excluded: 2
-        prevalence: 0.8264
+        prevalence: 0.8279
         wilson95:
-        - 0.7492
-        - 0.8836
+        - 0.7512
+        - 0.8846
         vendors:
           present:
           - 37signals
@@ -12714,6 +12733,7 @@ positions:
           - Perplexity
           - Pinecone
           - Plausible Analytics
+          - Qualtrics
           - RingCentral
           - Runway
           - Salesforce
@@ -12768,14 +12788,14 @@ positions:
           - Together AI
           - Vimeo
       segment-enterprise:
-        n: 55
-        present: 51
+        n: 56
+        present: 52
         absent: 4
         unclear_excluded: 0
-        prevalence: 0.9273
+        prevalence: 0.9286
         wilson95:
-        - 0.8274
-        - 0.9714
+        - 0.8302
+        - 0.9719
         vendors:
           present:
           - Adobe
@@ -12814,6 +12834,7 @@ positions:
           - OpenAI
           - Oracle
           - PagerDuty
+          - Qualtrics
           - Runway
           - Salesforce
           - Sana
@@ -13128,6 +13149,7 @@ positions:
       Pinecone: The terms of the DPA are hereby incorporated by reference into this Agreement with respect to Customer
         Data that contain Personal Information.
       Plausible Analytics: Our Data Processing Agreement (DPA) forms part of these Terms of Service
+      Qualtrics: Agreement attached hereto as Exhibit A (“DPA”).
       RingCentral: the RingCentral Data Processing Addendum available at https://assets.ringcentral.com/legal/rc-
         global-customer-dpa.pdf which is hereby incorporated by reference.
       Runway: Runway will process Personal Data, as defined in and in accordance with the DPA between the Parties
@@ -13410,7 +13432,7 @@ positions:
       the two readings agreed on 32 of 32 compared calls: first-reading accuracy 100% (95% interval 89%-100%), against
       a pass rule of 90%. Both readings and the adjudicators are models, not experts: two readings that agree in
       error are not detected, so this is an upper bound on accuracy. The interval on the figure is sampling error
-      only. 10 of the records were added after the second reading was drawn, each read by two readers of different
+      only. 11 of the records were added after the second reading was drawn, each read by two readers of different
       models working apart with every difference adjudicated twice; they are outside the audit above and have no
       accuracy check.'
     reader_check:
@@ -13432,14 +13454,14 @@ positions:
     hypothesis: 'The vendor''s public customer terms contain: Vendor publicity/logo rights.'
     strata:
       all:
-        n: 123
+        n: 124
         present: 65
-        absent: 58
+        absent: 59
         unclear_excluded: 0
-        prevalence: 0.5285
+        prevalence: 0.5242
         wilson95:
-        - 0.4407
-        - 0.6145
+        - 0.4369
+        - 0.61
         vendors:
           absent:
           - 37signals
@@ -13489,6 +13511,7 @@ positions:
           - Oracle
           - PagerDuty
           - Plausible Analytics
+          - Qualtrics
           - Replicate
           - Salesforce
           - Scribe
@@ -13567,14 +13590,14 @@ positions:
           - ZoomInfo
           - Zuora
       segment-enterprise:
-        n: 55
+        n: 56
         present: 29
-        absent: 26
+        absent: 27
         unclear_excluded: 0
-        prevalence: 0.5273
+        prevalence: 0.5179
         wilson95:
-        - 0.3979
-        - 0.6531
+        - 0.3901
+        - 0.6433
         vendors:
           absent:
           - Adobe
@@ -13598,6 +13621,7 @@ positions:
           - OpenAI
           - Oracle
           - PagerDuty
+          - Qualtrics
           - Salesforce
           - Splunk
           - Workday
@@ -14145,7 +14169,7 @@ positions:
       0 for the record, 1 against it (corrected) and split on 0 (counted against it): first-reading accuracy 97%
       (95% interval 86%-100%), against a pass rule of 90%. Both readings and the adjudicators are models, not experts:
       two readings that agree in error are not detected, so this is an upper bound on accuracy. The interval on
-      the figure is sampling error only. 10 of the records were added after the second reading was drawn, each read
+      the figure is sampling error only. 11 of the records were added after the second reading was drawn, each read
       by two readers of different models working apart with every difference adjudicated twice; they are outside
       the audit above and have no accuracy check.'
     reader_check:
@@ -14176,7 +14200,7 @@ positions:
         wilson95:
         - 0.7216
         - 0.9328
-        not_applicable: 75
+        not_applicable: 76
         vendors:
           not-applicable:
           - 37signals
@@ -14232,6 +14256,7 @@ positions:
           - PagerDuty
           - Pinecone
           - Plausible Analytics
+          - Qualtrics
           - RingCentral
           - Salesforce
           - Scribe
@@ -14314,7 +14339,7 @@ positions:
         wilson95:
         - 0.672
         - 0.969
-        not_applicable: 37
+        not_applicable: 38
         vendors:
           not-applicable:
           - Adobe
@@ -14345,6 +14370,7 @@ positions:
           - Okta
           - Oracle
           - PagerDuty
+          - Qualtrics
           - Salesforce
           - Smartsheet
           - Splunk
@@ -14637,7 +14663,7 @@ positions:
       the two readings agreed on 15 of 15 compared calls: first-reading accuracy 100% (95% interval 80%-100%), against
       a pass rule of 90%. Both readings and the adjudicators are models, not experts: two readings that agree in
       error are not detected, so this is an upper bound on accuracy. The interval on the figure is sampling error
-      only. 10 of the records were added after the second reading was drawn, each read by two readers of different
+      only. 11 of the records were added after the second reading was drawn, each read by two readers of different
       models working apart with every difference adjudicated twice; they are outside the audit above and have no
       accuracy check.'
     reader_check:
@@ -14668,7 +14694,7 @@ positions:
         wilson95:
         - 0.0929
         - 0.3133
-        not_applicable: 75
+        not_applicable: 76
         vendors:
           not-applicable:
           - 37signals
@@ -14724,6 +14750,7 @@ positions:
           - PagerDuty
           - Pinecone
           - Plausible Analytics
+          - Qualtrics
           - RingCentral
           - Salesforce
           - Scribe
@@ -14806,7 +14833,7 @@ positions:
         wilson95:
         - 0.1328
         - 0.5313
-        not_applicable: 37
+        not_applicable: 38
         vendors:
           not-applicable:
           - Adobe
@@ -14837,6 +14864,7 @@ positions:
           - Okta
           - Oracle
           - PagerDuty
+          - Qualtrics
           - Salesforce
           - Smartsheet
           - Splunk
@@ -15072,7 +15100,7 @@ positions:
       the two readings agreed on 17 of 17 compared calls: first-reading accuracy 100% (95% interval 82%-100%), against
       a pass rule of 90%. Both readings and the adjudicators are models, not experts: two readings that agree in
       error are not detected, so this is an upper bound on accuracy. The interval on the figure is sampling error
-      only. 10 of the records were added after the second reading was drawn, each read by two readers of different
+      only. 11 of the records were added after the second reading was drawn, each read by two readers of different
       models working apart with every difference adjudicated twice; they are outside the audit above and have no
       accuracy check.'
     reader_check:
@@ -15103,7 +15131,7 @@ positions:
         wilson95:
         - 0.0793
         - 0.2937
-        not_applicable: 75
+        not_applicable: 76
         vendors:
           not-applicable:
           - 37signals
@@ -15159,6 +15187,7 @@ positions:
           - PagerDuty
           - Pinecone
           - Plausible Analytics
+          - Qualtrics
           - RingCentral
           - Salesforce
           - Scribe
@@ -15241,7 +15270,7 @@ positions:
         wilson95:
         - 0.09
         - 0.4521
-        not_applicable: 37
+        not_applicable: 38
         vendors:
           not-applicable:
           - Adobe
@@ -15272,6 +15301,7 @@ positions:
           - Okta
           - Oracle
           - PagerDuty
+          - Qualtrics
           - Salesforce
           - Smartsheet
           - Splunk
@@ -15505,7 +15535,7 @@ positions:
       the two readings agreed on 18 of 18 compared calls: first-reading accuracy 100% (95% interval 82%-100%), against
       a pass rule of 90%. Both readings and the adjudicators are models, not experts: two readings that agree in
       error are not detected, so this is an upper bound on accuracy. The interval on the figure is sampling error
-      only. 10 of the records were added after the second reading was drawn, each read by two readers of different
+      only. 11 of the records were added after the second reading was drawn, each read by two readers of different
       models working apart with every difference adjudicated twice; they are outside the audit above and have no
       accuracy check.'
     reader_check:
@@ -15528,14 +15558,14 @@ positions:
       claims.'
     strata:
       all:
-        n: 123
+        n: 124
         present: 17
-        absent: 106
+        absent: 107
         unclear_excluded: 0
-        prevalence: 0.1382
+        prevalence: 0.1371
         wilson95:
-        - 0.0881
-        - 0.2102
+        - 0.0874
+        - 0.2086
         vendors:
           absent:
           - 37signals
@@ -15614,6 +15644,7 @@ positions:
           - Perplexity
           - Pinecone
           - Plausible Analytics
+          - Qualtrics
           - Replicate
           - RingCentral
           - Runway
@@ -15663,14 +15694,14 @@ positions:
           - Weights & Biases
           - Workday
       segment-enterprise:
-        n: 55
+        n: 56
         present: 15
-        absent: 40
+        absent: 41
         unclear_excluded: 0
-        prevalence: 0.2727
+        prevalence: 0.2679
         wilson95:
-        - 0.1728
-        - 0.4023
+        - 0.1696
+        - 0.3959
         vendors:
           present:
           - Adobe
@@ -15717,6 +15748,7 @@ positions:
           - OpenAI
           - Oracle
           - PagerDuty
+          - Qualtrics
           - Runway
           - Salesforce
           - Scale AI
@@ -16090,7 +16122,7 @@ positions:
       the two readings agreed on 36 of 36 compared calls: first-reading accuracy 100% (95% interval 90%-100%), against
       a pass rule of 90%. Both readings and the adjudicators are models, not experts: two readings that agree in
       error are not detected, so this is an upper bound on accuracy. The interval on the figure is sampling error
-      only. 10 of the records were added after the second reading was drawn, each read by two readers of different
+      only. 11 of the records were added after the second reading was drawn, each read by two readers of different
       models working apart with every difference adjudicated twice; they are outside the audit above and have no
       accuracy check.'
     reader_check:
@@ -16112,14 +16144,14 @@ positions:
     hypothesis: 'The vendor''s public customer terms contain: Quantified service-level commitment (SLA).'
     strata:
       all:
-        n: 117
-        present: 50
+        n: 118
+        present: 51
         absent: 67
         unclear_excluded: 6
-        prevalence: 0.4274
+        prevalence: 0.4322
         wilson95:
-        - 0.3414
-        - 0.5179
+        - 0.3464
+        - 0.5223
         vendors:
           absent:
           - 37signals
@@ -16225,6 +16257,7 @@ positions:
           - OVHcloud
           - PagerDuty
           - Pinecone
+          - Qualtrics
           - Sana
           - Sinch Email (Mailjet/Mailgun)
           - Smartsheet
@@ -16248,14 +16281,14 @@ positions:
           - Modal
           - Zendesk
       segment-enterprise:
-        n: 51
-        present: 33
+        n: 52
+        present: 34
         absent: 18
         unclear_excluded: 4
-        prevalence: 0.6471
+        prevalence: 0.6538
         wilson95:
-        - 0.5099
-        - 0.7637
+        - 0.518
+        - 0.7685
         vendors:
           present:
           - Adobe
@@ -16280,6 +16313,7 @@ positions:
           - New Relic
           - Oracle
           - PagerDuty
+          - Qualtrics
           - Sana
           - Smartsheet
           - Splunk
@@ -16535,6 +16569,7 @@ positions:
         Customer during any calendar month.
       Pinecone: Pinecone will use commercially reasonable efforts to make Database Services available at least 99.95%
         of the time during each calendar month
+      Qualtrics: Qualtrics will ensure that the Cloud Service has an availability level of 99.93%
       Sana: ‭Monthly‬ ‭Uptime‬ ‭Percentage‬ ‭of‬ ‭at‬ ‭least‬ ‭99.95%‬ ‭during‬ ‭any‬ ‭monthly‬ ‭cycle‬
       Sinch Email (Mailjet/Mailgun): will be available 99.99% of the time in any given calendar month, excluding
         maintenance
@@ -16658,7 +16693,7 @@ positions:
       the two readings agreed on 32 of 32 compared calls: first-reading accuracy 100% (95% interval 89%-100%), against
       a pass rule of 90%. Both readings and the adjudicators are models, not experts: two readings that agree in
       error are not detected, so this is an upper bound on accuracy. The interval on the figure is sampling error
-      only. 10 of the records were added after the second reading was drawn, each read by two readers of different
+      only. 11 of the records were added after the second reading was drawn, each read by two readers of different
       models working apart with every difference adjudicated twice; they are outside the audit above and have no
       accuracy check. RULE CHANGED 2026-12-19: an uptime number counts however the undertaking is framed (firm,
       or commercially reasonable efforts, reasonable endeavours, a target); until then an efforts-framed number
@@ -16684,14 +16719,14 @@ positions:
       The vendor''s public customer terms contain: Service credits as sole remedy for SLA failure.'
     strata:
       all:
-        n: 50
-        present: 39
+        n: 51
+        present: 40
         absent: 11
         unclear_excluded: 6
-        prevalence: 0.78
+        prevalence: 0.7843
         wilson95:
-        - 0.6476
-        - 0.8725
+        - 0.6537
+        - 0.8751
         not_applicable: 67
         vendors:
           not-applicable:
@@ -16790,6 +16825,7 @@ positions:
           - OVHcloud
           - PagerDuty
           - Pinecone
+          - Qualtrics
           - Sana
           - Sinch Email (Mailjet/Mailgun)
           - Smartsheet
@@ -16822,14 +16858,14 @@ positions:
           - Modal
           - Zendesk
       segment-enterprise:
-        n: 33
-        present: 25
+        n: 34
+        present: 26
         absent: 8
         unclear_excluded: 4
-        prevalence: 0.7576
+        prevalence: 0.7647
         wilson95:
-        - 0.5898
-        - 0.8717
+        - 0.6
+        - 0.8756
         not_applicable: 18
         vendors:
           present:
@@ -16849,6 +16885,7 @@ positions:
           - Microsoft
           - Oracle
           - PagerDuty
+          - Qualtrics
           - Sana
           - Smartsheet
           - Splunk
@@ -17105,6 +17142,8 @@ positions:
         SERVICE AVAILABILITY OR NON-PERFORMANCE OR FAILURE TO CONTACT THE DESIGNATED PERSONNEL.
       Pinecone: Service Level Credits are Customer’s sole and exclusive remedy with respect to any failure by Pinecone
         to meet the Availability Standard.
+      Qualtrics: Customer’s sole and exclusive remedies for Qualtrics’ breach of the SLA are (1) the issuance of
+        a
       Sana: ‭your‬‭sole‬‭and‬‭exclusive‬‭remedy‬‭for‬‭any‬‭unavailability,‬
       Sinch Email (Mailjet/Mailgun): The credits stated in any applicable SLA are your sole and exclusive remedy
         for Sinch Email’s failure to meet those guarantees for which credits are provided.
@@ -17228,7 +17267,7 @@ positions:
       term: one it missed altogether is not caught there): first-reading accuracy 100% (95% interval 90%-100%),
       against a pass rule of 90%. Both readings and the adjudicators are models, not experts: two readings that
       agree in error are not detected, so this is an upper bound on accuracy. The interval on the figure is sampling
-      error only. 10 of the records were added after the second reading was drawn, each read by two readers of different
+      error only. 11 of the records were added after the second reading was drawn, each read by two readers of different
       models working apart with every difference adjudicated twice; they are outside the audit above and have no
       accuracy check.'
     reader_check:
@@ -17253,14 +17292,14 @@ positions:
     hypothesis: 'The vendor''s public customer terms contain: Security-incident / data-breach notification commitment.'
     strata:
       all:
-        n: 111
-        present: 93
+        n: 113
+        present: 95
         absent: 18
-        unclear_excluded: 12
-        prevalence: 0.8378
+        unclear_excluded: 11
+        prevalence: 0.8407
         wilson95:
-        - 0.7582
-        - 0.8949
+        - 0.7622
+        - 0.8968
         vendors:
           present:
           - 37signals
@@ -17330,6 +17369,7 @@ positions:
           - Perplexity
           - Pinecone
           - Plausible Analytics
+          - Qualtrics
           - RingCentral
           - Runway
           - Salesforce
@@ -17343,6 +17383,7 @@ positions:
           - Superhuman (formerly Grammarly)
           - SurveyMonkey
           - Synthesia
+          - Thomson Reuters (CoCounsel)
           - Twilio
           - Vercel
           - Weights & Biases
@@ -17367,7 +17408,6 @@ positions:
           - LexisNexis
           - Meta (Llama API)
           - Scribe
-          - Thomson Reuters (CoCounsel)
           - Tresorit
           absent:
           - Bardeen
@@ -17389,14 +17429,14 @@ positions:
           - Together AI
           - Vimeo
       segment-enterprise:
-        n: 48
-        present: 47
+        n: 50
+        present: 49
         absent: 1
-        unclear_excluded: 7
-        prevalence: 0.9792
+        unclear_excluded: 6
+        prevalence: 0.98
         wilson95:
-        - 0.891
-        - 0.9963
+        - 0.895
+        - 0.9965
         vendors:
           present:
           - Adobe
@@ -17432,12 +17472,14 @@ positions:
           - OpenAI
           - Oracle
           - PagerDuty
+          - Qualtrics
           - Runway
           - Salesforce
           - Sana
           - Smartsheet
           - Splunk
           - Superhuman (formerly Grammarly)
+          - Thomson Reuters (CoCounsel)
           - Vercel
           - Weights & Biases
           - Workday
@@ -17453,7 +17495,6 @@ positions:
           - HackerOne
           - Intric
           - LexisNexis
-          - Thomson Reuters (CoCounsel)
           absent:
           - Scale AI
       segment-self-serve:
@@ -17551,14 +17592,14 @@ positions:
           - Stability AI
           - Vimeo
       ai-provider:
-        n: 42
-        present: 31
+        n: 43
+        present: 32
         absent: 11
-        unclear_excluded: 6
-        prevalence: 0.7381
+        unclear_excluded: 5
+        prevalence: 0.7442
         wilson95:
-        - 0.5893
-        - 0.847
+        - 0.5976
+        - 0.8507
         vendors:
           unclear:
           - AI21 Labs
@@ -17566,7 +17607,6 @@ positions:
           - DeepL
           - Intric
           - Meta (Llama API)
-          - Thomson Reuters (CoCounsel)
           present:
           - Anthropic
           - AssemblyAI
@@ -17596,6 +17636,7 @@ positions:
           - Sourcegraph
           - Superhuman (formerly Grammarly)
           - Synthesia
+          - Thomson Reuters (CoCounsel)
           - Weights & Biases
           - Writer
           - xAI
@@ -17743,6 +17784,7 @@ positions:
         required by Data Protection Law, after becoming aware of a Security Incident.
       Plausible Analytics: Plausible Analytics will notify the customer of any data breach without undue delay (no
         later than 48 hours) and take appropriate mitigation steps
+      Qualtrics: Qualtrics will notify Customer without undue delay after becoming
       RingCentral: Upon becoming aware of a Security Incident, RingCentral shall notify Customer without undue delay
         at the contact information that Customer has provided in the Administrative Portal
       Runway: Vendor shall inform Customer of a Personal Data Breach
@@ -17766,6 +17808,8 @@ positions:
         a Data Security Incident
       SurveyMonkey: SurveyMonkey will take reasonable steps to notify you without undue delay.
       Synthesia: Security Incidents. Synthesia shall notify Customer without undue delay of any Security
+      Thomson Reuters (CoCounsel): Breach Notification. It will report a Security Breach as required and in accordance
+        with Section 4 of the Data Security Addendum
       Twilio: Twilio will notify Customer of any Security Incident involving Customer Personal Data that Twilio
         processes as a processor or sub-processor, without undue delay
       Vercel: To the extent required by Applicable Data Protection Laws, upon becoming aware of a confirmed Security
@@ -17989,7 +18033,7 @@ positions:
       the two readings agreed on 32 of 32 compared calls: first-reading accuracy 100% (95% interval 89%-100%), against
       a pass rule of 90%. Both readings and the adjudicators are models, not experts: two readings that agree in
       error are not detected, so this is an upper bound on accuracy. The interval on the figure is sampling error
-      only. 10 of the records were added after the second reading was drawn, each read by two readers of different
+      only. 11 of the records were added after the second reading was drawn, each read by two readers of different
       models working apart with every difference adjudicated twice; they are outside the audit above and have no
       accuracy check.'
     reader_check:
@@ -18011,14 +18055,14 @@ positions:
     hypothesis: 'The vendor''s public customer terms contain: Vendor may suspend without prior notice.'
     strata:
       all:
-        n: 123
-        present: 117
+        n: 124
+        present: 118
         absent: 6
         unclear_excluded: 0
-        prevalence: 0.9512
+        prevalence: 0.9516
         wilson95:
-        - 0.8977
-        - 0.9775
+        - 0.8984
+        - 0.9776
         vendors:
           present:
           - 37signals
@@ -18103,6 +18147,7 @@ positions:
           - Perplexity
           - Pinecone
           - Plausible Analytics
+          - Qualtrics
           - Replicate
           - RingCentral
           - Runway
@@ -18146,14 +18191,14 @@ positions:
           - Glean
           - Harvey
       segment-enterprise:
-        n: 55
-        present: 50
+        n: 56
+        present: 51
         absent: 5
         unclear_excluded: 0
-        prevalence: 0.9091
+        prevalence: 0.9107
         wilson95:
-        - 0.8042
-        - 0.9605
+        - 0.8074
+        - 0.9613
         vendors:
           present:
           - Adobe
@@ -18190,6 +18235,7 @@ positions:
           - OpenAI
           - Oracle
           - PagerDuty
+          - Qualtrics
           - Runway
           - Salesforce
           - Sana
@@ -18555,6 +18601,7 @@ positions:
         immediate action is required to mitigate risk to Services, Pinecone, Customer or others
       Plausible Analytics: We reserve the right to suspend or terminate your account and refuse any current or future
         use of the service for any reason at any time.
+      Qualtrics: Qualtrics may suspend or limit use of the Cloud Service if continued use
       Replicate: Replicate may at its discretion, immediately and without notice, suspend or terminate these Terms
         and any of the Services provided to you
       RingCentral: RingCentral may act immediately and without notice to suspend or limit the Services if RingCentral
@@ -18889,7 +18936,7 @@ positions:
       0 for the record, 1 against it (corrected) and split on 0 (counted against it): first-reading accuracy 97%
       (95% interval 86%-100%), against a pass rule of 90%. Both readings and the adjudicators are models, not experts:
       two readings that agree in error are not detected, so this is an upper bound on accuracy. The interval on
-      the figure is sampling error only. 10 of the records were added after the second reading was drawn, each read
+      the figure is sampling error only. 11 of the records were added after the second reading was drawn, each read
       by two readers of different models working apart with every difference adjudicated twice; they are outside
       the audit above and have no accuracy check.'
     reader_check:
@@ -18911,14 +18958,14 @@ positions:
     hypothesis: 'The vendor''s public customer terms contain: Cap on renewal price increases.'
     strata:
       all:
-        n: 117
+        n: 118
         present: 6
-        absent: 111
+        absent: 112
         unclear_excluded: 6
-        prevalence: 0.0513
+        prevalence: 0.0508
         wilson95:
-        - 0.0237
-        - 0.1074
+        - 0.0235
+        - 0.1065
         vendors:
           absent:
           - 37signals
@@ -19000,6 +19047,7 @@ positions:
           - Perplexity
           - Pinecone
           - Plausible Analytics
+          - Qualtrics
           - Replicate
           - RingCentral
           - Runway
@@ -19047,14 +19095,14 @@ positions:
           - Microsoft
           - ZoomInfo
       segment-enterprise:
-        n: 50
+        n: 51
         present: 5
-        absent: 45
+        absent: 46
         unclear_excluded: 5
-        prevalence: 0.1
+        prevalence: 0.098
         wilson95:
-        - 0.0435
-        - 0.2136
+        - 0.0426
+        - 0.2098
         vendors:
           absent:
           - Adobe
@@ -19088,6 +19136,7 @@ positions:
           - OpenAI
           - Oracle
           - PagerDuty
+          - Qualtrics
           - Runway
           - Salesforce
           - Scale AI
@@ -19399,7 +19448,7 @@ positions:
       the two readings agreed on 35 of 35 compared calls: first-reading accuracy 100% (95% interval 90%-100%), against
       a pass rule of 90%. Both readings and the adjudicators are models, not experts: two readings that agree in
       error are not detected, so this is an upper bound on accuracy. The interval on the figure is sampling error
-      only. 10 of the records were added after the second reading was drawn, each read by two readers of different
+      only. 11 of the records were added after the second reading was drawn, each read by two readers of different
       models working apart with every difference adjudicated twice; they are outside the audit above and have no
       accuracy check.'
     reader_check:
@@ -19421,14 +19470,14 @@ positions:
     hypothesis: 'The vendor''s public customer terms contain: Beta/preview features carved out (as-is).'
     strata:
       all:
-        n: 118
+        n: 119
         present: 81
-        absent: 37
+        absent: 38
         unclear_excluded: 5
-        prevalence: 0.6864
+        prevalence: 0.6807
         wilson95:
-        - 0.598
-        - 0.7632
+        - 0.5924
+        - 0.7577
         vendors:
           absent:
           - 37signals
@@ -19462,6 +19511,7 @@ positions:
           - Oracle
           - Perplexity
           - Plausible Analytics
+          - Qualtrics
           - RingCentral
           - Sana
           - sourcehut
@@ -19557,14 +19607,14 @@ positions:
           - New Relic
           - Replicate
       segment-enterprise:
-        n: 52
+        n: 53
         present: 41
-        absent: 11
+        absent: 12
         unclear_excluded: 3
-        prevalence: 0.7885
+        prevalence: 0.7736
         wilson95:
-        - 0.6597
-        - 0.8776
+        - 0.6447
+        - 0.8655
         vendors:
           absent:
           - Adobe
@@ -19576,6 +19626,7 @@ positions:
           - LexisNexis
           - Modal
           - Oracle
+          - Qualtrics
           - Sana
           - Workday
           present:
@@ -20062,7 +20113,7 @@ positions:
       0 for the record, 1 against it (corrected) and split on 0 (counted against it): first-reading accuracy 97%
       (95% interval 85%-99%), against a pass rule of 90%. Both readings and the adjudicators are models, not experts:
       two readings that agree in error are not detected, so this is an upper bound on accuracy. The interval on
-      the figure is sampling error only. 10 of the records were added after the second reading was drawn, each read
+      the figure is sampling error only. 11 of the records were added after the second reading was drawn, each read
       by two readers of different models working apart with every difference adjudicated twice; they are outside
       the audit above and have no accuracy check.'
     reader_check:
@@ -20086,14 +20137,14 @@ positions:
       customer terms contain: DPA: advance notice of new subprocessors.'
     strata:
       all:
-        n: 89
-        present: 88
-        absent: 1
-        unclear_excluded: 13
-        prevalence: 0.9888
+        n: 91
+        present: 89
+        absent: 2
+        unclear_excluded: 12
+        prevalence: 0.978
         wilson95:
-        - 0.9391
-        - 0.998
+        - 0.9234
+        - 0.994
         not_applicable: 21
         vendors:
           present:
@@ -20161,6 +20212,7 @@ positions:
           - PagerDuty
           - Perplexity
           - Pinecone
+          - Qualtrics
           - RingCentral
           - Runway
           - Salesforce
@@ -20195,7 +20247,6 @@ positions:
           - Meta (Llama API)
           - Plausible Analytics
           - Scribe
-          - Thomson Reuters (CoCounsel)
           - Tresorit
           - xAI
           - Zoom
@@ -20223,15 +20274,16 @@ positions:
           - Vimeo
           absent:
           - Better Stack
+          - Thomson Reuters (CoCounsel)
       segment-enterprise:
-        n: 47
-        present: 47
-        absent: 0
-        unclear_excluded: 4
-        prevalence: 1.0
+        n: 49
+        present: 48
+        absent: 1
+        unclear_excluded: 3
+        prevalence: 0.9796
         wilson95:
-        - 0.9244
-        - 1.0
+        - 0.8931
+        - 0.9964
         not_applicable: 4
         vendors:
           present:
@@ -20268,6 +20320,7 @@ positions:
           - OpenAI
           - Oracle
           - PagerDuty
+          - Qualtrics
           - Runway
           - Salesforce
           - Sana
@@ -20291,6 +20344,7 @@ positions:
           - DeepL
           - Intric
           - LexisNexis
+          absent:
           - Thomson Reuters (CoCounsel)
       segment-self-serve:
         n: 34
@@ -20390,14 +20444,14 @@ positions:
           - Stability AI
           - Vimeo
       ai-provider:
-        n: 30
+        n: 31
         present: 30
-        absent: 0
-        unclear_excluded: 6
-        prevalence: 1.0
+        absent: 1
+        unclear_excluded: 5
+        prevalence: 0.9677
         wilson95:
-        - 0.8865
-        - 1.0
+        - 0.8381
+        - 0.9943
         not_applicable: 12
         vendors:
           unclear:
@@ -20405,7 +20459,6 @@ positions:
           - DeepL
           - Intric
           - Meta (Llama API)
-          - Thomson Reuters (CoCounsel)
           - xAI
           present:
           - Anthropic
@@ -20451,6 +20504,8 @@ positions:
           - Scale AI
           - Stability AI
           - Together AI
+          absent:
+          - Thomson Reuters (CoCounsel)
     vendor_quotes:
       37signals: 37signals shall provide notification to the Customer of a new Subprocessor(s) before authorizing
         any new Subprocessor(s) to Process Personal Data in connection with the provision of the applicable Services.
@@ -20591,6 +20646,7 @@ positions:
       Perplexity: it shall provide Customer with ten business days’ prior notice
       Pinecone: Pinecone will update the Subprocessor List prior to authorizing new Subprocessor(s) to process Customer
         Personal Data.
+      Qualtrics: Qualtrics will inform Customer in advance (by email, the support portal, Documentation, or the
       RingCentral: RingCentral may, by giving reasonable notice to the Customer, add or replace the Subprocessors.
       Runway: Customer of new subprocessors by email or by update of the
       Salesforce: The Infrastructure and Sub-processor Documentation contains a mechanism to subscribe to notifications
@@ -20647,7 +20703,7 @@ positions:
       two readings that agree in error are not detected, so this is an upper bound on accuracy. The interval on
       the figure is sampling error only. 9 more DPAs were read on 2026-12-19 at a re-check, each by two readers
       of different models working apart, a call written only where they agreed; those records are outside the second-reading
-      draw above and have no accuracy check. 10 of the records were added after the second reading was drawn, each
+      draw above and have no accuracy check. 11 of the records were added after the second reading was drawn, each
       read by two readers of different models working apart with every difference adjudicated twice; they are outside
       the audit above and have no accuracy check.'
     reader_check:
@@ -20672,14 +20728,14 @@ positions:
       customer terms contain: DPA: customer may object to a new subprocessor.'
     strata:
       all:
-        n: 90
-        present: 89
+        n: 92
+        present: 91
         absent: 1
-        unclear_excluded: 12
-        prevalence: 0.9889
+        unclear_excluded: 11
+        prevalence: 0.9891
         wilson95:
-        - 0.9397
-        - 0.998
+        - 0.941
+        - 0.9981
         not_applicable: 21
         vendors:
           present:
@@ -20748,6 +20804,7 @@ positions:
           - Perplexity
           - Pinecone
           - Plausible Analytics
+          - Qualtrics
           - RingCentral
           - Runway
           - Salesforce
@@ -20761,6 +20818,7 @@ positions:
           - Superhuman (formerly Grammarly)
           - SurveyMonkey
           - Synthesia
+          - Thomson Reuters (CoCounsel)
           - Twilio
           - Vercel
           - Weights & Biases
@@ -20781,7 +20839,6 @@ positions:
           - LexisNexis
           - Meta (Llama API)
           - Scribe
-          - Thomson Reuters (CoCounsel)
           - Tresorit
           - xAI
           - Zoom
@@ -20810,13 +20867,13 @@ positions:
           absent:
           - Better Stack
       segment-enterprise:
-        n: 47
-        present: 47
+        n: 49
+        present: 49
         absent: 0
-        unclear_excluded: 4
+        unclear_excluded: 3
         prevalence: 1.0
         wilson95:
-        - 0.9244
+        - 0.9273
         - 1.0
         not_applicable: 4
         vendors:
@@ -20854,12 +20911,14 @@ positions:
           - OpenAI
           - Oracle
           - PagerDuty
+          - Qualtrics
           - Runway
           - Salesforce
           - Sana
           - Smartsheet
           - Splunk
           - Superhuman (formerly Grammarly)
+          - Thomson Reuters (CoCounsel)
           - Vercel
           - Weights & Biases
           - Workday
@@ -20877,7 +20936,6 @@ positions:
           - DeepL
           - Intric
           - LexisNexis
-          - Thomson Reuters (CoCounsel)
       segment-self-serve:
         n: 35
         present: 34
@@ -20976,13 +21034,13 @@ positions:
           - Stability AI
           - Vimeo
       ai-provider:
-        n: 30
-        present: 30
+        n: 31
+        present: 31
         absent: 0
-        unclear_excluded: 6
+        unclear_excluded: 5
         prevalence: 1.0
         wilson95:
-        - 0.8865
+        - 0.8897
         - 1.0
         not_applicable: 12
         vendors:
@@ -20991,7 +21049,6 @@ positions:
           - DeepL
           - Intric
           - Meta (Llama API)
-          - Thomson Reuters (CoCounsel)
           - xAI
           present:
           - Anthropic
@@ -21022,6 +21079,7 @@ positions:
           - Sourcegraph
           - Superhuman (formerly Grammarly)
           - Synthesia
+          - Thomson Reuters (CoCounsel)
           - Weights & Biases
           - Writer
           not-applicable:
@@ -21174,6 +21232,7 @@ positions:
       Pinecone: Customer may object to Pinecone’s appointment of a new Subprocessor on reasonable data protection
         grounds by notifying Pinecone in writing at privacy@pinecone.io within 15 days of an Update Notice
       Plausible Analytics: The customer may object and terminate the agreement if necessary.
+      Qualtrics: If Customer objects to the new Subprocessor’s processing of Personal Data based on reasonable
       RingCentral: If the Customer objects to the appointment of an additional Subprocessor within thirty (30) calendar
         days of such notice on reasonable grounds relating to the protection of the Customer Personal Data
       Runway: object to Vendor’s use of a new subprocessor by notifying
@@ -21200,6 +21259,8 @@ positions:
         Customer will notify SurveyMonkey promptly in writing and in any event within 30 days after receipt of a
         New Subprocessor Notice.
       Synthesia: Customer may reasonably object to Synthesia’s
+      Thomson Reuters (CoCounsel): Thomson Reuters will provide Customer the opportunity to reasonably object to
+        the appointment or replacement of a Subprocessor.
       Twilio: Customer may object to Twilio's appointment of a new sub-processor or replacement of an existing sub-processor
         during
       Vercel: Customer notifies Vercel in writing that Customer objects to Vercel's appointment of a new Subprocessor
@@ -21227,7 +21288,7 @@ positions:
       two readings that agree in error are not detected, so this is an upper bound on accuracy. The interval on
       the figure is sampling error only. 9 more DPAs were read on 2026-12-19 at a re-check, each by two readers
       of different models working apart, a call written only where they agreed; those records are outside the second-reading
-      draw above and have no accuracy check. 10 of the records were added after the second reading was drawn, each
+      draw above and have no accuracy check. 11 of the records were added after the second reading was drawn, each
       read by two readers of different models working apart with every difference adjudicated twice; they are outside
       the audit above and have no accuracy check.'
     reader_check:
@@ -21252,14 +21313,14 @@ positions:
       customer terms contain: DPA: deletion or return of the data at termination.'
     strata:
       all:
-        n: 87
-        present: 87
-        absent: 0
-        unclear_excluded: 15
-        prevalence: 1.0
+        n: 89
+        present: 88
+        absent: 1
+        unclear_excluded: 14
+        prevalence: 0.9888
         wilson95:
-        - 0.9577
-        - 1.0
+        - 0.9391
+        - 0.998
         not_applicable: 21
         vendors:
           present:
@@ -21328,6 +21389,7 @@ positions:
           - Perplexity
           - Pinecone
           - Plausible Analytics
+          - Qualtrics
           - RingCentral
           - Runway
           - Salesforce
@@ -21361,7 +21423,6 @@ positions:
           - Meta (Llama API)
           - Scribe
           - Smartsheet
-          - Thomson Reuters (CoCounsel)
           - Tresorit
           - xAI
           - Zendesk
@@ -21388,15 +21449,17 @@ positions:
           - Stability AI
           - Together AI
           - Vimeo
+          absent:
+          - Thomson Reuters (CoCounsel)
       segment-enterprise:
-        n: 44
-        present: 44
-        absent: 0
-        unclear_excluded: 7
-        prevalence: 1.0
+        n: 46
+        present: 45
+        absent: 1
+        unclear_excluded: 6
+        prevalence: 0.9783
         wilson95:
-        - 0.9197
-        - 1.0
+        - 0.8866
+        - 0.9962
         not_applicable: 4
         vendors:
           present:
@@ -21432,6 +21495,7 @@ positions:
           - OpenAI
           - Oracle
           - PagerDuty
+          - Qualtrics
           - Runway
           - Salesforce
           - Sana
@@ -21455,8 +21519,9 @@ positions:
           - Intric
           - LexisNexis
           - Smartsheet
-          - Thomson Reuters (CoCounsel)
           - Zendesk
+          absent:
+          - Thomson Reuters (CoCounsel)
       segment-self-serve:
         n: 35
         present: 35
@@ -21554,14 +21619,14 @@ positions:
           - Stability AI
           - Vimeo
       ai-provider:
-        n: 30
+        n: 31
         present: 30
-        absent: 0
-        unclear_excluded: 6
-        prevalence: 1.0
+        absent: 1
+        unclear_excluded: 5
+        prevalence: 0.9677
         wilson95:
-        - 0.8865
-        - 1.0
+        - 0.8381
+        - 0.9943
         not_applicable: 12
         vendors:
           unclear:
@@ -21569,7 +21634,6 @@ positions:
           - DeepL
           - Intric
           - Meta (Llama API)
-          - Thomson Reuters (CoCounsel)
           - xAI
           present:
           - Anthropic
@@ -21615,6 +21679,8 @@ positions:
           - Scale AI
           - Stability AI
           - Together AI
+          absent:
+          - Thomson Reuters (CoCounsel)
     vendor_quotes:
       37signals: Upon termination of the Agreement, 37signals shall return Personal Data to Customer and, to the
         extent allowed by applicable law, delete Personal Data in accordance with the procedures and timeframes
@@ -21757,6 +21823,7 @@ positions:
       Plausible Analytics: You instruct Plausible Analytics to delete the affected team’s dashboards and stats after
         trial expiry or subscription lapse in accordance with the Cancellation and termination section of our Terms
         of Service.
+      Qualtrics: Data remaining on servers hosting the Cloud Service within a reasonable time in line with Data
       RingCentral: Upon termination or expiry of the Agreement, RingCentral shall delete Customer Personal Data
         (including copies) in RingCentral's possession
       Runway: Vendor will, at the choice of Customer, return to Customer
@@ -21811,7 +21878,7 @@ positions:
       two readings that agree in error are not detected, so this is an upper bound on accuracy. The interval on
       the figure is sampling error only. 9 more DPAs were read on 2026-12-19 at a re-check, each by two readers
       of different models working apart, a call written only where they agreed; those records are outside the second-reading
-      draw above and have no accuracy check. 10 of the records were added after the second reading was drawn, each
+      draw above and have no accuracy check. 11 of the records were added after the second reading was drawn, each
       read by two readers of different models working apart with every difference adjudicated twice; they are outside
       the audit above and have no accuracy check.'
     reader_check:
@@ -21836,14 +21903,14 @@ positions:
       customer terms contain: DPA: customer may audit or inspect the vendor.'
     strata:
       all:
-        n: 88
-        present: 74
+        n: 90
+        present: 76
         absent: 14
-        unclear_excluded: 14
-        prevalence: 0.8409
+        unclear_excluded: 13
+        prevalence: 0.8444
         wilson95:
-        - 0.7505
-        - 0.9028
+        - 0.7557
+        - 0.905
         not_applicable: 21
         vendors:
           absent:
@@ -21918,6 +21985,7 @@ positions:
           - PagerDuty
           - Pinecone
           - Plausible Analytics
+          - Qualtrics
           - RingCentral
           - Runway
           - Salesforce
@@ -21926,6 +21994,7 @@ positions:
           - Supabase
           - SurveyMonkey
           - Synthesia
+          - Thomson Reuters (CoCounsel)
           - Twilio
           - Weights & Biases
           - WeTransfer
@@ -21947,7 +22016,6 @@ positions:
           - Meta (Llama API)
           - Scribe
           - Smartsheet
-          - Thomson Reuters (CoCounsel)
           - Tresorit
           - xAI
           - Zoom
@@ -21974,14 +22042,14 @@ positions:
           - Together AI
           - Vimeo
       segment-enterprise:
-        n: 45
-        present: 38
+        n: 47
+        present: 40
         absent: 7
-        unclear_excluded: 6
-        prevalence: 0.8444
+        unclear_excluded: 5
+        prevalence: 0.8511
         wilson95:
-        - 0.7122
-        - 0.9225
+        - 0.7231
+        - 0.9259
         not_applicable: 4
         vendors:
           present:
@@ -22013,9 +22081,11 @@ positions:
           - OpenAI
           - Oracle
           - PagerDuty
+          - Qualtrics
           - Runway
           - Salesforce
           - Sana
+          - Thomson Reuters (CoCounsel)
           - Weights & Biases
           - Workday
           - Writer
@@ -22042,7 +22112,6 @@ positions:
           - Intric
           - LexisNexis
           - Smartsheet
-          - Thomson Reuters (CoCounsel)
       segment-self-serve:
         n: 35
         present: 29
@@ -22142,14 +22211,14 @@ positions:
           - OVHcloud
           - WeTransfer
       ai-provider:
-        n: 29
-        present: 25
+        n: 30
+        present: 26
         absent: 4
-        unclear_excluded: 7
-        prevalence: 0.8621
+        unclear_excluded: 6
+        prevalence: 0.8667
         wilson95:
-        - 0.6944
-        - 0.945
+        - 0.7032
+        - 0.9469
         not_applicable: 12
         vendors:
           unclear:
@@ -22158,7 +22227,6 @@ positions:
           - Harvey
           - Intric
           - Meta (Llama API)
-          - Thomson Reuters (CoCounsel)
           - xAI
           present:
           - Anthropic
@@ -22184,6 +22252,7 @@ positions:
           - Runway
           - Sana
           - Synthesia
+          - Thomson Reuters (CoCounsel)
           - Weights & Biases
           - Writer
           not-applicable:
@@ -22325,6 +22394,7 @@ positions:
         controls.
       Plausible Analytics: Plausible Analytics allows for and contributes to audits, including inspections, conducted
         by the customer or an independent auditor mandated by the customer.
+      Qualtrics: Customer or its independent third-party auditor reasonably acceptable to Qualtrics
       RingCentral: The audit may be performed by Customer or a third-party auditor (any such third party under strict
         confidentiality obligations
       Runway: carry out an audit of Vendor’s policies, procedures, and records
@@ -22338,6 +22408,8 @@ positions:
       SurveyMonkey: the Customer will provide SurveyMonkey with at least one month's prior written notice of any
         audit, which may be conducted by Customer or an independent auditor appointed by Customer
       Synthesia: contact Synthesia in accordance with notice provisions in the Agreement to request an on-site
+      Thomson Reuters (CoCounsel): It will allow for and contribute to audits conducted by Customer or an external
+        auditor selected by Customer in accordance with Section 3 of the Data Security Addendum.
       Twilio: Customer, or its authorized representatives, may conduct an audit (each, a “Customer Audit”), during
         the term of the Agreement, to assess Twilio’s compliance with the terms of this Addendum.
       Weights & Biases: Customer may audit Company’s compliance with its obligations under this DPA no more than
@@ -22368,7 +22440,7 @@ positions:
       two readings that agree in error are not detected, so this is an upper bound on accuracy. The interval on
       the figure is sampling error only. 9 more DPAs were read on 2026-12-19 at a re-check, each by two readers
       of different models working apart, a call written only where they agreed; those records are outside the second-reading
-      draw above and have no accuracy check. 10 of the records were added after the second reading was drawn, each
+      draw above and have no accuracy check. 11 of the records were added after the second reading was drawn, each
       read by two readers of different models working apart with every difference adjudicated twice; they are outside
       the audit above and have no accuracy check.'
     reader_check:
@@ -22393,14 +22465,14 @@ positions:
       customer terms contain: DPA: third-party audit reports or certifications made available.'
     strata:
       all:
-        n: 86
-        present: 67
+        n: 87
+        present: 68
         absent: 19
         unclear_excluded: 16
-        prevalence: 0.7791
+        prevalence: 0.7816
         wilson95:
-        - 0.6805
-        - 0.8538
+        - 0.6839
+        - 0.8555
         not_applicable: 21
         vendors:
           present:
@@ -22451,6 +22523,7 @@ positions:
           - OVHcloud
           - Perplexity
           - Pinecone
+          - Qualtrics
           - RingCentral
           - Salesforce
           - Sana
@@ -22531,14 +22604,14 @@ positions:
           - WeTransfer
           - ZoomInfo
       segment-enterprise:
-        n: 44
-        present: 34
+        n: 45
+        present: 35
         absent: 10
         unclear_excluded: 7
-        prevalence: 0.7727
+        prevalence: 0.7778
         wilson95:
-        - 0.6301
-        - 0.8716
+        - 0.6373
+        - 0.8746
         not_applicable: 4
         vendors:
           present:
@@ -22565,6 +22638,7 @@ positions:
           - Modal
           - New Relic
           - Okta
+          - Qualtrics
           - Salesforce
           - Sana
           - Splunk
@@ -22864,6 +22938,7 @@ positions:
         assessments. Perplexity will provide a report of such assessment to Customer upon reasonable request.
       Pinecone: Such evidence will be in the form of certifications or extracts from relevant audits made available
         through the Trust Center.
+      Qualtrics: Qualtrics will provide such documents as are generally available for the Cloud
       RingCentral: Upon Customer request and under Non-Disclosure Agreement, RingCentral will provide a copy of
         the most recent audit reports (or similar security attestation)
       Salesforce: in the form of a copy of SFDC’s then most recent third-party audits or certifications set forth
@@ -22910,7 +22985,7 @@ positions:
       adjudicators are models, not experts: two readings that agree in error are not detected, so this is an upper
       bound on accuracy. The interval on the figure is sampling error only. 9 more DPAs were read on 2026-12-19
       at a re-check, each by two readers of different models working apart, a call written only where they agreed;
-      those records are outside the second-reading draw above and have no accuracy check. 10 of the records were
+      those records are outside the second-reading draw above and have no accuracy check. 11 of the records were
       added after the second reading was drawn, each read by two readers of different models working apart with
       every difference adjudicated twice; they are outside the audit above and have no accuracy check.'
     reader_check:
@@ -22935,14 +23010,14 @@ positions:
       for the vendor''s material breach.'
     strata:
       all:
-        n: 114
-        present: 80
+        n: 115
+        present: 81
         absent: 34
         unclear_excluded: 9
-        prevalence: 0.7018
+        prevalence: 0.7043
         wilson95:
-        - 0.6123
-        - 0.778
+        - 0.6154
+        - 0.7801
         vendors:
           absent:
           - 37signals
@@ -23043,6 +23118,7 @@ positions:
           - PagerDuty
           - Perplexity
           - Pinecone
+          - Qualtrics
           - RingCentral
           - Runway
           - Salesforce
@@ -23071,13 +23147,13 @@ positions:
           - ZoomInfo
           - Zscaler
       segment-enterprise:
-        n: 50
-        present: 49
+        n: 51
+        present: 50
         absent: 1
         unclear_excluded: 5
-        prevalence: 0.98
+        prevalence: 0.9804
         wilson95:
-        - 0.895
+        - 0.897
         - 0.9965
         vendors:
           unclear:
@@ -23121,6 +23197,7 @@ positions:
           - OpenAI
           - Oracle
           - PagerDuty
+          - Qualtrics
           - Runway
           - Salesforce
           - Sana
@@ -23406,6 +23483,7 @@ positions:
         notice, if the other party breaches any of its material obligations under this Agreement
       Pinecone: 'Either Party may terminate this Agreement if the other Party: (a) fails to cure any material breach
         of this Agreement (including a failure to pay undisputed Fees) within 30 days after written notice'
+      Qualtrics: upon 30 days’ prior written notice if the other party materially breaches the Agreement unless
       RingCentral: 'Either Party may terminate this Agreement and any Services purchased hereunder in whole or part
         by giving written notice to the other Party if the other Party: i) breaches any material term'
       Runway: Either Party may terminate this Agreement effective after 30 days’ written notice if the other Party
@@ -23475,7 +23553,7 @@ positions:
       read for them were read a second time, blind, under the same rubric; on this term the two readings agreed
       on 35 of 35 compared calls: first-reading accuracy 100% (95% interval 90%-100%), against a pass rule of 90%.
       Both readings and the adjudicators are models, not experts: two readings that agree in error are not detected,
-      so this is an upper bound on accuracy. The interval on the figure is sampling error only. 10 of the records
+      so this is an upper bound on accuracy. The interval on the figure is sampling error only. 11 of the records
       were added after the second reading was drawn, each read by two readers of different models working apart
       with every difference adjudicated twice; they are outside the audit above and have no accuracy check.'
     reader_check:
@@ -23502,14 +23580,14 @@ positions:
       opportunity to cure before termination.'
     strata:
       all:
-        n: 112
-        present: 81
+        n: 113
+        present: 82
         absent: 31
         unclear_excluded: 9
-        prevalence: 0.7232
+        prevalence: 0.7257
         wilson95:
-        - 0.634
-        - 0.7976
+        - 0.637
+        - 0.7995
         not_applicable: 2
         vendors:
           absent:
@@ -23609,6 +23687,7 @@ positions:
           - PagerDuty
           - Perplexity
           - Pinecone
+          - Qualtrics
           - RingCentral
           - Runway
           - Salesforce
@@ -23640,13 +23719,13 @@ positions:
           - Bitwarden
           - sourcehut
       segment-enterprise:
-        n: 50
-        present: 49
+        n: 51
+        present: 50
         absent: 1
         unclear_excluded: 5
-        prevalence: 0.98
+        prevalence: 0.9804
         wilson95:
-        - 0.895
+        - 0.897
         - 0.9965
         vendors:
           unclear:
@@ -23690,6 +23769,7 @@ positions:
           - OpenAI
           - Oracle
           - PagerDuty
+          - Qualtrics
           - Runway
           - Salesforce
           - Sana
@@ -23980,6 +24060,7 @@ positions:
         if curable, is not cured within thirty (30) days from written notice from the other party
       Pinecone: fails to cure any material breach of this Agreement (including a failure to pay undisputed Fees)
         within 30 days after written notice
+      Qualtrics: upon 30 days’ prior written notice if the other party materially breaches the Agreement unless
       RingCentral: breaches any material term of this Agreement and fails to cure such breach within thirty (30)
         days after receipt of such notice
       Runway: Either Party may terminate this Agreement effective after 30 days’ written notice if the other Party
@@ -24045,7 +24126,7 @@ positions:
       read for them were read a second time, blind, under the same rubric; on this term the two readings agreed
       on 32 of 32 compared calls: first-reading accuracy 100% (95% interval 89%-100%), against a pass rule of 90%.
       Both readings and the adjudicators are models, not experts: two readings that agree in error are not detected,
-      so this is an upper bound on accuracy. The interval on the figure is sampling error only. 10 of the records
+      so this is an upper bound on accuracy. The interval on the figure is sampling error only. 11 of the records
       were added after the second reading was drawn, each read by two readers of different models working apart
       with every difference adjudicated twice; they are outside the audit above and have no accuracy check.'
     reader_check:
@@ -24070,14 +24151,14 @@ positions:
       terms contain: Refund of prepaid fees when the customer terminates for breach.'
     strata:
       all:
-        n: 80
-        present: 46
+        n: 81
+        present: 47
         absent: 34
         unclear_excluded: 0
-        prevalence: 0.575
+        prevalence: 0.5802
         wilson95:
-        - 0.4657
-        - 0.6774
+        - 0.4715
+        - 0.6817
         not_applicable: 43
         vendors:
           not-applicable:
@@ -24156,6 +24237,7 @@ positions:
           - Okta
           - PagerDuty
           - Pinecone
+          - Qualtrics
           - RingCentral
           - Runway
           - Salesforce
@@ -24207,14 +24289,14 @@ positions:
           - Zoom
           - Zscaler
       segment-enterprise:
-        n: 49
-        present: 34
+        n: 50
+        present: 35
         absent: 15
         unclear_excluded: 0
-        prevalence: 0.6939
+        prevalence: 0.7
         wilson95:
-        - 0.5547
-        - 0.8048
+        - 0.5625
+        - 0.809
         not_applicable: 6
         vendors:
           not-applicable:
@@ -24249,6 +24331,7 @@ positions:
           - New Relic
           - Okta
           - PagerDuty
+          - Qualtrics
           - Runway
           - Salesforce
           - Sana
@@ -24505,6 +24588,7 @@ positions:
       Pinecone: If Customer terminates this Agreement for Pinecone’s uncured material breach pursuant to Section
         13.3, or Pinecone terminates this Agreement pursuant to Section 15.1, Pinecone will refund to Customer any
         unused amounts prepaid by Customer
+      Qualtrics: a pro-rata refund in the amount of the unused portion of prepaid fees for the terminated
       RingCentral: RingCentral will provide Customer a pro-rata refund of all any prepaid and unused fees or charges
         paid by Customer for terminated Services.
       Runway: Upon any termination for cause by Customer, Runway will promptly refund Customer any prepaid fees
@@ -24543,7 +24627,7 @@ positions:
       read for them were read a second time, blind, under the same rubric; on this term the two readings agreed
       on 18 of 18 compared calls: first-reading accuracy 100% (95% interval 82%-100%), against a pass rule of 90%.
       Both readings and the adjudicators are models, not experts: two readings that agree in error are not detected,
-      so this is an upper bound on accuracy. The interval on the figure is sampling error only. 10 of the records
+      so this is an upper bound on accuracy. The interval on the figure is sampling error only. 11 of the records
       were added after the second reading was drawn, each read by two readers of different models working apart
       with every difference adjudicated twice; they are outside the audit above and have no accuracy check.'
     reader_check:
@@ -24568,14 +24652,14 @@ positions:
       without cause.'
     strata:
       all:
-        n: 116
+        n: 117
         present: 58
-        absent: 58
+        absent: 59
         unclear_excluded: 7
-        prevalence: 0.5
+        prevalence: 0.4957
         wilson95:
-        - 0.4105
-        - 0.5895
+        - 0.4067
+        - 0.585
         vendors:
           present:
           - 37signals
@@ -24683,6 +24767,7 @@ positions:
           - Oracle
           - PagerDuty
           - Pinecone
+          - Qualtrics
           - RingCentral
           - Runway
           - Salesforce
@@ -24704,14 +24789,14 @@ positions:
           - ZoomInfo
           - Zscaler
       segment-enterprise:
-        n: 51
+        n: 52
         present: 11
-        absent: 40
+        absent: 41
         unclear_excluded: 4
-        prevalence: 0.2157
+        prevalence: 0.2115
         wilson95:
-        - 0.1249
-        - 0.3463
+        - 0.1224
+        - 0.3403
         vendors:
           unclear:
           - Adobe
@@ -24758,6 +24843,7 @@ positions:
           - OpenAI
           - Oracle
           - PagerDuty
+          - Qualtrics
           - Runway
           - Salesforce
           - Sana
@@ -25050,7 +25136,7 @@ positions:
       against it (corrected) and split on 1 (counted against it): first-reading accuracy 97% (95% interval 86%-100%),
       against a pass rule of 90%. Both readings and the adjudicators are models, not experts: two readings that
       agree in error are not detected, so this is an upper bound on accuracy. The interval on the figure is sampling
-      error only. 10 of the records were added after the second reading was drawn, each read by two readers of different
+      error only. 11 of the records were added after the second reading was drawn, each read by two readers of different
       models working apart with every difference adjudicated twice; they are outside the audit above and have no
       accuracy check.'
     reader_check:
@@ -25302,7 +25388,7 @@ positions:
       0 for the record, 1 against it (corrected) and split on 0 (counted against it): first-reading accuracy 93%
       (95% interval 70%-99%), against a pass rule of 90%. Both readings and the adjudicators are models, not experts:
       two readings that agree in error are not detected, so this is an upper bound on accuracy. The interval on
-      the figure is sampling error only. 10 of the records were added after the second reading was drawn, each read
+      the figure is sampling error only. 11 of the records were added after the second reading was drawn, each read
       by two readers of different models working apart with every difference adjudicated twice; they are outside
       the audit above and have no accuracy check.'
     reader_check:
@@ -25324,8 +25410,8 @@ positions:
     hypothesis: Distribution of liability cap fee lookback — magnitude (months) across vendor public terms.
     strata:
       all:
-        n_present: 104
-        n_parsed: 104
+        n_present: 105
+        n_parsed: 105
         coverage: 1.0
         unit: months
         p25: 12.0
@@ -25335,7 +25421,7 @@ positions:
         max: 12
         top_values:
         - - 12
-          - 87
+          - 88
         - - 6
           - 14
         - - 3
@@ -25405,6 +25491,7 @@ positions:
           - PagerDuty
           - Perplexity
           - Pinecone
+          - Qualtrics
           - Runway
           - Salesforce
           - Sana
@@ -25449,8 +25536,8 @@ positions:
           - Overleaf
           - WP Engine
       segment-enterprise:
-        n_present: 51
-        n_parsed: 51
+        n_present: 52
+        n_parsed: 52
         coverage: 1.0
         unit: months
         p25: 12.0
@@ -25460,7 +25547,7 @@ positions:
         max: 12
         top_values:
         - - 12
-          - 49
+          - 50
         vendors:
           '12':
           - Adobe
@@ -25497,6 +25584,7 @@ positions:
           - OpenAI
           - Oracle
           - PagerDuty
+          - Qualtrics
           - Runway
           - Salesforce
           - Sana
@@ -25672,7 +25760,7 @@ positions:
       the two readings agreed on 31 of 31 compared calls: first-reading accuracy 100% (95% interval 89%-100%), against
       a pass rule of 90%. Both readings and the adjudicators are models, not experts: two readings that agree in
       error are not detected, so this is an upper bound on accuracy. The interval on the figure is sampling error
-      only. 10 of the records were added after the second reading was drawn, each read by two readers of different
+      only. 11 of the records were added after the second reading was drawn, each read by two readers of different
       models working apart with every difference adjudicated twice; they are outside the audit above and have no
       accuracy check.'
     reader_check:
@@ -25696,9 +25784,9 @@ positions:
     source_presence_position: vendor-breach-notification
     strata:
       all:
-        n_present: 93
+        n_present: 95
         n_parsed: 39
-        coverage: 0.4194
+        coverage: 0.4105
         unit: hours
         p25: 48.0
         p50: 48.0
@@ -25757,9 +25845,9 @@ positions:
           '36':
           - Legora
       segment-enterprise:
-        n_present: 47
+        n_present: 49
         n_parsed: 24
-        coverage: 0.5106
+        coverage: 0.4898
         unit: hours
         p25: 48.0
         p50: 48.0
@@ -25853,9 +25941,9 @@ positions:
           '48':
           - Fireworks AI
       ai-provider:
-        n_present: 31
+        n_present: 32
         n_parsed: 16
-        coverage: 0.5161
+        coverage: 0.5
         unit: hours
         p25: 48.0
         p50: 48.0
@@ -25894,7 +25982,7 @@ positions:
       term: one it missed altogether is not caught there): first-reading accuracy 100% (95% interval 88%-100%),
       against a pass rule of 90%. Both readings and the adjudicators are models, not experts: two readings that
       agree in error are not detected, so this is an upper bound on accuracy. The interval on the figure is sampling
-      error only. 10 of the records were added after the second reading was drawn, each read by two readers of different
+      error only. 11 of the records were added after the second reading was drawn, each read by two readers of different
       models working apart with every difference adjudicated twice; they are outside the audit above and have no
       accuracy check.'
     reader_check:
@@ -25922,9 +26010,9 @@ positions:
     source_presence_position: vendor-subprocessor-notice
     strata:
       all:
-        n_present: 88
+        n_present: 89
         n_parsed: 66
-        coverage: 0.75
+        coverage: 0.7416
         unit: days
         p25: 15.0
         p50: 30.0
@@ -26013,9 +26101,9 @@ positions:
           '21':
           - New Relic
       segment-enterprise:
-        n_present: 47
+        n_present: 48
         n_parsed: 36
-        coverage: 0.766
+        coverage: 0.75
         unit: days
         p25: 27.8
         p50: 30.0
@@ -26189,7 +26277,7 @@ positions:
       two readings that agree in error are not detected, so this is an upper bound on accuracy. The interval on
       the figure is sampling error only. 9 more DPAs were read on 2026-12-19 at a re-check, each by two readers
       of different models working apart, a call written only where they agreed; those records are outside the second-reading
-      draw above and have no accuracy check. 10 of the records were added after the second reading was drawn, each
+      draw above and have no accuracy check. 11 of the records were added after the second reading was drawn, each
       read by two readers of different models working apart with every difference adjudicated twice; they are outside
       the audit above and have no accuracy check.'
     reader_check:
@@ -26216,12 +26304,12 @@ positions:
     source_presence_position: vendor-data-deletion-at-exit
     strata:
       all:
-        n_present: 87
-        n_parsed: 32
-        coverage: 0.3678
+        n_present: 88
+        n_parsed: 33
+        coverage: 0.375
         unit: days
         p25: 30.0
-        p50: 75.0
+        p50: 90.0
         p75: 90.0
         min: 30
         max: 1080
@@ -26231,7 +26319,7 @@ positions:
         - - 90
           - 10
         - - 180
-          - 4
+          - 5
         vendors:
           '30':
           - Amplitude
@@ -26269,15 +26357,16 @@ positions:
           - Groq
           - Intercom
           - Microsoft
+          - Qualtrics
           '1080':
           - WeTransfer
       segment-enterprise:
-        n_present: 44
-        n_parsed: 13
-        coverage: 0.2955
+        n_present: 45
+        n_parsed: 14
+        coverage: 0.3111
         unit: days
         p25: 30.0
-        p50: 60.0
+        p50: 75.0
         p75: 90.0
         min: 30
         max: 180
@@ -26286,6 +26375,8 @@ positions:
           - 6
         - - 90
           - 4
+        - - 180
+          - 2
         vendors:
           '30':
           - Amplitude
@@ -26305,6 +26396,7 @@ positions:
           - Datadog
           '180':
           - Microsoft
+          - Qualtrics
       segment-self-serve:
         n_present: 35
         n_parsed: 16
@@ -26405,7 +26497,7 @@ positions:
       are not detected, so this is an upper bound on accuracy. The interval on the figure is sampling error only.
       9 more DPAs were read on 2026-12-19 at a re-check, each by two readers of different models working apart,
       a call written only where they agreed; those records are outside the second-reading draw above and have no
-      accuracy check. 10 of the records were added after the second reading was drawn, each read by two readers
+      accuracy check. 11 of the records were added after the second reading was drawn, each read by two readers
       of different models working apart with every difference adjudicated twice; they are outside the audit above
       and have no accuracy check.'
     reader_check:
@@ -26435,8 +26527,8 @@ positions:
     source_presence_position: vendor-cure-period
     strata:
       all:
-        n_present: 81
-        n_parsed: 81
+        n_present: 82
+        n_parsed: 82
         coverage: 1.0
         unit: days
         p25: 30.0
@@ -26446,7 +26538,7 @@ positions:
         max: 45
         top_values:
         - - 30
-          - 71
+          - 72
         - - 10
           - 4
         - - 15
@@ -26505,6 +26597,7 @@ positions:
           - PagerDuty
           - Perplexity
           - Pinecone
+          - Qualtrics
           - RingCentral
           - Runway
           - Salesforce
@@ -26541,8 +26634,8 @@ positions:
           '21':
           - ZoomInfo
       segment-enterprise:
-        n_present: 49
-        n_parsed: 49
+        n_present: 50
+        n_parsed: 50
         coverage: 1.0
         unit: days
         p25: 30.0
@@ -26552,7 +26645,7 @@ positions:
         max: 30
         top_values:
         - - 30
-          - 47
+          - 48
         vendors:
           '30':
           - Airtable
@@ -26589,6 +26682,7 @@ positions:
           - OpenAI
           - Oracle
           - PagerDuty
+          - Qualtrics
           - Runway
           - Salesforce
           - Sana
@@ -26723,7 +26817,7 @@ positions:
       read for them were read a second time, blind, under the same rubric; on this term the two readings agreed
       on 24 of 24 compared calls: first-reading accuracy 100% (95% interval 86%-100%), against a pass rule of 90%.
       Both readings and the adjudicators are models, not experts: two readings that agree in error are not detected,
-      so this is an upper bound on accuracy. The interval on the figure is sampling error only. 10 of the records
+      so this is an upper bound on accuracy. The interval on the figure is sampling error only. 11 of the records
       were added after the second reading was drawn, each read by two readers of different models working apart
       with every difference adjudicated twice; they are outside the audit above and have no accuracy check.'
     reader_check:
@@ -26748,8 +26842,8 @@ positions:
     source_presence_position: vendor-sla-commitment
     strata:
       all:
-        n_present: 50
-        n_parsed: 50
+        n_present: 51
+        n_parsed: 51
         coverage: 1.0
         unit: percent
         p25: 99.8
@@ -26829,14 +26923,16 @@ positions:
           - Ironclad
           '99.995':
           - MongoDB
+          '99.93':
+          - Qualtrics
           '99.999':
           - Zscaler
       segment-enterprise:
-        n_present: 33
-        n_parsed: 33
+        n_present: 34
+        n_parsed: 34
         coverage: 1.0
         unit: percent
-        p25: 99.7
+        p25: 99.725
         p50: 99.9
         p75: 99.9
         min: 97
@@ -26891,6 +26987,8 @@ positions:
           - Microsoft
           - Oracle
           - Vercel
+          '99.93':
+          - Qualtrics
           '100':
           - Splunk
           '99.999':
@@ -26994,7 +27092,7 @@ positions:
       term: one it missed altogether is not caught there): first-reading accuracy 100% (95% interval 90%-100%),
       against a pass rule of 90%. Both readings and the adjudicators are models, not experts: two readings that
       agree in error are not detected, so this is an upper bound on accuracy. The interval on the figure is sampling
-      error only. 10 of the records were added after the second reading was drawn, each read by two readers of different
+      error only. 11 of the records were added after the second reading was drawn, each read by two readers of different
       models working apart with every difference adjudicated twice; they are outside the audit above and have no
       accuracy check.'
     reader_check:
@@ -27023,9 +27121,9 @@ positions:
     source_presence_position: vendor-sla-commitment
     strata:
       all:
-        n_present: 50
-        n_parsed: 34
-        coverage: 0.68
+        n_present: 51
+        n_parsed: 35
+        coverage: 0.6863
         unit: percent of monthly fees
         p25: 25.0
         p50: 50.0
@@ -27039,10 +27137,10 @@ positions:
           - 8
         - - 30
           - 6
+        - - 10
+          - 4
         - - 25
           - 4
-        - - 10
-          - 3
         - - 20
           - 3
         vendors:
@@ -27065,6 +27163,7 @@ positions:
           '10':
           - AssemblyAI
           - GitLab
+          - Qualtrics
           - Twilio
           '50':
           - Atlassian
@@ -27087,9 +27186,9 @@ positions:
           - Weights & Biases
           - Writer
       segment-enterprise:
-        n_present: 33
-        n_parsed: 21
-        coverage: 0.6364
+        n_present: 34
+        n_parsed: 22
+        coverage: 0.6471
         unit: percent of monthly fees
         p25: 25.0
         p50: 30.0
@@ -27107,6 +27206,8 @@ positions:
           - 3
         - - 25
           - 3
+        - - 10
+          - 2
         vendors:
           '25':
           - Adobe
@@ -27131,6 +27232,7 @@ positions:
           - Oracle
           '10':
           - GitLab
+          - Qualtrics
           '20':
           - Glean
           - Weights & Biases
@@ -27221,7 +27323,7 @@ positions:
       term: one it missed altogether is not caught there): first-reading accuracy 100% (95% interval 88%-100%),
       against a pass rule of 90%. Both readings and the adjudicators are models, not experts: two readings that
       agree in error are not detected, so this is an upper bound on accuracy. The interval on the figure is sampling
-      error only. 10 of the records were added after the second reading was drawn, each read by two readers of different
+      error only. 11 of the records were added after the second reading was drawn, each read by two readers of different
       models working apart with every difference adjudicated twice; they are outside the audit above and have no
       accuracy check.'
     reader_check:
@@ -27248,13 +27350,13 @@ positions:
       the commitment.'
     strata:
       all:
-        n: 50
-        present: 7
+        n: 51
+        present: 8
         absent: 43
-        prevalence: 0.14
+        prevalence: 0.1569
         wilson95:
-        - 0.0695
-        - 0.2619
+        - 0.0817
+        - 0.2801
         not_applicable: 67
         unclear_excluded: 6
         vendors:
@@ -27333,6 +27435,7 @@ positions:
           - Intercom
           - LaunchDarkly
           - New Relic
+          - Qualtrics
           - ZoomInfo
           absent:
           - Airtable
@@ -27386,13 +27489,13 @@ positions:
           - Modal
           - Zendesk
       segment-enterprise:
-        n: 33
-        present: 5
+        n: 34
+        present: 6
         absent: 28
-        prevalence: 0.1515
+        prevalence: 0.1765
         wilson95:
-        - 0.0665
-        - 0.3092
+        - 0.0835
+        - 0.3351
         not_applicable: 18
         unclear_excluded: 4
         vendors:
@@ -27401,6 +27504,7 @@ positions:
           - Datadog
           - LaunchDarkly
           - New Relic
+          - Qualtrics
           - ZoomInfo
           absent:
           - Airtable
@@ -27630,6 +27734,7 @@ positions:
         pro-rated from the date of termination.
       New Relic: calendar month, Customer may request to terminate the relevant Service with no penalty. Such termination
         will be effective as of the end of the then-current
+      Qualtrics: Customer may, by notifying Qualtrics in writing within 30 days after the failure,
       ZoomInfo: if availability again falls below guaranteed levels within 3 months of such notice, Licensee may
         terminate this Agreement upon notice to ZoomInfo
     caveat: 'MODEL-READ. 36 sampled vendors, and 33 more whose record carries an SLA or a breach-notification deadline,
@@ -27638,7 +27743,7 @@ positions:
       term: one it missed altogether is not caught there): first-reading accuracy 100% (95% interval 90%-100%),
       against a pass rule of 90%. Both readings and the adjudicators are models, not experts: two readings that
       agree in error are not detected, so this is an upper bound on accuracy. The interval on the figure is sampling
-      error only. 10 of the records were added after the second reading was drawn, each read by two readers of different
+      error only. 11 of the records were added after the second reading was drawn, each read by two readers of different
       models working apart with every difference adjudicated twice; they are outside the audit above and have no
       accuracy check.'
     reader_check:
@@ -27665,10 +27770,10 @@ positions:
       (''plan-gated'').'
     strata:
       all:
-        n: 50
+        n: 51
         counts:
           plan-gated: 19
-          all-paid: 31
+          all-paid: 32
         not_applicable: 67
         unclear_excluded: 6
         vendors:
@@ -27714,6 +27819,7 @@ positions:
           - Oracle
           - OVHcloud
           - PagerDuty
+          - Qualtrics
           - Sana
           - Sinch Email (Mailjet/Mailgun)
           - Splunk
@@ -27725,10 +27831,10 @@ positions:
           - ZoomInfo
           - Zscaler
       segment-enterprise:
-        n: 33
+        n: 34
         counts:
           plan-gated: 13
-          all-paid: 20
+          all-paid: 21
         not_applicable: 18
         unclear_excluded: 4
         vendors:
@@ -27760,6 +27866,7 @@ positions:
           - Microsoft
           - Oracle
           - PagerDuty
+          - Qualtrics
           - Sana
           - Splunk
           - Thomson Reuters (CoCounsel)
@@ -27832,7 +27939,7 @@ positions:
       0 for the record, 1 against it (corrected) and split on 0 (counted against it): first-reading accuracy 97%
       (95% interval 85%-99%), against a pass rule of 90%. Both readings and the adjudicators are models, not experts:
       two readings that agree in error are not detected, so this is an upper bound on accuracy. The interval on
-      the figure is sampling error only. 10 of the records were added after the second reading was drawn, each read
+      the figure is sampling error only. 11 of the records were added after the second reading was drawn, each read
       by two readers of different models working apart with every difference adjudicated twice; they are outside
       the audit above and have no accuracy check.'
     reader_check:
@@ -27859,9 +27966,9 @@ positions:
       (''efforts'': commercially reasonable efforts, reasonable endeavours, a target or an objective).'
     strata:
       all:
-        n: 48
+        n: 49
         counts:
-          firm: 23
+          firm: 24
           efforts: 25
         not_applicable: 67
         unclear_excluded: 8
@@ -27879,6 +27986,7 @@ positions:
           - LaunchDarkly
           - Microsoft
           - monday.com
+          - Qualtrics
           - Sinch Email (Mailjet/Mailgun)
           - Smartsheet
           - Sourcegraph
@@ -27917,9 +28025,9 @@ positions:
           - Vercel
           - Writer
       segment-enterprise:
-        n: 33
+        n: 34
         counts:
-          firm: 18
+          firm: 19
           efforts: 15
         not_applicable: 18
         unclear_excluded: 4
@@ -27936,6 +28044,7 @@ positions:
           - Intric
           - LaunchDarkly
           - Microsoft
+          - Qualtrics
           - Smartsheet
           - Splunk
           - Weights & Biases
@@ -28028,10 +28137,10 @@ positions:
       the customer is left with the general remedies of the agreement).'
     strata:
       all:
-        n: 46
+        n: 47
         counts:
           credit: 36
-          credit-and-termination: 4
+          credit-and-termination: 5
           none: 5
           termination: 1
         not_applicable: 67
@@ -28041,6 +28150,7 @@ positions:
           - Adobe
           - Datadog
           - LaunchDarkly
+          - Qualtrics
           - ZoomInfo
           credit:
           - Airtable
@@ -28088,10 +28198,10 @@ positions:
           termination:
           - New Relic
       segment-enterprise:
-        n: 32
+        n: 33
         counts:
           credit: 24
-          credit-and-termination: 4
+          credit-and-termination: 5
           none: 3
           termination: 1
         not_applicable: 18
@@ -28101,6 +28211,7 @@ positions:
           - Adobe
           - Datadog
           - LaunchDarkly
+          - Qualtrics
           - ZoomInfo
           credit:
           - Airtable
@@ -28197,9 +28308,9 @@ positions:
     hypothesis: Breakdown of liability cap basis formulations where a cap exists.
     strata:
       all:
-        n: 117
+        n: 118
         counts:
-          fees-lookback: 86
+          fees-lookback: 87
           other: 5
           greater-of: 22
           fees-paid: 4
@@ -28264,6 +28375,7 @@ positions:
           - PagerDuty
           - Perplexity
           - Pinecone
+          - Qualtrics
           - RingCentral
           - Runway
           - Salesforce
@@ -28326,9 +28438,9 @@ positions:
           - Sourcegraph
           - SurveyMonkey
       segment-enterprise:
-        n: 55
+        n: 56
         counts:
-          fees-lookback: 48
+          fees-lookback: 49
           greater-of: 3
           fees-paid: 2
           other: 2
@@ -28366,6 +28478,7 @@ positions:
           - OpenAI
           - Oracle
           - PagerDuty
+          - Qualtrics
           - Runway
           - Salesforce
           - Sana
@@ -28745,6 +28858,7 @@ positions:
       Pinecone: EACH PARTY’S CUMULATIVE AND AGGREGATE LIABILITY FOR ALL CLAIMS ARISING OUT OF OR RELATING TO THIS
         AGREEMENT SHALL NOT EXCEED THE TOTAL FEES PAID TO PINECONE BY CUSTOMER FOR SERVICES IN THE 12 MONTHS PRECEDING
         THE EVENT GIVING RISE TO THE LIABILITY.
+      Qualtrics: Subject to Section 9.1, the maximum aggregate liability of either party (or its respective
       Replicate: EXCEED THE LOWER OF THE TOTAL AMOUNTS PAID OR PAYABLE TO REPLICATE UNDER THESE TERMS BY CUSTOMER
         IN THE 6 MONTH PERIOD PRECEDING THE EVENT GIVING RISE TO THE CLAIM OR US$100
       RingCentral: THE TOTAL CUMULATIVE LIABILITY OF THE PARTIES UNDER THIS AGREEMENT WILL NOT EXCEED THE AMOUNTS
@@ -28828,7 +28942,7 @@ positions:
       0 for the record, 1 against it (corrected) and split on 0 (counted against it): first-reading accuracy 97%
       (95% interval 85%-99%), against a pass rule of 90%. Both readings and the adjudicators are models, not experts:
       two readings that agree in error are not detected, so this is an upper bound on accuracy. The interval on
-      the figure is sampling error only. 10 of the records were added after the second reading was drawn, each read
+      the figure is sampling error only. 11 of the records were added after the second reading was drawn, each read
       by two readers of different models working apart with every difference adjudicated twice; they are outside
       the audit above and have no accuracy check.'
     reader_check:
@@ -28851,13 +28965,13 @@ positions:
       data) to train or improve models; 'not-addressed' means the terms are silent.
     strata:
       all:
-        n: 109
+        n: 110
         counts:
           opt-out: 14
           not-addressed: 46
           opt-in: 12
           no-training: 28
-          permitted: 9
+          permitted: 10
         unclear_excluded: 14
         vendors:
           not-addressed:
@@ -28944,6 +29058,7 @@ positions:
           - fal
           - Intercom
           - Jasper
+          - Qualtrics
           - Scale AI
           - Scribe
           unclear:
@@ -28990,12 +29105,12 @@ positions:
           - Supabase
           - Superhuman (formerly Grammarly)
       segment-enterprise:
-        n: 47
+        n: 48
         counts:
           not-addressed: 24
           opt-in: 7
           no-training: 12
-          permitted: 3
+          permitted: 4
           opt-out: 1
         unclear_excluded: 8
         vendors:
@@ -29040,6 +29155,7 @@ positions:
           permitted:
           - Amplitude
           - Deepgram
+          - Qualtrics
           - Scale AI
           unclear:
           - Asana
@@ -29328,6 +29444,7 @@ positions:
         fine-tune or otherwise improve any generative artificial intelligence models
       Pinecone: For the avoidance of doubt, Pinecone will not use Customer Data to train, retrain or fine-tune any
         Model that Pinecone makes available to other Pinecone customers.
+      Qualtrics: (4) training and developing machine learning algorithms,
       Runway: Runway may not use Customer Content as training data for the Services. Subject to the limited licenses
         granted herein, Runway acquires no right, title or interest under this Agreement in or to any Customer Content.
       Sana: For the avoidance of doubt, Interaction Data is not Subscriber Data and Sana does not use Subscriber
@@ -29562,7 +29679,7 @@ positions:
       0 for the record, 0 against it (corrected) and split on 2 (counted against it): first-reading accuracy 93%
       (95% interval 78%-98%), against a pass rule of 90%. Both readings and the adjudicators are models, not experts:
       two readings that agree in error are not detected, so this is an upper bound on accuracy. The interval on
-      the figure is sampling error only. 10 of the records were added after the second reading was drawn, each read
+      the figure is sampling error only. 11 of the records were added after the second reading was drawn, each read
       by two readers of different models working apart with every difference adjudicated twice; they are outside
       the audit above and have no accuracy check.'
     reader_check:
@@ -29584,13 +29701,13 @@ positions:
     hypothesis: Breakdown of governing-law jurisdictions in vendor public terms.
     strata:
       all:
-        n: 120
+        n: 121
         counts:
           California: 65
           Massachusetts: 1
           New York: 19
           Estonia: 1
-          Delaware: 10
+          Delaware: 11
           Texas: 3
           France: 1
           Ireland: 1
@@ -29689,6 +29806,7 @@ positions:
           - Jasper
           - Linear
           - Lovable
+          - Qualtrics
           - Zuora
           Sweden:
           - Berget AI
@@ -29750,11 +29868,11 @@ positions:
           Tennessee:
           - xAI
       segment-enterprise:
-        n: 54
+        n: 55
         counts:
           California: 32
           New York: 10
-          Delaware: 5
+          Delaware: 6
           Sweden: 2
           Washington: 3
           Ontario, Canada: 1
@@ -29811,6 +29929,7 @@ positions:
           - DeepL
           - Dynatrace
           - HackerOne
+          - Qualtrics
           - Zuora
           State of California:
           - Elastic
@@ -30010,7 +30129,7 @@ positions:
           Tennessee:
           - xAI
     caveat: 'MODEL-READ, and this term was not part of the second reading of 36 sampled vendors: it has no accuracy
-      check. 10 of the records were added after the second reading was drawn, each read by two readers of different
+      check. 11 of the records were added after the second reading was drawn, each read by two readers of different
       models working apart with every difference adjudicated twice; they are outside the audit above and have no
       accuracy check.'
   cuad-cap-structure:

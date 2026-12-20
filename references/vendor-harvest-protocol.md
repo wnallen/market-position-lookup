@@ -82,6 +82,12 @@ carries a verbatim quote for auditability, and the builder refuses records witho
    two readers' common answer, otherwise `unclear`; `sla_remedy` follows from their common
    answer on the credit and the record's termination right. The readings, the adjudication and
    what was tried and not obtained are in `data/vendor-tranche.yaml`.
+   Added the same day after the first batch was applied, before any batch-2 document was read: a
+   later batch runs with `--batch N` and is kept under `batches`. A vendor already added whose
+   DPA is fetched later is read again in full by both readers, and only its five DPA terms, the
+   two DPA periods and a breach notification that was `unclear` are written; the moves are
+   listed under the record's `refreshed`. A document cut out of a page by a named line range
+   may be marked `short` in the fetch plan and then passes at 50 words instead of 200.
 
 ## Fields
 

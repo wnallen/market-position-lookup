@@ -21391,6 +21391,11 @@ vendors:
     url: https://www.thomsonreuters.com/content/dam/ewp-m/documents/thomsonreuters/en/pdf/other/cocounselcore-and-drafting-product-specific-terms.pdf
     source: vendor page as it stood on 2026-12-20 (http, pdf)
     read: '2026-12-20'
+  - name: dpa
+    document: Thomson Reuters Customer Data Processing Addendum (October 23, 2026)
+    url: https://www.thomsonreuters.com/content/dam/ewp-m/documents/thomsonreuters/en/pdf/gdpr/thomson-reuters-customer-data-processing-addendum-oct-23-2026.pdf
+    source: vendor page as it stood on 2026-12-20 (http, pdf)
+    read: '2026-12-20'
   notes: 'ai_product true because the supplied product terms are for CoCounsel (AI-native legal assistant) and the General
     Terms carry AI-specific clauses; the General Terms themselves cover all TR Services (borderline). DPA (tr.com/data-processing-addendum)
     and Data Security Addendum are incorporated but not supplied: breach_notification and the five DPA fields unclear. SLA
@@ -21399,7 +21404,8 @@ vendors:
     notice with pro-rated refund): borderline. output_ip_indemnity absent: s.15.1 covers use of Services, not Output. Publicity:
     use permitted until customer''s written request. GenAI Terms and Third-Party Provider Terms referred to but not supplied.
     (Added 2026-12-20: first reading, corrected where both adjudicators found for the second; data/vendor-tranche.yaml. Outside
-    the seeded audits.)'
+    the seeded audits.) DPA fetched and read by two readers on 2026-12-20 (batch 2): only the DPA terms and an unclear breach
+    notification were open to change.'
   fields:
     liability_cap:
       status: present
@@ -21460,7 +21466,10 @@ vendors:
     sla_credits_sole_remedy:
       status: absent
     breach_notification:
-      status: unclear
+      status: present
+      quote: Breach Notification. It will report a Security Breach as required and in accordance with Section 4 of the Data
+        Security Addendum
+      quote_source: dpa
     suspension_right:
       status: present
       quote: Thomson Reuters may, without prior notice, suspend or limit Customer’s use of the Services due to Customer’s
@@ -21472,16 +21481,6 @@ vendors:
       quote: FREE TRIALS AND PILOT FEATURES ARE PROVIDED ON AN “AS-IS” AND “AS- AVAILABLE” BASIS.
     sla_termination_right:
       status: absent
-    subprocessor_notice:
-      status: unclear
-    subprocessor_objection:
-      status: unclear
-    data_deletion_at_exit:
-      status: unclear
-    customer_audit_right:
-      status: unclear
-    audit_reports:
-      status: unclear
     customer_termination_for_cause:
       status: present
       quote: Either party may terminate the Agreement for cause (i) upon written notice to the other party if such other party
@@ -21514,7 +21513,32 @@ vendors:
     cure_period_days: 30
     sla_obligation: efforts
     sla_remedy: none
+    subprocessor_notice:
+      status: absent
+    subprocessor_objection:
+      status: present
+      quote: Thomson Reuters will provide Customer the opportunity to reasonably object to the appointment or replacement
+        of a Subprocessor.
+      quote_source: dpa
+    data_deletion_at_exit:
+      status: absent
+    customer_audit_right:
+      status: present
+      quote: It will allow for and contribute to audits conducted by Customer or an external auditor selected by Customer
+        in accordance with Section 3 of the Data Security Addendum.
+      quote_source: dpa
+    audit_reports:
+      status: unclear
   sla_document: Thomson Reuters General Terms and Conditions, Section 11.1 (Service Level Commitment); no separate SLA supplied
+  dpa_terms:
+    read: '2026-12-20'
+    reader: claude-opus (Agent model "opus")
+    second_reader: claude-sonnet (Agent model "sonnet")
+    document: Thomson Reuters Customer Data Processing Addendum (October 23, 2026)
+    url: https://www.thomsonreuters.com/content/dam/ewp-m/documents/thomsonreuters/en/pdf/gdpr/thomson-reuters-customer-data-processing-addendum-oct-23-2026.pdf
+    source: vendor page as it stood on 2026-12-20 (http, pdf)
+    sha256: dddcb3892b241b93ff758e8492bcfee8769c9a019945b379361168b786467ddd
+    tranche: '2026-12-20'
   termination_terms:
     read: '2026-12-20'
     reader: claude-opus (Agent model "opus")
@@ -21523,5 +21547,191 @@ vendors:
     url: https://www.thomsonreuters.com/content/dam/ewp-m/documents/thomsonreuters/en/pdf/other/tr-general-terms-and-conditions-2026-v6-us.pdf
     source: vendor page as it stood on 2026-12-20 (http, pdf)
     sha256: ebab837cd926cd42de518f15814f616f25ef41aaa3c59fea3ce5869a373b22b6
+    tranche: '2026-12-20'
+  refreshed:
+  - field: breach_notification
+    was: unclear
+    now: present
+    'on': '2026-12-20'
+    batch: 2
+    basis: the DPA fetched after the vendor was added (scripts/vendor_tranche.py, data/vendor-tranche.yaml)
+  - field: subprocessor_notice
+    was: unclear
+    now: absent
+    'on': '2026-12-20'
+    batch: 2
+    basis: the DPA fetched after the vendor was added (scripts/vendor_tranche.py, data/vendor-tranche.yaml)
+  - field: subprocessor_objection
+    was: unclear
+    now: present
+    'on': '2026-12-20'
+    batch: 2
+    basis: the DPA fetched after the vendor was added (scripts/vendor_tranche.py, data/vendor-tranche.yaml)
+  - field: data_deletion_at_exit
+    was: unclear
+    now: absent
+    'on': '2026-12-20'
+    batch: 2
+    basis: the DPA fetched after the vendor was added (scripts/vendor_tranche.py, data/vendor-tranche.yaml)
+  - field: customer_audit_right
+    was: unclear
+    now: present
+    'on': '2026-12-20'
+    batch: 2
+    basis: the DPA fetched after the vendor was added (scripts/vendor_tranche.py, data/vendor-tranche.yaml)
+  tranche: '2026-12-20'
+- vendor: Qualtrics
+  document: General Terms and Conditions for Qualtrics Services (GTC)
+  url: https://success.qualtrics.com/rs/542-FMF-412/images/Qualtrics%20Online%20GTC%20DPA%20Template%20230816.pdf
+  source: vendor page as it stood on 2026-12-20 (http, pdf; lines 1-382 of the page as extracted)
+  harvested: '2026-12-20'
+  first_harvested: '2026-12-20'
+  truncated: false
+  document_date: April 2024
+  governing_law: Delaware
+  segment: enterprise
+  ai_product: false
+  segment_reason: The GTC governs Cloud Services bought under an Order Form between Qualtrics and a business Customer, with
+    Order Form-defined terms, fees and usage metrics.
+  v2_assessed: '2026-12-20'
+  v2_basis: the vendor's published documents as fetched on 2026-12-20, read in full by two readers apart
+  supplements:
+  - name: dpa
+    document: Qualtrics Data Processing Agreement (Exhibit A to the GTC)
+    url: https://success.qualtrics.com/rs/542-FMF-412/images/Qualtrics%20Online%20GTC%20DPA%20Template%20230816.pdf
+    source: vendor page as it stood on 2026-12-20 (http, pdf; lines 383-941 of the page as extracted)
+    read: '2026-12-20'
+  - name: sla
+    document: Qualtrics Service Level Agreement
+    url: https://www.qualtrics.com/legal/customers/service-level-agreement/
+    source: vendor page as it stood on 2026-12-20 (http, html; lines 2-9 of the page as extracted)
+    read: '2026-12-20'
+  notes: 'Training: GTC 3.5 lets Qualtrics build anonymized, aggregated Analyses from Customer Data and use them for ''training
+    and developing machine learning algorithms''; scored permitted (not mere usage statistics), borderline. Cap: annual fees
+    paid for the applicable service for each 12-month period (anniversary-based), scored fees-lookback 12. Auto-renewal unclear:
+    Subscription Term, ''including all renewals'', is set in the Order Form (not supplied). Sole remedy for SLA breach is
+    credit plus a termination/refund right (GTC 7.3(b)). SLA: one 99.93% level, max credit 10% of monthly fees; free services
+    excluded (7.4(c)). Suspension under 2.5 with prompt notice afterwards, so may be without prior notice. DPA deletion ''not
+    to exceed six months'' = 180 days. Subprocessor notice has no stated advance period (30 days is the objection/termination
+    window). Product Terms and Order Form referenced but not supplied. (Added 2026-12-20: first reading, corrected where both
+    adjudicators found for the second; data/vendor-tranche.yaml. Outside the seeded audits.)'
+  fields:
+    liability_cap:
+      status: present
+      quote: Subject to Section 9.1, the maximum aggregate liability of either party (or its respective
+    auto_renewal:
+      status: unclear
+    customer_tfc:
+      status: absent
+    unilateral_amendment:
+      status: absent
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: Qualtrics will defend and indemnify (as set forth in the next sentence) Customer against claims
+    warranty_disclaimer:
+      status: present
+      quote: Except as expressly provided in the Agreement, Qualtrics makes no representations or
+    dpa_available:
+      status: present
+      quote: Agreement attached hereto as Exhibit A (“DPA”).
+    publicity_rights:
+      status: absent
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: present
+      quote: Qualtrics will ensure that the Cloud Service has an availability level of 99.93%
+      quote_source: sla
+    sla_credits_sole_remedy:
+      status: present
+      quote: Customer’s sole and exclusive remedies for Qualtrics’ breach of the SLA are (1) the issuance of a
+    breach_notification:
+      status: present
+      quote: Qualtrics will notify Customer without undue delay after becoming
+      quote_source: dpa
+    suspension_right:
+      status: present
+      quote: Qualtrics may suspend or limit use of the Cloud Service if continued use
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: absent
+    sla_termination_right:
+      status: present
+      quote: Customer may, by notifying Qualtrics in writing within 30 days after the failure,
+    subprocessor_notice:
+      status: present
+      quote: Qualtrics will inform Customer in advance (by email, the support portal, Documentation, or the
+      quote_source: dpa
+    subprocessor_objection:
+      status: present
+      quote: If Customer objects to the new Subprocessor’s processing of Personal Data based on reasonable
+      quote_source: dpa
+    data_deletion_at_exit:
+      status: present
+      quote: Data remaining on servers hosting the Cloud Service within a reasonable time in line with Data
+      quote_source: dpa
+    customer_audit_right:
+      status: present
+      quote: Customer or its independent third-party auditor reasonably acceptable to Qualtrics
+      quote_source: dpa
+    audit_reports:
+      status: present
+      quote: Qualtrics will provide such documents as are generally available for the Cloud
+      quote_source: dpa
+    customer_termination_for_cause:
+      status: present
+      quote: upon 30 days’ prior written notice if the other party materially breaches the Agreement unless
+      quote_source: main
+    cure_period:
+      status: present
+      quote: upon 30 days’ prior written notice if the other party materially breaches the Agreement unless
+      quote_source: main
+    refund_on_termination_for_cause:
+      status: present
+      quote: a pro-rata refund in the amount of the unused portion of prepaid fees for the terminated
+      quote_source: main
+    vendor_termination_for_convenience:
+      status: absent
+    customer_data_training:
+      value: permitted
+      quote: (4) training and developing machine learning algorithms,
+    cap_basis: fees-lookback
+    sla_plan_scope: all-paid
+    cap_lookback_months: 12
+    sla_uptime_pct: 99.93
+    sla_max_credit_pct: 10
+    data_deletion_days: 180
+    cure_period_days: 30
+    sla_obligation: firm
+    sla_remedy: credit-and-termination
+  sla_document: Qualtrics Service Level Agreement (single SLA for the Cloud Service)
+  dpa_terms:
+    read: '2026-12-20'
+    reader: claude-opus (Agent model "opus")
+    second_reader: claude-sonnet (Agent model "sonnet")
+    document: Qualtrics Data Processing Agreement (Exhibit A to the GTC)
+    url: https://success.qualtrics.com/rs/542-FMF-412/images/Qualtrics%20Online%20GTC%20DPA%20Template%20230816.pdf
+    source: vendor page as it stood on 2026-12-20 (http, pdf; lines 383-941 of the page as extracted)
+    sha256: a88540b62eb5395bf813a728b9d3ce1f3c69cb56d02f6b28b5b0c14729e04f02
+    tranche: '2026-12-20'
+  termination_terms:
+    read: '2026-12-20'
+    reader: claude-opus (Agent model "opus")
+    second_reader: claude-sonnet (Agent model "sonnet")
+    document: General Terms and Conditions for Qualtrics Services (GTC)
+    url: https://success.qualtrics.com/rs/542-FMF-412/images/Qualtrics%20Online%20GTC%20DPA%20Template%20230816.pdf
+    source: vendor page as it stood on 2026-12-20 (http, pdf; lines 1-382 of the page as extracted)
+    sha256: 410327f2eb7867325cf37869357a332b6fc83e0247874304e2d67754b471a6c7
     tranche: '2026-12-20'
   tranche: '2026-12-20'

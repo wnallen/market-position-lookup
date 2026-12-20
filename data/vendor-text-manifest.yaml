@@ -2594,7 +2594,36 @@ vendors:
     source: vendor page as it stood on 2026-12-20 (http, pdf)
     words: 781
     sha256: e8744694ef51a3548998788fd7b7880e6c5f0b9ab086ae3cf4e653cb65331949
-  quotes_found: 20/20
+  - role: dpa
+    document: Thomson Reuters Customer Data Processing Addendum (October 23, 2026)
+    url: https://www.thomsonreuters.com/content/dam/ewp-m/documents/thomsonreuters/en/pdf/gdpr/thomson-reuters-customer-data-processing-addendum-oct-23-2026.pdf
+    source: vendor page as it stood on 2026-12-20 (http, pdf)
+    words: 2202
+    sha256: dddcb3892b241b93ff758e8492bcfee8769c9a019945b379361168b786467ddd
+  quotes_found: 23/23
+  quotes_not_found: []
+  text_verified: true
+- vendor: Qualtrics
+  documents:
+  - role: main
+    document: General Terms and Conditions for Qualtrics Services (GTC)
+    url: https://success.qualtrics.com/rs/542-FMF-412/images/Qualtrics%20Online%20GTC%20DPA%20Template%20230816.pdf
+    source: vendor page as it stood on 2026-12-20 (http, pdf; lines 1-382 of the page as extracted)
+    words: 4426
+    sha256: 410327f2eb7867325cf37869357a332b6fc83e0247874304e2d67754b471a6c7
+  - role: dpa
+    document: Qualtrics Data Processing Agreement (Exhibit A to the GTC)
+    url: https://success.qualtrics.com/rs/542-FMF-412/images/Qualtrics%20Online%20GTC%20DPA%20Template%20230816.pdf
+    source: vendor page as it stood on 2026-12-20 (http, pdf; lines 383-941 of the page as extracted)
+    words: 5885
+    sha256: a88540b62eb5395bf813a728b9d3ce1f3c69cb56d02f6b28b5b0c14729e04f02
+  - role: sla
+    document: Qualtrics Service Level Agreement
+    url: https://www.qualtrics.com/legal/customers/service-level-agreement/
+    source: vendor page as it stood on 2026-12-20 (http, html; lines 2-9 of the page as extracted)
+    words: 193
+    sha256: 0a10c2fd04cf476b0b85c11b52d8034ad2795da2ede1743a95b283cd0f354b70
+  quotes_found: 18/18
   quotes_not_found: []
   text_verified: true
 before_reharvest: an entry re-read by scripts/vendor_reharvest.py keeps, under before_reharvest, the texts the earlier

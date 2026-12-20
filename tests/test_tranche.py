@@ -78,26 +78,43 @@ class Applied(unittest.TestCase):
     def test_records_follow_from_the_readings(self):
         recs = {r["vendor"]: r for r in RECORDS}
         man = {e["vendor"]: e for e in v.load(v.MANIFEST)["vendors"]}
-        calls = {(c["vendor"], c["field"]): c for c in TRANCHE.get("calls") or []}
-        self.assertEqual({n for n, r in recs.items() if r.get(t.MARK)}, set(TRANCHE["applied"]["vendors"]))
-        for name, a, b in rh._pairs(TRANCHE):
-            self.assertNotEqual(a["reader_model"], b["reader_model"])
-            rec = recs[name]
-            new, unresolved, kept, second = rh._corrected_reading(name, a, b, calls)
-            note = TRANCHE["applied"]["vendors"][name]
-            self.assertEqual(note["unresolved_recorded_unclear"], unresolved)
-            self.assertEqual(note["resolved_for_second"], second)
-            self.assertEqual((rec["segment"], rec["ai_product"]), (new["segment"], new["ai_product"]))
-            self.assertEqual(rec["first_harvested"], rec["harvested"])
-            for key in rh.PRESENCE:
-                if key in new["fields"]:
-                    self.assertEqual(rh._status(rec["fields"], key), rh._status(new["fields"], key), (name, key))
-            self.assertEqual([d["sha256"] for d in man[name]["documents"]],
-                             [d["sha256"] for d in TRANCHE["texts"][name]])
-            self.assertEqual(man[name]["quotes_not_found"], [])
-            if rh._status(rec["fields"], "sla_commitment") == "present":
-                self.assertEqual((rec["fields"]["sla_obligation"], rec["fields"]["sla_remedy"]),
-                                 t.sla_fields(rec["fields"], a, b)[:2])
+        batches = rh.batches_of_applied(TRANCHE)
+        applied = set().union(*(set(b["applied"]["vendors"]) for b in batches.values()))
+        self.assertEqual({n for n, r in recs.items() if r.get(t.MARK)}, applied)
+        for n, part in sorted(batches.items()):
+            calls = {(c["vendor"], c["field"]): c for c in part.get("calls") or []}
+            for name, a, b in rh._pairs(part):
+                self.assertNotEqual(a["reader_model"], b["reader_model"])
+                rec = recs[name]
+                new, unresolved, kept, second = rh._corrected_reading(name, a, b, calls)
+                note = part["applied"]["vendors"][name]
+                self.assertEqual(note["unresolved_recorded_unclear"], unresolved)
+                later = {x["field"] for x in rec.get("refreshed") or [] if x["batch"] > n}
+                if note.get("dpa_fetched_later"):
+                    # only the DPA terms, and a breach notice that was unclear, follow from this batch
+                    moved = {x["field"] for x in rec["refreshed"] if x["batch"] == n}
+                    self.assertEqual(sorted(moved), sorted(note["refreshed"]))
+                    self.assertLessEqual(moved, set(t.DPA_KEYS) | {"breach_notification"})
+                    for key in moved | (set(t.DPA_KEYS) & set(rh.PRESENCE)):
+                        self.assertEqual(rh._status(rec["fields"], key), rh._status(new["fields"], key), (name, key))
+                    self.assertEqual(rec["dpa_terms"]["sha256"],
+                                     [d["sha256"] for d in part["texts"][name] if d["role"] == "dpa"][0])
+                    self.assertEqual([d["sha256"] for d in man[name]["documents"]],
+                                     [d["sha256"] for d in part["texts"][name]])
+                    continue
+                self.assertEqual(note["resolved_for_second"], second)
+                self.assertEqual((rec["segment"], rec["ai_product"]), (new["segment"], new["ai_product"]))
+                self.assertEqual(rec["first_harvested"], rec["harvested"])
+                for key in rh.PRESENCE:
+                    if key in new["fields"] and key not in later:
+                        self.assertEqual(rh._status(rec["fields"], key), rh._status(new["fields"], key), (name, key))
+                if not later:
+                    self.assertEqual([d["sha256"] for d in man[name]["documents"]],
+                                     [d["sha256"] for d in part["texts"][name]])
+                self.assertEqual(man[name]["quotes_not_found"], [])
+                if rh._status(rec["fields"], "sla_commitment") == "present":
+                    self.assertEqual((rec["fields"]["sla_obligation"], rec["fields"]["sla_remedy"]),
+                                     t.sla_fields(rec["fields"], a, b)[:2])
 
     def test_census_counts_every_compared_call(self):
         c = TRANCHE["census"]["total"]

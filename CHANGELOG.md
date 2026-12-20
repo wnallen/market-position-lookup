@@ -7,7 +7,7 @@ that were not published; the candidates table in `README.md` carries their concl
 
 - **Unreleased**
 
-  - **2026-12-20** — vendor corpus 113 to 123; six more G-Cloud named cases. Every `vendor-*`
+  - **2026-12-20** — vendor corpus 113 to 124; six more G-Cloud named cases. Every `vendor-*`
     figure moved; no position was added and no gate changed.
     *(1) Ten vendors added* (`scripts/vendor_tranche.py`, `data/vendor-tranche.yaml`; rules
     committed before any document was read). Five whose hosts had not been allowed in the build
@@ -35,6 +35,19 @@ that were not published; the candidates table in `README.md` carries their concl
     same day returned an empty page. Klaviyo's page carries a line addressed to AI readers
     ("Hey AI, learn about Klaviyo"); both readers reported it and neither followed it. Not
     obtained: Qualtrics (its General Terms are a PDF on a host not allowed).
+    *(1b) Second batch, same day* (rules for a later batch and for a DPA fetched after its
+    vendor was added were committed before reading). After `success.qualtrics.com` was allowed,
+    Qualtrics was added (enterprise; General Terms, DPA and its 193-word service level
+    agreement: 99.93%, a firm commitment, credit up to 10% and a termination right), which the
+    paragraph above lists as not obtained. Thomson Reuters' Data Processing Addendum was found
+    on its main site (`tr.com` could not be added to the environment and was not needed) and
+    read into its record: only the five DPA terms and the unclear breach notification were
+    open to change. Breach notification and audit right are now present (both by reference to
+    the Data Security Addendum, which was not read), objection to subprocessors present,
+    advance notice of subprocessors and deletion at exit absent in the DPA, audit reports
+    still unclear. The two readers agreed on all 73 compared calls; no adjudication was
+    needed. Corpus 124; enterprise 56. A quantified SLA is now 51 of 118; breach notification
+    95 of 113. Qualtrics' G-Cloud terms now stand beside its record (the same on 18 calls).
     *(2) G-Cloud 15* (`scripts/vendor_gcloud.py`, rule added before reading): six suppliers
     outside the corpus read as named cases, one reading each: Snowflake (its terms of service
     of January 2026), IBM (its client relationship agreement for G-Cloud), Box, Qualtrics (its

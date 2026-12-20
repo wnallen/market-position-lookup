@@ -3031,15 +3031,12 @@ census:
     resolved_for_second: 0
     unresolved: 2
 not_obtained:
-- vendor: Qualtrics
-  tried: https://www.qualtrics.com/product-terms/ and https://www.qualtrics.com/legal/customers/
-  reason: the pages give an introduction and link the General Terms and the DPA as PDFs on success.qualtrics.com,
-    a host not allowed in the build environment; the General Terms as supplied to G-Cloud 15 are read as a named
-    case (data/vendor-gcloud-readings.yaml)
 - vendor: Thomson Reuters (CoCounsel)
-  document: Data Processing Addendum and Data Security Addendum
-  tried: tr.com/data-processing-addendum, tr.com/trdsa (addresses given in the General Terms)
-  reason: host not allowed in the build environment; the record's DPA terms are unclear
+  document: Data Security Addendum
+  tried: tr.com/trdsa (address given in the General Terms)
+  reason: 'not read: tr.com could not be added to the build environment. The Data Processing Addendum was found
+    on www.thomsonreuters.com and read in batch 2; it refers to the Data Security Addendum for audits and security
+    measures'
 - vendor: LexisNexis
   document: Data Processing Addendum
   tried: https://www.lexisnexis.com/global/privacy/processing-terms.page
@@ -3049,3 +3046,709 @@ not_obtained:
   document: Exhibits A to C (service levels, data protection addendum, subprocessors)
   tried: https://www.clio.com/tos/
   reason: the page lists the exhibits and does not hold their text
+batches:
+  2:
+    date: '2026-12-06'
+    texts:
+      Thomson Reuters (CoCounsel):
+      - role: main
+        document: Thomson Reuters General Terms and Conditions (US, Version 6.0)
+        url: https://www.thomsonreuters.com/content/dam/ewp-m/documents/thomsonreuters/en/pdf/other/tr-general-terms-and-conditions-2026-v6-us.pdf
+        source: vendor page as it stood on 2026-12-20 (http, pdf)
+        words: 9798
+        sha256: ebab837cd926cd42de518f15814f616f25ef41aaa3c59fea3ce5869a373b22b6
+      - role: other1
+        document: CoCounsel Core & CoCounsel Drafting Product Specific Terms
+        url: https://www.thomsonreuters.com/content/dam/ewp-m/documents/thomsonreuters/en/pdf/other/cocounselcore-and-drafting-product-specific-terms.pdf
+        source: vendor page as it stood on 2026-12-20 (http, pdf)
+        words: 781
+        sha256: e8744694ef51a3548998788fd7b7880e6c5f0b9ab086ae3cf4e653cb65331949
+      - role: dpa
+        document: Thomson Reuters Customer Data Processing Addendum (October 23, 2026)
+        url: https://www.thomsonreuters.com/content/dam/ewp-m/documents/thomsonreuters/en/pdf/gdpr/thomson-reuters-customer-data-processing-addendum-oct-23-2026.pdf
+        source: vendor page as it stood on 2026-12-20 (http, pdf)
+        words: 2202
+        sha256: dddcb3892b241b93ff758e8492bcfee8769c9a019945b379361168b786467ddd
+      Qualtrics:
+      - role: main
+        document: General Terms and Conditions for Qualtrics Services (GTC)
+        url: https://success.qualtrics.com/rs/542-FMF-412/images/Qualtrics%20Online%20GTC%20DPA%20Template%20230816.pdf
+        source: vendor page as it stood on 2026-12-20 (http, pdf; lines 1-382 of the page as extracted)
+        words: 4426
+        sha256: 410327f2eb7867325cf37869357a332b6fc83e0247874304e2d67754b471a6c7
+      - role: dpa
+        document: Qualtrics Data Processing Agreement (Exhibit A to the GTC)
+        url: https://success.qualtrics.com/rs/542-FMF-412/images/Qualtrics%20Online%20GTC%20DPA%20Template%20230816.pdf
+        source: vendor page as it stood on 2026-12-20 (http, pdf; lines 383-941 of the page as extracted)
+        words: 5885
+        sha256: a88540b62eb5395bf813a728b9d3ce1f3c69cb56d02f6b28b5b0c14729e04f02
+      - role: sla
+        document: Qualtrics Service Level Agreement
+        url: https://www.qualtrics.com/legal/customers/service-level-agreement/
+        source: vendor page as it stood on 2026-12-20 (http, html; lines 2-9 of the page as extracted)
+        words: 193
+        sha256: 0a10c2fd04cf476b0b85c11b52d8034ad2795da2ede1743a95b283cd0f354b70
+    first:
+    - vendor: Qualtrics
+      read: '2026-12-20'
+      reader_model: claude-opus (Agent model "opus")
+      documents_read:
+      - main
+      - dpa
+      - sla
+      segment: enterprise
+      segment_reason: The GTC governs Cloud Services bought under an Order Form between Qualtrics and a business
+        Customer, with Order Form-defined terms, fees and usage metrics.
+      ai_product: false
+      governing_law: Delaware
+      document_date: April 2024
+      sla_document: Qualtrics Service Level Agreement (single SLA for the Cloud Service)
+      notes: 'Training: GTC 3.5 lets Qualtrics build anonymized, aggregated Analyses from Customer Data and use
+        them for ''training and developing machine learning algorithms''; scored permitted (not mere usage statistics),
+        borderline. Cap: annual fees paid for the applicable service for each 12-month period (anniversary-based),
+        scored fees-lookback 12. Auto-renewal unclear: Subscription Term, ''including all renewals'', is set in
+        the Order Form (not supplied). Sole remedy for SLA breach is credit plus a termination/refund right (GTC
+        7.3(b)). SLA: one 99.93% level, max credit 10% of monthly fees; free services excluded (7.4(c)). Suspension
+        under 2.5 with prompt notice afterwards, so may be without prior notice. DPA deletion ''not to exceed six
+        months'' = 180 days. Subprocessor notice has no stated advance period (30 days is the objection/termination
+        window). Product Terms and Order Form referenced but not supplied.'
+      fields:
+        liability_cap:
+          status: present
+          quote: Subject to Section 9.1, the maximum aggregate liability of either party (or its respective
+        auto_renewal:
+          status: unclear
+        customer_tfc:
+          status: absent
+        unilateral_amendment:
+          status: absent
+        arbitration:
+          status: absent
+        class_action_waiver:
+          status: absent
+        vendor_ip_indemnity:
+          status: present
+          quote: Qualtrics will defend and indemnify (as set forth in the next sentence) Customer against claims
+        warranty_disclaimer:
+          status: present
+          quote: Except as expressly provided in the Agreement, Qualtrics makes no representations or
+        dpa_available:
+          status: present
+          quote: Agreement attached hereto as Exhibit A (“DPA”).
+        publicity_rights:
+          status: absent
+        output_ownership:
+          status: not-applicable
+        output_ip_indemnity:
+          status: not-applicable
+        model_deprecation_notice:
+          status: not-applicable
+        liability_supercap:
+          status: absent
+        sla_commitment:
+          status: present
+          quote: Qualtrics will ensure that the Cloud Service has an availability level of 99.93%
+          quote_source: sla
+        sla_credits_sole_remedy:
+          status: present
+          quote: Customer’s sole and exclusive remedies for Qualtrics’ breach of the SLA are (1) the issuance of
+            a
+        breach_notification:
+          status: present
+          quote: Qualtrics will notify Customer without undue delay after becoming
+          quote_source: dpa
+        suspension_right:
+          status: present
+          quote: Qualtrics may suspend or limit use of the Cloud Service if continued use
+        renewal_price_increase_cap:
+          status: absent
+        beta_carveout:
+          status: absent
+        sla_termination_right:
+          status: present
+          quote: Customer may, by notifying Qualtrics in writing within 30 days after the failure,
+        subprocessor_notice:
+          status: present
+          quote: Qualtrics will inform Customer in advance (by email, the support portal, Documentation, or the
+          quote_source: dpa
+        subprocessor_objection:
+          status: present
+          quote: If Customer objects to the new Subprocessor’s processing of Personal Data based on reasonable
+          quote_source: dpa
+        data_deletion_at_exit:
+          status: present
+          quote: Data remaining on servers hosting the Cloud Service within a reasonable time in line with Data
+          quote_source: dpa
+        customer_audit_right:
+          status: present
+          quote: Customer or its independent third-party auditor reasonably acceptable to Qualtrics
+          quote_source: dpa
+        audit_reports:
+          status: present
+          quote: Qualtrics will provide such documents as are generally available for the Cloud
+          quote_source: dpa
+        customer_termination_for_cause:
+          status: present
+          quote: upon 30 days’ prior written notice if the other party materially breaches the Agreement unless
+          quote_source: main
+        cure_period:
+          status: present
+          quote: upon 30 days’ prior written notice if the other party materially breaches the Agreement unless
+          quote_source: main
+        refund_on_termination_for_cause:
+          status: present
+          quote: a pro-rata refund in the amount of the unused portion of prepaid fees for the terminated
+          quote_source: main
+        vendor_termination_for_convenience:
+          status: absent
+        customer_data_training:
+          value: permitted
+          quote: (4) training and developing machine learning algorithms,
+        cap_basis: fees-lookback
+        sla_plan_scope: all-paid
+        cap_lookback_months: 12
+        sla_uptime_pct: 99.93
+        sla_max_credit_pct: 10
+        data_deletion_days: 180
+        cure_period_days: 30
+      instruction_like_text: []
+      quotes_not_found_recorded_unclear: []
+      rule_changes: []
+      sla_answers:
+        obligation:
+          value: firm
+          quote: Qualtrics will ensure that the Cloud Service has an availability level of 99.93%
+          quote_source: sla
+        credit:
+          status: present
+          quote: Customer will receive a fee credit (“Fee Credit”) for Downtime upon request based on the following
+            formula
+          quote_source: sla
+    - vendor: Thomson Reuters (CoCounsel)
+      read: '2026-12-20'
+      reader_model: claude-opus (Agent model "opus")
+      documents_read:
+      - main
+      - other1
+      - dpa
+      segment: enterprise
+      segment_reason: The General Terms govern Services bought by a business Customer under an Ordering Document
+        (order form or statement of work) issued by Thomson Reuters.
+      ai_product: true
+      governing_law: New York
+      document_date: 'Last modified: September 1, 2026'
+      sla_document: Thomson Reuters General Terms and Conditions, Section 11.1 (Service Level Commitment); no separate
+        SLA
+      notes: 'ai_product true: the supplied CoCounsel Product Specific Terms (other1) govern an AI-native legal
+        application and the General Terms carry AI-specific clauses; the General Terms themselves cover all TR Services.
+        SLA is the 99.5% efforts target in main s.11.1; no credit or termination remedy stated (s.17.1 credit is
+        for suspension, not missed uptime). Breach notification: DPA commits to report Security Breaches but timing
+        is in the Data Security Addendum (not supplied). DPA: subprocessor list/updates published without an advance-notice
+        commitment (absent); deletion is ''upon request'' with a retention-policy carve-out, not tied to exit (absent;
+        main s.17.6 has 90-day deletion on request). Audit reports: DPA sends audits to DSA s.3, not supplied (unclear).
+        Vendor TfC and model_deprecation both rest on s.17.2 discontinuation on six months'' notice with pro-rata
+        refund. GenAI Terms and Order Form referenced but not supplied.'
+      fields:
+        liability_cap:
+          status: present
+          quote: EACH PARTY’S TOTAL LIABILITY TO THE OTHER UNDER OR IN CONNECTION WITH THE AGREEMENT WILL NOT EXCEED
+            THE TOTAL AMOUNT PAYABLE BY CUSTOMER FOR THE SERVICES GIVING RISE TO THE LIABILITY IN THE TWELVE (12)
+            MONTHS PRECEDING THE FIRST EVENT GIVING RISE TO THE CLAIM
+        auto_renewal:
+          status: present
+          quote: the Agreement automatically renews for successive one-year terms unless either party provides the
+            other with at least thirty (30) days’ prior written notice of non-renewal before the end of the then-current
+            Term
+        customer_tfc:
+          status: absent
+        unilateral_amendment:
+          status: present
+          quote: Thomson Reuters may, at any time by providing Customer with thirty (30) days’ notice, update these
+            General Terms, any applicable Product Specific Terms, or any additional terms incorporated into these
+            General Terms
+        arbitration:
+          status: present
+          quote: either party may submit it to final and binding arbitration administered by the AAA under its Commercial
+            Arbitration Rules. A single arbitrator shall preside.
+        class_action_waiver:
+          status: present
+          quote: Neither party shall pursue any dispute as a class action, collective action, mass action or other
+            representative proceeding, whether in arbitration or in court.
+        vendor_ip_indemnity:
+          status: present
+          quote: any damages, losses, fines, penalties, and expenses arising out of any third-party claim alleging
+            that Customer’s use of the Services in accordance with the Agreement infringes that third party’s intellectual
+            property rights
+        warranty_disclaimer:
+          status: present
+          quote: NEITHER PARTY MAKES ANY OTHER WARRANTY, EXPRESS, IMPLIED, STATUTORY, OR OTHERWISE, INCLUDING WARRANTIES
+            OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, QUALITY, ACCURACY, TITLE, OR NON-INFRINGEMENT.
+        dpa_available:
+          status: present
+          quote: such processing Customer Data shall be governed by the Data Processing Addendum available at https://tr.com/data-
+            processing-addendum (“DPA”)
+        publicity_rights:
+          status: present
+          quote: Customer grants Thomson Reuters a non-exclusive, worldwide, royalty- free license during the Term
+            to use Customer’s name, logo, and other brand features solely to (i) identify Customer as a customer
+            of Thomson Reuters on its websites and in marketing or promotional materials
+        output_ownership:
+          status: present
+          quote: As between the parties, Customer owns the Output generated through its use of the AI Functionality,
+            provided that such ownership is subject to Thomson Reuters and its third-party licensors’ rights
+        output_ip_indemnity:
+          status: absent
+        model_deprecation_notice:
+          status: present
+          quote: Thomson Reuters may discontinue Services in its entirety or material components thereof with at
+            least six (6) months’ prior notice, unless earlier discontinuation is required to comply with laws or
+            the action of a third-party provider.
+        liability_supercap:
+          status: present
+          quote: FOR A PARTY’S BREACH OF ITS CONFIDENTIALITY, DATA PROTECTION, OR INFORMATION SECURITY OBLIGATIONS
+            UNDER THE AGREEMENT (INCLUDING THE DPA OR DSA), THAT PARTY’S TOTAL AGGREGATE LIABILITY IN ANY CALENDAR
+            YEAR WILL NOT EXCEED TWO (2) TIMES THE CAP SET OUT IN SECTION 16.1
+        sla_commitment:
+          status: present
+          quote: Thomson Reuters will use commercially reasonable efforts to ensure a target uptime for the Services
+            of 99.5%, as measured over each calendar month
+        sla_credits_sole_remedy:
+          status: absent
+        breach_notification:
+          status: present
+          quote: Breach Notification. It will report a Security Breach as required and in accordance with Section
+            4 of the Data Security Addendum
+          quote_source: dpa
+        suspension_right:
+          status: present
+          quote: Thomson Reuters may, without prior notice, suspend or limit Customer’s use of the Services due
+            to Customer’s violation of Section 4 (Use of Services) or Section 6 (Proprietary Rights and Usage Information)
+        renewal_price_increase_cap:
+          status: absent
+        beta_carveout:
+          status: present
+          quote: FREE TRIALS AND PILOT FEATURES ARE PROVIDED ON AN “AS-IS” AND “AS- AVAILABLE” BASIS.
+        sla_termination_right:
+          status: absent
+        subprocessor_notice:
+          status: absent
+        subprocessor_objection:
+          status: present
+          quote: Thomson Reuters will provide Customer the opportunity to reasonably object to the appointment or
+            replacement of a Subprocessor.
+          quote_source: dpa
+        data_deletion_at_exit:
+          status: absent
+        customer_audit_right:
+          status: present
+          quote: It will allow for and contribute to audits conducted by Customer or an external auditor selected
+            by Customer in accordance with Section 3 of the Data Security Addendum.
+          quote_source: dpa
+        audit_reports:
+          status: unclear
+        customer_termination_for_cause:
+          status: present
+          quote: Either party may terminate the Agreement for cause (i) upon written notice to the other party if
+            such other party materially breaches the Agreement
+          quote_source: main
+        cure_period:
+          status: present
+          quote: if such other party materially breaches the Agreement and such breach remains uncured for thirty
+            (30) days after written notice thereof
+          quote_source: main
+        refund_on_termination_for_cause:
+          status: present
+          quote: If either party is permitted to terminate and validly terminates the Agreement, Customer shall
+            be entitled to a pro-rata refund for any recurring charges paid in advance for Services not yet rendered
+          quote_source: main
+        vendor_termination_for_convenience:
+          status: present
+          quote: Thomson Reuters may discontinue Services in its entirety or material components thereof with at
+            least six (6) months’ prior notice
+          quote_source: main
+        customer_data_training:
+          value: no-training
+          quote: Thomson Reuters will not, and will not permit its third-party providers to, develop, train, or
+            fine-tune any generative artificial intelligence models or large language models using Customer Data
+            or Output, unless agreed separately in writing.
+        cap_basis: fees-lookback
+        sla_plan_scope: all-paid
+        renewal_notice_days: 30
+        cap_lookback_months: 12
+        sla_uptime_pct: 99.5
+        cure_period_days: 30
+      instruction_like_text: []
+      quotes_not_found_recorded_unclear: []
+      rule_changes: []
+      sla_answers:
+        obligation:
+          value: efforts
+          quote: Thomson Reuters will use commercially reasonable efforts to ensure a target uptime for the Services
+            of 99.5%
+          quote_source: main
+        credit:
+          status: absent
+    second:
+    - vendor: Qualtrics
+      read: '2026-12-20'
+      reader_model: claude-sonnet (Agent model "sonnet")
+      documents_read:
+      - main
+      - dpa
+      - sla
+      segment: enterprise
+      segment_reason: Written for business customers buying under an Order Form that incorporates the GTC.
+      ai_product: false
+      governing_law: Delaware
+      document_date: April 2024
+      sla_document: Qualtrics Service Level Agreement (single Cloud Service section)
+      notes: 'Term, renewal and pricing are left to the Order Form (not supplied): auto_renewal and renewal cap
+        unclear. Cap basis is annual fees for the affected service per 12-month period (recorded as fees-lookback
+        12). Training: only anonymized, aggregated Analyses (3.5) may be used for machine learning; recorded permitted.
+        Deletion: ''not to exceed six months'' = 180. SLA max credit 10% of 1/12 annual fees.'
+      fields:
+        liability_cap:
+          status: present
+          quote: will not exceed the annual fees paid for the applicable Cloud Service or Professional Service associated
+            with the damages for that 12-month period.
+        auto_renewal:
+          status: unclear
+        customer_tfc:
+          status: absent
+        unilateral_amendment:
+          status: absent
+        arbitration:
+          status: absent
+        class_action_waiver:
+          status: absent
+        vendor_ip_indemnity:
+          status: present
+          quote: Qualtrics will defend and indemnify (as set forth in the next sentence) Customer against claims
+            brought against Customer and its Affiliates by any third party alleging that Customer’s or its Affiliates’
+            use of the Cloud Service infringes
+        warranty_disclaimer:
+          status: present
+          quote: Qualtrics makes no representations or warranties, express or implied, statutory or otherwise, regarding
+            any matter, including non-infringement or merchantability, suitability, originality, or fitness for
+            a particular use or purpose.
+        dpa_available:
+          status: present
+          quote: protect the personal data processed by Qualtrics as part of the Cloud Service as described in the
+            Data Processing Agreement attached hereto as Exhibit A (“DPA”).
+        publicity_rights:
+          status: absent
+        output_ownership:
+          status: not-applicable
+        output_ip_indemnity:
+          status: not-applicable
+        model_deprecation_notice:
+          status: not-applicable
+        liability_supercap:
+          status: absent
+        sla_commitment:
+          status: present
+          quote: Qualtrics will ensure that the Cloud Service has an availability level of 99.93%
+          quote_source: sla
+        sla_credits_sole_remedy:
+          status: present
+          quote: Customer’s sole and exclusive remedies for Qualtrics’ breach of the SLA are (1) the issuance of
+            a credit in the amount described in the SLA and (2) the termination and refund right set forth below.
+        breach_notification:
+          status: present
+          quote: Qualtrics will notify Customer without undue delay after becoming aware of any Personal Data Breach
+          quote_source: dpa
+        suspension_right:
+          status: present
+          quote: Qualtrics may suspend or limit use of the Cloud Service if continued use breaches Section 2.3 or
+            may result in material harm to the Cloud Service or its users.
+        renewal_price_increase_cap:
+          status: unclear
+        beta_carveout:
+          status: absent
+        sla_termination_right:
+          status: present
+          quote: If Qualtrics fails to meet the SLA (1) for four consecutive months, (2) for five or more months
+            during any twelve-month period,
+        subprocessor_notice:
+          status: present
+          quote: Qualtrics will inform Customer in advance (by email, the support portal, Documentation, or the
+            Cloud Service) of any intended additions or replacements to the list of Subprocessors
+          quote_source: dpa
+        subprocessor_objection:
+          status: present
+          quote: If Customer objects to the new Subprocessor’s processing of Personal Data based on reasonable data
+            protection concerns, Customer may terminate the Agreement
+          quote_source: dpa
+        data_deletion_at_exit:
+          status: present
+          quote: At the end of the Subscription Term, Customer hereby instructs Qualtrics to delete all Personal
+            Data remaining on servers hosting the Cloud Service
+          quote_source: dpa
+        customer_audit_right:
+          status: present
+          quote: Customer or its independent third-party auditor reasonably acceptable to Qualtrics
+          quote_source: dpa
+        audit_reports:
+          status: present
+          quote: at Customer’s request, Qualtrics will provide such documents as are generally available for the
+            Cloud Service (for example, this DPA, the Agreement, and audit reports and certifications)
+          quote_source: dpa
+        customer_termination_for_cause:
+          status: present
+          quote: upon 30 days’ prior written notice if the other party materially breaches the Agreement unless
+            the breach is cured during that 30-day period,
+          quote_source: main
+        cure_period:
+          status: present
+          quote: upon 30 days’ prior written notice if the other party materially breaches the Agreement unless
+            the breach is cured during that 30-day period,
+          quote_source: main
+        refund_on_termination_for_cause:
+          status: present
+          quote: a pro-rata refund in the amount of the unused portion of prepaid fees for the terminated subscription
+            calculated as of the effective date of termination,
+          quote_source: main
+        vendor_termination_for_convenience:
+          status: absent
+        customer_data_training:
+          value: permitted
+          quote: training and developing machine learning algorithms,
+        cap_basis: fees-lookback
+        sla_plan_scope: all-paid
+        cap_lookback_months: 12
+        sla_uptime_pct: 99.93
+        sla_max_credit_pct: 10
+        data_deletion_days: 180
+        cure_period_days: 30
+      instruction_like_text: []
+      quotes_not_found_recorded_unclear: []
+      rule_changes: []
+      sla_answers:
+        obligation:
+          value: firm
+          quote: Qualtrics will ensure that the Cloud Service has an availability level of 99.93%
+          quote_source: sla
+        credit:
+          status: present
+          quote: Customer will receive a fee credit (“Fee Credit”) for Downtime upon request
+          quote_source: sla
+    - vendor: Thomson Reuters (CoCounsel)
+      read: '2026-12-20'
+      reader_model: claude-sonnet (Agent model "sonnet")
+      documents_read:
+      - main
+      - other1
+      - dpa
+      segment: enterprise
+      segment_reason: Written for business customers buying under an Ordering Document (General Terms and Conditions
+        with Ordering Document and Product Specific Terms).
+      ai_product: true
+      governing_law: New York
+      document_date: 'Last modified: September 1, 2026'
+      sla_document: General Terms and Conditions, Section 11.1 (Service Level Commitment); no separate SLA supplied
+      notes: 'ai_product true: terms contain AI Functionality sections and the supplied product terms are CoCounsel;
+        they are general terms for all TR services, so borderline. SLA is an efforts target of 99.5% with no credit
+        or termination remedy stated. subprocessor_notice absent: DPA says updates ''can be found on its webpages''
+        with no advance-notice commitment. data_deletion_at_exit absent: DPA deletes only ''upon request'', not
+        tied to termination (main 17.6 gives 90 days but is outside DPA scope). audit_reports unclear: DPA sends
+        audits to the unsupplied Data Security Addendum. breach_notification present but timing sits in the unsupplied
+        DSA, so no hours. vendor TFC scored on 17.2 six-month discontinuation right; borderline.'
+      fields:
+        liability_cap:
+          status: present
+          quote: IN ANY CALENDAR YEAR, EACH PARTY’S TOTAL LIABILITY TO THE OTHER UNDER OR IN CONNECTION WITH THE
+            AGREEMENT WILL NOT EXCEED THE TOTAL AMOUNT PAYABLE BY CUSTOMER FOR THE SERVICES GIVING RISE TO THE LIABILITY
+            IN THE TWELVE (12) MONTHS
+        auto_renewal:
+          status: present
+          quote: the Agreement automatically renews for successive one-year terms unless either party provides the
+            other with at least thirty (30) days’ prior written notice of non-renewal
+        customer_tfc:
+          status: absent
+        unilateral_amendment:
+          status: present
+          quote: Thomson Reuters may, at any time by providing Customer with thirty (30) days’ notice, update these
+            General Terms, any applicable Product Specific Terms, or any additional terms
+        arbitration:
+          status: present
+          quote: either party may submit it to final and binding arbitration administered by the AAA under its Commercial
+            Arbitration Rules.
+        class_action_waiver:
+          status: present
+          quote: Neither party shall pursue any dispute as a class action, collective action, mass action or other
+            representative proceeding, whether in arbitration or in court.
+        vendor_ip_indemnity:
+          status: present
+          quote: from and against any damages, losses, fines, penalties, and expenses arising out of any third-party
+            claim alleging that Customer’s use of the Services in accordance with the Agreement infringes that third
+            party’s intellectual property rights.
+        warranty_disclaimer:
+          status: present
+          quote: EXCEPT AS EXPRESSLY PROVIDED IN THE AGREEMENT, THE PROFESSIONAL SERVICES, SERVICES, AND THOMSON
+            REUTERS CONTENT ARE PROVIDED “AS-IS”.
+        dpa_available:
+          status: present
+          quote: shall be governed by the Data Processing Addendum available at https://tr.com/data- processing-addendum
+            (“DPA”).
+        publicity_rights:
+          status: present
+          quote: Customer grants Thomson Reuters a non-exclusive, worldwide, royalty- free license during the Term
+            to use Customer’s name, logo, and other brand features solely to (i) identify Customer as a customer
+            of Thomson Reuters on its websites and in marketing or promotional materials
+        output_ownership:
+          status: present
+          quote: As between the parties, Customer owns the Output generated through its use of the AI Functionality,
+            provided that such ownership is subject to Thomson Reuters and its third-party licensors’ rights
+        output_ip_indemnity:
+          status: absent
+        model_deprecation_notice:
+          status: present
+          quote: Thomson Reuters may discontinue Services in its entirety or material components thereof with at
+            least six (6) months’ prior notice
+        liability_supercap:
+          status: present
+          quote: FOR A PARTY’S BREACH OF ITS CONFIDENTIALITY, DATA PROTECTION, OR INFORMATION SECURITY OBLIGATIONS
+            UNDER THE AGREEMENT (INCLUDING THE DPA OR DSA), THAT PARTY’S TOTAL AGGREGATE LIABILITY IN ANY CALENDAR
+            YEAR WILL NOT EXCEED TWO (2) TIMES THE CAP SET OUT IN SECTION 16.1
+        sla_commitment:
+          status: present
+          quote: Thomson Reuters will use commercially reasonable efforts to ensure a target uptime for the Services
+            of 99.5%, as measured over each calendar month
+        sla_credits_sole_remedy:
+          status: absent
+        breach_notification:
+          status: present
+          quote: It will report a Security Breach as required and in accordance with Section 4 of the Data Security
+            Addendum, including that, to the extent known, it shall provide relevant information
+          quote_source: dpa
+        suspension_right:
+          status: present
+          quote: Notwithstanding any other provision in the Agreement, Thomson Reuters may, without prior notice,
+            suspend or limit Customer’s use of the Services due to Customer’s violation of Section 4
+        renewal_price_increase_cap:
+          status: absent
+        beta_carveout:
+          status: present
+          quote: FREE TRIALS AND PILOT FEATURES ARE PROVIDED ON AN “AS-IS” AND “AS- AVAILABLE” BASIS.
+        sla_termination_right:
+          status: absent
+        subprocessor_notice:
+          status: absent
+        subprocessor_objection:
+          status: present
+          quote: Thomson Reuters will provide Customer the opportunity to reasonably object to the appointment or
+            replacement of a Subprocessor.
+          quote_source: dpa
+        data_deletion_at_exit:
+          status: absent
+        customer_audit_right:
+          status: present
+          quote: It will allow for and contribute to audits conducted by Customer or an external auditor selected
+            by Customer in accordance with Section 3 of the Data Security Addendum.
+          quote_source: dpa
+        audit_reports:
+          status: unclear
+        customer_termination_for_cause:
+          status: present
+          quote: Either party may terminate the Agreement for cause (i) upon written notice to the other party if
+            such other party materially breaches the Agreement and such breach remains uncured for thirty (30) days
+            after written notice thereof
+          quote_source: main
+        cure_period:
+          status: present
+          quote: Either party may terminate the Agreement for cause (i) upon written notice to the other party if
+            such other party materially breaches the Agreement and such breach remains uncured for thirty (30) days
+            after written notice thereof
+          quote_source: main
+        refund_on_termination_for_cause:
+          status: present
+          quote: If either party is permitted to terminate and validly terminates the Agreement, Customer shall
+            be entitled to a pro-rata refund for any recurring charges paid in advance for Services not yet rendered
+          quote_source: main
+        vendor_termination_for_convenience:
+          status: present
+          quote: Thomson Reuters may discontinue Services in its entirety or material components thereof with at
+            least six (6) months’ prior notice
+          quote_source: main
+        customer_data_training:
+          value: no-training
+          quote: Thomson Reuters will not, and will not permit its third-party providers to, develop, train, or
+            fine-tune any generative artificial intelligence models or large language models using Customer Data
+            or Output, unless agreed separately in writing.
+        cap_basis: fees-lookback
+        sla_plan_scope: all-paid
+        renewal_notice_days: 30
+        cap_lookback_months: 12
+        sla_uptime_pct: 99.5
+        cure_period_days: 30
+      instruction_like_text: []
+      quotes_not_found_recorded_unclear: []
+      rule_changes: []
+      sla_answers:
+        obligation:
+          value: efforts
+          quote: Thomson Reuters will use commercially reasonable efforts to ensure a target uptime for the Services
+            of 99.5%
+          quote_source: main
+        credit:
+          status: absent
+    adjudicators: {}
+    calls: []
+    applied:
+      'on': '2026-12-20'
+      vendors:
+        Qualtrics:
+          unresolved_recorded_unclear: []
+          unresolved_kept_first_reading: []
+          resolved_for_second: []
+          sla:
+            obligation:
+            - firm
+            - firm
+            credit:
+            - present
+            - present
+        Thomson Reuters (CoCounsel):
+          dpa_fetched_later: true
+          refreshed:
+          - breach_notification
+          - subprocessor_notice
+          - subprocessor_objection
+          - data_deletion_at_exit
+          - customer_audit_right
+          unresolved_recorded_unclear: []
+          other_calls_compared_not_applied:
+            calls: 33
+            first_reading_agrees: 33
+            second_reading_agrees: 33
+            differing: []
+    census:
+      what: 'the two readings of each vendor added on 2026-12-20 compared, every difference adjudicated twice: a
+        census of the vendors added, not a draw. It never enters the per-field accuracy of the seeded audits.'
+      first_reader:
+      - claude-opus (Agent model "opus")
+      second_reader:
+      - claude-sonnet (Agent model "sonnet")
+      adjudicators: {}
+      vendors:
+        Qualtrics:
+          compared: 35
+          agreed: 35
+          resolved_for_first: 0
+          resolved_for_second: 0
+          unresolved: 0
+        Thomson Reuters (CoCounsel):
+          compared: 38
+          agreed: 38
+          resolved_for_first: 0
+          resolved_for_second: 0
+          unresolved: 0
+      total:
+        compared: 73
+        agreed: 73
+        resolved_for_first: 0
+        resolved_for_second: 0
+        unresolved: 0
+    note: Qualtrics, listed as not obtained in batch 1, was fetched after success.qualtrics.com was allowed. Thomson
+      Reuters' Data Processing Addendum was found on www.thomsonreuters.com, linked from the vendor's contracting
+      page.

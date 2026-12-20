@@ -76,6 +76,8 @@ asks for a document, produce exactly that document.
    2022-onward negotiated agreements), report both lenses by name and let the user choose the
    one that fits the deal before using either band's wording; never average them, and never
    pick the friendlier one silently. `--json` carries it as `lens_divergence`; `brief` flags it.
+   One position goes further: `cuad-cap-on-liability` names the closer lenses it defers to
+   (`read_defers_to`) and, while they disagree with it, makes NO call (see "Cap positions").
 5. **Stratum transparency.** Always name the stratum used. If the script flags DIVERGENCE across
    strata, surface it — a no-solicit runs ~7% in web forms and ~46% in SEC-filed NDAs; which
    number is "market" depends on the deal, and the user decides, not you.
@@ -577,6 +579,14 @@ Reporting rules, on top of the hard rules above:
   (an employment NDA, a supply agreement); report that and stop, do not `--force` unasked.
 
 ## Cap positions — read this before citing any liability-cap figure
+
+For "is a liability cap market?" on a services or technology deal, lead with
+`edgar-ex10-cap-on-liability` (signed agreements, 2022 onward) or `vendor-liability-cap` (vendor
+paper), not the CUAD figure: CUAD mixes contract types (a third are marketing and alliance
+agreements) and its label is wider than "a cap". While either closer lens lands in another
+band, the script prints NO CALL FROM THIS LENS and READ INSTEAD for the CUAD position, with
+no leverage call and no market wording (`read_deferred_to` in `--json`; band `deferred`).
+Report the CUAD figure if asked, name the closer lens, and take the wording from that lens.
 
 `cuad-cap-on-liability` presence (53.9%) means the contract ADDRESSES liability limits. About
 40% of those documents state a monetary ceiling with a visible basis and a further 8% one whose

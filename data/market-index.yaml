@@ -1826,7 +1826,7 @@ positions:
   cuad-cap-on-liability:
     corpus: cuad-v1
     kind: presence
-    short_description: Cap On Liability
+    short_description: Addresses liability limits — cap or damages exclusion (CUAD 'Cap On Liability')
     hypothesis: The contract contains a 'Cap On Liability' provision (CUAD category, gold-labeled).
     strata:
       all:
@@ -1919,9 +1919,14 @@ positions:
       document_type: edgar
       stratum: licensing
     see_also: cuad-cap-structure
-    caveat: Presence means the contract ADDRESSES liability limits — including pure consequential-damages exclusions
+    read_defers_to:
+    - edgar-ex10-cap-on-liability
+    - vendor-liability-cap
+    caveat: 'Presence means the contract ADDRESSES liability limits — including pure consequential-damages exclusions
       with no monetary ceiling. Roughly four in ten of these documents state a ceiling with a visible basis. Query
-      cuad-cap-structure before citing this figure as 'has a cap'.
+      cuad-cap-structure before citing this figure as ''has a cap''. The corpus mixes contract types (a third are
+      marketing and alliance agreements): for a services or technology deal, read whether a cap is market from edgar-ex10-cap-on-liability
+      or vendor-liability-cap, not from this figure.'
   cuad-uncapped-liability:
     corpus: cuad-v1
     kind: presence

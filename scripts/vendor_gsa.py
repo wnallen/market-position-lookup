@@ -153,7 +153,8 @@ def compare(rec, fields, form, skip=()):
 
 
 def federal_rule(against):
-    return [k for k in FEDERAL_RULE if against.get(k, "").startswith("moved")]
+    # only a term the federal version DROPS: one that appears there is not the clause's doing
+    return [k for k in FEDERAL_RULE if against.get(k, "").endswith("-> absent")]
 
 
 def collect(run):
@@ -211,8 +212,12 @@ def collect(run):
             "against_corpus_record": "same | moved: <corpus record> -> <GSA-approved agreement> | answers: <call> "
                                      "where the corpus record is unclear or unread | not in this document: an "
                                      "overlay is silent, which says nothing about the vendor's other terms",
-            "federal_rule": "the moved fields that GSAR 552.212-4(w) settles for every supplier (" +
+            "federal_rule": "the fields dropped in the federal version that GSAR 552.212-4(w) settles for every supplier (" +
                             ", ".join(FEDERAL_RULE) + "): the regulation's doing, not a concession",
+            "caution": "a `-> absent` on a data-processing addendum, breach notice, service level or indemnity "
+                       "usually means the federal file is a thinner pass-through document whose schedules sit at "
+                       "a URL or with the reseller, not that the vendor withdrew the term: read the quote-less "
+                       "absences as 'not in this file'. The moves that carry a quote are the ones to cite",
             "vendors": len(out), "readings": out}
     with open(READINGS, "w", encoding="utf-8") as fh:
         yaml.safe_dump(head, fh, sort_keys=False, width=110, allow_unicode=True)
@@ -248,7 +253,8 @@ def show(vendor=None):
             print(f"  {k}: {v}" + ("  [federal rule, not a concession]" if k in r["federal_rule"] else "") +
                   (f'  "{q["quote"][:140]}"' if isinstance(q, dict) and q.get("quote") else ""))
     print("NAMED CASES  a vendor's federal paper beside its public terms; never a share of anything. A move marked "
-          "[federal rule] is what GSA's clause requires of every supplier.")
+          "[federal rule] is what GSA's clause requires of every supplier. A `-> absent` without a quote often means the "
+          "federal file is a thinner pass-through document, not that the term was withdrawn.")
 
 
 def main():

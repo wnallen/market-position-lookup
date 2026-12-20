@@ -7,6 +7,29 @@ that were not published; the candidates table in `README.md` carries their concl
 
 - **Unreleased**
 
+  - **2026-12-20** — GSA-approved supplier agreements as named cases (`scripts/vendor_gsa.py`,
+    `data/vendor-gsa-manifest.yaml`, `data/vendor-gsa-readings.yaml`). No figure, gate or
+    position changed and no corpus was added. Carahsoft publishes the Commercial Supplier
+    Agreements GSA approved for its schedule (374 manufacturers). Forty were read, one document
+    a vendor, rules fixed and committed before reading: 31 corpus vendors beside their
+    records, nine outside the corpus (Snowflake, ServiceNow, SAP, Box, SentinelOne, Wiz,
+    Akamai, Five9, JFrog). One reading each, no second reader; every quote matched the text.
+    *What moved against public terms* (26 like-for-like vendors; cases, not rates): dropped
+    auto-renewal (12), unilateral change (7) and arbitration (6) are marked `federal_rule`:
+    GSA's clause requires them of every supplier, so they are not concessions. Outside that
+    rule: publicity rights dropped (9), class waiver dropped (5), termination for convenience
+    added (Datadog, Qualtrics), training tightened (OpenAI opt-in to no-training), model
+    deprecation notice added (Anthropic, OpenAI). Toward the vendor: the IP indemnity is
+    missing from six federal files and a change-by-posting right for policies appears in four.
+    *Caution*: a `-> absent` on a DPA, breach notice, service level or indemnity usually
+    means a thinner pass-through file whose schedules sit elsewhere, not a withdrawn term.
+    *Corrected after reading*: `federal_rule` now lists only terms the federal version drops;
+    as first committed it would also have labelled a term that appears there. Two manifest
+    notes (Confluent, MongoDB) were reworded once the files were read: each holds a cloud
+    agreement as well as the software one. GSA's clause text was not fetched. Not read: AWS
+    (scan without text), IBM, Tableau, SAP NS2, and 329 other manufacturers. Florida FACTS,
+    UK Contracts Finder, Find a Tender and GSA eLibrary became reachable and are open.
+
   - **2026-12-20** — signed agreements: Texas DIR × Cisco (DIR-CPO-5347) added, 39 to 40 cases.
     No figure, gate or position changed; fifteen `vendor-*` positions gained the case under
     SIGNED AGREEMENTS and `vendor Cisco` now has WHAT THEY SIGNED. Against Cisco's public
@@ -21,8 +44,7 @@ that were not published; the candidates table in `README.md` carries their concl
     their own agreement attached; the rest appear as brands on resellers' contracts. Texas
     DIR is therefore exhausted as a source of vendors' own negotiated paper. GSA Advantage
     price lists were fetched for four resellers and hold no manufacturer agreements;
-    Carahsoft's list points to its own site, which the build session could not reach, as it
-    could not reach Florida FACTS or the UK contract registers (README, status table).
+    Carahsoft's list points to its own site (next entry).
 
   - **2026-12-20** — workbench: a legibility and touch pass (`scripts/workbench_template.html`).
     No figure, gate or position changed; the page shows what it showed.

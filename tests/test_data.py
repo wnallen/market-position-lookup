@@ -956,6 +956,38 @@ class NdaCorpus(unittest.TestCase):
             self.assertFalse([v for v in r["against_corpus_record"].values() if v.endswith("-> absent")])
         self.assertNotIn("gcloud", json.dumps(sorted(IX["corpora"])))     # named cases: no corpus, no figure
 
+    def test_gsa_named_cases_follow_from_their_readings(self):
+        sys.path.insert(0, SCRIPTS)
+        import vendor_gsa as g
+        import vendor_second_reading as vsr
+        man = {e["vendor"]: e for e in g.load(g.MANIFEST)["vendors"]}
+        recs = {r["vendor"]: r for r in g.load(vsr.CORPUS)["vendors"]}
+        doc = g.load(g.READINGS)
+        self.assertEqual({r["vendor"] for r in doc["readings"]}, set(man))
+        for r in doc["readings"]:
+            e = man[r["vendor"]]
+            self.assertEqual((r["sha256"], r["url"], r["form"]), (e["sha256"], e["url"], e["form"]))
+            self.assertTrue(e["url"].startswith(g.HOST))
+            self.assertIn(e["form"], g.FORMS)
+            self.assertEqual(r["quotes_not_found"], [])
+            for k, v in r["fields"].items():
+                if isinstance(v, dict) and v.get("status") == "present":
+                    self.assertTrue(v.get("quote"), (r["vendor"], k))
+            self.assertEqual(r["corpus_record"], e["corpus_record"])
+            if not r["corpus_record"]:          # outside the corpus: nothing to stand beside, and it says why
+                self.assertNotIn(r["vendor"], recs)
+                self.assertNotIn("against_corpus_record", r)
+                self.assertTrue(r["outside_corpus"] and r["outside_corpus"] == e["outside_corpus"])
+                continue
+            against = g.compare(recs[r["corpus_record"]], r["fields"], e["form"], e.get("not_comparable", ()))
+            self.assertEqual(against, r["against_corpus_record"])
+            # a move the regulation makes for every supplier is always labelled as one
+            self.assertEqual(r["federal_rule"], [k for k in g.FEDERAL_RULE if against.get(k, "").endswith("-> absent")])
+            self.assertEqual(r.get("different_agreement"), e.get("different_agreement"))
+            if e["form"] == "overlay":          # an overlay's silence is never a move away from the record
+                self.assertFalse([v for v in against.values() if v.endswith("-> absent")])
+        self.assertNotIn("gsa", json.dumps(sorted(IX["corpora"])))        # named cases: no corpus, no figure
+
     def test_dpa_recheck_records_follow_from_its_readings(self):
         sys.path.insert(0, SCRIPTS)
         import vendor_dpa_recheck as r

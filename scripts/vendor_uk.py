@@ -48,12 +48,9 @@ Rules fixed on 2026-12-20, before any of these documents was read:
   * redaction: the reader scores what is legible. A blacked-out figure leaves the term
     `present` and its number unstated.
 
-STATUS, 2026-12-20. The register's search and release APIs were harvested and the awards
-are listed in data/vendor-uk-candidates.yaml (1,820 awards to 57 vendors; 396 notices with
-attachments). No attachment has been read: the register refuses a plain client on its
-attachment links, and the build session did not go round that. There is no manifest and no
-readings file yet; `fetch` needs a manifest built from attachments obtained with the
-register's leave.
+CLIENT. The register serves its APIs to a plain client and refuses it on attachment links;
+`fetch` sends the browser-style client name the other harvest scripts use, with the
+maintainer's leave given on 2026-12-20. Keep requests slow: the register rate-limits.
 
 What these are not. One buyer's contract, at one date, for one product, often redacted, and
 from a public-sector buyer with its own mandatory terms: not the vendor's standard position
@@ -100,7 +97,7 @@ def fetch(store):
             sys.exit(f"{e['vendor']}: not a Contracts Finder attachment")
         path = _file(store, e)
         if not os.path.exists(path):
-            subprocess.run(["curl", "-sS", "-L", "--proto", "=https", "--proto-redir", "=https", "--max-filesize",
+            subprocess.run(["curl", "-sS", "-L", "-A", vsr.UA, "--proto", "=https", "--proto-redir", "=https", "--max-filesize",
                             str(MAX_BYTES), "-m", "180", "-o", path, e["url"]], check=True)
         with open(path, "rb") as fh:
             got = hashlib.sha256(fh.read()).hexdigest()
@@ -178,6 +175,9 @@ def collect(run):
         for k in ("against_corpus_record", "outside_corpus"):
             r.pop(k, None)
         r.update({k: e[k] for k in KEEP})
+        r.pop("note", None)
+        if e.get("note"):
+            r["note"] = e["note"]
         if e["corpus_record"]:
             r["against_corpus_record"] = vg.compare(recs[e["corpus_record"]], r["fields"], e["form"],
                                                     e.get("not_comparable", ()))
@@ -224,6 +224,8 @@ def show(vendor=None):
             continue
         c = r["against_corpus_record"]
         print(f"{head}  same on {sum(v == 'same' for v in c.values())}")
+        if r.get("note"):
+            print(f"  NOTE  {r['note']}")
         for k, v in c.items():
             if v in ("same", "not in this document"):
                 continue

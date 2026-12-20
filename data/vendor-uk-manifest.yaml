@@ -1,0 +1,361 @@
+what: the signed contract read for each vendor, from award notices on Contracts Finder
+source: https://www.contractsfinder.service.gov.uk; candidates in data/vendor-uk-candidates.yaml
+harvested: '2026-12-20'
+chosen: per vendor, the most recently awarded notice with an attachment that passes the screen in scripts/vendor_uk.py,
+  and its longest such attachment
+client: the register refuses a plain client on attachment links; they were fetched with a browser-style client name,
+  one request every 2.5 seconds, with the maintainer's leave
+not_read:
+- 'No attachment passed the screen (scans without a text layer, notices of a page or two, archives): Adobe, Akamai,
+  Atlassian, Cisco, Datadog, DocuSign, Fastly, Figma, GitLab, HackerOne, Scale AI, Stripe, SurveyMonkey, Twilio,
+  Vimeo, Zscaler'
+- 'Amplitude: the awards are to Amplitude Event Solutions and Amplitude Clinical Services, other companies; dropped,
+  and its entry in the candidates file is a name collision'
+- 'Every other attachment of these vendors: one contract a vendor'
+vendors:
+- vendor: Amazon Web Services
+  corpus_record: Amazon Web Services
+  supplier: AMAZON WEB SERVICES EMEA SARL UK BRANCH
+  buyer: NHS North of England Commissioning Support Unit (hosted by NHS England)
+  title: Amazon Connect Telephony - SBS25-009
+  notice: https://www.contractsfinder.service.gov.uk/Notice/25f000b7-0967-4e8e-9f51-6729205c37a0
+  awarded: '2025-07-30'
+  value_gbp: 31000
+  method: Call-off from a framework agreement
+  paper: framework
+  paper_reason: 'a G-Cloud call-off contract: the framework''s order form and terms, with the supplier''s terms
+    beneath them'
+  form: whole
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/248716f2-7bbc-4f4f-beaf-387ba88acbd9
+  format: pdf
+  sha256: fd68a93977477c52dd3701d90b13b3bea424180be7cc88853d508516b18d3727
+  bytes: 10943519
+  words: 23066
+- vendor: Cloudflare
+  corpus_record: Cloudflare
+  supplier: Cloudflare Inc
+  buyer: Intellectual Property Office
+  title: Cloudflare - DDOS & Web Application Firewall (WAF)
+  notice: https://www.contractsfinder.service.gov.uk/Notice/aaf72988-b36e-4455-b0f7-410dcfe0a13a
+  awarded: '2025-06-25'
+  value_gbp: 327348.56
+  method: Call-off from a framework agreement
+  paper: framework
+  paper_reason: 'a G-Cloud call-off contract: the framework''s order form and terms, with the supplier''s terms
+    beneath them'
+  form: whole
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/81036451-fa55-4424-9117-2f9a494d05a1
+  format: pdf
+  sha256: 6391037ba6dde627ecc93a16cf2a41e86c9c04da5f003a35a4d224ec63694588
+  bytes: 677064
+  words: 27864
+- vendor: Databricks
+  corpus_record: Databricks
+  supplier: Databricks Inc
+  buyer: DHSC
+  title: 'Project/Contract DHSC: Databricks Training Credits'
+  notice: https://www.contractsfinder.service.gov.uk/Notice/bb455a26-0797-441c-a0f6-b89c514c37b5
+  awarded: '2026-08-28'
+  value_gbp: 113619
+  method: Call-off from a framework agreement
+  paper: framework
+  paper_reason: 'a G-Cloud call-off contract: the framework''s order form and terms, with the supplier''s terms
+    beneath them'
+  form: whole
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/479e1fdb-1dd0-4c97-b962-6820ae24f425
+  format: pdf
+  sha256: 4e67131b65393f1e3a706089cf4c0f58329746d0a643174c36bb50a51affb8a7
+  bytes: 1255948
+  words: 23667
+  note: for training credits
+- vendor: Dynatrace
+  corpus_record: Dynatrace
+  supplier: Dynatrace Limited
+  buyer: Ministry of Defence
+  title: Dynatrace Licence & Support Renewal 26-27
+  notice: https://www.contractsfinder.service.gov.uk/Notice/c56b73f8-c134-4602-aa25-77c3baaeb2f9
+  awarded: '2026-10-14'
+  value_gbp: 236066.61
+  method: Call-off from a framework agreement
+  paper: framework
+  paper_reason: 'a G-Cloud call-off contract: the framework''s order form and terms, with the supplier''s terms
+    beneath them'
+  form: whole
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/23a2c946-5686-4a42-8efe-ef43def88214
+  format: pdf
+  sha256: 1d39b23fc0b71c09e04dbf18f83da826392ebd49e1b7b7da6806da5b57deab6f
+  bytes: 1048614
+  words: 28474
+- vendor: Freshworks
+  corpus_record: Freshworks
+  supplier: Freshworks Inc
+  buyer: Cabinet Office
+  title: Capability Query Management
+  notice: https://www.contractsfinder.service.gov.uk/Notice/21ffe936-fc84-46be-9da4-af938156366a
+  awarded: '2028-08-10'
+  value_gbp: 260828
+  method: Call-off from a framework agreement
+  paper: framework
+  paper_reason: 'a G-Cloud call-off contract: the framework''s order form and terms, with the supplier''s terms
+    beneath them'
+  form: whole
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/89dc314b-d3b6-403e-8f04-380b63b70a87
+  format: pdf
+  sha256: eade433e5e1379b469e086ff70fe8ea4e1c8454b0f2b7f372266b6a7963c9fe9
+  bytes: 1039629
+  words: 12653
+  note: the notice gives the award date as 2028-08-10, which cannot be right; kept as published
+- vendor: Google Cloud Platform
+  corpus_record: Google Cloud Platform
+  supplier: Google Cloud EMEA Limited
+  buyer: ICS on behalf of DSIT and DESNZ
+  title: Google Cloud Platform Services for BDUK
+  notice: https://www.contractsfinder.service.gov.uk/Notice/2e7e27c2-8c03-4540-af8b-d0ecb9d5844a
+  awarded: '2026-10-25'
+  value_gbp: 722715.98
+  method: Call-off from a framework agreement
+  paper: framework
+  paper_reason: 'a G-Cloud call-off contract: the framework''s order form and terms, with the supplier''s terms
+    beneath them'
+  form: whole
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/deb08246-6cde-4914-a88a-6283a75f2eb0
+  format: pdf
+  sha256: 5c4905c2d1e7c0c1899bcb04e1ae9b15dd6ad2dfc9b2fd77103c0e73c9ef7b48
+  bytes: 670665
+  words: 15869
+- vendor: LexisNexis
+  corpus_record: LexisNexis
+  supplier: LexisNexis
+  buyer: DESNZ
+  title: LexisNexis+ Legislation Subscription Service
+  notice: https://www.contractsfinder.service.gov.uk/Notice/ff92d865-ad05-4495-b837-9fc1e3ee7225
+  awarded: '2025-01-17'
+  value_gbp: 41148
+  method: Other - Direct - Subscription Service
+  paper: vendor
+  paper_reason: LexisNexis's own order form with its general terms attached
+  form: whole
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/4e4ebe80-68bd-4ac1-b622-c73bd4512977
+  format: pdf
+  sha256: e3de36d29cf2a576ceda3b8b6e5ee4f50b380266c6fd01d932d0a6a122e6f2db
+  bytes: 235936
+  words: 6259
+  note: for news and case-law subscriptions; the corpus record is the vendor's general terms
+- vendor: Microsoft
+  corpus_record: Microsoft
+  supplier: Microsoft Limited
+  buyer: DVLA - Driver & Vehicle Licensing Agency
+  title: Provision of Microsoft Unified Support - PS6566
+  notice: https://www.contractsfinder.service.gov.uk/Notice/14d0de24-a1c1-4891-ac42-5b3ecea8f629
+  awarded: '2026-08-05'
+  value_gbp: 965910
+  method: Call-off from a framework agreement
+  paper: framework
+  paper_reason: 'a G-Cloud call-off contract: the framework''s order form and terms, with the supplier''s terms
+    beneath them'
+  form: whole
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/6f62e12b-39de-4b28-a6c7-f1acc6cf17ed
+  format: pdf
+  sha256: c5293b101f2281705a9e25748e20fb0d1f5ce21a9bcefc60765d61bf361f55d1
+  bytes: 549440
+  words: 15182
+  note: for a support service, not the cloud agreement of the corpus record
+- vendor: MongoDB
+  corpus_record: MongoDB
+  supplier: MongoDB Limited
+  buyer: DVLA - Driver & Vehicle Licensing Agency
+  title: PS/25/29A - Provision of MongoDB Atlas Enterprise
+  notice: https://www.contractsfinder.service.gov.uk/Notice/db439243-fe80-45f0-9cb6-c4a656c6d0a0
+  awarded: '2025-06-10'
+  value_gbp: 480000
+  method: Call-off from a framework agreement
+  paper: framework
+  paper_reason: 'a G-Cloud call-off contract: the framework''s order form and terms, with the supplier''s terms
+    beneath them'
+  form: whole
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/b9c8704d-9429-4a2d-b685-69264321f5f0
+  format: pdf
+  sha256: 739c8486d5952d038b83ca8450213338feed962c6fade4587305a90b9f4f775d
+  bytes: 721553
+  words: 28267
+- vendor: Oracle
+  corpus_record: Oracle
+  supplier: Oracle Corporation UK Limited
+  buyer: CPS
+  title: Oracle Integration Consultancy
+  notice: https://www.contractsfinder.service.gov.uk/Notice/3c707158-6570-4032-9a45-3b957d4d94f1
+  awarded: '2026-11-23'
+  value_gbp: 99953
+  method: Call-off from a framework agreement
+  paper: framework
+  paper_reason: an order form under framework RM6285; the core terms it rests on are not in the file
+  form: overlay
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/4ce0d836-083d-4659-be6d-bb77d5718862
+  format: pdf
+  sha256: aebda0a6d8b09b4642efab30cee82583336bc55b4f253ac4971f54b918fc5e42
+  bytes: 3121825
+  words: 13178
+  note: for consultancy, not the cloud service of the corpus record
+- vendor: Qualtrics
+  corpus_record: Qualtrics
+  supplier: Qualtrics LLP
+  buyer: Defence Science and Technology Laboratory
+  title: Software licence - Awarded contract - Transparency purposes only
+  notice: https://www.contractsfinder.service.gov.uk/Notice/2f73166f-31e8-4a0d-bc3a-be109824d04f
+  awarded: '2024-09-26'
+  value_gbp: 15328.67
+  method: Single tender action (below threshold)
+  paper: buyer
+  paper_reason: the buyer's purchase order with its own conditions
+  form: whole
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/8ed4e03d-dceb-4e86-9db0-476b3e6cf3fd
+  format: pdf
+  sha256: c65abbb72d0c193729384f1ae4e18f74c230c9c0a765b46806747e7d781cbd0f
+  bytes: 56739
+  words: 5711
+- vendor: RingCentral
+  corpus_record: RingCentral
+  supplier: RingCentral UK Limited
+  buyer: RAVEN HOUSING TRUST LIMITED
+  title: Contract for the provision of cloud based telephony and contact centre services
+  notice: https://www.contractsfinder.service.gov.uk/Notice/c46b0650-1c56-4c22-94f6-91c392a94832
+  awarded: '2021-01-26'
+  value_gbp: 111903.58
+  method: Call-off from a framework agreement
+  paper: framework
+  paper_reason: 'a G-Cloud call-off contract: the framework''s order form and terms, with the supplier''s terms
+    beneath them'
+  form: whole
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/d708e540-9d4a-49c0-8c0a-894231a81c37
+  format: pdf
+  sha256: b4cbe7a1c408176b849873533e561668e289ed4299bb5f46fe2bb8945b4695e0
+  bytes: 1977924
+  words: 17092
+- vendor: SAP
+  corpus_record: null
+  supplier: SAP (UK) Ltd
+  buyer: H M Revenue & Customs
+  title: SAP Ariba Contract Subscription
+  notice: https://www.contractsfinder.service.gov.uk/Notice/49b9113f-4460-45e2-b07a-194b372ad746
+  awarded: '2021-12-24'
+  value_gbp: 4626561
+  method: Negotiated procedure without prior publication (above threshold)
+  paper: vendor
+  paper_reason: SAP's own order form with its general terms attached
+  form: whole
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/46dbadd6-3def-48f3-a66f-8b7ce2ea125e
+  format: pdf
+  sha256: 73d8f6e0ecee46457ef6c64f78856eaa03b1dd476ea2db9a0268eea37e1102bd
+  bytes: 943850
+  words: 26884
+  outside_corpus: public terms tried on 2026-11-29 and 2026-12-02 and not obtained (document downloads refused)
+- vendor: Salesforce
+  corpus_record: Salesforce
+  supplier: SALESFORCE UK LIMITED
+  buyer: DEFRA
+  title: CRM software from Salesforce
+  notice: https://www.contractsfinder.service.gov.uk/Notice/0e64fb94-674f-4615-917d-2750b6c10605
+  awarded: '2026-07-09'
+  value_gbp: 440066.24
+  method: Call-off from a framework agreement
+  paper: framework
+  paper_reason: an order form under a Crown Commercial Service framework; the core terms it rests on are not in
+    the file
+  form: overlay
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/890e2a17-fc7c-4799-b570-86e1b5389c89
+  format: pdf
+  sha256: 8e3218ae42edc04befd09d503d6a24590bf3fe9bd4ac702cd570859002aca769
+  bytes: 450106
+  words: 4051
+- vendor: ServiceNow
+  corpus_record: null
+  supplier: ServiceNow
+  buyer: DEPARTMENT FOR WORK AND PENSIONS
+  title: ITSM Toolset Service and Implementation Support
+  notice: https://www.contractsfinder.service.gov.uk/Notice/a69eaecd-30c2-40d1-8171-aa3fb3a7e5ab
+  awarded: '2015-03-27'
+  value_gbp: 5470000
+  method: not stated
+  paper: buyer
+  paper_reason: an agreement drawn for the buyer, signed by ServiceNow Nederland BV
+  form: whole
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/f9cae618-1c2e-42ef-b9ac-19617bebf93f
+  format: pdf
+  sha256: 11084c5654c16634b8002e2e7dfbcb6af474f2e3088179e62ccddc5bd6fed79b
+  bytes: 811913
+  words: 38188
+  outside_corpus: public terms tried on 2026-11-29, 2026-12-02 and 2026-12-19 and not obtained (the site refuses
+    automated clients)
+- vendor: Thomson Reuters (CoCounsel)
+  corpus_record: Thomson Reuters (CoCounsel)
+  supplier: Thomson Reuters (Professional) UK Limited
+  buyer: Ministry of Justice
+  title: Enhancement and Support Service contract for HMCTS CE-File 2024
+  notice: https://www.contractsfinder.service.gov.uk/Notice/56587a6b-395d-4c7c-9e7c-54f553ecab8b
+  awarded: '2024-06-07'
+  value_gbp: 13027123
+  method: Call-off from a framework agreement
+  paper: framework
+  paper_reason: 'a G-Cloud call-off contract: the framework''s order form and terms, with the supplier''s terms
+    beneath them'
+  form: whole
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/cc0b6ed5-58e7-4d2b-b578-18c622a48484
+  format: pdf
+  sha256: b20ef60bc503e76446c96236299dd9af9861409fb35177e5316f875ead6130f4
+  bytes: 280382
+  words: 8507
+  note: for a court e-filing system, not the product of the corpus record
+- vendor: Workday
+  corpus_record: Workday
+  supplier: WORKDAY LIMITED
+  buyer: Crown Commercial Service
+  title: The Provision of Workday Licences
+  notice: https://www.contractsfinder.service.gov.uk/Notice/4e19c982-ddae-4634-b73b-1f2a89fa357b
+  awarded: '2026-01-09'
+  value_gbp: 1228158
+  method: Other - Direct Award
+  paper: framework
+  paper_reason: 'a G-Cloud call-off contract: the framework''s order form and terms, with the supplier''s terms
+    beneath them'
+  form: whole
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/d4107c01-a1e4-4191-b875-119e45ab9384
+  format: docx
+  sha256: 5211931d656ea2a6c234a95a8279769c202c18226ed75811623e960733674f7a
+  bytes: 675957
+  words: 29156
+- vendor: Zendesk
+  corpus_record: Zendesk
+  supplier: Zendesk Inc.
+  buyer: Department for International Trade
+  title: Department for Business and Trade - Zendesk 2024 - 2026
+  notice: https://www.contractsfinder.service.gov.uk/Notice/27d70489-cfb0-4a99-91d2-6a836cea7c01
+  awarded: '2024-10-30'
+  value_gbp: 122054.4
+  method: Call-off from a framework agreement
+  paper: framework
+  paper_reason: 'a G-Cloud call-off contract: the framework''s order form and terms, with the supplier''s terms
+    beneath them'
+  form: whole
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/c070fa2d-9b37-46fd-badd-264b569c28fc
+  format: pdf
+  sha256: 5d5438107356d68077ed6f30ec4cd5d5692750e4b20d233084ecd298c47cbdfc
+  bytes: 388044
+  words: 17531
+- vendor: Zoom
+  corpus_record: Zoom
+  supplier: Zoom Video Communications
+  buyer: Cabinet Office
+  title: Provision of Zoom Licenses
+  notice: https://www.contractsfinder.service.gov.uk/Notice/8c25044a-56f1-4d2c-a0a1-71fd394ee6a4
+  awarded: '2021-07-16'
+  value_gbp: 19128.66
+  method: Call-off from a framework agreement
+  paper: framework
+  paper_reason: 'a G-Cloud call-off contract: the framework''s order form and terms, with the supplier''s terms
+    beneath them'
+  form: whole
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/c23ab1eb-b0e0-4572-9f40-bbf71e728c6a
+  format: pdf
+  sha256: 70b26caaaf3af55ffa07917745433c67b6155e1a567f5d079574053fdc0cb171
+  bytes: 418118
+  words: 12596

@@ -11,7 +11,7 @@ its reader prompt, quote check, field rules, comparison, docket and adjudication
 they are, on a file of their own (data/vendor-tranche.yaml).
 
   fetch     fetch the documents a plan lists (PLAN: [{vendor, slug, documents: [{role, document,
-            url, browser?}]}]) into STORE/<slug>/<role>.txt and write STORE/documents.json.
+            url, browser?, lines?}]}]) into STORE/<slug>/<role>.txt and write STORE/documents.json.
   prepare   lay each vendor's documents out for the readers (one vendor per batch, neutral
             names, a different order for the second reading) with the reader prompt.
   collect   take the readers' JSON, check every quote against the document it names, apply the
@@ -126,6 +126,10 @@ def fetch(plan_path, store):
             if not re.match(r"^[a-z0-9]+$", d["role"]):
                 sys.exit(f"FATAL: {e['vendor']}: the role is not a plain name")
             text, how = v.fetch(d["url"], browser=bool(d.get("browser")))
+            if d.get("lines"):          # one document of a page that holds several (or every version)
+                lo, hi = d["lines"]
+                text = "\n".join(text.split("\n")[lo - 1:hi])
+                how += f"; lines {lo}-{hi} of the page as extracted"
             words = len(text.split())
             print(f"{e['vendor'][:22]:22s} {d['role']:7s} {words:6d} words  {how}")
             if words < (MIN_MAIN_WORDS if d["role"] == "main" else 200):

@@ -7,6 +7,14 @@ that were not published; the candidates table in `README.md` carries their concl
 
 - **Unreleased**
 
+  - **2026-12-20** — Workbench: the 41 GSA-approved agreements and 19 UK contracts join Signed
+    deals as agreement pages and grid rows, each tagged by source, with filters ("Negotiated
+    deals", "US federal schedule", "UK register"). "What moved in signing" lists their
+    differences too: a term the federal rule removes is marked as such and given no direction,
+    and a customer protection merely missing from a public-buyer file is marked "missing from
+    this file" rather than shown as a move toward the vendor. The four SLA detail fields gain
+    labels and a place in the grid. No figure, gate or position changed.
+
   - **2026-12-20** — Workbench: each vendor page gains "Signed with public buyers": the
     vendor's GSA-approved agreement and its UK contract, each beside the opening paper, and the
     liability row of every G-Cloud order form, verbatim. Cases shown one by one; the page counts

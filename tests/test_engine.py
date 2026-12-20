@@ -571,8 +571,18 @@ class Workbench(unittest.TestCase):
         self.assertEqual(set(IX["positions"]) - covered, set(), "positions in no topic")
         cited = {r["agreement"] for p in IX["positions"].values()
                  for r in p.get("signed_agreements") or []}
-        self.assertEqual({a["name"] for a in data["agreements"]}, cited)
-        self.assertEqual(len({a["id"] for a in data["agreements"]}), len(cited))
+        # beside the cited agreements stand the public-buyer readings, each marked by source
+        public = [a for a in data["agreements"] if a["source"] in ("gsa", "uk")]
+        self.assertEqual({a["name"] for a in data["agreements"] if a not in public}, cited)
+        self.assertEqual(len({a["id"] for a in data["agreements"]}), len(cited) + len(public))
+        readings = sum(len(bw.load_yaml(bw.PUBLIC[k + "-readings"])["readings"]) for k in ("gsa", "uk"))
+        self.assertEqual(len(public), readings)
+        for a in public:   # a term the federal rule removes is never shown as a concession
+            self.assertIn(a["kind"], ("gsa-approved", "framework-paper", "vendor-negotiated", "buyer-paper"))
+        for v in data["vendors"]:
+            for g in (v.get("public") or {}).values():
+                for m in (g.get("moved") or []) if isinstance(g, dict) else []:
+                    self.assertFalse(m.get("rule") and m.get("d"), v["name"])
 
         def keys(o):
             if isinstance(o, dict):

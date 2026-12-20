@@ -137,17 +137,92 @@ def party_key(name):
     return re.sub(r"[^a-z0-9]+", " ", CORPORATE.sub("", str(name or "").lower())).strip()
 
 
-def _moved(r, labels):
-    """The fields of one reading that differ from the vendor's corpus record, with the quote."""
-    out = []
+def _moved(r, labels, ix, favours, fp):
+    """The fields of one reading that differ from the vendor's corpus record, with the quote.
+    Direction is given only for a present/absent swap on a field with a side, as the engine
+    does for the cited agreements; a term the federal rule removes is marked, not directed,
+    and so is a customer protection that is merely missing from the file."""
+    out, rule = [], set(r.get("federal_rule") or [])
     for f, how in (r.get("against_corpus_record") or {}).items():
         if not str(how).startswith("moved: "):
             continue
         cell = (r.get("fields") or {}).get(f)
-        row = {"f": labels.get(f, f.replace("_", " ")), "how": str(how)[7:]}
+        o, _, g = str(how)[7:].partition(" -> ")
+        row = {"f": labels.get(f, f.replace("_", " ")), "how": str(how)[7:], "o": o, "g": g}
+        pid = fp.get(f) or qm._field_pid(ix, f)
+        if pid in ix["positions"]:
+            row["p"] = pid
+            side = favours.get(pid)
+            if f not in rule and side and {o, g} == {"present", "absent"}:
+                gained = "customer" if (g == "present") == (side == "customer") else "vendor"
+                # a customer protection missing from a public-buyer file has no quote behind it
+                # and usually sits in a schedule or supplier terms not attached: no direction
+                if gained == "vendor" and g == "absent":
+                    row["thin"] = True
+                else:
+                    row["d"] = "toward-" + gained
+        if f in rule:
+            row["rule"] = True
         if isinstance(cell, dict) and cell.get("quote"):
             row["q"] = str(cell["quote"])
         out.append(row)
+    return out
+
+
+def _slug(name, seen):
+    slug = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")[:56].strip("-")
+    while slug in seen:
+        slug += "-2"
+    seen.add(slug)
+    return slug
+
+
+UK_KIND = {"framework": "framework-paper", "vendor": "vendor-negotiated", "buyer": "buyer-paper"}
+
+
+def build_public_agreements(ix, layout, seen):
+    """The GSA-approved agreements and the UK contracts as agreement records, for the same
+    pages and grid as the cited agreements. They are cases too, and are kept apart by source:
+    a GSA agreement is standing terms for every federal buyer, not one buyer's deal."""
+    field_pid, out = dict(layout.get("field_positions") or {}), []
+    for src in ("gsa", "uk"):
+        doc = load_yaml(PUBLIC[src + "-readings"])
+        for r in doc.get("readings") or []:
+            gsa = src == "gsa"
+            buyer = "US federal buyers (GSA Schedule)" if gsa else str(r["buyer"])
+            name = f"{r['vendor']} × " + ("GSA Schedule" if gsa else buyer)
+            rec = {"id": _slug(("gsa " if gsa else "uk ") + name, seen), "name": name,
+                   "kind": "gsa-approved" if gsa else UK_KIND.get(r.get("paper"), "framework-paper"),
+                   "buyer": buyer, "vendor": str(r.get("supplier") or r["vendor"]),
+                   "vendor_key": party_key(r.get("corpus_record") or r["vendor"]),
+                   "date": "" if gsa else str(r.get("awarded") or ""), "source": src,
+                   "page": r["url"], "form": r.get("form"), "ai": bool(r.get("ai_product")),
+                   "title": str(r.get("title") or ""), "caveat": str(doc.get("caution") or ""),
+                   "notes": " ".join(str(x) for x in (r.get("note"), r.get("outside_corpus") and
+                                     "No opening paper to set it beside: " + str(r["outside_corpus"]) + ".") if x) or None}
+            if not gsa and re.match(r"(19|20)\d\d", rec["date"]):
+                rec["year"] = int(rec["date"][:4])
+            if r.get("notice"):
+                rec["notice"] = r["notice"]
+            if r.get("text") == "ocr":
+                rec["ocr"] = True
+            against, rule, fields = r.get("against_corpus_record") or {}, set(r.get("federal_rule") or []), {}
+            for f, v in (r.get("fields") or {}).items():
+                pid = field_pid.get(f, "vendor-" + f.replace("_", "-"))
+                cell = ({"s": str(v.get("status", v.get("value", "unclear")))} if isinstance(v, dict)
+                        else {"s": str(v)})
+                if isinstance(v, dict) and v.get("quote"):
+                    cell["q"] = str(v["quote"])
+                if pid in ix["positions"]:
+                    cell["pid"] = pid
+                how = str(against.get(f) or "")
+                if how.startswith("moved: "):
+                    cell["opening"] = how[7:].partition(" -> ")[0]
+                if f in rule:
+                    cell["rule"] = True
+                fields[f] = cell
+            rec["fields"] = fields
+            out.append({k: v for k, v in rec.items() if v not in (None, "")})
     return out
 
 
@@ -156,23 +231,24 @@ def _figs(limb):
                       + [f"${x:,}" for x in limb.get("usd", [])])
 
 
-def build_public(labels):
+def build_public(labels, ix, aid, fp):
     """What each vendor signed with public buyers, by corpus vendor name: its GSA-approved
     agreement, one UK contract read in full, and the liability row of its G-Cloud order forms.
     Named cases, shown one by one: the page counts none of them and derives no rate."""
-    out = {}
+    out, favours = {}, qm.load_favours()
     for r in load_yaml(PUBLIC["gsa-readings"]).get("readings") or []:
         if r.get("corpus_record"):
             out.setdefault(r["corpus_record"], {})["gsa"] = {
                 "title": str(r.get("title") or ""), "form": r.get("form"), "url": r.get("url"),
                 "ocr": r.get("text") == "ocr", "rule": [labels.get(f, f.replace("_", " ")) for f in r.get("federal_rule") or []],
-                "moved": _moved(r, labels)}
+                "aid": aid.get(("gsa", r["vendor"])), "moved": _moved(r, labels, ix, favours, fp)}
     for r in load_yaml(PUBLIC["uk-readings"]).get("readings") or []:
         if r.get("corpus_record"):
             out.setdefault(r["corpus_record"], {})["uk"] = {
                 "buyer": r.get("buyer"), "date": str(r.get("awarded") or ""), "paper": r.get("paper"),
                 "form": r.get("form"), "url": r.get("url"), "notice": r.get("notice"),
-                "note": r.get("note"), "moved": _moved(r, labels)}
+                "note": r.get("note"), "aid": aid.get(("uk", r["vendor"])),
+                "moved": _moved(r, labels, ix, favours, fp)}
     of = load_yaml(PUBLIC["uk-orderforms"])
     for e in of.get("entries") or []:
         lb = e["limbs"]
@@ -280,11 +356,12 @@ def build_agreements(ix, layout):
             if rows:
                 rec[dst] = rows
         out.append({k: v for k, v in rec.items() if v is not None})
+    out += build_public_agreements(ix, layout, seen)
     groups = [{"title": g["title"], "fields": [f for f in g["fields"]
                                                 if any(f in a["fields"] for a in out)]}
               for g in layout.get("field_groups") or []]
     return out, [g for g in groups if g["fields"]], {f: labels.get(f, f.replace("_", " "))
-                                                      for g in groups for f in g["fields"]}
+                                                      for a in out for f in a["fields"]}
 
 
 def shared_texts():
@@ -379,13 +456,15 @@ def build_data(ix, index_bytes):
             rec["compare"] = {k: v for k, v in cmp_payload.items()
                               if k not in ("command", "term", "calibration_note")}
         positions.append(rec)
-    agreements, field_groups, field_labels = build_agreements(ix, layout)
     gaps = [{"title": g.get("title") or "", "why": g.get("why") or "",
              "phrases": sorted({qm._norm(x) for x in (g.get("phrases") or []) if qm._norm(x)}),
              "related": [r for r in (g.get("related") or []) if r in ix["positions"]],
              "note": g.get("related_note") or ""}
             for g in qm.load_gaps() if isinstance(g, dict)]
-    public, public_notes = build_public(layout.get("field_labels") or {})
+    agreements, field_groups, field_labels = build_agreements(ix, layout)
+    aid = {(a["source"], a["name"].split(" × ")[0]): a["id"] for a in agreements if a["source"] in ("gsa", "uk")}
+    public, public_notes = build_public(layout.get("field_labels") or {}, ix, aid,
+                                         dict(layout.get("field_positions") or {}))
     return {
         "vendors": build_vendors(ix, agreements, public), "public_notes": public_notes,
         "vendor_note": qm.OPENING_CAVEAT,

@@ -14,7 +14,7 @@ caution: 'a `-> absent` on a data-processing addendum, breach notice, service le
   federal file is a thinner pass-through document whose schedules sit at a URL or with the reseller, not that the
   vendor withdrew the term: read the quote-less absences as ''not in this file''. The moves that carry a quote are
   the ones to cite'
-vendors: 40
+vendors: 41
 readings:
 - vendor: xAI
   corpus_record: xAI
@@ -3448,3 +3448,80 @@ readings:
       value: unclear
   quotes_not_found: []
   outside_corpus: public terms tried on 2026-12-02 and not obtained
+- vendor: Amazon Web Services
+  corpus_record: Amazon Web Services
+  supplier: Amazon Web Services
+  title: AWS Customer Access Terms - U.S. Federal Agencies
+  form: overlay
+  url: https://www.carahsoft.com/buy/gsa-schedule-contracts/approved-csas/docFileDownload/286450/2c5302b1-6ce2-4c9c-a645-8f1ce5de6355
+  sha256: 259d1a3d50588870aedb56832182cb43f004606c91c59e251c85a643f5ae742c
+  words: 2403
+  read: '2026-12-20'
+  text: ocr
+  segment: enterprise
+  ai_product: false
+  fields:
+    liability_cap:
+      status: present
+      quote: AFFILIATES OR LICENSORS WILL NOT BE LIABLE TO YOU FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: unclear
+    unilateral_amendment:
+      status: present
+      quote: http://aws.amazon.com/serviceterms, as they may be updated by us from time to time.
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: absent
+    warranty_disclaimer:
+      status: present
+      quote: LICENSORS DISCLAIM ALL WARRANTIES, INCLUDING ANY IMPLIED WARRANTIES OF
+    dpa_available:
+      status: absent
+    publicity_rights:
+      status: absent
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: absent
+    sla_credits_sole_remedy:
+      status: not-applicable
+    breach_notification:
+      status: absent
+    suspension_right:
+      status: present
+      quote: 'immediately, with written notice to your contracting officer, if we determine:'
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: absent
+    cap_basis: other
+  quotes_not_found: []
+  against_corpus_record:
+    liability_cap: same
+    auto_renewal: same
+    unilateral_amendment: same
+    arbitration: not in this document
+    class_action_waiver: not in this document
+    vendor_ip_indemnity: not in this document
+    warranty_disclaimer: same
+    dpa_available: not in this document
+    publicity_rights: same
+    liability_supercap: same
+    sla_commitment: not in this document
+    breach_notification: not in this document
+    suspension_right: same
+    renewal_price_increase_cap: same
+    beta_carveout: same
+    cap_basis: 'moved: fees-lookback -> other'
+  federal_rule: []

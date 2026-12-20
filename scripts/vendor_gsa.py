@@ -15,7 +15,7 @@ These are NAMED CASES, like the signed agreements and the G-Cloud terms: one ven
 for one buyer, beside its general public terms. They enter no denominator and move no figure.
 
     python3 scripts/vendor_gsa.py fetch   --store <dir>     # PDFs by pinned URL; sha256 checked
-    python3 scripts/vendor_gsa.py prepare --store <dir> --run <dir> [--new]   # needs pdftotext
+    python3 scripts/vendor_gsa.py prepare --store <dir> --run <dir> [--new]   # needs pdftotext; tesseract for a scan
     python3 scripts/vendor_gsa.py collect --run <dir>
     python3 scripts/vendor_gsa.py show [VENDOR]
 
@@ -24,6 +24,9 @@ Rules fixed on 2026-12-20, before any of these documents was read:
     being the vendor's own company (a federal subsidiary counts; a separately run business
     with its own products does not). The match list and the ones left out are in the manifest;
   * one document per vendor, the PDF on the list. A PDF with no text layer is not read;
+    (changed 2026-12-20, after the first forty were read, at the maintainer's request: a scan
+    is read from OCR (`ocr: true` in the manifest; tesseract at 300 dpi), its quotes checked
+    against the OCR text, and the reading says so. Amazon Web Services is the one such file);
   * FORM, set in the manifest from the document's first page before it is read. `whole`: the
     file states the agreement in full, alone or as a rider with the manufacturer's agreement
     attached (the rider controls, and the reader scores the controlling position). `overlay`:
@@ -62,6 +65,7 @@ import hashlib
 import json
 import os
 import subprocess
+import tempfile
 import sys
 
 import yaml
@@ -104,7 +108,20 @@ def fetch(store):
         print(f"{e['vendor']}: ok")
 
 
+def _ocr(pdf):
+    """A scan: 300 dpi grey page images through tesseract, pages in order."""
+    with tempfile.TemporaryDirectory() as d:
+        subprocess.run(["pdftoppm", "-r", "300", "-gray", "-png", pdf, os.path.join(d, "p")], check=True)
+        out = []
+        for png in sorted(os.listdir(d)):
+            out.append(subprocess.run(["tesseract", os.path.join(d, png), "-"], check=True,
+                                      capture_output=True).stdout.decode("utf-8", "replace"))
+    return "\n".join(out)
+
+
 def _text(store, e):
+    if e.get("ocr"):
+        return _ocr(_pdf(store, e))
     return subprocess.run(["pdftotext", "-layout", _pdf(store, e), "-"], check=True,
                           capture_output=True).stdout.decode("utf-8", "replace")
 
@@ -180,6 +197,7 @@ def collect(run):
                             "title": e["title"], "form": e["form"], "url": e["url"], "sha256": e["sha256"],
                             "words": meta["words"], "read": today,
                             **({"gsa_approved": e["gsa_approved"]} if e.get("gsa_approved") else {}),
+                            **({"text": "ocr"} if e.get("ocr") else {}),
                             **({"segment": raw["segment"]} if raw.get("segment") in ("enterprise", "self-serve",
                                                                                      "prosumer") else {}),
                             **({"ai_product": raw["ai_product"]} if isinstance(raw.get("ai_product"), bool) else {}),

@@ -29,6 +29,12 @@ that were not published; the candidates table in `README.md` carries their concl
     agreement as well as the software one. GSA's clause text was not fetched. Not read: AWS
     (scan without text), IBM, Tableau, SAP NS2, and 329 other manufacturers. Florida FACTS,
     UK Contracts Finder, Find a Tender and GSA eLibrary became reachable and are open.
+    *Added the same day at the maintainer's request*: Amazon Web Services, the one corpus
+    vendor left unread, whose file is a four-page 2012 scan. The no-scan rule was changed,
+    openly and after the first forty: a scan is read from OCR and its reading says so
+    (`text: ocr`). It is an overlay: access terms under which AWS excludes all liability to
+    the buyer, who must look to the reseller; no AWS service level applies; AWS may suspend
+    at once with notice to the contracting officer. 41 readings, 32 beside corpus records.
 
   - **2026-12-20** — signed agreements: Texas DIR × Cisco (DIR-CPO-5347) added, 39 to 40 cases.
     No figure, gate or position changed; fifteen `vendor-*` positions gained the case under

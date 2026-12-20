@@ -3,10 +3,9 @@ what: the GSA-approved Commercial Supplier Agreement read for each vendor, from 
 source: https://www.carahsoft.com/buy/gsa-schedule-contracts/approved-csas (374 manufacturers listed on 2026-12-20);
   the schedule price list on GSA Advantage (Attachment III) points there
 harvested: '2026-12-20'
-matched: by name against the 374 listed manufacturers, then by hand. 31 are vendors of the corpus and 9 are vendors
+matched: by name against the 374 listed manufacturers, then by hand. 32 are vendors of the corpus and 9 are vendors
   whose public terms the corpus could not obtain or holds only as signed agreements
 not_read:
-- 'Amazon Web Services: the PDF is a four-page scan with no text layer'
 - 'LexisNexis Special Services Inc.: a government subsidiary''s terms for its own public-records products, not the
   paper of the LexisNexis corpus record'
 - 'SAP NS2: a separately run SAP subsidiary; SAP''s own cloud terms were read'
@@ -16,7 +15,7 @@ not_read:
 - 'Not on the list under their own name: Amplitude, Airtable, Braze, Cloudflare, Coupa, Dropbox, Fastly, GitHub,
   Grafana Labs, HubSpot, LaunchDarkly, Miro, PagerDuty, Slack, Stripe, Workday, Zendesk, ZoomInfo, Zuora and the
   remaining corpus vendors'
-- 'The other 329 listed manufacturers are outside the vendor corpus and were not read: with these 40 they would
+- 'The other 329 listed manufacturers are outside the vendor corpus and were not read: with these 41 they would
   be a corpus of federal supplier paper in their own right'
 vendors:
 - vendor: xAI
@@ -487,3 +486,15 @@ vendors:
   pages: 2
   words: 697
   outside_corpus: public terms tried on 2026-12-02 and not obtained
+- vendor: Amazon Web Services
+  corpus_record: Amazon Web Services
+  supplier: Amazon Web Services
+  title: AWS Customer Access Terms - U.S. Federal Agencies
+  form: overlay
+  form_reason: access terms that supplement the buyer's agreement with its provider, which is not in the file; its pages are dated 2012-10-19
+  ocr: true
+  url: https://www.carahsoft.com/buy/gsa-schedule-contracts/approved-csas/docFileDownload/286450/2c5302b1-6ce2-4c9c-a645-8f1ce5de6355
+  sha256: 259d1a3d50588870aedb56832182cb43f004606c91c59e251c85a643f5ae742c
+  bytes: 362081
+  pages: 4
+  words: 2403

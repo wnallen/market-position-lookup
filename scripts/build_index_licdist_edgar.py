@@ -99,11 +99,18 @@ def reading_sample(manifest):
     return took, too_long
 
 
-def prepare(run, cuad_json, cache):
+def prepare(run, cuad_json, cache, rest=False):
+    """rest: the second run. Every eligible exhibit the first run's sample left, and the CUAD
+    contracts of the calibration pool the first draw left, as draw 2."""
     import edgar_client
     import harvest_edgar
     manifest = _load("edgar-licdist-manifest.yaml")
     took, too_long = reading_sample(manifest)
+    if rest:
+        first_run = {r["id"] for r in took}
+        left = sorted((r for r in eligible(manifest) if r["id"] not in first_run), key=lambda r: r["id"])
+        took = [r for r in left if r["words"] <= MAX_WORDS]
+        too_long = [r["id"] for r in left if r["words"] > MAX_WORDS]
     used = {r["title"] for r in _load("ex10-calibration-readings.yaml")["readings"]}
     items = []
     for row in took:
@@ -115,7 +122,12 @@ def prepare(run, cuad_json, cache):
                        and len(d["paragraphs"][0]["context"].split()) <= MAX_WORDS),
                       key=lambda d: d["title"])
     rng = random.Random(SEED)
-    for d in rng.sample(cuad, CALIBRATION):
+    drawn = rng.sample(cuad, CALIBRATION)
+    if rest:
+        one = {d["title"] for d in drawn}
+        drawn = [d for d in cuad if d["title"] not in one]
+        rng = random.Random(SEED + 1)
+    for d in drawn:
         text = d["paragraphs"][0]["context"]
         items.append({"src": "cuad", "key": d["title"], "words": len(text.split()), "text": text})
     rng.shuffle(items)
@@ -124,13 +136,14 @@ def prepare(run, cuad_json, cache):
         if load[0] and (load[0] >= BATCH_DOCS or load[1] + it["words"] > BATCH_WORDS):
             batch, load = batch + 1, [0, 0]
         load = [load[0] + 1, load[1] + it["words"]]
-        b, name = f"b{batch:03d}", f"doc_{i + 1:03d}"
+        b, name = f"b{batch:03d}", f"doc_{i + 1 + (500 if rest else 0):03d}"
         os.makedirs(os.path.join(run, b, "docs"), exist_ok=True)
         os.makedirs(os.path.join(run, b, "out"), exist_ok=True)
         with open(os.path.join(run, b, "docs", name + ".txt"), "w", encoding="utf-8") as fh:
             fh.write("\n".join(textwrap.fill(ln, 160, break_long_words=False, break_on_hyphens=False)
                                for ln in it["text"].split("\n")))
-        keymap[name] = {"src": it["src"], "key": it["key"], "words": it["words"], "batch": b}
+        keymap[name] = {"src": it["src"], "key": it["key"], "words": it["words"], "batch": b,
+                        "draw": 2 if rest else 1}
     with open(os.path.join(run, "keymap.json"), "w") as fh:
         json.dump(keymap, fh, indent=1)
     n = collections.Counter(v["src"] for v in keymap.values())
@@ -138,20 +151,19 @@ def prepare(run, cuad_json, cache):
           f"{len(cuad)} CUAD contracts in the calibration pool; over {MAX_WORDS} words, stepped over: {too_long}")
 
 
-def collect(run, cuad_json):
-    with open(os.path.join(run, "keymap.json")) as fh:
-        keymap = json.load(fh)
+def collect(runs, cuad_json):
+    """runs: the reading runs in order (the first sample, then the rest)."""
+    keymap, models = {}, {}
+    for run in runs:
+        with open(os.path.join(run, "keymap.json")) as fh:
+            keymap |= {k: v | {"run": run} for k, v in json.load(fh).items()}
     with open(cuad_json) as fh:
         cuad = {d["title"]: d for d in json.load(fh)["data"]}
     manifest = {r["id"]: r for r in _load("edgar-licdist-manifest.yaml")["exhibits"]}
-    models = {}
-    if os.path.exists(os.path.join(run, "models.json")):
-        with open(os.path.join(run, "models.json")) as fh:
-            models = json.load(fh)
     edgar, calib, missing = [], [], []
     today = datetime.date.today().isoformat()
     for name, meta in sorted(keymap.items()):
-        sub = os.path.join(run, meta["batch"])
+        sub = os.path.join(meta["run"], meta["batch"])
         try:
             with open(os.path.join(sub, "out", name + ".json")) as fh:
                 raw = json.load(fh)
@@ -166,7 +178,7 @@ def collect(run, cuad_json):
             gl = None
         if meta["src"] == "cuad":
             qas = {qa["id"].split("__")[-1]: qa["answers"] for qa in cuad[meta["key"]]["paragraphs"][0]["qas"]}
-            calib.append({"title": meta["key"], "draw": 1, "reader_model": models.get(meta["batch"]),
+            calib.append({"title": meta["key"], "draw": meta.get("draw", 1), "reader_model": None,
                           "answers": answers, "quotes_not_found": bad,
                           "expert": {k: bool(qas[v[0]]) for k, v in FIELDS.items()},
                           "governing_law": gl,
@@ -175,7 +187,7 @@ def collect(run, cuad_json):
             m = manifest[meta["key"]]
             party = lambda v: None if v is None else ("an individual (name withheld)"
                                                       if names_a_person(str(v)) else str(v))
-            edgar.append({"id": m["id"], "read": today, "reader_model": models.get(meta["batch"]),
+            edgar.append({"id": m["id"], "read": today, "reader_model": None, "run": meta.get("draw", 1),
                           "filer": m["filer"], "cik": m["cik"], "filed": m["filed"],
                           "exhibit": m["exhibit"], "url": m["url"], "title": m["title"],
                           "title_family": m["family"], "words": meta["words"],
@@ -192,9 +204,11 @@ def collect(run, cuad_json):
         yaml.safe_dump(head | {"agreements": len(edgar), "readings": edgar}, fh, sort_keys=False,
                        width=110, allow_unicode=True)
     with open(os.path.join(DATA, CALIB), "w") as fh:
-        yaml.safe_dump(head | {"source": f"CUAD v1 (CC BY 4.0): {CALIBRATION} contracts drawn at random (seed "
-                                         f"{SEED}) from those whose title names a licence, distribution, a "
-                                         "reseller or a franchise and that no earlier reading run used",
+        yaml.safe_dump(head | {"source": f"CUAD v1 (CC BY 4.0): every contract whose title names a licence, "
+                                         "distribution, a reseller or a franchise and that no earlier reading "
+                                         f"run used. Draw 1 is {CALIBRATION} of them at random (seed {SEED}), "
+                                         "read with the first sample; draw 2 is the rest, read with the "
+                                         "remaining exhibits",
                                "contracts": len(calib), "readings": calib}, fh, sort_keys=False,
                        width=110, allow_unicode=True)
     print(f"{len(edgar)} EDGAR and {len(calib)} calibration readings collected; missing: {missing}")
@@ -378,14 +392,15 @@ def main():
     pr.add_argument("--run", required=True)
     pr.add_argument("--cuad-json", required=True)
     pr.add_argument("--cache", default=".edgar-cache")
+    pr.add_argument("--rest", action="store_true", help="the second run: everything the first sample left")
     c = sub.add_parser("collect")
-    c.add_argument("--run", required=True)
+    c.add_argument("--run", required=True, action="append", help="once per reading run, in order")
     c.add_argument("--cuad-json", required=True)
     b = sub.add_parser("build")
     b.add_argument("--into")
     args = ap.parse_args()
     if args.cmd == "prepare":
-        prepare(args.run, args.cuad_json, args.cache)
+        prepare(args.run, args.cuad_json, args.cache, args.rest)
     elif args.cmd == "collect":
         collect(args.run, args.cuad_json)
     else:

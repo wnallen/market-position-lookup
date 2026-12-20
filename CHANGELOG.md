@@ -7,6 +7,26 @@ that were not published; the candidates table in `README.md` carries their concl
 
 - **Unreleased**
 
+  - **2026-12-20** — workbench: a legibility and touch pass (`scripts/workbench_template.html`).
+    No figure, gate or position changed; the page shows what it showed.
+    *(1) Type.* Every font size is in rem on a scale one step larger (body 14px to 15px, the
+    smallest labels 9 to 10px up to 10 to 11px), so the reader's text-size setting now holds.
+    *(2) Contrast.* Light-theme faint text 2.9:1 to 4.8:1 on the canvas; green, amber and red
+    status marks to at least 4.3:1 on every surface; dark-theme faint text to at least 4.9:1.
+    *(3) Tables.* Column headings stay in view: under the top bar where the table fits, and
+    inside the table's own frame where it must scroll sideways. The whole name cell opens the
+    record; the tick box has a 32px label.
+    *(4) Touch.* On a coarse pointer, pills, segments and buttons are 36px with a 44px target;
+    fields, rows and navigation are 44px. Atlas dots take a 25px target; they are too close
+    together for more.
+    *(5) One look for "selected"*: map pills and segment buttons share the tinted blue.
+    *(6) Sentence case.* Labels are no longer set in tracked capitals, and the engine's reads
+    show their emphasis in weight ("Genuine ask", "Caution:") instead of capitals. The words
+    are the engine's; `query_market.py` and `query --json` are unchanged.
+    *(7) Cards* sit on the canvas by their surface, without a border; borders return under
+    `prefers-contrast: more`. Hover styles apply only where there is a pointer that hovers.
+    Toasts are announced through a live region.
+
   - **2026-12-20** — vendor corpus 113 to 124; six more G-Cloud named cases. Every `vendor-*`
     figure moved; no position was added and no gate changed.
     *(1) Ten vendors added* (`scripts/vendor_tranche.py`, `data/vendor-tranche.yaml`; rules

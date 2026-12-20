@@ -147,7 +147,11 @@ def fetch(plan_path, store):
                 how += f"; lines {lo}-{hi} of the page as extracted"
             words = len(text.split())
             print(f"{e['vendor'][:22]:22s} {d['role']:7s} {words:6d} words  {how}")
-            if words < (MIN_MAIN_WORDS if d["role"] == "main" else 200):
+            # The 200-word floor is there to catch a page that did not render. A document cut out by a
+            # named line range was looked at to name the range, so a short one is short, not broken:
+            # the plan may then say so (`short: true`) and the floor for it is 50 words.
+            floor = MIN_MAIN_WORDS if d["role"] == "main" else 50 if d.get("short") and d.get("lines") else 200
+            if words < floor:
                 failed.append({"vendor": e["vendor"], "role": d["role"], "url": d["url"], "words": words, "how": how})
                 continue
             with open(os.path.join(store, e["slug"], d["role"] + ".txt"), "w", encoding="utf-8") as fh:

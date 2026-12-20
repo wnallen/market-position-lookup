@@ -1,0 +1,3527 @@
+what: 'GSA-approved Commercial Supplier Agreements of vendors in the vendor corpus, as published by Carahsoft for
+  its GSA schedule, read under the fixed second-reading rubric and set beside each vendor''s corpus record; and
+  of vendors outside it (`corpus_record: null`), which have no record to stand beside. Named cases: never counted,
+  never a rate, and no vendor-corpus figure rests on them'
+rubric: references/vendor-second-reading-rubric.md
+read: '2026-12-20'
+reader: a general-purpose model; one reading per document, no second reader
+against_corpus_record: 'same | moved: <corpus record> -> <GSA-approved agreement> | answers: <call> where the corpus
+  record is unclear or unread | not in this document: an overlay is silent, which says nothing about the vendor''s
+  other terms'
+federal_rule: 'the fields dropped in the federal version that GSAR 552.212-4(w) settles for every supplier (auto_renewal,
+  unilateral_amendment, arbitration): the regulation''s doing, not a concession'
+caution: 'a `-> absent` on a data-processing addendum, breach notice, service level or indemnity usually means the
+  federal file is a thinner pass-through document whose schedules sit at a URL or with the reseller, not that the
+  vendor withdrew the term: read the quote-less absences as ''not in this file''. The moves that carry a quote are
+  the ones to cite'
+vendors: 41
+readings:
+- vendor: xAI
+  corpus_record: xAI
+  supplier: AIQ Phase LLC dba xAI
+  title: ENTERPRISE CUSTOMER AGREEMENT
+  form: whole
+  url: https://www.carahsoft.com/buy/gsa-schedule-contracts/approved-csas/docFileDownload/286450/f89eb6e2-309b-406d-8e5c-211cdd17c9c4
+  sha256: 7855cbf53b085fecd07dd5ddac7020491c685be76bbeb963ceae2340752015d7
+  words: 15272
+  read: '2026-12-20'
+  segment: enterprise
+  ai_product: true
+  fields:
+    liability_cap:
+      status: present
+      quote: IN NO EVENT EXCEED THE FEES PAID BY CUSTOMER TO
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: absent
+    unilateral_amendment:
+      status: absent
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: fees and costs) arising from infringement of patent,
+    warranty_disclaimer:
+      status: present
+      quote: SERVICES ARE PROVIDED ON AN “AS IS” AND “AS
+    dpa_available:
+      status: present
+      quote: Processing Addendum (“DPA”), attached hereto
+    publicity_rights:
+      status: absent
+    output_ownership:
+      status: present
+      quote: owns the output of the Services provided to Customer
+    output_ip_indemnity:
+      status: absent
+    model_deprecation_notice:
+      status: absent
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: absent
+    sla_credits_sole_remedy:
+      status: not-applicable
+    breach_notification:
+      status: present
+      quote: We will notify you without undue delay, and where feasible, no later than 48 hours, after
+    suspension_right:
+      status: present
+      quote: temporarily suspend Customer’s access to the Services
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: present
+      quote: provided “as is” and may contain errors, defects, bugs or
+    customer_data_training:
+      value: no-training
+      quote: Content”) for any of its internal AI or other training
+    cap_basis: fees-lookback
+    cap_lookback_months: 12
+    breach_notification_hours: 48
+  quotes_not_found: []
+  against_corpus_record:
+    liability_cap: same
+    auto_renewal: 'moved: present -> absent'
+    customer_tfc: 'answers: absent'
+    unilateral_amendment: 'moved: present -> absent'
+    arbitration: same
+    class_action_waiver: 'moved: present -> absent'
+    vendor_ip_indemnity: same
+    warranty_disclaimer: same
+    dpa_available: same
+    publicity_rights: same
+    output_ownership: same
+    output_ip_indemnity: same
+    model_deprecation_notice: same
+    liability_supercap: same
+    sla_commitment: same
+    breach_notification: same
+    suspension_right: same
+    renewal_price_increase_cap: same
+    beta_carveout: same
+    cap_basis: same
+    customer_data_training: same
+    cap_lookback_months: same
+    breach_notification_hours: same
+  federal_rule:
+  - auto_renewal
+  - unilateral_amendment
+- vendor: Anthropic
+  corpus_record: Anthropic
+  supplier: Anthropic, PBC
+  title: Commercial Terms of Service
+  form: whole
+  url: https://www.carahsoft.com/buy/gsa-schedule-contracts/approved-csas/docFileDownload/286450/299a275e-7c47-4e5c-bb7e-40cda1a2bf08
+  sha256: 602762ce420ded646b5970f78e6f7d1850b7d5985bec9cf186b77e44e2ab1596
+  words: 17365
+  read: '2026-12-20'
+  segment: enterprise
+  ai_product: true
+  fields:
+    liability_cap:
+      status: present
+      quote: procurement of substitute goods or services and (ii) is limited to Fees paid by Reseller to
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: absent
+    unilateral_amendment:
+      status: present
+      quote: Anthropic may update the Usage Policy by providing email notice to Customer, but the update
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: Anthropic will have the right to intervene to defend Customer and its
+    warranty_disclaimer:
+      status: present
+      quote: ANTHROPIC EXPRESSLY DISCLAIMS ALL IMPLIED
+    dpa_available:
+      status: present
+      quote: Anthropic Data Processing Addendum (“DPA”), which will be attached to the Order with Reseller
+    publicity_rights:
+      status: present
+      quote: Anthropic may use Customer’s name and logo to publicly identify Customer as a
+    output_ownership:
+      status: present
+      quote: Anthropic agrees that Customer (a) retains all rights to its Inputs, and (b) owns its Outputs.
+    output_ip_indemnity:
+      status: present
+      quote: used to train a model that is part of the Services) in accordance with these Terms or Outputs
+    model_deprecation_notice:
+      status: present
+      quote: minimum evaluation period of thirty (30) calendar days for major versions, and fifteen (15) calendar
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: absent
+    sla_credits_sole_remedy:
+      status: not-applicable
+    breach_notification:
+      status: present
+      quote: possible but not longer than within 72 hours of the discovery of any incident (as defined by the
+    suspension_right:
+      status: present
+      quote: Notwithstanding Section I(2)(a), Anthropic may temporarily suspend Customer’s access to any
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: present
+      quote: This means that they are not suitable for production use and provided
+    customer_data_training:
+      value: no-training
+      quote: Anthropic may not train models on Customer Content from
+    cap_basis: fees-lookback
+    cap_lookback_months: 12
+    breach_notification_hours: 72
+  quotes_not_found: []
+  against_corpus_record:
+    liability_cap: same
+    auto_renewal: same
+    customer_tfc: 'moved: present -> absent'
+    unilateral_amendment: same
+    arbitration: 'moved: present -> absent'
+    class_action_waiver: 'moved: present -> absent'
+    vendor_ip_indemnity: same
+    warranty_disclaimer: same
+    dpa_available: same
+    publicity_rights: same
+    output_ownership: same
+    output_ip_indemnity: same
+    model_deprecation_notice: 'moved: absent -> present'
+    liability_supercap: same
+    sla_commitment: same
+    breach_notification: same
+    suspension_right: same
+    renewal_price_increase_cap: same
+    beta_carveout: 'moved: absent -> present'
+    cap_basis: same
+    customer_data_training: same
+    cap_lookback_months: same
+    breach_notification_hours: 'moved: 48 -> 72'
+  federal_rule:
+  - arbitration
+- vendor: Asana
+  corpus_record: Asana
+  supplier: Asana
+  title: SUBSCRIBER TERMS
+  form: whole
+  url: https://www.carahsoft.com/buy/gsa-schedule-contracts/approved-csas/docFileDownload/286450/352c1609-b451-4f4d-9198-d0381b192770
+  sha256: 77f095f2128924cf8b0f9e9e0aa75590c5482f1667d42cef382df11257d1d04c
+  words: 24212
+  read: '2026-12-20'
+  segment: enterprise
+  ai_product: false
+  fields:
+    liability_cap:
+      status: present
+      quote: limited to the total amount paid by Customer under this Agreement in the twelve (12) months preceding
+        the first event
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: absent
+    unilateral_amendment:
+      status: absent
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: or alleging the Service as used by the Customer in accordance with this Agreement infringes, misappropriates
+        or
+    warranty_disclaimer:
+      status: present
+      quote: extent permitted by applicable law, Asana does not make any additional warranties of any kind, whether
+    dpa_available:
+      status: present
+      quote: current Subscription Term. In addition, either the Asana Data Processing Addendum, attached hereto
+        as Exhibit A, or
+    publicity_rights:
+      status: absent
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: present
+      quote: 1. Service Availability Level. Asana will maintain a target Service Availability Level of 99.9% during
+        each Asana
+    sla_credits_sole_remedy:
+      status: absent
+    breach_notification:
+      status: present
+      quote: the nature of processing and the information available to Asana, Asana will assist Customer by notifying
+        it of a
+    suspension_right:
+      status: present
+      quote: suspend or terminate your access to the Service and Websites, without any liability to us and in
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: present
+      quote: available on an “as is” basis without warranties of any kind, may be discontinued or modified at any
+        time, and may be
+    sla_termination_right:
+      status: absent
+    customer_data_training:
+      value: opt-in
+      quote: training Artificial Intelligence/Machine Learning (AI/ML) models and systems is prohibited without
+        explicit
+    cap_basis: fees-lookback
+    sla_plan_scope: all-paid
+    cap_lookback_months: 12
+    sla_uptime_pct: 99.9
+  quotes_not_found: []
+  against_corpus_record:
+    liability_cap: same
+    auto_renewal: 'moved: present -> absent'
+    customer_tfc: same
+    unilateral_amendment: 'moved: present -> absent'
+    arbitration: same
+    class_action_waiver: same
+    vendor_ip_indemnity: same
+    warranty_disclaimer: same
+    dpa_available: same
+    publicity_rights: 'moved: present -> absent'
+    liability_supercap: same
+    sla_commitment: same
+    sla_credits_sole_remedy: same
+    breach_notification: same
+    suspension_right: 'moved: absent -> present'
+    renewal_price_increase_cap: same
+    beta_carveout: same
+    sla_termination_right: same
+    cap_basis: same
+    customer_data_training: 'answers: opt-in'
+    sla_plan_scope: 'moved: plan-gated -> all-paid'
+    cap_lookback_months: same
+    sla_uptime_pct: same
+  federal_rule:
+  - auto_renewal
+  - unilateral_amendment
+- vendor: Atlassian
+  corpus_record: Atlassian
+  supplier: Atlassian
+  title: Atlassian Customer Agreement
+  form: whole
+  url: https://www.carahsoft.com/buy/gsa-schedule-contracts/approved-csas/docFileDownload/286450/0ee017c8-89ad-4991-8d72-39831d036d93
+  sha256: f66c9fe7164f213bd9cfa1dd60beae6b75d25110ce749fed28603ee7afaebab1
+  words: 42854
+  read: '2026-12-20'
+  segment: enterprise
+  ai_product: false
+  fields:
+    liability_cap:
+      status: present
+      quote: liability arising out of or related to this Agreement will not exceed in aggregate the amounts paid
+        to Atlassian for the Products, Support
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: present
+      quote: Customer may terminate this Agreement or a Subscription Term upon notice for any reason.
+    unilateral_amendment:
+      status: present
+      quote: Atlassian may modify this Agreement (which includes the Policies, Product-Specific Terms and DPA) from
+        time to time, by posting the
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: (b) indemnify and hold harmless Customer against any damages, fines or costs finally awarded by a
+    warranty_disclaimer:
+      status: present
+      quote: statutory or otherwise, including warranties of merchantability, fitness for a particular purpose,
+        title or non-infringement.
+    dpa_available:
+      status: present
+      quote: The DPA applies to Customer’s use of Products and related Support and Advisory Services and forms part
+        of this Agreement.
+    publicity_rights:
+      status: absent
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: present
+      quote: 'For Special Claims, Atlassian’s aggregate liability under this Agreement will be the lesser of: (a)
+        two times (2x) the'
+    sla_commitment:
+      status: present
+      quote: For Eligible Cloud Products (as listed in the table in Appendix A) Atlassian must provide the following
+    sla_credits_sole_remedy:
+      status: present
+      quote: Service Credits are Customer’s exclusive remedy and Atlassian’s entire liability for Atlassian’s failure
+        to meet
+    breach_notification:
+      status: present
+      quote: Atlassian must notify Customer without undue delay and, where feasible, no later than seventy-two (72)
+        hours
+    suspension_right:
+      status: present
+      quote: (ii) temporarily suspend Customer’s or any User’s access to the relevant Cloud Products.
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: present
+      quote: warranty, indemnity, service level agreement or support for Free or Beta Products and its aggregate
+        liability for Free or Beta Products is
+    sla_termination_right:
+      status: absent
+    customer_data_training:
+      value: no-training
+      quote: Atlassian may not use Input or Output to train or improve the AI Offerings across customers.
+    cap_basis: fees-lookback
+    sla_plan_scope: plan-gated
+    cap_lookback_months: 12
+    breach_notification_hours: 72
+    sla_uptime_pct: 99.9
+    sla_max_credit_pct: 50
+  quotes_not_found: []
+  against_corpus_record:
+    liability_cap: same
+    auto_renewal: 'moved: present -> absent'
+    customer_tfc: same
+    unilateral_amendment: same
+    arbitration: same
+    class_action_waiver: same
+    vendor_ip_indemnity: same
+    warranty_disclaimer: same
+    dpa_available: same
+    publicity_rights: 'moved: present -> absent'
+    liability_supercap: same
+    sla_commitment: same
+    sla_credits_sole_remedy: same
+    breach_notification: same
+    suspension_right: same
+    renewal_price_increase_cap: same
+    beta_carveout: same
+    sla_termination_right: same
+    cap_basis: same
+    customer_data_training: 'answers: no-training'
+    sla_plan_scope: same
+    cap_lookback_months: same
+    breach_notification_hours: same
+    sla_uptime_pct: same
+    sla_max_credit_pct: same
+  federal_rule:
+  - auto_renewal
+- vendor: Cisco
+  corpus_record: Cisco
+  supplier: CISCO
+  title: General Terms & Appendices
+  form: whole
+  url: https://www.carahsoft.com/buy/gsa-schedule-contracts/approved-csas/docFileDownload/286450/51d9aaa6-b645-4a32-82fc-c55bb9c26b22
+  sha256: 2a870dfcf9a925ea9375bb943de4ce0f08ea75a2af743ecbb6f8bf9aa67e802a
+  words: 34887
+  read: '2026-12-20'
+  segment: enterprise
+  ai_product: false
+  fields:
+    liability_cap:
+      status: present
+      quote: 'Each party’s en?re liability for all claims rela?ng to these terms will not exceed the greater of:
+        (a)'
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: absent
+    unilateral_amendment:
+      status: present
+      quote: changes will be published at the Cisco General Terms webpage. These non-material changes will only
+        apply to
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: indemnify You against the ﬁnal judgment entered by a court of competent jurisdic?on or any se9lements
+        arising
+    warranty_disclaimer:
+      status: present
+      quote: Except as provided in Sec<on 10.2 above, and to the extent allowed by law, Cisco makes no express or
+    dpa_available:
+      status: present
+      quote: the Data Processing Terms for Personal Data (which are a9ached hereto and incorporated by reference);
+    publicity_rights:
+      status: absent
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: present
+      quote: misrepresenta?ons, negligence, strict liability, other torts or otherwise) will not exceed US$1,000,000.
+    sla_commitment:
+      status: unclear
+    sla_credits_sole_remedy:
+      status: unclear
+    breach_notification:
+      status: present
+      quote: Cisco will no?fy You within 48 hours of conﬁrma?on of a Data Breach rela?ng to Your Personal Data.
+    suspension_right:
+      status: present
+      quote: Cisco may temporarily suspend Your access to So=ware or Subscrip?on Oﬀers if it reasonably believes
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: present
+      quote: Unless agreed by Cisco in wri<ng or required by law, Free Trials are provided “AS-IS” without any express
+    customer_data_training:
+      value: not-addressed
+    cap_basis: greater-of
+    cap_lookback_months: 12
+    breach_notification_hours: 48
+  quotes_not_found: []
+  against_corpus_record:
+    liability_cap: same
+    auto_renewal: 'answers: absent'
+    customer_tfc: same
+    unilateral_amendment: same
+    arbitration: same
+    class_action_waiver: same
+    vendor_ip_indemnity: same
+    warranty_disclaimer: same
+    dpa_available: same
+    publicity_rights: same
+    liability_supercap: same
+    breach_notification: same
+    suspension_right: same
+    renewal_price_increase_cap: same
+    beta_carveout: same
+    cap_basis: 'moved: fees-lookback -> greater-of'
+    customer_data_training: 'answers: not-addressed'
+    cap_lookback_months: same
+    breach_notification_hours: same
+  federal_rule: []
+- vendor: Confluent
+  corpus_record: Confluent
+  supplier: Confluent, Inc.
+  title: CONFLUENT PLATFORM AGREEMENT FOR U.S. PUBLIC SECTOR
+  form: whole
+  url: https://www.carahsoft.com/buy/gsa-schedule-contracts/approved-csas/docFileDownload/286450/01cd1190-e0ca-4abe-b6a3-a94c1ca9e98f
+  sha256: 9c2b8d41364d8c021ac8cbec475884db2e0ce68fc5e20337bd2522800a01550b
+  words: 25970
+  read: '2026-12-20'
+  gsa_approved: 5.5.26
+  segment: enterprise
+  ai_product: false
+  fields:
+    liability_cap:
+      status: present
+      quote: ARISING UNDER THIS AGREEMENT EXCEED THE AMOUNT PAID OR PAYABLE BY CUSTOMER DURING THE
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: present
+      quote: Customer may discontinue its use of the Cloud Service at any time for any reason by following the
+    unilateral_amendment:
+      status: absent
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: Confluent will defend Customer from and against any claim, demand or
+    warranty_disclaimer:
+      status: present
+      quote: CONFLUENT SPECIFICALLY DISCLAIMS ALL OTHER WARRANTIES, EXPRESS AND IMPLIED, INCLUDING
+    dpa_available:
+      status: present
+      quote: Addendum, which is hereby incorporated by attachment. Confluent will use appropriate
+    publicity_rights:
+      status: present
+      quote: use and display Customer’s name and logo on the Confluent website and in Confluent marketing and sales
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: present
+      quote: SHALL NOT EXCEED TWO TIMES (2X) THE AMOUNT OF FEES PAID BY CUSTOMER UNDER THIS
+    sla_commitment:
+      status: present
+      quote: Confluent will use commercially reasonable efforts to make
+    sla_credits_sole_remedy:
+      status: present
+      quote: Service Credits are Customer’s sole and exclusive remedy for
+    breach_notification:
+      status: present
+      quote: undue delay, but no later than seventy-two (72) hours, of confirmed accidental or
+    suspension_right:
+      status: present
+      quote: (b) remove any Content, or disable access to any resource, that violates this section 2.1, however
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: present
+      quote: preview connectors, connectors uploaded by Customer to the Cloud Service, or connectors not
+    sla_termination_right:
+      status: absent
+    customer_data_training:
+      value: not-addressed
+    cap_basis: fees-lookback
+    sla_plan_scope: all-paid
+    cap_lookback_months: 12
+    breach_notification_hours: 72
+    sla_uptime_pct: 99.99
+    sla_max_credit_pct: 100
+  quotes_not_found: []
+  different_agreement: the file holds Confluent's self-managed software agreement followed by its cloud services
+    agreement, and was read as one; the corpus record is the cloud services agreement alone
+  against_corpus_record:
+    liability_cap: same
+    auto_renewal: same
+    customer_tfc: same
+    unilateral_amendment: 'moved: present -> absent'
+    arbitration: same
+    class_action_waiver: same
+    vendor_ip_indemnity: same
+    warranty_disclaimer: same
+    dpa_available: same
+    publicity_rights: same
+    liability_supercap: 'moved: absent -> present'
+    sla_commitment: same
+    sla_credits_sole_remedy: same
+    breach_notification: same
+    suspension_right: same
+    renewal_price_increase_cap: same
+    beta_carveout: same
+    sla_termination_right: same
+    cap_basis: same
+    customer_data_training: same
+    sla_plan_scope: same
+    cap_lookback_months: same
+    breach_notification_hours: same
+    sla_uptime_pct: same
+    sla_max_credit_pct: same
+  federal_rule:
+  - unilateral_amendment
+- vendor: CrowdStrike
+  corpus_record: CrowdStrike
+  supplier: CrowdStrike
+  title: CrowdStrike Terms and Conditions
+  form: whole
+  url: https://www.carahsoft.com/buy/gsa-schedule-contracts/approved-csas/docFileDownload/286450/5589db6c-e880-4580-a79e-b8a1f66c7eaa
+  sha256: d7ab16d2b6786242fd5c9647ec1bb25f32258babbd0eb8256e9fd162ff416296
+  words: 6808
+  read: '2026-12-20'
+  segment: enterprise
+  ai_product: false
+  fields:
+    liability_cap:
+      status: present
+      quote: RELATED TO THIS AGREEMENT SHALL NOT EXCEED THE FEES YOU PAID FOR THE PRODUCT(S) OR SERVICE(S)
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: absent
+    unilateral_amendment:
+      status: absent
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: 'date of your subscription, CrowdStrike shall: (a) pay all reasonable costs to defend you; and (b)
+        pay any damages assessed'
+    warranty_disclaimer:
+      status: present
+      quote: CROWDSTRIKE AND ITS AFFILIATES DISCLAIM ALL OTHER WARRANTIES, WHETHER EXPRESS, IMPLIED OR
+    dpa_available:
+      status: absent
+    publicity_rights:
+      status: absent
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: absent
+    sla_credits_sole_remedy:
+      status: not-applicable
+    breach_notification:
+      status: absent
+    suspension_right:
+      status: present
+      quote: discretion and without further notice to you, temporarily suspend your access to the Products and Services.
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: present
+      quote: provided AS-IS WITHOUT WARRANTY OF ANY KIND. Any Products or Services provided in a beta form are experimental
+    customer_data_training:
+      value: not-addressed
+    cap_basis: fees-paid
+  quotes_not_found: []
+  against_corpus_record:
+    liability_cap: same
+    auto_renewal: same
+    customer_tfc: same
+    unilateral_amendment: same
+    arbitration: 'moved: present -> absent'
+    class_action_waiver: same
+    vendor_ip_indemnity: same
+    warranty_disclaimer: same
+    dpa_available: 'moved: present -> absent'
+    publicity_rights: 'moved: present -> absent'
+    liability_supercap: same
+    sla_commitment: same
+    breach_notification: 'moved: present -> absent'
+    suspension_right: same
+    renewal_price_increase_cap: same
+    beta_carveout: same
+    cap_basis: same
+    customer_data_training: same
+  federal_rule:
+  - arbitration
+- vendor: Databricks
+  corpus_record: Databricks
+  supplier: Databricks Inc.
+  title: Master Cloud Services
+  form: whole
+  url: https://www.carahsoft.com/buy/gsa-schedule-contracts/approved-csas/docFileDownload/286450/db7f0c43-21ff-429b-a48f-60bc226ad085
+  sha256: cdc91c8b66a491491d99c0c74a486c77ef5462eb0f8a94a3374b67cf1e261039
+  words: 22317
+  read: '2026-12-20'
+  gsa_approved: 6 April 2023
+  segment: enterprise
+  ai_product: false
+  fields:
+    liability_cap:
+      status: present
+      quote: THE AGGREGATE LIABILITY OF EACH PARTY TOGETHER WITH ALL OF ITS AFFILIATES ARISING OUT OF OR RELATED
+        TO THE AGREEMENT EXCEED THE TOTAL AMOUNT PAID BY CUSTOMER AND ITS AFFILIATES FOR THE DATABRICKS SERVICES
+        GIVING RISE TO THE LIABILITY IN THE TWELVE (12) MONTHS
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: absent
+    unilateral_amendment:
+      status: present
+      quote: The non-material restrictions of this AUP may be updated by Databricks from time to time upon reasonable
+        notice, which may be provided through the Databricks Services or by posting an updated version of this AUP.
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: will indemnify Customer from and against any damages, attorney fees and costs finally awarded against
+        Customer as a result of, or for amounts paid by Customer under a settlement approved by Databricks in writing
+        of, a Claim Against Customer.
+    warranty_disclaimer:
+      status: present
+      quote: DATABRICKS AND ITS LICENSORS SPECIFICALLY DISCLAIM ALL IMPLIED WARRANTIES, CONDITIONS AND OTHER TERMS,
+        INCLUDING, WITHOUT LIMITATION, IMPLIED WARRANTIES OF MERCHANTABILITY, SATISFACTORY QUALITY OR FITNESS FOR
+        A PARTICULAR PURPOSE.
+    dpa_available:
+      status: present
+      quote: the terms of the Platform Services DPA are attached hereto and shall apply to the extent Customer Content
+        includes Personal Data, as defined in the Platform Services DPA.
+    publicity_rights:
+      status: absent
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: present
+      quote: WHERE SUCH BREACH RESULTS IN UNAUTHORIZED DISCLOSURE OF CUSTOMER CONTENT, EXCEPT TO THE EXTENT SUCH
+        CLAIMS OR DAMAGES ARE CAUSED BY DATABRICKS’ GROSS NEGLIGENCE OR WILLFUL MISCONDUCT, SHALL BE LIMITED TO
+        TWO (2) TIMES THE GENERAL CAP (“DATA PROTECTION CLAIMS CAP”).
+    sla_commitment:
+      status: absent
+    sla_credits_sole_remedy:
+      status: not-applicable
+    breach_notification:
+      status: present
+      quote: In the event of a Security Breach, Databricks will (a) notify Customer in writing without undue delay
+        and in no event later than seventy-two (72) hours after becoming aware of the Security Breach;
+    suspension_right:
+      status: present
+      quote: Databricks will provide at least 30 days’ notice (in accordance with the Agreement) prior to permanently
+        deleting your account, unless we deem it reasonably necessary to suspend or terminate your account without
+        notice.
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: present
+      quote: BETA SERVICES ARE PROVIDED “AS-IS” AND WITHOUT WARRANTY OF ANY KIND. CUSTOMER BEARS THE RISK OF USING
+        THE BETA SERVICES.
+    customer_data_training:
+      value: not-addressed
+    cap_basis: fees-lookback
+    cap_lookback_months: 12
+    breach_notification_hours: 72
+  quotes_not_found: []
+  against_corpus_record:
+    liability_cap: same
+    auto_renewal: same
+    customer_tfc: same
+    unilateral_amendment: same
+    arbitration: same
+    class_action_waiver: same
+    vendor_ip_indemnity: same
+    warranty_disclaimer: same
+    dpa_available: same
+    publicity_rights: 'moved: present -> absent'
+    liability_supercap: same
+    sla_commitment: same
+    breach_notification: same
+    suspension_right: same
+    renewal_price_increase_cap: same
+    beta_carveout: same
+    cap_basis: same
+    customer_data_training: same
+    cap_lookback_months: same
+    breach_notification_hours: same
+  federal_rule: []
+- vendor: Datadog
+  corpus_record: Datadog
+  supplier: Datadog, Inc.
+  title: PASS-THROUGH TERMS OF USE
+  form: whole
+  url: https://www.carahsoft.com/buy/gsa-schedule-contracts/approved-csas/docFileDownload/286450/14eab988-503e-459d-8426-d1cfb4359131
+  sha256: eb840caff70ebb15dfbe2d1a8dc97e7d638b7f956ad53ede75152f817b824378
+  words: 7825
+  read: '2026-12-20'
+  segment: enterprise
+  ai_product: false
+  fields:
+    liability_cap:
+      status: present
+      quote: AGGREGATE LIABILITY UNDER THESE TERMS EXCEED THE FEES PAID TO DATADOG BY PARTNER UNDER THE APPLICABLE
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: present
+      quote: If a Government Customer terminates a Customer Order for convenience, Datadog will be paid a
+    unilateral_amendment:
+      status: present
+      quote: Datadog may modify the non-material terms and conditions of these Terms at any time
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: Subject to Sections 14.2 and 14.4, Datadog agrees to defend, indemnify and hold harmless Customer,
+        its
+    warranty_disclaimer:
+      status: present
+      quote: ARE PROVIDED BY DATADOG ON AN “AS IS” AND “AS AVAILABLE” BASIS. DATADOG MAKES NO REPRESENTATION OR
+    dpa_available:
+      status: present
+      quote: wishes to execute a Data Processing Addendum (“DPA”) pursuant to the GDPR, Customer may do so by submitting
+        a request
+    publicity_rights:
+      status: present
+      quote: Customer’s name in its lists of Datadog customers, its public website and other promotional material
+        to the extent
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: absent
+    sla_credits_sole_remedy:
+      status: not-applicable
+    breach_notification:
+      status: unclear
+    suspension_right:
+      status: present
+      quote: Except where Datadog reasonably believes the violations are willful, or in urgent or emergency situations,
+        if
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: present
+      quote: Services does not include alpha, beta or other pre-commercial releases of a Datadog product or service
+        (or feature of
+    customer_data_training:
+      value: not-addressed
+    cap_basis: fees-paid
+  quotes_not_found: []
+  against_corpus_record:
+    liability_cap: same
+    auto_renewal: 'moved: present -> absent'
+    customer_tfc: 'moved: absent -> present'
+    unilateral_amendment: same
+    arbitration: same
+    class_action_waiver: same
+    vendor_ip_indemnity: same
+    warranty_disclaimer: same
+    dpa_available: same
+    publicity_rights: same
+    liability_supercap: same
+    sla_commitment: 'moved: present -> absent'
+    suspension_right: same
+    renewal_price_increase_cap: 'moved: present -> absent'
+    beta_carveout: same
+    cap_basis: 'moved: fees-lookback -> fees-paid'
+    customer_data_training: same
+  federal_rule:
+  - auto_renewal
+- vendor: DocuSign
+  corpus_record: DocuSign
+  supplier: Docusign
+  title: DOCUSIGN MASTER SERVICES AGREEMENT FOR PUBLIC SECTOR RESALE
+  form: whole
+  url: https://www.carahsoft.com/buy/gsa-schedule-contracts/approved-csas/docFileDownload/286450/02d7a6c1-0179-4e8f-8da8-ffb7a77c65e3
+  sha256: 0886f4f309eeb62fb6dff2fc9dbfb8bd33161796dfa3ca61e4438ed23702cef0
+  words: 8039
+  read: '2026-12-20'
+  segment: enterprise
+  ai_product: false
+  fields:
+    liability_cap:
+      status: present
+      quote: BE LIMITED TO THE AMOUNTS PAID BY CUSTOMER TO RESELLER FOR THE DOCUSIGN
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: absent
+    unilateral_amendment:
+      status: present
+      quote: Attachment terms will automatically update to DocuSign’s then current terms and conditions at the above
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: confidentiality obligations in the Agreement; and (ii) any alleged infringement of any third-party
+        intellectual
+    warranty_disclaimer:
+      status: present
+      quote: STATUTORY, AS TO ANY MATTER WHATSOEVER; AND (B) DISCLAIMS ALL IMPLIED WARRANTIES,
+    dpa_available:
+      status: present
+      quote: 'accordance with the Data Protection Attachment for DocuSign Services found at:'
+    publicity_rights:
+      status: absent
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: absent
+    sla_credits_sole_remedy:
+      status: not-applicable
+    breach_notification:
+      status: unclear
+    suspension_right:
+      status: present
+      quote: DocuSign may temporarily suspend any use of the DocuSign Services
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: absent
+    customer_data_training:
+      value: not-addressed
+    cap_basis: fees-lookback
+    cap_lookback_months: 12
+  quotes_not_found: []
+  against_corpus_record:
+    liability_cap: same
+    auto_renewal: same
+    customer_tfc: same
+    unilateral_amendment: 'moved: absent -> present'
+    arbitration: same
+    class_action_waiver: same
+    vendor_ip_indemnity: same
+    warranty_disclaimer: same
+    dpa_available: same
+    publicity_rights: same
+    liability_supercap: same
+    sla_commitment: same
+    suspension_right: same
+    renewal_price_increase_cap: same
+    beta_carveout: same
+    cap_basis: same
+    customer_data_training: same
+    cap_lookback_months: same
+  federal_rule: []
+- vendor: Dynatrace
+  corpus_record: Dynatrace
+  supplier: Dynatrace LLC.
+  title: MASTER LICENSE AND SERVICES AGREEMENT
+  form: whole
+  url: https://www.carahsoft.com/buy/gsa-schedule-contracts/approved-csas/docFileDownload/286450/7a2ace01-03f4-4721-935a-c8cbc88b6660
+  sha256: 16f61357aa0a986fdaa5849b14fb447d6baae9ea3029b7442c8a1efec8727794
+  words: 7941
+  read: '2026-12-20'
+  gsa_approved: 12-Jun-19
+  segment: enterprise
+  ai_product: false
+  fields:
+    liability_cap:
+      status: present
+      quote: OR ANY OTHER LEGAL OR EQUITABLE THEORY, EXCEED THE TOTAL PURCHASE ORDER PRICE, INCLUDING
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: absent
+    unilateral_amendment:
+      status: present
+      quote: Subscription illegal, Dynatrace may notify Customer of such modifications to this Section 24 as it
+        reasonably
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: of the delivery date, infringe any copyright or misappropriate any trade secret and will pay all damages,
+        costs and
+    warranty_disclaimer:
+      status: present
+      quote: AND 13.2, DYNATRACE DISCLAIMS ALL OTHER WARRANTIES, WHETHER WRITTEN, ORAL, EXPRESS,
+    dpa_available:
+      status: present
+      quote: To the extent applicable under the GDPR, the General Data Protection Addendum located at
+    publicity_rights:
+      status: present
+      quote: Customer agrees that Dynatrace may reference the Customer as a Dynatrace customer,
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: absent
+    sla_credits_sole_remedy:
+      status: not-applicable
+    breach_notification:
+      status: present
+      quote: disclosure, or alteration of Personal Information (each a “Security Incident”), Dynatrace will notify
+        Customer of
+    suspension_right:
+      status: present
+      quote: termination, but only a temporary suspension in order to protect other users or the integrity of Dynatrace’s
+        software and
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: absent
+    customer_data_training:
+      value: not-addressed
+    cap_basis: fees-paid
+  quotes_not_found: []
+  against_corpus_record:
+    liability_cap: same
+    auto_renewal: 'moved: present -> absent'
+    customer_tfc: same
+    unilateral_amendment: same
+    arbitration: same
+    class_action_waiver: same
+    vendor_ip_indemnity: same
+    warranty_disclaimer: same
+    dpa_available: same
+    publicity_rights: same
+    liability_supercap: same
+    sla_commitment: 'moved: present -> absent'
+    breach_notification: same
+    suspension_right: same
+    renewal_price_increase_cap: 'moved: present -> absent'
+    beta_carveout: same
+    cap_basis: 'moved: other -> fees-paid'
+    customer_data_training: 'moved: no-training -> not-addressed'
+  federal_rule:
+  - auto_renewal
+- vendor: Elastic
+  corpus_record: Elastic
+  supplier: Elasticsearch Federal Inc
+  title: SOFTWARE SUBSCRIPTION AGREEMENT
+  form: whole
+  url: https://www.carahsoft.com/buy/gsa-schedule-contracts/approved-csas/docFileDownload/286450/beb557bf-4a96-47bc-a0cb-e2035e1141e0
+  sha256: 80af2762e220b8c34335a058a1dc6af63c9a72903b45755bbab54186672ccae5
+  words: 25081
+  read: '2026-12-20'
+  segment: enterprise
+  ai_product: false
+  fields:
+    liability_cap:
+      status: present
+      quote: EXCEED THE GREATER OF (I) THE AMOUNT PAID OR PAYABLE BY
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: unclear
+    unilateral_amendment:
+      status: absent
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: intervene to defend or settle any Infringement Claim and will indemnify
+    warranty_disclaimer:
+      status: present
+      quote: ELASTIC SPECIFICALLY DISCLAIMS ALL IMPLIED WARRANTIES
+    dpa_available:
+      status: present
+      quote: the foregoing, where applicable, the Elastic DPA shall govern such
+    publicity_rights:
+      status: absent
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: absent
+    sla_credits_sole_remedy:
+      status: not-applicable
+    breach_notification:
+      status: unclear
+    suspension_right:
+      status: present
+      quote: Elastic may temporarily suspend access to such Cloud Service until the
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: present
+      quote: Product or any Beta version of a Product, or if the Product or any portion
+    customer_data_training:
+      value: not-addressed
+    cap_basis: greater-of
+    cap_lookback_months: 12
+  quotes_not_found: []
+  different_agreement: Elastic's software subscription agreement; the corpus record is its cloud service agreement
+  against_corpus_record:
+    liability_cap: same
+    auto_renewal: same
+    unilateral_amendment: same
+    arbitration: same
+    class_action_waiver: same
+    vendor_ip_indemnity: same
+    warranty_disclaimer: same
+    dpa_available: same
+    publicity_rights: 'moved: present -> absent'
+    liability_supercap: same
+    sla_commitment: 'moved: present -> absent'
+    suspension_right: same
+    renewal_price_increase_cap: same
+    beta_carveout: same
+    cap_basis: 'moved: fees-lookback -> greater-of'
+    customer_data_training: same
+    cap_lookback_months: same
+  federal_rule: []
+- vendor: Figma
+  corpus_record: Figma
+  supplier: Figma
+  title: FIGMA SOFTWARE SERVICES AGREEMENT
+  form: whole
+  url: https://www.carahsoft.com/buy/gsa-schedule-contracts/approved-csas/docFileDownload/286450/2979e546-4021-4904-af39-9ed0e84f6ab9
+  sha256: 47b7a56e91914cf9e61bc74684f4790b438edb951900ae4e165c626542960587
+  words: 21537
+  read: '2026-12-20'
+  segment: enterprise
+  ai_product: false
+  fields:
+    liability_cap:
+      status: present
+      quote: EXCEED, IN THE MAXIMUM AGGREGATE, THE FEES PAID AND PAYABLE TO FIGMA UNDER THE CUSTOMER’S APPLICABLE
+        ORDER IN THE TWELVE-MONTH PERIOD PRIOR TO THE DATE ON WHICH THE DAMAGE OCCURRED.
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: unclear
+    unilateral_amendment:
+      status: present
+      quote: This policy may non-materially change as Figma grows and evolves, so please check back regularly for
+        updates and changes.
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: will indemnify Customer for any costs, liabilities, damages, or other amounts (including reasonable
+        attorneys’ fees) actually paid or payable to unaffiliated third parties (“Losses”) resulting from such Claim.
+    warranty_disclaimer:
+      status: present
+      quote: FIGMA EXPRESSLY DISCLAIMS ALL IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE,
+        QUALITY, ACCURACY, TITLE, AND NON-INFRINGEMENT.
+    dpa_available:
+      status: present
+      quote: The data processing addendum available at https://www.figma.com/dpa is hereby attached hereto and incorporated
+        by reference.
+    publicity_rights:
+      status: absent
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: absent
+    sla_credits_sole_remedy:
+      status: not-applicable
+    breach_notification:
+      status: present
+      quote: Figma must notify Customer without undue delay and, where feasible, within 72 hours after becoming
+        aware of a breach of security leading to the accidental or unlawful destruction, loss, alteration, unauthorized
+        disclosure of, or access to Customer Content
+    suspension_right:
+      status: present
+      quote: Either party may terminate or suspend an individual Order or this Agreement upon written notice to
+        the other party without a cure period if (a) the other party breaches any of the terms relating to such
+        party’s intellectual property rights or Confidential Information
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: present
+      quote: ALL EARLY ACCESS FEATURES ARE PROVIDED "AS IS" WITHOUT WARRANTY OF ANY KIND, WITHOUT ANY PERFORMANCE
+        OBLIGATIONS, AND FIGMA SHALL HAVE NO INDEMNIFICATION OBLIGATIONS NOR LIABILITY OF ANY TYPE WITH RESPECT
+        TO THE EARLY ACCESS FEATURES
+    customer_data_training:
+      value: opt-in
+      quote: Figma recognizes that the use of Customer Content for the purpose of training Artificial Intelligence/Machine
+        Learning (AI/ML) models and systems is prohibited without explicit written authorization from the Federal
+        agency contracting officer.
+    cap_basis: fees-lookback
+    cap_lookback_months: 12
+    breach_notification_hours: 72
+  quotes_not_found: []
+  against_corpus_record:
+    liability_cap: same
+    auto_renewal: 'answers: absent'
+    unilateral_amendment: 'moved: absent -> present'
+    arbitration: 'answers: absent'
+    class_action_waiver: 'answers: absent'
+    vendor_ip_indemnity: same
+    warranty_disclaimer: same
+    dpa_available: same
+    publicity_rights: same
+    liability_supercap: same
+    sla_commitment: same
+    breach_notification: same
+    suspension_right: same
+    renewal_price_increase_cap: same
+    beta_carveout: 'answers: present'
+    cap_basis: same
+    customer_data_training: same
+    cap_lookback_months: same
+    breach_notification_hours: same
+  federal_rule: []
+- vendor: GitLab
+  corpus_record: GitLab
+  supplier: GitLab
+  title: Subscription Agreement
+  form: whole
+  url: https://www.carahsoft.com/buy/gsa-schedule-contracts/approved-csas/docFileDownload/286450/3d8e6f9b-1693-4f86-bb41-0be1f43625d2
+  sha256: 46b774f3a2316f46d23e9389993f858dcfcd56b44f6e095bea2f0006a352adbe
+  words: 16002
+  read: '2026-12-20'
+  segment: enterprise
+  ai_product: false
+  fields:
+    liability_cap:
+      status: present
+      quote: THE TOTAL AMOUNT PAID BY CUSTOMER OR ITS AFFILIATES HEREUNDER IN THE ONE YEAR PERIOD PRECEDING
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: absent
+    unilateral_amendment:
+      status: present
+      quote: By using our services, you agree to abide by the latest version of this policy, which we may modify
+        at any time.
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: GitLab will indemnify and hold Customer harmless from any damages, reasonable
+    warranty_disclaimer:
+      status: present
+      quote: PROVIDED "AS-IS," WITHOUT ANY WARRANTIES OF ANY KIND. GITLAB AND ITS LICENSORS HEREBY DISCLAIM ALL
+    dpa_available:
+      status: present
+      quote: Agreement is entered into on behalf of an Enterprise, the terms of the data processing addendum attached
+    publicity_rights:
+      status: absent
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: present
+      quote: During the Subscription Term, the Service Level Availability of Dedicated SaaS will be at least 99.5%
+        (the “Service Level
+    sla_credits_sole_remedy:
+      status: present
+      quote: sole and exclusive remedy for any failure by GitLab to meet the SLO, and is in lieu of all other remedies.
+    breach_notification:
+      status: unclear
+    suspension_right:
+      status: present
+      quote: 'GitLab reserves the right to suspend service to the SaaS Software if: (i) Customer exceeds set application
+        limits,'
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: unclear
+    sla_termination_right:
+      status: absent
+    customer_data_training:
+      value: opt-in
+      quote: GitLab shall not use Customer Content to train GitLab Integrated Models without the express prior consent
+    cap_basis: fees-lookback
+    sla_plan_scope: plan-gated
+    cap_lookback_months: 12
+    sla_uptime_pct: 99.5
+    sla_max_credit_pct: 10
+  quotes_not_found: []
+  against_corpus_record:
+    liability_cap: same
+    auto_renewal: 'moved: present -> absent'
+    customer_tfc: same
+    unilateral_amendment: 'moved: absent -> present'
+    arbitration: same
+    class_action_waiver: same
+    vendor_ip_indemnity: same
+    warranty_disclaimer: same
+    dpa_available: same
+    publicity_rights: 'moved: present -> absent'
+    liability_supercap: same
+    sla_commitment: same
+    sla_credits_sole_remedy: same
+    suspension_right: same
+    renewal_price_increase_cap: same
+    sla_termination_right: same
+    cap_basis: same
+    customer_data_training: 'answers: opt-in'
+    sla_plan_scope: same
+    cap_lookback_months: same
+    sla_uptime_pct: 'moved: 99.9 -> 99.5'
+    sla_max_credit_pct: same
+  federal_rule:
+  - auto_renewal
+- vendor: Google Cloud Platform
+  corpus_record: Google Cloud Platform
+  supplier: Google
+  title: Google Cloud Master Agreement - U.S. Public Sector
+  form: whole
+  url: https://www.carahsoft.com/buy/gsa-schedule-contracts/approved-csas/docFileDownload/286450/7a25aba6-845d-4168-a773-7e04894b29b7
+  sha256: 5b5cd6102742724bc7a054d3967f1f8937f77d8321cd6b2ececba5bf33ad2574
+  words: 5695
+  read: '2026-12-20'
+  segment: enterprise
+  ai_product: false
+  fields:
+    liability_cap:
+      status: present
+      quote: out of or relating to the Agreement is limited to the Fees Customer paid under the applicable
+    auto_renewal:
+      status: unclear
+    customer_tfc:
+      status: present
+      quote: the Agreement, Customer may terminate the Agreement or an Order Form for any reason with 30 days’
+    unilateral_amendment:
+      status: unclear
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: Covered Affiliates and indemnify them against Indemnified Liabilities in any Third-Party Legal
+    warranty_disclaimer:
+      status: present
+      quote: applicable law, Google (a) does not make any warranties of any kind, whether express, implied,
+    dpa_available:
+      status: present
+      quote: 'documents will control in the following order (of decreasing precedence): the Data Processing Terms,'
+    publicity_rights:
+      status: present
+      quote: in accordance with the Branding Guidelines, and Google may orally state publicly that Customer is a
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: unclear
+    sla_credits_sole_remedy:
+      status: unclear
+    breach_notification:
+      status: unclear
+    suspension_right:
+      status: present
+      quote: rights in the applicable Services Schedule(s), Google may immediately Suspend all or part of
+    renewal_price_increase_cap:
+      status: unclear
+    beta_carveout:
+      status: unclear
+    customer_data_training:
+      value: unclear
+    cap_basis: fees-lookback
+    cap_lookback_months: 12
+  quotes_not_found: []
+  against_corpus_record:
+    liability_cap: same
+    customer_tfc: same
+    arbitration: same
+    class_action_waiver: same
+    vendor_ip_indemnity: same
+    warranty_disclaimer: same
+    dpa_available: same
+    publicity_rights: same
+    liability_supercap: same
+    suspension_right: same
+    cap_basis: same
+    cap_lookback_months: same
+  federal_rule: []
+- vendor: HackerOne
+  corpus_record: HackerOne
+  supplier: HackerOne
+  title: Carahsoft Rider to Product Specific License Terms and Conditions (for
+  form: whole
+  url: https://www.carahsoft.com/buy/gsa-schedule-contracts/approved-csas/docFileDownload/286450/24c3653f-9d13-4944-8f2e-5baa23efa63c
+  sha256: 5a33a870be7cd5e2021ef28262c1b7f251cc8763e4b9568b56243a5fcfe14358
+  words: 13665
+  read: '2026-12-20'
+  segment: enterprise
+  ai_product: false
+  fields:
+    liability_cap:
+      status: present
+      quote: TO USE THE SERVICES EXCEED THE TOTAL OF THE AMOUNTS PAID BY CUSTOMER TO HACKERONE FOR USE OF THE SERVICES.
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: unclear
+    unilateral_amendment:
+      status: absent
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: absent
+    warranty_disclaimer:
+      status: present
+      quote: SERVICES ARE PROVIDED BY HACKERONE “AS IS,” WITHOUT WARRANTY OF ANY KIND.
+    dpa_available:
+      status: present
+      quote: our standard Data Processing Agreement which incorporates the Standard Contractual Clause is available
+        here.
+    publicity_rights:
+      status: absent
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: present
+      quote: The HackerOne Platform will be operational and available to customers 24 hours per day, 7 days per
+        week at least 99.5% of the time in any calendar month
+    sla_credits_sole_remedy:
+      status: present
+      quote: Service credits are a customer’s sole and exclusive remedy for any violation of this SLA.
+    breach_notification:
+      status: present
+      quote: HackerOne shall immediately provide Customer with notification of any known or reasonably suspected
+        breach of security relating to Customer Systems or Customer's Confidential Information.
+    suspension_right:
+      status: absent
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: present
+      quote: During any beta, pre-release and/or trial Services.
+    sla_termination_right:
+      status: absent
+    customer_data_training:
+      value: not-addressed
+    cap_basis: fees-paid
+    sla_plan_scope: all-paid
+    sla_uptime_pct: 99.5
+  quotes_not_found: []
+  against_corpus_record:
+    liability_cap: same
+    auto_renewal: same
+    unilateral_amendment: 'moved: present -> absent'
+    arbitration: same
+    class_action_waiver: 'moved: present -> absent'
+    vendor_ip_indemnity: 'moved: present -> absent'
+    warranty_disclaimer: same
+    dpa_available: 'moved: absent -> present'
+    publicity_rights: 'moved: present -> absent'
+    liability_supercap: same
+    sla_commitment: 'moved: absent -> present'
+    breach_notification: 'answers: present'
+    suspension_right: 'moved: present -> absent'
+    renewal_price_increase_cap: 'answers: absent'
+    beta_carveout: same
+    sla_termination_right: 'answers: absent'
+    cap_basis: 'moved: fees-lookback -> fees-paid'
+    customer_data_training: 'answers: not-addressed'
+    sla_plan_scope: 'answers: all-paid'
+    sla_uptime_pct: 'answers: 99.5'
+  federal_rule:
+  - unilateral_amendment
+- vendor: Microsoft
+  corpus_record: Microsoft
+  supplier: Microsoft Corporation
+  title: Microsoft License Terms and Conditions
+  form: whole
+  url: https://www.carahsoft.com/buy/gsa-schedule-contracts/approved-csas/docFileDownload/286450/36b0eded-6670-405f-8603-b17d05031df4
+  sha256: 410faa8456dd7db86335256843068734038d397f5e388506d12bf6fd75fa06fc
+  words: 9766
+  read: '2026-12-20'
+  segment: enterprise
+  ai_product: false
+  fields:
+    liability_cap:
+      status: present
+      quote: any incident giving rise to a claim will not exceed the amount Enrolled Affiliate paid for the
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: absent
+    unilateral_amendment:
+      status: absent
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: unaffiliated third party that (i) any Product or Fix made available by Microsoft infringes its patent,
+    warranty_disclaimer:
+      status: present
+      quote: other express, implied or statutory warranties, including warranties of quality, title, non-
+    dpa_available:
+      status: present
+      quote: Microsoft Professional Services Limited Data Protection Addendum apply and are available at
+    publicity_rights:
+      status: absent
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: unclear
+    sla_credits_sole_remedy:
+      status: unclear
+    breach_notification:
+      status: unclear
+    suspension_right:
+      status: absent
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: present
+      quote: system requirements. These warranties do not apply to free, trial, pre-release, or beta Products,
+    customer_data_training:
+      value: not-addressed
+    cap_basis: fees-lookback
+    cap_lookback_months: 12
+  quotes_not_found: []
+  different_agreement: Microsoft's licence terms as a subcontractor on the schedule; the corpus record is the Microsoft
+    Customer Agreement
+  against_corpus_record:
+    liability_cap: same
+    auto_renewal: 'moved: present -> absent'
+    customer_tfc: 'moved: present -> absent'
+    unilateral_amendment: 'moved: present -> absent'
+    arbitration: same
+    class_action_waiver: same
+    vendor_ip_indemnity: same
+    warranty_disclaimer: same
+    dpa_available: same
+    publicity_rights: same
+    liability_supercap: same
+    suspension_right: 'moved: present -> absent'
+    renewal_price_increase_cap: 'answers: absent'
+    beta_carveout: same
+    cap_basis: same
+    customer_data_training: 'answers: not-addressed'
+    cap_lookback_months: same
+  federal_rule:
+  - auto_renewal
+  - unilateral_amendment
+- vendor: MongoDB
+  corpus_record: MongoDB
+  supplier: MongoDB
+  title: CUSTOMER AGREEMENT
+  form: whole
+  url: https://www.carahsoft.com/buy/gsa-schedule-contracts/approved-csas/docFileDownload/286450/205cdb64-a368-47e8-bb43-903920461caa
+  sha256: 745b99defe3b2338d080d2ae6816c952f8786cd22e0ee7039da0b9203e6d7cda
+  words: 8975
+  read: '2026-12-20'
+  segment: enterprise
+  ai_product: false
+  fields:
+    liability_cap:
+      status: present
+      quote: fees payable to MongoDB by Customer under this Agreement during the 12-month period
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: absent
+    unilateral_amendment:
+      status: absent
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: You at MongoDB’s expense and indemnify Customer from any damages, reasonable legal fees
+    warranty_disclaimer:
+      status: present
+      quote: permitted by law, MongoDB disclaims and this Agreement excludes any implied or statutory
+    dpa_available:
+      status: present
+      quote: The parties will comply with the MongoDB Data Processing Agreement
+    publicity_rights:
+      status: present
+      quote: Unless you tell us otherwise in writing, we may refer to our relationship with
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: unclear
+    sla_credits_sole_remedy:
+      status: unclear
+    breach_notification:
+      status: present
+      quote: We will notify you without undue delay if we become aware
+    suspension_right:
+      status: present
+      quote: We may temporarily suspend your access to the Cloud
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: present
+      quote: MongoDB will not be liable for any damages in connection with your
+    customer_data_training:
+      value: not-addressed
+    cap_basis: fees-lookback
+    cap_lookback_months: 12
+  quotes_not_found: []
+  different_agreement: the file holds MongoDB's customer agreement for software, its data processing agreement and
+    its cloud subscription agreement, and was read on the last two; the corpus record is its cloud terms of service
+  against_corpus_record:
+    liability_cap: same
+    auto_renewal: same
+    customer_tfc: 'moved: present -> absent'
+    unilateral_amendment: 'moved: present -> absent'
+    arbitration: same
+    class_action_waiver: same
+    vendor_ip_indemnity: 'moved: absent -> present'
+    warranty_disclaimer: same
+    dpa_available: same
+    publicity_rights: 'moved: absent -> present'
+    liability_supercap: same
+    breach_notification: same
+    suspension_right: same
+    renewal_price_increase_cap: same
+    beta_carveout: same
+    cap_basis: same
+    customer_data_training: 'moved: opt-out -> not-addressed'
+    cap_lookback_months: same
+  federal_rule:
+  - unilateral_amendment
+- vendor: New Relic
+  corpus_record: New Relic
+  supplier: New Relic, Inc.
+  title: NEW RELIC FEDERAL TERMS OF SERVICE
+  form: whole
+  url: https://www.carahsoft.com/buy/gsa-schedule-contracts/approved-csas/docFileDownload/286450/7dd81ef8-86fb-4dee-9432-821d11d0ccd6
+  sha256: d179756a17ef02f0bceaf75888e9f352005919aba36ed038c76c35b20c940561
+  words: 5412
+  read: '2026-12-20'
+  segment: enterprise
+  ai_product: false
+  fields:
+    liability_cap:
+      status: present
+      quote: AGGREGATE THE AMOUNTS PAID OR PAYABLE BY CUSTOMER TO NEW RELIC FOR THE SERVICE MADE AVAILABLE TO CUSTOMER
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: absent
+    unilateral_amendment:
+      status: absent
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: absent
+    warranty_disclaimer:
+      status: present
+      quote: 4.2 EXCEPT AS SET FORTH IN SECTION 4.1, NEW RELIC PROVIDES THE SERVICE, SUPPORT AND ALL RELATED SERVICES
+        “AS IS”.
+    dpa_available:
+      status: absent
+    publicity_rights:
+      status: absent
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: absent
+    sla_credits_sole_remedy:
+      status: not-applicable
+    breach_notification:
+      status: absent
+    suspension_right:
+      status: present
+      quote: practicable, New Relic will use reasonable efforts to provide prior notice of any suspension. Once
+        the issue requiring suspension
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: present
+      quote: apply to the Service only, and do not apply to any free trials, unpaid use of the service, or pre-release
+        use of New Relic products
+    customer_data_training:
+      value: not-addressed
+    cap_basis: fees-lookback
+    cap_lookback_months: 12
+  quotes_not_found: []
+  against_corpus_record:
+    liability_cap: same
+    auto_renewal: 'moved: present -> absent'
+    customer_tfc: same
+    unilateral_amendment: 'moved: present -> absent'
+    arbitration: same
+    class_action_waiver: same
+    vendor_ip_indemnity: 'moved: present -> absent'
+    warranty_disclaimer: same
+    dpa_available: 'moved: present -> absent'
+    publicity_rights: same
+    liability_supercap: same
+    sla_commitment: 'moved: present -> absent'
+    breach_notification: 'moved: present -> absent'
+    suspension_right: same
+    renewal_price_increase_cap: same
+    beta_carveout: 'answers: present'
+    cap_basis: same
+    customer_data_training: same
+    cap_lookback_months: same
+  federal_rule:
+  - auto_renewal
+  - unilateral_amendment
+- vendor: Okta
+  corpus_record: Okta
+  supplier: Okta, Inc.
+  title: MASTER TERMS
+  form: whole
+  url: https://www.carahsoft.com/buy/gsa-schedule-contracts/approved-csas/docFileDownload/286450/9361b717-258c-41d9-8769-41a8889965d6
+  sha256: 89b0ced12c2084a8b827a809f0abdb6fba07592e180bec64a8f9a68dfbe9d3e8
+  words: 5194
+  read: '2026-12-20'
+  segment: enterprise
+  ai_product: false
+  fields:
+    liability_cap:
+      status: present
+      quote: TOTAL AMOUNT PAID BY CUSTOMER UNDER THE APPLICABLE CUSTOMER ORDER FORM FOR THE SERVICE GIVING
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: absent
+    unilateral_amendment:
+      status: present
+      quote: After acceptance of these Terms by Customer, Okta may unilaterally revise non -material aspects of
+        these
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: absent
+    warranty_disclaimer:
+      status: present
+      quote: ITS SUPPLIERS HEREBY DISCLAIM ALL WARRANTIES RELATING TO THE SERVICE OR OTHER SUBJECT MATTER OF
+    dpa_available:
+      status: present
+      quote: defined in the DPA) on Customer’s behalf in the provision of the Service, the data processing addendum
+        at
+    publicity_rights:
+      status: absent
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: absent
+    sla_credits_sole_remedy:
+      status: not-applicable
+    breach_notification:
+      status: unclear
+    suspension_right:
+      status: unclear
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: present
+      quote: Notwithstanding anything to the contrary in these Terms, a Free Trial Service is provided “AS IS.”
+        OKTA
+    customer_data_training:
+      value: not-addressed
+    cap_basis: fees-lookback
+    cap_lookback_months: 12
+  quotes_not_found: []
+  against_corpus_record:
+    liability_cap: same
+    auto_renewal: 'moved: present -> absent'
+    customer_tfc: same
+    unilateral_amendment: 'moved: absent -> present'
+    arbitration: same
+    class_action_waiver: same
+    vendor_ip_indemnity: 'moved: present -> absent'
+    warranty_disclaimer: same
+    dpa_available: same
+    publicity_rights: same
+    liability_supercap: 'moved: present -> absent'
+    sla_commitment: same
+    renewal_price_increase_cap: same
+    beta_carveout: same
+    cap_basis: same
+    customer_data_training: same
+    cap_lookback_months: same
+  federal_rule:
+  - auto_renewal
+- vendor: OpenAI
+  corpus_record: OpenAI
+  supplier: OpenAI, LLC
+  title: OpenAI Services Agreement
+  form: whole
+  url: https://www.carahsoft.com/buy/gsa-schedule-contracts/approved-csas/docFileDownload/286450/2f244384-6d3e-41aa-b201-5adb47e0521b
+  sha256: 6463c3aad6a5b8ebad1ca818f88f97314aae7f93e98a9a2de51b90603655888d
+  words: 14092
+  read: '2026-12-20'
+  gsa_approved: 4.30.26
+  segment: enterprise
+  ai_product: true
+  fields:
+    liability_cap:
+      status: present
+      quote: EACH PARTY’S TOTAL LIABILITY UNDER THE AGREEMENT WILL NOT EXCEED THE TOTAL AMOUNT CUSTOMER PAID TO
+        OPENAI DURING THE TWELVE MONTHS IMMEDIATELY PRIOR TO THE EVENT GIVING RISE TO LIABILITY.
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: unclear
+    unilateral_amendment:
+      status: present
+      quote: OpenAI may non-materially update this Agreement, or OpenAI Policies, by providing Customer with reasonable
+        notice, including by posting the update on OpenAI’s website.
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: OpenAI agrees to indemnify, defend, and hold Customer harmless against any liabilities, damages and
+        costs (including reasonable attorneys’ fees) payable to a third party arising out of a Claim alleging that
+        the Services infringe any third-party IP Right.
+    warranty_disclaimer:
+      status: present
+      quote: SUBJECT TO SECTION 12.1, THE SERVICES ARE PROVIDED “AS IS.”
+    dpa_available:
+      status: present
+      quote: OpenAI and Customer will comply with the DPA, which is incorporated by this reference and attachment
+        into the Agreement.
+    publicity_rights:
+      status: absent
+    output_ownership:
+      status: present
+      quote: 'Customer: (a) retains all ownership rights in Input; and (b) owns all Output.'
+    output_ip_indemnity:
+      status: unclear
+    model_deprecation_notice:
+      status: present
+      quote: The LLM Developer will provide the Contracting Officer prior written notice at least thirty (30) calendar
+        days before deprecating a generally available service made available under this contract.
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: absent
+    sla_credits_sole_remedy:
+      status: not-applicable
+    breach_notification:
+      status: present
+      quote: OpenAI will notify Customer without undue delay, but no later than seventy-two (72) hours after becoming
+        aware of any Personal Data Breach.
+    suspension_right:
+      status: present
+      quote: OpenAI will use reasonable efforts to notify Customer before limiting to or suspending the Services
+        pursuant to the preceding sentence but may do so without prior notice to the extent reasonably necessary.
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: present
+      quote: Beta Services may not be supported and may be changed at any time without notice; (c) Beta Services
+        may not be as reliable or available as the Services
+    customer_data_training:
+      value: no-training
+      quote: OpenAI will not use Customer Content to develop or improve the Services, to train any models (except
+        for fine-tuning, embeddings, and similar activities conducted solely for the benefit and use of Customer)
+    cap_basis: fees-lookback
+    cap_lookback_months: 12
+    breach_notification_hours: 72
+  quotes_not_found: []
+  against_corpus_record:
+    liability_cap: same
+    auto_renewal: 'answers: absent'
+    unilateral_amendment: same
+    arbitration: 'moved: present -> absent'
+    class_action_waiver: 'moved: present -> absent'
+    vendor_ip_indemnity: same
+    warranty_disclaimer: same
+    dpa_available: same
+    publicity_rights: same
+    output_ownership: same
+    model_deprecation_notice: 'moved: absent -> present'
+    liability_supercap: same
+    sla_commitment: same
+    breach_notification: same
+    suspension_right: same
+    renewal_price_increase_cap: same
+    beta_carveout: same
+    cap_basis: same
+    customer_data_training: 'moved: opt-in -> no-training'
+    cap_lookback_months: same
+    breach_notification_hours: 'answers: 72'
+  federal_rule:
+  - arbitration
+- vendor: Oracle
+  corpus_record: Oracle
+  supplier: Oracle
+  title: ORACLE HARDWARE GSA SUPPLEMENTAL TERMS AND CONDITIONS v103119
+  form: whole
+  url: https://www.carahsoft.com/buy/gsa-schedule-contracts/approved-csas/docFileDownload/286450/2c50996c-a0fd-4a67-943e-717e71e35802
+  sha256: 2965bd8b6f2cf272c329128db619675d36b3ae1e1fae0ee950729388e784edbd
+  words: 22475
+  read: '2026-12-20'
+  segment: enterprise
+  ai_product: false
+  fields:
+    liability_cap:
+      status: present
+      quote: CONTRACT, TORT OR OTHERWISE EXCEED THE TOTAL AMOUNTS ACTUALLY PAID TO ORACLE
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: present
+      quote: You may terminate the Contract or Your order at any time without cause by giving Contractor 30 days
+        prior
+    unilateral_amendment:
+      status: present
+      quote: technical support policies, incorporated herein, are subject to change at Oracle’s discretion; however,
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: (including U.S. or foreign patent, trademark and copyright), Oracle will indemnify you against the
+        claim
+    warranty_disclaimer:
+      status: present
+      quote: TO THE EXTENT NOT PROHIBITED BY LAW, THESE WARRANTIES ARE EXCLUSIVE AND THERE
+    dpa_available:
+      status: present
+      quote: http://www.oracle.com/dataprocessingagreement and is incorporated herein by reference, and (b) will
+    publicity_rights:
+      status: absent
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: unclear
+    sla_credits_sole_remedy:
+      status: unclear
+    breach_notification:
+      status: unclear
+    suspension_right:
+      status: present
+      quote: Oracle may temporarily suspend Your or Your Users’ access to, or use of, the Services if Oracle believes
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: absent
+    customer_data_training:
+      value: not-addressed
+    cap_basis: fees-paid
+  quotes_not_found: []
+  different_agreement: Oracle's schedule terms for hardware, programs and services; the corpus record is its cloud
+    services agreement
+  against_corpus_record:
+    liability_cap: same
+    auto_renewal: 'answers: absent'
+    customer_tfc: 'moved: absent -> present'
+    unilateral_amendment: same
+    arbitration: same
+    class_action_waiver: same
+    vendor_ip_indemnity: same
+    warranty_disclaimer: same
+    dpa_available: same
+    publicity_rights: same
+    liability_supercap: same
+    suspension_right: same
+    renewal_price_increase_cap: same
+    beta_carveout: same
+    cap_basis: 'moved: fees-lookback -> fees-paid'
+    customer_data_training: same
+  federal_rule: []
+- vendor: Qualtrics
+  corpus_record: Qualtrics
+  supplier: Qualtrics
+  title: Carahsoft Rider to Manufacturer Commercial Supplier Agreements
+  form: whole
+  url: https://www.carahsoft.com/buy/gsa-schedule-contracts/approved-csas/docFileDownload/286450/ae5c7efe-6c39-4dda-857f-2eaacc75980f
+  sha256: 5145bb1f440bc6cf3c3a59d00d13246cabcf1938f4d07c0f71b2775a47996a71
+  words: 6142
+  read: '2026-12-20'
+  segment: enterprise
+  ai_product: false
+  fields:
+    liability_cap:
+      status: present
+      quote: LIMITED TO YOUR DIRECT DAMAGES AND SHALL NOT EXCEED THE FEES
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: present
+      quote: Agency may close Agency’s account and terminate this Amendment at any time.
+    unilateral_amendment:
+      status: absent
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: absent
+    warranty_disclaimer:
+      status: present
+      quote: ON AN “AS IS” BASIS. EXCEPT TO THE EXTENT PROHIBITED BY LAW, WE
+    dpa_available:
+      status: absent
+    publicity_rights:
+      status: absent
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: absent
+    sla_credits_sole_remedy:
+      status: not-applicable
+    breach_notification:
+      status: absent
+    suspension_right:
+      status: absent
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: absent
+    customer_data_training:
+      value: not-addressed
+    cap_basis: fees-lookback
+    cap_lookback_months: 12
+  quotes_not_found: []
+  against_corpus_record:
+    liability_cap: same
+    auto_renewal: 'answers: absent'
+    customer_tfc: 'moved: absent -> present'
+    unilateral_amendment: same
+    arbitration: same
+    class_action_waiver: same
+    vendor_ip_indemnity: 'moved: present -> absent'
+    warranty_disclaimer: same
+    dpa_available: 'moved: present -> absent'
+    publicity_rights: same
+    liability_supercap: same
+    sla_commitment: 'moved: present -> absent'
+    breach_notification: 'moved: present -> absent'
+    suspension_right: 'moved: present -> absent'
+    renewal_price_increase_cap: same
+    beta_carveout: same
+    cap_basis: same
+    customer_data_training: 'moved: permitted -> not-addressed'
+    cap_lookback_months: same
+  federal_rule: []
+- vendor: Salesforce
+  corpus_record: Salesforce
+  supplier: Salesforce.com
+  title: SFDC TERMS OF USE
+  form: whole
+  url: https://www.carahsoft.com/buy/gsa-schedule-contracts/approved-csas/docFileDownload/286450/d527b12d-9090-4121-ac96-60e6b8d85d40
+  sha256: 126f03e099d746e29ac3720af22147e8c03b0110bcc08ba327ae6e4879d4e084
+  words: 3563
+  read: '2026-12-20'
+  segment: enterprise
+  ai_product: false
+  fields:
+    liability_cap:
+      status: present
+      quote: IN NO EVENT SHALL SFDC HAVE ANY LIABILITY TO CUSTOMER OR ANY USER FOR ANY DAMAGES
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: absent
+    unilateral_amendment:
+      status: absent
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: absent
+    warranty_disclaimer:
+      status: present
+      quote: AS BETWEEN SFDC AND CUSTOMER, SFDC MAKES NO WARRANTY OF ANY KIND, WHETHER EXPRESS,
+    dpa_available:
+      status: absent
+    publicity_rights:
+      status: absent
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: absent
+    sla_credits_sole_remedy:
+      status: not-applicable
+    breach_notification:
+      status: absent
+    suspension_right:
+      status: present
+      quote: or availability of SFDC’s services, may result in SFDC’s immediate suspension of the Services, however
+        SFDC will
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: unclear
+    customer_data_training:
+      value: opt-out
+      quote: herein or in the Order Form or Product Terms Directory, Customer may opt out of the use of its Customer
+        Data for
+    cap_basis: other
+  quotes_not_found: []
+  against_corpus_record:
+    liability_cap: same
+    auto_renewal: 'moved: present -> absent'
+    customer_tfc: same
+    unilateral_amendment: same
+    arbitration: same
+    class_action_waiver: same
+    vendor_ip_indemnity: 'moved: present -> absent'
+    warranty_disclaimer: same
+    dpa_available: 'moved: present -> absent'
+    publicity_rights: same
+    liability_supercap: same
+    sla_commitment: same
+    breach_notification: 'moved: present -> absent'
+    suspension_right: same
+    renewal_price_increase_cap: same
+    cap_basis: 'moved: fees-lookback -> other'
+    customer_data_training: 'moved: not-addressed -> opt-out'
+  federal_rule:
+  - auto_renewal
+- vendor: Scale AI
+  corpus_record: Scale AI
+  supplier: Scale AI
+  title: Scale Main Services Agreement
+  form: whole
+  url: https://www.carahsoft.com/buy/gsa-schedule-contracts/approved-csas/docFileDownload/286450/95a5e591-8679-4262-be61-94b7a5e8ebad
+  sha256: 9041083fca6fd7d1289db520a0391fe7d360450daf1c46c0eeb6a802f2548c4c
+  words: 5971
+  read: '2026-12-20'
+  segment: enterprise
+  ai_product: true
+  fields:
+    liability_cap:
+      status: present
+      quote: EXCEED THE AMOUNT CUSTOMER HAS PAID OR THAT IS PAYABLE FOR THE SERVICES IN THE SIX (6)
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: present
+      quote: The Government may terminate an Order Form, in whole or in part, for its sole convenience.
+    unilateral_amendment:
+      status: present
+      quote: Scale may only unilaterally revise the Agreement if the Changes are not material.
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: and expenses (including reasonable attorney's fees) arising from a third-party claim alleging that
+        Scale's technology
+    warranty_disclaimer:
+      status: present
+      quote: OR OTHERWISE, AND (B) DISCLAIM ALL WARRANTIES, EXPRESS, IMPLIED, OR STATUTORY, INCLUDING
+    dpa_available:
+      status: absent
+    publicity_rights:
+      status: present
+      quote: Scale may use Customer’s name, to (a) identify Customer as a Scale Customer on Scale’s
+    output_ownership:
+      status: present
+      quote: Customer Intellectual Property. Customer will own the Output and Customer Application.
+    output_ip_indemnity:
+      status: present
+      quote: used to provide the Services or Output infringes or misappropriates any U.S. Intellectual Property
+        Rights of such
+    model_deprecation_notice:
+      status: present
+      quote: notify Customer in advance of changes to the Services that materially reduce their functionality.
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: absent
+    sla_credits_sole_remedy:
+      status: not-applicable
+    breach_notification:
+      status: absent
+    suspension_right:
+      status: present
+      quote: Suspension. Scale may temporarily suspend Customer's or End User's right to use the Services if (a)
+        Customer
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: present
+      quote: (d) Scale provides Beta Services “as-is” and will have no liability arising out of or in connection
+        with Beta Services.
+    customer_data_training:
+      value: not-addressed
+    cap_basis: fees-lookback
+    cap_lookback_months: 6
+  quotes_not_found: []
+  against_corpus_record:
+    liability_cap: same
+    auto_renewal: same
+    customer_tfc: same
+    unilateral_amendment: same
+    arbitration: 'moved: present -> absent'
+    class_action_waiver: same
+    vendor_ip_indemnity: same
+    warranty_disclaimer: same
+    dpa_available: same
+    publicity_rights: same
+    output_ownership: same
+    output_ip_indemnity: same
+    model_deprecation_notice: same
+    liability_supercap: same
+    sla_commitment: same
+    breach_notification: same
+    suspension_right: same
+    renewal_price_increase_cap: same
+    beta_carveout: same
+    cap_basis: same
+    customer_data_training: 'moved: permitted -> not-addressed'
+    cap_lookback_months: same
+  federal_rule:
+  - arbitration
+- vendor: Smartsheet
+  corpus_record: Smartsheet
+  supplier: Smartsheet
+  title: User Agreement
+  form: whole
+  url: https://www.carahsoft.com/buy/gsa-schedule-contracts/approved-csas/docFileDownload/286450/abe79ccb-d086-4562-bbed-b2dc1c77fd9e
+  sha256: 1ee7363b795d78c8d985c2718631b0cbebd1d41ff9afe8de157fafd8bc8ff839
+  words: 13642
+  read: '2026-12-20'
+  gsa_approved: 09JUN2018
+  segment: enterprise
+  ai_product: false
+  fields:
+    liability_cap:
+      status: present
+      quote: SMARTSHEET’S ENTIRE LIABILITY UNDER THIS AGREEMENT WILL NOT EXCEED THE AMOUNT ACTUALLY PAID BY CUSTOMER
+        TO SMARTSHEET UNDER THE ORDER FORM OR SOW TO WHICH THE LIABILITY RELATES DURING THE TWELVE (12) MONTHS PRIOR
+        TO THE DATE ON WHICH THE LIABILITY AROSE.
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: absent
+    unilateral_amendment:
+      status: present
+      quote: Smartsheet reserves the right, in its sole discretion, to modify this Limits Policy at any time.
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: Smartsheet will indemnify Customer Indemnified Parties for any damages, reasonable attorneys’ fees,
+        and costs resulting from an Infringement Claim and finally awarded against Customer or agreed to be paid
+        by Customer in a written settlement approved by Smartsheet in writing.
+    warranty_disclaimer:
+      status: present
+      quote: SMARTSHEET SPECIFICALLY DISCLAIMS ALL IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
+        PURPOSE, NON-INFRINGEMENT, AND ACCURACY.
+    dpa_available:
+      status: absent
+    publicity_rights:
+      status: absent
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: absent
+    sla_credits_sole_remedy:
+      status: not-applicable
+    breach_notification:
+      status: absent
+    suspension_right:
+      status: absent
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: present
+      quote: Customer acknowledges that use of the Labs Apps is at Customer’s sole risk and responsibility, and
+        access to the Labs Apps may be terminated at any time.
+    customer_data_training:
+      value: not-addressed
+    cap_basis: fees-lookback
+    cap_lookback_months: 12
+  quotes_not_found: []
+  against_corpus_record:
+    liability_cap: same
+    auto_renewal: 'moved: present -> absent'
+    customer_tfc: same
+    unilateral_amendment: same
+    arbitration: same
+    class_action_waiver: same
+    vendor_ip_indemnity: same
+    warranty_disclaimer: same
+    dpa_available: 'moved: present -> absent'
+    publicity_rights: 'moved: present -> absent'
+    liability_supercap: same
+    sla_commitment: 'moved: present -> absent'
+    breach_notification: 'moved: present -> absent'
+    suspension_right: 'moved: present -> absent'
+    renewal_price_increase_cap: same
+    beta_carveout: same
+    cap_basis: same
+    customer_data_training: same
+    cap_lookback_months: same
+  federal_rule:
+  - auto_renewal
+- vendor: Splunk
+  corpus_record: Splunk
+  supplier: Splunk
+  title: SPLUNK GENERAL TERMS FOR U.S. FEDERAL END USERS
+  form: whole
+  url: https://www.carahsoft.com/buy/gsa-schedule-contracts/approved-csas/docFileDownload/286450/67f6a4c8-574f-4373-95a0-891da6c36a96
+  sha256: bbadb386780f3f984ec4e4274f070d0b5cfff9f70ee56d3aee18fa7fbe233901
+  words: 19199
+  read: '2026-12-20'
+  segment: enterprise
+  ai_product: false
+  fields:
+    liability_cap:
+      status: present
+      quote: Offering exceed the total amount paid by the Ordering Activity to Splunk for that Purchased Offering
+        in the twelve (12) months
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: absent
+    unilateral_amendment:
+      status: present
+      quote: terms of this Policy at any time by posting a revised version. By accessing or using the Splunk Service,
+        Customer agrees to the latest
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: (A) Our Indemnification to You. Splunk has the right to intervene to defend and indemnify you, and
+        pay all damages (including
+    warranty_disclaimer:
+      status: present
+      quote: warranties and representations, including any implied warranties of merchantability, satisfactory quality,
+        fitness for a
+    dpa_available:
+      status: unclear
+    publicity_rights:
+      status: present
+      quote: You agree that we may add your name to our customer list and identify you as a Splunk customer on Splunk’s
+        websites to the extent
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: unclear
+    sla_credits_sole_remedy:
+      status: unclear
+    breach_notification:
+      status: present
+      quote: For Services performed within the US, Splunk provides notice of a breach of Personal Information, as
+        defined under
+    suspension_right:
+      status: present
+      quote: rights and remedies, temporarily suspend the applicable Hosted Service until the issue is resolved.
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: present
+      quote: warranties, or indemnification for Test and Development Offerings, trials, evaluations, or free or
+        Beta Offerings.
+    customer_data_training:
+      value: not-addressed
+    cap_basis: fees-lookback
+    cap_lookback_months: 12
+  quotes_not_found: []
+  against_corpus_record:
+    liability_cap: same
+    auto_renewal: 'moved: present -> absent'
+    customer_tfc: same
+    unilateral_amendment: same
+    arbitration: same
+    class_action_waiver: same
+    vendor_ip_indemnity: same
+    warranty_disclaimer: same
+    publicity_rights: 'moved: absent -> present'
+    liability_supercap: same
+    breach_notification: same
+    suspension_right: same
+    renewal_price_increase_cap: same
+    beta_carveout: same
+    cap_basis: same
+    customer_data_training: 'moved: opt-in -> not-addressed'
+    cap_lookback_months: same
+  federal_rule:
+  - auto_renewal
+- vendor: Twilio
+  corpus_record: Twilio
+  supplier: Twilio
+  title: Reseller Customer Pass-Through
+  form: whole
+  url: https://www.carahsoft.com/buy/gsa-schedule-contracts/approved-csas/docFileDownload/286450/869b594b-42e0-4454-a1cc-7209394d19ef
+  sha256: ae93edd91c8553e04e0cb2bc6fd45af865b7b81c9f1fee2d4ae2e93015fd787e
+  words: 7116
+  read: '2026-12-20'
+  gsa_approved: 20 JUL 19
+  segment: enterprise
+  ai_product: false
+  fields:
+    liability_cap:
+      status: present
+      quote: DIRECT DAMAGES, COSTS OR LIABILITIES IN EXCESS OF THE AMOUNTS PAID BYFOR THE TWILIO
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: absent
+    unilateral_amendment:
+      status: absent
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: absent
+    warranty_disclaimer:
+      status: present
+      quote: IN THIS EULA, THE TWILIO SERVICES ARE PROVIDED “AS IS” TO THE FULLEST EXTENT
+    dpa_available:
+      status: absent
+    publicity_rights:
+      status: absent
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: absent
+    sla_credits_sole_remedy:
+      status: not-applicable
+    breach_notification:
+      status: absent
+    suspension_right:
+      status: absent
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: present
+      quote: THE BETA SERVICES TO YOU “AS IS.” WE MAKE NO WARRANTIES OF ANY KIND WITH RESPECT
+    customer_data_training:
+      value: not-addressed
+    cap_basis: fees-paid
+  quotes_not_found: []
+  against_corpus_record:
+    liability_cap: same
+    auto_renewal: same
+    customer_tfc: 'moved: present -> absent'
+    unilateral_amendment: 'moved: present -> absent'
+    arbitration: 'moved: present -> absent'
+    class_action_waiver: same
+    vendor_ip_indemnity: 'moved: present -> absent'
+    warranty_disclaimer: same
+    dpa_available: 'moved: present -> absent'
+    publicity_rights: 'moved: present -> absent'
+    liability_supercap: same
+    sla_commitment: 'moved: present -> absent'
+    breach_notification: 'moved: present -> absent'
+    suspension_right: 'moved: present -> absent'
+    renewal_price_increase_cap: same
+    beta_carveout: same
+    cap_basis: 'moved: fees-lookback -> fees-paid'
+    customer_data_training: same
+  federal_rule:
+  - unilateral_amendment
+  - arbitration
+- vendor: Zoom
+  corpus_record: Zoom
+  supplier: Zoom
+  title: ZOOM TERMS OF SERVICE
+  form: whole
+  url: https://www.carahsoft.com/buy/gsa-schedule-contracts/approved-csas/docFileDownload/286450/13210de1-eccd-4f8f-a3a3-81456eac762f
+  sha256: 2340d611ae72cb40d953397c0dc20ce0f7da1f7f2ce9ade99112149f59e5fdb4
+  words: 6707
+  read: '2026-12-20'
+  gsa_approved: 17 DEC 19
+  segment: enterprise
+  ai_product: false
+  fields:
+    liability_cap:
+      status: present
+      quote: AGREEMENT WILL BE LIMITED TO THE AMOUNT ACTUALLY PAID BY YOU FOR
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: absent
+    unilateral_amendment:
+      status: absent
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: absent
+    warranty_disclaimer:
+      status: present
+      quote: EXPRESSLY DISCLAIM ALL WARRANTIES OF ANY KIND, EXPRESS OR IMPLIED,
+    dpa_available:
+      status: absent
+    publicity_rights:
+      status: absent
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: absent
+    sla_credits_sole_remedy:
+      status: not-applicable
+    breach_notification:
+      status: absent
+    suspension_right:
+      status: present
+      quote: of the owner of such proprietary rights. Zoom may deny access to the Services to
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: absent
+    customer_data_training:
+      value: not-addressed
+    cap_basis: fees-lookback
+    cap_lookback_months: 12
+  quotes_not_found: []
+  against_corpus_record:
+    liability_cap: same
+    auto_renewal: 'moved: present -> absent'
+    customer_tfc: same
+    unilateral_amendment: 'moved: present -> absent'
+    arbitration: 'moved: present -> absent'
+    class_action_waiver: 'moved: present -> absent'
+    vendor_ip_indemnity: same
+    warranty_disclaimer: same
+    dpa_available: 'moved: present -> absent'
+    publicity_rights: 'moved: present -> absent'
+    liability_supercap: same
+    sla_commitment: same
+    breach_notification: 'moved: present -> absent'
+    suspension_right: same
+    renewal_price_increase_cap: same
+    beta_carveout: 'moved: present -> absent'
+    cap_basis: same
+    customer_data_training: 'moved: no-training -> not-addressed'
+    cap_lookback_months: same
+  federal_rule:
+  - auto_renewal
+  - unilateral_amendment
+  - arbitration
+- vendor: Zscaler
+  corpus_record: Zscaler
+  supplier: Zscaler, Inc.
+  title: Carahsoft Rider to Manufacturer Commercial Supplier Agreements
+  form: whole
+  url: https://www.carahsoft.com/buy/gsa-schedule-contracts/approved-csas/docFileDownload/286450/3855f86f-c000-4d25-9e09-4027d631a7ed
+  sha256: 7025f3682da9e2d272f2f436f7ed26786a63042226ba21117218421e92e5ea13
+  words: 12964
+  read: '2026-12-20'
+  segment: enterprise
+  ai_product: false
+  fields:
+    liability_cap:
+      status: present
+      quote: SHALL IN NO EVENT EXCEED THE SUBSCRIPTION FEES PAID TO ZSCALER DURING THE TWELVE (12) MONTHS PRIOR
+        TO THE FIRST EVENT OR OCCURRENCE GIVING RISE TO SUCH LIABILITY.
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: unclear
+    unilateral_amendment:
+      status: absent
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: Zscaler will indemnify and hold Customer harmless, from and against any claim against Customer by reason
+        of Customer’s use of the Services as permitted hereunder, brought by a third party alleging that the Services
+        infringe or misappropriate a third party’s valid patent, copyright, trademark or
+    warranty_disclaimer:
+      status: present
+      quote: THE SERVICES ARE PROVIDED ON AN AS IS AND AS AVAILABLE BASIS, WITHOUT WARRANTY OF ANY KIND TO THE FULLEST
+        EXTENT PERMITTED BY LAW, AND ZSCALER EXPRESSLY DISCLAIMS ANY AND ALL WARRANTIES, WHETHER EXPRESS OR IMPLIED
+    dpa_available:
+      status: absent
+    publicity_rights:
+      status: absent
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: present
+      quote: Zscaler warrants that the Services will be available to accept Customer’s Transactions and Sessions
+        100% of the total hours during every month Customer uses the Services (the “Service Availability Agreement”).
+    sla_credits_sole_remedy:
+      status: present
+      quote: The Service Credits set forth below shall be Customer’s sole and exclusive remedy for failing to meet
+        the applicable Service Level Agreement.
+    breach_notification:
+      status: absent
+    suspension_right:
+      status: present
+      quote: Zscaler reserves the right to suspend Services to Customer in the event Customer’s use of the Services
+        represents an imminent threat to Zscaler’s network, or if so directed by a court or competent authority.
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: absent
+    sla_termination_right:
+      status: absent
+    customer_data_training:
+      value: not-addressed
+    cap_basis: fees-lookback
+    sla_plan_scope: all-paid
+    cap_lookback_months: 12
+    sla_uptime_pct: 100
+  quotes_not_found: []
+  against_corpus_record:
+    liability_cap: same
+    auto_renewal: same
+    unilateral_amendment: 'moved: present -> absent'
+    arbitration: same
+    class_action_waiver: same
+    vendor_ip_indemnity: same
+    warranty_disclaimer: same
+    dpa_available: 'moved: present -> absent'
+    publicity_rights: same
+    liability_supercap: same
+    sla_commitment: same
+    sla_credits_sole_remedy: same
+    breach_notification: 'moved: present -> absent'
+    suspension_right: same
+    renewal_price_increase_cap: same
+    beta_carveout: 'moved: present -> absent'
+    sla_termination_right: same
+    cap_basis: same
+    customer_data_training: 'answers: not-addressed'
+    sla_plan_scope: same
+    cap_lookback_months: same
+    sla_uptime_pct: 'moved: 99.999 -> 100'
+  federal_rule:
+  - unilateral_amendment
+- vendor: Adobe
+  corpus_record: Adobe
+  supplier: Adobe
+  title: Universal Amendment to
+  form: overlay
+  url: https://www.carahsoft.com/buy/gsa-schedule-contracts/approved-csas/docFileDownload/286450/4db51d22-f525-4d31-8fe3-565ab8851b33
+  sha256: 38ead598b66e48e69014ba0c9f8f81280f53090ffd5dda7d4257955d7fab9132
+  words: 522
+  read: '2026-12-20'
+  segment: enterprise
+  ai_product: false
+  fields:
+    liability_cap:
+      status: unclear
+    auto_renewal:
+      status: unclear
+    customer_tfc:
+      status: unclear
+    unilateral_amendment:
+      status: unclear
+    arbitration:
+      status: unclear
+    class_action_waiver:
+      status: unclear
+    vendor_ip_indemnity:
+      status: unclear
+    warranty_disclaimer:
+      status: unclear
+    dpa_available:
+      status: unclear
+    publicity_rights:
+      status: unclear
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: unclear
+    sla_commitment:
+      status: unclear
+    sla_credits_sole_remedy:
+      status: unclear
+    breach_notification:
+      status: unclear
+    suspension_right:
+      status: unclear
+    renewal_price_increase_cap:
+      status: unclear
+    beta_carveout:
+      status: unclear
+    customer_data_training:
+      value: unclear
+  quotes_not_found: []
+  against_corpus_record: {}
+  federal_rule: []
+- vendor: Snowflake
+  corpus_record: null
+  supplier: Snowflake Inc.
+  title: Snowflake U.S. Public Sector Reseller Access Terms
+  form: whole
+  url: https://www.carahsoft.com/buy/gsa-schedule-contracts/approved-csas/docFileDownload/286450/750538fd-c8c2-4473-a9ee-e9c54d844dbc
+  sha256: e3fc2a4fa017f5c90585da82622d2c55082958032a7458535fcaef837e167a25
+  words: 60821
+  read: '2026-12-20'
+  segment: enterprise
+  ai_product: false
+  fields:
+    liability_cap:
+      status: present
+      quote: OR LIABILITY OF ANY TYPE), SHALL NOT EXCEED THE AMOUNT ACTUALLY PAID OR PAYABLE TO
+    auto_renewal:
+      status: unclear
+    customer_tfc:
+      status: unclear
+    unilateral_amendment:
+      status: present
+      quote: Snowflake may update this Support Policy from time to time.
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: property right of such third-party and will indemnify and hold harmless You from and against any damages
+    warranty_disclaimer:
+      status: present
+      quote: SERVICES PROVIDED UNDER THESE ACCESS TERMS, ARE PROVIDED “AS IS” AND NEITHER
+    dpa_available:
+      status: present
+      quote: “DPA” means the Snowflake Data Processing Addendum attached hereto as Exhibit B.
+    publicity_rights:
+      status: present
+      quote: Without limiting the foregoing, Snowflake and Reseller may use and display Your name on their
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: present
+      quote: DAMAGES OR LIABILITY OF ANY TYPE) SHALL NOT EXCEED TWO TIMES (2X) THE AMOUNT
+    sla_commitment:
+      status: present
+      quote: Snowflake will provide the Service, but excluding Features, in accordance with the applicable Service
+        Level.
+    sla_credits_sole_remedy:
+      status: present
+      quote: event of a Service Level Failure, Customer, as its sole and exclusive remedy, shall receive Service
+        Level Credits
+    breach_notification:
+      status: present
+      quote: Customer without undue delay, and in any case, where feasible, notify Customer within seventy-two (72)
+    suspension_right:
+      status: present
+      quote: determined by Reseller or Snowflake that suspension is necessary to avoid material harm to Snowflake
+        or its
+    renewal_price_increase_cap:
+      status: unclear
+    beta_carveout:
+      status: present
+      quote: Previews are excluded from Snowflake’s support
+    sla_termination_right:
+      status: absent
+    customer_data_training:
+      value: no-training
+      quote: Additionally, Snowflake will not use Customer Data or Usage Data (in each case, including any Inputs
+        or
+    cap_basis: fees-lookback
+    sla_plan_scope: all-paid
+    cap_lookback_months: 12
+    breach_notification_hours: 72
+    sla_uptime_pct: 99.9
+  quotes_not_found: []
+  outside_corpus: public terms tried on 2026-11-29, 2026-12-02 and 2026-12-19 and not obtained (the site refuses
+    automated clients)
+- vendor: ServiceNow
+  corpus_record: null
+  supplier: ServiceNow
+  title: U.S. PUBLIC SECTOR SUBSCRIPTION TERMS OF SERVICE
+  form: whole
+  url: https://www.carahsoft.com/buy/gsa-schedule-contracts/approved-csas/docFileDownload/286450/d4ecea8d-cf6d-4cd5-a697-8d597b1550c5
+  sha256: c4f2453857f07c1250d3070bc291e8ea71a215935dfcf35b8b152240bd15e385
+  words: 41447
+  read: '2026-12-20'
+  segment: enterprise
+  ai_product: false
+  fields:
+    liability_cap:
+      status: present
+      quote: of Service and the products and services provided under these Terms of Service will be limited to the
+        amounts received
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: absent
+    unilateral_amendment:
+      status: absent
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: 'extent alleging: (i) the Subscription Service used by Customer in accordance with these Terms of Service
+        directly infringes'
+    warranty_disclaimer:
+      status: present
+      quote: to the maximum extent allowed by Law, each party disclaims all warranties of any kind (express, implied,
+    dpa_available:
+      status: present
+      quote: The terms of the Data Processing Addendum attached hereto
+    publicity_rights:
+      status: absent
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: present
+      quote: If Customer’s production instance of the Subscription Service is Available less than 99.8% during a
+        calendar month,
+    sla_credits_sole_remedy:
+      status: present
+      quote: Customer’s exclusive remedy is to request ServiceNow issue a service credit (“Service Credit”) to Customer
+        for the dollar
+    breach_notification:
+      status: present
+      quote: destruction, loss, alteration, unauthorized disclosure, of or access to Customer Data (“Breach”) without
+        undue delay
+    suspension_right:
+      status: absent
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: present
+      quote: AND DOCUMENTATION ARE PROVIDED "AS IS" WITHOUT WARRANTY OF ANY
+    sla_termination_right:
+      status: absent
+    customer_data_training:
+      value: opt-out
+      quote: Customer may opt-out of allowing ServiceNow to use Customer Data
+    cap_basis: fees-lookback
+    sla_plan_scope: all-paid
+    cap_lookback_months: 12
+    sla_uptime_pct: 99.8
+  quotes_not_found: []
+  outside_corpus: public terms tried on 2026-11-29, 2026-12-02 and 2026-12-19 and not obtained (the site refuses
+    automated clients)
+- vendor: SAP
+  corpus_record: null
+  supplier: SAP
+  title: GENERAL TERMS AND CONDITIONS FOR SAP CLOUD SERVICES (for GSA indirect sales)
+  form: whole
+  url: https://www.carahsoft.com/buy/gsa-schedule-contracts/approved-csas/docFileDownload/286450/b954e62f-7963-4fde-94de-40809e35e5d8
+  sha256: ca9cff4aff441045e7619ec4cd20d2386ee9a0585440c0dc3145a2658f8ea6c1
+  words: 16175
+  read: '2026-12-20'
+  segment: enterprise
+  ai_product: false
+  fields:
+    liability_cap:
+      status: present
+      quote: arising in any twelve (12)-month period will not exceed the annual subscription fees paid by Customer
+        to
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: present
+      quote: Except as expressly set forth in this Agreement, FAR 52.212-4(l), or the Cloud Order Form, all purchases
+        of
+    unilateral_amendment:
+      status: absent
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: SAP will indemnify Customer against all damages finally awarded against
+    warranty_disclaimer:
+      status: present
+      quote: or warranties, express or implied, statutory or otherwise, regarding any matter, including the merchantability,
+    dpa_available:
+      status: present
+      quote: This document (“DPA”) is incorporated into the Agreement and forms part of a written (including in
+        electronic
+    publicity_rights:
+      status: absent
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: unclear
+    sla_credits_sole_remedy:
+      status: present
+      quote: Customer’s sole and exclusive remedy for SAP’s breach of the SLA is the issuance of a credit as described
+        in
+    breach_notification:
+      status: present
+      quote: SAP will notify Customer without undue delay after becoming aware of any Personal Data Breach and provide
+    suspension_right:
+      status: present
+      quote: temporarily suspend access to the Cloud Service or a portion thereof, if and to the extent SAP can
+        substantiate
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: absent
+    customer_data_training:
+      value: permitted
+      quote: including automation, transaction processing and machine learning;
+    cap_basis: fees-lookback
+    cap_lookback_months: 12
+    renewal_notice_days: 30
+  quotes_not_found: []
+  outside_corpus: public terms tried on 2026-11-29 and 2026-12-02 and not obtained (document downloads refused)
+- vendor: Box
+  corpus_record: null
+  supplier: Box, Inc.
+  title: BOX SERVICE AGREEMENT
+  form: whole
+  url: https://www.carahsoft.com/buy/gsa-schedule-contracts/approved-csas/docFileDownload/286450/b129e367-1fbd-42bc-bb97-9fe63087968f
+  sha256: 8080d32f34f547e41fdb46dd4473623bb10cae23e00da2a3b26cdd93d99d4fd8
+  words: 14911
+  read: '2026-12-20'
+  segment: enterprise
+  ai_product: false
+  fields:
+    liability_cap:
+      status: present
+      quote: THIS AGREEMENT EXCEED THE TOTAL FEES PAID BY CUSTOMER TO BOX (OR TO A BOX DISTRIBUTOR OR BOX
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: unclear
+    unilateral_amendment:
+      status: absent
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: a trade secret (“Claim Against Customer”), and will indemnify Customer for the resulting costs and
+        damages finally
+    warranty_disclaimer:
+      status: present
+      quote: PARTY SPECIFICALLY DISCLAIMS ALL) REPRESENTATIONS, WARRANTIES OR CONDITIONS OF ANY KIND, WHETHER
+    dpa_available:
+      status: absent
+    publicity_rights:
+      status: absent
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: present
+      quote: efforts to meet an Uptime Percentage of at least 99.9%.
+    sla_credits_sole_remedy:
+      status: present
+      quote: exclusive remedy for any failure by Box to meet any service level obligations pertaining to the Box
+        Service as set out
+    breach_notification:
+      status: absent
+    suspension_right:
+      status: absent
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: absent
+    sla_termination_right:
+      status: absent
+    customer_data_training:
+      value: no-training
+      quote: system logs and will not train Box AI using Customer queries or outputs.
+    cap_basis: fees-lookback
+    sla_plan_scope: all-paid
+    cap_lookback_months: 12
+    sla_uptime_pct: 99.9
+    sla_max_credit_pct: 50
+  quotes_not_found: []
+  outside_corpus: public terms tried on 2026-12-02 and not obtained
+- vendor: SentinelOne
+  corpus_record: null
+  supplier: SentinelOne
+  title: SENTINELONE MASTER SUBSCRIPTION AGREEMENT
+  form: whole
+  url: https://www.carahsoft.com/buy/gsa-schedule-contracts/approved-csas/docFileDownload/286450/e7068f5a-32af-48ff-b4d7-eec58f5793b8
+  sha256: f53b6161c6ede1b5cebd129748f270681f98f2908f32099de528d5119cc4a9a6
+  words: 18600
+  read: '2026-12-20'
+  segment: enterprise
+  ai_product: false
+  fields:
+    liability_cap:
+      status: present
+      quote: THIS AGREEMENT EXCEED THE FEES PAID OR PAYABLE BY CUSTOMER TO
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: absent
+    unilateral_amendment:
+      status: absent
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: 9.1. Infringement Indemnity. SentinelOne will indemnify Customer and Customer’s directors, officers,
+    warranty_disclaimer:
+      status: present
+      quote: INCLUDING ALL WARRANTIES OF MERCHANTABILITY, FITNESS OR SUITABILITY FOR
+    dpa_available:
+      status: present
+      quote: the Data Protection Addendum (“DPA”) attached hereto (which can also be found at
+    publicity_rights:
+      status: present
+      quote: 12.4. Publicity. Customer agrees that SentinelOne may reference and use Customer’s name in SentinelOne
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: absent
+    sla_credits_sole_remedy:
+      status: not-applicable
+    breach_notification:
+      status: present
+      quote: SentinelOne shall notify Customer promptly and without undue delay upon becoming aware of a Security
+    suspension_right:
+      status: present
+      quote: SentinelOne may suspend the provision of the Solutions until SentinelOne can reasonably ensure
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: present
+      quote: ADOPTION, OR BETA USE OF THE SOLUTIONS, THE SOLUTIONS ARE OFFERED SOLELY
+    customer_data_training:
+      value: not-addressed
+    cap_basis: fees-lookback
+    cap_lookback_months: 12
+  quotes_not_found: []
+  outside_corpus: public terms tried on 2026-12-02 and not obtained
+- vendor: Wiz
+  corpus_record: null
+  supplier: Wiz
+  title: WIZ SUBSCRIPTION AGREEMENT
+  form: whole
+  url: https://www.carahsoft.com/buy/gsa-schedule-contracts/approved-csas/docFileDownload/286450/4ceeb02d-d311-4328-8b12-bb18c378562e
+  sha256: 26a288885a1d7c4c35f9cbbcd71572a146fa85bb5f048c81146a52281a8746d6
+  words: 16539
+  read: '2026-12-20'
+  segment: enterprise
+  ai_product: false
+  fields:
+    liability_cap:
+      status: present
+      quote: LIABILITY OF ANY TYPE), SHALL NOT EXCEED THE TOTAL FEES ATTRIBUTABLE UNDER THE APPLICABLE
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: unclear
+    unilateral_amendment:
+      status: absent
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: any damages awarded in a final judgment against the Customer that are attributable to any such claim
+    warranty_disclaimer:
+      status: present
+      quote: AGREEMENT, WIZ EXPRESSLY DISCLAIMS ALL EXPRESS WARRANTIES AND ALL IMPLIED WARRANTIES,
+    dpa_available:
+      status: present
+      quote: Processing Agreement (“DPA”), which is attached at Exhibit 1 and forms an integral part of this Agreement.
+    publicity_rights:
+      status: absent
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: present
+      quote: AGGREGATE (FOR DAMAGES OR LIABILITY OF ANY TYPE) SHALL NOT EXCEED TWO TIMES (2X) THE TOTAL
+    sla_commitment:
+      status: present
+      quote: 'The Monthly Uptime Percentage guaranteed to Customer is 99.9%, and it is calculated using the following
+        formula:'
+    sla_credits_sole_remedy:
+      status: present
+      quote: Service Credits are Customer’s sole and exclusive remedy for any Services performance or availability
+        issues.
+    breach_notification:
+      status: present
+      quote: modification, or destruction of Customer Data (“Security Incident”), Wiz will notify Customer within
+        48 hours of becoming
+    suspension_right:
+      status: absent
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: present
+      quote: of any kind, whether express, implied, statutory, or otherwise regarding Wiz Preview Features, and
+        Wiz shall have no liability
+    sla_termination_right:
+      status: absent
+    customer_data_training:
+      value: opt-in
+      quote: Customer Data will not be used to train or improve third-party foundation models without Customer’s
+        prior written consent.
+    cap_basis: fees-lookback
+    sla_plan_scope: all-paid
+    cap_lookback_months: 12
+    breach_notification_hours: 48
+    sla_uptime_pct: 99.9
+    sla_max_credit_pct: 25
+  quotes_not_found: []
+  outside_corpus: public terms tried on 2026-12-02 and not obtained
+- vendor: Akamai
+  corpus_record: null
+  supplier: Akamai
+  title: Carahsoft Rider to Akamai Technologies, Inc. End User Services Agreement
+  form: whole
+  url: https://www.carahsoft.com/buy/gsa-schedule-contracts/approved-csas/docFileDownload/286450/b1c9954a-0b46-49b2-83c1-c806e7674328
+  sha256: b98d48f0c7463722d14e6aca5d36f36add41419bc23b00f528327af64a06bd82
+  words: 4707
+  read: '2026-12-20'
+  segment: enterprise
+  ai_product: false
+  fields:
+    liability_cap:
+      status: present
+      quote: TRANSACTION DOCUMENT DURING THE SIX MONTHS PRECEDING THE CLAIM.
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: unclear
+    unilateral_amendment:
+      status: absent
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: 7.1 Akamai shall defend, indemnify and hold Customer harmless
+    warranty_disclaimer:
+      status: present
+      quote: BY LAW, INCLUDING ANY IMPLIED WARRANTIES OF MERCHANTABILITY,
+    dpa_available:
+      status: absent
+    publicity_rights:
+      status: absent
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: unclear
+    sla_credits_sole_remedy:
+      status: unclear
+    breach_notification:
+      status: absent
+    suspension_right:
+      status: present
+      quote: suspension or termination of Akamai Services but may immediately suspend or terminate in instances
+        where continued
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: absent
+    customer_data_training:
+      value: not-addressed
+    cap_basis: fees-lookback
+    cap_lookback_months: 6
+  quotes_not_found: []
+  outside_corpus: held only as signed agreements; no public terms in the corpus
+- vendor: Five9
+  corpus_record: null
+  supplier: Five9
+  title: Carahsoft Rider to Manufacturer Commercial Supplier Agreements
+  form: overlay
+  url: https://www.carahsoft.com/buy/gsa-schedule-contracts/approved-csas/docFileDownload/286450/1d9066b1-a0e9-415e-ae92-b06807259ef7
+  sha256: f2f9933f8c3e5e4817ce71a318e09dd0811362d5991f2835e3a139b39881d101
+  words: 2748
+  read: '2026-12-20'
+  segment: enterprise
+  ai_product: false
+  fields:
+    liability_cap:
+      status: absent
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: unclear
+    unilateral_amendment:
+      status: absent
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: absent
+    warranty_disclaimer:
+      status: present
+      quote: SERVICES AND THE SERVICES ARE DELIVERED ON AN “AS IS” AND “AS
+    dpa_available:
+      status: absent
+    publicity_rights:
+      status: absent
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: absent
+    sla_credits_sole_remedy:
+      status: not-applicable
+    breach_notification:
+      status: absent
+    suspension_right:
+      status: absent
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: absent
+    customer_data_training:
+      value: not-addressed
+  quotes_not_found: []
+  outside_corpus: public terms tried on 2026-12-02 and not obtained (agreement page)
+- vendor: JFrog
+  corpus_record: null
+  supplier: JFrog, Inc.
+  title: JFROG SELF HOSTED TERMS AND CONDITIONS
+  form: overlay
+  url: https://www.carahsoft.com/buy/gsa-schedule-contracts/approved-csas/docFileDownload/286450/a31f339b-52b1-4cd7-bdf4-1a9e6e87137c
+  sha256: 97634a3febccfc321a18d5411b6390641251b8d0f505e9e72bc9c4b4f090b94d
+  words: 697
+  read: '2026-12-20'
+  segment: enterprise
+  ai_product: false
+  fields:
+    liability_cap:
+      status: unclear
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: unclear
+    unilateral_amendment:
+      status: unclear
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: unclear
+    vendor_ip_indemnity:
+      status: unclear
+    warranty_disclaimer:
+      status: unclear
+    dpa_available:
+      status: unclear
+    publicity_rights:
+      status: unclear
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: unclear
+    sla_commitment:
+      status: unclear
+    sla_credits_sole_remedy:
+      status: unclear
+    breach_notification:
+      status: unclear
+    suspension_right:
+      status: unclear
+    renewal_price_increase_cap:
+      status: unclear
+    beta_carveout:
+      status: unclear
+    customer_data_training:
+      value: unclear
+  quotes_not_found: []
+  outside_corpus: public terms tried on 2026-12-02 and not obtained
+- vendor: Amazon Web Services
+  corpus_record: Amazon Web Services
+  supplier: Amazon Web Services
+  title: AWS Customer Access Terms - U.S. Federal Agencies
+  form: overlay
+  url: https://www.carahsoft.com/buy/gsa-schedule-contracts/approved-csas/docFileDownload/286450/2c5302b1-6ce2-4c9c-a645-8f1ce5de6355
+  sha256: 259d1a3d50588870aedb56832182cb43f004606c91c59e251c85a643f5ae742c
+  words: 2403
+  read: '2026-12-20'
+  text: ocr
+  segment: enterprise
+  ai_product: false
+  fields:
+    liability_cap:
+      status: present
+      quote: AFFILIATES OR LICENSORS WILL NOT BE LIABLE TO YOU FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: unclear
+    unilateral_amendment:
+      status: present
+      quote: http://aws.amazon.com/serviceterms, as they may be updated by us from time to time.
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: absent
+    warranty_disclaimer:
+      status: present
+      quote: LICENSORS DISCLAIM ALL WARRANTIES, INCLUDING ANY IMPLIED WARRANTIES OF
+    dpa_available:
+      status: absent
+    publicity_rights:
+      status: absent
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: absent
+    sla_credits_sole_remedy:
+      status: not-applicable
+    breach_notification:
+      status: absent
+    suspension_right:
+      status: present
+      quote: 'immediately, with written notice to your contracting officer, if we determine:'
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: absent
+    cap_basis: other
+  quotes_not_found: []
+  against_corpus_record:
+    liability_cap: same
+    auto_renewal: same
+    unilateral_amendment: same
+    arbitration: not in this document
+    class_action_waiver: not in this document
+    vendor_ip_indemnity: not in this document
+    warranty_disclaimer: same
+    dpa_available: not in this document
+    publicity_rights: same
+    liability_supercap: same
+    sla_commitment: not in this document
+    breach_notification: not in this document
+    suspension_right: same
+    renewal_price_increase_cap: same
+    beta_carveout: same
+    cap_basis: 'moved: fees-lookback -> other'
+  federal_rule: []

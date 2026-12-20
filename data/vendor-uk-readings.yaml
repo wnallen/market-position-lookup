@@ -1,0 +1,1584 @@
+what: 'contracts UK public bodies signed with vendors of the vendor corpus, as attached to award notices on Contracts
+  Finder, read under the fixed second-reading rubric and set beside each vendor''s corpus record. Named cases: never
+  counted, never a rate, and no vendor-corpus figure rests on them'
+rubric: references/vendor-second-reading-rubric.md
+read: '2026-12-20'
+reader: a general-purpose model; one reading per document, no second reader
+against_corpus_record: 'same | moved: <corpus record> -> <signed contract> | answers: <call> where the corpus record
+  is unclear or unread | not in this document: an overlay is silent, which says nothing about the terms it rests
+  on'
+paper: 'vendor: the vendor''s own agreement | framework: a call-off under a public framework, whose terms sit above
+  the supplier''s | buyer: the public body''s conditions. On framework and buyer paper a difference is the buyer''s
+  paper at work, not the vendor rewriting its own'
+caution: 'a G-Cloud call-off keeps the supplier''s own terms beneath the framework''s, and they are rarely in the
+  file: a `-> absent` on a disclaimer, beta carve-out, class waiver or data training means ''not in this file''.
+  What the file does show is the framework''s own terms (the buyer''s 30-day exit, no suspension, change only by
+  agreed variation) and whatever the Order Form varied, liability above all'
+licence: Contracts Finder content is published under the Open Government Licence v3.0; the attached contracts are
+  the parties' documents, quoted briefly so each call can be checked
+vendors: 19
+readings:
+- vendor: Amazon Web Services
+  corpus_record: Amazon Web Services
+  supplier: AMAZON WEB SERVICES EMEA SARL UK BRANCH
+  buyer: NHS North of England Commissioning Support Unit (hosted by NHS England)
+  title: Amazon Connect Telephony - SBS25-009
+  notice: https://www.contractsfinder.service.gov.uk/Notice/25f000b7-0967-4e8e-9f51-6729205c37a0
+  awarded: '2025-07-30'
+  paper: framework
+  form: whole
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/248716f2-7bbc-4f4f-beaf-387ba88acbd9
+  sha256: fd68a93977477c52dd3701d90b13b3bea424180be7cc88853d508516b18d3727
+  words: 23066
+  read: '2026-12-20'
+  segment: enterprise
+  ai_product: false
+  fields:
+    liability_cap:
+      status: present
+      quote: for Defaults under or in connection with this Call-Off Contract shall not exceed the greater of five
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: present
+      quote: The Buyer can End this Call-Off Contract at any time by giving 30 days’ written notice to the
+    unilateral_amendment:
+      status: absent
+    arbitration:
+      status: unclear
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: The Supplier will, on written demand, fully indemnify the Buyer for all Losses which it may incur at
+    warranty_disclaimer:
+      status: unclear
+    dpa_available:
+      status: present
+      quote: Pursuant to clause 2.1 and for the avoidance of doubt, clause 28 of the Framework Agreement is
+    publicity_rights:
+      status: absent
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: unclear
+    sla_commitment:
+      status: unclear
+    sla_credits_sole_remedy:
+      status: unclear
+    breach_notification:
+      status: present
+      quote: The Supplier will immediately notify the Buyer of any breach of security of Buyer’s Confidential
+    suspension_right:
+      status: absent
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: absent
+    sla_termination_right:
+      status: unclear
+    customer_data_training:
+      value: not-addressed
+    cap_basis: greater-of
+    cap_lookback_months: 12
+  quotes_not_found: []
+  against_corpus_record:
+    liability_cap: same
+    auto_renewal: same
+    customer_tfc: same
+    unilateral_amendment: 'moved: present -> absent'
+    class_action_waiver: 'moved: present -> absent'
+    vendor_ip_indemnity: same
+    dpa_available: 'answers: present'
+    publicity_rights: same
+    breach_notification: same
+    suspension_right: 'moved: present -> absent'
+    renewal_price_increase_cap: same
+    beta_carveout: same
+    cap_basis: 'moved: fees-lookback -> greater-of'
+    customer_data_training: same
+    cap_lookback_months: same
+- vendor: Cloudflare
+  corpus_record: Cloudflare
+  supplier: Cloudflare Inc
+  buyer: Intellectual Property Office
+  title: Cloudflare - DDOS & Web Application Firewall (WAF)
+  notice: https://www.contractsfinder.service.gov.uk/Notice/aaf72988-b36e-4455-b0f7-410dcfe0a13a
+  awarded: '2025-06-25'
+  paper: framework
+  form: whole
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/81036451-fa55-4424-9117-2f9a494d05a1
+  sha256: 6391037ba6dde627ecc93a16cf2a41e86c9c04da5f003a35a4d224ec63694588
+  words: 27864
+  read: '2026-12-20'
+  segment: enterprise
+  ai_product: false
+  fields:
+    liability_cap:
+      status: present
+      quote: not exceed the greater of 125% of the Charges payable by the
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: present
+      quote: The Buyer can End this Call-Off Contract at any time by giving 30 days’ written notice
+    unilateral_amendment:
+      status: absent
+    arbitration:
+      status: unclear
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: The Supplier will, on written demand, fully indemnify the Buyer for all Losses which it
+    warranty_disclaimer:
+      status: absent
+    dpa_available:
+      status: present
+      quote: Data processing agreement (DPA) of the supplier will be applicable
+    publicity_rights:
+      status: absent
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: unclear
+    sla_commitment:
+      status: unclear
+    sla_credits_sole_remedy:
+      status: unclear
+    breach_notification:
+      status: present
+      quote: The Supplier will immediately notify the Buyer of any breach of security of Buyer’s
+    suspension_right:
+      status: absent
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: absent
+    customer_data_training:
+      value: not-addressed
+    cap_basis: greater-of
+  quotes_not_found: []
+  against_corpus_record:
+    liability_cap: same
+    auto_renewal: 'moved: present -> absent'
+    customer_tfc: same
+    unilateral_amendment: 'moved: present -> absent'
+    class_action_waiver: 'moved: present -> absent'
+    vendor_ip_indemnity: same
+    warranty_disclaimer: 'moved: present -> absent'
+    dpa_available: same
+    publicity_rights: same
+    breach_notification: same
+    suspension_right: 'moved: present -> absent'
+    renewal_price_increase_cap: same
+    beta_carveout: 'moved: present -> absent'
+    cap_basis: 'moved: fees-lookback -> greater-of'
+    customer_data_training: same
+- vendor: Databricks
+  corpus_record: Databricks
+  supplier: Databricks Inc
+  buyer: DHSC
+  title: 'Project/Contract DHSC: Databricks Training Credits'
+  notice: https://www.contractsfinder.service.gov.uk/Notice/bb455a26-0797-441c-a0f6-b89c514c37b5
+  awarded: '2026-08-28'
+  paper: framework
+  form: whole
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/479e1fdb-1dd0-4c97-b962-6820ae24f425
+  sha256: 4e67131b65393f1e3a706089cf4c0f58329746d0a643174c36bb50a51affb8a7
+  words: 23667
+  read: '2026-12-20'
+  segment: enterprise
+  ai_product: false
+  fields:
+    liability_cap:
+      status: present
+      quote: not exceed the $153,999 payable by the Buyer to the Supplier
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: present
+      quote: The Buyer can End this Call-Off Contract at any time by giving 30 days’ written notice
+    unilateral_amendment:
+      status: absent
+    arbitration:
+      status: unclear
+    class_action_waiver:
+      status: unclear
+    vendor_ip_indemnity:
+      status: present
+      quote: The Supplier will, on written demand, fully indemnify the Buyer for all Losses which it
+    warranty_disclaimer:
+      status: unclear
+    dpa_available:
+      status: present
+      quote: agrees that the DPA (www.databricks.com/dpa), as set
+    publicity_rights:
+      status: absent
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: unclear
+    sla_credits_sole_remedy:
+      status: unclear
+    breach_notification:
+      status: present
+      quote: The Supplier will immediately notify the Buyer of any breach of security of Buyer
+    suspension_right:
+      status: absent
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: absent
+    customer_data_training:
+      value: not-addressed
+    cap_basis: fixed
+  quotes_not_found: []
+  note: for training credits
+  against_corpus_record:
+    liability_cap: same
+    auto_renewal: same
+    customer_tfc: 'moved: absent -> present'
+    unilateral_amendment: 'moved: present -> absent'
+    vendor_ip_indemnity: same
+    dpa_available: same
+    publicity_rights: 'moved: present -> absent'
+    liability_supercap: 'moved: present -> absent'
+    breach_notification: same
+    suspension_right: 'moved: present -> absent'
+    renewal_price_increase_cap: same
+    beta_carveout: 'moved: present -> absent'
+    cap_basis: 'moved: fees-lookback -> fixed'
+    customer_data_training: same
+- vendor: Dynatrace
+  corpus_record: Dynatrace
+  supplier: Dynatrace Limited
+  buyer: Ministry of Defence
+  title: Dynatrace Licence & Support Renewal 26-27
+  notice: https://www.contractsfinder.service.gov.uk/Notice/c56b73f8-c134-4602-aa25-77c3baaeb2f9
+  awarded: '2026-10-14'
+  paper: framework
+  form: whole
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/23a2c946-5686-4a42-8efe-ef43def88214
+  sha256: 1d39b23fc0b71c09e04dbf18f83da826392ebd49e1b7b7da6806da5b57deab6f
+  words: 28474
+  read: '2026-12-20'
+  segment: enterprise
+  ai_product: false
+  fields:
+    liability_cap:
+      status: present
+      quote: not exceed the greater of 125% of the Charges payable by the
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: present
+      quote: 18.1 The Buyer can End this Call-Off Contract at any time by giving 30 days’ written notice
+    unilateral_amendment:
+      status: absent
+    arbitration:
+      status: unclear
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: 11.6 The Supplier will, on written demand, fully indemnify the Buyer for all Losses which it
+    warranty_disclaimer:
+      status: unclear
+    dpa_available:
+      status: present
+      quote: 33.1 Pursuant to clause 2.1 and for the avoidance of doubt, clause 28 of the Framework
+    publicity_rights:
+      status: absent
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: present
+      quote: Defaults by either party resulting in direct loss or damage to the
+    sla_commitment:
+      status: unclear
+    sla_credits_sole_remedy:
+      status: unclear
+    breach_notification:
+      status: present
+      quote: 16.5 The Supplier will immediately notify the Buyer of any breach of security of Buyer’s
+    suspension_right:
+      status: absent
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: absent
+    customer_data_training:
+      value: not-addressed
+    cap_basis: greater-of
+    cap_lookback_months: 12
+  quotes_not_found: []
+  against_corpus_record:
+    liability_cap: same
+    auto_renewal: 'moved: present -> absent'
+    customer_tfc: 'moved: absent -> present'
+    unilateral_amendment: 'moved: present -> absent'
+    class_action_waiver: same
+    vendor_ip_indemnity: same
+    dpa_available: same
+    publicity_rights: 'moved: present -> absent'
+    liability_supercap: 'moved: absent -> present'
+    breach_notification: same
+    suspension_right: 'moved: present -> absent'
+    renewal_price_increase_cap: 'moved: present -> absent'
+    beta_carveout: same
+    cap_basis: 'moved: other -> greater-of'
+    customer_data_training: 'moved: no-training -> not-addressed'
+    cap_lookback_months: 'answers: 12'
+- vendor: Freshworks
+  corpus_record: Freshworks
+  supplier: Freshworks Inc
+  buyer: Cabinet Office
+  title: Capability Query Management
+  notice: https://www.contractsfinder.service.gov.uk/Notice/21ffe936-fc84-46be-9da4-af938156366a
+  awarded: '2028-08-10'
+  paper: framework
+  form: whole
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/89dc314b-d3b6-403e-8f04-380b63b70a87
+  sha256: eade433e5e1379b469e086ff70fe8ea4e1c8454b0f2b7f372266b6a7963c9fe9
+  words: 12653
+  read: '2026-12-20'
+  segment: enterprise
+  ai_product: false
+  fields:
+    liability_cap:
+      status: present
+      quote: The annual total liability of the Supplier for all other Defaults will not exceed the greater of 100
+        % of the Charges payable by the Buyer to the Supplier during the Call-Off Contract Term
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: present
+      quote: The Buyer can End this Call-Off Contract at any time by giving 30 days’ written notice to the
+    unilateral_amendment:
+      status: absent
+    arbitration:
+      status: unclear
+    class_action_waiver:
+      status: unclear
+    vendor_ip_indemnity:
+      status: present
+      quote: The Supplier will, on written demand, fully indemnify the Buyer for all Losses which it may
+    warranty_disclaimer:
+      status: absent
+    dpa_available:
+      status: present
+      quote: Pursuant to clause 2.1 and for the avoidance of doubt, clause 28 of the Framework
+    publicity_rights:
+      status: absent
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: absent
+    sla_credits_sole_remedy:
+      status: not-applicable
+    breach_notification:
+      status: present
+      quote: The Supplier will immediately notify the Buyer of any breach of security of Buyer’s
+    suspension_right:
+      status: absent
+    renewal_price_increase_cap:
+      status: present
+      quote: Year 3 - £70,414 (optional 12 month ex- tension)
+    beta_carveout:
+      status: absent
+    customer_data_training:
+      value: not-addressed
+    cap_basis: fees-paid
+  quotes_not_found: []
+  note: the notice gives the award date as 2028-08-10, which cannot be right; kept as published
+  against_corpus_record:
+    liability_cap: same
+    auto_renewal: 'moved: present -> absent'
+    customer_tfc: 'moved: absent -> present'
+    unilateral_amendment: 'moved: present -> absent'
+    vendor_ip_indemnity: same
+    warranty_disclaimer: 'moved: present -> absent'
+    dpa_available: same
+    publicity_rights: 'moved: present -> absent'
+    liability_supercap: same
+    sla_commitment: 'answers: absent'
+    breach_notification: same
+    suspension_right: 'moved: present -> absent'
+    renewal_price_increase_cap: 'moved: absent -> present'
+    beta_carveout: same
+    cap_basis: 'moved: fees-lookback -> fees-paid'
+    customer_data_training: same
+- vendor: Google Cloud Platform
+  corpus_record: Google Cloud Platform
+  supplier: Google Cloud EMEA Limited
+  buyer: ICS on behalf of DSIT and DESNZ
+  title: Google Cloud Platform Services for BDUK
+  notice: https://www.contractsfinder.service.gov.uk/Notice/2e7e27c2-8c03-4540-af8b-d0ecb9d5844a
+  awarded: '2026-10-25'
+  paper: framework
+  form: whole
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/deb08246-6cde-4914-a88a-6283a75f2eb0
+  sha256: 5c4905c2d1e7c0c1899bcb04e1ae9b15dd6ad2dfc9b2fd77103c0e73c9ef7b48
+  words: 15869
+  read: '2026-12-20'
+  segment: enterprise
+  ai_product: false
+  fields:
+    liability_cap:
+      status: present
+      quote: not exceed the greater of £25,000 or 125% of the Charges payable by the
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: present
+      quote: The Buyer can End this Call-Off Contract at any time by giving 30 days’ written notice to
+    unilateral_amendment:
+      status: absent
+    arbitration:
+      status: unclear
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: The Supplier will, on written demand, fully indemnify the Buyer for all Losses which it
+    warranty_disclaimer:
+      status: unclear
+    dpa_available:
+      status: present
+      quote: The Supplier Terms include the Supplier’s applicable data processing
+    publicity_rights:
+      status: absent
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: unclear
+    sla_commitment:
+      status: unclear
+    sla_credits_sole_remedy:
+      status: unclear
+    breach_notification:
+      status: present
+      quote: The Supplier will immediately notify the Buyer of any breach of security of Buyer’s
+    suspension_right:
+      status: unclear
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: absent
+    customer_data_training:
+      value: not-addressed
+    cap_basis: greater-of
+  quotes_not_found: []
+  against_corpus_record:
+    liability_cap: same
+    auto_renewal: 'moved: present -> absent'
+    customer_tfc: same
+    unilateral_amendment: 'moved: present -> absent'
+    class_action_waiver: same
+    vendor_ip_indemnity: same
+    dpa_available: same
+    publicity_rights: 'moved: present -> absent'
+    breach_notification: same
+    renewal_price_increase_cap: same
+    beta_carveout: 'moved: present -> absent'
+    cap_basis: 'moved: fees-lookback -> greater-of'
+    customer_data_training: 'answers: not-addressed'
+- vendor: LexisNexis
+  corpus_record: LexisNexis
+  supplier: LexisNexis
+  buyer: DESNZ
+  title: LexisNexis+ Legislation Subscription Service
+  notice: https://www.contractsfinder.service.gov.uk/Notice/ff92d865-ad05-4495-b837-9fc1e3ee7225
+  awarded: '2025-01-17'
+  paper: vendor
+  form: whole
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/4e4ebe80-68bd-4ac1-b622-c73bd4512977
+  sha256: e3de36d29cf2a576ceda3b8b6e5ee4f50b380266c6fd01d932d0a6a122e6f2db
+  words: 6259
+  read: '2026-12-20'
+  segment: enterprise
+  ai_product: false
+  fields:
+    liability_cap:
+      status: present
+      quote: CUSTOMER PAID TO LN UNDER THIS AGREEMENT IN THE
+    auto_renewal:
+      status: present
+      quote: shall continue for further periods of one year, commencing
+    customer_tfc:
+      status: absent
+    unilateral_amendment:
+      status: present
+      quote: Agreement may be changed by us immediately upon notice.
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: absent
+    warranty_disclaimer:
+      status: present
+      quote: '"AS IS", "AS AVAILABLE" BASIS AND WE MAKE NO'
+    dpa_available:
+      status: present
+      quote: shall have the meanings ascribed to them in the DPA.
+    publicity_rights:
+      status: absent
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: absent
+    sla_credits_sole_remedy:
+      status: not-applicable
+    breach_notification:
+      status: unclear
+    suspension_right:
+      status: present
+      quote: 8.4. We may suspend providing the Online Services to you without
+    renewal_price_increase_cap:
+      status: present
+      quote: amount (up to a maximum of 15%) as we shall determine in our
+    beta_carveout:
+      status: absent
+    customer_data_training:
+      value: not-addressed
+    cap_basis: fees-lookback
+    cap_lookback_months: 24
+    renewal_notice_days: 90
+  quotes_not_found: []
+  note: for news and case-law subscriptions; the corpus record is the vendor's general terms
+  against_corpus_record:
+    liability_cap: same
+    auto_renewal: 'answers: present'
+    customer_tfc: 'answers: absent'
+    unilateral_amendment: same
+    arbitration: same
+    class_action_waiver: same
+    vendor_ip_indemnity: 'moved: present -> absent'
+    warranty_disclaimer: same
+    dpa_available: same
+    publicity_rights: same
+    liability_supercap: same
+    sla_commitment: same
+    suspension_right: same
+    renewal_price_increase_cap: 'answers: present'
+    beta_carveout: same
+    cap_basis: same
+    customer_data_training: 'moved: no-training -> not-addressed'
+    cap_lookback_months: 'moved: 12 -> 24'
+    renewal_notice_days: 'answers: 90'
+- vendor: Microsoft
+  corpus_record: Microsoft
+  supplier: Microsoft Limited
+  buyer: DVLA - Driver & Vehicle Licensing Agency
+  title: Provision of Microsoft Unified Support - PS6566
+  notice: https://www.contractsfinder.service.gov.uk/Notice/14d0de24-a1c1-4891-ac42-5b3ecea8f629
+  awarded: '2026-08-05'
+  paper: framework
+  form: whole
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/6f62e12b-39de-4b28-a6c7-f1acc6cf17ed
+  sha256: c5293b101f2281705a9e25748e20fb0d1f5ce21a9bcefc60765d61bf361f55d1
+  words: 15182
+  read: '2026-12-20'
+  segment: enterprise
+  ai_product: false
+  fields:
+    liability_cap:
+      status: present
+      quote: no event exceed 100% of the Charges payable by the Buyer to
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: absent
+    unilateral_amendment:
+      status: present
+      quote: services you purchase under this agreement from time to time, provided that the level of
+    arbitration:
+      status: unclear
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: the Buyer against any third-party claim to the extent it alleges that any
+    warranty_disclaimer:
+      status: unclear
+    dpa_available:
+      status: present
+      quote: The Microsoft Product and Services Data Protection Addendum (“MPSDPA”) is hereby
+    publicity_rights:
+      status: absent
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: unclear
+    sla_credits_sole_remedy:
+      status: unclear
+    breach_notification:
+      status: present
+      quote: The Supplier will immediately notify the Buyer of any breach of security of Buyer’s
+    suspension_right:
+      status: absent
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: absent
+    customer_data_training:
+      value: not-addressed
+    cap_basis: fees-paid
+  quotes_not_found: []
+  note: for a support service, not the cloud agreement of the corpus record
+  against_corpus_record:
+    liability_cap: same
+    auto_renewal: 'moved: present -> absent'
+    customer_tfc: 'moved: present -> absent'
+    unilateral_amendment: same
+    class_action_waiver: same
+    vendor_ip_indemnity: same
+    dpa_available: same
+    publicity_rights: same
+    liability_supercap: same
+    breach_notification: same
+    suspension_right: 'moved: present -> absent'
+    renewal_price_increase_cap: 'answers: absent'
+    beta_carveout: 'moved: present -> absent'
+    cap_basis: 'moved: fees-lookback -> fees-paid'
+    customer_data_training: 'answers: not-addressed'
+- vendor: MongoDB
+  corpus_record: MongoDB
+  supplier: MongoDB Limited
+  buyer: DVLA - Driver & Vehicle Licensing Agency
+  title: PS/25/29A - Provision of MongoDB Atlas Enterprise
+  notice: https://www.contractsfinder.service.gov.uk/Notice/db439243-fe80-45f0-9cb6-c4a656c6d0a0
+  awarded: '2025-06-10'
+  paper: framework
+  form: whole
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/b9c8704d-9429-4a2d-b685-69264321f5f0
+  sha256: 739c8486d5952d038b83ca8450213338feed962c6fade4587305a90b9f4f775d
+  words: 28267
+  read: '2026-12-20'
+  segment: enterprise
+  ai_product: false
+  fields:
+    liability_cap:
+      status: present
+      quote: not exceed 100% of the Charges payable by the Buyer to the
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: present
+      quote: The Buyer can End this Call-Off Contract at any time by giving 30 days’ written notice
+    unilateral_amendment:
+      status: absent
+    arbitration:
+      status: unclear
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: The Supplier will, on written demand, fully indemnify the Buyer for all Losses which it
+    warranty_disclaimer:
+      status: unclear
+    dpa_available:
+      status: present
+      quote: Annex 1 of Schedule 7 has been completed and the supplier should
+    publicity_rights:
+      status: absent
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: present
+      quote: Party will not exceed twice the Charges payable by the Buyer to
+    sla_commitment:
+      status: unclear
+    sla_credits_sole_remedy:
+      status: unclear
+    breach_notification:
+      status: present
+      quote: The Supplier will immediately notify the Buyer of any breach of security of Buyer’s
+    suspension_right:
+      status: absent
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: absent
+    customer_data_training:
+      value: not-addressed
+    cap_basis: fees-paid
+  quotes_not_found: []
+  against_corpus_record:
+    liability_cap: same
+    auto_renewal: same
+    customer_tfc: same
+    unilateral_amendment: 'moved: present -> absent'
+    class_action_waiver: same
+    vendor_ip_indemnity: 'moved: absent -> present'
+    dpa_available: same
+    publicity_rights: same
+    liability_supercap: 'moved: absent -> present'
+    breach_notification: same
+    suspension_right: 'moved: present -> absent'
+    renewal_price_increase_cap: same
+    beta_carveout: 'moved: present -> absent'
+    cap_basis: 'moved: fees-lookback -> fees-paid'
+    customer_data_training: 'moved: opt-out -> not-addressed'
+- vendor: Oracle
+  corpus_record: Oracle
+  supplier: Oracle Corporation UK Limited
+  buyer: CPS
+  title: Oracle Integration Consultancy
+  notice: https://www.contractsfinder.service.gov.uk/Notice/3c707158-6570-4032-9a45-3b957d4d94f1
+  awarded: '2026-11-23'
+  paper: framework
+  form: overlay
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/4ce0d836-083d-4659-be6d-bb77d5718862
+  sha256: aebda0a6d8b09b4642efab30cee82583336bc55b4f253ac4971f54b918fc5e42
+  words: 13178
+  read: '2026-12-20'
+  segment: enterprise
+  ai_product: false
+  fields:
+    liability_cap:
+      status: present
+      quote: the limitation of liability for this Call-Off Contract is stated in Clause 11.2 of the Core Terms except
+        that under Clause 11.2 of the Core Terms the £5,000,000.00 alternative cap on liability shall not apply
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: present
+      quote: Should the Buyer exercise the right to terminate without cause contained in clause 10.2.2 of the Core
+        Terms
+    unilateral_amendment:
+      status: present
+      quote: Contract Period, we may update the Services and Service Specifications to reflect changes in,
+    arbitration:
+      status: unclear
+    class_action_waiver:
+      status: unclear
+    vendor_ip_indemnity:
+      status: present
+      quote: The indemnity in clause 9.5 of the Core Terms shall be limited to those amounts awarded by
+    warranty_disclaimer:
+      status: present
+      quote: TERMS ARE EXCLUSIVE AND ALL OTHER WARRANTIES OR CONDITIONS, WHETHER
+    dpa_available:
+      status: present
+      quote: services/contracts.html#data-processing and is incorporated herein by
+    publicity_rights:
+      status: absent
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: unclear
+    sla_commitment:
+      status: absent
+    sla_credits_sole_remedy:
+      status: not-applicable
+    breach_notification:
+      status: present
+      quote: Subject to paragraph 8 of this Joint Schedule 11, the Processor shall notify the Controller
+    suspension_right:
+      status: present
+      quote: lawfully permitted, we will provide You with advance notice of any such suspension. We will use
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: absent
+    customer_data_training:
+      value: not-addressed
+  quotes_not_found: []
+  note: for consultancy, not the cloud service of the corpus record
+  against_corpus_record:
+    liability_cap: same
+    auto_renewal: not in this document
+    customer_tfc: 'moved: absent -> present'
+    unilateral_amendment: same
+    vendor_ip_indemnity: same
+    warranty_disclaimer: same
+    dpa_available: same
+    publicity_rights: same
+    sla_commitment: not in this document
+    breach_notification: same
+    suspension_right: same
+    renewal_price_increase_cap: same
+    beta_carveout: same
+    customer_data_training: same
+- vendor: Qualtrics
+  corpus_record: Qualtrics
+  supplier: Qualtrics LLP
+  buyer: Defence Science and Technology Laboratory
+  title: Software licence - Awarded contract - Transparency purposes only
+  notice: https://www.contractsfinder.service.gov.uk/Notice/2f73166f-31e8-4a0d-bc3a-be109824d04f
+  awarded: '2024-09-26'
+  paper: buyer
+  form: whole
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/8ed4e03d-dceb-4e86-9db0-476b3e6cf3fd
+  sha256: c65abbb72d0c193729384f1ae4e18f74c230c9c0a765b46806747e7d781cbd0f
+  words: 5711
+  read: '2026-12-20'
+  segment: enterprise
+  ai_product: false
+  fields:
+    liability_cap:
+      status: present
+      quote: a. Subject to Clause 20.b the Contractor's liability to the Authority in connection with this Contract
+        shall be limited
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: absent
+    unilateral_amendment:
+      status: absent
+    arbitration:
+      status: present
+      quote: b. In the event that the dispute or claim is not resolved pursuant to Clause 16.a the dispute shall
+        be referred to
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: a. The Contractor shall as its sole liability keep the Authority fully indemnified against an infringement
+        or alleged
+    warranty_disclaimer:
+      status: absent
+    dpa_available:
+      status: absent
+    publicity_rights:
+      status: absent
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: absent
+    sla_credits_sole_remedy:
+      status: not-applicable
+    breach_notification:
+      status: unclear
+    suspension_right:
+      status: absent
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: absent
+    customer_data_training:
+      value: not-addressed
+    cap_basis: fixed
+  quotes_not_found: []
+  against_corpus_record:
+    liability_cap: same
+    auto_renewal: 'answers: absent'
+    customer_tfc: same
+    unilateral_amendment: same
+    arbitration: 'moved: absent -> present'
+    class_action_waiver: same
+    vendor_ip_indemnity: same
+    warranty_disclaimer: 'moved: present -> absent'
+    dpa_available: 'moved: present -> absent'
+    publicity_rights: same
+    liability_supercap: same
+    sla_commitment: 'moved: present -> absent'
+    suspension_right: 'moved: present -> absent'
+    renewal_price_increase_cap: same
+    beta_carveout: same
+    cap_basis: 'moved: fees-lookback -> fixed'
+    customer_data_training: 'moved: permitted -> not-addressed'
+- vendor: RingCentral
+  corpus_record: RingCentral
+  supplier: RingCentral UK Limited
+  buyer: RAVEN HOUSING TRUST LIMITED
+  title: Contract for the provision of cloud based telephony and contact centre services
+  notice: https://www.contractsfinder.service.gov.uk/Notice/c46b0650-1c56-4c22-94f6-91c392a94832
+  awarded: '2021-01-26'
+  paper: framework
+  form: whole
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/d708e540-9d4a-49c0-8c0a-894231a81c37
+  sha256: b4cbe7a1c408176b849873533e561668e289ed4299bb5f46fe2bb8945b4695e0
+  words: 17092
+  read: '2026-12-20'
+  segment: enterprise
+  ai_product: false
+  fields:
+    liability_cap:
+      status: present
+      quote: The annual total liability for either Party (excluding liability for
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: present
+      quote: The Buyer can End this Call-Off Contract at any time by giving 30 days’ written notice to the
+    unilateral_amendment:
+      status: absent
+    arbitration:
+      status: unclear
+    class_action_waiver:
+      status: unclear
+    vendor_ip_indemnity:
+      status: present
+      quote: which it may incur at any time from any claim of infringement or alleged infringement of a
+    warranty_disclaimer:
+      status: absent
+    dpa_available:
+      status: present
+      quote: This schedule reproduces the annexes to the GDPR schedule contained within the Framework
+    publicity_rights:
+      status: unclear
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: present
+      quote: exceed One Hundred and Fifty Thousand Pounds (£150,000)
+    sla_commitment:
+      status: unclear
+    sla_credits_sole_remedy:
+      status: unclear
+    breach_notification:
+      status: present
+      quote: or significantly degraded in any way for any reason, then the Supplier will notify the Buyer
+    suspension_right:
+      status: absent
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: absent
+    customer_data_training:
+      value: not-addressed
+    cap_basis: greater-of
+  quotes_not_found: []
+  against_corpus_record:
+    liability_cap: same
+    auto_renewal: 'moved: present -> absent'
+    customer_tfc: 'moved: absent -> present'
+    unilateral_amendment: 'moved: present -> absent'
+    vendor_ip_indemnity: 'moved: absent -> present'
+    warranty_disclaimer: 'moved: present -> absent'
+    dpa_available: same
+    liability_supercap: 'moved: absent -> present'
+    breach_notification: same
+    suspension_right: 'moved: present -> absent'
+    renewal_price_increase_cap: same
+    beta_carveout: same
+    cap_basis: 'moved: fees-lookback -> greater-of'
+    customer_data_training: same
+- vendor: SAP
+  corpus_record: null
+  supplier: SAP (UK) Ltd
+  buyer: H M Revenue & Customs
+  title: SAP Ariba Contract Subscription
+  notice: https://www.contractsfinder.service.gov.uk/Notice/49b9113f-4460-45e2-b07a-194b372ad746
+  awarded: '2021-12-24'
+  paper: vendor
+  form: whole
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/46dbadd6-3def-48f3-a66f-8b7ce2ea125e
+  sha256: 73d8f6e0ecee46457ef6c64f78856eaa03b1dd476ea2db9a0268eea37e1102bd
+  words: 26884
+  read: '2026-12-20'
+  segment: enterprise
+  ai_product: false
+  fields:
+    liability_cap:
+      status: present
+      quote: events (or series of connected events) arising in any twelve (12) month period will not exceed the
+        annual
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: absent
+    unilateral_amendment:
+      status: absent
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: SAP will defend Customer against claims brought against Customer and its Affiliates by any
+    warranty_disclaimer:
+      status: present
+      quote: or warranties, and SAP and its subcontractors disclaim all representations, warranties, terms, conditions
+        or
+    dpa_available:
+      status: present
+      quote: This document (“DPA”) is incorporated into the Agreement and forms
+    publicity_rights:
+      status: absent
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: present
+      quote: “System Availability SLA” means a 99.7% System Availability Percentage during each Month for the production
+    sla_credits_sole_remedy:
+      status: present
+      quote: Customer’s sole and exclusive remedy for SAP’s breach of the SLA is the issuance of a
+    breach_notification:
+      status: present
+      quote: SAP will notify Customer without undue delay after becoming
+    suspension_right:
+      status: present
+      quote: SAP may suspend or limit use of the Cloud Service if continued use may res ult in material harm to
+        the Cloud
+    renewal_price_increase_cap:
+      status: present
+      quote: increase will not exceed XX. Not raising fees is not a waiver of SAP’s right to do so. SAP may increase
+        fees
+    beta_carveout:
+      status: absent
+    sla_termination_right:
+      status: present
+      quote: at least 95% for one (1) calendar month, Customer may terminate its subscriptions for the
+    customer_data_training:
+      value: not-addressed
+    cap_basis: fees-lookback
+    sla_plan_scope: all-paid
+    cap_lookback_months: 12
+    sla_uptime_pct: 99.7
+    sla_max_credit_pct: 100
+  quotes_not_found: []
+  outside_corpus: public terms tried on 2026-11-29 and 2026-12-02 and not obtained (document downloads refused)
+- vendor: Salesforce
+  corpus_record: Salesforce
+  supplier: SALESFORCE UK LIMITED
+  buyer: DEFRA
+  title: CRM software from Salesforce
+  notice: https://www.contractsfinder.service.gov.uk/Notice/0e64fb94-674f-4615-917d-2750b6c10605
+  awarded: '2026-07-09'
+  paper: framework
+  form: overlay
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/890e2a17-fc7c-4799-b570-86e1b5389c89
+  sha256: 8e3218ae42edc04befd09d503d6a24590bf3fe9bd4ac702cd570859002aca769
+  words: 4051
+  read: '2026-12-20'
+  segment: enterprise
+  ai_product: false
+  fields:
+    liability_cap:
+      status: present
+      quote: The limitation of liability for this Call-Off Contract is stated in section 18 of Call-Off
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: unclear
+    unilateral_amendment:
+      status: unclear
+    arbitration:
+      status: unclear
+    class_action_waiver:
+      status: unclear
+    vendor_ip_indemnity:
+      status: unclear
+    warranty_disclaimer:
+      status: unclear
+    dpa_available:
+      status: present
+      quote: processing-addendum.pdf ("DPA") incorporated into this Call-Off Contract by reference.
+    publicity_rights:
+      status: unclear
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: unclear
+    sla_commitment:
+      status: present
+      quote: 1) Availability. SFDC shall make each SLA Service available 99.7% of the time, except as provided below.
+    sla_credits_sole_remedy:
+      status: present
+      quote: termination. The remedies described in this paragraph shall be the sole remedies available to Customer
+        for a
+    breach_notification:
+      status: unclear
+    suspension_right:
+      status: unclear
+    renewal_price_increase_cap:
+      status: unclear
+    beta_carveout:
+      status: present
+      quote: avoidance of doubt, Non-SFDC Applications, Content, and Services designated in writing as beta, limited
+    sla_termination_right:
+      status: present
+      quote: single quarter as applicable), terminate its subscriptions to all the SLA Services of the type that
+        were unavailable
+    customer_data_training:
+      value: unclear
+    sla_plan_scope: all-paid
+    sla_uptime_pct: 99.7
+    sla_max_credit_pct: 33
+  quotes_not_found: []
+  against_corpus_record:
+    liability_cap: same
+    auto_renewal: not in this document
+    dpa_available: same
+    sla_commitment: 'moved: absent -> present'
+    sla_credits_sole_remedy: 'answers: present'
+    beta_carveout: same
+    sla_termination_right: 'answers: present'
+    sla_plan_scope: 'answers: all-paid'
+    sla_uptime_pct: 'answers: 99.7'
+    sla_max_credit_pct: 'answers: 33'
+- vendor: ServiceNow
+  corpus_record: null
+  supplier: ServiceNow
+  buyer: DEPARTMENT FOR WORK AND PENSIONS
+  title: ITSM Toolset Service and Implementation Support
+  notice: https://www.contractsfinder.service.gov.uk/Notice/a69eaecd-30c2-40d1-8171-aa3fb3a7e5ab
+  awarded: '2015-03-27'
+  paper: buyer
+  form: whole
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/f9cae618-1c2e-42ef-b9ac-19617bebf93f
+  sha256: 11084c5654c16634b8002e2e7dfbcb6af474f2e3088179e62ccddc5bd6fed79b
+  words: 38188
+  read: '2026-12-20'
+  segment: enterprise
+  ai_product: false
+  fields:
+    liability_cap:
+      status: present
+      quote: Year, an amount equal to 150% of the Charges paid and/or due to be paid to the Supplier under this
+        Agreement in the Contract Year immediately preceding the occurrence of the Default
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: present
+      quote: 'The Authority may terminate this Agreement by issuing a Termination Notice to the Supplier: (a) for
+        convenience at any time;'
+    unilateral_amendment:
+      status: absent
+    arbitration:
+      status: unclear
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: and each other Indemnified Person indemnified, against all Losses incurred by, awarded against or agreed
+        to be paid by an Indemnified Person arising from an IPRs Claim.
+    warranty_disclaimer:
+      status: present
+      quote: all warranties and conditions whether express or implied by statute, common law or otherwise are hereby
+        excluded to the extent permitted by Law.
+    dpa_available:
+      status: present
+      quote: acknowledge that the Authority is a Data Controller and that the Supplier is a Data Processor.
+    publicity_rights:
+      status: absent
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: present
+      quote: wilful repudiatory breach of this Agreement, the references in such Clause to 150% shall be deemed
+        to be references to 200%.
+    sla_commitment:
+      status: unclear
+    sla_credits_sole_remedy:
+      status: present
+      quote: 'Service Credits shall be the Authority’s exclusive financial remedy for a Service Level Failure except
+        where:'
+    breach_notification:
+      status: present
+      quote: immediately notify the Disclosing Party if it suspects or becomes aware of any unauthorised access,
+        copying, use or disclosure in any form of any of the Disclosing Party’s Confidential Information.
+    suspension_right:
+      status: absent
+    renewal_price_increase_cap:
+      status: unclear
+    beta_carveout:
+      status: absent
+    customer_data_training:
+      value: not-addressed
+    cap_basis: fees-lookback
+    cap_lookback_months: 12
+  quotes_not_found: []
+  outside_corpus: public terms tried on 2026-11-29, 2026-12-02 and 2026-12-19 and not obtained (the site refuses
+    automated clients)
+- vendor: Thomson Reuters (CoCounsel)
+  corpus_record: Thomson Reuters (CoCounsel)
+  supplier: Thomson Reuters (Professional) UK Limited
+  buyer: Ministry of Justice
+  title: Enhancement and Support Service contract for HMCTS CE-File 2024
+  notice: https://www.contractsfinder.service.gov.uk/Notice/56587a6b-395d-4c7c-9e7c-54f553ecab8b
+  awarded: '2024-06-07'
+  paper: framework
+  form: whole
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/cc0b6ed5-58e7-4d2b-b578-18c622a48484
+  sha256: b20ef60bc503e76446c96236299dd9af9861409fb35177e5316f875ead6130f4
+  words: 8507
+  read: '2026-12-20'
+  segment: enterprise
+  ai_product: false
+  fields:
+    liability_cap:
+      status: present
+      quote: greater of five hundred thousand pounds (£500,000) or one hundred and twenty-five per
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: present
+      quote: The Buyer can End this Call-Off Contract at any time by giving 30 days
+    unilateral_amendment:
+      status: absent
+    arbitration:
+      status: unclear
+    class_action_waiver:
+      status: unclear
+    vendor_ip_indemnity:
+      status: present
+      quote: The Supplier will, on written demand, fully indemnify the Buyer for all Losses which it may
+    warranty_disclaimer:
+      status: unclear
+    dpa_available:
+      status: present
+      quote: Pursuant to clause 2.1 and for the avoidance of doubt, clause 28 of the Framework
+    publicity_rights:
+      status: absent
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: unclear
+    sla_commitment:
+      status: unclear
+    sla_credits_sole_remedy:
+      status: unclear
+    breach_notification:
+      status: present
+      quote: If the Supplier suspects that the Buyer Data has or may become corrupted, lost, breached
+    suspension_right:
+      status: absent
+    renewal_price_increase_cap:
+      status: unclear
+    beta_carveout:
+      status: absent
+    customer_data_training:
+      value: not-addressed
+    cap_basis: greater-of
+  quotes_not_found: []
+  note: for a court e-filing system, not the product of the corpus record
+  against_corpus_record:
+    liability_cap: same
+    auto_renewal: 'moved: present -> absent'
+    customer_tfc: 'moved: absent -> present'
+    unilateral_amendment: 'moved: present -> absent'
+    vendor_ip_indemnity: same
+    dpa_available: same
+    publicity_rights: 'moved: present -> absent'
+    breach_notification: same
+    suspension_right: 'moved: present -> absent'
+    beta_carveout: 'moved: present -> absent'
+    cap_basis: 'moved: fees-lookback -> greater-of'
+    customer_data_training: 'moved: no-training -> not-addressed'
+- vendor: Workday
+  corpus_record: Workday
+  supplier: WORKDAY LIMITED
+  buyer: Crown Commercial Service
+  title: The Provision of Workday Licences
+  notice: https://www.contractsfinder.service.gov.uk/Notice/4e19c982-ddae-4634-b73b-1f2a89fa357b
+  awarded: '2026-01-09'
+  paper: framework
+  form: whole
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/d4107c01-a1e4-4191-b875-119e45ab9384
+  sha256: 5211931d656ea2a6c234a95a8279769c202c18226ed75811623e960733674f7a
+  words: 29156
+  read: '2026-12-20'
+  segment: enterprise
+  ai_product: false
+  fields:
+    liability_cap:
+      status: present
+      quote: shall not exceed the greater of five hundred thousand pounds (£500,000) or one hundred and twenty-five
+        per cent (125%) of the Charges paid and/or
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: present
+      quote: The notice period for the Buyer is a maximum of 30 days from the date of written notice for Ending
+        without cause (as per clause 18.1).
+    unilateral_amendment:
+      status: absent
+    arbitration:
+      status: unclear
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: The Supplier will, on written demand, fully indemnify the Buyer for all Losses which it may incur at
+        any time from any claim of infringement or alleged
+    warranty_disclaimer:
+      status: unclear
+    dpa_available:
+      status: present
+      quote: Pursuant to clause 2.1 and for the avoidance of doubt, clause 28 of the Framework Agreement is incorporated
+        into this Call-Off Contract.
+    publicity_rights:
+      status: absent
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: unclear
+    sla_commitment:
+      status: unclear
+    sla_credits_sole_remedy:
+      status: unclear
+    breach_notification:
+      status: present
+      quote: The Supplier will immediately notify the Buyer of any breach of security of Buyer’s Confidential Information.
+    suspension_right:
+      status: absent
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: absent
+    customer_data_training:
+      value: not-addressed
+    cap_basis: greater-of
+  quotes_not_found: []
+  against_corpus_record:
+    liability_cap: same
+    auto_renewal: same
+    customer_tfc: 'moved: absent -> present'
+    unilateral_amendment: 'moved: present -> absent'
+    class_action_waiver: same
+    vendor_ip_indemnity: same
+    dpa_available: same
+    publicity_rights: same
+    breach_notification: same
+    suspension_right: 'moved: present -> absent'
+    renewal_price_increase_cap: same
+    beta_carveout: same
+    cap_basis: 'moved: fees-lookback -> greater-of'
+    customer_data_training: same
+- vendor: Zendesk
+  corpus_record: Zendesk
+  supplier: Zendesk Inc.
+  buyer: Department for International Trade
+  title: Department for Business and Trade - Zendesk 2024 - 2026
+  notice: https://www.contractsfinder.service.gov.uk/Notice/27d70489-cfb0-4a99-91d2-6a836cea7c01
+  awarded: '2024-10-30'
+  paper: framework
+  form: whole
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/c070fa2d-9b37-46fd-badd-264b569c28fc
+  sha256: 5d5438107356d68077ed6f30ec4cd5d5692750e4b20d233084ecd298c47cbdfc
+  words: 17531
+  read: '2026-12-20'
+  segment: enterprise
+  ai_product: false
+  fields:
+    liability_cap:
+      status: present
+      quote: greater of five hundred thousand pounds (£500,000) or one hundred and twenty-five per
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: present
+      quote: The Buyer can End this Call-Off Contract at any time by giving 30 days’ written notice to the
+    unilateral_amendment:
+      status: absent
+    arbitration:
+      status: unclear
+    class_action_waiver:
+      status: unclear
+    vendor_ip_indemnity:
+      status: present
+      quote: The Supplier will, on written demand, fully indemnify the Buyer for all Losses which it may
+    warranty_disclaimer:
+      status: absent
+    dpa_available:
+      status: present
+      quote: This schedule reproduces the annexes to the UK GDPR schedule contained within the Framework
+    publicity_rights:
+      status: absent
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: present
+      quote: Party will not exceed £1,000,000 per year.
+    sla_commitment:
+      status: absent
+    sla_credits_sole_remedy:
+      status: not-applicable
+    breach_notification:
+      status: present
+      quote: significantly degraded in any way for any reason, then the Supplier will notify the Buyer
+    suspension_right:
+      status: absent
+    renewal_price_increase_cap:
+      status: absent
+    beta_carveout:
+      status: absent
+    customer_data_training:
+      value: not-addressed
+    cap_basis: greater-of
+  quotes_not_found: []
+  against_corpus_record:
+    liability_cap: same
+    auto_renewal: 'moved: present -> absent'
+    customer_tfc: 'moved: absent -> present'
+    unilateral_amendment: 'moved: present -> absent'
+    vendor_ip_indemnity: same
+    warranty_disclaimer: 'moved: present -> absent'
+    dpa_available: same
+    publicity_rights: same
+    liability_supercap: 'moved: absent -> present'
+    sla_commitment: 'answers: absent'
+    breach_notification: same
+    suspension_right: 'moved: present -> absent'
+    renewal_price_increase_cap: same
+    beta_carveout: 'moved: present -> absent'
+    cap_basis: 'moved: fees-lookback -> greater-of'
+    customer_data_training: same
+- vendor: Zoom
+  corpus_record: Zoom
+  supplier: Zoom Video Communications
+  buyer: Cabinet Office
+  title: Provision of Zoom Licenses
+  notice: https://www.contractsfinder.service.gov.uk/Notice/8c25044a-56f1-4d2c-a0a1-71fd394ee6a4
+  awarded: '2021-07-16'
+  paper: framework
+  form: whole
+  url: https://www.contractsfinder.service.gov.uk/Notice/Attachment/c23ab1eb-b0e0-4572-9f40-bbf71e728c6a
+  sha256: 70b26caaaf3af55ffa07917745433c67b6155e1a567f5d079574053fdc0cb171
+  words: 12596
+  read: '2026-12-20'
+  segment: enterprise
+  ai_product: false
+  fields:
+    liability_cap:
+      status: present
+      quote: greater of £100,000 or 125% of the Charges payable by the
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: present
+      quote: The Buyer can End this Call-Off Contract at any time by giving 30 days
+    unilateral_amendment:
+      status: absent
+    arbitration:
+      status: unclear
+    class_action_waiver:
+      status: unclear
+    vendor_ip_indemnity:
+      status: present
+      quote: The Supplier will, on written demand, fully indemnify the Buyer and the Crown for all
+    warranty_disclaimer:
+      status: unclear
+    dpa_available:
+      status: present
+      quote: Pursuant to clause 2.1 and for the avoidance of doubt, clauses 8.59 and 8.60 of the
+    publicity_rights:
+      status: unclear
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    model_deprecation_notice:
+      status: not-applicable
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: unclear
+    sla_credits_sole_remedy:
+      status: unclear
+    breach_notification:
+      status: present
+      quote: If the Supplier suspects that the Buyer Data has or may become corrupted, lost,
+    suspension_right:
+      status: absent
+    renewal_price_increase_cap:
+      status: unclear
+    beta_carveout:
+      status: absent
+    customer_data_training:
+      value: not-addressed
+    cap_basis: greater-of
+  quotes_not_found: []
+  against_corpus_record:
+    liability_cap: same
+    auto_renewal: 'moved: present -> absent'
+    customer_tfc: 'moved: absent -> present'
+    unilateral_amendment: 'moved: present -> absent'
+    vendor_ip_indemnity: 'moved: absent -> present'
+    dpa_available: same
+    liability_supercap: same
+    breach_notification: same
+    suspension_right: 'moved: present -> absent'
+    beta_carveout: 'moved: present -> absent'
+    cap_basis: 'moved: fees-lookback -> greater-of'
+    customer_data_training: 'moved: no-training -> not-addressed'

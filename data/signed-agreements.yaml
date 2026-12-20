@@ -689,6 +689,232 @@ agreements:
       breach_notification: Appendix A is now read and contains no security-incident notification duty; the answer depends
         on the unread Data Processing Agreement for Oracle Services (and Service Specifications), which take precedence for
         cloud services.
+- agreement: Texas DIR × Cisco (DIR-CPO-5347)
+  kind: vendor-negotiated
+  buyer: Texas Department of Information Resources
+  vendor: Cisco
+  corpus_vendor: Cisco
+  contract_id: DIR-CPO-5347
+  contract_page: https://dir.texas.gov/contracts/dir-cpo-5347
+  retrieved: '2026-12-20'
+  documents:
+  - name: contract
+    title: DIR-CPO-5347 Contract.pdf
+    url: https://txdir.widen.net/view/pdf/q818f2sqpq/DIR-CPO-5347-Contract.pdf?t.download=true&u=tmwul0
+  - name: end-user-terms
+    title: DIR-CPO-5347 Appendix D End User Terms.pdf
+    url: https://txdir.widen.net/view/pdf/r8nkk5fl17/DIR-CPO-5347-Appendix-D-End-User-Terms.pdf?t.download=true&u=tmwul0
+  - name: appendix-a
+    title: DIR-CPO-5347 Appendix A Standard Terms and Conditions.pdf
+    url: https://txdir.widen.net/view/pdf/mrzyghc46i/DIR-CPO-5347-Appendix-A-Standard-Terms-and-Conditions.pdf?t.download=true&u=tmwul0
+  - name: services-agreement
+    title: DIR-CPO-5347 Appendix E Services Agreement.pdf
+    url: https://txdir.widen.net/view/pdf/bzuamxk8en/DIR-CPO-5347-Appendix-E-Services-Agreement.pdf?t.download=true&u=tmwul0
+  license: public procurement record (State of Texas); brief excerpts for audit
+  document_date: signed 12/20/2024 by Cisco and 1/7/2025 by DIR
+  governing_law: Texas
+  order_of_precedence:
+    statement: The DIR Contract controls, then Appendix A (DIR Standard Terms and Conditions), with Cisco's End User Terms
+      (Appendix D) fifth and its Services Agreement template (Appendix E) sixth; the DIR Contract also supersedes conflicting
+      or additional terms in any additional agreement, click-wrap terms and linked documents included.
+    quote: 'the order of precedence shall be as follows: 1. this Contract; 2. Appendix A, Standard Terms and Conditions;'
+    quote_source: contract
+  fields:
+    liability_cap:
+      status: present
+      quote: Successful Respondent’s aggregate liability to each individual purchasing Customer for damages of any kind under
+        the Contract shall not exceed two times (2x) the total value of the individual purchasing Customer’s Purchase Order
+        under the Contract.
+      quote_source: contract
+    cap_basis: other
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: present
+      quote: A Customer may terminate a Purchase Order by giving the other party thirty (30) calendar days’ written notice.
+      quote_source: contract
+    unilateral_amendment:
+      status: absent
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: any and all third party claims involving infringement of United States patents, copyrights, trade and service
+        marks, and any other intellectual or intangible property rights
+      quote_source: contract
+    warranty_disclaimer:
+      status: present
+      quote: Except as provided in Section 10.2 above, and to the extent allowed by law, Cisco makes no express or implied
+        warranties of any kind regarding the Cisco Offers.
+      quote_source: end-user-terms
+    dpa_available:
+      status: present
+      quote: the Data Processing Terms for Personal Data (which are incorporated by reference);
+      quote_source: end-user-terms
+    publicity_rights:
+      status: absent
+    customer_data_training:
+      value: not-addressed
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: unclear
+    sla_credits_sole_remedy:
+      status: unclear
+    breach_notification:
+      status: unclear
+    suspension_right:
+      status: present
+      quote: Cisco may suspend Your access to Software or Subscription Offers if it reasonably believes that You or an Authorized
+        User have materially breached sections 2.2 (Limits on usage) or 2.3 (Acceptable use).
+      quote_source: end-user-terms
+    renewal_price_increase_cap:
+      status: absent
+    model_deprecation_notice:
+      status: not-applicable
+    beta_carveout:
+      status: present
+      quote: Unless agreed by Cisco in writing or required by law, Free Trials are provided “AS-IS” without any express or
+        implied warranties.
+      quote_source: end-user-terms
+  departures:
+  - topic: Governing law and venue
+    what: The End User Terms' governing-law clause names Texas law and takes venue from the State's standard terms (Travis
+      County state courts where a state agency is a party).
+    quote: These terms, and any disputes arising from them, are subject to the governing law of the State of Texas and exclusive
+      jurisdiction and venue in accordance with Section 4.6, Appendix A DIR Contract No. DIR-CPO-5347.
+    quote_source: end-user-terms
+  - topic: Liability cap set by the State's contract
+    what: The End User Terms' liability section is a cross-reference; the DIR Contract sets the cap at twice the whole value
+      of the Customer's Purchase Order over its life, with no twelve-month lookback.
+    quote: Such value includes all amounts to be paid over the life of the Purchase Order to Successful Respondent by such
+      Customer as described in the Purchase Order.
+    quote_source: contract
+  - topic: Vendor indemnity for a data breach, with stated remedies
+    what: Cisco defends third-party claims arising from a breach of its security obligations and pays judgments, regulators'
+      fines, settlements, the cost of notifying individuals and a year of credit monitoring.
+    quote: one (1) year of credit monitoring services for individuals affected by the unauthorized access of data.
+    quote_source: contract
+  - topic: Vendor cannot change the terms alone
+    what: The terms for an Order are the version published with the DIR Contract when the Order is placed, and changes
+      follow the State's amendment clause (mutual written agreement of DIR and Cisco).
+    quote: The version of the End User Terms applicable to Your Order is the version published as Appendix D under DIR Contract
+      No. DIR-CPO-5347 at the time the Order is placed.
+    quote_source: end-user-terms
+  - topic: Click-wrap and linked terms cannot reduce the Customer's rights
+    what: Any additional agreement that lessens the Customer's rights or adds to its obligations is void, and Cisco must
+      still perform the order.
+    quote: 'Successful Respondent shall not require any Additional Agreement that: i) diminishes the rights, benefits, or
+      protections of Customer'
+    quote_source: contract
+  - topic: Data kept in the contiguous United States
+    what: State of Texas Customers' data is stored and processed only in the contiguous United States unless the Customer
+      orders otherwise.
+    quote: all data for State of Texas Customers shall remain, and be stored always and exclusively within the contiguous
+      United States.
+    quote_source: contract
+  - topic: Most-favoured pricing
+    what: A lower price given to an eligible customer outside the contract, on the same terms, becomes the contract price
+      going forward.
+    quote: then the available price of such products and services under this Contract shall be adjusted to that lower price
+      prospectively
+    quote_source: contract
+  - topic: Price increases need the State's approval
+    what: Cisco may change prices only as its list price changes, at fixed discount levels, and DIR may require an unreasonable
+      increase to be reversed or the product removed.
+    quote: If DIR, in its sole discretion, finds that the price of a product or service has been increased unreasonably, DIR
+      may request that Successful Respondent reduce the pricing for the product or service to the level published before
+      such revision.
+    quote_source: contract
+  - topic: No publicity without permission
+    what: Neither party may publicise the Customer's use of Cisco's products without the other's written permission.
+    quote: Neither party will issue any press release or other publications regarding Your use of Cisco Offers without the
+      other party’s advance written permission.
+    quote_source: end-user-terms
+  - topic: Termination for non-appropriation
+    what: A Customer may terminate a Purchase Order on ten days' notice if funds are not appropriated.
+    quote: Customers may terminate Purchase Orders if funds sufficient to pay its obligations under the Contract are not appropriated
+    quote_source: contract
+  - topic: Vendor answers for its resellers
+    what: Cisco is liable for the performance of the resellers it designates to fulfil orders.
+    quote: Successful Respondent shall be fully liable for its Order Fulfillers’ performance under and compliance with the
+      terms and conditions of this Contract.
+    quote_source: contract
+  - topic: Customer may terminate where force majeure prevents timely delivery
+    what: Force majeure excuses performance, but the Customer may still terminate an order that cannot be delivered in time.
+    quote: a Customer may terminate a Purchase Order if it is determined by such Customer that Successful Respondent will
+      not be able to deliver services in a timely manner to meet the business needs of such Customer.
+    quote_source: contract
+  exceptions_in_vendor_favour:
+  - appendix_section: 10.1.1 Indemnities by Successful Respondent
+    what: Appendix A's indemnity for any acts or omissions becomes one for negligent acts or omissions and wilful misconduct,
+      limited to third-party claims; its indemnity for any breach, disclosure or exposure of data becomes a defence of third-party
+      claims from a breach of Cisco's security obligations, with four listed heads of loss.
+    quote: resulting from a breach by Successful Respondent of its security obligations as set forth in the Contract or Customer’s
+      Purchase Order (a “Data Breach”)
+    quote_source: contract
+  - appendix_section: 10.12 Limitation of Liability
+    what: Appendix A lets a Purchase Order set a cap no lower than twice its value and keeps all indemnities and disclosures
+      of confidential information outside any cap. The DIR Contract fixes the cap at twice the Purchase Order's value, drops
+      the carve-out for indemnities and puts a Data Breach inside the cap.
+    quote: disclosures of confidential information (excluding a Data Breach, as defined in Section 10.1.1.B)
+    quote_source: contract
+  - appendix_section: 10.1.2 Infringements
+    what: Five exclusions from the infringement indemnity are added, among them use of a Cisco product with non-Cisco products.
+    quote: combination, operation, or use of the Cisco product with non-Cisco products, software, content or business processes
+    quote_source: contract
+  - appendix_section: 4.9 Data Location
+    what: Support, configuration, performance-monitoring and security-threat data are taken out of the United States-only
+      rule.
+    quote: necessary to enable provisioning of the services, including security features of the solutions, shall not be subject
+      to this requirement
+    quote_source: contract
+  - appendix_section: 10.2 Property Damage
+    what: Repair or replacement at commercially reasonable third-party cost becomes the sole remedy for damage to tangible
+      property, and data is excluded.
+    quote: THE FOREGOING SHALL CONSTITUTE CUSTOMER’S, OR STATE’S, AS APPLICABLE, SOLE AND EXCLUSIVE REMEDY FOR SUCH PROPERTY
+      DAMAGE CLAIMS.
+    quote_source: contract
+  - appendix_section: 13 Warranty
+    what: Appendix A's warranty section is removed, leaving the warranties and the disclaimer in Cisco's End User Terms.
+    quote: Appendix A, Section 13, Warranty, is hereby deleted and replaced in its entirety as follows
+    quote_source: contract
+  standard_terms_appendix:
+    title: Appendix A Standard Contract Terms and Conditions
+    version: <Rev December 2021>
+    read: '2026-12-20'
+    confirmed_absent:
+    - auto_renewal
+    - arbitration
+    - class_action_waiver
+    - publicity_rights
+    - renewal_price_increase_cap
+    still_unclear:
+      sla_commitment: The End User Terms say Cisco Offers will comply with the service level agreement in the Offer Description
+        for each product; the Offer Descriptions are web documents and were not read.
+      sla_credits_sole_remedy: Same unread Offer Descriptions.
+      breach_notification: Neither the DIR Contract, Appendix A nor the End User Terms sets a duty to notify a security incident;
+        the answer depends on Cisco's Data Processing Terms and Information Security Exhibit, incorporated by reference and
+        not read.
+  notes: 'Signed bundle = the DIR Contract, Appendix A (the State''s standard terms, December 2021 revision), Appendix D
+    (Cisco''s End User Terms, document version 3.1 of January 2024, rewritten for this contract) and Appendix E (a services
+    agreement template, read only for its liability clause, which also points to Appendix A s.10.12). Fields are scored
+    for software and cloud subscriptions bought under the End User Terms; the contract also covers hardware and leasing
+    (Appendices F and G, not read). Read once by one reader, with every quote checked mechanically against the text of
+    the PDFs; no second reading. auto_renewal: the master contract itself renews automatically unless either party gives
+    60 days'' notice, but nothing read renews a Customer''s subscription, so the field is absent as in the other two
+    DIR records. unilateral_amendment: Cisco may change the features of a subscription service (End User Terms s.2.8)
+    but not the terms. liability_supercap: absent because a data breach is inside the general cap, where Cisco''s public
+    terms give data claims a higher cap of their own; the general cap here is on a different base (twice the whole order
+    value) from the public terms'' twelve months of fees, so which is larger depends on the length of the order.
+    beta_carveout: the End User Terms define a Free Trial to include beta use. The Amendment 1 on the contract page
+    (Executive Order GA-48 certifications) changes no scored field.'
 - agreement: NASPO ValuePoint Cloud & Software Solutions master agreement (2026-2036)
   kind: buyer-master
   buyer: State of Utah, Division of Purchasing (Lead State), acting in cooperation with NASPO ValuePoint

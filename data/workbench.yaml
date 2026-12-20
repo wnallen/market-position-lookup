@@ -225,7 +225,8 @@ field_groups:
     fields: [auto_renewal, renewal_notice_days, renewal_price_increase_cap, customer_tfc,
              suspension_right, unilateral_amendment]
   - title: Service and warranty
-    fields: [sla_commitment, sla_credits_sole_remedy, warranty_disclaimer, beta_carveout]
+    fields: [sla_commitment, sla_uptime_pct, sla_max_credit_pct, sla_credits_sole_remedy,
+             sla_termination_right, sla_plan_scope, warranty_disclaimer, beta_carveout]
   - title: Data and AI
     fields: [dpa_available, breach_notification, breach_notification_hours,
              customer_data_training, output_ownership, output_ip_indemnity,
@@ -236,11 +237,17 @@ field_groups:
 # signed-agreement field -> the position that measures it in vendor opening paper, where the
 # name is not simply vendor-<field>.
 field_positions:
+  sla_uptime_pct: vendor-sla-uptime-magnitude
+  sla_max_credit_pct: vendor-sla-max-credit-magnitude
   cap_lookback_months: vendor-cap-lookback-magnitude
   breach_notification_hours: vendor-breach-notification-magnitude
   renewal_notice_days: vendor-renewal-notice-magnitude
 
 field_labels:
+  sla_uptime_pct: Uptime commitment (%)
+  sla_max_credit_pct: Service credit ceiling (%)
+  sla_termination_right: Termination for repeated SLA failure
+  sla_plan_scope: Plans the SLA covers
   liability_cap: Liability cap
   cap_basis: Cap basis
   cap_lookback_months: Cap lookback (months)

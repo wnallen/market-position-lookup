@@ -90,6 +90,7 @@ corpora:
     signed_agreements:
     - Texas DIR × Amazon Web Services (DIR-CPO-5172)
     - Texas DIR × Oracle (DIR-CPO-5439)
+    - Texas DIR × Cisco (DIR-CPO-5347)
     - NASPO ValuePoint Cloud & Software Solutions master agreement (2026-2036)
     - NASPO ValuePoint Cloud Solutions master agreement (2016)
     - Google Cloud × Block.one (Google Cloud Master Agreement)
@@ -6908,6 +6909,13 @@ positions:
       position: present
       quote: SHALL BE LIMITED TO (i) TWO (2) TIMES THE FEES PAID AND PAYABLE BY CUSTOMER UNDER THE APPLICABLE PURCHASE
         ORDER FOR THE SERVICE GIVING RISE TO THE LIABILITY DURING THE TWELVE MONTH PERIOD
+    - agreement: Texas DIR × Cisco (DIR-CPO-5347)
+      kind: vendor-negotiated
+      position: present
+      quote: Successful Respondent’s aggregate liability to each individual purchasing Customer for damages of any
+        kind under the Contract shall not exceed two times (2x) the total value of the individual purchasing Customer’s
+        Purchase Order under the Contract.
+      opening: present
     - agreement: NASPO ValuePoint Cloud & Software Solutions master agreement (2026-2036)
       kind: buyer-master
       position: absent
@@ -7796,6 +7804,10 @@ positions:
     - agreement: Texas DIR × Oracle (DIR-CPO-5439)
       kind: vendor-negotiated
       position: absent
+    - agreement: Texas DIR × Cisco (DIR-CPO-5347)
+      kind: vendor-negotiated
+      position: absent
+      opening: unclear
     - agreement: NASPO ValuePoint Cloud & Software Solutions master agreement (2026-2036)
       kind: buyer-master
       position: absent
@@ -8484,6 +8496,12 @@ positions:
       position: present
       quote: A Customer may terminate a Purchase Order for services by giving the other party thirty (30) calendar
         days’ written notice.
+    - agreement: Texas DIR × Cisco (DIR-CPO-5347)
+      kind: vendor-negotiated
+      position: present
+      quote: A Customer may terminate a Purchase Order by giving the other party thirty (30) calendar days’ written
+        notice.
+      opening: absent
     - agreement: NASPO ValuePoint Cloud & Software Solutions master agreement (2026-2036)
       kind: buyer-master
       position: present
@@ -9271,6 +9289,10 @@ positions:
       position: present
       quote: however, Oracle may update the Service Specifications, including by posting updated documents on Oracle’s
         websites.
+    - agreement: Texas DIR × Cisco (DIR-CPO-5347)
+      kind: vendor-negotiated
+      position: absent
+      opening: present
     - agreement: NASPO ValuePoint Cloud & Software Solutions master agreement (2026-2036)
       kind: buyer-master
       position: absent
@@ -9945,6 +9967,10 @@ positions:
     - agreement: Texas DIR × Oracle (DIR-CPO-5439)
       kind: vendor-negotiated
       position: absent
+    - agreement: Texas DIR × Cisco (DIR-CPO-5347)
+      kind: vendor-negotiated
+      position: absent
+      opening: absent
     - agreement: NASPO ValuePoint Cloud & Software Solutions master agreement (2026-2036)
       kind: buyer-master
       position: absent
@@ -10639,6 +10665,10 @@ positions:
     - agreement: Texas DIR × Oracle (DIR-CPO-5439)
       kind: vendor-negotiated
       position: absent
+    - agreement: Texas DIR × Cisco (DIR-CPO-5347)
+      kind: vendor-negotiated
+      position: absent
+      opening: absent
     - agreement: NASPO ValuePoint Cloud & Software Solutions master agreement (2026-2036)
       kind: buyer-master
       position: absent
@@ -11470,6 +11500,12 @@ positions:
       position: present
       quote: any and all third party claims alleging infringement of United States patents, copyrights, trade and
         service marks, and any other intellectual or intangible property rights
+    - agreement: Texas DIR × Cisco (DIR-CPO-5347)
+      kind: vendor-negotiated
+      position: present
+      quote: any and all third party claims involving infringement of United States patents, copyrights, trade and
+        service marks, and any other intellectual or intangible property rights
+      opening: present
     - agreement: NASPO ValuePoint Cloud & Software Solutions master agreement (2026-2036)
       kind: buyer-master
       position: present
@@ -12367,6 +12403,12 @@ positions:
       position: present
       quote: THESE WARRANTIES ARE EXCLUSIVE AND THERE ARE NO OTHER EXPRESS OR IMPLIED WARRANTIES OR CONDITIONS,
         INCLUDING FOR SOFTWARE, HARDWARE, SYSTEMS, NETWORKS OR ENVIRONMENTS OR FOR MERCHANTABILITY
+    - agreement: Texas DIR × Cisco (DIR-CPO-5347)
+      kind: vendor-negotiated
+      position: present
+      quote: Except as provided in Section 10.2 above, and to the extent allowed by law, Cisco makes no express
+        or implied warranties of any kind regarding the Cisco Offers.
+      opening: present
     - agreement: NASPO ValuePoint Cloud & Software Solutions master agreement (2026-2036)
       kind: buyer-master
       position: absent
@@ -13233,6 +13275,11 @@ positions:
       position: present
       quote: the applicable version of the Data Processing Agreement for Oracle Services (the “Data Processing Agreement”),
         unless stated otherwise in Your order.
+    - agreement: Texas DIR × Cisco (DIR-CPO-5347)
+      kind: vendor-negotiated
+      position: present
+      quote: the Data Processing Terms for Personal Data (which are incorporated by reference);
+      opening: present
     - agreement: NASPO ValuePoint Cloud & Software Solutions master agreement (2026-2036)
       kind: buyer-master
       position: present
@@ -13973,6 +14020,10 @@ positions:
     - agreement: Texas DIR × Oracle (DIR-CPO-5439)
       kind: vendor-negotiated
       position: absent
+    - agreement: Texas DIR × Cisco (DIR-CPO-5347)
+      kind: vendor-negotiated
+      position: absent
+      opening: absent
     - agreement: NASPO ValuePoint Cloud & Software Solutions master agreement (2026-2036)
       kind: buyer-master
       position: absent
@@ -15981,6 +16032,10 @@ positions:
       position: present
       quote: SHALL BE LIMITED TO (i) THREE (3) TIMES THE TOTAL AMOUNTS PAID AND PAYABLE TO SUCCESSFUL RESPONDENT
         FOR THE CLOUD SERVICES GIVING RISE TO SUCH CLAIM
+    - agreement: Texas DIR × Cisco (DIR-CPO-5347)
+      kind: vendor-negotiated
+      position: absent
+      opening: present
     - agreement: NASPO ValuePoint Cloud & Software Solutions master agreement (2026-2036)
       kind: buyer-master
       position: absent
@@ -18714,6 +18769,12 @@ positions:
       quote: 'We may suspend Your and/ or Your Users’ access to, or use of, the Services if we believe that: ...
         When reasonably practicable and lawfully permitted, we will provide You with advance notice of any such
         suspension.'
+    - agreement: Texas DIR × Cisco (DIR-CPO-5347)
+      kind: vendor-negotiated
+      position: present
+      quote: Cisco may suspend Your access to Software or Subscription Offers if it reasonably believes that You
+        or an Authorized User have materially breached sections 2.2 (Limits on usage) or 2.3 (Acceptable use).
+      opening: present
     - agreement: NASPO ValuePoint Cloud & Software Solutions master agreement (2026-2036)
       kind: buyer-master
       position: absent
@@ -19354,6 +19415,10 @@ positions:
     - agreement: Texas DIR × Oracle (DIR-CPO-5439)
       kind: vendor-negotiated
       position: absent
+    - agreement: Texas DIR × Cisco (DIR-CPO-5347)
+      kind: vendor-negotiated
+      position: absent
+      opening: absent
     - agreement: NASPO ValuePoint Cloud & Software Solutions master agreement (2026-2036)
       kind: buyer-master
       position: absent
@@ -20024,6 +20089,12 @@ positions:
     - agreement: Texas DIR × Oracle (DIR-CPO-5439)
       kind: vendor-negotiated
       position: absent
+    - agreement: Texas DIR × Cisco (DIR-CPO-5347)
+      kind: vendor-negotiated
+      position: present
+      quote: Unless agreed by Cisco in writing or required by law, Free Trials are provided “AS-IS” without any
+        express or implied warranties.
+      opening: present
     - agreement: NASPO ValuePoint Cloud & Software Solutions master agreement (2026-2036)
       kind: buyer-master
       position: absent
@@ -29554,6 +29625,10 @@ positions:
     - agreement: Texas DIR × Oracle (DIR-CPO-5439)
       kind: vendor-negotiated
       position: not-addressed
+    - agreement: Texas DIR × Cisco (DIR-CPO-5347)
+      kind: vendor-negotiated
+      position: not-addressed
+      opening: unclear
     - agreement: NASPO ValuePoint Cloud & Software Solutions master agreement (2026-2036)
       kind: buyer-master
       position: opt-in

@@ -343,6 +343,7 @@ details.cal ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); displ
 
 details.vq { display: grid; gap: 10px; }
 details.vq summary { cursor: pointer; font-size: .875rem; font-weight: 600; color: var(--pencil); padding: 6px 0; }
+details.vrow summary { cursor: pointer; font-size: .9rem; }
 details.vq[open] summary { margin-bottom: 8px; }
 details.vq blockquote.ex { margin-bottom: 10px; }
 
@@ -533,7 +534,7 @@ table.grid th[aria-sort="ascending"] button::after { content: " ↑"; }
 .mv { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 14px; padding: 10px 0; border-top: 1px solid var(--rule); max-width: 86ch; }
 .mv .arrow { font-weight: 600; white-space: nowrap; }
 .mv .dir { font-size: .8125rem; border-radius: 6px; padding: 1px 8px; align-self: start; white-space: nowrap; }
-.mv .dir.c { background: var(--good-wash); } .mv .dir.v { background: var(--crit-wash); } .mv .dir.n { background: var(--sunk); color: var(--muted); }
+.mv .dir.c { background: var(--good-wash); } .mv .dir.v { background: var(--crit-wash); } .mv .dir.n, .mv .dir.r, .mv .dir.t { background: var(--sunk); color: var(--muted); }
 .mv .qt { grid-column: 1 / -1; }
 
 /* ---------- issues list intake ---------- */
@@ -1894,7 +1895,53 @@ function renderVendor() {
   } else sg.appendChild(h("p", { class: "hyp" }, "No executed agreement with this vendor is in the index."));
   if ((v.buyer || []).length) sg.appendChild(h("p", { class: "hyp" }, "As a buyer, this company signed: ", v.buyer.map(function (b, i) { return [i ? " · " : "", b.id ? h("a", { href: "#a/" + b.id }, b.name) : b.name]; })));
   kids.push(sg);
+  var pb = publicBlock(v); if (pb) kids.push(pb);
   return h("div", { class: "pane-in" }, kids);
+}
+/* What the vendor signed with public buyers: its GSA-approved agreement, one UK contract read in full, and the liability row of its G-Cloud order forms. Cases, shown one by one; nothing is counted. */
+function movedRows(box, moved) {
+  (moved || []).forEach(function (m) {
+    box.appendChild(h("div", { class: "vm" }, h("b", null, m.thin ? "Missing from this file: " : "Moved: "), m.f + ". Opening paper to signed: " + m.how + (m.d === "toward-customer" ? ", toward the customer." : m.d === "toward-vendor" ? ", toward the vendor." : ".")));
+    if (m.q) box.appendChild(quoteBlock(m.q)); });
+  if (!(moved || []).length) box.appendChild(h("div", { class: "vm" }, "No scored field differs from the opening paper."));
+}
+function srcLink(url, text) { return safeUrl(url) ? h("a", { href: safeUrl(url), target: "_blank", rel: "noopener noreferrer" }, text) : null; }
+function publicBlock(v) {
+  var pu = v.public || {}, N = D.public_notes || {};
+  if (!pu.gsa && !pu.uk && !(pu.of || []).length) return null;
+  var sec = h("section", { class: "blk", "data-nav": "Public buyers" }, h("h2", null, "Signed with public buyers", h("small", null, "US federal schedule and UK registers; cases, never a rate")));
+  if (pu.gsa) {
+    var g = pu.gsa, b = h("div", { class: "vrow" }, h("div", { class: "vh" }, "US federal (GSA Schedule): " + (g.title || "approved supplier agreement"),
+      h("span", { class: "tag" }, g.form === "overlay" ? "addendum to their terms" : "whole agreement"), g.ocr ? h("span", { class: "tag" }, "read by OCR") : null));
+    movedRows(b, g.moved);
+    if ((g.rule || []).length) b.appendChild(h("div", { class: "vm" }, h("b", null, "Dropped under the federal rule, not by negotiation: "), g.rule.join(" · ")));
+    b.appendChild(h("div", { class: "vm" }, A[g.aid] ? h("a", { href: "#a/" + g.aid }, "Field by field") : null, A[g.aid] ? " · " : null, srcLink(g.url, "Open the approved agreement")));
+    sec.appendChild(b);
+    if (N.gsa) sec.appendChild(h("p", { class: "hyp" }, N.gsa));
+  }
+  if (pu.uk) {
+    var u = pu.uk, PAPER = { framework: "on the framework's paper", vendor: "on the vendor's paper", buyer: "on the buyer's paper" };
+    var c = h("div", { class: "vrow" }, h("div", { class: "vh" }, "UK: " + u.buyer, u.date ? h("span", { class: "tag" }, u.date) : null, h("span", { class: "tag" }, PAPER[u.paper] || u.paper)));
+    movedRows(c, u.moved);
+    if (u.note) c.appendChild(h("div", { class: "vm" }, u.note));
+    c.appendChild(h("div", { class: "vm" }, A[u.aid] ? h("a", { href: "#a/" + u.aid }, "Field by field") : null, A[u.aid] ? " · " : null, srcLink(u.url, "Open the contract"), " · ", srcLink(u.notice, "Award notice")));
+    sec.appendChild(c);
+    if (N.uk) sec.appendChild(h("p", { class: "hyp" }, N.uk));
+  }
+  if ((pu.of || []).length) {
+    sec.appendChild(h("h3", null, "Liability cap in each G-Cloud order form"));
+    sec.appendChild(h("p", { class: "hyp" }, "Framework default: " + (N["default"] || "") + ". " + (N.of || "")));
+    pu.of.forEach(function (e) {
+      var cap = e.def ? "framework default (" + e.o + ")" : e.o ? e.o : e.red ? "redacted" : "no figure in the row";
+      var d = h("details", { class: "vrow" }, h("summary", null, h("b", null, cap), " · " + e.buyer + " · " + e.date + " · " + e.fw,
+        e.red && e.o ? h("span", { class: "tag" }, "partly redacted") : null));
+      d.appendChild(h("div", { class: "vm" }, "Buyer data: " + (e.d || "–") + " · Property: " + (e.p || "–") + " · figures read by pattern from the row below"));
+      d.appendChild(quoteBlock(e.row));
+      if (srcLink(e.url, "x")) d.appendChild(h("div", { class: "vm" }, srcLink(e.url, "Open the order form")));
+      sec.appendChild(d);
+    });
+  }
+  return sec;
 }
 /* A deal named for the counterparty, holding every point their paper puts against you, each on the side you would take. */
 function sheetFromVendor(v) {
@@ -1939,7 +1986,7 @@ function renderVendors() {
     return h("tr", null, h("td", { class: "who" }, h("div", { class: "wl" }, h("label", { class: "ck" }, cb), h("span", null, h("a", { href: "#v/" + v.id }, v.name), h("small", null, seg)))),
       h("td", null, h("span", { class: "lv num", title: n.strong + " on strong ground, " + n.contested + " contested, " + n.weak + " uphill" }, cell("s", "▲", "strong"), cell("c", "◆", "contested"), cell("w", "▼", "weak"))),
       h("td", { class: "num" }, (v.holds || []).length || "–"),
-      h("td", null, (v.signed || []).length ? h("a", { href: "#v/" + v.id }, "on file") : h("span", { class: "cell na" }, "–")),
+      h("td", null, ((v.signed || []).length || v.public) ? h("a", { href: "#v/" + v.id }, "on file") : h("span", { class: "cell na" }, "–")),
       h("td", { class: "num" }, (v.doc || {}).harvested || "–", staleDays((v.doc || {}).harvested) > STALE_AFTER_DAYS ? h("span", { class: "tag stale", style: "margin-left:6px" }, "stale") : null));
   }));
   var search = h("input", { class: "filter", type: "search", placeholder: "Filter by name", value: st.vq, "aria-label": "Filter vendors by name" });
@@ -1997,19 +2044,26 @@ function renderMoves() {
     var k = m.d === "toward-customer" ? "c" : m.d === "toward-vendor" ? "v" : "n";
     if (st.mdir !== "all" && st.mdir !== k) return;
     if (!by[m.p]) { by[m.p] = []; order.push(m.p); }
-    by[m.p].push({ v: v, g: g, m: m, k: k }); }); }); });
-  var DIR = { c: "toward the customer", v: "toward the vendor", n: "a different form" };
+    by[m.p].push({ v: v, g: g, m: m, k: k }); }); });
+    var pu = v.public || {};
+    [pu.gsa, pu.uk].forEach(function (g) { if (!g || !A[g.aid]) return; (g.moved || []).forEach(function (m) {
+      if (!P[m.p]) return;
+      var k = m.rule ? "r" : m.thin ? "t" : m.d === "toward-customer" ? "c" : m.d === "toward-vendor" ? "v" : "n";
+      if (st.mdir !== "all" && st.mdir !== k) return;
+      if (!by[m.p]) { by[m.p] = []; order.push(m.p); }
+      by[m.p].push({ v: v, g: { id: g.aid, name: A[g.aid].name, year: A[g.aid].year, src: srcOf(A[g.aid]) }, m: m, k: k }); }); }); });
+  var DIR = { c: "toward the customer", v: "toward the vendor", n: "a different form", r: "federal rule, not negotiation", t: "missing from this file" };
   var kids = [h("div", { class: "head" }, h("a", { class: "back", href: "#agreements" }, "← Signed deals"), h("span", { class: "eyebrow" }, "Executed contracts · individual cases"),
     h("h1", { class: "title" }, "What moved in signing"),
-    h("p", { class: "hyp" }, "Where a signed agreement reads differently from the same vendor's public opening paper, point by point. The useful question is not how often a vendor moves but what the signed words were: each case links to its agreement.")),
+    h("p", { class: "hyp" }, "Where a signed agreement reads differently from the same vendor's public opening paper, point by point. A term a US federal agreement drops because the federal rule forbids it is marked so: it is no concession. A customer protection that is merely missing from a public-buyer file usually sits in a schedule or in supplier terms that were not attached: it is marked so, not counted as a move toward the vendor. The useful question is not how often a vendor moves but what the signed words were: each case links to its agreement.")),
     h("div", { class: "callout" }, D.vendor_note),
-    h("div", { class: "controls" }, h("div", { class: "ctl" }, h("span", { class: "eyebrow" }, "Show"), h("div", { class: "seg" }, [["all", "Every difference"], ["c", "Toward the customer"], ["v", "Toward the vendor"], ["n", "A different form"]].map(function (o) {
+    h("div", { class: "controls" }, h("div", { class: "ctl" }, h("span", { class: "eyebrow" }, "Show"), h("div", { class: "seg" }, [["all", "Every difference"], ["c", "Toward the customer"], ["v", "Toward the vendor"], ["n", "A different form"], ["r", "Removed by the federal rule"], ["t", "Missing from the file"]].map(function (o) {
       return h("button", { type: "button", "aria-pressed": String(st.mdir === o[0]), onclick: function () { st.mdir = o[0]; renderPane(); } }, o[1]); }))))];
   order.sort(function (a, b) { return D.positions.indexOf(P[a]) - D.positions.indexOf(P[b]); });
   order.forEach(function (pid) {
     kids.push(h("section", { class: "blk" }, h("h2", null, h("a", { href: "#" + pid, style: "color:inherit;text-decoration:none" }, P[pid].desc)),
       h("div", null, by[pid].map(function (x) {
-        return h("div", { class: "mv" }, h("div", null, x.g.id ? h("a", { href: "#a/" + x.g.id }, x.g.name) : x.g.name, x.g.year ? h("span", { style: "color:var(--muted)" }, " · " + x.g.year) : null,
+        return h("div", { class: "mv" }, h("div", null, x.g.id ? h("a", { href: "#a/" + x.g.id }, x.g.name) : x.g.name, x.g.year ? h("span", { style: "color:var(--muted)" }, " · " + x.g.year) : null, x.g.src ? h("span", { style: "color:var(--muted)" }, " · " + x.g.src) : null,
             h("div", { class: "arrow" }, "Opening: " + String(x.m.o).replace(/-/g, " ") + "  →  signed: " + String(x.m.g).replace(/-/g, " "))),
           h("span", { class: "dir " + x.k }, DIR[x.k]), quoteBlock(x.m.q)); }))));
   });
@@ -2081,7 +2135,10 @@ function renderIntake() {
 }
 
 /* ---------- reading pane: signed agreements ---------- */
-var KIND = { "vendor-negotiated": "Negotiated on the vendor's paper", "buyer-paper": "On the buyer's paper", "buyer-master": "Buyer's master agreement" };
+var KIND = { "vendor-negotiated": "Negotiated on the vendor's paper", "buyer-paper": "On the buyer's paper", "buyer-master": "Buyer's master agreement",
+  "gsa-approved": "Standing terms for every federal buyer, not one buyer's deal", "framework-paper": "On a public framework's paper" };
+var SRC = { sec: ["SEC-filed", "SEC-filed exhibit"], procurement: ["Public procurement", "Public procurement record"], gsa: ["US federal schedule", "GSA-approved supplier agreement"], uk: ["UK register", "UK Contracts Finder award"] };
+function srcOf(a, long) { return (SRC[a.source] || SRC.procurement)[long ? 1 : 0]; }
 var CELL = { present: "●", absent: "○", unclear: "?", "not-applicable": "–" };
 function cellFor(c) {
   if (!c) return h("span", { class: "cell na" }, "–");
@@ -2091,15 +2148,16 @@ function cellFor(c) {
 }
 function fieldLabel(f) { return FPID[f] ? h("a", { href: "#" + FPID[f] }, FL[f] || f) : (FL[f] || f); }
 function agrMeta(a) {
-  return [a.source === "sec" ? "SEC-filed" : "Public procurement", a.year, a.law && a.law.length < 24 ? a.law : null, a.ai ? "AI product" : null].filter(Boolean).join(" · ");
+  return [srcOf(a), a.year, a.law && a.law.length < 24 ? a.law : null, a.ai ? "AI product" : null].filter(Boolean).join(" · ");
 }
 function agrVisible() {
   var q = st.aq.toLowerCase().trim();
   return (D.agreements || []).filter(function (a) {
     if (st.af === "sec" && a.source !== "sec") return false;
-    if (st.af === "procurement" && a.source !== "procurement") return false;
+    if ((st.af === "procurement" || st.af === "gsa" || st.af === "uk") && a.source !== st.af) return false;
+    if (st.af === "deals" && (a.source === "gsa" || a.source === "uk")) return false;
     if (st.af === "ai" && !a.ai) return false;
-    if (st.af === "buyer" && a.kind === "vendor-negotiated") return false;
+    if (st.af === "buyer" && a.kind !== "buyer-paper" && a.kind !== "buyer-master") return false;
     return !q || (a.name + " " + (a.buyer || "") + " " + (a.vendor || "")).toLowerCase().indexOf(q) >= 0;
   });
 }
@@ -2121,17 +2179,18 @@ function renderAgreements() {
   var search = h("input", { class: "filter", type: "search", placeholder: "Filter by party", value: st.aq, "aria-label": "Filter agreements by party" });
   search.addEventListener("input", function () { st.aq = search.value; var nb = renderAgreements(), old = document.getElementById("pane");
     old.textContent = ""; old.appendChild(nb); fitGrid(); var f = old.querySelector(".filter"); f.focus(); f.setSelectionRange(f.value.length, f.value.length); });
-  var FILT = [["all", "All"], ["sec", "SEC-filed"], ["procurement", "Public procurement"], ["ai", "AI product"], ["buyer", "Buyer's paper"]];
+  var FILT = [["all", "All"], ["deals", "Negotiated deals"], ["sec", "SEC-filed"], ["procurement", "Public procurement"], ["gsa", "US federal schedule"], ["uk", "UK register"], ["ai", "AI product"], ["buyer", "Buyer's paper"]]
+    .filter(function (o) { return o[0] === "all" || o[0] === "deals" || o[0] === "ai" || o[0] === "buyer" || (D.agreements || []).some(function (a) { return a.source === o[0]; }); });
   return h("div", { class: "pane-in", style: "max-width:none" },
     h("div", { class: "head" }, h("span", { class: "eyebrow" }, "Executed contracts · individual cases"),
       h("h1", { class: "title" }, "Signed agreements"),
-      h("p", { class: "hyp" }, "What specific parties actually signed, read field by field. These are cases chosen because they are public, not a sample: nothing here is counted, and no row or column is a rate. “Unclear” usually means the term sits in an order form or schedule that was not filed, or behind an omission mark.")),
+      h("p", { class: "hyp" }, "What specific parties actually signed, read field by field. These are cases chosen because they are public, not a sample: nothing here is counted, and no row or column is a rate. A US federal schedule row is a vendor's standing terms for every federal buyer; a UK framework row is paper every supplier signs. “Unclear” usually means the term sits in an order form or schedule that was not filed, or behind an omission mark.")),
     h("div", { class: "controls" },
       h("div", { class: "ctl" }, h("span", { class: "eyebrow" }, "Fields"), h("div", { class: "seg" }, FG.map(function (x, i) {
         return h("button", { type: "button", "aria-pressed": String(i === st.grp), onclick: function () { st.grp = i; renderPane(); } }, x.title); }))),
       h("div", { class: "ctl" }, h("span", { class: "eyebrow" }, "Show"), h("div", { class: "seg" }, FILT.map(function (o) {
         return h("button", { type: "button", "aria-pressed": String(st.af === o[0]), onclick: function () { st.af = o[0]; renderPane(); } }, o[1]); })))),
-    h("div", { class: "actions" }, search, go, (D.vendors || []).some(function (v) { return (v.signed || []).length; }) ? h("a", { class: "btn", href: "#moves" }, "What moved in signing") : null),
+    h("div", { class: "actions" }, search, go, (D.vendors || []).some(function (v) { return (v.signed || []).length || v.public; }) ? h("a", { class: "btn", href: "#moves" }, "What moved in signing") : null),
     list.length ? h("p", { class: "one-cal more-cols", hidden: true }, "More columns to the right: scroll the table sideways.") : null,
     list.length ? h("div", { class: "gridwrap" }, h("table", { class: "grid" },
       h("thead", null, h("tr", null, h("th", { class: "who" }, "Agreement"), g.fields.map(function (f) { return h("th", null, fieldLabel(f)); }))), body))
@@ -2143,14 +2202,17 @@ function renderAgreement() {
   var a = A[st.aid], kids = [], f = a.filing || {}, u = safeUrl(f.url || a.page);
   var sibs = (D.agreements || []).filter(function (b) { return b.id !== a.id && b.vendor_key && b.vendor_key === a.vendor_key; });
   kids.push(h("div", { class: "head" }, h("a", { class: "back", href: "#agreements" }, "← Signed agreements"),
-    h("div", { class: "tags" }, h("span", { class: "tag" }, KIND[a.kind] || a.kind), h("span", { class: "tag" }, a.source === "sec" ? "SEC-filed exhibit" : "Public procurement record"), a.ai ? h("span", { class: "tag" }, "AI product") : null),
+    h("div", { class: "tags" }, h("span", { class: "tag" }, KIND[a.kind] || a.kind), h("span", { class: "tag" }, srcOf(a, true)), a.form === "overlay" ? h("span", { class: "tag" }, "addendum to the vendor's terms") : null, a.ocr ? h("span", { class: "tag" }, "read by OCR") : null, a.ai ? h("span", { class: "tag" }, "AI product") : null),
     h("h1", { class: "title" }, a.name),
-    h("p", { class: "hyp" }, "One executed contract, read in full. A case, never a rate: it shows what these parties agreed, not what is market.")));
+    h("p", { class: "hyp" }, a.source === "gsa" ? "The supplier agreement this vendor has had approved for sale to US federal buyers, read in full. A case, never a rate: it shows what the vendor accepts for that channel, not what is market."
+      : "One executed contract, read in full. A case, never a rate: it shows what these parties agreed, not what is market.")));
+  if (a.caveat) kids.push(h("div", { class: "callout" }, a.caveat));
   var fact = function (k, v) { return v ? h("div", { class: "fact" }, h("span", null, k), h("b", null, v)) : null; };
-  kids.push(h("div", { class: "hero" }, h("div", { class: "facts" }, fact("Vendor", a.vendor), fact("Buyer", a.buyer), fact("Agreement date", a.date), fact("Governing law", a.law),
+  kids.push(h("div", { class: "hero" }, h("div", { class: "facts" }, fact("Vendor", a.vendor), fact("Buyer", a.buyer), fact("Document", a.title), fact(a.source === "uk" ? "Awarded" : "Agreement date", a.date), fact("Governing law", a.law),
       fact("Filed", f.filed ? f.form + ", " + f.filed + ", " + f.exhibit : null), fact("Filer", f.filer),
       a.marks != null ? fact("Omission marks", a.marks === 0 ? "None: unredacted" : a.marks + " in the filed text; figures behind them were not read or guessed") : null),
-    h("div", { class: "actions" }, u ? h("a", { class: "btn", href: u, target: "_blank", rel: "noopener noreferrer" }, a.source === "sec" ? "Open the exhibit" : "Open the record") : null,
+    h("div", { class: "actions" }, u ? h("a", { class: "btn", href: u, target: "_blank", rel: "noopener noreferrer" }, a.source === "sec" ? "Open the exhibit" : a.source === "gsa" ? "Open the approved agreement" : a.source === "uk" ? "Open the contract" : "Open the record") : null,
+      safeUrl(a.notice) ? h("a", { class: "btn", href: safeUrl(a.notice), target: "_blank", rel: "noopener noreferrer" }, "Award notice") : null,
       sibs.length ? h("a", { class: "btn", href: "#compare/" + [a.id].concat(sibs.slice(0, 3).map(function (b) { return b.id; })).join(",") }, "Compare with the same vendor's other deals") : null)));
   var terms = function (rows, title, small, nav) {
     if (!rows) return;
@@ -2166,7 +2228,7 @@ function renderAgreement() {
     g.fields.forEach(function (k) {
       var c = a.fields[k]; if (!c) return;
       by.appendChild(h("div", { class: "frow" }, h("div", { class: "fl" }, fieldLabel(k)),
-        h("div", null, cellFor(c), c.opening ? h("span", { style: "color:var(--muted);font-size:.8125rem" }, "  ·  same vendor's opening paper: " + c.opening) : null, quoteBlock(c.q))));
+        h("div", null, cellFor(c), c.opening ? h("span", { style: "color:var(--muted);font-size:.8125rem" }, "  ·  same vendor's opening paper: " + c.opening + (c.rule ? "  ·  removed by the federal rule, not by negotiation" : "")) : null, quoteBlock(c.q))));
     });
   });
   kids.push(by);

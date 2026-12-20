@@ -7,6 +7,115 @@ that were not published; the candidates table in `README.md` carries their concl
 
 - **Unreleased**
 
+  - **2026-12-20** — Workbench: the 41 GSA-approved agreements and 19 UK contracts join Signed
+    deals as agreement pages and grid rows, each tagged by source, with filters ("Negotiated
+    deals", "US federal schedule", "UK register"). "What moved in signing" lists their
+    differences too: a term the federal rule removes is marked as such and given no direction,
+    and a customer protection merely missing from a public-buyer file is marked "missing from
+    this file" rather than shown as a move toward the vendor. The four SLA detail fields gain
+    labels and a place in the grid. No figure, gate or position changed.
+
+  - **2026-12-20** — Workbench: each vendor page gains "Signed with public buyers": the
+    vendor's GSA-approved agreement and its UK contract, each beside the opening paper, and the
+    liability row of every G-Cloud order form, verbatim. Cases shown one by one; the page counts
+    none and derives no rate. No figure, gate or position changed.
+
+  - **2026-12-20** — UK G-Cloud order forms: the liability row of 125 signed call-offs
+    (`data/vendor-uk-orderforms.yaml`, `scripts/vendor_uk_orderforms.py`). No figure, gate or
+    position changed. Every attachment of every candidate notice was taken (500 files, 484 with
+    text, fetched one at a time with the maintainer's leave); 136 are G-Cloud call-off contracts
+    and 125 carry the row "Limit on Parties' liability", copied verbatim with the percentages and
+    sums in each limb. Rules were committed before the files beyond those already held were
+    downloaded. In the all-other-Defaults limb: Microsoft states 100% of the charges alone in 22
+    order forms and the framework's 125% in 1 (9 blanked); MongoDB 100% in 13, the default in 2;
+    Freshworks 100% in 8; Workday the default in 6 of 10. 16 rows are marked redacted and 13 more
+    carry no figure and no mark (blanked silently, or stated in words): the limb figures are a
+    pattern read, and `row` is the evidence. Named cases: what buyers chose to attach, one
+    framework, never a rate of the market.
+
+  - **2026-12-20** — UK signed contracts as named cases: 19 read
+    (`data/vendor-uk-manifest.yaml`, `data/vendor-uk-readings.yaml`, `scripts/vendor_uk.py`).
+    No figure, gate or position changed. With the maintainer's leave the attachments were
+    fetched with the repo's browser-style client name, newest award first per vendor, one
+    request every 2.5 seconds, stopping at the first file that passed the screen fixed
+    beforehand. Nineteen vendors have one (17 beside corpus records; SAP and ServiceNow
+    outside); sixteen have only scans or short notices; Amplitude's awards were another
+    company's. One reading each, no second reader; every quote matched the text.
+    *What they are*: fourteen G-Cloud call-offs, two other framework order forms (Oracle,
+    Salesforce), two on vendor paper (SAP with HMRC, LexisNexis with a government body), two
+    on buyer paper (ServiceNow with DWP, Qualtrics with Dstl).
+    *What they show*: on G-Cloud every vendor signed the framework's terms: the buyer may
+    leave on 30 days' notice, the supplier may not suspend, and change is by agreed variation.
+    The negotiation is in the Order Form's liability line. Against the default (the greater
+    of £500,000 or 125% of yearly charges): Microsoft, MongoDB and Freshworks 100% of
+    charges; Google a £25,000 floor; Zoom a £100,000 floor; RingCentral £100,000 or 50%;
+    Databricks the contract sum; Zendesk, Dynatrace, Cloudflare, Workday and Thomson Reuters
+    at or near the default (AWS's order form is redacted). Microsoft's order form also disapplies the buyer's 30-day exit. On its own
+    paper SAP kept a twelve-month fee cap, no exit for convenience and a capped renewal
+    increase (figure redacted); LexisNexis kept auto-renewal on 90 days' notice and a 15%
+    renewal ceiling. ServiceNow signed 150% of yearly charges, 200% for wilful default.
+    *Caution*: a call-off keeps the supplier's terms beneath the framework's and they are
+    rarely in the file, so a `-> absent` on a disclaimer, beta carve-out or training often
+    means "not in this file". Many files are redacted. One buyer each, 2015 to 2026.
+
+  - **2026-12-20** — UK contract registers: awards listed, no contract read
+    (`data/vendor-uk-candidates.yaml`, `scripts/vendor_uk.py`). No figure, gate or position
+    changed. Contracts Finder's search API was run on each vendor's name and each notice's
+    release fetched: 1,820 awards to 57 vendors in their own name, 696 of them call-offs under
+    a framework; 396 notices carry attachments (500 files) and 90 a signed contract. The
+    file lists, per vendor, the counts and the ten most recent notices with their attachment
+    links. The reading rules (candidates, a mechanical screen, the most recent contract per
+    vendor, paper and form) were committed before any download. Then the download failed:
+    the register serves its APIs to a plain client and refuses it on attachment links, and
+    the session did not go round the refusal, so nothing is read. The first notice fetch ran
+    six connections at once and was rate-limited; it was restarted single-file. Find a
+    Tender's 100 most recent award releases carried no documents.
+
+  - **2026-12-20** — GSA-approved supplier agreements as named cases (`scripts/vendor_gsa.py`,
+    `data/vendor-gsa-manifest.yaml`, `data/vendor-gsa-readings.yaml`). No figure, gate or
+    position changed and no corpus was added. Carahsoft publishes the Commercial Supplier
+    Agreements GSA approved for its schedule (374 manufacturers). Forty were read, one document
+    a vendor, rules fixed and committed before reading: 31 corpus vendors beside their
+    records, nine outside the corpus (Snowflake, ServiceNow, SAP, Box, SentinelOne, Wiz,
+    Akamai, Five9, JFrog). One reading each, no second reader; every quote matched the text.
+    *What moved against public terms* (26 like-for-like vendors; cases, not rates): dropped
+    auto-renewal (12), unilateral change (7) and arbitration (6) are marked `federal_rule`:
+    GSA's clause requires them of every supplier, so they are not concessions. Outside that
+    rule: publicity rights dropped (9), class waiver dropped (5), termination for convenience
+    added (Datadog, Qualtrics), training tightened (OpenAI opt-in to no-training), model
+    deprecation notice added (Anthropic, OpenAI). Toward the vendor: the IP indemnity is
+    missing from six federal files and a change-by-posting right for policies appears in four.
+    *Caution*: a `-> absent` on a DPA, breach notice, service level or indemnity usually
+    means a thinner pass-through file whose schedules sit elsewhere, not a withdrawn term.
+    *Corrected after reading*: `federal_rule` now lists only terms the federal version drops;
+    as first committed it would also have labelled a term that appears there. Two manifest
+    notes (Confluent, MongoDB) were reworded once the files were read: each holds a cloud
+    agreement as well as the software one. GSA's clause text was not fetched. Not read: AWS
+    (scan without text), IBM, Tableau, SAP NS2, and 329 other manufacturers. Florida FACTS
+    and GSA eLibrary became reachable and are open.
+    *Added the same day at the maintainer's request*: Amazon Web Services, the one corpus
+    vendor left unread, whose file is a four-page 2012 scan. The no-scan rule was changed,
+    openly and after the first forty: a scan is read from OCR and its reading says so
+    (`text: ocr`). It is an overlay: access terms under which AWS excludes all liability to
+    the buyer, who must look to the reseller; no AWS service level applies; AWS may suspend
+    at once with notice to the contracting officer. 41 readings, 32 beside corpus records.
+
+  - **2026-12-20** — signed agreements: Texas DIR × Cisco (DIR-CPO-5347) added, 39 to 40 cases.
+    No figure, gate or position changed; fifteen `vendor-*` positions gained the case under
+    SIGNED AGREEMENTS and `vendor Cisco` now has WHAT THEY SIGNED. Against Cisco's public
+    terms: termination for convenience on 30 days added, the vendor's right to change the terms
+    removed, Texas law for California, and the cap moved from twelve months' fees to twice the
+    whole order value, with a data breach inside that cap where the public terms give data
+    claims a higher one. Departures quoted include US-only data location, most-favoured
+    pricing and a data-breach indemnity with listed remedies. Read once; all 26 quotes were
+    matched mechanically against the text of the PDFs; no second reading.
+    *How it was found*: all 930 active DIR contracts were listed and their document titles
+    screened. Only AWS, Oracle and Cisco among corpus vendors sign in their own name with
+    their own agreement attached; the rest appear as brands on resellers' contracts. Texas
+    DIR is therefore exhausted as a source of vendors' own negotiated paper. GSA Advantage
+    price lists were fetched for four resellers and hold no manufacturer agreements;
+    Carahsoft's list points to its own site (next entry).
+
   - **2026-12-20** — workbench: a legibility and touch pass (`scripts/workbench_template.html`).
     No figure, gate or position changed; the page shows what it showed.
     *(1) Type.* Every font size is in rem on a scale one step larger (body 14px to 15px, the

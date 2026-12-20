@@ -88,7 +88,11 @@ number, and verbatim market language. Counterparties is a sortable table of the 
 a page for each, up to four vendors' paper side by side, and a button that turns one vendor's
 paper into a deal sheet. Signed deals has a grid of the executed agreements, a page for each,
 a side-by-side comparison of up to four, and every recorded difference between a signed
-agreement and the same vendor's opening paper. Paste an issues list to match it to the index
+agreement and the same vendor's opening paper. The grid also carries the GSA-approved
+agreements and UK contracts, tagged by source and filterable; a vendor's page lists them with
+the liability row of each of its G-Cloud order forms. The `vendor` and `moves` commands do not
+print these public-buyer cases: the page and the `vendor_gsa.py`, `vendor_uk.py` and
+`vendor_uk_orderforms.py` `show` commands do. Paste an issues list to match it to the index
 in one pass. The deal sheet sorts issues into strong ground, contested, and uphill, with your
 number, theirs and your notes on each, kept as named deals and exported for Word or as
 Markdown. Each figure shows how old its documents are. The page
@@ -289,7 +293,7 @@ page still matches the index.
   as REFERENCE FORMS — a committee default to compare the market against, never a record and
   never in a denominator.
 - **Signed agreements:** `data/signed-agreements.yaml` holds executed agreements from two
-  sources: public procurement records (Texas DIR with AWS and Oracle; the NASPO ValuePoint
+  sources: public procurement records (Texas DIR with AWS, Oracle and Cisco; the NASPO ValuePoint
   master agreements signed by 24 and 55 suppliers) and thirty-five exhibits filed on SEC EDGAR
   (Google Cloud with Block.one, Snap, Planet Labs and Workiva; Google Maps with Uber; an AWS
   pricing addendum with VTEX; Salesforce reseller agreements with nCino and Veeva; Palantir
@@ -364,6 +368,10 @@ market-position-lookup/               # the repository, named for the skill
 │   ├── vendor-dpa-recheck.yaml       # 18 vendors whose DPA was never read, looked for again: what was looked at, found, and read by two readers
 │   ├── vendor-sla-recheck.yaml       # 23 vendors scored without an SLA, re-checked for a separate SLA document: what was looked at, found, and read
 │   ├── vendor-gcloud-readings.yaml   # G-Cloud 15 supplier terms of eleven corpus vendors beside their records and of five vendors outside the corpus: named cases (PDF pins: vendor-gcloud-manifest.yaml)
+│   ├── vendor-gsa-readings.yaml      # GSA-approved supplier agreements of 32 corpus vendors beside their records and of nine vendors outside the corpus: named cases (PDF pins: vendor-gsa-manifest.yaml)
+│   ├── vendor-uk-candidates.yaml     # Contracts Finder awards made to vendors in their own name, with links to the attached contracts: a list, nothing read
+│   ├── vendor-uk-orderforms.yaml     # the liability row of 125 G-Cloud order forms vendors signed, verbatim with its figures: named cases
+│   ├── vendor-uk-readings.yaml       # 19 contracts UK public bodies signed with vendors, beside the vendors' records: named cases (pins: vendor-uk-manifest.yaml)
 │   ├── nda-kleister-audit.json       # the NDA reader's governing law, year and term against Kleister-NDA's labels (readings: nda-kleister-readings.yaml)
 │   ├── nda-reader-audit.json         # per-hypothesis agreement with ContractNLI: which hypotheses passed
 │   ├── edgar-dpa-manifest.yaml       # 397 DPA-marked EX-10 exhibits: title, family, duplicates, same-form groups
@@ -447,6 +455,9 @@ market-position-lookup/               # the repository, named for the skill
     ├── vendor_dpa_recheck.py         # init | prepare | collect | apply | show: DPAs found by the re-check, two readers, calls written on agreement
     ├── vendor_sla_recheck.py         # prepare | collect | apply | show: SLA documents found by the re-check, two readers, records change on agreement
     ├── vendor_gcloud.py              # fetch | prepare | collect | show: G-Cloud 15 supplier terms of vendors in and outside the corpus (prepare needs pdftotext)
+    ├── vendor_gsa.py                 # fetch | prepare | collect | show: GSA-approved supplier agreements (Carahsoft's schedule) of vendors in and outside the corpus (prepare needs pdftotext)
+    ├── vendor_uk_orderforms.py       # build | show: the 'Limit on Parties' liability' row of every G-Cloud order form on Contracts Finder
+    ├── vendor_uk.py                  # fetch | prepare | collect | show: contracts UK public bodies signed with vendors, from Contracts Finder (prepare needs pdftotext and pandoc)
     ├── check_nda_reader_kleister.py  # prepare | collect | score: sixty Kleister-NDA documents read blind under the NDA rubric
     ├── build_index_nda_edgar.py      # prepare (lay out a reading run) | collect (check quotes) | build (score vs ContractNLI, write positions)
     ├── build_index_private_edgar.py  # collect (check quotes, record reader models) | build (private-deal positions from the sample)
@@ -538,6 +549,9 @@ Sources considered for the index, and where each one stands.
 | ACORD | Shipped v0.16.0 as drafting precedents | No document denominator, so never prevalence |
 | Common Paper, Bonterms forms | Shipped v0.15.0 as reference forms | One document each, never counted |
 | Texas DIR, NASPO ValuePoint agreements | Shipped v0.16.0 as signed agreements | Named cases, never a rate |
+| Texas DIR, the whole active list | Shipped 2026-12-20: Cisco added; the source is exhausted for vendors' own paper | All 930 active DIR contracts were listed on 2026-12-20 and the titles of their documents screened (916 carry documents). Almost all are resellers' contracts on the State's terms with no manufacturer agreement attached: corpus vendors appear as brands (Okta on 18 contracts, Microsoft 17, AWS 14, Zoom 13, Cloudflare 12) but only AWS, Oracle and Cisco sign in their own name with their own agreement as an appendix. Cisco (DIR-CPO-5347) is now a signed case. IBM's contract attaches a services agreement template and was not read. Nine large outsourcing master agreements (Accenture, Atos, Capgemini, Deloitte, KPMG, SAIC, Tyler, Xerox, Fiserv) carry service levels, change control and continuity schedules: a possible source for those known gaps, not read |
+| GSA Schedule supplier agreements | Shipped 2026-12-20 as named cases for 32 corpus vendors and nine outside it; the other 329 manufacturers on the list are open | Carahsoft publishes the Commercial Supplier Agreements GSA approved for its schedule (374 manufacturers). Forty-one were read once under the fixed rubric and set beside the vendor's record (`scripts/vendor_gsa.py show`), never counted; all quotes matched the text. Dropped auto-renewal, unilateral change and arbitration are marked as the federal rule (GSAR 552.212-4(w)), not concessions. A `-> absent` without a quote usually means a thinner pass-through file, not a withdrawn term. Five files are for a different product line than the record (Confluent, Elastic, Microsoft, MongoDB, Oracle) and say so. Outside the corpus: Snowflake, ServiceNow, SAP, Box, SentinelOne, Wiz, Akamai, Five9, JFrog. AWS's file is a 2012 scan read from OCR: access terms under which AWS is not liable to the buyer, who looks to the reseller. Not read: IBM, Tableau (Salesforce's terms were read), LexisNexis Special Services (a different business from the corpus record), SAP NS2. GSA's clause text was not fetched. Florida FACTS and GSA eLibrary became reachable the same day and are not yet harvested |
+| UK contract registers (Contracts Finder, Find a Tender) | Shipped 2026-12-20 as named cases: 19 signed contracts, one a vendor; the rest of the register is open | Contracts Finder's API was searched for awards made to a vendor in its own name: 1,820 awards to 57 vendors, 696 of them call-offs under a framework, 396 notices with attachments (`data/vendor-uk-candidates.yaml`). Per vendor the most recent attachment passing a mechanical screen was read once under the fixed rubric (`scripts/vendor_uk.py show`); all quotes matched. Fourteen are G-Cloud call-offs, two are other framework order forms (Oracle, Salesforce), two are vendor paper (SAP with HMRC, LexisNexis) and two buyer paper (ServiceNow with DWP, Qualtrics with Dstl). What the order forms show is how far vendors moved the framework's default cap (the greater of £500,000 or 125% of yearly charges): Microsoft, MongoDB and Freshworks to 100% of charges, Google to a £25,000 floor, Zoom to a £100,000 floor, RingCentral to £100,000 or 50%, Databricks to the contract sum; Microsoft also struck the buyer's 30-day exit. Sixteen vendors' attachments failed the screen (scans, one-page notices). The register refuses a plain client on attachment links; they were fetched with the repo's browser-style client with the maintainer's leave. Find a Tender's award feed carried no documents Also shipped 2026-12-20: the order-form liability row of 125 G-Cloud call-offs across 16 vendors, copied verbatim (`data/vendor-uk-orderforms.yaml`): Microsoft's states 100% of the charges in 22 and the framework default in 1; MongoDB's 100% in 13. Named cases, never a rate. |
 | EDGAR EX-10 cloud agreements | Shipped v0.18.0 (signed cases), v0.25.0 and v0.27.0 (negotiated-agreement lens) | Exhibit downloads need a declared contact in the request header (`EDGAR_USER_AGENT`) |
 | Microsoft | Shipped 2026-11-29 (Customer Agreement, DPA, SLA) | Sample agreements are published as files on the licensing documents site |
 | Stale-record refresh of 2026-12-04 | Shipped; one item open | All sixteen queued records were re-harvested live. Automattic's DPA is accepted from account settings and its text is not published, so breach notification stays unclear there. The nine other records older than 90 days were re-harvested the same day: no record is now dated before 2026-11-28. Tresorit's DPA is available only inside its application, so breach notification stays unclear there too |

@@ -9,9 +9,11 @@ lens on the same two families: a random sample of the EX-10 exhibits that full-t
 lists under the name of a licence or a distribution agreement
 (data/edgar-licdist-manifest.yaml), screened by title on CUAD's own rule for the two families,
 then read whole by a model under references/licdist-reading-rubric.md: the nineteen CUAD
-categories of the services and technology lens, definitions unchanged. Fifty CUAD licence and
+categories of the services and technology lens, definitions unchanged. CUAD licence and
 distribution contracts were read blind in the same batches, so the reader's agreement with
-CUAD's experts prints beside every figure.
+CUAD's experts prints beside every figure. Two runs: the first read a seeded sample with fifty
+CUAD contracts (draw 1); the second read every other screened exhibit within the word limit,
+with the rest of the CUAD pool (draw 2).
 
   prepare   lays the reading sample and the CUAD calibration draw out in batches.
   collect   checks every quote against the text that was read; writes the committed readings.
@@ -19,7 +21,8 @@ CUAD's experts prints beside every figure.
             (data/licdist-reader-audit.json) and writes positions for the fields that pass.
 
     python3 scripts/build_index_licdist_edgar.py prepare --run <dir> --cuad-json CUADv1.json
-    python3 scripts/build_index_licdist_edgar.py collect --run <dir> --cuad-json CUADv1.json
+    python3 scripts/build_index_licdist_edgar.py prepare --run <dir2> --cuad-json CUADv1.json --rest
+    python3 scripts/build_index_licdist_edgar.py collect --run <dir> --run <dir2> --cuad-json CUADv1.json
     python3 scripts/build_index_licdist_edgar.py build [--into data/market-index.yaml]
 
 Rules fixed on 2026-12-20, before any exhibit of the frame was opened:
@@ -153,7 +156,7 @@ def prepare(run, cuad_json, cache, rest=False):
 
 def collect(runs, cuad_json):
     """runs: the reading runs in order (the first sample, then the rest)."""
-    keymap, models = {}, {}
+    keymap = {}
     for run in runs:
         with open(os.path.join(run, "keymap.json")) as fh:
             keymap |= {k: v | {"run": run} for k, v in json.load(fh).items()}
@@ -306,6 +309,8 @@ def build(into):
     readings = rd["readings"]
     units = relationships(readings)
     types = collections.Counter(r["agreement_type"] for r in readings)
+    runs = collections.Counter(r.get("run", 1) for r in readings)
+    draws = collections.Counter(r.get("draw", 1) for r in calib)
     # what the listing holds: the title screen's share of the downloaded sample, scaled up
     sampled, elig = manifest["exhibits_sampled"], len(eligible(manifest))
     sm = manifest["sampled"]
@@ -315,7 +320,8 @@ def build(into):
     audit["corpus"] = {"exhibits_listed": listed, "exhibits_downloaded": sampled,
                        "titled_licence_or_distribution_and_distinct": elig,
                        "estimated_such_exhibits_in_the_listing": pop,
-                       "exhibits_read": len(readings), "by_reader_type": dict(types),
+                       "exhibits_read": len(readings), "exhibits_read_by_run": {str(k): v for k, v in sorted(runs.items())},
+                       "by_reader_type": dict(types),
                        "relationships_with_governing_terms": len(units),
                        "present_answers_quote_not_found": sum(len(r["quotes_not_found"]) for r in readings)}
     with open(os.path.join(DATA, AUDIT), "w") as fh:
@@ -348,14 +354,18 @@ def build(into):
             f"licence name, drawn at random (seed {sm['seed']}), and all {sm['downloaded']['distribution']} "
             f"under a distribution name; {elig} of those are distinct exhibits "
             "whose own title names a licence or a distribution agreement (not an amendment), which puts "
-            f"about {pop} such exhibits in the listing. {len(readings)} of them, taken in a seeded random "
-            f"order, {PER_SIDE} to a stratum, were read. A year whose search returned 10,000 hits is listed "
+            f"about {pop} such exhibits in the listing. {len(readings)} of them were read: {runs[1]} in a first "
+            f"run, a seeded random {PER_SIDE} to a stratum, and {runs[2]} in a second, every other such "
+            f"exhibit of at most {MAX_WORDS:,} words ({elig - len(readings)} longer ones were not read). A year whose search returned 10,000 hits is listed "
             "only to that limit, in the search's own order (see search_documents_total in the manifest).",
             "MODEL-READ: a model read each agreement in full under a fixed rubric using CUAD's own category "
             "definitions. Every 'present' rests on a quote found verbatim in the filed text; a 'present' whose "
             "quote was not found is not counted. 'Absent' has no quote behind it and is the weaker call.",
-            f"The same readers read {audit['contracts']} CUAD licence and distribution contracts blind. A field "
-            f"is in the index only at {first.PASS_AGREEMENT:.0%} agreement with CUAD's experts; withheld: "
+            f"The same readers read {audit['contracts']} CUAD licence and distribution contracts blind, "
+            f"{draws[1]} with the first run (draw 1) and {draws[2]} with the second (draw 2). A field is in the "
+            f"index only at {first.PASS_AGREEMENT:.0%} agreement with CUAD's experts over both draws, at "
+            f"least {first.MIN_EXPERT_YES} contracts the experts marked, and at least {first.DRAW_FLOOR:.0%} "
+            "on draw 2 alone, a rule set before the second run was read; withheld: "
             f"{', '.join(audit['failed']) or 'none'}. {audit['contracts']} contracts give each agreement rate "
             f"an interval of about {round(100 * 1.96 * math.sqrt(0.09 / max(1, audit['contracts'])))} points "
             "either way. Reader-expert disagreements were not adjudicated.",

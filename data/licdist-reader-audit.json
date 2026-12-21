@@ -1,32 +1,34 @@
 {
  "what": "model reader compared with CUAD expert labels on licence and distribution contracts read blind in the same batches as the EDGAR agreements",
- "contracts": 50,
+ "contracts": 94,
  "draws": {
-  "1": 50
+  "1": 50,
+  "2": 44
  },
  "pass_rule": "agreement of at least 0.9 over the calibration contracts of every draw together, set before the first readings were scored; at least 5 contracts in which CUAD's experts marked the term, a condition added after the first scoring because agreement on a term that rare is agreement about absence; and, set before the second run was read, at least 0.85 on a later draw taken alone. The last two can only withhold a field",
  "limits": [
-  "50 contracts: each agreement rate carries the interval shown, roughly plus or minus 8 points near 90%.",
+  "94 contracts: each agreement rate carries the interval shown, roughly plus or minus 6 points near 90%.",
   "CUAD's contracts are older than the corpus and were labelled span by span; a 'reader yes, expert no' can be a reader error or a clause the annotators did not mark. Neither was adjudicated.",
   "The calibration draw is from CUAD titles naming a licence, distribution, a reseller or a franchise: the same two families as the corpus."
  ],
  "quotes": {
-  "present_answers_with_quote_found": 361,
+  "present_answers_with_quote_found": 705,
   "present_answers_quote_not_found": 0
  },
  "governing_law": {
-  "same": 39,
-  "both none": 8,
-  "reader none or multiple, expert named": 2,
-  "reader named, expert none": 1
+  "same": 73,
+  "both none": 13,
+  "reader none or multiple, expert named": 5,
+  "reader named, expert none": 1,
+  "different": 2
  },
  "passed": [
   "anti_assignment",
   "audit_rights",
   "cap_on_liability",
-  "exclusivity",
   "insurance",
   "ip_ownership_assignment",
+  "liquidated_damages",
   "most_favored_nation",
   "no_solicit_of_employees",
   "renewal_term",
@@ -35,7 +37,7 @@
  ],
  "failed": [
   "change_of_control",
-  "liquidated_damages",
+  "exclusivity",
   "minimum_commitment",
   "non_compete",
   "post_termination_services",
@@ -46,758 +48,837 @@
  "fields": {
   "cap_on_liability": {
    "cuad_category": "Cap On Liability",
-   "compared": 50,
-   "agreement": 0.98,
+   "compared": 94,
+   "agreement": 0.9468,
    "agreement_wilson95": [
-    0.895,
-    0.9965
+    0.8815,
+    0.9771
    ],
    "by_draw": {
     "1": {
      "compared": 50,
      "agreement": 0.98
+    },
+    "2": {
+     "compared": 44,
+     "agreement": 0.9091
     }
    },
-   "reader_yes_expert_yes": 28,
-   "reader_no_expert_no": 21,
-   "reader_yes_expert_no": 1,
+   "reader_yes_expert_yes": 57,
+   "reader_no_expert_no": 32,
+   "reader_yes_expert_no": 5,
    "reader_no_expert_yes": 0,
-   "expert_yes_total": 28,
+   "expert_yes_total": 57,
    "quote_not_found": 0,
    "passed": true,
    "on_expert_reference": {
-    "reference_yes": 28,
-    "reference_no": 22,
-    "found": 28,
+    "reference_yes": 57,
+    "reference_no": 37,
+    "found": 57,
     "missed": 0,
-    "left": 21,
-    "false_finds": 1,
+    "left": 32,
+    "false_finds": 5,
     "sensitivity": 1.0,
     "sensitivity_wilson95": [
-     0.8794,
+     0.9369,
      1.0
     ],
-    "specificity": 0.9545,
+    "specificity": 0.8649,
     "specificity_wilson95": [
-     0.782,
-     0.9919
+     0.7202,
+     0.9409
     ]
    }
   },
   "uncapped_liability": {
    "cuad_category": "Uncapped Liability",
-   "compared": 50,
-   "agreement": 0.82,
+   "compared": 94,
+   "agreement": 0.8723,
    "agreement_wilson95": [
-    0.692,
-    0.9023
+    0.79,
+    0.9254
    ],
    "by_draw": {
     "1": {
      "compared": 50,
      "agreement": 0.82
+    },
+    "2": {
+     "compared": 44,
+     "agreement": 0.9318
     }
    },
-   "reader_yes_expert_yes": 12,
-   "reader_no_expert_no": 29,
-   "reader_yes_expert_no": 9,
+   "reader_yes_expert_yes": 26,
+   "reader_no_expert_no": 56,
+   "reader_yes_expert_no": 12,
    "reader_no_expert_yes": 0,
-   "expert_yes_total": 12,
+   "expert_yes_total": 26,
    "quote_not_found": 0,
    "passed": false,
    "on_expert_reference": {
-    "reference_yes": 12,
-    "reference_no": 38,
-    "found": 12,
+    "reference_yes": 26,
+    "reference_no": 68,
+    "found": 26,
     "missed": 0,
-    "left": 29,
-    "false_finds": 9,
+    "left": 56,
+    "false_finds": 12,
     "sensitivity": 1.0,
     "sensitivity_wilson95": [
-     0.7575,
+     0.8713,
      1.0
     ],
-    "specificity": 0.7632,
+    "specificity": 0.8235,
     "specificity_wilson95": [
-     0.6079,
-     0.8701
+     0.7164,
+     0.8961
     ]
    }
   },
   "audit_rights": {
    "cuad_category": "Audit Rights",
-   "compared": 50,
-   "agreement": 0.98,
+   "compared": 94,
+   "agreement": 0.9574,
    "agreement_wilson95": [
-    0.895,
-    0.9965
+    0.8956,
+    0.9833
    ],
    "by_draw": {
     "1": {
      "compared": 50,
      "agreement": 0.98
+    },
+    "2": {
+     "compared": 44,
+     "agreement": 0.9318
     }
    },
-   "reader_yes_expert_yes": 25,
-   "reader_no_expert_no": 24,
-   "reader_yes_expert_no": 1,
-   "reader_no_expert_yes": 0,
-   "expert_yes_total": 25,
+   "reader_yes_expert_yes": 47,
+   "reader_no_expert_no": 43,
+   "reader_yes_expert_no": 3,
+   "reader_no_expert_yes": 1,
+   "expert_yes_total": 48,
    "quote_not_found": 0,
    "passed": true,
    "on_expert_reference": {
-    "reference_yes": 25,
-    "reference_no": 25,
-    "found": 25,
-    "missed": 0,
-    "left": 24,
-    "false_finds": 1,
-    "sensitivity": 1.0,
+    "reference_yes": 48,
+    "reference_no": 46,
+    "found": 47,
+    "missed": 1,
+    "left": 43,
+    "false_finds": 3,
+    "sensitivity": 0.9792,
     "sensitivity_wilson95": [
-     0.8668,
-     1.0
+     0.891,
+     0.9963
     ],
-    "specificity": 0.96,
+    "specificity": 0.9348,
     "specificity_wilson95": [
-     0.8046,
-     0.9929
+     0.825,
+     0.9776
     ]
    }
   },
   "anti_assignment": {
    "cuad_category": "Anti-Assignment",
-   "compared": 50,
-   "agreement": 0.96,
+   "compared": 94,
+   "agreement": 0.9787,
    "agreement_wilson95": [
-    0.8654,
-    0.989
+    0.9257,
+    0.9941
    ],
    "by_draw": {
     "1": {
      "compared": 50,
      "agreement": 0.96
+    },
+    "2": {
+     "compared": 44,
+     "agreement": 1.0
     }
    },
-   "reader_yes_expert_yes": 34,
-   "reader_no_expert_no": 14,
+   "reader_yes_expert_yes": 69,
+   "reader_no_expert_no": 23,
    "reader_yes_expert_no": 1,
    "reader_no_expert_yes": 1,
-   "expert_yes_total": 35,
+   "expert_yes_total": 70,
    "quote_not_found": 0,
    "passed": true,
    "on_expert_reference": {
-    "reference_yes": 35,
-    "reference_no": 15,
-    "found": 34,
+    "reference_yes": 70,
+    "reference_no": 24,
+    "found": 69,
     "missed": 1,
-    "left": 14,
+    "left": 23,
     "false_finds": 1,
-    "sensitivity": 0.9714,
+    "sensitivity": 0.9857,
     "sensitivity_wilson95": [
-     0.8547,
-     0.9949
+     0.9234,
+     0.9975
     ],
-    "specificity": 0.9333,
+    "specificity": 0.9583,
     "specificity_wilson95": [
-     0.7018,
-     0.9881
+     0.7976,
+     0.9926
     ]
    }
   },
   "change_of_control": {
    "cuad_category": "Change Of Control",
-   "compared": 50,
-   "agreement": 0.86,
+   "compared": 94,
+   "agreement": 0.8404,
    "agreement_wilson95": [
-    0.7381,
-    0.9305
+    0.7533,
+    0.9008
    ],
    "by_draw": {
     "1": {
      "compared": 50,
      "agreement": 0.86
+    },
+    "2": {
+     "compared": 44,
+     "agreement": 0.8182
     }
    },
-   "reader_yes_expert_yes": 12,
-   "reader_no_expert_no": 31,
-   "reader_yes_expert_no": 7,
-   "reader_no_expert_yes": 0,
-   "expert_yes_total": 12,
+   "reader_yes_expert_yes": 28,
+   "reader_no_expert_no": 51,
+   "reader_yes_expert_no": 14,
+   "reader_no_expert_yes": 1,
+   "expert_yes_total": 29,
    "quote_not_found": 0,
    "passed": false,
    "on_expert_reference": {
-    "reference_yes": 12,
-    "reference_no": 38,
-    "found": 12,
-    "missed": 0,
-    "left": 31,
-    "false_finds": 7,
-    "sensitivity": 1.0,
+    "reference_yes": 29,
+    "reference_no": 65,
+    "found": 28,
+    "missed": 1,
+    "left": 51,
+    "false_finds": 14,
+    "sensitivity": 0.9655,
     "sensitivity_wilson95": [
-     0.7575,
-     1.0
+     0.8282,
+     0.9939
     ],
-    "specificity": 0.8158,
+    "specificity": 0.7846,
     "specificity_wilson95": [
-     0.6658,
-     0.9078
+     0.6703,
+     0.8671
     ]
    }
   },
   "termination_for_convenience": {
    "cuad_category": "Termination For Convenience",
-   "compared": 50,
-   "agreement": 0.9,
+   "compared": 94,
+   "agreement": 0.9149,
    "agreement_wilson95": [
-    0.7864,
-    0.9565
+    0.841,
+    0.9562
    ],
    "by_draw": {
     "1": {
      "compared": 50,
      "agreement": 0.9
+    },
+    "2": {
+     "compared": 44,
+     "agreement": 0.9318
     }
    },
-   "reader_yes_expert_yes": 13,
-   "reader_no_expert_no": 32,
+   "reader_yes_expert_yes": 29,
+   "reader_no_expert_no": 57,
    "reader_yes_expert_no": 3,
-   "reader_no_expert_yes": 2,
-   "expert_yes_total": 15,
+   "reader_no_expert_yes": 5,
+   "expert_yes_total": 34,
    "quote_not_found": 0,
    "passed": true,
    "on_expert_reference": {
-    "reference_yes": 15,
-    "reference_no": 35,
-    "found": 13,
-    "missed": 2,
-    "left": 32,
+    "reference_yes": 34,
+    "reference_no": 60,
+    "found": 29,
+    "missed": 5,
+    "left": 57,
     "false_finds": 3,
-    "sensitivity": 0.8667,
+    "sensitivity": 0.8529,
     "sensitivity_wilson95": [
-     0.6212,
-     0.9626
+     0.6987,
+     0.9355
     ],
-    "specificity": 0.9143,
+    "specificity": 0.95,
     "specificity_wilson95": [
-     0.7762,
-     0.9704
+     0.863,
+     0.9829
     ]
    }
   },
   "renewal_term": {
    "cuad_category": "Renewal Term",
-   "compared": 50,
-   "agreement": 0.96,
+   "compared": 94,
+   "agreement": 0.9574,
    "agreement_wilson95": [
-    0.8654,
-    0.989
+    0.8956,
+    0.9833
    ],
    "by_draw": {
     "1": {
      "compared": 50,
      "agreement": 0.96
+    },
+    "2": {
+     "compared": 44,
+     "agreement": 0.9545
     }
    },
-   "reader_yes_expert_yes": 26,
-   "reader_no_expert_no": 22,
-   "reader_yes_expert_no": 1,
-   "reader_no_expert_yes": 1,
-   "expert_yes_total": 27,
+   "reader_yes_expert_yes": 47,
+   "reader_no_expert_no": 43,
+   "reader_yes_expert_no": 2,
+   "reader_no_expert_yes": 2,
+   "expert_yes_total": 49,
    "quote_not_found": 0,
    "passed": true,
    "on_expert_reference": {
-    "reference_yes": 27,
-    "reference_no": 23,
-    "found": 26,
-    "missed": 1,
-    "left": 22,
-    "false_finds": 1,
-    "sensitivity": 0.963,
+    "reference_yes": 49,
+    "reference_no": 45,
+    "found": 47,
+    "missed": 2,
+    "left": 43,
+    "false_finds": 2,
+    "sensitivity": 0.9592,
     "sensitivity_wilson95": [
-     0.8172,
-     0.9934
+     0.8629,
+     0.9887
     ],
-    "specificity": 0.9565,
+    "specificity": 0.9556,
     "specificity_wilson95": [
-     0.7901,
-     0.9923
+     0.8517,
+     0.9877
     ]
    }
   },
   "insurance": {
    "cuad_category": "Insurance",
-   "compared": 50,
-   "agreement": 0.98,
+   "compared": 94,
+   "agreement": 0.9787,
    "agreement_wilson95": [
-    0.895,
-    0.9965
+    0.9257,
+    0.9941
    ],
    "by_draw": {
     "1": {
      "compared": 50,
      "agreement": 0.98
+    },
+    "2": {
+     "compared": 44,
+     "agreement": 0.9773
     }
    },
-   "reader_yes_expert_yes": 14,
-   "reader_no_expert_no": 35,
+   "reader_yes_expert_yes": 29,
+   "reader_no_expert_no": 63,
    "reader_yes_expert_no": 1,
-   "reader_no_expert_yes": 0,
-   "expert_yes_total": 14,
+   "reader_no_expert_yes": 1,
+   "expert_yes_total": 30,
    "quote_not_found": 0,
    "passed": true,
    "on_expert_reference": {
-    "reference_yes": 14,
-    "reference_no": 36,
-    "found": 14,
-    "missed": 0,
-    "left": 35,
+    "reference_yes": 30,
+    "reference_no": 64,
+    "found": 29,
+    "missed": 1,
+    "left": 63,
     "false_finds": 1,
-    "sensitivity": 1.0,
+    "sensitivity": 0.9667,
     "sensitivity_wilson95": [
-     0.7847,
-     1.0
+     0.8333,
+     0.9941
     ],
-    "specificity": 0.9722,
+    "specificity": 0.9844,
     "specificity_wilson95": [
-     0.8583,
-     0.9951
+     0.9167,
+     0.9972
     ]
    }
   },
   "exclusivity": {
    "cuad_category": "Exclusivity",
-   "compared": 50,
-   "agreement": 0.92,
+   "compared": 94,
+   "agreement": 0.883,
    "agreement_wilson95": [
-    0.8116,
-    0.9685
+    0.8025,
+    0.9334
    ],
    "by_draw": {
     "1": {
      "compared": 50,
      "agreement": 0.92
+    },
+    "2": {
+     "compared": 44,
+     "agreement": 0.8409
     }
    },
-   "reader_yes_expert_yes": 32,
-   "reader_no_expert_no": 14,
-   "reader_yes_expert_no": 4,
+   "reader_yes_expert_yes": 54,
+   "reader_no_expert_no": 29,
+   "reader_yes_expert_no": 11,
    "reader_no_expert_yes": 0,
-   "expert_yes_total": 32,
+   "expert_yes_total": 54,
    "quote_not_found": 0,
-   "passed": true,
+   "passed": false,
    "on_expert_reference": {
-    "reference_yes": 32,
-    "reference_no": 18,
-    "found": 32,
+    "reference_yes": 54,
+    "reference_no": 40,
+    "found": 54,
     "missed": 0,
-    "left": 14,
-    "false_finds": 4,
+    "left": 29,
+    "false_finds": 11,
     "sensitivity": 1.0,
     "sensitivity_wilson95": [
-     0.8928,
+     0.9336,
      1.0
     ],
-    "specificity": 0.7778,
+    "specificity": 0.725,
     "specificity_wilson95": [
-     0.5479,
-     0.91
+     0.5717,
+     0.8389
     ]
    }
   },
   "non_compete": {
    "cuad_category": "Non-Compete",
-   "compared": 50,
-   "agreement": 0.8,
+   "compared": 94,
+   "agreement": 0.8298,
    "agreement_wilson95": [
-    0.6696,
-    0.8876
+    0.7413,
+    0.8924
    ],
    "by_draw": {
     "1": {
      "compared": 50,
      "agreement": 0.8
+    },
+    "2": {
+     "compared": 44,
+     "agreement": 0.8636
     }
    },
-   "reader_yes_expert_yes": 14,
-   "reader_no_expert_no": 26,
-   "reader_yes_expert_no": 7,
-   "reader_no_expert_yes": 3,
-   "expert_yes_total": 17,
+   "reader_yes_expert_yes": 25,
+   "reader_no_expert_no": 53,
+   "reader_yes_expert_no": 12,
+   "reader_no_expert_yes": 4,
+   "expert_yes_total": 29,
    "quote_not_found": 0,
    "passed": false,
    "on_expert_reference": {
-    "reference_yes": 17,
-    "reference_no": 33,
-    "found": 14,
-    "missed": 3,
-    "left": 26,
-    "false_finds": 7,
-    "sensitivity": 0.8235,
+    "reference_yes": 29,
+    "reference_no": 65,
+    "found": 25,
+    "missed": 4,
+    "left": 53,
+    "false_finds": 12,
+    "sensitivity": 0.8621,
     "sensitivity_wilson95": [
-     0.5897,
-     0.9381
+     0.6944,
+     0.945
     ],
-    "specificity": 0.7879,
+    "specificity": 0.8154,
     "specificity_wilson95": [
-     0.6225,
-     0.8932
+     0.7045,
+     0.8911
     ]
    }
   },
   "no_solicit_of_employees": {
    "cuad_category": "No-Solicit Of Employees",
-   "compared": 50,
-   "agreement": 1.0,
+   "compared": 94,
+   "agreement": 0.9894,
    "agreement_wilson95": [
-    0.9287,
-    1.0
+    0.9422,
+    0.9981
    ],
    "by_draw": {
     "1": {
      "compared": 50,
      "agreement": 1.0
+    },
+    "2": {
+     "compared": 44,
+     "agreement": 0.9773
     }
    },
-   "reader_yes_expert_yes": 5,
-   "reader_no_expert_no": 45,
-   "reader_yes_expert_no": 0,
+   "reader_yes_expert_yes": 11,
+   "reader_no_expert_no": 82,
+   "reader_yes_expert_no": 1,
    "reader_no_expert_yes": 0,
-   "expert_yes_total": 5,
+   "expert_yes_total": 11,
    "quote_not_found": 0,
    "passed": true,
    "on_expert_reference": {
-    "reference_yes": 5,
-    "reference_no": 45,
-    "found": 5,
+    "reference_yes": 11,
+    "reference_no": 83,
+    "found": 11,
     "missed": 0,
-    "left": 45,
-    "false_finds": 0,
+    "left": 82,
+    "false_finds": 1,
     "sensitivity": 1.0,
     "sensitivity_wilson95": [
-     0.5655,
+     0.7412,
      1.0
     ],
-    "specificity": 1.0,
+    "specificity": 0.988,
     "specificity_wilson95": [
-     0.9213,
-     1.0
+     0.9349,
+     0.9979
     ]
    }
   },
   "most_favored_nation": {
    "cuad_category": "Most Favored Nation",
-   "compared": 50,
+   "compared": 94,
    "agreement": 1.0,
    "agreement_wilson95": [
-    0.9287,
+    0.9607,
     1.0
    ],
    "by_draw": {
     "1": {
      "compared": 50,
      "agreement": 1.0
+    },
+    "2": {
+     "compared": 44,
+     "agreement": 1.0
     }
    },
-   "reader_yes_expert_yes": 6,
-   "reader_no_expert_no": 44,
+   "reader_yes_expert_yes": 8,
+   "reader_no_expert_no": 86,
    "reader_yes_expert_no": 0,
    "reader_no_expert_yes": 0,
-   "expert_yes_total": 6,
+   "expert_yes_total": 8,
    "quote_not_found": 0,
    "passed": true,
    "on_expert_reference": {
-    "reference_yes": 6,
-    "reference_no": 44,
-    "found": 6,
+    "reference_yes": 8,
+    "reference_no": 86,
+    "found": 8,
     "missed": 0,
-    "left": 44,
+    "left": 86,
     "false_finds": 0,
     "sensitivity": 1.0,
     "sensitivity_wilson95": [
-     0.6097,
+     0.6756,
      1.0
     ],
     "specificity": 1.0,
     "specificity_wilson95": [
-     0.9197,
+     0.9572,
      1.0
     ]
    }
   },
   "liquidated_damages": {
    "cuad_category": "Liquidated Damages",
-   "compared": 50,
-   "agreement": 0.92,
+   "compared": 94,
+   "agreement": 0.9149,
    "agreement_wilson95": [
-    0.8116,
-    0.9685
+    0.841,
+    0.9562
    ],
    "by_draw": {
     "1": {
      "compared": 50,
      "agreement": 0.92
+    },
+    "2": {
+     "compared": 44,
+     "agreement": 0.9091
     }
    },
-   "reader_yes_expert_yes": 4,
-   "reader_no_expert_no": 42,
-   "reader_yes_expert_no": 4,
-   "reader_no_expert_yes": 0,
-   "expert_yes_total": 4,
-   "quote_not_found": 0,
-   "passed": false,
-   "on_expert_reference": {
-    "reference_yes": 4,
-    "reference_no": 46,
-    "found": 4,
-    "missed": 0,
-    "left": 42,
-    "false_finds": 4,
-    "sensitivity": 1.0,
-    "sensitivity_wilson95": [
-     0.5101,
-     1.0
-    ],
-    "specificity": 0.913,
-    "specificity_wilson95": [
-     0.7968,
-     0.9657
-    ]
-   }
-  },
-  "minimum_commitment": {
-   "cuad_category": "Minimum Commitment",
-   "compared": 50,
-   "agreement": 0.8,
-   "agreement_wilson95": [
-    0.6696,
-    0.8876
-   ],
-   "by_draw": {
-    "1": {
-     "compared": 50,
-     "agreement": 0.8
-    }
-   },
-   "reader_yes_expert_yes": 13,
-   "reader_no_expert_no": 27,
-   "reader_yes_expert_no": 7,
-   "reader_no_expert_yes": 3,
-   "expert_yes_total": 16,
-   "quote_not_found": 0,
-   "passed": false,
-   "on_expert_reference": {
-    "reference_yes": 16,
-    "reference_no": 34,
-    "found": 13,
-    "missed": 3,
-    "left": 27,
-    "false_finds": 7,
-    "sensitivity": 0.8125,
-    "sensitivity_wilson95": [
-     0.5699,
-     0.9341
-    ],
-    "specificity": 0.7941,
-    "specificity_wilson95": [
-     0.632,
-     0.8965
-    ]
-   }
-  },
-  "ip_ownership_assignment": {
-   "cuad_category": "Ip Ownership Assignment",
-   "compared": 50,
-   "agreement": 0.94,
-   "agreement_wilson95": [
-    0.8378,
-    0.9794
-   ],
-   "by_draw": {
-    "1": {
-     "compared": 50,
-     "agreement": 0.94
-    }
-   },
-   "reader_yes_expert_yes": 12,
-   "reader_no_expert_no": 35,
-   "reader_yes_expert_no": 3,
-   "reader_no_expert_yes": 0,
+   "reader_yes_expert_yes": 10,
+   "reader_no_expert_no": 76,
+   "reader_yes_expert_no": 6,
+   "reader_no_expert_yes": 2,
    "expert_yes_total": 12,
    "quote_not_found": 0,
    "passed": true,
    "on_expert_reference": {
     "reference_yes": 12,
-    "reference_no": 38,
-    "found": 12,
-    "missed": 0,
-    "left": 35,
-    "false_finds": 3,
-    "sensitivity": 1.0,
+    "reference_no": 82,
+    "found": 10,
+    "missed": 2,
+    "left": 76,
+    "false_finds": 6,
+    "sensitivity": 0.8333,
     "sensitivity_wilson95": [
-     0.7575,
-     1.0
+     0.552,
+     0.953
     ],
-    "specificity": 0.9211,
+    "specificity": 0.9268,
     "specificity_wilson95": [
-     0.792,
-     0.9728
+     0.8494,
+     0.966
     ]
    }
   },
-  "post_termination_services": {
-   "cuad_category": "Post-Termination Services",
-   "compared": 50,
-   "agreement": 0.72,
+  "minimum_commitment": {
+   "cuad_category": "Minimum Commitment",
+   "compared": 94,
+   "agreement": 0.8085,
    "agreement_wilson95": [
-    0.5833,
-    0.8253
+    0.7175,
+    0.8753
    ],
    "by_draw": {
     "1": {
      "compared": 50,
-     "agreement": 0.72
+     "agreement": 0.8
+    },
+    "2": {
+     "compared": 44,
+     "agreement": 0.8182
     }
    },
-   "reader_yes_expert_yes": 23,
-   "reader_no_expert_no": 13,
-   "reader_yes_expert_no": 14,
-   "reader_no_expert_yes": 0,
-   "expert_yes_total": 23,
+   "reader_yes_expert_yes": 31,
+   "reader_no_expert_no": 45,
+   "reader_yes_expert_no": 8,
+   "reader_no_expert_yes": 10,
+   "expert_yes_total": 41,
    "quote_not_found": 0,
    "passed": false,
    "on_expert_reference": {
-    "reference_yes": 23,
-    "reference_no": 27,
-    "found": 23,
-    "missed": 0,
-    "left": 13,
-    "false_finds": 14,
-    "sensitivity": 1.0,
+    "reference_yes": 41,
+    "reference_no": 53,
+    "found": 31,
+    "missed": 10,
+    "left": 45,
+    "false_finds": 8,
+    "sensitivity": 0.7561,
     "sensitivity_wilson95": [
-     0.8569,
-     1.0
+     0.6066,
+     0.8617
     ],
-    "specificity": 0.4815,
+    "specificity": 0.8491,
     "specificity_wilson95": [
-     0.3074,
-     0.6601
+     0.7295,
+     0.9215
     ]
    }
   },
-  "warranty_duration": {
-   "cuad_category": "Warranty Duration",
-   "compared": 50,
-   "agreement": 0.94,
+  "ip_ownership_assignment": {
+   "cuad_category": "Ip Ownership Assignment",
+   "compared": 94,
+   "agreement": 0.9043,
    "agreement_wilson95": [
-    0.8378,
-    0.9794
+    0.828,
+    0.9488
    ],
    "by_draw": {
     "1": {
      "compared": 50,
      "agreement": 0.94
+    },
+    "2": {
+     "compared": 44,
+     "agreement": 0.8636
     }
    },
-   "reader_yes_expert_yes": 7,
-   "reader_no_expert_no": 40,
-   "reader_yes_expert_no": 1,
-   "reader_no_expert_yes": 2,
-   "expert_yes_total": 9,
+   "reader_yes_expert_yes": 21,
+   "reader_no_expert_no": 64,
+   "reader_yes_expert_no": 8,
+   "reader_no_expert_yes": 1,
+   "expert_yes_total": 22,
    "quote_not_found": 0,
    "passed": true,
    "on_expert_reference": {
-    "reference_yes": 9,
-    "reference_no": 41,
-    "found": 7,
-    "missed": 2,
-    "left": 40,
-    "false_finds": 1,
-    "sensitivity": 0.7778,
+    "reference_yes": 22,
+    "reference_no": 72,
+    "found": 21,
+    "missed": 1,
+    "left": 64,
+    "false_finds": 8,
+    "sensitivity": 0.9545,
     "sensitivity_wilson95": [
-     0.4526,
-     0.9368
+     0.782,
+     0.9919
     ],
-    "specificity": 0.9756,
+    "specificity": 0.8889,
     "specificity_wilson95": [
-     0.874,
-     0.9957
+     0.7958,
+     0.9426
+    ]
+   }
+  },
+  "post_termination_services": {
+   "cuad_category": "Post-Termination Services",
+   "compared": 94,
+   "agreement": 0.7128,
+   "agreement_wilson95": [
+    0.6144,
+    0.7945
+   ],
+   "by_draw": {
+    "1": {
+     "compared": 50,
+     "agreement": 0.72
+    },
+    "2": {
+     "compared": 44,
+     "agreement": 0.7045
+    }
+   },
+   "reader_yes_expert_yes": 47,
+   "reader_no_expert_no": 20,
+   "reader_yes_expert_no": 27,
+   "reader_no_expert_yes": 0,
+   "expert_yes_total": 47,
+   "quote_not_found": 0,
+   "passed": false,
+   "on_expert_reference": {
+    "reference_yes": 47,
+    "reference_no": 47,
+    "found": 47,
+    "missed": 0,
+    "left": 20,
+    "false_finds": 27,
+    "sensitivity": 1.0,
+    "sensitivity_wilson95": [
+     0.9244,
+     1.0
+    ],
+    "specificity": 0.4255,
+    "specificity_wilson95": [
+     0.2951,
+     0.5672
+    ]
+   }
+  },
+  "warranty_duration": {
+   "cuad_category": "Warranty Duration",
+   "compared": 94,
+   "agreement": 0.9149,
+   "agreement_wilson95": [
+    0.841,
+    0.9562
+   ],
+   "by_draw": {
+    "1": {
+     "compared": 50,
+     "agreement": 0.94
+    },
+    "2": {
+     "compared": 44,
+     "agreement": 0.8864
+    }
+   },
+   "reader_yes_expert_yes": 17,
+   "reader_no_expert_no": 69,
+   "reader_yes_expert_no": 2,
+   "reader_no_expert_yes": 6,
+   "expert_yes_total": 23,
+   "quote_not_found": 0,
+   "passed": true,
+   "on_expert_reference": {
+    "reference_yes": 23,
+    "reference_no": 71,
+    "found": 17,
+    "missed": 6,
+    "left": 69,
+    "false_finds": 2,
+    "sensitivity": 0.7391,
+    "sensitivity_wilson95": [
+     0.5353,
+     0.8745
+    ],
+    "specificity": 0.9718,
+    "specificity_wilson95": [
+     0.903,
+     0.9922
     ]
    }
   },
   "source_code_escrow": {
    "cuad_category": "Source Code Escrow",
-   "compared": 50,
+   "compared": 94,
    "agreement": 1.0,
    "agreement_wilson95": [
-    0.9287,
+    0.9607,
     1.0
    ],
    "by_draw": {
     "1": {
      "compared": 50,
      "agreement": 1.0
+    },
+    "2": {
+     "compared": 44,
+     "agreement": 1.0
     }
    },
-   "reader_yes_expert_yes": 0,
-   "reader_no_expert_no": 50,
+   "reader_yes_expert_yes": 2,
+   "reader_no_expert_no": 92,
    "reader_yes_expert_no": 0,
    "reader_no_expert_yes": 0,
-   "expert_yes_total": 0,
+   "expert_yes_total": 2,
    "quote_not_found": 0,
    "passed": false,
    "on_expert_reference": {
-    "reference_yes": 0,
-    "reference_no": 50,
-    "found": 0,
+    "reference_yes": 2,
+    "reference_no": 92,
+    "found": 2,
     "missed": 0,
-    "left": 50,
+    "left": 92,
     "false_finds": 0,
-    "sensitivity": null,
-    "sensitivity_wilson95": null,
+    "sensitivity": 1.0,
+    "sensitivity_wilson95": [
+     0.3424,
+     1.0
+    ],
     "specificity": 1.0,
     "specificity_wilson95": [
-     0.9287,
+     0.9599,
      1.0
     ]
    }
   },
   "price_restrictions": {
    "cuad_category": "Price Restrictions",
-   "compared": 50,
-   "agreement": 0.66,
+   "compared": 94,
+   "agreement": 0.6809,
    "agreement_wilson95": [
-    0.5215,
-    0.7756
+    0.5811,
+    0.7664
    ],
    "by_draw": {
     "1": {
      "compared": 50,
      "agreement": 0.66
+    },
+    "2": {
+     "compared": 44,
+     "agreement": 0.7045
     }
    },
-   "reader_yes_expert_yes": 1,
-   "reader_no_expert_no": 32,
-   "reader_yes_expert_no": 16,
+   "reader_yes_expert_yes": 2,
+   "reader_no_expert_no": 62,
+   "reader_yes_expert_no": 29,
    "reader_no_expert_yes": 1,
-   "expert_yes_total": 2,
+   "expert_yes_total": 3,
    "quote_not_found": 0,
    "passed": false,
    "on_expert_reference": {
-    "reference_yes": 2,
-    "reference_no": 48,
-    "found": 1,
+    "reference_yes": 3,
+    "reference_no": 91,
+    "found": 2,
     "missed": 1,
-    "left": 32,
-    "false_finds": 16,
-    "sensitivity": 0.5,
+    "left": 62,
+    "false_finds": 29,
+    "sensitivity": 0.6667,
     "sensitivity_wilson95": [
-     0.0945,
-     0.9055
+     0.2077,
+     0.9385
     ],
-    "specificity": 0.6667,
+    "specificity": 0.6813,
     "specificity_wilson95": [
-     0.5254,
-     0.7832
+     0.5799,
+     0.768
     ]
    }
   }
@@ -807,15 +888,19 @@
   "exhibits_downloaded": 1534,
   "titled_licence_or_distribution_and_distinct": 271,
   "estimated_such_exhibits_in_the_listing": 880,
-  "exhibits_read": 135,
-  "by_reader_type": {
-   "licence": 63,
-   "licence-and-distribution": 8,
-   "distribution": 61,
-   "other-commercial": 2,
-   "not-commercial": 1
+  "exhibits_read": 269,
+  "exhibits_read_by_run": {
+   "1": 135,
+   "2": 134
   },
-  "relationships_with_governing_terms": 120,
+  "by_reader_type": {
+   "licence": 151,
+   "licence-and-distribution": 12,
+   "distribution": 97,
+   "other-commercial": 4,
+   "not-commercial": 5
+  },
+  "relationships_with_governing_terms": 242,
   "present_answers_quote_not_found": 0
  }
 }

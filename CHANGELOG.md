@@ -7,6 +7,40 @@ that were not published; the candidates table in `README.md` carries their concl
 
 - **Unreleased**
 
+  - **2026-12-21** — The licence and distribution lens read out: the other 134 screened
+    exhibits read, with a second CUAD draw. Still 315 positions across 15 corpora, but one
+    swapped: `edgar-ld-liquidated-damages` in, `edgar-ld-exclusivity` out (index fingerprint
+    20b1fac22a08d10e).
+    *How.* The run layout and a stricter pass rule were committed before any of the second
+    run was read: a field is indexed at 90% agreement with CUAD's experts over both draws, at
+    least five expert examples, and at least 85% on the second draw alone. The second run
+    read every eligible exhibit the first sample left, except two over the 45,000-word
+    limit, with the 44 CUAD contracts of the calibration pool that draw 1 left as draw 2.
+    269 exhibits read in all (135 + 134); 242 relationships with governing terms, 152
+    licensing and 99 distribution-reseller (nine are both). All 2,203 "present" answers have
+    their quote verbatim in the filed text.
+    *Reader check, pooled over 94 contracts (draw 1 | draw 2).* Exclusivity 88% (92% | 84%)
+    now fails on both counts. Liquidated damages 92% (92% | 91%) passes with 12 expert
+    examples, up from 4. The other ten indexed fields stay at 90% or more pooled and 85% or
+    more on draw 2: termination for convenience is lowest at 91.5%, IP ownership assignment
+    90.4% (86% on draw 2). Withheld as before: change of control (84%), minimum commitment
+    (81%), non-compete (83%), post-termination services (71%), price restrictions (68%),
+    uncapped liability (87%) and source code escrow (2 expert examples).
+    *Figures (licensing | distribution-reseller, first run -> both).* None of the ten kept
+    positions moved more than six points: audit rights 75.0 -> 76.3 | 71.7 -> 65.7; renewal
+    term 17.6 -> 16.4 | 76.7 -> 74.8; termination for convenience 57.4 -> 55.9 | 43.3 -> 40.4;
+    warranty duration 8.8 -> 6.6 | 38.3 -> 38.4. New: liquidated damages 12.5% | 31.3%
+    (CUAD's strata 14.3% | 14.5%).
+    *Limits.* A usage limit stopped part of the second run: 35 of its 91 batches (about 46
+    exhibits and 16 of the 44 draw-2 calibration contracts) were finished by a different
+    model from the rest. Calibration contracts sat in both kinds of batch under the same
+    rubric, so the draw-2 check covers both, though 16 contracts are too few to score that
+    model alone; no reader model is recorded in
+    the readings. Some
+    readers wrote a throwaway helper script outside their output folder against
+    instructions; the quote check at collection is what guards the readings. Disagreements
+    were not adjudicated.
+
   - **2026-12-20** — A 2022-onward lens on licence and distribution agreements: eleven
     `edgar-ld-*` positions in a new corpus, `edgar-licdist-2022`. 304 -> 315 positions,
     14 -> 15 corpora; no existing figure moved (index fingerprint 841bd30daa497058).

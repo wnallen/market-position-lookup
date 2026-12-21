@@ -748,14 +748,16 @@ class LicDistCorpus(unittest.TestCase):
         again = json.loads(json.dumps(self.b.first.audit_of(self.calib)))
         for k in ("contracts", "fields", "passed", "failed", "quotes", "governing_law"):
             self.assertEqual(again[k], self.audit[k], k)
-        self.assertEqual(len({r["title"] for r in self.calib}), self.b.CALIBRATION)
+        self.assertEqual(len({r["title"] for r in self.calib if r["draw"] == 1}), self.b.CALIBRATION)
+        self.assertEqual(len({r["title"] for r in self.calib}), len(self.calib))   # no title twice
         with open(os.path.join(ROOT, "data", "ex10-calibration-readings.yaml")) as f:
             used = {r["title"] for r in yaml.safe_load(f)["readings"]}
         for r in self.calib:    # a fresh draw, from the two title families only
             self.assertNotIn(r["title"], used)
             self.assertRegex(r["title"].lower(), self.b.CUAD_TITLES)
         for k, f in self.audit["fields"].items():
-            self.assertEqual(f["passed"], f["agreement"] >= 0.90 and f["expert_yes_total"] >= 5, k)
+            later = all(d["agreement"] >= 0.85 for n, d in f["by_draw"].items() if n != "1")
+            self.assertEqual(f["passed"], f["agreement"] >= 0.90 and f["expert_yes_total"] >= 5 and later, k)
         self.assertTrue(self.audit["failed"])
         for k in self.audit["failed"]:
             self.assertNotIn("edgar-ld-" + k.replace("_", "-"), P)

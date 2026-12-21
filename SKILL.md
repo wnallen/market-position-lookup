@@ -169,20 +169,20 @@ reader's agreement rate from the CAVEAT line, and say these are deals a public c
 judged material enough to file. There is no `edgar-ex10` termination-for-convenience
 position: the reader fell under the 90% check on it, so use `cuad-termination-for-convenience`.
 Questions about a LICENCE or a DISTRIBUTION, reseller or franchise
-agreement ("is exclusivity market in a distribution agreement", "do licences have audit
+agreement ("are liquidated damages usual in a distribution agreement", "do licences have audit
 rights", "does a distributor agreement usually auto-renew", "can a licensee terminate for
-convenience") route to the `edgar-ld-*` positions: 120 relationships filed as SEC material
-contracts since 2022, a random sample, model-read under CUAD's definitions and checked blind
-against 50 CUAD licence and distribution contracts. Always quote the `licensing` (n=68) or
-`distribution-reseller` (n=60) stratum, never `all`, which only mixes the two halves of the
+convenience") route to the `edgar-ld-*` positions: 242 relationships filed as SEC material
+contracts since 2022, every screened exhibit within the word limit, model-read under CUAD's
+definitions and checked blind against 94 CUAD licence and distribution contracts. Always quote
+the `licensing` (n=152) or `distribution-reseller` (n=99) stratum, never `all`, which only mixes the two halves of the
 sample; the strata use CUAD's own title rule, so the same stratum of the `cuad-*` twin is the
 like-for-like older figure: give both when they differ. Say "model-read", give the reader's
 agreement rate from the CAVEAT line, say it is a sample (quote the interval) and that these
 are agreements a public company filed as material, with many drug and medical-product
-licences among them. Eleven CUAD categories are indexed; change of control, liquidated
-damages, minimum commitment, non-compete, post-termination services, price restrictions,
-source code escrow and uncapped liability fell under the check or had too few expert
-examples, so use the `cuad-*` position for those.
+licences among them. Eleven CUAD categories are indexed; change of control, exclusivity,
+minimum commitment, non-compete, post-termination services, price restrictions, source code
+escrow and uncapped liability fell under the check or had too few expert examples, so use
+the `cuad-*` position for those.
 Questions about the TERMS of a signed technology deal ("what cap multiple do signed SaaS
 deals land on", "is gross negligence carved out of the cap", "do signed deals have a
 super-cap", "does the customer indemnify", "72-hour breach notice", "are service credits the

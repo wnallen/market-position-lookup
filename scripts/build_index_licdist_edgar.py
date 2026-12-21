@@ -61,6 +61,8 @@ CORPUS_ID = "edgar-licdist-2022"
 DATA = os.path.join(HERE, "..", "data")
 RUBRIC = "references/licdist-reading-rubric.md"
 READINGS, CALIB, AUDIT = "edgar-licdist-readings.yaml", "licdist-calibration-readings.yaml", "licdist-reader-audit.json"
+YES_CHECK = "licdist-yes-check.yaml"   # optional: every corpus "yes" of some fields read again from its quote
+LEAN = 2, 5             # a field leans one way when one kind of disagreement is >= 2x the other and >= 5
 SEED = 20261220
 PER_SIDE = 70           # exhibits read with a licence title, and with a distribution title
 CALIBRATION = 50
@@ -250,11 +252,53 @@ def relationships(readings):
     return units
 
 
+def lean(a):
+    """Which way the reader errs on the calibration draw, if it clearly errs one way."""
+    yn, ny = a["reader_yes_expert_no"], a["reader_no_expert_yes"]
+    if yn >= LEAN[1] and yn >= LEAN[0] * ny:
+        return "over"
+    if ny >= LEAN[1] and ny >= LEAN[0] * yn:
+        return "under"
+    return None
+
+
+def lean_note(a):
+    side = lean(a)
+    if side == "over":
+        return (f" LEANS HIGH: on the calibration draw the reader said yes where CUAD's experts said no "
+                f"{a['reader_yes_expert_no']} times and the reverse {a['reader_no_expert_yes']}, so the "
+                "figure is more likely too high than too low; its interval does not allow for that.")
+    if side == "under":
+        return (f" LEANS LOW: on the calibration draw the reader said no where CUAD's experts said yes "
+                f"{a['reader_no_expert_yes']} times and the reverse {a['reader_yes_expert_no']}, so the "
+                "figure is more likely too low than too high.")
+    return ""
+
+
+def yes_check_note(rows, strata, key):
+    """The share of each stratum left if only the 'clear' rechecked yeses counted."""
+    verdict = {r["lead"]: r["verdict"] for r in rows}
+    tally = collections.Counter(r["verdict"] for r in rows)
+    parts = []
+    for s in ("licensing", "distribution-reseller"):
+        us = strata[s]
+        n = sum(1 for u in us if u["answers"][key] in (True, False))
+        clear = sum(1 for u in us if u["answers"][key] is True and verdict.get(u["lead"]) == "clear")
+        yes = sum(1 for u in us if u["answers"][key] is True)
+        parts.append(f"{s} {clear / n:.1%} against {yes / n:.1%}")
+    return (f" RECHECKED: every one of the {len(rows)} 'yes' answers was read again from its quote alone "
+            f"(by a model, not a person; {YES_CHECK}): {tally['clear']} clear, {tally['arguable']} arguable, "
+            f"{tally['not']} not. Counting only the clear ones: {'; '.join(parts)}: a rough floor for what the "
+            "reader found, not a corrected figure. No count was changed.")
+
+
 def build_positions(units, audit, pop):
     strata = {"all": units,
               "licensing": [u for u in units if "licensing" in u["strata"]],
               "distribution-reseller": [u for u in units if "distribution-reseller" in u["strata"]]}
     positions = {}
+    path = os.path.join(DATA, YES_CHECK)
+    checked = _load(YES_CHECK)["fields"] if os.path.exists(path) else {}
     for key in audit["passed"]:
         _cat, twin, short, hyp = FIELDS[key]
         a = audit["fields"][key]
@@ -280,14 +324,21 @@ def build_positions(units, audit, pop):
                           "error only. Agreements a public company filed as material, with many "
                           "drug and medical-product licences among them; not a sample of "
                           "all licence or distribution paper. Use the `licensing` or `distribution-reseller` "
-                          "stratum, not `all`, which only mixes the two halves of the sample."),
+                          "stratum, not `all`, which only mixes the two halves of the sample."
+                          + lean_note(a)
+                          + (yes_check_note(checked[key], strata, key) if key in checked else "")),
                "reader_check": {"agreement": a["agreement"], "compared": a["compared"],
                                 "false_yes": a["reader_yes_expert_no"], "false_no": a["reader_no_expert_yes"]}}
+        if lean(a):
+            pos["reader_check"]["leans"] = "high" if lean(a) == "over" else "low"
         if twin:
             pos["see_also"] = twin
         exs, seen = [], set()
+        clear = {r["lead"] for r in checked[key] if r["verdict"] == "clear"} if key in checked else None
         for u in sorted(units, key=lambda u: u["filed"], reverse=True):
             q = u["quotes"].get(key)
+            if clear is not None and u["lead"] not in clear:
+                continue
             if q and u["strata"][0] not in seen and not names_a_person(q["text"]):
                 seen.add(u["strata"][0])
                 exs.append({"doc_id": q["doc_id"], "stratum": u["strata"][0], "filer": u["filer"],

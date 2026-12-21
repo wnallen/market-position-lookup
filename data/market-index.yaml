@@ -44989,12 +44989,15 @@ positions:
       experts on 95% (95% interval 88%-98%): 5 reader-yes/expert-no, 0 reader-no/expert-yes, none adjudicated. The
       interval on the figure is sampling error only. Agreements a public company filed as material, with many drug
       and medical-product licences among them; not a sample of all licence or distribution paper. Use the `licensing`
-      or `distribution-reseller` stratum, not `all`, which only mixes the two halves of the sample.'
+      or `distribution-reseller` stratum, not `all`, which only mixes the two halves of the sample. LEANS HIGH:
+      on the calibration draw the reader said yes where CUAD''s experts said no 5 times and the reverse 0, so the
+      figure is more likely too high than too low; its interval does not allow for that.'
     reader_check:
       agreement: 0.9468
       compared: 94
       false_yes: 5
       false_no: 0
+      leans: high
     see_also: cuad-cap-on-liability
     exemplars:
     - doc_id: 0002107170-26-000008:oxo_ex1012.htm
@@ -45104,25 +45107,32 @@ positions:
       experts on 90% (95% interval 83%-95%): 8 reader-yes/expert-no, 1 reader-no/expert-yes, none adjudicated. The
       interval on the figure is sampling error only. Agreements a public company filed as material, with many drug
       and medical-product licences among them; not a sample of all licence or distribution paper. Use the `licensing`
-      or `distribution-reseller` stratum, not `all`, which only mixes the two halves of the sample.'
+      or `distribution-reseller` stratum, not `all`, which only mixes the two halves of the sample. LEANS HIGH:
+      on the calibration draw the reader said yes where CUAD''s experts said no 8 times and the reverse 1, so the
+      figure is more likely too high than too low; its interval does not allow for that. RECHECKED: every one of
+      the 108 ''yes'' answers was read again from its quote alone (by a model, not a person; licdist-yes-check.yaml):
+      67 clear, 37 arguable, 4 not. Counting only the clear ones: licensing 28.9% against 48.7%; distribution-reseller
+      28.3% against 42.4%: a rough floor for what the reader found, not a corrected figure. No count was changed.'
     reader_check:
       agreement: 0.9043
       compared: 94
       false_yes: 8
       false_no: 1
+      leans: high
     see_also: cuad-ip-ownership-assignment
     exemplars:
-    - doc_id: 0001493152-26-052601:ex10-18.htm
-      stratum: licensing
-      filer: DTSQ Purchaser Inc.
-      text: provided that Licensee shall make all such filings in Licensor’s name and Licensor shall own all resulting
-        registrations and related rights.
     - doc_id: 0001213900-26-110225:ea030874701ex10-1.htm
       stratum: distribution-reseller
       filer: TEG OVERSEAS, INC.  (STWI)
       text: All improvements and additions made to or associated with the System, and all goodwill arising from
         Licensee’s use of the System, shall inure to the benefit of Licensor and shall become the property of Licensor
         (or the relevant Affiliates), even if developed by Licensee.
+    - doc_id: 0001193125-26-375323:filename7.htm
+      stratum: licensing
+      filer: Boundless Bio, Inc.  (BOLD)
+      text: Each Party shall and hereby does assign, on behalf of itself and its Affiliates, to the other Party
+        its rights and interests in and to any Foreground Know-How and Foreground Patent Rights that are owned by
+        the other Party pursuant to Section 11.1(a).
   edgar-ld-most-favored-nation:
     corpus: edgar-licdist-2022
     kind: presence
@@ -45386,12 +45396,15 @@ positions:
       experts on 91% (95% interval 84%-96%): 2 reader-yes/expert-no, 6 reader-no/expert-yes, none adjudicated. The
       interval on the figure is sampling error only. Agreements a public company filed as material, with many drug
       and medical-product licences among them; not a sample of all licence or distribution paper. Use the `licensing`
-      or `distribution-reseller` stratum, not `all`, which only mixes the two halves of the sample.'
+      or `distribution-reseller` stratum, not `all`, which only mixes the two halves of the sample. LEANS LOW: on
+      the calibration draw the reader said no where CUAD''s experts said yes 6 times and the reverse 2, so the figure
+      is more likely too low than too high.'
     reader_check:
       agreement: 0.9149
       compared: 94
       false_yes: 2
       false_no: 6
+      leans: low
     see_also: cuad-warranty-duration
     exemplars:
     - doc_id: 0002107170-26-000008:oxo_ex1012.htm
@@ -45441,12 +45454,18 @@ positions:
       experts on 91% (95% interval 84%-96%): 6 reader-yes/expert-no, 2 reader-no/expert-yes, none adjudicated. The
       interval on the figure is sampling error only. Agreements a public company filed as material, with many drug
       and medical-product licences among them; not a sample of all licence or distribution paper. Use the `licensing`
-      or `distribution-reseller` stratum, not `all`, which only mixes the two halves of the sample.'
+      or `distribution-reseller` stratum, not `all`, which only mixes the two halves of the sample. LEANS HIGH:
+      on the calibration draw the reader said yes where CUAD''s experts said no 6 times and the reverse 2, so the
+      figure is more likely too high than too low; its interval does not allow for that. RECHECKED: every one of
+      the 47 ''yes'' answers was read again from its quote alone (by a model, not a person; licdist-yes-check.yaml):
+      35 clear, 7 arguable, 5 not. Counting only the clear ones: licensing 7.9% against 12.5%; distribution-reseller
+      25.3% against 31.3%: a rough floor for what the reader found, not a corrected figure. No count was changed.'
     reader_check:
       agreement: 0.9149
       compared: 94
       false_yes: 6
       false_no: 2
+      leans: high
     see_also: cuad-liquidated-damages
     exemplars:
     - doc_id: 0001104659-26-121980:tm2628889d1_ex10-1.htm
@@ -45454,8 +45473,8 @@ positions:
       filer: Profound Medical Corp.  (PROF)
       text: purchase the Product delivered late under the respective PO at a ten percent (10%) discount off the
         Product price applicable to the respective Product Schedule and PO.
-    - doc_id: 0001193125-26-014231:jagx-ex10_1.htm
+    - doc_id: 0001213900-25-092660:ea022504509ex10-4_sharewow.htm
       stratum: licensing
-      filer: Jaguar Health, Inc.  (JAGX)
-      text: Napo shall irrevocably forfeit the Holdback Amount, and Licensee shall be permitted to retain in full
-        the Holdback Amount
+      filer: Sharewow Ltd
+      text: they shall compensate the other party TWO HUNDRED THOUSAND CHINESE YUAN ONLY (IN WORDS) as liquidated
+        damages.

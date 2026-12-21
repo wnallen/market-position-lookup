@@ -7,6 +7,32 @@ that were not published; the candidates table in `README.md` carries their concl
 
 - **Unreleased**
 
+  - **2026-12-21** — The licence and distribution caveats now say which way the reader errs,
+    and the two weakest fields carry a recheck. No count or percentage changed (index
+    fingerprint 4159c34d7b2f0c82).
+    *Why.* Agreement alone hides a one-sided error on a rare term. On the calibration draw
+    the reader said yes where CUAD's experts said no 8 times on IP ownership assignment (1 the
+    other way), 6 on liquidated damages (2) and 5 on cap on liability (0). On warranty duration
+    the error runs the other way, 6 to 2. Most of the IP and liquidated-damages over-calls are
+    on distributor, reseller and franchise titles (6 of 8 and 5 of 6).
+    *How.* A field whose one kind of disagreement is at least twice the other and at least
+    five gets `LEANS HIGH` or `LEANS LOW` in its caveat and `reader_check.leans`: cap on
+    liability, IP ownership assignment and liquidated damages lean high, warranty duration
+    low. Every "yes" behind `edgar-ld-liquidated-damages` (47) and
+    `edgar-ld-ip-ownership-assignment` (108) was read again from its quote alone, by a model
+    and not a person, into `data/licdist-yes-check.yaml`. Liquidated damages: 35 clear, 7
+    arguable (forfeited deposits and holdbacks, a minimum-purchase shortfall, a late-payment
+    surcharge), 5 not (a trial-milestone fee in three Stanford licences, an order cancellation
+    charge, an acceleration clause). IP ownership: 67 clear, 37 arguable (17 of them goodwill
+    or rights in the other party's own marks flowing back to it), 4 not. On the clear answers
+    alone, liquidated damages would read 7.9% | 25.3% (licensing | distribution-reseller)
+    against 12.5% | 31.3%, and IP ownership 28.9% | 28.3% against 48.7% | 42.4%. The caveat
+    gives both as a rough floor, not a corrected figure, and those two positions now take
+    exemplars from clear answers only. One test (`LicDistCorpus`).
+    *Limits.* The recheck sees the quote, not the agreement, and is not adjudicated; it
+    cannot find the reader's misses. The rule that flags a field was written after the
+    audit's figures were seen.
+
   - **2026-12-21** — The licence and distribution lens read out: the other 134 screened
     exhibits read, with a second CUAD draw. Still 315 positions across 15 corpora, but one
     swapped: `edgar-ld-liquidated-damages` in, `edgar-ld-exclusivity` out (index fingerprint

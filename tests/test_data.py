@@ -793,6 +793,31 @@ class LicDistCorpus(unittest.TestCase):
         self.assertEqual(sm["downloaded"]["distribution"], sm["listed"]["distribution"])
         self.assertLess(sm["downloaded"]["licence"], sm["listed"]["licence"])
 
+    def test_one_sided_fields_say_which_way_and_the_recheck_covers_every_yes(self):
+        b = self.b
+        for k in self.audit["passed"]:
+            a, pos = self.audit["fields"][k], self.pos["edgar-ld-" + k.replace("_", "-")]
+            side = b.lean(a)
+            self.assertEqual(pos["reader_check"].get("leans"), {"over": "high", "under": "low", None: None}[side], k)
+            self.assertEqual(("LEANS HIGH" in pos["caveat"], "LEANS LOW" in pos["caveat"]),
+                             (side == "over", side == "under"), k)
+        self.assertEqual(b.lean(self.audit["fields"]["liquidated_damages"]), "over")
+        checked = b._load(b.YES_CHECK)["fields"]
+        units = b.relationships(self.readings)
+        for k, rows in checked.items():
+            yes = {u["lead"] for u in units if u["answers"][k] is True}
+            self.assertEqual({r["lead"] for r in rows}, yes, k)      # every yes, and only those
+            self.assertEqual(len(rows), len(yes), k)
+            for r in rows:
+                self.assertIn(r["verdict"], ("clear", "arguable", "not"))
+                self.assertEqual(r["verdict"] != "clear", bool(r.get("why")), r["lead"])
+            pos = self.pos["edgar-ld-" + k.replace("_", "-")]
+            self.assertIn("RECHECKED", pos["caveat"])
+            clear = {r["lead"] for r in rows if r["verdict"] == "clear"}
+            for ex in pos["exemplars"]:     # exemplars come from the clear answers only
+                self.assertTrue(any(u["lead"] in clear and u["quotes"][k]["doc_id"] == ex["doc_id"]
+                                    for u in units), (k, ex["doc_id"]))
+
 
 class Ex10Corpus(unittest.TestCase):
     """The model-read EX-10 corpus: audit and figures must follow from the committed readings."""

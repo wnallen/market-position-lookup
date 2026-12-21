@@ -192,6 +192,14 @@ page still matches the index.
   after repeated failure. No expert label exists: a reader of a different model re-read a
   random thirty blind and every term reached 90% agreement (all but two 100%), which is
   consistency, not accuracy; the dependent terms rest on few doubly-read agreements.
+  (12) Non-disparagement in the same agreements — the 275 relationships of (7), every exhibit
+  SCREENED on 2026-12-21 for a fixed word list and the passages found MODEL-READ under a
+  rubric fixed beforehand: a covenant not to make disparaging statements about the other
+  party, and whether it binds both. Every screened exhibit was read again blind by a reader of
+  a different model (99% agreement, 92% positive agreement). CUAD's own label is wider
+  (marks-use and reputation-conduct clauses); the same screen and reader scored against it on
+  all 510 CUAD contracts reached 87% agreement, under the 90% gate, so the CUAD-scope figure
+  is withheld and only the narrower covenant is indexed.
 - **Statistics:** per position × stratum: present-share and addressed-either-way share, each with
   a Wilson 95% score interval. Contradiction is reported separately from silence — an active
   counter-position in market drafts is negotiation-relevant information that a bare presence rate
@@ -406,6 +414,8 @@ market-position-lookup/               # the repository, named for the skill
 │   ├── ex10-payment-audit.json       # second-reader agreement on that reading, field by field; what was indexed
 │   ├── edgar-ex10-indemnity-readings.yaml # the 275 relationships read for indemnity limits, baskets and claims procedure, and for acceptance
 │   ├── ex10-indemnity-audit.json     # second-reader agreement on that reading, field by field; what was indexed
+│   ├── edgar-ex10-nondisparagement-readings.yaml # the screen, the 171 screened exhibits read twice, and the 510 CUAD contracts read as a check
+│   ├── ex10-nondisparagement-audit.json # screen recall and reader against CUAD's experts; second-reader agreement; what was indexed
 │   ├── edgar-nda-residuals-readings.yaml # the 143 deal NDAs read again for residuals, with 30 blind second readings
 │   ├── vendor-reharvest.yaml         # vendors re-read from their current documents: batches, readings and what moved
 │   ├── vendor-tranche.yaml           # vendors added on 2026-12-20: both readings, the adjudication, what was not obtained
@@ -424,6 +434,7 @@ market-position-lookup/               # the repository, named for the skill
 │   ├── ex10-clauses-rubric.md        # the fixed rubric for termination, assignment, disputes, insurance, personnel and residuals
 │   ├── ex10-payment-rubric.md        # the fixed rubric for payment, taxes and fee increases
 │   ├── ex10-indemnity-acceptance-rubric.md # the fixed rubric for indemnity terms and acceptance
+│   ├── ex10-nondisparagement-rubric.md # the fixed rubric for non-disparagement, read from screened passages
 │   ├── nda-residuals-rubric.md       # the fixed rubric for residuals in the deal NDAs
 │   ├── adjudication-rubric.md        # the rubric the two adjudicators followed on reader-vs-expert disagreements
 │   ├── vendor-harvest-protocol.md    # per-vendor harvest + extraction rubric
@@ -446,6 +457,7 @@ market-position-lookup/               # the repository, named for the skill
     ├── build_index_ex10_clauses.py   # the clause reading of the 275 relationships: prepare | collect | build
     ├── build_index_ex10_payment.py   # the payment-terms reading of the same relationships: prepare | collect | prepare-targeted | collect-targeted | build
     ├── build_index_ex10_indemnity.py # the indemnity-terms and acceptance reading of the same relationships: prepare | collect | build
+    ├── build_index_ex10_nondisparagement.py # the screened non-disparagement reading of the same relationships, checked on CUAD: prepare | collect | build
     ├── build_index_nda_residuals.py  # the residuals reading of the deal NDAs: prepare | collect (build_index_nda_edgar.py builds it)
     ├── vendor_dpa_terms.py           # the vendors' DPAs read for their terms: prepare | collect (first reading, and the seeded second)
     ├── rebuild_check.py              # the whole rebuild recipe in a scratch copy, compared with the shipped index and audits
@@ -534,6 +546,7 @@ has the current figures.
 | SLA detail, named vendors | v0.17.0 | Vendors named behind every figure; DPAs and SLAs read; four SLA detail positions |
 | SEC-filed signed agreements | v0.18.0 | Ten EDGAR exhibits read as signed-agreement cases; EDGAR survey and client |
 | Indemnity terms and acceptance in signed agreements | Unreleased (2026-12-19) | The 275 relationships read again for an indemnity's own limit, the general cap, a basket, claim notice, late notice, control of the defence, consent to settle, an acceptance procedure, deemed acceptance and exit after repeated failure: 12 `edgar-ex10-*` positions (corpus `edgar-ex10-indemnity-acceptance-2022`); the acceptance gap closed and the indemnity-cap gap narrowed to amounts. Not yet part of `review_contract.py` |
+| Non-disparagement in signed agreements | Unreleased (2026-12-21) | The 275 relationships screened for a fixed word list and the passages read for a covenant on statements and whether it binds both: 2 `edgar-ex10-*` positions (corpus `edgar-ex10-nondisparagement-2022`); the screen and reader scored against CUAD's experts on all 510 contracts, and the CUAD-scope term withheld at 87% agreement. Not yet part of `review_contract.py` |
 | Payment terms in signed agreements | Unreleased (2026-12-19) | The 275 relationships read again for payment period, late-payment interest, withholding of disputed amounts, suspension for non-payment, taxes, withholding gross-up and fee increases: 10 `edgar-ex10-*` positions (corpus `edgar-ex10-payment-2022`); three known gaps closed. Not yet part of `review_contract.py` |
 | Single-contract review | v0.31.0 | `review_contract.py`: one services, technology or confidentiality agreement read under the index's own rubrics and set beside its figures; off-market by the whole interval only; a report, not a redline |
 | Private-target deal terms, 2022 on | v0.31.0 | 150 of 975 stock, equity and asset purchase agreements model-read at random: earn-out, escrows, R&W insurance, working-capital adjustment, seller non-compete, indemnity basket and cap, survival and its period: 10 `edgar-pd-*` positions |

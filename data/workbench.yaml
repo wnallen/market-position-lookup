@@ -31,6 +31,7 @@ vintage:
   edgar-ex10-clauses-2022: {label: "agreements filed 2022 to November 2026", end: 2026}
   edgar-ex10-payment-2022: {label: "agreements filed 2022 to November 2026", end: 2026}
   edgar-ex10-indemnity-acceptance-2022: {label: "agreements filed 2022 to November 2026", end: 2026}
+  edgar-ex10-nondisparagement-2022: {label: "agreements filed 2022 to November 2026", end: 2026}
 
 corpus_short:
   contractnli-v1: ContractNLI
@@ -47,6 +48,7 @@ corpus_short:
   edgar-ex10-clauses-2022: EDGAR 2022+ termination, assignment, disputes, insurance
   edgar-ex10-payment-2022: EDGAR 2022+ payment, taxes, fee increases
   edgar-ex10-indemnity-acceptance-2022: EDGAR 2022+ indemnity terms, acceptance
+  edgar-ex10-nondisparagement-2022: EDGAR 2022+ non-disparagement
 
 topics:
   - id: liability
@@ -134,7 +136,8 @@ topics:
     positions: [nda-18, edgar-nda-18, edgar-nda-employee-non-solicit-magnitude, edgar-nda-standstill,
                 edgar-nda-standstill-magnitude, cuad-no-solicit-of-employees, edgar-ex10-no-solicit-of-employees, cuad-no-solicit-of-customers,
                 cuad-non-compete, edgar-ex10-non-compete, cuad-exclusivity, cuad-competitive-restriction-exception,
-                cuad-non-disparagement, cuad-most-favored-nation, cuad-rofr-rofo-rofn]
+                cuad-non-disparagement, edgar-ex10-non-disparagement,
+                edgar-ex10-non-disparagement-mutual, cuad-most-favored-nation, cuad-rofr-rofo-rofn]
   - id: disputes
     title: Governing law and disputes
     also: [choice of law, venue, forum, arbitration, jury waiver, class action]

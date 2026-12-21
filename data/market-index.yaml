@@ -642,7 +642,41 @@ corpora:
       frame.'
     - The same agreement filed twice is counted once; an agreement later amended and restated counts as restated.
       11 sampled exhibit(s) the reader did not call a purchase agreement are left out.
-built: '2026-12-20'
+  edgar-ex10-nondisparagement-2022:
+    name: 'EDGAR signed services and technology agreements, 2022 onward: non-disparagement'
+    measurement: model-extracted
+    citation: The relationships of the edgar-ex10-2022 corpus (EX-10 exhibits filed on SEC EDGAR since 2022-01-01),
+      every exhibit screened and the passages found read under references/ex10-nondisparagement-rubric.md; checked
+      against CUAD's experts on all 510 CUAD contracts and by a second reader of a different model on every screened
+      exhibit
+    license: facts extracted from public SEC filings; quotes are brief excerpts for audit
+    n_documents: 275
+    contract_type: signed services and technology agreements filed as material contracts (US filers)
+    exhibits_read: 171
+    positions_withheld:
+      edgar-ex10-non-disparagement-cuad-scope:
+      - cuad_scope (CUAD check)
+    strata_definitions:
+      all: All 275 commercial relationships with governing terms on file
+      technology: Software, cloud, data, compute, platform or outsourced technology services, n=155
+      other-services: Other services (clinical, logistics, administration, marketing), n=120
+    calibration_notes:
+    - 'SCREENED, THEN MODEL-READ: every exhibit was searched for a fixed list of words; only passages near a match
+      were read (171 of 295 exhibits had one). An exhibit without a match is absent unread. On CUAD the screen reached
+      38 of 38 expert-labelled contracts; that recall is in-sample, as the list was settled on them.'
+    - 'TWO TERMS. ''Non-disparagement'' is the covenant lawyers usually mean: no disparaging statements about the
+      other party. CUAD''s annotators used the label more widely (marks-use restraints, conduct harming reputation,
+      morals-clause termination). A CUAD-scope position measures that where it passes its gates; it is WITHHELD
+      here (see the CUAD check), so set the narrower figure beside cuad-non-disparagement only with the difference
+      in scope stated.'
+    - 'CUAD CHECK (CUAD scope only): agreement 87%, sensitivity 97%, specificity 86% on all 510 contracts. The narrow
+      covenant has no expert label; its check is a second reader.'
+    - 'SECOND READER: all 171 screened exhibits read again, blind, by a different model; a term is indexed only
+      at 90% agreement and 80% positive agreement. Withheld: edgar-ex10-non-disparagement-cuad-scope.'
+    - 'CONDITIONAL position (mutual): a share of agreements with the covenant, never of all.'
+    - 'Population: what public companies filed as material and what the searches found; exhibits over 45,000 words
+      were never read by the first lens. The unit is a relationship between two parties.'
+built: '2026-12-21'
 positions:
   nda-1:
     corpus: contractnli-v1
@@ -44785,3 +44819,132 @@ positions:
       as a material acquisition or disposal: larger and more heavily negotiated than private deals at large, and
       no private target bought by merger.'
     source_presence_position: edgar-pd-reps-survive
+  edgar-ex10-non-disparagement:
+    corpus: edgar-ex10-nondisparagement-2022
+    kind: presence
+    short_description: Non-disparagement covenant (statements about the other party) (signed services and technology
+      agreements, 2022 onward)
+    hypothesis: A party promises not to make statements that disparage, defame, criticise or reflect adversely on
+      the other party, its business, products, services or people. Restraints only on how a party uses the other's
+      marks, and conduct-only reputation clauses, are absent (CUAD's wider label counts them).
+    strata:
+      all:
+        n: 275
+        present: 13
+        absent: 262
+        unclear_excluded: 0
+        prevalence: 0.0473
+        wilson95:
+        - 0.0278
+        - 0.0792
+      technology:
+        n: 155
+        present: 7
+        absent: 148
+        unclear_excluded: 0
+        prevalence: 0.0452
+        wilson95:
+        - 0.022
+        - 0.0903
+      other-services:
+        n: 120
+        present: 6
+        absent: 114
+        unclear_excluded: 0
+        prevalence: 0.05
+        wilson95:
+        - 0.0231
+        - 0.1048
+    caveat: 'MODEL-READ, AND NO EXPERT LABEL EXISTS FOR THIS TERM (CUAD''s label is wider). Two independent readers
+      of different models read every screened exhibit; they agreed on 99% of the 171 where both calls count, and
+      on 11 of the 13 that either found it (positive agreement 92%). That is consistency, not accuracy. On CUAD,
+      8 contracts the experts left unlabelled were read as having it. SCREENED: only passages near a fixed list
+      of words were read; an exhibit without one is absent unread. On CUAD the screen reached 38 of 38 expert-labelled
+      contracts, in-sample (the word list was settled on them). Every ''present'' rests on a quote found verbatim
+      in the filed text; ''absent'' has no quote behind it. Services and technology agreements a public company
+      filed as material since 2022, found by a data-processing-addendum search or by the name of a technology agreement:
+      not a sample of all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 0.9883
+      compared: 171
+      positive_agreement: 0.9167
+    see_also: cuad-non-disparagement
+    exemplars:
+    - doc_id: 0001193125-26-222174:swmr-ex10_25.htm
+      stratum: technology
+      filer: Swarmer, Inc  (SWMR)
+      text: That also includes that neither Party can make any adverse public statement or comment concerning the
+        other Party, the Integrated Product (in relation to the CUSTOMER) or the Software
+    - doc_id: 0001393052-26-000014:veev-fy2610xkxexhibit109.htm
+      stratum: technology
+      filer: VEEVA SYSTEMS INC  (VEEV)
+      text: Neither Party will make any false, misleading or disparaging statements regarding the other Party or
+        its Services or services, or their capabilities, features, functions or performance
+    - doc_id: 0001213900-25-069057:ea020717006ex10-10_transten.htm
+      stratum: other-services
+      filer: Transten Global Group Ltd
+      text: and shall not publish any negative information about Party A or its affiliates or make any remarks that
+        damage the reputation of Party A or its affiliates through public channels
+  edgar-ex10-non-disparagement-mutual:
+    corpus: edgar-ex10-nondisparagement-2022
+    kind: presence
+    short_description: Non-disparagement binds both parties (signed services and technology agreements, 2022 onward)
+    hypothesis: 'Of agreements with a non-disparagement covenant: it binds both parties, not one.'
+    strata:
+      all:
+        n: 13
+        present: 7
+        absent: 6
+        unclear_excluded: 0
+        prevalence: 0.5385
+        wilson95:
+        - 0.2914
+        - 0.7679
+        not_applicable: 262
+      technology:
+        n: 7
+        present: 5
+        absent: 2
+        unclear_excluded: 0
+        prevalence: 0.7143
+        wilson95:
+        - 0.3589
+        - 0.9178
+        not_applicable: 148
+      other-services:
+        n: 6
+        present: 2
+        absent: 4
+        unclear_excluded: 0
+        prevalence: 0.3333
+        wilson95:
+        - 0.0968
+        - 0.7
+        not_applicable: 114
+    caveat: 'CONDITIONAL: a share of the agreements with a non-disparagement covenant, never of all. The two readers
+      gave the same answer in 11 of 11 exhibits where both found the covenant. MODEL-READ, NO EXPERT LABEL. Every
+      ''present'' rests on a quote found verbatim in the filed text; ''absent'' has no quote behind it. Services
+      and technology agreements a public company filed as material since 2022, found by a data-processing-addendum
+      search or by the name of a technology agreement: not a sample of all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 1.0
+      compared: 11
+    see_also: edgar-ex10-non-disparagement
+    exemplars:
+    - doc_id: 0001193125-26-222174:swmr-ex10_25.htm
+      stratum: technology
+      filer: Swarmer, Inc  (SWMR)
+      text: That also includes that neither Party can make any adverse public statement or comment concerning the
+        other Party, the Integrated Product (in relation to the CUSTOMER) or the Software
+    - doc_id: 0001393052-26-000014:veev-fy2610xkxexhibit109.htm
+      stratum: technology
+      filer: VEEVA SYSTEMS INC  (VEEV)
+      text: Neither Party will make any false, misleading or disparaging statements regarding the other Party or
+        its Services or services, or their capabilities, features, functions or performance
+    - doc_id: 0001628280-25-026244:exhibit1010-sx1.htm
+      stratum: technology
+      filer: Voyager Technologies, Inc./DE
+      text: Any public use hereunder by either party (a) shall be consistent with any trademark or branding guidelines
+        provided by the other party and (b) shall in no event disparage or demean the other party.

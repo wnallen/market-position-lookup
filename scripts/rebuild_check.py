@@ -61,6 +61,7 @@ SPLICED = [
     ("edgar-ex10-clauses-2022", ["build_index_ex10_clauses.py", "build"]),
     ("edgar-ex10-payment-2022", ["build_index_ex10_payment.py", "build"]),
     ("edgar-ex10-indemnity-acceptance-2022", ["build_index_ex10_indemnity.py", "build"]),
+    ("edgar-ex10-nondisparagement-2022", ["build_index_ex10_nondisparagement.py", "build"]),
     ("edgar-nda-tender-2022", ["build_index_nda_edgar.py", "build"]),
     ("edgar-private-deals-2022", ["build_index_private_edgar.py", "build"]),
 ]

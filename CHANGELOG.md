@@ -7,6 +7,28 @@ that were not published; the candidates table in `README.md` carries their concl
 
 - **Unreleased**
 
+  - **2026-12-21** — non-disparagement in signed agreements: 304 -> 306 positions, 14 -> 15
+    corpora; no existing figure moved. `scripts/build_index_ex10_nondisparagement.py` (corpus
+    `edgar-ex10-nondisparagement-2022`) screens every exhibit of the 275 EX-10 relationships
+    (295 exhibits) for a fixed word list and reads only the passages found, under
+    `references/ex10-nondisparagement-rubric.md`, fixed before reading: a covenant not to make
+    disparaging statements about the other party, whether it binds both, and CUAD's wider
+    "Non-Disparagement" scope. A full reading would have been about 3.3 million words for one
+    rare term; the screen read 171 exhibits' passages. Its cost in recall is measured on all
+    510 CUAD contracts, read blind in the same batches: the screen reached 38 of 38 expert
+    positives (in-sample: the word list was widened on them). First readings all by
+    claude-opus; every screened exhibit read again blind by claude-sonnet. Second-reader
+    agreement: covenant 169/171 (both found it in 11, one reader only in 2; positive agreement
+    92%), mutual 11/11, CUAD scope 169/171. CUAD check of the CUAD-scope call: 443/510 (87%),
+    sensitivity 37/38, specificity 406/472 — under the 90% gate fixed beforehand, so
+    `edgar-ex10-non-disparagement-cuad-scope` is WITHHELD (the reader counts reputation and
+    marks-use clauses CUAD's annotators often left unlabelled). No quote failed its check.
+    Figures: a non-disparagement covenant in 13 of 275 relationships (4.7%, 95% CI 2.8% to
+    7.9%; technology 7/155, other services 6/120); binding both parties in 7 of the 13
+    (INSUFFICIENT on `all`). On CUAD, 8 contracts the experts left unlabelled were read as
+    having the covenant (published in the audit, not a gate). `non-disparagement` joins
+    `cuad-non-disparagement` in `concepts.yaml`, with a comment that the scopes differ.
+
   - **2026-12-20** — Seven more figures from the older corpora make no market call while a
     closer lens disagrees. No count or percentage changed (index fingerprint 0282bf2fb6f3f0eb).
     *Why.* The liability-cap entry below was one case of a pattern. CUAD is every contract

@@ -1,0 +1,188 @@
+{
+ "what": "checks on the non-disparagement reading of the signed services and technology agreements (references/ex10-nondisparagement-rubric.md)",
+ "rules": "fixed 2026-12-21 before reading; see the docstring of scripts/build_index_ex10_nondisparagement.py",
+ "screen": {
+  "pattern": "disparag|defam|derogat|disrepute|tarnish|critici[sz]|impugn|ridicule|scorn|scandal|slander|libel|reflect\\w*\\s+(?:adversely|negatively|poorly|unfavou?rably)|(?:negative|adverse|unfavou?rable)\\s+(?:\\w+\\s+){0,2}(?:statement|comment|remark|publicity)|reputation|goodwill|\\bimage\\b|attack\\w*",
+  "pad_characters": 1200,
+  "exhibits": 295,
+  "exhibits_screened": 171,
+  "exhibits_without_text": []
+ },
+ "cuad_check": {
+  "contracts": 510,
+  "expert_present": 38,
+  "screen_recall": {
+   "expert_present_screened": 38,
+   "expert_present": 38,
+   "note": "in-sample: the screen's vocabulary was widened on these contracts"
+  },
+  "screened": 231,
+  "cuad_scope": {
+   "compared": 510,
+   "agree": 443,
+   "agreement": 0.8686,
+   "wilson95": [
+    0.8365,
+    0.8952
+   ],
+   "true_positive": 37,
+   "false_positive": 66,
+   "false_negative": 1,
+   "true_negative": 406,
+   "unclear_excluded": 0,
+   "sensitivity": 0.9737,
+   "specificity": 0.8602,
+   "false_positive_titles": [
+    "2ThemartComInc_19990826_10-12G_EX-10.10_6700288_EX-10.10_Co-Branding Agreement_ Agency Agreement",
+    "ACCURAYINC_09_01_2010-EX-10.31-DISTRIBUTOR AGREEMENT",
+    "ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT",
+    "ADIANUTRITION,INC_04_01_2005-EX-10.D2-RESELLER AGREEMENT",
+    "AIRTECHINTERNATIONALGROUPINC_05_08_2000-EX-10.4-FRANCHISE AGREEMENT",
+    "AMBASSADOREYEWEARGROUPINC_11_17_1997-EX-10.28-ENDORSEMENT AGREEMENT",
+    "ASPIRITYHOLDINGSLLC_05_07_2012-EX-10.6-OUTSOURCING AGREEMENT",
+    "Array BioPharma Inc. - LICENSE, DEVELOPMENT AND COMMERCIALIZATION AGREEMENT",
+    "AzulSa_20170303_F-1A_EX-10.3_9943903_EX-10.3_Maintenance Agreement1",
+    "BEYONDCOMCORP_08_03_2000-EX-10.2-CO-HOSTING AGREEMENT",
+    "BICYCLETHERAPEUTICSPLC_03_10_2020-EX-10.11-SERVICE AGREEMENT",
+    "BIOPURECORP_06_30_1999-EX-10.13-AGENCY AGREEMENT",
+    "BOLIVARMININGCORP_05_23_2003-EX-2.1-VISP WEB SITE BUILDING AND HOSTING AGREEMENT",
+    "BUFFALOWILDWINGSINC_06_05_1998-EX-10.3-FRANCHISE AGREEMENT",
+    "BizzingoInc_20120322_8-K_EX-10.17_7504499_EX-10.17_Endorsement Agreement",
+    "CHANGEPOINTCORP_03_08_2000-EX-10.6-LICENSE AND HOSTING AGREEMENT",
+    "CHEETAHMOBILEINC_04_22_2014-EX-10.43-Cooperation Agreement",
+    "ChinaRealEstateInformationCorp_20090929_F-1_EX-10.32_4771615_EX-10.32_Content License Agreement",
+    "CreditcardscomInc_20070810_S-1_EX-10.33_362297_EX-10.33_Affiliate Agreement",
+    "DIVERSINETCORP_03_01_2012-EX-4-RESELLER AGREEMENT",
+    "DRKOOPCOMINC_04_21_1999-EX-10.28-SPONSORSHIP AGREEMENT",
+    "DYNAMEXINC_06_06_1996-EX-10.4-TRANSPORTATION SERVICES AGREEMENT",
+    "EUROPEANMICROHOLDINGSINC_03_06_1998-EX-10.6-DISTRIBUTOR AGREEMENT",
+    "EhaveInc_20190515_20-F_EX-4.44_11678816_EX-4.44_License Agreement_ Reseller Agreement",
+    "ExactSciencesCorp_20180822_8-K_EX-10.1_11331629_EX-10.1_Promotion Agreement",
+    "FreezeTagInc_20180411_8-K_EX-10.1_11139603_EX-10.1_Sponsorship Agreement",
+    "FuseMedicalInc_20190321_10-K_EX-10.43_11575454_EX-10.43_Distributor Agreement",
+    "GOOSEHEADINSURANCE,INC_04_02_2018-EX-10.6-Franchise Agreement",
+    "GRANTIERRAENERGYINC_05_07_2012-EX-10.6-TRANSPORTATION CONTRACT",
+    "GentechHoldingsInc_20190808_1-A_EX1A-6 MAT CTRCT_11776814_EX1A-6 MAT CTRCT_Distributor Agreement",
+    "HALITRON,INC_03_01_2005-EX-10.15-SPONSORSHIP AND DEVELOPMENT AGREEMENT",
+    "HOLIDAYRVSUPERSTORESINC_04_15_2002-EX-10.13-ENDORSEMENT AGREEMENT",
+    "HOSPITALITYINVESTORSTRUST,INC_04_07_2014-EX-10.26-FRANCHISE AGREEMENT",
+    "HertzGroupRealtyTrustInc_20190920_S-11A_EX-10.8_11816941_EX-10.8_Trademark License Agreement",
+    "HfEnterprisesInc_20191223_S-1_EX-10.22_11931299_EX-10.22_Development Agreement",
+    "ICORECONNECTINC_10_13_2010-EX-7.1-Strategic Alliance Agreement",
+    "IDREAMSKYTECHNOLOGYLTD_07_03_2014-EX-10.39-Cooperation Agreement on Mobile Game Business",
+    "IMMUNOMEDICSINC_08_07_2019-EX-10.1-PROMOTION AGREEMENT",
+    "INNOVIVA,INC_08_07_2014-EX-10.1-COLLABORATION AGREEMENT",
+    "JINGWEIINTERNATIONALLTD_10_04_2007-EX-10.7-INTELLECTUAL PROPERTY AGREEMENT",
+    "KINGPHARMACEUTICALSINC_08_09_2006-EX-10.1-PROMOTION AGREEMENT",
+    "LOGANSROADHOUSEINC_03_27_1998-EX-10.17-SPONSORSHIP AGREEMENT",
+    "LOYALTYPOINTINC_11_16_2004-EX-10.2-RESELLER AGREEMENT",
+    "LegacyEducationAllianceInc_20141110_8-K_EX-10.9_8828866_EX-10.9_Endorsement Agreement",
+    "LejuHoldingsLtd_20140121_DRS (on F-1)_EX-10.26_8473102_EX-10.26_Content License Agreement1",
+    "MJBIOTECH,INC_12_06_2018-EX-99.01-JOINT VENTURE AGREEMENT",
+    "MorganStanleyDirectLendingFund_20191119_10-12GA_EX-10.5_11898508_EX-10.5_Trademark License Agreement",
+    "MusclepharmCorp_20170208_10-KA_EX-10.38_9893581_EX-10.38_Co-Branding Agreement",
+    "NOVOINTEGRATEDSCIENCES,INC_12_23_2019-EX-10.1-JOINT VENTURE AGREEMENT",
+    "NakedBrandGroupInc_20150731_POS AM (on S-1)_EX-10.75_9196027_EX-10.75_Endorsement Agreement",
+    "NmfSlfIInc_20200115_10-12GA_EX-10.5_11946987_EX-10.5_Trademark License Agreement",
+    "OASYSMOBILE,INC_07_05_2001-EX-10.17-OUTSOURCING AGREEMENT",
+    "PACIRA PHARMACEUTICALS, INC. - A_R STRATEGIC LICENSING, DISTRIBUTION AND MARKETING AGREEMENT ",
+    "PHLVARIABLEINSURANCECOCT_08_17_2009-EX-10.1-STRATEGIC ALLIANCE AGREEMENT",
+    "PROFOUNDMEDICALCORP_08_29_2019-EX-4.5-SUPPLY AGREEMENT",
+    "PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1",
+    "RandWorldwideInc_20010402_8-KA_EX-10.2_2102464_EX-10.2_Co-Branding Agreement",
+    "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10.18_Supply Agreement",
+    "SENMIAOTECHNOLOGYLTD_02_19_2019-EX-10.5-Collaboration Agreement",
+    "SPORTHALEYINC_09_29_1997-EX-10.2-10-ENDORSEMENT AGREEMENT",
+    "SUCAMPOPHARMACEUTICALS,INC_11_04_2015-EX-10.2-STRATEGIC ALLIANCE AGREEMENT",
+    "TheglobeComInc_19990503_S-1A_EX-10.20_5416126_EX-10.20_Co-Branding Agreement",
+    "WORLDWIDESTRATEGIESINC_11_02_2005-EX-10-RESELLER AGREEMENT",
+    "WPPPLC_04_30_2020-EX-4.28-SERVICE AGREEMENT",
+    "XpresspaGroupInc_20190401_10-K_EX-10.28_11599457_EX-10.28_Marketing Agreement",
+    "ZogenixInc_20190509_10-Q_EX-10.2_11663313_EX-10.2_Distributor Agreement"
+   ],
+   "false_negative_titles": [
+    "INTERNATIONALFASTFOODCORP_04_04_1997-EX-99-FRANCHISE AGREEMENT"
+   ],
+   "passed": false
+  },
+  "statements": {
+   "read_present_expert_present": 19,
+   "read_present_expert_absent": 8,
+   "read_present_expert_absent_titles": [
+    "EhaveInc_20190515_20-F_EX-4.44_11678816_EX-4.44_License Agreement_ Reseller Agreement",
+    "ExactSciencesCorp_20180822_8-K_EX-10.1_11331629_EX-10.1_Promotion Agreement",
+    "GRANTIERRAENERGYINC_05_07_2012-EX-10.6-TRANSPORTATION CONTRACT",
+    "HALITRON,INC_03_01_2005-EX-10.15-SPONSORSHIP AND DEVELOPMENT AGREEMENT",
+    "ICORECONNECTINC_10_13_2010-EX-7.1-Strategic Alliance Agreement",
+    "IMMUNOMEDICSINC_08_07_2019-EX-10.1-PROMOTION AGREEMENT",
+    "KINGPHARMACEUTICALSINC_08_09_2006-EX-10.1-PROMOTION AGREEMENT",
+    "SENMIAOTECHNOLOGYLTD_02_19_2019-EX-10.5-Collaboration Agreement"
+   ],
+   "note": "no expert label exists for statements; CUAD's label is the wider term, so a statements call where the experts found nothing is a likely misreading"
+  }
+ },
+ "second_reader": {
+  "exhibits_read_twice": 171,
+  "fields": {
+   "statements": {
+    "compared": 171,
+    "agree": 169,
+    "agreement": 0.9883,
+    "wilson95": [
+     0.9584,
+     0.9968
+    ],
+    "both_present": 11,
+    "first_only": 2,
+    "second_only": 0,
+    "positive_agreement": 0.9167,
+    "passed": true
+   },
+   "cuad_scope": {
+    "compared": 171,
+    "agree": 169,
+    "agreement": 0.9883,
+    "wilson95": [
+     0.9584,
+     0.9968
+    ],
+    "both_present": 34,
+    "first_only": 2,
+    "second_only": 0,
+    "positive_agreement": 0.9714,
+    "passed": true
+   },
+   "mutual": {
+    "compared": 11,
+    "agree": 11,
+    "agreement": 1.0,
+    "wilson95": [
+     0.7412,
+     1.0
+    ],
+    "passed": true
+   }
+  }
+ },
+ "corpus": {
+  "exhibits_read": 171,
+  "relationships": 275,
+  "quotes_not_found": 0,
+  "cuad_scope_enforced": 0,
+  "corrections": []
+ },
+ "limits": [
+  "Second-reader agreement shows two readers of different models read alike. It cannot show that either is right, and a shared habit of misreading would not appear.",
+  "The screen's recall on CUAD is in-sample. A clause worded without any listed word is missed, and a missed clause is counted absent.",
+  "CUAD's contracts predate 2021 and are a different population; the reader's accuracy on them is a guide to, not a measure of, its accuracy on the 2022-onward exhibits."
+ ],
+ "indexed": [
+  "edgar-ex10-non-disparagement",
+  "edgar-ex10-non-disparagement-mutual"
+ ],
+ "withheld": {
+  "edgar-ex10-non-disparagement-cuad-scope": [
+   "cuad_scope (CUAD check)"
+  ]
+ }
+}

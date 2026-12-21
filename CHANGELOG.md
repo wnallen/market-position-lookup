@@ -7,6 +7,31 @@ that were not published; the candidates table in `README.md` carries their concl
 
 - **Unreleased**
 
+  - **2026-12-21** — early termination for convenience and change of control in signed
+    agreements: 306 -> 313 positions, 15 -> 16 corpora; no existing figure moved (the two concepts
+    in `concepts.yaml` now list the new lenses, which adds sibling and divergence lines to the
+    CUAD and vendor queries). `scripts/build_index_ex10_coc_tfc_mfn.py` (corpus
+    `edgar-ex10-coc-tfc-mfn-2022`) screens every exhibit of the 275 EX-10 relationships for a
+    fixed word list per term and reads only the passages found (about 1.1 million words of
+    3.3 million), under `references/ex10-coc-tfc-mfn-rubric.md`, fixed before reading.
+    Termination for convenience is counted only as an EARLY exit without cause (at any time,
+    for convenience, or on notice before the current term ends); a right not to renew or to
+    opt out of an automatic renewal, a for-cause right and a trial-period right are absent.
+    First readings by claude-opus, CUAD contracts mixed blind into the same batches; 60 random
+    screened exhibits read again blind by claude-sonnet. CUAD check: termination for
+    convenience 138/150 (92%), sensitivity 46/51, specificity 92/99; change of control
+    141/150 (94%), sensitivity 26/30, specificity 115/120; MFN 490/510 (96%) but sensitivity
+    20/28 (71%), under the 80% gate fixed beforehand, so `edgar-ex10-most-favored-nation-clause`
+    is WITHHELD. Second reader: termination for convenience 59/60 (positive 98%), change of
+    control 55/60 (positive 80%), holder 28/29, notice days 21/21, fee 28/29, change-of-control
+    termination right 10/10; scope 26/29 (89.7%), under the 90% gate, so the whole-agreement
+    share is WITHHELD. No quote failed its check. Figures: early termination for convenience in
+    171 of 275 relationships (62.2%, 95% CI 56.3% to 67.7%; technology 79/155, other services
+    92/120); of those, held by the customer 164/171, by the supplier 81/171, with a fee 45/171;
+    notice p25/p50/p75 30/60/90 days (130 parsed). A change-of-control trigger in 93 of 275
+    (33.8%, 28.5% to 39.6%; technology 59/155, other services 34/120), giving a termination
+    right in 50 of the 93.
+
   - **2026-12-21** — non-disparagement in signed agreements: 304 -> 306 positions, 14 -> 15
     corpora; no existing figure moved. `scripts/build_index_ex10_nondisparagement.py` (corpus
     `edgar-ex10-nondisparagement-2022`) screens every exhibit of the 275 EX-10 relationships

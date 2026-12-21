@@ -25,7 +25,11 @@ concepts:
   sla-termination-right: [vendor-sla-termination-right, edgar-tech-sla-termination-right]
   auto-renewal: [cuad-renewal-term, vendor-auto-renewal, edgar-ex10-renewal-term]
   renewal-notice-period: [cuad-renewal-notice-magnitude, vendor-renewal-notice-magnitude]
-  termination-for-convenience: [cuad-termination-for-convenience, vendor-customer-tfc]
+  # the 2022-onward signed agreements count only an EARLY exit without cause (at any time or
+  # on notice before the term ends); a right not to renew is not counted
+  termination-for-convenience: [cuad-termination-for-convenience, vendor-customer-tfc,
+                                edgar-ex10-early-termination-for-convenience]
+  change-of-control: [cuad-change-of-control, edgar-ex10-change-of-control-trigger]
   governing-law: [cuad-governing-law, vendor-governing-law, edgar-nda-governing-law]
   # MAUD's expert labels (2020-2021 deals) beside the pattern-read 2022-onward filings: the
   # same question, a different measurement kind and a different selection of deals

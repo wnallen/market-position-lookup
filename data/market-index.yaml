@@ -676,6 +676,42 @@ corpora:
     - 'CONDITIONAL position (mutual): a share of agreements with the covenant, never of all.'
     - 'Population: what public companies filed as material and what the searches found; exhibits over 45,000 words
       were never read by the first lens. The unit is a relationship between two parties.'
+  edgar-ex10-coc-tfc-mfn-2022:
+    name: 'EDGAR signed services and technology agreements, 2022 onward: termination for convenience, change of
+      control and MFN'
+    measurement: model-extracted
+    citation: The relationships of the edgar-ex10-2022 corpus (EX-10 exhibits filed on SEC EDGAR since 2022-01-01),
+      every exhibit screened and the passages found read under references/ex10-coc-tfc-mfn-rubric.md; checked against
+      CUAD's experts and by a second reader of a different model on a random 60 exhibits
+    license: facts extracted from public SEC filings; quotes are brief excerpts for audit
+    n_documents: 275
+    contract_type: signed services and technology agreements filed as material contracts (US filers)
+    exhibits_read: 292
+    positions_withheld:
+      edgar-ex10-most-favored-nation-clause:
+      - most_favored_nation (CUAD check)
+      edgar-ex10-early-termination-for-convenience-whole-agreement:
+      - scope
+    strata_definitions:
+      all: All 275 commercial relationships with governing terms on file
+      technology: Software, cloud, data, compute, platform or outsourced technology services, n=155
+      other-services: Other services (clinical, logistics, administration, marketing), n=120
+    calibration_notes:
+    - 'SCREENED, THEN MODEL-READ: every exhibit was searched for fixed word lists, one per term; only passages near
+      a match were read (292 of 295 exhibits). An exhibit without a match is absent unread. Screen recall on CUAD
+      is in-sample.'
+    - 'CUAD CHECK: termination for convenience 92% agreement, sensitivity 90%, specificity 93% (random 150); change
+      of control 94% agreement, sensitivity 87%, specificity 96% (random 150); most favored nation 96% agreement,
+      sensitivity 71%, specificity 98% (all 510). A term is indexed only at 90% agreement and 80% sensitivity and
+      specificity.'
+    - 'SECOND READER: 60 random screened exhibits read again, blind, by a different model. Withheld: edgar-ex10-early-termination-for-convenience-whole-agreement,
+      edgar-ex10-most-favored-nation-clause.'
+    - TERMINATION FOR CONVENIENCE here is the right to end the agreement or its orders early without cause; a right
+      not to renew is not counted.
+    - CONDITIONAL positions (who holds the right, whole agreement, fee, change-of-control termination right; the
+      notice days) are shares of agreements with the term, never of all.
+    - 'Population: what public companies filed as material and what the searches found; exhibits over 45,000 words
+      were never read by the first lens. The unit is a relationship between two parties.'
 built: '2026-12-21'
 positions:
   nda-1:
@@ -44948,3 +44984,510 @@ positions:
       filer: Voyager Technologies, Inc./DE
       text: Any public use hereunder by either party (a) shall be consistent with any trademark or branding guidelines
         provided by the other party and (b) shall in no event disparage or demean the other party.
+  edgar-ex10-early-termination-for-convenience:
+    corpus: edgar-ex10-coc-tfc-mfn-2022
+    kind: presence
+    short_description: Early termination for convenience (without cause, before the term ends) (signed services
+      and technology agreements, 2022 onward)
+    hypothesis: 'A party may end the agreement, or any order or statement of work under it, before the end of its
+      current term without cause: at any time, for convenience, or on a stated notice period. A right not to renew,
+      or to opt out of an automatic renewal, is absent; so is termination for any stated cause.'
+    strata:
+      all:
+        n: 275
+        present: 171
+        absent: 104
+        unclear_excluded: 0
+        prevalence: 0.6218
+        wilson95:
+        - 0.5632
+        - 0.6771
+      technology:
+        n: 155
+        present: 79
+        absent: 76
+        unclear_excluded: 0
+        prevalence: 0.5097
+        wilson95:
+        - 0.4317
+        - 0.5872
+      other-services:
+        n: 120
+        present: 92
+        absent: 28
+        unclear_excluded: 0
+        prevalence: 0.7667
+        wilson95:
+        - 0.6834
+        - 0.8333
+    caveat: 'MODEL-READ THROUGH A KEYWORD SCREEN. On random 150 CUAD contracts the screen and reader together agreed
+      with CUAD''s experts on 92%: sensitivity 90% (46 of 51), specificity 93%. On 60 exhibits read twice by readers
+      of different models they agreed on 98% (positive agreement 98%). The screen reached 50 of 51 expert-labelled
+      CUAD contracts, in-sample. Narrower than CUAD''s label where CUAD counted a right not to renew. Every ''present''
+      rests on a quote found verbatim in the filed text; ''absent'' has no quote behind it, and an exhibit the screen
+      did not match is absent unread. Services and technology agreements a public company filed as material since
+      2022, found by a data-processing-addendum search or by the name of a technology agreement: not a sample of
+      all negotiated paper.'
+    reader_check:
+      kind: expert
+      agreement: 0.92
+      compared: 150
+      sensitivity: 0.902
+      specificity: 0.9293
+      false_yes: 7
+      false_no: 5
+      second_reader_agreement: 0.9833
+    see_also: cuad-termination-for-convenience
+    exemplars:
+    - doc_id: 0001193125-26-472933:na-ex10_8.htm
+      stratum: technology
+      filer: Earlens Corp
+      text: Customer may elect not to continue, effective at the end of Year 1 or Year 2, by providing Tavus written
+        notice no later than 60 days before the end of the then-current year.
+    - doc_id: 0001193125-26-465668:flyx-ex10_1.htm
+      stratum: other-services
+      filer: FLYEXCLUSIVE INC.  (FLYX, FLYX-WT)
+      text: The Service Provider may terminate this Agreement, in whole or in part (including with respect to any
+        or all of the Services, any Company Entity or any aircraft), at any time, in its sole discretion, effective
+        immediately and without notice to the Company.
+    - doc_id: 0001935799-26-000024:ex1010-tdctechnologyservic.htm
+      stratum: technology
+      filer: Bally's Chicago, Inc.
+      text: By the Lessor, at any time during the Term, on not less than ninety (90) days’ prior written notice
+        and payment of the then-remaining MRC payments for the remaining Term of this Agreement for the Technology
+        Systems
+  edgar-ex10-change-of-control-trigger:
+    corpus: edgar-ex10-coc-tfc-mfn-2022
+    kind: presence
+    short_description: Change of control triggers termination, consent or notice (signed services and technology
+      agreements, 2022 onward)
+    hypothesis: A change of control of a party (merger, acquisition, sale of substantially all assets, transfer
+      of a controlling interest) gives the other a termination right, needs its consent or notice, or is deemed
+      an assignment needing consent. A bare permission to assign to a successor is absent.
+    strata:
+      all:
+        n: 275
+        present: 93
+        absent: 182
+        unclear_excluded: 0
+        prevalence: 0.3382
+        wilson95:
+        - 0.2848
+        - 0.396
+      technology:
+        n: 155
+        present: 59
+        absent: 96
+        unclear_excluded: 0
+        prevalence: 0.3806
+        wilson95:
+        - 0.308
+        - 0.4591
+      other-services:
+        n: 120
+        present: 34
+        absent: 86
+        unclear_excluded: 0
+        prevalence: 0.2833
+        wilson95:
+        - 0.2104
+        - 0.3697
+    caveat: 'MODEL-READ THROUGH A KEYWORD SCREEN. On random 150 CUAD contracts the screen and reader together agreed
+      with CUAD''s experts on 94%: sensitivity 87% (26 of 30), specificity 96%. On 60 exhibits read twice by readers
+      of different models they agreed on 92% (positive agreement 80%). The screen reached 30 of 30 expert-labelled
+      CUAD contracts, in-sample. Every ''present'' rests on a quote found verbatim in the filed text; ''absent''
+      has no quote behind it, and an exhibit the screen did not match is absent unread. Services and technology
+      agreements a public company filed as material since 2022, found by a data-processing-addendum search or by
+      the name of a technology agreement: not a sample of all negotiated paper.'
+    reader_check:
+      kind: expert
+      agreement: 0.94
+      compared: 150
+      sensitivity: 0.8667
+      specificity: 0.9583
+      false_yes: 5
+      false_no: 4
+      second_reader_agreement: 0.9167
+    see_also: cuad-change-of-control
+    exemplars:
+    - doc_id: 0001493152-26-053621:ex10-7.htm
+      stratum: technology
+      filer: SOAR AI, Inc.  (SOAR, SOARW)
+      text: (vi) any bankruptcy, insolvency, material regulatory action, or change in the ownership or control of
+        Service Provider that could reasonably be expected to affect the provision of Services; and
+    - doc_id: 0001193125-26-465668:flyx-ex10_1.htm
+      stratum: other-services
+      filer: FLYEXCLUSIVE INC.  (FLYX, FLYX-WT)
+      text: To the extent that any Company Entity receives any bona fide written offer from a third party to acquire
+        AAG, any AAG Interests or all or substantially all of the assets of
+    - doc_id: 0001213900-26-120630:ea031102801ex10-4.htm
+      stratum: technology
+      filer: Quanome Technologies, Inc.  (QNME)
+      text: A change of control of Party A is deemed an assignment requiring Party B's written consent, not to be
+        unreasonably withheld
+  edgar-ex10-early-termination-for-convenience-customer:
+    corpus: edgar-ex10-coc-tfc-mfn-2022
+    kind: presence
+    short_description: Early termination for convenience held by the customer (signed services and technology agreements,
+      2022 onward)
+    hypothesis: 'Of agreements with an early termination-for-convenience right between a customer and a supplier:
+      the customer holds it (alone or with the supplier).'
+    strata:
+      all:
+        n: 171
+        present: 164
+        absent: 7
+        unclear_excluded: 0
+        prevalence: 0.9591
+        wilson95:
+        - 0.9179
+        - 0.98
+        not_applicable: 104
+      technology:
+        n: 79
+        present: 78
+        absent: 1
+        unclear_excluded: 0
+        prevalence: 0.9873
+        wilson95:
+        - 0.9317
+        - 0.9978
+        not_applicable: 76
+      other-services:
+        n: 92
+        present: 86
+        absent: 6
+        unclear_excluded: 0
+        prevalence: 0.9348
+        wilson95:
+        - 0.8649
+        - 0.9698
+        not_applicable: 28
+    caveat: 'CONDITIONAL: a share of the agreements with the term, never of all. The detail: two readers gave the
+      same answer in 28 of 29 exhibits where both found the term. MODEL-READ THROUGH A KEYWORD SCREEN. On random
+      150 CUAD contracts the screen and reader together agreed with CUAD''s experts on 92%: sensitivity 90% (46
+      of 51), specificity 93%. On 60 exhibits read twice by readers of different models they agreed on 98% (positive
+      agreement 98%). The screen reached 50 of 51 expert-labelled CUAD contracts, in-sample. Every ''present'' rests
+      on a quote found verbatim in the filed text; ''absent'' has no quote behind it, and an exhibit the screen
+      did not match is absent unread. Services and technology agreements a public company filed as material since
+      2022, found by a data-processing-addendum search or by the name of a technology agreement: not a sample of
+      all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 0.9655
+      compared: 29
+    see_also: edgar-ex10-early-termination-for-convenience
+    exemplars:
+    - doc_id: 0001193125-26-472933:na-ex10_8.htm
+      stratum: technology
+      filer: Earlens Corp
+      text: Customer may elect not to continue, effective at the end of Year 1 or Year 2, by providing Tavus written
+        notice no later than 60 days before the end of the then-current year.
+    - doc_id: 0001193125-26-465668:flyx-ex10_1.htm
+      stratum: other-services
+      filer: FLYEXCLUSIVE INC.  (FLYX, FLYX-WT)
+      text: The Service Provider may terminate this Agreement, in whole or in part (including with respect to any
+        or all of the Services, any Company Entity or any aircraft), at any time, in its sole discretion, effective
+        immediately and without notice to the Company.
+    - doc_id: 0001935799-26-000024:ex1010-tdctechnologyservic.htm
+      stratum: technology
+      filer: Bally's Chicago, Inc.
+      text: By the Lessor, at any time during the Term, on not less than ninety (90) days’ prior written notice
+        and payment of the then-remaining MRC payments for the remaining Term of this Agreement for the Technology
+        Systems
+  edgar-ex10-early-termination-for-convenience-supplier:
+    corpus: edgar-ex10-coc-tfc-mfn-2022
+    kind: presence
+    short_description: Early termination for convenience held by the supplier (signed services and technology agreements,
+      2022 onward)
+    hypothesis: 'Of agreements with an early termination-for-convenience right between a customer and a supplier:
+      the supplier holds it (alone or with the customer).'
+    strata:
+      all:
+        n: 171
+        present: 81
+        absent: 90
+        unclear_excluded: 0
+        prevalence: 0.4737
+        wilson95:
+        - 0.4002
+        - 0.5483
+        not_applicable: 104
+      technology:
+        n: 79
+        present: 34
+        absent: 45
+        unclear_excluded: 0
+        prevalence: 0.4304
+        wilson95:
+        - 0.3269
+        - 0.5403
+        not_applicable: 76
+      other-services:
+        n: 92
+        present: 47
+        absent: 45
+        unclear_excluded: 0
+        prevalence: 0.5109
+        wilson95:
+        - 0.4104
+        - 0.6105
+        not_applicable: 28
+    caveat: 'CONDITIONAL: a share of the agreements with the term, never of all. The detail: two readers gave the
+      same answer in 28 of 29 exhibits where both found the term. MODEL-READ THROUGH A KEYWORD SCREEN. On random
+      150 CUAD contracts the screen and reader together agreed with CUAD''s experts on 92%: sensitivity 90% (46
+      of 51), specificity 93%. On 60 exhibits read twice by readers of different models they agreed on 98% (positive
+      agreement 98%). The screen reached 50 of 51 expert-labelled CUAD contracts, in-sample. Every ''present'' rests
+      on a quote found verbatim in the filed text; ''absent'' has no quote behind it, and an exhibit the screen
+      did not match is absent unread. Services and technology agreements a public company filed as material since
+      2022, found by a data-processing-addendum search or by the name of a technology agreement: not a sample of
+      all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 0.9655
+      compared: 29
+    see_also: edgar-ex10-early-termination-for-convenience
+    exemplars:
+    - doc_id: 0001193125-26-465668:flyx-ex10_1.htm
+      stratum: other-services
+      filer: FLYEXCLUSIVE INC.  (FLYX, FLYX-WT)
+      text: The Service Provider may terminate this Agreement, in whole or in part (including with respect to any
+        or all of the Services, any Company Entity or any aircraft), at any time, in its sole discretion, effective
+        immediately and without notice to the Company.
+    - doc_id: 0001086222-26-000100:akam10q9302026ex103.htm
+      stratum: other-services
+      filer: AKAMAI TECHNOLOGIES INC  (AKAM)
+      text: 'Termination for Convenience. This Agreement may be terminated: (i)at any time upon the mutual written
+        consent of the parties, or (ii) upon the date of termination set forth in a written notice given by one
+        party to the other not less than [***] prior to such date.'
+    - doc_id: 0001213900-26-102800:ea029775304ex10-18.htm
+      stratum: other-services
+      filer: PBT Land & Minerals, Inc.
+      text: On or following the second anniversary of the Effective Date, on the one hundred and eightieth (180th)
+        day following written notice (a “Termination Notice”) by either the Company Group or Service Provider
+  edgar-ex10-early-termination-for-convenience-fee:
+    corpus: edgar-ex10-coc-tfc-mfn-2022
+    kind: presence
+    short_description: Early termination for convenience carries a fee (signed services and technology agreements,
+      2022 onward)
+    hypothesis: 'Of agreements with an early termination-for-convenience right: the terminating party must pay a
+      termination fee or the fees for the rest of the term or a set period.'
+    strata:
+      all:
+        n: 171
+        present: 45
+        absent: 126
+        unclear_excluded: 0
+        prevalence: 0.2632
+        wilson95:
+        - 0.2029
+        - 0.3338
+        not_applicable: 104
+      technology:
+        n: 79
+        present: 23
+        absent: 56
+        unclear_excluded: 0
+        prevalence: 0.2911
+        wilson95:
+        - 0.2025
+        - 0.3991
+        not_applicable: 76
+      other-services:
+        n: 92
+        present: 22
+        absent: 70
+        unclear_excluded: 0
+        prevalence: 0.2391
+        wilson95:
+        - 0.1636
+        - 0.3356
+        not_applicable: 28
+    caveat: 'CONDITIONAL: a share of the agreements with the term, never of all. The detail: two readers gave the
+      same answer in 28 of 29 exhibits where both found the term. MODEL-READ THROUGH A KEYWORD SCREEN. On random
+      150 CUAD contracts the screen and reader together agreed with CUAD''s experts on 92%: sensitivity 90% (46
+      of 51), specificity 93%. On 60 exhibits read twice by readers of different models they agreed on 98% (positive
+      agreement 98%). The screen reached 50 of 51 expert-labelled CUAD contracts, in-sample. Every ''present'' rests
+      on a quote found verbatim in the filed text; ''absent'' has no quote behind it, and an exhibit the screen
+      did not match is absent unread. Services and technology agreements a public company filed as material since
+      2022, found by a data-processing-addendum search or by the name of a technology agreement: not a sample of
+      all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 0.9655
+      compared: 29
+    see_also: edgar-ex10-early-termination-for-convenience
+    exemplars:
+    - doc_id: 0001193125-26-465668:flyx-ex10_1.htm
+      stratum: other-services
+      filer: FLYEXCLUSIVE INC.  (FLYX, FLYX-WT)
+      text: The Service Provider may terminate this Agreement, in whole or in part (including with respect to any
+        or all of the Services, any Company Entity or any aircraft), at any time, in its sole discretion, effective
+        immediately and without notice to the Company.
+    - doc_id: 0001935799-26-000024:ex1010-tdctechnologyservic.htm
+      stratum: technology
+      filer: Bally's Chicago, Inc.
+      text: By the Lessor, at any time during the Term, on not less than ninety (90) days’ prior written notice
+        and payment of the then-remaining MRC payments for the remaining Term of this Agreement for the Technology
+        Systems
+    - doc_id: 0001140361-26-035517:ny20077915x3_ex10-39.htm
+      stratum: other-services
+      filer: Passage BIO, Inc.  (PASG)
+      text: Client may terminate the Project Agreement by giving [***] notice for any business reason and will be
+        subject to Section 7.3 below.
+  edgar-ex10-change-of-control-termination-right:
+    corpus: edgar-ex10-coc-tfc-mfn-2022
+    kind: presence
+    short_description: Change of control gives a termination right (signed services and technology agreements, 2022
+      onward)
+    hypothesis: 'Of agreements where a change of control triggers a consequence: the other party may terminate (not
+      only consent or notice).'
+    strata:
+      all:
+        n: 93
+        present: 50
+        absent: 43
+        unclear_excluded: 0
+        prevalence: 0.5376
+        wilson95:
+        - 0.4368
+        - 0.6355
+        not_applicable: 182
+      technology:
+        n: 59
+        present: 33
+        absent: 26
+        unclear_excluded: 0
+        prevalence: 0.5593
+        wilson95:
+        - 0.4329
+        - 0.6785
+        not_applicable: 96
+      other-services:
+        n: 34
+        present: 17
+        absent: 17
+        unclear_excluded: 0
+        prevalence: 0.5
+        wilson95:
+        - 0.3407
+        - 0.6593
+        not_applicable: 86
+    caveat: 'CONDITIONAL: a share of the agreements with the term, never of all. The detail: two readers gave the
+      same answer in 10 of 10 exhibits where both found the term. MODEL-READ THROUGH A KEYWORD SCREEN. On random
+      150 CUAD contracts the screen and reader together agreed with CUAD''s experts on 94%: sensitivity 87% (26
+      of 30), specificity 96%. On 60 exhibits read twice by readers of different models they agreed on 92% (positive
+      agreement 80%). The screen reached 30 of 30 expert-labelled CUAD contracts, in-sample. Every ''present'' rests
+      on a quote found verbatim in the filed text; ''absent'' has no quote behind it, and an exhibit the screen
+      did not match is absent unread. Services and technology agreements a public company filed as material since
+      2022, found by a data-processing-addendum search or by the name of a technology agreement: not a sample of
+      all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 1.0
+      compared: 10
+    see_also: edgar-ex10-change-of-control-trigger
+    exemplars:
+    - doc_id: 0001941536-26-000040:exhibit101toq3formxbridg.htm
+      stratum: other-services
+      filer: Bridger Aerospace Group Holdings, Inc.  (BAER, BAERW)
+      text: (iv) becomes subject to a receiver, trustee, administrator, or similar fiduciary not discharged within
+        sixty (60) days; (v) transfers all or substantially all of its assets; or (vi) ceases substantially all
+        business operations.
+    - doc_id: 0001140361-26-042809:ny20061458x9_ex10-4.htm
+      stratum: other-services
+      filer: Trinzic, Inc.  (TZIC)
+      text: (iv) if Trinzic undergoes a change of control, meaning that a third party acquires control over Trinzic
+    - doc_id: 0001086222-26-000100:akam10q9302026ex101.htm
+      stratum: technology
+      filer: AKAMAI TECHNOLOGIES INC  (AKAM)
+      text: terminate this MSA or any Project Plan, as of a date specified in the notice of termination without
+        liability in the event of a change in Control of Akamai to a Customer competitor
+  edgar-ex10-early-termination-for-convenience-notice-magnitude:
+    corpus: edgar-ex10-coc-tfc-mfn-2022
+    kind: distribution
+    short_description: Early termination for convenience — notice (days) (signed services and technology agreements,
+      2022 onward)
+    hypothesis: 'Of agreements with an early termination-for-convenience right: the days of notice, where one number
+      is stated (a month counted as 30 days).'
+    strata:
+      all:
+        n_present: 171
+        n_parsed: 130
+        coverage: 0.7602
+        unit: days
+        p25: 30.0
+        p50: 60.0
+        p75: 90.0
+        min: 3
+        max: 365
+        top_values:
+        - - 30
+          - 49
+        - - 90
+          - 28
+        - - 60
+          - 21
+        - - 180
+          - 14
+        - - 45
+          - 5
+        - - 120
+          - 3
+      technology:
+        n_present: 79
+        n_parsed: 60
+        coverage: 0.7595
+        unit: days
+        p25: 30.0
+        p50: 60.0
+        p75: 90.0
+        min: 20
+        max: 360
+        top_values:
+        - - 30
+          - 23
+        - - 60
+          - 12
+        - - 90
+          - 12
+        - - 180
+          - 8
+        - - 360
+          - 2
+      other-services:
+        n_present: 92
+        n_parsed: 70
+        coverage: 0.7609
+        unit: days
+        p25: 30.0
+        p50: 45.0
+        p75: 90.0
+        min: 3
+        max: 365
+        top_values:
+        - - 30
+          - 26
+        - - 90
+          - 16
+        - - 60
+          - 9
+        - - 180
+          - 6
+        - - 45
+          - 4
+        - - 7
+          - 2
+    caveat: 'The number: two readers gave the same one in 21 of 21 exhibits where both gave one. MODEL-READ THROUGH
+      A KEYWORD SCREEN. On random 150 CUAD contracts the screen and reader together agreed with CUAD''s experts
+      on 92%: sensitivity 90% (46 of 51), specificity 93%. On 60 exhibits read twice by readers of different models
+      they agreed on 98% (positive agreement 98%). The screen reached 50 of 51 expert-labelled CUAD contracts, in-sample.
+      Every ''present'' rests on a quote found verbatim in the filed text; ''absent'' has no quote behind it, and
+      an exhibit the screen did not match is absent unread. Services and technology agreements a public company
+      filed as material since 2022, found by a data-processing-addendum search or by the name of a technology agreement:
+      not a sample of all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 1.0
+      compared: 21
+    source_presence_position: edgar-ex10-early-termination-for-convenience

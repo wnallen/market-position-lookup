@@ -1,0 +1,282 @@
+{
+ "what": "checks on the change-of-control, termination-for-convenience and MFN reading of the signed services and technology agreements (references/ex10-coc-tfc-mfn-rubric.md)",
+ "rules": "fixed 2026-12-21 before reading; see the docstring of scripts/build_index_ex10_coc_tfc_mfn.py",
+ "screen": {
+  "patterns": {
+   "termination_for_convenience": {
+    "pattern": "terminat|cancel",
+    "pad_characters": 400
+   },
+   "change_of_control": {
+    "pattern": "change\\s+(?:of|in)\\s+(?:the\\s+)?(?:control|ownership|management)|\\bcontrol\\b|ownership|merge[rsd]?\\b|merging|consolidat|acquir|acquisition|substantially\\s+all|operation\\s+of\\s+law|successor",
+    "pad_characters": 400
+   },
+   "most_favored_nation": {
+    "pattern": "favou?r|(?:lower|lowest|better|best|lesser|higher)\\s+(?:\\w+\\s+){0,3}(?:price|pricing|prices|rates?|terms|fees?|royalt\\w*|discount\\w*|remuneration)|any\\s+other\\s+(?:customer|client|licensee|distributor|purchaser|sponsor)s?|other\\s+(?:customers|clients|licensees|distributors|purchasers|sponsors)|same\\s+or\\s+substantially\\s+similar|comparable\\s+(?:customer|client|terms)",
+    "pad_characters": 800
+   }
+  },
+  "exhibits": 295,
+  "exhibits_screened": 292,
+  "exhibits_matched_by_term": {
+   "termination_for_convenience": 290,
+   "change_of_control": 286,
+   "most_favored_nation": 156
+  }
+ },
+ "cuad_check": {
+  "contracts": 510,
+  "sample": 150,
+  "termination_for_convenience": {
+   "population": "random 150",
+   "compared": 150,
+   "agree": 138,
+   "agreement": 0.92,
+   "wilson95": [
+    0.8654,
+    0.9536
+   ],
+   "true_positive": 46,
+   "false_positive": 7,
+   "false_negative": 5,
+   "true_negative": 92,
+   "unclear_excluded": 0,
+   "sensitivity": 0.902,
+   "specificity": 0.9293,
+   "screen_recall": {
+    "expert_present": 51,
+    "matched_by_term_pattern": 50,
+    "note": "in-sample: the patterns were settled on CUAD's expert positives"
+   },
+   "false_positive_titles": [
+    "AMERICANPHYSICIANSCAPITALINC_03_31_2003-EX-10.26-AGENCY AGREEMENT",
+    "AgapeAtpCorp_20191202_10-KA_EX-10.1_11911128_EX-10.1_Supply Agreement",
+    "BNCMORTGAGEINC_05_17_1999-EX-10.4-LICENSING AND WEB SITE HOSTING AGREEMENT",
+    "CUROGROUPHOLDINGSCORP_05_04_2020-EX-10.3-SERVICING AGREEMENT",
+    "GIGGLESN_HUGS,INC_06_23_2016-EX-10.2-STRATEGIC ALLIANCE AGREEMENT",
+    "KENTUCKYUTILITIESCO_03_25_2003-EX-10.65-TRANSPORTATION AGREEMENT",
+    "TEARDROPGOLFCO_10_23_1996-EX-10.12-ENDORSEMENT AGREEMENT"
+   ],
+   "false_negative_titles": [
+    "ADAPTIMMUNETHERAPEUTICSPLC_04_06_2017-EX-10.11-STRATEGIC ALLIANCE AGREEMENT",
+    "DIVERSINETCORP_03_01_2012-EX-4-RESELLER AGREEMENT",
+    "FTENETWORKS,INC_02_18_2016-EX-99.4-STRATEGIC ALLIANCE AGREEMENT",
+    "Freecook_20180605_S-1_EX-10.3_11233807_EX-10.3_Hosting Agreement",
+    "MERITLIFEINSURANCECO_06_19_2020-EX-10.(XIV)-MASTER SERVICES AGREEMENT"
+   ],
+   "passed": true
+  },
+  "change_of_control": {
+   "population": "random 150",
+   "compared": 150,
+   "agree": 141,
+   "agreement": 0.94,
+   "wilson95": [
+    0.8899,
+    0.9681
+   ],
+   "true_positive": 26,
+   "false_positive": 5,
+   "false_negative": 4,
+   "true_negative": 115,
+   "unclear_excluded": 0,
+   "sensitivity": 0.8667,
+   "specificity": 0.9583,
+   "screen_recall": {
+    "expert_present": 30,
+    "matched_by_term_pattern": 30,
+    "note": "in-sample: the patterns were settled on CUAD's expert positives"
+   },
+   "false_positive_titles": [
+    "INTRICONCORP_03_10_2009-EX-10.22-Strategic Alliance Agreement",
+    "IntegrityMediaInc_20010329_10-K405_EX-10.17_2373875_EX-10.17_Co-Branding Agreement",
+    "NICELTD_06_26_2003-EX-4.5-OUTSOURCING AGREEMENT",
+    "RemarkHoldingsInc_20081114_10-Q_EX-10.24_2895649_EX-10.24_Content License Agreement",
+    "ScansourceInc_20190822_10-K_EX-10.38_11793958_EX-10.38_Distributor Agreement1"
+   ],
+   "false_negative_titles": [
+    "BABCOCK_WILCOXENTERPRISES,INC_08_04_2015-EX-10.17-INTELLECTUAL PROPERTY AGREEMENT between THE BABCOCK _ WILCOX COMPANY and BABCOCK _ WILCOX ENTERPRISES, INC.",
+    "ConformisInc_20191101_10-Q_EX-10.6_11861402_EX-10.6_Development Agreement",
+    "INNOVIVA,INC_08_07_2014-EX-10.1-COLLABORATION AGREEMENT",
+    "VirtuosoSurgicalInc_20191227_1-A_EX1A-6 MAT CTRCT_11933379_EX1A-6 MAT CTRCT_License Agreement"
+   ],
+   "passed": true
+  },
+  "most_favored_nation": {
+   "population": "all 510",
+   "compared": 510,
+   "agree": 490,
+   "agreement": 0.9608,
+   "wilson95": [
+    0.9402,
+    0.9745
+   ],
+   "true_positive": 20,
+   "false_positive": 12,
+   "false_negative": 8,
+   "true_negative": 470,
+   "unclear_excluded": 0,
+   "sensitivity": 0.7143,
+   "specificity": 0.9751,
+   "screen_recall": {
+    "expert_present": 28,
+    "matched_by_term_pattern": 23,
+    "note": "in-sample: the patterns were settled on CUAD's expert positives"
+   },
+   "false_positive_titles": [
+    "CYBERIANOUTPOSTINC_07_09_1998-EX-10.13-PROMOTION AGREEMENT",
+    "ExactSciencesCorp_20180822_8-K_EX-10.1_11331629_EX-10.1_Promotion Agreement",
+    "GpaqAcquisitionHoldingsInc_20200123_S-4A_EX-10.8_11951679_EX-10.8_Service Agreement",
+    "MANUFACTURERSSERVICESLTD_06_05_2000-EX-10.14-OUTSOURCING AGREEMENT",
+    "Microgenics Corporation - Collaborative Development and Commercialization Agreement",
+    "PHREESIA,INC_05_28_2019-EX-10.18-STRATEGIC ALLIANCE AGREEMENT",
+    "STARTECGLOBALCOMMUNICATIONSCORP_11_16_1998-EX-10.30-CONSTRUCTION AND MAINTENANCE AGREEMENT",
+    "SUMMAFOURINC_06_19_1998-EX-10.3-SOFTWARE LICENSE AND MAINTENANCE AGREEMENT",
+    "Sonos, Inc. - Manufacturing Agreement ",
+    "StampscomInc_20001114_10-Q_EX-10.47_2631630_EX-10.47_Co-Branding Agreement",
+    "TALCOTTRESOLUTIONLIFEINSURANCECO-SEPARATEACCOUNTTWELVE_04_30_2020-EX-99.8(L)-SERVICE AGREEMENT",
+    "TELEGLOBEINTERNATIONALHOLDINGSLTD_03_29_2004-EX-10.10-CONSTRUCTION AND MAINTENANCE AGREEMENT"
+   ],
+   "false_negative_titles": [
+    "ASHWORTHINC_01_29_1999-EX-10.(D)-PROMOTION AGREEMENT AND NANTZ COMMUNICATIONS, INC.",
+    "ChinaRealEstateInformationCorp_20090929_F-1_EX-10.32_4771615_EX-10.32_Content License Agreement",
+    "IntegrityMediaInc_20010329_10-K405_EX-10.17_2373875_EX-10.17_Co-Branding Agreement",
+    "LejuHoldingsLtd_20140121_DRS (on F-1)_EX-10.26_8473102_EX-10.26_Content License Agreement1",
+    "LiquidmetalTechnologiesInc_20200205_8-K_EX-10.1_11968198_EX-10.1_Development Agreement",
+    "MPLXLP_06_17_2015-EX-10.1-TRANSPORTATION SERVICES AGREEMENT",
+    "NEXSTARFINANCEHOLDINGSINC_03_27_2002-EX-10.26-OUTSOURCING AGREEMENT",
+    "WARNINGMANAGEMENTSERVICESINC_12_10_1999-EX-10-ENDORSEMENT AGREEMENT"
+   ],
+   "passed": false
+  }
+ },
+ "second_reader": {
+  "exhibits_read_twice": 60,
+  "fields": {
+   "termination_for_convenience": {
+    "compared": 60,
+    "agree": 59,
+    "agreement": 0.9833,
+    "wilson95": [
+     0.9114,
+     0.9971
+    ],
+    "both_present": 29,
+    "first_only": 1,
+    "second_only": 0,
+    "positive_agreement": 0.9831,
+    "positive_tested": true,
+    "passed": true
+   },
+   "change_of_control": {
+    "compared": 60,
+    "agree": 55,
+    "agreement": 0.9167,
+    "wilson95": [
+     0.8193,
+     0.9639
+    ],
+    "both_present": 10,
+    "first_only": 4,
+    "second_only": 1,
+    "positive_agreement": 0.8,
+    "positive_tested": true,
+    "passed": true
+   },
+   "most_favored_nation": {
+    "compared": 60,
+    "agree": 60,
+    "agreement": 1.0,
+    "wilson95": [
+     0.9398,
+     1.0
+    ],
+    "both_present": 0,
+    "first_only": 0,
+    "second_only": 0,
+    "positive_agreement": null,
+    "positive_tested": false,
+    "passed": true
+   },
+   "party": {
+    "compared": 29,
+    "agree": 28,
+    "agreement": 0.9655,
+    "wilson95": [
+     0.8282,
+     0.9939
+    ],
+    "passed": true
+   },
+   "scope": {
+    "compared": 29,
+    "agree": 26,
+    "agreement": 0.8966,
+    "wilson95": [
+     0.7361,
+     0.9642
+    ],
+    "passed": false
+   },
+   "notice_days": {
+    "compared": 21,
+    "agree": 21,
+    "agreement": 1.0,
+    "wilson95": [
+     0.8454,
+     1.0
+    ],
+    "passed": true
+   },
+   "fee": {
+    "compared": 29,
+    "agree": 28,
+    "agreement": 0.9655,
+    "wilson95": [
+     0.8282,
+     0.9939
+    ],
+    "passed": true
+   },
+   "termination_right": {
+    "compared": 10,
+    "agree": 10,
+    "agreement": 1.0,
+    "wilson95": [
+     0.7225,
+     1.0
+    ],
+    "passed": true
+   }
+  }
+ },
+ "corpus": {
+  "exhibits_read": 292,
+  "relationships": 275,
+  "quotes_not_found": 0,
+  "numbers_dropped": {},
+  "corrections": []
+ },
+ "limits": [
+  "Second-reader agreement shows two readers of different models read alike, not that either is right; the CUAD check is the accuracy measure, on older contracts of every type.",
+  "The screen's recall on CUAD is in-sample. A clause worded without any listed word is missed and counted absent.",
+  "60 exhibits read twice and 150 CUAD contracts checked for two of the terms: each rate carries a wide interval."
+ ],
+ "indexed": [
+  "edgar-ex10-change-of-control-termination-right",
+  "edgar-ex10-change-of-control-trigger",
+  "edgar-ex10-early-termination-for-convenience",
+  "edgar-ex10-early-termination-for-convenience-customer",
+  "edgar-ex10-early-termination-for-convenience-fee",
+  "edgar-ex10-early-termination-for-convenience-notice-magnitude",
+  "edgar-ex10-early-termination-for-convenience-supplier"
+ ],
+ "withheld": {
+  "edgar-ex10-most-favored-nation-clause": [
+   "most_favored_nation (CUAD check)"
+  ],
+  "edgar-ex10-early-termination-for-convenience-whole-agreement": [
+   "scope"
+  ]
+ }
+}

@@ -32,6 +32,7 @@ vintage:
   edgar-ex10-payment-2022: {label: "agreements filed 2022 to November 2026", end: 2026}
   edgar-ex10-indemnity-acceptance-2022: {label: "agreements filed 2022 to November 2026", end: 2026}
   edgar-ex10-nondisparagement-2022: {label: "agreements filed 2022 to November 2026", end: 2026}
+  edgar-ex10-coc-tfc-mfn-2022: {label: "agreements filed 2022 to November 2026", end: 2026}
 
 corpus_short:
   contractnli-v1: ContractNLI
@@ -49,6 +50,7 @@ corpus_short:
   edgar-ex10-payment-2022: EDGAR 2022+ payment, taxes, fee increases
   edgar-ex10-indemnity-acceptance-2022: EDGAR 2022+ indemnity terms, acceptance
   edgar-ex10-nondisparagement-2022: EDGAR 2022+ non-disparagement
+  edgar-ex10-coc-tfc-mfn-2022: EDGAR 2022+ early termination, change of control
 
 topics:
   - id: liability
@@ -93,7 +95,12 @@ topics:
                 vendor-cure-period-magnitude, edgar-ex10-termination-for-breach, edgar-ex10-cure-period-magnitude,
                 edgar-ex10-termination-for-insolvency, vendor-breach-termination-refund, vendor-vendor-tfc,
                 vendor-suspension-right, vendor-sla-termination-right,
-                cuad-termination-for-convenience, cuad-post-termination-services,
+                cuad-termination-for-convenience, edgar-ex10-early-termination-for-convenience,
+                edgar-ex10-early-termination-for-convenience-customer,
+                edgar-ex10-early-termination-for-convenience-supplier,
+                edgar-ex10-early-termination-for-convenience-fee,
+                edgar-ex10-early-termination-for-convenience-notice-magnitude,
+                cuad-post-termination-services,
                 ledgar-survival, nda-19, nda-16, nda-20]
   - id: service-levels
     title: Service levels and warranties
@@ -150,7 +157,8 @@ topics:
     title: Assignment and change of control
     also: [anti-assignment, transfer, third-party beneficiaries]
     positions: [cuad-anti-assignment, edgar-ex10-anti-assignment, edgar-ex10-assignment-to-affiliate,
-                edgar-ex10-assignment-on-merger, cuad-change-of-control, cuad-third-party-beneficiary,
+                edgar-ex10-assignment-on-merger, cuad-change-of-control, edgar-ex10-change-of-control-trigger,
+                edgar-ex10-change-of-control-termination-right, cuad-third-party-beneficiary,
                 ledgar-third-party-beneficiaries]
   - id: ip-licence
     title: IP ownership and licence scope

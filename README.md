@@ -200,6 +200,14 @@ page still matches the index.
   (marks-use and reputation-conduct clauses); the same screen and reader scored against it on
   all 510 CUAD contracts reached 87% agreement, under the 90% gate, so the CUAD-scope figure
   is withheld and only the narrower covenant is indexed.
+  (13) Early termination for convenience and change of control in the same agreements — the
+  275 relationships of (7), SCREENED on 2026-12-21 for a fixed word list per term and the
+  passages found MODEL-READ under a rubric fixed beforehand. Termination for convenience counts
+  only an early exit without cause (at any time or on notice before the term ends), never a
+  right not to renew. Against CUAD's experts on a random 150 contracts the screen and reader
+  agreed on 92% (termination for convenience) and 94% (change of control); a blind second reader
+  of a different model on 60 exhibits agreed on 98% and 92%. MFN, scored on all 510 CUAD
+  contracts, reached 96% agreement but 71% sensitivity, under the 80% gate, and is withheld.
 - **Statistics:** per position × stratum: present-share and addressed-either-way share, each with
   a Wilson 95% score interval. Contradiction is reported separately from silence — an active
   counter-position in market drafts is negotiation-relevant information that a bare presence rate
@@ -416,6 +424,8 @@ market-position-lookup/               # the repository, named for the skill
 │   ├── ex10-indemnity-audit.json     # second-reader agreement on that reading, field by field; what was indexed
 │   ├── edgar-ex10-nondisparagement-readings.yaml # the screen, the 171 screened exhibits read twice, and the 510 CUAD contracts read as a check
 │   ├── ex10-nondisparagement-audit.json # screen recall and reader against CUAD's experts; second-reader agreement; what was indexed
+│   ├── edgar-ex10-coc-tfc-mfn-readings.yaml # the screen, 292 screened exhibits read, 60 read twice, and the CUAD contracts read as a check
+│   ├── ex10-coc-tfc-mfn-audit.json   # reader against CUAD's experts per term; second-reader agreement; what was indexed and withheld
 │   ├── edgar-nda-residuals-readings.yaml # the 143 deal NDAs read again for residuals, with 30 blind second readings
 │   ├── vendor-reharvest.yaml         # vendors re-read from their current documents: batches, readings and what moved
 │   ├── vendor-tranche.yaml           # vendors added on 2026-12-20: both readings, the adjudication, what was not obtained
@@ -435,6 +445,7 @@ market-position-lookup/               # the repository, named for the skill
 │   ├── ex10-payment-rubric.md        # the fixed rubric for payment, taxes and fee increases
 │   ├── ex10-indemnity-acceptance-rubric.md # the fixed rubric for indemnity terms and acceptance
 │   ├── ex10-nondisparagement-rubric.md # the fixed rubric for non-disparagement, read from screened passages
+│   ├── ex10-coc-tfc-mfn-rubric.md    # the fixed rubric for early termination for convenience, change of control and MFN
 │   ├── nda-residuals-rubric.md       # the fixed rubric for residuals in the deal NDAs
 │   ├── adjudication-rubric.md        # the rubric the two adjudicators followed on reader-vs-expert disagreements
 │   ├── vendor-harvest-protocol.md    # per-vendor harvest + extraction rubric
@@ -458,6 +469,7 @@ market-position-lookup/               # the repository, named for the skill
     ├── build_index_ex10_payment.py   # the payment-terms reading of the same relationships: prepare | collect | prepare-targeted | collect-targeted | build
     ├── build_index_ex10_indemnity.py # the indemnity-terms and acceptance reading of the same relationships: prepare | collect | build
     ├── build_index_ex10_nondisparagement.py # the screened non-disparagement reading of the same relationships, checked on CUAD: prepare | collect | build
+    ├── build_index_ex10_coc_tfc_mfn.py # the screened early-termination, change-of-control and MFN reading, checked on CUAD: prepare | collect | build
     ├── build_index_nda_residuals.py  # the residuals reading of the deal NDAs: prepare | collect (build_index_nda_edgar.py builds it)
     ├── vendor_dpa_terms.py           # the vendors' DPAs read for their terms: prepare | collect (first reading, and the seeded second)
     ├── rebuild_check.py              # the whole rebuild recipe in a scratch copy, compared with the shipped index and audits
@@ -547,6 +559,7 @@ has the current figures.
 | SEC-filed signed agreements | v0.18.0 | Ten EDGAR exhibits read as signed-agreement cases; EDGAR survey and client |
 | Indemnity terms and acceptance in signed agreements | Unreleased (2026-12-19) | The 275 relationships read again for an indemnity's own limit, the general cap, a basket, claim notice, late notice, control of the defence, consent to settle, an acceptance procedure, deemed acceptance and exit after repeated failure: 12 `edgar-ex10-*` positions (corpus `edgar-ex10-indemnity-acceptance-2022`); the acceptance gap closed and the indemnity-cap gap narrowed to amounts. Not yet part of `review_contract.py` |
 | Non-disparagement in signed agreements | Unreleased (2026-12-21) | The 275 relationships screened for a fixed word list and the passages read for a covenant on statements and whether it binds both: 2 `edgar-ex10-*` positions (corpus `edgar-ex10-nondisparagement-2022`); the screen and reader scored against CUAD's experts on all 510 contracts, and the CUAD-scope term withheld at 87% agreement. Not yet part of `review_contract.py` |
+| Early termination for convenience and change of control in signed agreements | Unreleased (2026-12-21) | The 275 relationships screened per term and the passages read for an early exit without cause (holder, scope, notice, fee) and a change-of-control trigger (and whether it gives a termination right): 7 `edgar-ex10-*` positions (corpus `edgar-ex10-coc-tfc-mfn-2022`); each term scored against CUAD's experts; MFN withheld at 71% sensitivity, and the whole-agreement scope share withheld at 90% second-reader agreement (just under the gate). Not yet part of `review_contract.py` |
 | Payment terms in signed agreements | Unreleased (2026-12-19) | The 275 relationships read again for payment period, late-payment interest, withholding of disputed amounts, suspension for non-payment, taxes, withholding gross-up and fee increases: 10 `edgar-ex10-*` positions (corpus `edgar-ex10-payment-2022`); three known gaps closed. Not yet part of `review_contract.py` |
 | Single-contract review | v0.31.0 | `review_contract.py`: one services, technology or confidentiality agreement read under the index's own rubrics and set beside its figures; off-market by the whole interval only; a report, not a redline |
 | Private-target deal terms, 2022 on | v0.31.0 | 150 of 975 stock, equity and asset purchase agreements model-read at random: earn-out, escrows, R&W insurance, working-capital adjustment, seller non-compete, indemnity basket and cap, survival and its period: 10 `edgar-pd-*` positions |

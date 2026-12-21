@@ -34,6 +34,7 @@ vintage:
   edgar-ex10-nondisparagement-2022: {label: "agreements filed 2022 to November 2026", end: 2026}
   edgar-ex10-coc-tfc-mfn-2022: {label: "agreements filed 2022 to November 2026", end: 2026}
   edgar-ex10-excl-uncap-transition-2022: {label: "agreements filed 2022 to November 2026", end: 2026}
+  edgar-ex10-rare-clauses-2022: {label: "agreements filed 2022 to November 2026", end: 2026}
 
 corpus_short:
   contractnli-v1: ContractNLI
@@ -53,6 +54,7 @@ corpus_short:
   edgar-ex10-nondisparagement-2022: EDGAR 2022+ non-disparagement
   edgar-ex10-coc-tfc-mfn-2022: EDGAR 2022+ early termination, change of control
   edgar-ex10-excl-uncap-transition-2022: EDGAR 2022+ transition assistance
+  edgar-ex10-rare-clauses-2022: EDGAR 2022+ customer no-solicit, third-party rights, no-challenge, ROFR
 
 topics:
   - id: liability
@@ -72,7 +74,8 @@ topics:
     title: Indemnities and insurance
     also: [indemnification, infringement, hold harmless]
     positions: [vendor-vendor-ip-indemnity, vendor-output-ip-indemnity, ledgar-indemnification,
-                cuad-covenant-not-to-sue, cuad-insurance, edgar-ex10-insurance,
+                cuad-covenant-not-to-sue, edgar-ex10-covenant-not-to-sue,
+                edgar-ex10-covenant-not-to-sue-ip-challenge, cuad-insurance, edgar-ex10-insurance,
                 edgar-ex10-insurance-cgl, edgar-ex10-insurance-cgl-limit-magnitude, edgar-ex10-insurance-eo,
                 edgar-ex10-insurance-eo-limit-magnitude, edgar-ex10-insurance-cyber,
                 edgar-ex10-insurance-cyber-limit-magnitude,
@@ -145,9 +148,12 @@ topics:
     also: [restrictive covenants, no-hire, most favoured nation, MFN, right of first refusal]
     positions: [nda-18, edgar-nda-18, edgar-nda-employee-non-solicit-magnitude, edgar-nda-standstill,
                 edgar-nda-standstill-magnitude, cuad-no-solicit-of-employees, edgar-ex10-no-solicit-of-employees, cuad-no-solicit-of-customers,
+                edgar-ex10-no-solicit-of-customers, edgar-ex10-no-solicit-of-customers-after-term,
+                edgar-ex10-no-solicit-of-customers-mutual,
                 cuad-non-compete, edgar-ex10-non-compete, cuad-exclusivity, cuad-competitive-restriction-exception,
                 cuad-non-disparagement, edgar-ex10-non-disparagement,
-                edgar-ex10-non-disparagement-mutual, cuad-most-favored-nation, cuad-rofr-rofo-rofn]
+                edgar-ex10-non-disparagement-mutual, cuad-most-favored-nation, cuad-rofr-rofo-rofn,
+                edgar-ex10-rofr-rofo-rofn, edgar-ex10-rofr-rofo-rofn-first-refusal]
   - id: disputes
     title: Governing law and disputes
     also: [choice of law, venue, forum, arbitration, jury waiver, class action]

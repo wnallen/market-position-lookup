@@ -7,6 +7,27 @@ that were not published; the candidates table in `README.md` carries their concl
 
 - **Unreleased**
 
+  - **2026-12-21** — customer no-solicit, covenant not to sue and ROFR in signed agreements:
+    315 -> 322 positions, 17 -> 18 corpora; no existing figure moved (three new concepts in
+    `concepts.yaml` add sibling and divergence lines to the CUAD queries).
+    `scripts/build_index_ex10_rare_clauses.py` (corpus `edgar-ex10-rare-clauses-2022`) screens
+    every exhibit of the 275 EX-10 relationships and every CUAD contract for a fixed word list per
+    term (screen recall on CUAD's expert spans, in-sample: 34/34, 32/32, 100/100, 84/85) and reads
+    only the passages found, under `references/ex10-rare-clauses-rubric.md`, fixed before
+    reading. First readings by claude-opus of 288 exhibits and the 483 screened CUAD contracts,
+    mixed blind; 60 random screened exhibits read again blind by claude-sonnet. CUAD check on all
+    510: customer no-solicit 491/510 (96%), sensitivity 29/34, specificity 462/476; covenant not
+    to sue 461/510 (90.4%), sensitivity 86/100, specificity 375/410; ROFR 483/510 (95%),
+    sensitivity 69/85, specificity 414/425; third-party beneficiary 455/510 (89.2%), under the
+    90% gate, so `edgar-ex10-third-party-beneficiary` and its affiliates share are WITHHELD.
+    Second reader: no-solicit 60/60, third-party beneficiary 59/60, covenant not to sue 59/60,
+    ROFR 60/60; IP no-challenge 7/7; no-solicit tail and mutuality 4/4 each and ROFR kind 1/4,
+    all under five pairs and so untested by the rule fixed beforehand (the first-refusal share
+    is published with that flag). No quote failed its check. Figures: customer no-solicit in 22
+    of 275 relationships (8.0%, 95% CI 5.3% to 11.8%); covenant not to sue in 46 (16.7%, 12.8%
+    to 21.6%), 21 of them an IP no-challenge; ROFR in 22 (8.0%, 5.3% to 11.8%). The conditional
+    shares rest on 16 to 46 agreements.
+
   - **2026-12-21** — transition assistance in signed agreements: 313 -> 315 positions, 16 -> 17
     corpora; no existing figure moved (the new `post-termination-services` concept adds sibling
     and divergence lines to the CUAD query). `scripts/build_index_ex10_excl_uncap_transition.py`

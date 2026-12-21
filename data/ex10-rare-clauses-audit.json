@@ -1,0 +1,446 @@
+{
+ "what": "checks on the customer no-solicit, third-party beneficiary, covenant-not-to-sue and ROFR reading of the signed services and technology agreements (references/ex10-rare-clauses-rubric.md)",
+ "rules": "fixed 2026-12-21 before reading; see the docstring of scripts/build_index_ex10_rare_clauses.py",
+ "screen": {
+  "patterns": {
+   "no_solicit_customers": {
+    "pattern": "solicit|entic|divert|\\binduce|interfer\\w*\\s+with|take\\s+away|(?:sell|supply|provide|market)\\w*\\s+(?:\\w+\\s+){0,6}(?:directly\\s+)?to\\s+(?:any\\s+)?(?:of\\s+)?(?:the\\s+)?(?:\\w+\\s+){0,2}customers|customers?\\s+(?:or\\s+\\w+\\s+)?of\\s+(?:the\\s+)?(?:other\\s+party|company|licensor|licensee|distributor|supplier|[A-Z]\\w+)|accept\\s+(?:any\\s+)?(?:business|orders?)\\s+from|circumvent|contact\\s+(?:any|the)\\s+(?:of\\s+)?(?:\\w+\\s+){0,2}(?:customer|client)|recruit|(?:customers|clients|merchants)\\s+(?:\\w+\\s+){0,4}(?:recruited|introduced|referred|developed)|enter\\s+into,?\\s+or\\s+otherwise\\s+arrange|(?:sell|supply|provide)\\s+(?:\\w+\\s+){0,4}to\\s+any\\s+third|directly\\s+or\\s+indirectly",
+    "pad_characters": 250
+   },
+   "third_party_beneficiary": {
+    "pattern": "beneficiar|confer|other\\s+than\\s+the\\s+parties|(?:is\\s+)?not\\s+a\\s+party\\s+(?:to|hereto)|enforceable\\s+by|right\\s+to\\s+enforce|entitled\\s+to\\s+enforce|privity|\\bbenefits?\\s+of\\b|for\\s+the\\s+(?:sole\\s+|exclusive\\s+)?benefit|successors?\\s+of\\s+any",
+    "pad_characters": 300
+   },
+   "covenant_not_to_sue": {
+    "pattern": "\\bsue\\b|\\bsuit\\b|contest|challeng|dispute\\s+(?:the|or)|deny\\s+the\\s+validity|\\battack|impair\\s+the|oppose|assert\\s+(?:any\\s+)?(?:claim|action)|bring\\s+(?:any\\s+)?(?:claim|action)|invalid|validity|waive|releas|not\\s+(?:to\\s+)?(?:\\w+\\s+){0,4}(?:register|claim)|any\\s+claims?\\b|acknowledg\\w*\\s+(?:\\w+\\s+){0,3}(?:ownership|right|title)|do\\s+or\\s+suffer|any\\s+act\\s+(?:or\\s+thing\\s+)?(?:which|that)",
+    "pad_characters": 300
+   },
+   "rofr": {
+    "pattern": "first\\s+(?:right|refusal|offer|negotiat\\w*|option|look|opportunity)|right\\s+of\\s+first|\\boptions?\\b|right\\s+to\\s+match|match\\s+(?:the|any|such)\\s+(?:\\w+\\s+)?(?:offer|terms|bid)|negotiate\\s+(?:in\\s+good\\s+faith\\s+)?(?:exclusively|first)|before\\s+(?:offering|negotiating|entering|granting|selling)|prior\\s+to\\s+(?:offering|negotiating|entering|granting|selling)|(?:first|prior)\\s+offer\\s+(?:it|them|such|the)|opportunit|preferential|prior\\s+right|first\\s+consideration|shall\\s+first|first\\s+(?:make|provide|notify|offer|give|present)|desires?\\s+to\\s+add|elects?\\s+(?:not\\s+)?to|go\\s+forward|accept\\s+or\\s+reject|proposes?\\s+to\\s+(?:sell|issue|license|grant)|intends?\\s+to\\s+(?:sell|abandon|license|transfer)|abandon|right\\s+to\\s+(?:purchase|acquire|negotiate|buy)|consent,?\\s+enter\\s+into",
+    "pad_characters": 300
+   }
+  },
+  "exhibits": 295,
+  "exhibits_screened": 288,
+  "exhibits_matched_by_term": {
+   "no_solicit_customers": 267,
+   "third_party_beneficiary": 262,
+   "covenant_not_to_sue": 285,
+   "rofr": 250
+  }
+ },
+ "cuad_check": {
+  "contracts": 510,
+  "sample": 510,
+  "no_solicit_customers": {
+   "population": "all 510",
+   "cuad_label": "No-Solicit Of Customers",
+   "gated_on": "agreement, sensitivity and specificity",
+   "compared": 510,
+   "agree": 491,
+   "agreement": 0.9627,
+   "wilson95": [
+    0.9425,
+    0.976
+   ],
+   "true_positive": 29,
+   "false_positive": 14,
+   "false_negative": 5,
+   "true_negative": 462,
+   "unclear_excluded": 0,
+   "sensitivity": 0.8529,
+   "specificity": 0.9706,
+   "screen_recall": {
+    "expert_present": 34,
+    "matched_by_term_pattern": 34,
+    "note": "in-sample: the patterns were settled on CUAD's expert positives"
+   },
+   "false_positive_titles": [
+    "AULAMERICANUNITTRUST_04_24_2020-EX-99.8.77-SERVICING AGREEMENT",
+    "BICYCLETHERAPEUTICSPLC_03_10_2020-EX-10.11-SERVICE AGREEMENT",
+    "BravatekSolutionsInc_20170418_8-K_EX-10.1_10205739_EX-10.1_Reseller Agreement",
+    "CORIOINC_07_20_2000-EX-10.5-LICENSE AND HOSTING AGREEMENT",
+    "ClickstreamCorp_20200330_1-A_EX1A-6 MAT CTRCT_12089935_EX1A-6 MAT CTRCT_Development Agreement",
+    "GSVINC_05_15_1998-EX-10-SPONSORSHIP AGREEMENT",
+    "IPAYMENT,INC_05_14_2007-EX-10.1-SPONSORSHIP AGREEMENT",
+    "MANAKOASERVICESCORP_11_21_2007-EX-7.5-STRATEGIC ALLIANCE AGREEMENT",
+    "ORBSATCORP_08_17_2007-EX-7.3-STRATEGIC ALLIANCE AGREEMENT",
+    "SmartRxSystemsInc_20180914_1-A_EX1A-6 MAT CTRCT_11351705_EX1A-6 MAT CTRCT_Distributor Agreement",
+    "StampscomInc_20001114_10-Q_EX-10.47_2631630_EX-10.47_Co-Branding Agreement",
+    "TURNKEYCAPITAL,INC_07_20_2017-EX-1.1-Strategic Alliance Agreement",
+    "VITAMINSHOPPECOMINC_09_13_1999-EX-10.26-SPONSORSHIP AGREEMENT",
+    "WASTE2ENERGYHOLDINGS,INC_06_03_2010-EX-10.2-STRATEGIC ALLIANCE AGREEMENT"
+   ],
+   "false_negative_titles": [
+    "BIOPURECORP_06_30_1999-EX-10.13-AGENCY AGREEMENT",
+    "ENERGOUSCORP_03_16_2017-EX-10.24-STRATEGIC ALLIANCE AGREEMENT",
+    "Loop Industries, Inc. - Marketing Agreement",
+    "NETGEAR,INC_04_21_2003-EX-10.16-DISTRIBUTOR AGREEMENT",
+    "Sonos, Inc. - Manufacturing Agreement "
+   ],
+   "passed": true
+  },
+  "third_party_beneficiary": {
+   "population": "all 510",
+   "cuad_label": "Third Party Beneficiary",
+   "gated_on": "agreement, sensitivity and specificity",
+   "compared": 510,
+   "agree": 455,
+   "agreement": 0.8922,
+   "wilson95": [
+    0.8622,
+    0.9162
+   ],
+   "true_positive": 27,
+   "false_positive": 50,
+   "false_negative": 5,
+   "true_negative": 428,
+   "unclear_excluded": 0,
+   "sensitivity": 0.8438,
+   "specificity": 0.8954,
+   "screen_recall": {
+    "expert_present": 32,
+    "matched_by_term_pattern": 32,
+    "note": "in-sample: the patterns were settled on CUAD's expert positives"
+   },
+   "false_positive_titles": [
+    "AFSALABANCORPINC_08_01_1996-EX-1.1-AGENCY AGREEMENT",
+    "ALAMOGORDOFINANCIALCORP_12_16_1999-EX-1-AGENCY AGREEMENT",
+    "ALLIANCEBANCORPINCOFPENNSYLVANIA_10_18_2006-EX-1.2-AGENCY AGREEMENT",
+    "ATHENSBANCSHARESCORP_11_02_2009-EX-1.2-AGENCY AGREEMENT , 2009",
+    "AimmuneTherapeuticsInc_20200205_8-K_EX-10.3_11967170_EX-10.3_Development Agreement",
+    "AzulSa_20170303_F-1A_EX-10.3_9943903_EX-10.3_Maintenance Agreement1",
+    "BABCOCK_WILCOXENTERPRISES,INC_08_04_2015-EX-10.17-INTELLECTUAL PROPERTY AGREEMENT between THE BABCOCK _ WILCOX COMPANY and BABCOCK _ WILCOX ENTERPRISES, INC.",
+    "BANUESTRAFINANCIALCORP_09_08_2006-EX-10.16-AGENCY AGREEMENT",
+    "BICYCLETHERAPEUTICSPLC_03_10_2020-EX-10.11-SERVICE AGREEMENT",
+    "BLUEHILLSBANCORP,INC_05_20_2014-EX-1.1-AGENCY AGREEMENT",
+    "BLUEROCKRESIDENTIALGROWTHREIT,INC_06_01_2016-EX-1.1-AGENCY AGREEMENT",
+    "CerenceInc_20191002_8-K_EX-10.4_11827494_EX-10.4_Intellectual Property Agreement",
+    "ConformisInc_20191101_10-Q_EX-10.6_11861402_EX-10.6_Development Agreement",
+    "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10.2_Promotion Agreement",
+    "EdietsComInc_20001030_10QSB_EX-10.4_2606646_EX-10.4_Co-Branding Agreement",
+    "FIDELITYNATIONALINFORMATIONSERVICES,INC_08_05_2009-EX-10.3-INTELLECTUAL PROPERTY AGREEMENT",
+    "FulucaiProductionsLtd_20131223_10-Q_EX-10.9_8368347_EX-10.9_Content License Agreement",
+    "GarrettMotionInc_20181001_8-K_EX-2.4_11364532_EX-2.4_Intellectual Property Agreement",
+    "GpaqAcquisitionHoldingsInc_20200123_S-4A_EX-10.8_11951679_EX-10.8_Service Agreement",
+    "HERTZGLOBALHOLDINGS,INC_07_07_2016-EX-10.4-INTELLECTUAL PROPERTY AGREEMENT",
+    "HOSPITALITYINVESTORSTRUST,INC_04_07_2014-EX-10.26-FRANCHISE AGREEMENT",
+    "HarpoonTherapeuticsInc_20200312_10-K_EX-10.18_12051356_EX-10.18_Development Agreement",
+    "IPAYMENT,INC_05_14_2007-EX-10.1-SPONSORSHIP AGREEMENT",
+    "IntegrityFunds_20200121_485BPOS_EX-99.E UNDR CONTR_11948727_EX-99.E UNDR CONTR_Service Agreement",
+    "LOYALTYPOINTINC_11_16_2004-EX-10.2-RESELLER AGREEMENT",
+    "LejuHoldingsLtd_20140121_DRS (on F-1)_EX-10.26_8473102_EX-10.26_Content License Agreement1",
+    "MetLife, Inc. - Remarketing Agreement",
+    "NANOPHASETECHNOLOGIESCORP_11_01_2005-EX-99.1-DISTRIBUTOR AGREEMENT",
+    "NEONSYSTEMSINC_03_01_1999-EX-10.5-DISTRIBUTOR AGREEMENT_New",
+    "NUVEEN - REMARKETING AGREEMENT",
+    "OAKTREECAPITALGROUP,LLC_03_02_2020-EX-10.8-Services Agreement",
+    "OTISWORLDWIDECORP_04_03_2020-EX-10.4-INTELLECTUAL PROPERTY AGREEMENT by and among UNITED TECHNOLOGIES CORPORATION, OTIS WORLDWIDE CORPORATION and CARRIER ~1",
+    "PHLVARIABLEINSURANCECOCT_08_17_2009-EX-10.1-STRATEGIC ALLIANCE AGREEMENT",
+    "PHREESIA,INC_05_28_2019-EX-10.18-STRATEGIC ALLIANCE AGREEMENT",
+    "PROFOUNDMEDICALCORP_08_29_2019-EX-4.5-SUPPLY AGREEMENT",
+    "PenntexMidstreamPartnersLp_20150416_S-1A_EX-10.4_9042833_EX-10.4_Transportation Agreement",
+    "QuantumGroupIncFl_20090120_8-K_EX-99.2_3672910_EX-99.2_Hosting Agreement",
+    "ROCKYMOUNTAINCHOCOLATEFACTORY,INC_12_23_2019-EX-10.2-STRATEGIC ALLIANCE AGREEMENT",
+    "RangeResourcesLouisianaInc_20150417_8-K_EX-10.5_9045501_EX-10.5_Transportation Agreement",
+    "ReynoldsConsumerProductsInc_20200121_S-1A_EX-10.22_11948918_EX-10.22_Service Agreement",
+    "RitterPharmaceuticalsInc_20200313_S-4A_EX-10.54_12055220_EX-10.54_Development Agreement",
+    "SANDRIDGEENERGYINC_08_06_2009-EX-10.6-OPERATIONS AND MAINTENANCE AGREEMENT",
+    "SEPARATEACCOUNTIIOFAGL_05_02_2011-EX-99.(J)(4)-UNCONDITIONAL CAPITAL MAINTENANCE AGREEMENT",
+    "TEARDROPGOLFCO_10_23_1996-EX-10.12-ENDORSEMENT AGREEMENT",
+    "THERAVANCEBIOPHARMA,INC_05_08_2020-EX-10.2-SERVICE AGREEMENT",
+    "USASYNTHETICFUELCORP_10_21_2010-EX-10.10-STRATEGIC ALLIANCE AGREEMENT",
+    "VARIABLESEPARATEACCOUNT_04_30_2014-EX-13.C-UNCONDITIONAL CAPITAL MAINTENANCE AGREEMENT",
+    "VERTEXENERGYINC_08_14_2014-EX-10.24-OPERATION AND MAINTENANCE AGREEMENT",
+    "WPPPLC_04_30_2020-EX-4.28-SERVICE AGREEMENT",
+    "ZogenixInc_20190509_10-Q_EX-10.2_11663313_EX-10.2_Distributor Agreement"
+   ],
+   "false_negative_titles": [
+    "EhaveInc_20190515_20-F_EX-4.44_11678816_EX-4.44_License Agreement_ Reseller Agreement",
+    "IpassInc_20181203_8-K_EX-99.1_11445874_EX-99.1_Reseller Agreement",
+    "ORBSATCORP_08_17_2007-EX-7.3-STRATEGIC ALLIANCE AGREEMENT",
+    "STWRESOURCESHOLDINGCORP_08_06_2014-EX-10.1-COOPERATION AGREEMENT",
+    "SoupmanInc_20150814_8-K_EX-10.1_9230148_EX-10.1_Franchise Agreement1"
+   ],
+   "passed": false
+  },
+  "covenant_not_to_sue": {
+   "population": "all 510",
+   "cuad_label": "Covenant Not To Sue",
+   "gated_on": "agreement, sensitivity and specificity",
+   "compared": 510,
+   "agree": 461,
+   "agreement": 0.9039,
+   "wilson95": [
+    0.8752,
+    0.9266
+   ],
+   "true_positive": 86,
+   "false_positive": 35,
+   "false_negative": 14,
+   "true_negative": 375,
+   "unclear_excluded": 0,
+   "sensitivity": 0.86,
+   "specificity": 0.9146,
+   "screen_recall": {
+    "expert_present": 100,
+    "matched_by_term_pattern": 100,
+    "note": "in-sample: the patterns were settled on CUAD's expert positives"
+   },
+   "false_positive_titles": [
+    "ACCURAYINC_09_01_2010-EX-10.31-DISTRIBUTOR AGREEMENT",
+    "ArtaraTherapeuticsInc_20200110_8-K_EX-10.5_11943350_EX-10.5_License Agreement",
+    "BLUEROCKRESIDENTIALGROWTHREIT,INC_06_01_2016-EX-1.1-AGENCY AGREEMENT",
+    "BONTONSTORESINC_04_20_2018-EX-99.3-AGENCY AGREEMENT",
+    "DIVERSINETCORP_03_01_2012-EX-4-RESELLER AGREEMENT",
+    "DRIVENDELIVERIES,INC_05_22_2020-EX-10.4-CONSULTING AGREEMENT",
+    "EmbarkComInc_19991008_S-1A_EX-10.10_6487661_EX-10.10_Co-Branding Agreement",
+    "ExactSciencesCorp_20180822_8-K_EX-10.1_11331629_EX-10.1_Promotion Agreement",
+    "GIGGLESN_HUGS,INC_06_23_2016-EX-10.2-STRATEGIC ALLIANCE AGREEMENT",
+    "GlobalTechnologiesGroupInc_20050928_10KSB_EX-10.9_4148808_EX-10.9_Content License Agreement",
+    "GopageCorp_20140221_10-K_EX-10.1_8432966_EX-10.1_Content License Agreement",
+    "HC2HOLDINGS,INC_05_14_2020-EX-10.1-COOPERATION AGREEMENT",
+    "HealthcareIntegratedTechnologiesInc_20190812_8-K_EX-10.1_11776966_EX-10.1_Reseller Agreement",
+    "ICORECONNECTINC_10_13_2010-EX-7.1-Strategic Alliance Agreement",
+    "IpassInc_20181203_8-K_EX-99.1_11445874_EX-99.1_Reseller Agreement",
+    "JOINTCORP_09_19_2014-EX-10.15-FRANCHISE AGREEMENT",
+    "KIROMICBIOPHARMA,INC_05_11_2020-EX-10.23-CONSULTING AGREEMENT",
+    "LOGANSROADHOUSEINC_03_27_1998-EX-10.17-SPONSORSHIP AGREEMENT",
+    "MEETGROUP,INC_06_29_2017-EX-10.1-COOPERATION AGREEMENT",
+    "NEONSYSTEMSINC_03_01_1999-EX-10.5-DISTRIBUTOR AGREEMENT_New",
+    "NETGEAR,INC_04_21_2003-EX-10.16-DISTRIBUTOR AGREEMENT",
+    "NeuroboPharmaceuticalsInc_20190903_S-4_EX-10.36_11802165_EX-10.36_Manufacturing Agreement_ Supply Agreement",
+    "PHREESIA,INC_05_28_2019-EX-10.18-STRATEGIC ALLIANCE AGREEMENT",
+    "PlayboyEnterprisesInc_20090220_10-QA_EX-10.2_4091580_EX-10.2_Content License Agreement_ Marketing Agreement_ Sales-Purchase Agreement1",
+    "PlayboyEnterprisesInc_20090220_10-QA_EX-10.2_4091580_EX-10.2_Content License Agreement_ Marketing Agreement_ Sales-Purchase Agreement2",
+    "RangeResourcesLouisianaInc_20150417_8-K_EX-10.5_9045501_EX-10.5_Transportation Agreement",
+    "SLINGERBAGINC_05_27_2020-EX-10.7-CONSULTING AGREEMENT",
+    "SUCAMPOPHARMACEUTICALS,INC_11_04_2015-EX-10.2-STRATEGIC ALLIANCE AGREEMENT",
+    "SoupmanInc_20150814_8-K_EX-10.1_9230148_EX-10.1_Franchise Agreement3",
+    "StampscomInc_20001114_10-Q_EX-10.47_2631630_EX-10.47_Co-Branding Agreement",
+    "TodosMedicalLtd_20190328_20-F_EX-4.10_11587157_EX-4.10_Marketing Agreement_ Reseller Agreement",
+    "TomOnlineInc_20060501_20-F_EX-4.46_749700_EX-4.46_Co-Branding Agreement",
+    "VALENCETECHNOLOGYINC_02_14_2003-EX-10-JOINT VENTURE CONTRACT",
+    "WPPPLC_04_30_2020-EX-4.28-SERVICE AGREEMENT",
+    "WaterNowInc_20191120_10-Q_EX-10.12_11900227_EX-10.12_Distributor Agreement"
+   ],
+   "false_negative_titles": [
+    "ASIANDRAGONGROUPINC_08_11_2005-EX-10.5-Reseller Agreement",
+    "AlliedEsportsEntertainmentInc_20190815_8-K_EX-10.34_11788308_EX-10.34_Sponsorship Agreement",
+    "CoherusBiosciencesInc_20200227_10-K_EX-10.29_12021376_EX-10.29_Development Agreement",
+    "ElPolloLocoHoldingsInc_20200306_10-K_EX-10.16_12041700_EX-10.16_Development Agreement",
+    "FuseMedicalInc_20190321_10-K_EX-10.43_11575454_EX-10.43_Distributor Agreement",
+    "GOCALLINC_03_30_2000-EX-10.7-Promotion Agreement",
+    "GridironBionutrientsInc_20171206_8-K_EX-10.1_10972555_EX-10.1_Endorsement Agreement",
+    "MACROGENICSINC_08_02_2013-EX-10-COLLABORATION AGREEMENT",
+    "NUVEEN - REMARKETING AGREEMENT",
+    "PenntexMidstreamPartnersLp_20150416_S-1A_EX-10.4_9042833_EX-10.4_Transportation Agreement",
+    "PrecheckHealthServicesInc_20200320_8-K_EX-99.2_12070169_EX-99.2_Distributor Agreement",
+    "SUNTRONCORP_05_17_2006-EX-10.22-MAINTENANCE AGREEMENT",
+    "VIOLINMEMORYINC_12_12_2012-EX-10.14-SPONSORSHIP AGREEMENT",
+    "ZogenixInc_20190509_10-Q_EX-10.2_11663313_EX-10.2_Distributor Agreement"
+   ],
+   "passed": true
+  },
+  "rofr": {
+   "population": "all 510",
+   "cuad_label": "Rofr/Rofo/Rofn",
+   "gated_on": "agreement, sensitivity and specificity",
+   "compared": 510,
+   "agree": 483,
+   "agreement": 0.9471,
+   "wilson95": [
+    0.9241,
+    0.9634
+   ],
+   "true_positive": 69,
+   "false_positive": 11,
+   "false_negative": 16,
+   "true_negative": 414,
+   "unclear_excluded": 0,
+   "sensitivity": 0.8118,
+   "specificity": 0.9741,
+   "screen_recall": {
+    "expert_present": 85,
+    "matched_by_term_pattern": 84,
+    "note": "in-sample: the patterns were settled on CUAD's expert positives"
+   },
+   "false_positive_titles": [
+    "ATMOSENERGYCORP_11_22_2002-EX-10.17-TRANSPORTATION SERVICE AGREEMENT",
+    "AURASYSTEMSINC_06_16_2010-EX-10.25-STRATEGIC ALLIANCE AGREEMENT",
+    "CHINARECYCLINGENERGYCORP_11_14_2013-EX-10.6-Cooperation Agreement",
+    "CoherusBiosciencesInc_20200227_10-K_EX-10.29_12021376_EX-10.29_Development Agreement",
+    "DUOSTECHNOLOGIESGROUP,INC_04_21_2009-EX-10.1-STRATEGIC ALLIANCE AGREEMENT",
+    "ElPolloLocoHoldingsInc_20200306_10-K_EX-10.16_12041700_EX-10.16_Development Agreement",
+    "LIGHTBRIDGECORP_11_23_2015-EX-10.26-STRATEGIC ALLIANCE AGREEMENT",
+    "LOOKSMARTLTD_07_20_2012-EX-99.(D)(I)-SPONSORSHIP AGREEMENT",
+    "Loop Industries, Inc. - Marketing Agreement",
+    "NeoformaInc_19991202_S-1A_EX-10.26_5224521_EX-10.26_Co-Branding Agreement",
+    "PrecheckHealthServicesInc_20200320_8-K_EX-99.2_12070169_EX-99.2_Distributor Agreement"
+   ],
+   "false_negative_titles": [
+    "AimmuneTherapeuticsInc_20200205_8-K_EX-10.3_11967170_EX-10.3_Development Agreement",
+    "BICYCLETHERAPEUTICSPLC_03_10_2020-EX-10.11-SERVICE AGREEMENT",
+    "BIOAMBERINC_04_10_2013-EX-10.34-DEVELOPMENT AGREEMENT (1)",
+    "ConformisInc_20191101_10-Q_EX-10.6_11861402_EX-10.6_Development Agreement",
+    "HYPERIONSOFTWARECORP_09_28_1994-EX-10.47-EXCLUSIVE DISTRIBUTOR AGREEMENT",
+    "HarpoonTherapeuticsInc_20200312_10-K_EX-10.18_12051356_EX-10.18_Development Agreement",
+    "IMMUNOMEDICSINC_08_07_2019-EX-10.1-PROMOTION AGREEMENT",
+    "LiquidmetalTechnologiesInc_20200205_8-K_EX-10.1_11968198_EX-10.1_Development Agreement",
+    "Microgenics Corporation - Collaborative Development and Commercialization Agreement",
+    "PhasebioPharmaceuticalsInc_20200330_10-K_EX-10.21_12086810_EX-10.21_Development Agreement",
+    "RareElementResourcesLtd_20171019_SC 13D_EX-99.4_10897534_EX-99.4_Intellectual Property Agreement",
+    "STWRESOURCESHOLDINGCORP_08_06_2014-EX-10.1-COOPERATION AGREEMENT",
+    "SigaTechnologiesInc_20190603_8-K_EX-10.1_11695818_EX-10.1_Promotion Agreement",
+    "TRANSPHORM,INC_02_14_2020-EX-10.12(1)-JOINT VENTURE AGREEMENT",
+    "VIOLINMEMORYINC_12_12_2012-EX-10.14-SPONSORSHIP AGREEMENT",
+    "VNUE,INC_07_10_2015-EX-10.1-SPONSORSHIP AGREEMENT"
+   ],
+   "passed": true
+  }
+ },
+ "second_reader": {
+  "exhibits_read_twice": 60,
+  "fields": {
+   "no_solicit_customers": {
+    "compared": 60,
+    "agree": 60,
+    "agreement": 1.0,
+    "wilson95": [
+     0.9398,
+     1.0
+    ],
+    "both_present": 4,
+    "first_only": 0,
+    "second_only": 0,
+    "positive_agreement": 1.0,
+    "positive_tested": false,
+    "passed": true
+   },
+   "third_party_beneficiary": {
+    "compared": 60,
+    "agree": 59,
+    "agreement": 0.9833,
+    "wilson95": [
+     0.9114,
+     0.9971
+    ],
+    "both_present": 10,
+    "first_only": 0,
+    "second_only": 1,
+    "positive_agreement": 0.9524,
+    "positive_tested": true,
+    "passed": true
+   },
+   "covenant_not_to_sue": {
+    "compared": 60,
+    "agree": 59,
+    "agreement": 0.9833,
+    "wilson95": [
+     0.9114,
+     0.9971
+    ],
+    "both_present": 7,
+    "first_only": 1,
+    "second_only": 0,
+    "positive_agreement": 0.9333,
+    "positive_tested": true,
+    "passed": true
+   },
+   "rofr": {
+    "compared": 60,
+    "agree": 60,
+    "agreement": 1.0,
+    "wilson95": [
+     0.9398,
+     1.0
+    ],
+    "both_present": 4,
+    "first_only": 0,
+    "second_only": 0,
+    "positive_agreement": 1.0,
+    "positive_tested": false,
+    "passed": true
+   },
+   "after_end": {
+    "compared": 4,
+    "agree": 4,
+    "agreement": 1.0,
+    "wilson95": [
+     0.5101,
+     1.0
+    ],
+    "passed": null
+   },
+   "mutual": {
+    "compared": 4,
+    "agree": 4,
+    "agreement": 1.0,
+    "wilson95": [
+     0.5101,
+     1.0
+    ],
+    "passed": null
+   },
+   "affiliates": {
+    "compared": 10,
+    "agree": 10,
+    "agreement": 1.0,
+    "wilson95": [
+     0.7225,
+     1.0
+    ],
+    "passed": true
+   },
+   "ip_challenge": {
+    "compared": 7,
+    "agree": 7,
+    "agreement": 1.0,
+    "wilson95": [
+     0.6457,
+     1.0
+    ],
+    "passed": true
+   },
+   "kind": {
+    "compared": 4,
+    "agree": 1,
+    "agreement": 0.25,
+    "wilson95": [
+     0.0456,
+     0.6994
+    ],
+    "passed": null
+   }
+  }
+ },
+ "corpus": {
+  "exhibits_read": 288,
+  "relationships": 275,
+  "quotes_not_found": 0,
+  "numbers_dropped": {},
+  "corrections": []
+ },
+ "limits": [
+  "Second-reader agreement shows two readers of different models read alike, not that either is right; the CUAD check is the accuracy measure, on older contracts of every type.",
+  "The screen's recall on CUAD is in-sample. A clause worded without any listed word is missed and counted absent.",
+  "60 exhibits read twice: the second-reader rates carry a wide interval, and positive agreement on a rare term rests on few exhibits."
+ ],
+ "indexed": [
+  "edgar-ex10-covenant-not-to-sue",
+  "edgar-ex10-covenant-not-to-sue-ip-challenge",
+  "edgar-ex10-no-solicit-of-customers",
+  "edgar-ex10-no-solicit-of-customers-after-term",
+  "edgar-ex10-no-solicit-of-customers-mutual",
+  "edgar-ex10-rofr-rofo-rofn",
+  "edgar-ex10-rofr-rofo-rofn-first-refusal"
+ ],
+ "withheld": {
+  "edgar-ex10-third-party-beneficiary": [
+   "third_party_beneficiary (CUAD check)"
+  ],
+  "edgar-ex10-third-party-beneficiary-affiliates": [
+   "third_party_beneficiary"
+  ]
+ }
+}

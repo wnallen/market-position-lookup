@@ -223,7 +223,14 @@ assignment on a change of control; a bare right to assign to a successor is abse
 CONDITIONAL `-termination-right`. Both are screened and MODEL-READ, checked against CUAD's
 experts on a random 150 and by a blind second reader of 60. MFN in these agreements is
 WITHHELD (CUAD check sensitivity 71% against an 80% gate): answer MFN from
-`cuad-most-favored-nation` only, and do not compute a 2022-onward figure. NDA residuals questions also have
+`cuad-most-favored-nation` only, and do not compute a 2022-onward figure. Post-termination and
+transition questions have `edgar-ex10-transition-assistance` (services continued, or a handover
+to the customer or a successor, after the end; records, audit, data return and surviving terms
+alone are absent, so it is narrower than `cuad-post-termination-services` — say so) and the
+CONDITIONAL `-paid` share. Exclusivity and uncapped liability in these agreements are WITHHELD
+(CUAD specificity 75% and sensitivity 42% against gates of 80%): answer from `cuad-exclusivity`,
+`cuad-uncapped-liability` and, for technology caps, `edgar-tech-cap-carveouts`, and do not compute
+a 2022-onward figure. NDA residuals questions also have
 `edgar-nda-residuals` (143 deal NDAs, also model-read, also unlabelled by ContractNLI).
 Boilerplate and general-clause questions ("is a severability clause standard", "how
 common is force majeure", "do contracts usually have a jury waiver") route to `ledgar-*`
@@ -637,7 +644,7 @@ python3 scripts/build_index_ledgar.py --jsonl sec_corpus_2016-2019.jsonl --out /
     --audit data/ledgar-audit.json --cuad-json CUADv1.json     # 1.4 GB raw file, ~2 min
 python3 scripts/merge_indexes.py /tmp/cnli.yaml /tmp/cuad.yaml /tmp/vendor.yaml /tmp/caps.yaml \
     /tmp/maud.yaml /tmp/ledgar.yaml --out data/market-index.yaml
-# the ten EDGAR corpora are not fragments: splice them into the merged index, or it ships 129 short
+# the eleven EDGAR corpora are not fragments: splice them into the merged index, or it ships 131 short
 python3 scripts/build_index_merger_edgar.py build --from-readings --into data/market-index.yaml
 python3 scripts/build_index_ex10_edgar.py build --into data/market-index.yaml
 python3 scripts/build_index_ex10_terms.py build --into data/market-index.yaml   # after the line above: it reads that lens's relationships
@@ -646,17 +653,18 @@ python3 scripts/build_index_ex10_payment.py build --into data/market-index.yaml
 python3 scripts/build_index_ex10_indemnity.py build --into data/market-index.yaml
 python3 scripts/build_index_ex10_nondisparagement.py build --into data/market-index.yaml
 python3 scripts/build_index_ex10_coc_tfc_mfn.py build --into data/market-index.yaml
+python3 scripts/build_index_ex10_excl_uncap_transition.py build --into data/market-index.yaml
 python3 scripts/build_index_nda_edgar.py build --into data/market-index.yaml
 python3 scripts/build_index_private_edgar.py build --into data/market-index.yaml
-python3 scripts/query_market.py validate    # expect 313 positions across 16 corpora (124 vendors; 275 EX-10 relationships)
+python3 scripts/query_market.py validate    # expect 315 positions across 17 corpora (124 vendors; 275 EX-10 relationships)
 python3 scripts/build_exemplars_acord.py --acord-dir "ACORD Dataset & ReadMe (external)"
 python3 scripts/build_workbench.py          # the shipped workbench must follow the index
 python3 scripts/rebuild_check.py            # the whole recipe in a scratch copy, compared with what is shipped
 python3 -m unittest discover tests          # gates still hold; workbench matches the index
 ```
 
-`merge_indexes.py` writes only the fragments it is given, so the ten `build --into` lines are
-part of every re-merge. All ten run from committed files with no network: `--from-readings` takes
+`merge_indexes.py` writes only the fragments it is given, so the eleven `build --into` lines are
+part of every re-merge. All eleven run from committed files with no network: `--from-readings` takes
 the merger answers from `data/edgar-merger-readings.yaml`; without it the merger build
 re-reads all 612 exhibits (EDGAR cache or network, declared contact required).
 

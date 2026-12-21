@@ -712,6 +712,54 @@ corpora:
       notice days) are shares of agreements with the term, never of all.
     - 'Population: what public companies filed as material and what the searches found; exhibits over 45,000 words
       were never read by the first lens. The unit is a relationship between two parties.'
+  edgar-ex10-excl-uncap-transition-2022:
+    name: 'EDGAR signed services and technology agreements, 2022 onward: exclusivity, uncapped liability and transition
+      assistance'
+    measurement: model-extracted
+    citation: The relationships of the edgar-ex10-2022 corpus (EX-10 exhibits filed on SEC EDGAR since 2022-01-01),
+      every exhibit screened and the passages found read under references/ex10-excl-uncap-transition-rubric.md;
+      checked against CUAD's experts and by a second reader of a different model on a random 60 exhibits
+    license: facts extracted from public SEC filings; quotes are brief excerpts for audit
+    n_documents: 275
+    contract_type: signed services and technology agreements filed as material contracts (US filers)
+    exhibits_read: 293
+    positions_withheld:
+      edgar-ex10-exclusive-dealing:
+      - exclusivity (CUAD check)
+      edgar-ex10-uncapped-liability-carveout:
+      - uncapped_liability (CUAD check)
+      edgar-ex10-exclusive-dealing-binds-supplier:
+      - exclusivity
+      edgar-ex10-exclusive-dealing-binds-customer:
+      - exclusivity
+      edgar-ex10-uncapped-liability-gross-negligence:
+      - uncapped_liability
+      edgar-ex10-uncapped-liability-indemnity:
+      - uncapped_liability
+      edgar-ex10-uncapped-liability-confidentiality:
+      - uncapped_liability
+    strata_definitions:
+      all: All 275 commercial relationships with governing terms on file
+      technology: Software, cloud, data, compute, platform or outsourced technology services, n=155
+      other-services: Other services (clinical, logistics, administration, marketing), n=120
+    calibration_notes:
+    - 'SCREENED, THEN MODEL-READ: every exhibit was searched for fixed word lists, one per term; only passages near
+      a match were read (293 of 295 exhibits). An exhibit without a match is absent unread. Screen recall on CUAD
+      is in-sample.'
+    - 'CUAD CHECK: exclusivity 83% agreement, sensitivity 100%, specificity 75% (random 150); uncapped liability
+      88% agreement, sensitivity 42%, specificity 98% (random 150); transition assistance 67% agreement, sensitivity
+      25%, specificity 95% (random 150). Exclusivity and uncapped liability are indexed only at 90% agreement and
+      80% sensitivity and specificity; transition assistance, narrower than CUAD''s label by design, only at 80%
+      specificity.'
+    - 'SECOND READER: 60 random screened exhibits read again, blind, by a different model. Withheld: edgar-ex10-exclusive-dealing,
+      edgar-ex10-exclusive-dealing-binds-customer, edgar-ex10-exclusive-dealing-binds-supplier, edgar-ex10-uncapped-liability-carveout,
+      edgar-ex10-uncapped-liability-confidentiality, edgar-ex10-uncapped-liability-gross-negligence, edgar-ex10-uncapped-liability-indemnity.'
+    - UNCAPPED LIABILITY here is a stated exception to a cap on amount; an agreement with no cap is absent. TRANSITION
+      ASSISTANCE is continued performance or handover after the end, not other surviving duties.
+    - CONDITIONAL positions (who exclusive dealing restricts, which claims are carved out of the cap, whether transition
+      assistance is paid) are shares of agreements with the term, never of all.
+    - 'Population: what public companies filed as material and what the searches found; exhibits over 45,000 words
+      were never read by the first lens. The unit is a relationship between two parties.'
 built: '2026-12-21'
 positions:
   nda-1:
@@ -45491,3 +45539,146 @@ positions:
       agreement: 1.0
       compared: 21
     source_presence_position: edgar-ex10-early-termination-for-convenience
+  edgar-ex10-transition-assistance:
+    corpus: edgar-ex10-excl-uncap-transition-2022
+    kind: presence
+    short_description: Transition assistance after termination or expiry (signed services and technology agreements,
+      2022 onward)
+    hypothesis: After the agreement or a service ends, a party must (or may be required to) keep providing services,
+      supply or support for a period, or help move the work to the other party or a successor. Paying amounts owed,
+      keeping records, audit, confidentiality and returning data alone are absent.
+    strata:
+      all:
+        n: 275
+        present: 119
+        absent: 156
+        unclear_excluded: 0
+        prevalence: 0.4327
+        wilson95:
+        - 0.3755
+        - 0.4918
+      technology:
+        n: 155
+        present: 69
+        absent: 86
+        unclear_excluded: 0
+        prevalence: 0.4452
+        wilson95:
+        - 0.3692
+        - 0.5238
+      other-services:
+        n: 120
+        present: 50
+        absent: 70
+        unclear_excluded: 0
+        prevalence: 0.4167
+        wilson95:
+        - 0.3324
+        - 0.5061
+    caveat: 'MODEL-READ THROUGH A KEYWORD SCREEN. On random 150 CUAD contracts the screen and reader together agreed
+      with CUAD''s experts on 67%: sensitivity 25% (15 of 59), specificity 95%. On 60 exhibits read twice by readers
+      of different models they agreed on 97% (positive agreement 96%). The screen reached 59 of 59 expert-labelled
+      CUAD contracts, in-sample. Narrower than CUAD''s Post-Termination Services, which also counts record-keeping,
+      audit and payment duties after the end; sensitivity against that label is not a test of this term. Every ''present''
+      rests on a quote found verbatim in the filed text; ''absent'' has no quote behind it, and an exhibit the screen
+      did not match is absent unread. Services and technology agreements a public company filed as material since
+      2022, found by a data-processing-addendum search or by the name of a technology agreement: not a sample of
+      all negotiated paper.'
+    reader_check:
+      kind: expert
+      agreement: 0.6733
+      compared: 150
+      sensitivity: 0.2542
+      specificity: 0.9451
+      false_yes: 5
+      false_no: 44
+      second_reader_agreement: 0.9667
+    see_also: cuad-post-termination-services
+    exemplars:
+    - doc_id: 0001213900-26-121558:ea031210701ex10-7.htm
+      stratum: other-services
+      filer: Zone Frontier Inc.  (ZONE)
+      text: (2) make its key personnel reasonably available on a time and materials basis for a transition period
+        of one hundred eighty (180) days following the effective date of termination (or such longer period as the
+        Parties may agree) to assist the successor development manager;
+    - doc_id: 0001193125-26-465668:flyx-ex10_1.htm
+      stratum: other-services
+      filer: FLYEXCLUSIVE INC.  (FLYX, FLYX-WT)
+      text: Upon any termination or expiration of this Agreement, the parties shall cooperate in good faith to transition
+        the Services for a period of up to ninety (90) days thereafter, as determined by the Service Provider (the
+        “Transition Period”).
+    - doc_id: 0001935799-26-000024:ex1010-tdctechnologyservic.htm
+      stratum: technology
+      filer: Bally's Chicago, Inc.
+      text: Lessee shall cooperate in good faith with Lessor to facilitate an orderly transition of services. Any
+        transition assistance requested by Lessor beyond Lessee's express obligations under this Agreement shall
+        be subject to a separate agreement and reimbursement
+  edgar-ex10-transition-assistance-paid:
+    corpus: edgar-ex10-excl-uncap-transition-2022
+    kind: presence
+    short_description: Transition assistance is paid for (signed services and technology agreements, 2022 onward)
+    hypothesis: 'Of agreements with transition assistance where the contract says: the assistance is paid for (at
+      contract, then-current or agreed rates) rather than free.'
+    strata:
+      all:
+        n: 93
+        present: 87
+        absent: 6
+        unclear_excluded: 0
+        prevalence: 0.9355
+        wilson95:
+        - 0.8663
+        - 0.9701
+        not_applicable: 182
+      technology:
+        n: 54
+        present: 48
+        absent: 6
+        unclear_excluded: 0
+        prevalence: 0.8889
+        wilson95:
+        - 0.7781
+        - 0.9481
+        not_applicable: 101
+      other-services:
+        n: 39
+        present: 39
+        absent: 0
+        unclear_excluded: 0
+        prevalence: 1.0
+        wilson95:
+        - 0.9103
+        - 1.0
+        not_applicable: 81
+    caveat: 'CONDITIONAL: a share of the agreements with the term, never of all. The detail: two readers gave the
+      same answer in 18 of 18 exhibits where both found the term. MODEL-READ THROUGH A KEYWORD SCREEN. On random
+      150 CUAD contracts the screen and reader together agreed with CUAD''s experts on 67%: sensitivity 25% (15
+      of 59), specificity 95%. On 60 exhibits read twice by readers of different models they agreed on 97% (positive
+      agreement 96%). The screen reached 59 of 59 expert-labelled CUAD contracts, in-sample. Every ''present'' rests
+      on a quote found verbatim in the filed text; ''absent'' has no quote behind it, and an exhibit the screen
+      did not match is absent unread. Services and technology agreements a public company filed as material since
+      2022, found by a data-processing-addendum search or by the name of a technology agreement: not a sample of
+      all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 1.0
+      compared: 18
+    see_also: edgar-ex10-transition-assistance
+    exemplars:
+    - doc_id: 0001213900-26-121558:ea031210701ex10-7.htm
+      stratum: other-services
+      filer: Zone Frontier Inc.  (ZONE)
+      text: (2) make its key personnel reasonably available on a time and materials basis for a transition period
+        of one hundred eighty (180) days following the effective date of termination (or such longer period as the
+        Parties may agree) to assist the successor development manager;
+    - doc_id: 0001935799-26-000024:ex1010-tdctechnologyservic.htm
+      stratum: technology
+      filer: Bally's Chicago, Inc.
+      text: Lessee shall cooperate in good faith with Lessor to facilitate an orderly transition of services. Any
+        transition assistance requested by Lessor beyond Lessee's express obligations under this Agreement shall
+        be subject to a separate agreement and reimbursement
+    - doc_id: 0001941536-26-000040:exhibit101toq3formxbridg.htm
+      stratum: other-services
+      filer: Bridger Aerospace Group Holdings, Inc.  (BAER, BAERW)
+      text: 'Successor Operator Transition Support: If transition assistance is applicable following expiration
+        or termination, Bridger shall provide commercially reasonable assistance for up to ninety (90) days'

@@ -33,6 +33,7 @@ vintage:
   edgar-ex10-indemnity-acceptance-2022: {label: "agreements filed 2022 to November 2026", end: 2026}
   edgar-ex10-nondisparagement-2022: {label: "agreements filed 2022 to November 2026", end: 2026}
   edgar-ex10-coc-tfc-mfn-2022: {label: "agreements filed 2022 to November 2026", end: 2026}
+  edgar-ex10-excl-uncap-transition-2022: {label: "agreements filed 2022 to November 2026", end: 2026}
 
 corpus_short:
   contractnli-v1: ContractNLI
@@ -51,6 +52,7 @@ corpus_short:
   edgar-ex10-indemnity-acceptance-2022: EDGAR 2022+ indemnity terms, acceptance
   edgar-ex10-nondisparagement-2022: EDGAR 2022+ non-disparagement
   edgar-ex10-coc-tfc-mfn-2022: EDGAR 2022+ early termination, change of control
+  edgar-ex10-excl-uncap-transition-2022: EDGAR 2022+ transition assistance
 
 topics:
   - id: liability
@@ -100,7 +102,8 @@ topics:
                 edgar-ex10-early-termination-for-convenience-supplier,
                 edgar-ex10-early-termination-for-convenience-fee,
                 edgar-ex10-early-termination-for-convenience-notice-magnitude,
-                cuad-post-termination-services,
+                cuad-post-termination-services, edgar-ex10-transition-assistance,
+                edgar-ex10-transition-assistance-paid,
                 ledgar-survival, nda-19, nda-16, nda-20]
   - id: service-levels
     title: Service levels and warranties

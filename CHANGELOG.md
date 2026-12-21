@@ -7,6 +7,25 @@ that were not published; the candidates table in `README.md` carries their concl
 
 - **Unreleased**
 
+  - **2026-12-21** — transition assistance in signed agreements: 313 -> 315 positions, 16 -> 17
+    corpora; no existing figure moved (the new `post-termination-services` concept adds sibling
+    and divergence lines to the CUAD query). `scripts/build_index_ex10_excl_uncap_transition.py`
+    (corpus `edgar-ex10-excl-uncap-transition-2022`) screens every exhibit of the 275 EX-10
+    relationships for a fixed word list per term (293 of 295 exhibits matched) and reads only the
+    passages found, under `references/ex10-excl-uncap-transition-rubric.md`, fixed before
+    reading. First readings by claude-opus, a random 150 CUAD contracts mixed blind into the same
+    batches; 60 random screened exhibits read again blind by claude-sonnet. CUAD check: exclusive
+    dealing 125/150 (83%), sensitivity 49/49, specificity 76/101 (75%), under the 80% gate, so
+    `edgar-ex10-exclusive-dealing` and its two shares are WITHHELD; uncapped liability 132/150
+    (88%), specificity 121/124, sensitivity 11/26 (42%) — CUAD's label also counts carve-outs
+    from a consequential-damages exclusion, which the rubric excludes — so
+    `edgar-ex10-uncapped-liability-carveout` and its three shares are WITHHELD; transition
+    assistance, narrower than CUAD's Post-Termination Services by design and gated on specificity
+    only, 86/91 (95%), sensitivity 15/59 published. Second reader: exclusivity 60/60, uncapped
+    59/60, transition 58/60 (positive 96%), every detail at or above 96%. No quote failed its
+    check. Figures: transition assistance in 119 of 275 relationships (43.3%, 95% CI 37.6% to
+    49.2%; technology 69/155, other services 50/120); paid for in 87 of the 93 that say.
+
   - **2026-12-21** — early termination for convenience and change of control in signed
     agreements: 306 -> 313 positions, 15 -> 16 corpora; no existing figure moved (the two concepts
     in `concepts.yaml` now list the new lenses, which adds sibling and divergence lines to the

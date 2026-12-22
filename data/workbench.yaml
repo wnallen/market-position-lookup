@@ -31,6 +31,7 @@ vintage:
   edgar-ex10-clauses-2022: {label: "agreements filed 2022 to November 2026", end: 2026}
   edgar-ex10-payment-2022: {label: "agreements filed 2022 to November 2026", end: 2026}
   edgar-ex10-indemnity-acceptance-2022: {label: "agreements filed 2022 to November 2026", end: 2026}
+  edgar-licdist-2022: {label: "agreements filed 2022 to December 2026", end: 2026}
 
 corpus_short:
   contractnli-v1: ContractNLI
@@ -47,6 +48,7 @@ corpus_short:
   edgar-ex10-clauses-2022: EDGAR 2022+ termination, assignment, disputes, insurance
   edgar-ex10-payment-2022: EDGAR 2022+ payment, taxes, fee increases
   edgar-ex10-indemnity-acceptance-2022: EDGAR 2022+ indemnity terms, acceptance
+  edgar-licdist-2022: EDGAR 2022+ licence and distribution
 
 topics:
   - id: liability
@@ -216,6 +218,17 @@ topics:
                 edgar-pd-escrow-or-holdback, edgar-pd-indemnity-escrow, edgar-pd-rw-insurance,
                 edgar-pd-basket-on-seller-claims, edgar-pd-cap-on-seller-indemnity, edgar-pd-reps-survive,
                 edgar-pd-survival-magnitude, edgar-pd-seller-non-compete]
+  - id: licence-distribution
+    title: Licence and distribution agreements (signed, 2022 onward)
+    also: [license, licence, distributor, reseller, franchise, royalty audit, exclusive territory]
+    positions: [edgar-ld-liquidated-damages, edgar-ld-renewal-term, edgar-ld-termination-for-convenience,
+                edgar-ld-anti-assignment, edgar-ld-audit-rights, edgar-ld-cap-on-liability,
+                edgar-ld-insurance, edgar-ld-ip-ownership-assignment, edgar-ld-warranty-duration,
+                edgar-ld-most-favored-nation, edgar-ld-no-solicit-of-employees,
+                cuad-exclusivity, cuad-renewal-term, cuad-termination-for-convenience,
+                cuad-anti-assignment, cuad-audit-rights, cuad-cap-on-liability, cuad-insurance,
+                cuad-ip-ownership-assignment, cuad-warranty-duration, cuad-most-favored-nation,
+                cuad-no-solicit-of-employees]
 
 field_groups:
   - title: Liability

@@ -142,7 +142,17 @@ def search(query, forms=None, start=None, end=None, max_pages=10, cache_dir=".ed
                            "enddt": end or time.strftime("%Y-%m-%d")})
         if page:
             params["from"] = page * 100
-        data = json.loads(get(SEARCH + urllib.parse.urlencode(params), cache_dir))
+        url = SEARCH + urllib.parse.urlencode(params)
+        for attempt in range(4):
+            data = json.loads(get(url, cache_dir))
+            if "hits" in data:
+                break
+            # the search service now and then answers 200 with an error body (its own back end
+            # was busy): that is not a result, so it is dropped from the cache and asked again
+            os.remove(os.path.join(cache_dir, hashlib.sha1(url.encode()).hexdigest()))
+            time.sleep(10 * (attempt + 1))
+        else:
+            raise RuntimeError(f"search answered with an error body four times: {url}")
         hits = data["hits"]["hits"]
         for hit in hits:
             src = hit["_source"]

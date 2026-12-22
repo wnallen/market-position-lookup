@@ -174,6 +174,20 @@ page still matches the index.
   so each figure carries sampling error; and the deals are ones a public company found
   material enough to file, as buyer or seller. A pattern reader was tried first, failed its
   check on eight of nine questions, and feeds nothing.
+  (10) EDGAR licence and distribution agreements, 2022 onward — CUAD's two largest title
+  families given a recent lens. Full-text search listed 3,186 `EX-10` exhibits under the name
+  of a licence or a distribution, reseller or franchise agreement (search frame fixed before
+  any exhibit was opened); 400 of the 2,052 licence hits were drawn at random and all 1,134
+  distribution hits taken, and 271 distinct exhibits passed a title screen. 269 of those
+  (all but two over the 45,000-word limit), in two runs, were MODEL-READ whole under CUAD's
+  own definitions; 242 relationships with governing terms are indexed (152 licensing, 99
+  distribution-reseller, by CUAD's title rule). The same readers read 94 CUAD licence and
+  distribution contracts blind, mixed into the same batches in two draws: 11 of 19
+  categories reached 90% agreement with CUAD's experts over both draws and 85% on the second
+  alone, and are indexed; the other eight are withheld. Every "present" rests on a quote found verbatim in
+  the filed text. Reader-expert disagreements were not adjudicated, the two strata are
+  half-samples and not a population mix, and a search year that hit EDGAR's 10,000-result
+  limit is listed only to that limit.
   (10) Payment terms in the signed services and technology agreements — the 275 relationships
   of (7), every exhibit MODEL-READ again on 2026-12-19 under a rubric fixed beforehand: a
   payment period and its days, late-payment interest and its yearly rate, the customer's
@@ -392,6 +406,11 @@ market-position-lookup/               # the repository, named for the skill
 │   ├── edgar-ex10-readings.yaml      # the model readers' answers and quotes for 377 EX-10 exhibits, each with its search frame
 │   ├── ex10-calibration-readings.yaml # the readers on 100 CUAD contracts (two blind draws), beside CUAD's expert labels
 │   ├── ex10-reader-audit.json        # per-field agreement with CUAD: which fields passed
+│   ├── edgar-licdist-manifest.yaml   # 1,534 EX-10 exhibits found by the name of a licence or distribution agreement: title, family, duplicates
+│   ├── edgar-licdist-readings.yaml   # the model readers' answers and quotes for 269 licence and distribution exhibits
+│   ├── licdist-calibration-readings.yaml # the same readers on 94 CUAD licence and distribution contracts, beside CUAD's expert labels
+│   ├── licdist-reader-audit.json     # per-field agreement with CUAD, pooled and by draw: which fields passed
+│   ├── licdist-yes-check.yaml        # every "yes" behind two lean-high licdist fields, reread from its quote: clear, arguable or not
 │   ├── reader-adjudication.yaml      # every reader-vs-expert disagreement, read again by two adjudicators apart
 │   ├── raw-corpora.yaml              # where the published raw corpora come from: commit and SHA-256 of each archive
 │   ├── vendor-text-manifest.yaml     # the text behind each vendor record: source, date, SHA-256, quotes found
@@ -418,6 +437,7 @@ market-position-lookup/               # the repository, named for the skill
 │   ├── private-deal-reading-rubric.md # the fixed rubric for the private-deal readers
 │   ├── nda-reading-rubric.md         # the fixed rubric for the NDA readers (ContractNLI hypotheses verbatim)
 │   ├── ex10-reading-rubric.md        # the fixed rubric the model readers followed (CUAD definitions verbatim)
+│   ├── licdist-reading-rubric.md     # the same CUAD definitions, with licence and distribution agreement types
 │   ├── ex10-terms-rubric.md          # the fixed rubric for the second reading: cap, carve-outs, super-cap, indemnities, breach notice, service levels
 │   ├── ex10-data-terms-rubric.md     # the fixed rubric for the four data terms in signed technology agreements
 │   ├── ex10-data-return-rubric.md    # the tightened rubric for return or deletion at exit
@@ -477,6 +497,7 @@ market-position-lookup/               # the repository, named for the skill
     ├── build_index_merger_edgar.py   # validate (reader vs MAUD) | build (pattern-read corpus from the manifest)
     ├── check_keyword_reader_cuad.py  # keyword reading against CUAD's expert labels (the DPA-corpus pilot)
     ├── build_index_ex10_edgar.py     # prepare (lay out a reading run) | collect (check quotes) | build (score vs CUAD, write positions)
+    ├── build_index_licdist_edgar.py  # the licence and distribution lens: prepare | collect | build (score vs CUAD, write positions)
     ├── build_index_ex10_terms.py     # the second reading of the technology relationships: prepare | collect | build (pass rules in its docstring)
     ├── verify_signed_quotes.py       # re-checks every SEC-record quote against its filed exhibit (network)
     ├── build_exemplars_acord.py      # ACORD attorney-rated drafting precedents (side file)
@@ -533,6 +554,7 @@ has the current figures.
 | P8 and side layers | v0.16.0 | LEDGAR as a floor corpus; ACORD precedents; signed agreements |
 | SLA detail, named vendors | v0.17.0 | Vendors named behind every figure; DPAs and SLAs read; four SLA detail positions |
 | SEC-filed signed agreements | v0.18.0 | Ten EDGAR exhibits read as signed-agreement cases; EDGAR survey and client |
+| Licence and distribution agreements, 2022 on | Unreleased (2026-12-21) | 269 `EX-10` licence, distribution, reseller and franchise exhibits model-read, every screened one within the word limit (242 relationships): 11 CUAD categories as `edgar-ld-*` positions (corpus `edgar-licdist-2022`), strata `licensing` and `distribution-reseller` by CUAD's title rule; reader checked blind on 94 CUAD contracts of the same families in two draws; eight categories withheld; four flagged as leaning high or low, and every yes of liquidated damages and IP ownership reread |
 | Indemnity terms and acceptance in signed agreements | Unreleased (2026-12-19) | The 275 relationships read again for an indemnity's own limit, the general cap, a basket, claim notice, late notice, control of the defence, consent to settle, an acceptance procedure, deemed acceptance and exit after repeated failure: 12 `edgar-ex10-*` positions (corpus `edgar-ex10-indemnity-acceptance-2022`); the acceptance gap closed and the indemnity-cap gap narrowed to amounts. Not yet part of `review_contract.py` |
 | Payment terms in signed agreements | Unreleased (2026-12-19) | The 275 relationships read again for payment period, late-payment interest, withholding of disputed amounts, suspension for non-payment, taxes, withholding gross-up and fee increases: 10 `edgar-ex10-*` positions (corpus `edgar-ex10-payment-2022`); three known gaps closed. Not yet part of `review_contract.py` |
 | Single-contract review | v0.31.0 | `review_contract.py`: one services, technology or confidentiality agreement read under the index's own rubrics and set beside its figures; off-market by the whole interval only; a report, not a redline |
@@ -565,6 +587,7 @@ Sources considered for the index, and where each one stands.
 | GSA Schedule supplier agreements | Shipped 2026-12-20 as named cases for 32 corpus vendors and nine outside it; the other 329 manufacturers on the list are open | Carahsoft publishes the Commercial Supplier Agreements GSA approved for its schedule (374 manufacturers). Forty-one were read once under the fixed rubric and set beside the vendor's record (`scripts/vendor_gsa.py show`), never counted; all quotes matched the text. Dropped auto-renewal, unilateral change and arbitration are marked as the federal rule (GSAR 552.212-4(w)), not concessions. A `-> absent` without a quote usually means a thinner pass-through file, not a withdrawn term. Five files are for a different product line than the record (Confluent, Elastic, Microsoft, MongoDB, Oracle) and say so. Outside the corpus: Snowflake, ServiceNow, SAP, Box, SentinelOne, Wiz, Akamai, Five9, JFrog. AWS's file is a 2012 scan read from OCR: access terms under which AWS is not liable to the buyer, who looks to the reseller. Not read: IBM, Tableau (Salesforce's terms were read), LexisNexis Special Services (a different business from the corpus record), SAP NS2. GSA's clause text was not fetched. Florida FACTS and GSA eLibrary became reachable the same day and are not yet harvested |
 | UK contract registers (Contracts Finder, Find a Tender) | Shipped 2026-12-20 as named cases: 19 signed contracts, one a vendor; the rest of the register is open | Contracts Finder's API was searched for awards made to a vendor in its own name: 1,820 awards to 57 vendors, 696 of them call-offs under a framework, 396 notices with attachments (`data/vendor-uk-candidates.yaml`). Per vendor the most recent attachment passing a mechanical screen was read once under the fixed rubric (`scripts/vendor_uk.py show`); all quotes matched. Fourteen are G-Cloud call-offs, two are other framework order forms (Oracle, Salesforce), two are vendor paper (SAP with HMRC, LexisNexis) and two buyer paper (ServiceNow with DWP, Qualtrics with Dstl). What the order forms show is how far vendors moved the framework's default cap (the greater of £500,000 or 125% of yearly charges): Microsoft, MongoDB and Freshworks to 100% of charges, Google to a £25,000 floor, Zoom to a £100,000 floor, RingCentral to £100,000 or 50%, Databricks to the contract sum; Microsoft also struck the buyer's 30-day exit. Sixteen vendors' attachments failed the screen (scans, one-page notices). The register refuses a plain client on attachment links; they were fetched with the repo's browser-style client with the maintainer's leave. Find a Tender's award feed carried no documents Also shipped 2026-12-20: the order-form liability row of 125 G-Cloud call-offs across 16 vendors, copied verbatim (`data/vendor-uk-orderforms.yaml`): Microsoft's states 100% of the charges in 22 and the framework default in 1; MongoDB's 100% in 13. Named cases, never a rate. |
 | EDGAR EX-10 cloud agreements | Shipped v0.18.0 (signed cases), v0.25.0 and v0.27.0 (negotiated-agreement lens) | Exhibit downloads need a declared contact in the request header (`EDGAR_USER_AGENT`) |
+| EDGAR EX-10 licence and distribution agreements | Shipped 2026-12-20, read out 2026-12-21 (`edgar-licdist-2022`) | All 271 screened exhibits but two over the word limit are read. More would need a wider download from the listing (1,652 licence hits were not drawn) or a new search frame. `"exclusive license agreement"` hit the search's 10,000-result limit in 2024, 2025 and 2026 |
 | Microsoft | Shipped 2026-11-29 (Customer Agreement, DPA, SLA) | Sample agreements are published as files on the licensing documents site |
 | Stale-record refresh of 2026-12-04 | Shipped; one item open | All sixteen queued records were re-harvested live. Automattic's DPA is accepted from account settings and its text is not published, so breach notification stays unclear there. The nine other records older than 90 days were re-harvested the same day: no record is now dated before 2026-11-28. Tresorit's DPA is available only inside its application, so breach notification stays unclear there too |
 | Vendors added on 2026-12-20 | Shipped; corpus 113 -> 124 | Five of the six vendors whose hosts had not been allowed (Gong, Klaviyo, Freshworks, RingCentral, Intercom) and five legal-technology vendors never tried before (Ironclad, Clio, Legora, Thomson Reuters with its CoCounsel terms, LexisNexis). Each was read in full by two readers of different models working apart, every difference adjudicated twice (`scripts/vendor_tranche.py`, `data/vendor-tranche.yaml`): 315 of 319 compared calls agreed. A second batch the same day, after `success.qualtrics.com` was allowed, added Qualtrics (General Terms, DPA and service level agreement) and read Thomson Reuters' DPA, found on its main site, into its record (DPA terms and breach notification only): the two readers agreed on all 73 compared calls. A third batch read LexisNexis's DPA and Clio's three exhibits (service levels, DPA, subprocessor list) into their records, again only the DPA and service-level terms: all 64 compared calls agreed. A fourth read Thomson Reuters' Data Security Addendum with the DPA that incorporates it: breach notice within 72 hours, audit reports and deletion at exit now present; all compared calls agreed. These records are outside the seeded audits and carry no accuracy check; each vendor position's caveat says so. |

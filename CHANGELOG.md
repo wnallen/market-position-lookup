@@ -7,6 +7,114 @@ that were not published; the candidates table in `README.md` carries their concl
 
 - **Unreleased**
 
+  - **2026-12-21** — The licence and distribution caveats now say which way the reader errs,
+    and the two weakest fields carry a recheck. No count or percentage changed (index
+    fingerprint 4159c34d7b2f0c82).
+    *Why.* Agreement alone hides a one-sided error on a rare term. On the calibration draw
+    the reader said yes where CUAD's experts said no 8 times on IP ownership assignment (1 the
+    other way), 6 on liquidated damages (2) and 5 on cap on liability (0). On warranty duration
+    the error runs the other way, 6 to 2. Most of the IP and liquidated-damages over-calls are
+    on distributor, reseller and franchise titles (6 of 8 and 5 of 6).
+    *How.* A field whose one kind of disagreement is at least twice the other and at least
+    five gets `LEANS HIGH` or `LEANS LOW` in its caveat and `reader_check.leans`: cap on
+    liability, IP ownership assignment and liquidated damages lean high, warranty duration
+    low. Every "yes" behind `edgar-ld-liquidated-damages` (47) and
+    `edgar-ld-ip-ownership-assignment` (108) was read again from its quote alone, by a model
+    and not a person, into `data/licdist-yes-check.yaml`. Liquidated damages: 35 clear, 7
+    arguable (forfeited deposits and holdbacks, a minimum-purchase shortfall, a late-payment
+    surcharge), 5 not (a trial-milestone fee in three Stanford licences, an order cancellation
+    charge, an acceleration clause). IP ownership: 67 clear, 37 arguable (17 of them goodwill
+    or rights in the other party's own marks flowing back to it), 4 not. On the clear answers
+    alone, liquidated damages would read 7.9% | 25.3% (licensing | distribution-reseller)
+    against 12.5% | 31.3%, and IP ownership 28.9% | 28.3% against 48.7% | 42.4%. The caveat
+    gives both as a rough floor, not a corrected figure, and those two positions now take
+    exemplars from clear answers only. One test (`LicDistCorpus`).
+    *Limits.* The recheck sees the quote, not the agreement, and is not adjudicated; it
+    cannot find the reader's misses. The rule that flags a field was written after the
+    audit's figures were seen.
+
+  - **2026-12-21** — The licence and distribution lens read out: the other 134 screened
+    exhibits read, with a second CUAD draw. Still 315 positions across 15 corpora, but one
+    swapped: `edgar-ld-liquidated-damages` in, `edgar-ld-exclusivity` out (index fingerprint
+    20b1fac22a08d10e).
+    *How.* The run layout and a stricter pass rule were committed before any of the second
+    run was read: a field is indexed at 90% agreement with CUAD's experts over both draws, at
+    least five expert examples, and at least 85% on the second draw alone. The second run
+    read every eligible exhibit the first sample left, except two over the 45,000-word
+    limit, with the 44 CUAD contracts of the calibration pool that draw 1 left as draw 2.
+    269 exhibits read in all (135 + 134); 242 relationships with governing terms, 152
+    licensing and 99 distribution-reseller (nine are both). All 2,203 "present" answers have
+    their quote verbatim in the filed text.
+    *Reader check, pooled over 94 contracts (draw 1 | draw 2).* Exclusivity 88% (92% | 84%)
+    now fails on both counts. Liquidated damages 92% (92% | 91%) passes with 12 expert
+    examples, up from 4. The other ten indexed fields stay at 90% or more pooled and 85% or
+    more on draw 2: termination for convenience is lowest at 91.5%, IP ownership assignment
+    90.4% (86% on draw 2). Withheld as before: change of control (84%), minimum commitment
+    (81%), non-compete (83%), post-termination services (71%), price restrictions (68%),
+    uncapped liability (87%) and source code escrow (2 expert examples).
+    *Figures (licensing | distribution-reseller, first run -> both).* None of the ten kept
+    positions moved more than six points: audit rights 75.0 -> 76.3 | 71.7 -> 65.7; renewal
+    term 17.6 -> 16.4 | 76.7 -> 74.8; termination for convenience 57.4 -> 55.9 | 43.3 -> 40.4;
+    warranty duration 8.8 -> 6.6 | 38.3 -> 38.4. New: liquidated damages 12.5% | 31.3%
+    (CUAD's strata 14.3% | 14.5%).
+    *Limits.* A usage limit stopped part of the second run: 35 of its 91 batches (about 46
+    exhibits and 16 of the 44 draw-2 calibration contracts) were finished by a different
+    model from the rest. Calibration contracts sat in both kinds of batch under the same
+    rubric, so the draw-2 check covers both, though 16 contracts are too few to score that
+    model alone; no reader model is recorded in
+    the readings. Some
+    readers wrote a throwaway helper script outside their output folder against
+    instructions; the quote check at collection is what guards the readings. Disagreements
+    were not adjudicated.
+
+  - **2026-12-20** — A 2022-onward lens on licence and distribution agreements: eleven
+    `edgar-ld-*` positions in a new corpus, `edgar-licdist-2022`. 304 -> 315 positions,
+    14 -> 15 corpora; no existing figure moved (index fingerprint 841bd30daa497058).
+    *Why.* Licensing and distribution-reseller are CUAD's largest title families, and CUAD
+    is mostly pre-2016 filings. The 2022-onward lens covered services and technology only.
+    *How.* Eleven search names were fixed before any exhibit was opened (six licence, five
+    distribution, reseller and franchise; `licdist` profile in `harvest_edgar.py`). EDGAR
+    full-text search listed 3,298 `EX-10` exhibits, 112 of them already in a technology
+    manifest and not taken. 400 of the 2,052 licence hits were drawn at random (seed
+    20261220) and, after a first pass of 400 a side gave only 46 distinct distribution
+    titles, all 1,134 distribution hits were taken: that change was made on title counts
+    alone, before any reading. 271 distinct exhibits carry a licence or distribution title
+    of their own (amendments screened out), about 880 in the listing by scaling. 135 were
+    read in a seeded random order until each stratum held 70 (one exhibit over the
+    45,000-word limit was stepped over), under
+    `references/licdist-reading-rubric.md` (CUAD's 19 definitions unchanged). 120
+    relationships have governing terms: 68 licensing, 60 distribution-reseller by CUAD's
+    title rule (eight are both). All 1,119 "present" answers have their quote verbatim in
+    the filed text.
+    *Reader check.* The same readers read 50 CUAD contracts of the two families blind, in the
+    same batches, none used by an earlier calibration draw. Indexed at 90% agreement or more
+    with at least five expert examples: anti-assignment (96%), audit rights (98%), cap on
+    liability (98%), exclusivity (92%), insurance (98%), IP ownership assignment (94%), most
+    favoured nation (100%), no-solicit of employees (100%), renewal term (96%), termination
+    for convenience (90%), warranty duration (94%). Withheld: change of control (86%),
+    minimum commitment (80%), non-compete (80%), post-termination services (72%), price
+    restrictions (66%), uncapped liability (82%), and liquidated damages and source code
+    escrow for too few expert examples (4 and 0). Disagreements were not adjudicated.
+    *Figures (licensing | distribution-reseller, with the same CUAD stratum in brackets).*
+    Exclusivity 76.5% (42.9%) | 83.3% (61.3%); renewal term 17.6% (38.1%) | 76.7% (62.9%);
+    audit rights 75.0% (47.6%) | 71.7% (56.5%); anti-assignment 94.1% (76.2%) | 88.3%
+    (77.4%); cap on liability 75.0% (59.5%) | 73.3% (67.7%); insurance 57.4% (19.1%) | 58.3%
+    (40.3%); termination for convenience 57.4% (35.7%) | 43.3% (37.1%); IP ownership
+    assignment 50.0% (28.6%) | 45.0% (22.6%); warranty duration 8.8% (11.9%) | 38.3% (38.7%);
+    most favoured nation 7.3% (9.5%) | 15.0% (6.5%); no-solicit of employees 4.4% (4.8%) |
+    15.0% (19.4%). The new lens reads higher than CUAD on most categories. Part of that may
+    be the reader: on the eleven indexed categories 16 of its 22 disagreements with CUAD's experts
+    were reader-yes, expert-no.
+    *Limits.* A sample, so each figure carries its interval. `"exclusive license agreement"`
+    hit the search's 10,000-result limit in 2024, 2025 and 2026 and is listed only to it.
+    `all` mixes two half-samples and is not a population figure. The positions are not in
+    `data/concepts.yaml`, whose sibling lines compare `all` strata: each names its `cuad-*`
+    twin in SEE ALSO instead, and the eight deferring CUAD positions are unchanged. The
+    readings record no reader model id.
+    *Also.* `edgar_client.search` retries when the search service answers 200 with an error
+    body instead of caching it. A workbench topic, aliases that name the kind of agreement,
+    and three tests (`LicDistCorpus`).
+
   - **2026-12-20** — Seven more figures from the older corpora make no market call while a
     closer lens disagrees. No count or percentage changed (index fingerprint 0282bf2fb6f3f0eb).
     *Why.* The liability-cap entry below was one case of a pattern. CUAD is every contract

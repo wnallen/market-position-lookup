@@ -7,6 +7,26 @@ that were not published; the candidates table in `README.md` carries their concl
 
 - **Unreleased**
 
+  - **2026-12-22** — data residency, security standards and business continuity in signed
+    agreements: 330 -> 337 positions, 20 -> 21 corpora; no existing figure moved. Known gaps:
+    data residency and business continuity closed (their phrases are now aliases); security
+    standards narrowed to security measures and safeguards; RTO/RPO narrowed to the recovery
+    point objective. `scripts/build_index_ex10_tech_gaps.py` (corpus `edgar-ex10-tech-gaps-2022`)
+    screens every exhibit of the 275 EX-10 relationships with one fixed pattern per term, drafted
+    from the rubric without reading any exhibit, and reads only the passages found under
+    `references/ex10-tech-gaps-rubric.md`, fixed before reading. No expert label exists, so the
+    checks, also fixed before reading, are a blind second reader (claude-sonnet against
+    claude-opus) on 60 random screened exhibits, and a whole-text reading of 20 random exhibits
+    to count what the screen and the passage reading miss (80% needed with five or more found).
+    Second reader: data residency 59/60, security standard 60/60, safeguards 59/60, continuity
+    57/60 (positive agreement 84%); fixed location, SOC 2 and ISO 27001 6/6 each; plan testing 7/8,
+    withheld. Whole-text check: safeguards 4 of 7 (one screen miss, two passages read but not
+    counted), WITHHELD; residency 1/1, standard 2/2 and continuity 1/2, too few to test. No quote
+    failed its check. Figures: data residency in 37 of 275 relationships (13.5%; 15 of 37 name a
+    country or region); a named security standard in 44 (16.0%; SOC 2 or SSAE 16/18 named in 35,
+    ISO 27001 in 14); business continuity in 49 (17.8%); one agreement states a recovery time
+    (72 hours). A term that lives only in an unfiled policy or DPA is counted absent.
+
   - **2026-12-22** — renewal notice period in signed agreements: 327 -> 330 positions, 19 -> 20
     corpora; no existing figure moved (a new `renewal-notice` concept and the 2022-onward days
     added to `renewal-notice-period` add sibling and divergence lines to the CUAD queries).

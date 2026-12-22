@@ -857,6 +857,44 @@ corpora:
       with the term, never of all.
     - 'Population: what public companies filed as material and what the searches found; exhibits over 45,000 words
       were never read by the first lens. The unit is a relationship between two parties.'
+  edgar-ex10-tech-gaps-2022:
+    name: 'EDGAR signed services and technology agreements, 2022 onward: data residency, security and continuity'
+    measurement: model-extracted
+    citation: The relationships of the edgar-ex10-2022 corpus (EX-10 exhibits filed on SEC EDGAR since 2022-01-01),
+      every exhibit screened and the passages found read under references/ex10-tech-gaps-rubric.md; checked by a
+      second reader of a different model on a random 60 exhibits and by reading a random 20 exhibits whole; no expert
+      labels exist
+    license: facts extracted from public SEC filings; quotes are brief excerpts for audit
+    n_documents: 275
+    contract_type: signed services and technology agreements filed as material contracts (US filers)
+    exhibits_read: 287
+    positions_withheld:
+      edgar-ex10-security-obligations:
+      - security_obligations (full read)
+      edgar-ex10-business-continuity-tested:
+      - tested
+    strata_definitions:
+      all: All 275 commercial relationships with governing terms on file
+      technology: Software, cloud, data, compute, platform or outsourced technology services, n=155
+      other-services: Other services (clinical, logistics, administration, marketing), n=120
+    calibration_notes:
+    - 'NO EXPERT LABEL: no bundled corpus labels these terms, so nothing here is checked against an expert. Reader
+      agreement measures consistency, not accuracy.'
+    - 'SCREENED, THEN MODEL-READ: every exhibit was searched for fixed word lists, one per term; only passages near
+      a match were read (287 of 295 exhibits). An exhibit without a match is absent unread.'
+    - 'SECOND READER: 60 random screened exhibits read again, blind, by a different model: data residency 98%; security
+      standard 100%; security obligations 98%; business continuity 95%. A term is indexed only at 90% agreement
+      (and 80% positive agreement with five or more positives).'
+    - 'FULL READ: 20 random exhibits read whole without the screen; the screened reading found data residency 1
+      of 1; security standard 2 of 2; security obligations 4 of 7; business continuity 1 of 2. A term needs 80%
+      here with five or more found.'
+    - 'Withheld: edgar-ex10-business-continuity-tested, edgar-ex10-security-obligations.'
+    - 'A security policy, data protection addendum or continuity plan referred to by name but not filed is not read,
+      so a term that lives only there is counted absent: the figures are a floor.'
+    - CONDITIONAL positions (fixed location, SOC 2, ISO 27001, testing, recovery time) are shares of agreements
+      with the term, never of all.
+    - 'Population: what public companies filed as material and what the searches found; exhibits over 45,000 words
+      were never read by the first lens. The unit is a relationship between two parties.'
 built: '2026-12-22'
 positions:
   nda-1:
@@ -46853,3 +46891,458 @@ positions:
       agreement: 1.0
       compared: 21
     source_presence_position: edgar-ex10-renewal-notice
+  edgar-ex10-data-residency:
+    corpus: edgar-ex10-tech-gaps-2022
+    kind: presence
+    short_description: Data residency or limits on transferring data out of a region (signed services and technology
+      agreements, 2022 onward)
+    hypothesis: 'The agreement limits where customer data may be stored, processed or accessed: it must stay in
+      a named country or region, may not leave one (or only with consent), or may leave only under a stated transfer
+      mechanism such as standard contractual clauses. A bare duty to comply with data protection law is absent.'
+    strata:
+      all:
+        n: 275
+        present: 37
+        absent: 238
+        unclear_excluded: 0
+        prevalence: 0.1345
+        wilson95:
+        - 0.0992
+        - 0.1799
+      technology:
+        n: 155
+        present: 24
+        absent: 131
+        unclear_excluded: 0
+        prevalence: 0.1548
+        wilson95:
+        - 0.1063
+        - 0.2201
+      other-services:
+        n: 120
+        present: 13
+        absent: 107
+        unclear_excluded: 0
+        prevalence: 0.1083
+        wilson95:
+        - 0.0644
+        - 0.1766
+    caveat: 'NO EXPERT LABEL EXISTS FOR THIS TERM: the checks below measure whether readers and the screen agree,
+      not whether they are right. MODEL-READ THROUGH A KEYWORD SCREEN. On 60 exhibits read twice by readers of different
+      models they agreed on 98% (positive agreement 92%). Of 20 random exhibits read whole without the screen, 1
+      had the term and the screened reading found 1 (too few to test). Every ''present'' rests on a quote found
+      verbatim in the filed text; ''absent'' has no quote behind it, and an exhibit the screen did not match is
+      absent unread. A term in a policy or exhibit referred to but not filed counts as absent. Services and technology
+      agreements a public company filed as material since 2022, found by a data-processing-addendum search or by
+      the name of a technology agreement: not a sample of all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 0.9833
+      compared: 60
+      positive_agreement: 0.9231
+      full_read_recall: 1.0
+      full_read_present: 1
+    exemplars:
+    - doc_id: 0001193125-26-472933:na-ex10_8.htm
+      stratum: technology
+      filer: Earlens Corp
+      text: To the extent that any Processing of Customer Personal Data under this DPA involves an EEA Restricted
+        Transfer from Customer to Tavus, the Parties shall comply with their respective obligations set out in the
+        SCCs
+    - doc_id: 0001213900-26-120630:ea031102801ex10-4.htm
+      stratum: technology
+      filer: Quanome Technologies, Inc.  (QNME)
+      text: Inference is processed within the Region stated in the Order. Party B shall not move processing outside
+        that Region during the Commitment Term of that Order except on Party A's written instruction.
+    - doc_id: 0001493152-26-049569:ex10-1.htm
+      stratum: technology
+      filer: XMax Inc.  (XMAX)
+      text: Permitted logical, physical and remote-management access is restricted to approved persons and actual
+        locations in Korea, Japan, Singapore and the United States, subject to the operative KT permission record.
+  edgar-ex10-security-standard:
+    corpus: edgar-ex10-tech-gaps-2022
+    kind: presence
+    short_description: Supplier bound to a named security standard or certification (signed services and technology
+      agreements, 2022 onward)
+    hypothesis: The supplier must hold, maintain, comply with or report against a named external security standard
+      (SOC 1 or 2, SSAE 16/18, ISAE 3402, ISO 27001, PCI DSS, NIST, FedRAMP, HITRUST and the like). 'Industry standard'
+      security with no standard named, and a named law alone, are absent.
+    strata:
+      all:
+        n: 275
+        present: 44
+        absent: 231
+        unclear_excluded: 0
+        prevalence: 0.16
+        wilson95:
+        - 0.1214
+        - 0.208
+      technology:
+        n: 155
+        present: 35
+        absent: 120
+        unclear_excluded: 0
+        prevalence: 0.2258
+        wilson95:
+        - 0.1671
+        - 0.2978
+      other-services:
+        n: 120
+        present: 9
+        absent: 111
+        unclear_excluded: 0
+        prevalence: 0.075
+        wilson95:
+        - 0.04
+        - 0.1364
+    caveat: 'NO EXPERT LABEL EXISTS FOR THIS TERM: the checks below measure whether readers and the screen agree,
+      not whether they are right. MODEL-READ THROUGH A KEYWORD SCREEN. On 60 exhibits read twice by readers of different
+      models they agreed on 100% (positive agreement 100%). Of 20 random exhibits read whole without the screen,
+      2 had the term and the screened reading found 2 (too few to test). Every ''present'' rests on a quote found
+      verbatim in the filed text; ''absent'' has no quote behind it, and an exhibit the screen did not match is
+      absent unread. A term in a policy or exhibit referred to but not filed counts as absent. Services and technology
+      agreements a public company filed as material since 2022, found by a data-processing-addendum search or by
+      the name of a technology agreement: not a sample of all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 1.0
+      compared: 60
+      positive_agreement: 1.0
+      full_read_recall: 1.0
+      full_read_present: 2
+    exemplars:
+    - doc_id: 0001193125-26-472933:na-ex10_8.htm
+      stratum: technology
+      filer: Earlens Corp
+      text: Tavus represents and warrants that, throughout the Term, it maintains a current SOC 2 Type II attestation
+        covering the Services
+    - doc_id: 0001935799-26-000024:ex1010-tdctechnologyservic.htm
+      stratum: technology
+      filer: Bally's Chicago, Inc.
+      text: Upon Lessor’s request, not more than once per calendar year, Lessee shall provide its most recent SOC
+        2 Type II report (or substantially equivalent independent assessment)
+    - doc_id: 0001213900-26-120630:ea031102801ex10-4.htm
+      stratum: technology
+      filer: Quanome Technologies, Inc.  (QNME)
+      text: Following that period, Party B shall delete them in accordance with NIST SP 800-88 within thirty (30)
+        days and, upon Party A's written request, provide a certificate of deletion.
+  edgar-ex10-business-continuity:
+    corpus: edgar-ex10-tech-gaps-2022
+    kind: presence
+    short_description: Business continuity or disaster recovery obligation (signed services and technology agreements,
+      2022 onward)
+    hypothesis: The supplier must maintain a business continuity or disaster recovery plan or capability, back up
+      the customer's data on a stated basis, or meet a recovery time or point objective. A force majeure clause
+      that only excuses performance, and an uptime commitment alone, are absent.
+    strata:
+      all:
+        n: 275
+        present: 49
+        absent: 226
+        unclear_excluded: 0
+        prevalence: 0.1782
+        wilson95:
+        - 0.1375
+        - 0.2277
+      technology:
+        n: 155
+        present: 32
+        absent: 123
+        unclear_excluded: 0
+        prevalence: 0.2065
+        wilson95:
+        - 0.1502
+        - 0.2769
+      other-services:
+        n: 120
+        present: 17
+        absent: 103
+        unclear_excluded: 0
+        prevalence: 0.1417
+        wilson95:
+        - 0.0904
+        - 0.2152
+    caveat: 'NO EXPERT LABEL EXISTS FOR THIS TERM: the checks below measure whether readers and the screen agree,
+      not whether they are right. MODEL-READ THROUGH A KEYWORD SCREEN. On 60 exhibits read twice by readers of different
+      models they agreed on 95% (positive agreement 84%). Of 20 random exhibits read whole without the screen, 2
+      had the term and the screened reading found 1 (too few to test). Every ''present'' rests on a quote found
+      verbatim in the filed text; ''absent'' has no quote behind it, and an exhibit the screen did not match is
+      absent unread. A term in a policy or exhibit referred to but not filed counts as absent. Services and technology
+      agreements a public company filed as material since 2022, found by a data-processing-addendum search or by
+      the name of a technology agreement: not a sample of all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 0.95
+      compared: 60
+      positive_agreement: 0.8421
+      full_read_recall: 0.5
+      full_read_present: 2
+    exemplars:
+    - doc_id: 0001193125-26-472933:na-ex10_8.htm
+      stratum: technology
+      filer: Earlens Corp
+      text: Business resiliency/continuity and disaster recovery procedures designed to maintain service and/or
+        recovery from foreseeable emergency situations or disasters.
+    - doc_id: 0000950103-26-015848:dp255212_ex1004.htm
+      stratum: other-services
+      filer: HERTZ GLOBAL HOLDINGS, INC  (HTZ, HTZWW)
+      text: continue the provision of the Services to the fullest extent possible during the Force Majeure Event,
+        including by implementing its business continuity and disaster recovery plans
+    - doc_id: 0001437749-26-030554:ex_1016096.htm
+      stratum: technology
+      filer: Stablecoin Development Corp  (SDEV)
+      text: Fireblocks will take appropriate and effective contingency measures to ensure the timely provision of
+        the Services, including replacement solutions, as may be required, for business continuity purposes and
+        to provide for a return to normal operations within a reasonable timeframe.
+  edgar-ex10-data-residency-fixed-location:
+    corpus: edgar-ex10-tech-gaps-2022
+    kind: presence
+    short_description: Data residency names a country or region the data must stay in (signed services and technology
+      agreements, 2022 onward)
+    hypothesis: 'Of agreements with a data residency term: it names a country or region the data must stay in, rather
+      than only setting conditions for a transfer.'
+    strata:
+      all:
+        n: 37
+        present: 15
+        absent: 22
+        unclear_excluded: 0
+        prevalence: 0.4054
+        wilson95:
+        - 0.2635
+        - 0.5651
+        not_applicable: 238
+      technology:
+        n: 24
+        present: 11
+        absent: 13
+        unclear_excluded: 0
+        prevalence: 0.4583
+        wilson95:
+        - 0.2789
+        - 0.6493
+        not_applicable: 131
+      other-services:
+        n: 13
+        present: 4
+        absent: 9
+        unclear_excluded: 0
+        prevalence: 0.3077
+        wilson95:
+        - 0.1268
+        - 0.5763
+        not_applicable: 107
+    caveat: 'CONDITIONAL: a share of the agreements with the term, never of all. The detail: two readers gave the
+      same answer in 6 of 6 exhibits where both found the term. NO EXPERT LABEL EXISTS FOR THIS TERM: the checks
+      below measure whether readers and the screen agree, not whether they are right. MODEL-READ THROUGH A KEYWORD
+      SCREEN. On 60 exhibits read twice by readers of different models they agreed on 98% (positive agreement 92%).
+      Of 20 random exhibits read whole without the screen, 1 had the term and the screened reading found 1 (too
+      few to test). Every ''present'' rests on a quote found verbatim in the filed text; ''absent'' has no quote
+      behind it, and an exhibit the screen did not match is absent unread. A term in a policy or exhibit referred
+      to but not filed counts as absent. Services and technology agreements a public company filed as material since
+      2022, found by a data-processing-addendum search or by the name of a technology agreement: not a sample of
+      all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 1.0
+      compared: 6
+    see_also: edgar-ex10-data-residency
+    exemplars:
+    - doc_id: 0001213900-26-120630:ea031102801ex10-4.htm
+      stratum: technology
+      filer: Quanome Technologies, Inc.  (QNME)
+      text: Inference is processed within the Region stated in the Order. Party B shall not move processing outside
+        that Region during the Commitment Term of that Order except on Party A's written instruction.
+    - doc_id: 0001493152-26-049569:ex10-1.htm
+      stratum: technology
+      filer: XMax Inc.  (XMAX)
+      text: Permitted logical, physical and remote-management access is restricted to approved persons and actual
+        locations in Korea, Japan, Singapore and the United States, subject to the operative KT permission record.
+    - doc_id: 0001493152-26-023769:ex10-17.htm
+      stratum: technology
+      filer: SharonAI Holdings Inc.  (SHAZ, SHAZW)
+      text: All data is processed and stored in Australian data centres. We adhere to the Australian Notifiable
+        Data Breaches (NDB) scheme and applicable privacy laws.
+  edgar-ex10-security-standard-soc2:
+    corpus: edgar-ex10-tech-gaps-2022
+    kind: presence
+    short_description: The named security standard includes a SOC 2 (or SSAE 16/18 SOC) report (signed services
+      and technology agreements, 2022 onward)
+    hypothesis: 'Of agreements binding the supplier to a named security standard: a SOC 2 or SSAE 16/18 SOC report
+      is named.'
+    strata:
+      all:
+        n: 44
+        present: 35
+        absent: 9
+        unclear_excluded: 0
+        prevalence: 0.7955
+        wilson95:
+        - 0.655
+        - 0.8885
+        not_applicable: 231
+      technology:
+        n: 35
+        present: 27
+        absent: 8
+        unclear_excluded: 0
+        prevalence: 0.7714
+        wilson95:
+        - 0.6098
+        - 0.8793
+        not_applicable: 120
+      other-services:
+        n: 9
+        present: 8
+        absent: 1
+        unclear_excluded: 0
+        prevalence: 0.8889
+        wilson95:
+        - 0.565
+        - 0.9801
+        not_applicable: 111
+    caveat: 'CONDITIONAL: a share of the agreements with the term, never of all. The detail: two readers gave the
+      same answer in 6 of 6 exhibits where both found the term. NO EXPERT LABEL EXISTS FOR THIS TERM: the checks
+      below measure whether readers and the screen agree, not whether they are right. MODEL-READ THROUGH A KEYWORD
+      SCREEN. On 60 exhibits read twice by readers of different models they agreed on 100% (positive agreement 100%).
+      Of 20 random exhibits read whole without the screen, 2 had the term and the screened reading found 2 (too
+      few to test). Every ''present'' rests on a quote found verbatim in the filed text; ''absent'' has no quote
+      behind it, and an exhibit the screen did not match is absent unread. A term in a policy or exhibit referred
+      to but not filed counts as absent. Services and technology agreements a public company filed as material since
+      2022, found by a data-processing-addendum search or by the name of a technology agreement: not a sample of
+      all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 1.0
+      compared: 6
+    see_also: edgar-ex10-security-standard
+    exemplars:
+    - doc_id: 0001193125-26-472933:na-ex10_8.htm
+      stratum: technology
+      filer: Earlens Corp
+      text: Tavus represents and warrants that, throughout the Term, it maintains a current SOC 2 Type II attestation
+        covering the Services
+    - doc_id: 0001935799-26-000024:ex1010-tdctechnologyservic.htm
+      stratum: technology
+      filer: Bally's Chicago, Inc.
+      text: Upon Lessor’s request, not more than once per calendar year, Lessee shall provide its most recent SOC
+        2 Type II report (or substantially equivalent independent assessment)
+    - doc_id: 0001437749-26-030554:ex_1016096.htm
+      stratum: technology
+      filer: Stablecoin Development Corp  (SDEV)
+      text: Fireblocks has obtained and will use reasonable endeavors to maintain during the Term its ISO 27001
+        (Information Security) and SOC 2, Type 2 Certification (collectively the “Certifications”).
+  edgar-ex10-security-standard-iso27001:
+    corpus: edgar-ex10-tech-gaps-2022
+    kind: presence
+    short_description: The named security standard includes ISO/IEC 27001 (signed services and technology agreements,
+      2022 onward)
+    hypothesis: 'Of agreements binding the supplier to a named security standard: ISO/IEC 27001 is named.'
+    strata:
+      all:
+        n: 44
+        present: 14
+        absent: 30
+        unclear_excluded: 0
+        prevalence: 0.3182
+        wilson95:
+        - 0.2
+        - 0.4656
+        not_applicable: 231
+      technology:
+        n: 35
+        present: 12
+        absent: 23
+        unclear_excluded: 0
+        prevalence: 0.3429
+        wilson95:
+        - 0.2083
+        - 0.5085
+        not_applicable: 120
+      other-services:
+        n: 9
+        present: 2
+        absent: 7
+        unclear_excluded: 0
+        prevalence: 0.2222
+        wilson95:
+        - 0.0632
+        - 0.5474
+        not_applicable: 111
+    caveat: 'CONDITIONAL: a share of the agreements with the term, never of all. The detail: two readers gave the
+      same answer in 6 of 6 exhibits where both found the term. NO EXPERT LABEL EXISTS FOR THIS TERM: the checks
+      below measure whether readers and the screen agree, not whether they are right. MODEL-READ THROUGH A KEYWORD
+      SCREEN. On 60 exhibits read twice by readers of different models they agreed on 100% (positive agreement 100%).
+      Of 20 random exhibits read whole without the screen, 2 had the term and the screened reading found 2 (too
+      few to test). Every ''present'' rests on a quote found verbatim in the filed text; ''absent'' has no quote
+      behind it, and an exhibit the screen did not match is absent unread. A term in a policy or exhibit referred
+      to but not filed counts as absent. Services and technology agreements a public company filed as material since
+      2022, found by a data-processing-addendum search or by the name of a technology agreement: not a sample of
+      all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 1.0
+      compared: 6
+    see_also: edgar-ex10-security-standard
+    exemplars:
+    - doc_id: 0001935799-26-000024:ex1010-tdctechnologyservic.htm
+      stratum: technology
+      filer: Bally's Chicago, Inc.
+      text: Upon Lessor’s request, not more than once per calendar year, Lessee shall provide its most recent SOC
+        2 Type II report (or substantially equivalent independent assessment)
+    - doc_id: 0001437749-26-030554:ex_1016096.htm
+      stratum: technology
+      filer: Stablecoin Development Corp  (SDEV)
+      text: Fireblocks has obtained and will use reasonable endeavors to maintain during the Term its ISO 27001
+        (Information Security) and SOC 2, Type 2 Certification (collectively the “Certifications”).
+    - doc_id: 0001193125-26-285636:filename9.htm
+      stratum: technology
+      filer: NSCALE Ltd
+      text: At Supplier’s cost, Supplier will maintain a valid certification under the International Organization
+        for Standardization standard ISO 27001 or a valid SOC 2 Type II attestation report (“Supplier Certification”).
+  edgar-ex10-business-continuity-rto-magnitude:
+    corpus: edgar-ex10-tech-gaps-2022
+    kind: distribution
+    short_description: Recovery time objective (hours) (signed services and technology agreements, 2022 onward)
+    hypothesis: 'Of agreements with a business continuity obligation: the recovery time objective in hours, where
+      one is stated (a day counted as 24 hours).'
+    strata:
+      all:
+        n_present: 49
+        n_parsed: 1
+        coverage: 0.0204
+        unit: hours
+        p25: 72.0
+        p50: 72.0
+        p75: 72.0
+        min: 72
+        max: 72
+      technology:
+        n_present: 32
+        n_parsed: 1
+        coverage: 0.0312
+        unit: hours
+        p25: 72.0
+        p50: 72.0
+        p75: 72.0
+        min: 72
+        max: 72
+      other-services:
+        n_present: 17
+        n_parsed: 0
+        coverage: 0.0
+        unit: hours
+    caveat: 'The number: two readers gave the same one in 0 of 0 exhibits where both gave one (too few to test).
+      NO EXPERT LABEL EXISTS FOR THIS TERM: the checks below measure whether readers and the screen agree, not whether
+      they are right. MODEL-READ THROUGH A KEYWORD SCREEN. On 60 exhibits read twice by readers of different models
+      they agreed on 95% (positive agreement 84%). Of 20 random exhibits read whole without the screen, 2 had the
+      term and the screened reading found 1 (too few to test). Every ''present'' rests on a quote found verbatim
+      in the filed text; ''absent'' has no quote behind it, and an exhibit the screen did not match is absent unread.
+      A term in a policy or exhibit referred to but not filed counts as absent. Services and technology agreements
+      a public company filed as material since 2022, found by a data-processing-addendum search or by the name of
+      a technology agreement: not a sample of all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: null
+      compared: 0
+    source_presence_position: edgar-ex10-business-continuity

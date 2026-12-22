@@ -18,6 +18,9 @@ concepts:
   super-cap: [vendor-liability-supercap, edgar-tech-supercap]
   supplier-ip-indemnity: [vendor-vendor-ip-indemnity, edgar-tech-supplier-ip-indemnity]
   breach-notification: [vendor-breach-notification, edgar-tech-breach-notification]
+  # SOC 2 reports: a vendor DPA or signed agreement that makes reports available, and a signed
+  # agreement that binds the supplier to a SOC 2 (or SSAE 16/18) standard
+  soc2-report: [vendor-audit-reports, edgar-tech-audit-reports, edgar-ex10-security-standard-soc2]
   breach-notification-deadline: [vendor-breach-notification-magnitude, edgar-tech-breach-notification-magnitude]
   availability-commitment: [vendor-sla-commitment, edgar-tech-sla-availability]
   uptime-percentage: [vendor-sla-uptime-magnitude, edgar-tech-sla-uptime-magnitude]

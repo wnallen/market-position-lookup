@@ -1,0 +1,222 @@
+{
+ "what": "checks on the data residency, security and continuity reading of the signed services and technology agreements (references/ex10-tech-gaps-rubric.md)",
+ "rules": "fixed 2026-12-22 before reading; see the docstring of scripts/build_index_ex10_tech_gaps.py",
+ "screen": {
+  "patterns": {
+   "data_residency": {
+    "pattern": "resid|locali[sz]|\\blocated\\b|location|(?:stor(?:e|ed|age)|host\\w*|process\\w*)\\s+(?:\\w+\\s+){0,5}(?:in|within|outside)\\s+(?:the\\s+)?(?:united|u\\.\\s?s|us\\b|european|eea|eu\\b|canada|country|countries|territor|jurisdiction|region)|outside\\s+(?:of\\s+)?(?:the\\s+)?(?:united|u\\.\\s?s|us\\b|european|eea|eu\\b|canada|country|countries|territor|jurisdiction|region)|cross[\\s-]border|transfer\\w*\\s+(?:\\w+\\s+){0,6}(?:outside|across|abroad|countr)|standard\\s+contractual|\\bsccs?\\b|privacy\\s+(?:framework|shield)|offshor|onshor|sovereign",
+    "pad_characters": 250
+   },
+   "security_standard": {
+    "pattern": "soc\\s*[12]|ssae|isae|iso[\\s/-]*(?:iec\\s*)?27\\d{3}|\\bpci\\b|\\bnist\\b|fedramp|hitrust|cis\\s+controls|csa\\s+star|certifi|attestation",
+    "pad_characters": 250
+   },
+   "security_obligations": {
+    "pattern": "(?:information|data|cyber|network|physical|technical|organi[sz]ational|administrative|system)[\\s-]+secur|security\\s+(?:program|policy|policies|standard|requirement|measure|control|safeguard|incident|breach|exhibit|schedule|addendum|practices)|encrypt|firewall|access\\s+controls?|vulnerab|penetration|malware|safeguard",
+    "pad_characters": 250
+   },
+   "business_continuity": {
+    "pattern": "continuity|disaster|recovery\\s+(?:time|point|plan)|\\bbcp\\b|\\bdrp?\\b|\\brto\\b|\\brpo\\b|back[\\s-]?ups?\\b|redundan|fail[\\s-]?over",
+    "pad_characters": 250
+   }
+  },
+  "exhibits": 295,
+  "exhibits_screened": 287,
+  "exhibits_matched_by_term": {
+   "data_residency": 262,
+   "security_standard": 239,
+   "security_obligations": 203,
+   "business_continuity": 190
+  }
+ },
+ "second_reader": {
+  "exhibits_read_twice": 60,
+  "fields": {
+   "data_residency": {
+    "compared": 60,
+    "agree": 59,
+    "agreement": 0.9833,
+    "wilson95": [
+     0.9114,
+     0.9971
+    ],
+    "both_present": 6,
+    "first_only": 0,
+    "second_only": 1,
+    "positive_agreement": 0.9231,
+    "positive_tested": true,
+    "passed": true
+   },
+   "security_standard": {
+    "compared": 60,
+    "agree": 60,
+    "agreement": 1.0,
+    "wilson95": [
+     0.9398,
+     1.0
+    ],
+    "both_present": 6,
+    "first_only": 0,
+    "second_only": 0,
+    "positive_agreement": 1.0,
+    "positive_tested": true,
+    "passed": true
+   },
+   "security_obligations": {
+    "compared": 60,
+    "agree": 59,
+    "agreement": 0.9833,
+    "wilson95": [
+     0.9114,
+     0.9971
+    ],
+    "both_present": 11,
+    "first_only": 1,
+    "second_only": 0,
+    "positive_agreement": 0.9565,
+    "positive_tested": true,
+    "passed": true
+   },
+   "business_continuity": {
+    "compared": 60,
+    "agree": 57,
+    "agreement": 0.95,
+    "wilson95": [
+     0.863,
+     0.9829
+    ],
+    "both_present": 8,
+    "first_only": 0,
+    "second_only": 3,
+    "positive_agreement": 0.8421,
+    "positive_tested": true,
+    "passed": true
+   },
+   "fixed_location": {
+    "compared": 6,
+    "agree": 6,
+    "agreement": 1.0,
+    "wilson95": [
+     0.6097,
+     1.0
+    ],
+    "passed": true
+   },
+   "soc2": {
+    "compared": 6,
+    "agree": 6,
+    "agreement": 1.0,
+    "wilson95": [
+     0.6097,
+     1.0
+    ],
+    "passed": true
+   },
+   "iso27001": {
+    "compared": 6,
+    "agree": 6,
+    "agreement": 1.0,
+    "wilson95": [
+     0.6097,
+     1.0
+    ],
+    "passed": true
+   },
+   "tested": {
+    "compared": 8,
+    "agree": 7,
+    "agreement": 0.875,
+    "wilson95": [
+     0.5291,
+     0.9776
+    ],
+    "passed": false
+   },
+   "rto_hours": {
+    "compared": 0,
+    "agree": 0,
+    "agreement": null,
+    "wilson95": [
+     0.0,
+     0.0
+    ],
+    "passed": null
+   }
+  }
+ },
+ "full_read_check": {
+  "exhibits_read_whole": 20,
+  "data_residency": {
+   "full_read_present": 1,
+   "screened_reading_found": 1,
+   "recall": 1.0,
+   "missed_by_screen": [],
+   "missed_in_reading": [],
+   "screened_only": [],
+   "passed": null
+  },
+  "security_standard": {
+   "full_read_present": 2,
+   "screened_reading_found": 2,
+   "recall": 1.0,
+   "missed_by_screen": [],
+   "missed_in_reading": [],
+   "screened_only": [],
+   "passed": null
+  },
+  "security_obligations": {
+   "full_read_present": 7,
+   "screened_reading_found": 4,
+   "recall": 0.5714,
+   "missed_by_screen": [
+    "0000950170-25-068513:apge-ex10_1.htm"
+   ],
+   "missed_in_reading": [
+    "0001213900-26-102445:ea030636601ex10-1.htm",
+    "0001213900-26-113172:filename3.htm"
+   ],
+   "screened_only": [],
+   "passed": false
+  },
+  "business_continuity": {
+   "full_read_present": 2,
+   "screened_reading_found": 1,
+   "recall": 0.5,
+   "missed_by_screen": [
+    "0001104659-26-037915:taox-20251231xex10d41.htm"
+   ],
+   "missed_in_reading": [],
+   "screened_only": [],
+   "passed": null
+  }
+ },
+ "corpus": {
+  "exhibits_read": 287,
+  "relationships": 275,
+  "quotes_not_found": 0,
+  "numbers_dropped": {},
+  "corrections": []
+ },
+ "limits": [
+  "No expert label exists for any of these terms: second-reader agreement shows two readers of different models read alike, and the full read shows what the screen loses, not that any reading is right.",
+  "A clause worded without any listed word is missed and counted absent.",
+  "60 exhibits read twice and 20 read whole: each rate carries a wide interval."
+ ],
+ "indexed": [
+  "edgar-ex10-business-continuity",
+  "edgar-ex10-business-continuity-rto-magnitude",
+  "edgar-ex10-data-residency",
+  "edgar-ex10-data-residency-fixed-location",
+  "edgar-ex10-security-standard",
+  "edgar-ex10-security-standard-iso27001",
+  "edgar-ex10-security-standard-soc2"
+ ],
+ "withheld": {
+  "edgar-ex10-security-obligations": [
+   "security_obligations (full read)"
+  ],
+  "edgar-ex10-business-continuity-tested": [
+   "tested"
+  ]
+ }
+}

@@ -1447,6 +1447,75 @@ class Ex10ExclUncapTransition(unittest.TestCase):
             self.assertIn("CONDITIONAL", self.pos["edgar-ex10-transition-assistance-paid"]["caveat"])
 
 
+class Ex10TechGaps(unittest.TestCase):
+    """The EX-10 relationships screened and read for data residency, a named security standard,
+    concrete security safeguards and business continuity. No expert label exists: a random 60
+    screened exhibits are read again blind by another model, and a random 20 read whole without
+    the screen to measure what the screen and the passage reading miss."""
+
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, SCRIPTS)
+        import build_index_ex10_tech_gaps as b
+        cls.b = b
+        cls.rd = b.load()
+        with open(os.path.join(ROOT, "data", "ex10-tech-gaps-audit.json")) as f:
+            cls.audit = json.load(f)
+        cls.pos = {k: v for k, v in P.items() if v["corpus"] == b.CORPUS_ID}
+
+    def test_audit_and_figures_follow_from_the_readings(self):
+        b = self.b
+        self.assertEqual(json.loads(json.dumps(b.second_reader_check(self.rd))), self.audit["second_reader"])
+        self.assertEqual(json.loads(json.dumps(b.full_read_check(self.rd))), self.audit["full_read_check"])
+        recs = b.records(self.rd)
+        positions, withheld = b.build_positions(recs, self.audit)
+        self.assertEqual(json.loads(json.dumps(positions)), json.loads(json.dumps(self.pos)))
+        self.assertEqual(sorted(positions), self.audit["indexed"])
+        self.assertEqual(withheld, self.audit["withheld"])
+        self.assertEqual(len(recs), C[b.CORPUS_ID]["n_documents"])
+
+    def test_the_screen_and_the_readings_cover_everything(self):
+        b = self.b
+        scr = self.rd["edgar_screen"]
+        screened = {k for k, v in scr.items() if v["matched"]}
+        self.assertEqual({r["id"] for r in self.rd["readings"]}, screened)
+        self.assertEqual(len({s["id"] for s in self.rd["second_readings"]}), b.SECOND_READS)
+        self.assertLessEqual({s["id"] for s in self.rd["second_readings"]}, screened)
+        self.assertEqual(len({s["id"] for s in self.rd["full_readings"]}), b.FULL_READS)
+        self.assertLessEqual({s["id"] for s in self.rd["full_readings"]}, set(scr))
+        firsts = {r["id"]: r["reader_model"] for r in self.rd["readings"]}
+        for s in self.rd["second_readings"]:
+            self.assertNotEqual(s["reader_model"], firsts[s["id"]], s["id"])
+        for f, (pat, pad) in b.SCREENS.items():
+            self.assertEqual(self.rd["screen"]["patterns"][f], {"pattern": pat, "pad_characters": pad})
+
+    def test_the_gates_and_the_caveats(self):
+        b = self.b
+        sr, fr = self.audit["second_reader"]["fields"], self.audit["full_read_check"]
+        for f in b.FIELDS:
+            pid = b.SHORT[f][0]
+            ok = sr[f]["passed"] and fr[f]["passed"] is not False
+            self.assertEqual(pid in self.pos, ok, f)
+            if fr[f]["full_read_present"] >= b.FULL_MIN:
+                self.assertEqual(fr[f]["passed"], fr[f]["recall"] >= b.FULL_FLOOR, f)
+            if not ok:
+                self.assertFalse([p for p in self.pos if p.startswith(pid)], f)
+        for pid, p in self.pos.items():
+            self.assertIn("NO EXPERT LABEL", p["caveat"], pid)
+            self.assertIn("MODEL-READ", p["caveat"], pid)
+            self.assertIn(p.get("see_also"), set(P) | {None}, pid)
+            a = p["strata"]["all"]
+            for key in ("n", "present", "absent"):
+                if key in a:
+                    self.assertEqual(p["strata"]["technology"][key] + p["strata"]["other-services"][key], a[key],
+                                     f"{pid}/{key}")
+        self.assertEqual(b.RTO[0] in self.pos, b.RTO[0] not in self.audit["withheld"])
+        for pid in b.CONDITIONAL:
+            self.assertEqual(pid in self.pos, pid not in self.audit["withheld"], pid)
+            if pid in self.pos:
+                self.assertIn("CONDITIONAL", self.pos[pid]["caveat"], pid)
+
+
 class Ex10RenewalNotice(unittest.TestCase):
     """The EX-10 relationships screened and read for a notice period to stop (or exercise) a
     renewal and its days, checked against CUAD's experts on all 510 contracts (the days against

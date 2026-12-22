@@ -1020,5 +1020,104 @@ class VendorView(unittest.TestCase):
                     self.assertIn("INSUFFICIENT", r["f"])
 
 
+class EvidenceGrade(unittest.TestCase):
+    """A large sample narrows the interval; it does not make the reading right. Confidence is
+    held to MODERATE without an expert anchor, a screened reading with untested recall is a
+    floor, and '2022 onward' is split by the year the agreement was signed."""
+
+    def test_every_position_has_a_known_validation_grade(self):
+        seen = set()
+        for pid, p in IX["positions"].items():
+            v = qm.validation_of(IX, p)
+            self.assertIn(v, qm.VALIDATION_LABELS, pid)
+            seen.add(v)
+            m = qm.measurement_of(IX, p)
+            if m == "expert-annotated":
+                self.assertEqual(v, "expert-annotated", pid)
+            elif m in ("model-extracted", "pattern-read"):
+                # a model's or a pattern's reading is never graded as the experts' own
+                self.assertIn(v, ("expert-benchmarked", "model-agreement", "unchecked"), pid)
+                if (p.get("reader_check") or {}).get("kind") == "second-reader" or not p.get("reader_check"):
+                    self.assertIn(v, qm.UNANCHORED, pid)
+        self.assertLessEqual({"expert-annotated", "expert-benchmarked", "model-agreement", "unchecked"}, seen)
+
+    def test_confidence_is_never_high_without_an_expert_anchor(self):
+        capped = 0
+        for pid, p in IX["positions"].items():
+            for stratum in p["strata"]:
+                d, _rc = qm.build_query_payload(IX, pid, p, stratum)
+                if d["gate"] != "OK" or "confidence" not in d:
+                    continue
+                if d["validation"] in qm.UNANCHORED:
+                    self.assertEqual(d["confidence"], "MODERATE", f"{pid}/{stratum}")
+                capped += "confidence_capped" in d
+                if "confidence_capped" in d:
+                    self.assertIn(d["validation"], qm.UNANCHORED)
+        self.assertGreater(capped, 0)
+        # an expert-benchmarked reading keeps the tier its sample earns
+        d, _rc = qm.build_query_payload(IX, "edgar-ex10-cap-on-liability",
+                                        IX["positions"]["edgar-ex10-cap-on-liability"], "all")
+        self.assertEqual((d["confidence"], d["validation"]), ("HIGH", "expert-benchmarked"))
+        _rc, out = run("query", "edgar-ex10-security-standard")
+        self.assertIn("CONFIDENCE  MODERATE (n=275; HIGH by sample size, held to MODERATE", out)
+        self.assertIn("VALIDATION  MODEL AGREEMENT ONLY", out)
+        self.assertNotIn("CONFIDENCE  HIGH", out)
+
+    def test_a_screened_reading_with_untested_recall_is_a_floor(self):
+        screened = {pid for pid, p in IX["positions"].items() if qm.floor_kind(IX, p) == "screened"}
+        self.assertEqual(len(screened), 7)
+        for pid in screened:
+            p = IX["positions"][pid]
+            self.assertLess(p["reader_check"]["full_read_present"] or 0, qm.MIN_RECALL_POSITIVES)
+            for stratum in p["strata"]:
+                d, _rc = qm.build_query_payload(IX, pid, p, stratum)
+                if d["gate"] != "OK":
+                    continue
+                self.assertEqual((d["floor"], d["floor_kind"]), (True, "screened"))
+                # below 'standard' a floor supports no minority claim and hands no one leverage on it
+                self.assertIn(d["negotiation_band"], ("standard-ask", "floor-common", "floor-only"))
+                self.assertNotIn("minority position", d["negotiation_read"])
+                for posture in ("ask", "resist"):
+                    pb = d["postures"][posture]
+                    self.assertNotIn("minority position", pb["read"])
+                    self.assertNotIn(pb["leverage"], ("weak", "strong") if d["negotiation_band"] != "standard-ask" else ())
+        _rc, out = run("query", "edgar-ex10-business-continuity")
+        self.assertIn("SCREENED PREVALENCE (a FLOOR)", out)
+        self.assertIn("LEVERAGE  NO CALL", out)
+        self.assertNotIn("GENUINE ASK", out)
+        self.assertNotIn("STRONG GROUND", run("query", "edgar-ex10-business-continuity", "--posture", "resist")[1])
+        # a reading whose recall was measured on enough positives is an estimate again
+        p = copy.deepcopy(IX["positions"]["edgar-ex10-business-continuity"])
+        p["reader_check"]["full_read_present"] = qm.MIN_RECALL_POSITIVES
+        self.assertIsNone(qm.floor_kind(IX, p))
+        # the declared corpus is still the other sort of floor, with its own words
+        self.assertEqual({qm.floor_kind(IX, p) for p in IX["positions"].values()
+                          if qm.measurement_of(IX, p) == "declared"}, {"declared"})
+        self.assertIn("declared", qm.floor_figure(IX, next(p for p in IX["positions"].values()
+                                                           if qm.measurement_of(IX, p) == "declared"), 0.1, 100))
+
+    def test_filed_2022_onward_is_split_by_the_year_signed(self):
+        split = [cid for cid, c in IX["corpora"].items() if "signed-pre-2022" in c["strata_definitions"]]
+        self.assertEqual(len(split), 14)
+        for cid in split:
+            c = IX["corpora"][cid]
+            self.assertIn("filed 2022 onward", c["name"], cid)
+            self.assertTrue(any("FILED, not when the agreement was signed" in n for n in c["calibration_notes"]), cid)
+        for pid, p in IX["positions"].items():
+            if p["corpus"] not in split:
+                continue
+            self.assertIn("filed 2022 onward", p["short_description"], pid)
+            self.assertLessEqual({"signed-2022-plus", "signed-pre-2022"}, set(p["strata"]), pid)
+            if p["kind"] == "presence":
+                a, post, pre = (p["strata"][k] for k in ("all", "signed-2022-plus", "signed-pre-2022"))
+                # the two halves never hold more than the whole: undated agreements are in neither
+                self.assertLessEqual(post["n"] + pre["n"], a["n"], pid)
+                self.assertLessEqual(post["present"] + pre["present"], a["present"], pid)
+        base = IX["positions"]["edgar-ex10-cap-on-liability"]["strata"]
+        self.assertEqual((base["signed-2022-plus"]["n"], base["signed-pre-2022"]["n"]), (196, 63))
+        _rc, out = run("query", "edgar-ex10-early-termination-for-convenience")
+        self.assertIn("DIVERGENCE  stratum 'signed-pre-2022' differs materially", out)
+
+
 if __name__ == "__main__":
     unittest.main()

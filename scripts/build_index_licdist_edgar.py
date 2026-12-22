@@ -248,6 +248,7 @@ def relationships(readings):
                       "filed": min(r["filed"] for r in rs),
                       "strata": sorted({s for r in rs for s in FAMILIES[r["title_family"]]}),
                       "governing_law": next((r["governing_law"] for r in rs if r["governing_law"]), None),
+                      "signed_year": first.signed_year(rs),
                       "answers": answers, "quotes": quotes})
     return units
 
@@ -295,7 +296,8 @@ def yes_check_note(rows, strata, key):
 def build_positions(units, audit, pop):
     strata = {"all": units,
               "licensing": [u for u in units if "licensing" in u["strata"]],
-              "distribution-reseller": [u for u in units if "distribution-reseller" in u["strata"]]}
+              "distribution-reseller": [u for u in units if "distribution-reseller" in u["strata"]],
+              **first.signed_strata(units)}
     positions = {}
     path = os.path.join(DATA, YES_CHECK)
     checked = _load(YES_CHECK)["fields"] if os.path.exists(path) else {}
@@ -312,7 +314,7 @@ def build_positions(units, audit, pop):
                       "prevalence": round(yes / n, 4) if n else None,
                       "wilson95": [round(lo, 4), round(hi, 4)]}
         pos = {"corpus": CORPUS_ID, "kind": "presence",
-               "short_description": f"{short} (licence and distribution agreements, 2022 onward)",
+               "short_description": f"{short} (licence and distribution agreements, filed 2022 onward)",
                "hypothesis": hyp, "strata": per,
                "caveat": (f"MODEL-READ from a random sample: {len(units)} relationships out of about {pop} "
                           f"listed exhibits, so quote the interval. On {a['compared']} CUAD licence and "
@@ -381,7 +383,7 @@ def build(into):
     positions, strata = build_positions(units, audit, pop)
     n = len(units)
     corpus = {
-        "name": "EDGAR licence and distribution agreements, 2022 onward",
+        "name": "EDGAR licence and distribution agreements, filed 2022 onward",
         "measurement": "model-extracted",
         "citation": (f"EX-10 exhibits filed on SEC EDGAR from {manifest['filed_from']} to "
                      f"{manifest['filed_to']}, listed by full-text search under the name of a licence or a "
@@ -398,7 +400,8 @@ def build(into):
             "all": f"All {n} relationships read: two half-samples side by side, not a population mix",
             "licensing": f"The exhibit's title names a licence (CUAD's rule for its licensing stratum), n={len(strata['licensing'])}",
             "distribution-reseller": "The exhibit's title names distribution, a reseller or a franchise (CUAD's rule), "
-                                     f"n={len(strata['distribution-reseller'])}"},
+                                     f"n={len(strata['distribution-reseller'])}",
+            **first.signed_definitions(strata["all"])},
         "calibration_notes": [
             f"A SAMPLE. Full-text search listed {listed} EX-10 exhibits containing one of the names; "
             f"{sampled} were downloaded: {sm['downloaded']['licence']} of the {sm['listed']['licence']} under a "
@@ -426,6 +429,7 @@ def build(into):
             "The unit is a relationship between two parties: several exhibits between them count once. "
             "Amendments and side letters filed without the governing terms are left out.",
             "Filers may omit terms under Item 601(b)(10)(iv); a clause with an omitted figure still counts as present.",
+            first.signed_note(units),
             "The nearest like-for-like comparison is the same stratum of the cuad-* twin (same title rule), "
             "which is mostly older filings.",
         ],

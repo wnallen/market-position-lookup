@@ -52,15 +52,77 @@ STALE_DAYS = 180
 
 
 def tier(n):
+    """The sample-size tier alone. The INSUFFICIENT gate reads this; what is PRINTED as
+    confidence is confidence_of(), which also asks how the figure was checked."""
     if n < MIN_N:
         return "INSUFFICIENT"
     return "MODERATE" if n < 200 else "HIGH"
+
+
+# How a figure was checked, from strongest to weakest. A large sample makes the interval
+# narrow; it does not make the reading right. So a figure whose reader was never scored
+# against expert labels is held to MODERATE whatever its n.
+VALIDATION_LABELS = {
+    "expert-annotated": "EXPERT-ANNOTATED — the labels are the corpus's own experts'.",
+    "expert-benchmarked": ("EXPERT-BENCHMARKED — read by a model or a pattern, and that reader was scored "
+                           "against expert labels on a corpus that has them (the caveat gives the rate)."),
+    "model-agreement": ("MODEL AGREEMENT ONLY — not scored against expert labels. The check is a second model "
+                        "reader: it shows the readers agree, not that they are right."),
+    "unchecked": ("NO EXPERT CHECK — model-read and quote-audited; no accuracy rate is recorded for this "
+                  "figure (the caveat says what was done)."),
+    "declared": "DECLARED — counted from the contracts' own headings; a floor, not a reading.",
+    "census": "CENSUS — your own executed book, counted exactly.",
+}
+UNANCHORED = ("model-agreement", "unchecked")      # grades that cap confidence at MODERATE
+_EXPERT_CHECK_KEYS = {"false_yes", "false_no", "adjudicated", "expert_no_total", "expert_addressed_total",
+                      "expert_minority_total", "located", "sensitivity", "specificity"}
+# a screened reading whose recall was tested on fewer positives than this is a floor
+MIN_RECALL_POSITIVES = 30
+
+
+def validation_of(ix, p):
+    """The validation grade of a position: a key of VALIDATION_LABELS."""
+    m = measurement_of(ix, p)
+    if m in ("expert-annotated", "declared", "census"):
+        return m
+    rc = p.get("reader_check") or {}
+    kind = rc.get("kind")
+    if kind == "second-reader":
+        return "model-agreement"
+    if kind or _EXPERT_CHECK_KEYS & set(rc):
+        return "expert-benchmarked"
+    return "unchecked"
+
+
+def confidence_of(ix, p, n):
+    """(tier, capped): the sample-size tier, held to MODERATE where the reading has no expert
+    anchor. INSUFFICIENT is never changed: the gate is about n alone."""
+    t = tier(n)
+    if t == "HIGH" and validation_of(ix, p) in UNANCHORED:
+        return "MODERATE", True
+    return t, False
+
+
+CAP_NOTE = "HIGH by sample size, held to MODERATE: the reader was not checked against expert labels"
+
+
+def confidence_text(ix, p, n, inside):
+    """The CONFIDENCE line: `inside` is what the brackets already say about n."""
+    t, capped = confidence_of(ix, p, n)
+    return f"CONFIDENCE  {t} ({inside}{'; ' + CAP_NOTE if capped else ''})"
+
+
+def print_validation(ix, p):
+    print(f"VALIDATION  {VALIDATION_LABELS[validation_of(ix, p)]}")
 
 
 # Measurement kinds whose figures are FLOORS (a lower bound on presence), not estimates: a
 # heading-declared rate counts only contracts that label the provision, so a high figure
 # supports "standard" while a low figure supports nothing — least of all "uncommon".
 FLOOR_KINDS = {"declared"}
+# A second sort of floor: a keyword-SCREENED reading (only passages near a matched word were
+# read, and an exhibit the screen did not match is absent unread) whose recall was tested on too
+# few positives to say what the screen misses. See floor_kind().
 
 FLOOR_READS = {
     ("ask", "floor-common"): (
@@ -82,9 +144,35 @@ FLOOR_READS = {
 }
 
 
+SCREEN_FLOOR_READS = {
+    ("ask", "floor-common"): (
+        "AT LEAST COMMON — this is a FLOOR: the count comes from a keyword screen whose misses were "
+        "never measured, so at least this share carry the provision and more may. 'Commonly seen' is "
+        "supported; 'standard' is not established by this figure, and neither is 'unusual'."),
+    ("ask", "floor-only"): (
+        "FLOOR ONLY — a keyword screen found this share; agreements it did not match were counted "
+        "absent without being read, and its recall is untested. A low figure is a lower bound, not "
+        "evidence that the provision is uncommon. This figure supports no market claim either way. "
+        "Lead with your reason."),
+    ("resist", "floor-common"): (
+        "AT LEAST COMMON — this is a FLOOR from a keyword screen: the provision is at least commonly "
+        "seen and may be standard. 'Unusual' or 'off-market' is not supported. Resist on deal-specific "
+        "grounds."),
+    ("resist", "floor-only"): (
+        "FLOOR ONLY — a keyword screen found this share and its misses were never measured; a low "
+        "figure does NOT show the provision is uncommon. Do not call it unusual or non-customary on "
+        "this figure. Resist on deal-specific grounds only."),
+}
+
+
+def _floor_reads(floor):
+    return SCREEN_FLOOR_READS if floor == "screened" else FLOOR_READS
+
+
 def negotiation_read(prev, contra_share=0.0, floor=False):
+    """`floor` is falsy, True / "declared" (a heading-declared rate) or "screened"."""
     if floor and prev < 0.60:
-        return FLOOR_READS[("ask", band_of(prev, True))]
+        return _floor_reads(floor)[("ask", band_of(prev, True))]
     if prev >= 0.60:
         base = ("STANDARD ASK — present in a strong majority of market forms. May honestly be described "
                 "to a counterparty as 'standard' or 'customary'. Insert/hold with confidence.")
@@ -139,7 +227,7 @@ def conservative_band(prev, ci, posture, floor=False):
 def resist_read(prev, contra_share=0.0, floor=False):
     """Mirror of negotiation_read for the party RESISTING the provision."""
     if floor and prev < 0.60:
-        return FLOOR_READS[("resist", band_of(prev, True))]
+        return _floor_reads(floor)[("resist", band_of(prev, True))]
     if prev >= 0.60:
         base = ("UPHILL — present in a strong majority of market forms; the counterparty may "
                 "honestly call it 'standard'. Striking it outright costs goodwill: narrow its scope "
@@ -570,7 +658,7 @@ def cmd_list(ix):
                 print(f"{pid:42s} {p['short_description']:44s} INSUFFICIENT (n={n} below {MIN_N})")
             elif is_floor(ix, p):
                 # a figure copied from this table must carry its qualifier
-                print(f"{pid:42s} {p['short_description']:44s} {prev:6.1%} (FLOOR, declared) n={n}")
+                print(f"{pid:42s} {p['short_description']:44s} {prev:6.1%} (FLOOR, {floor_kind(ix, p)}) n={n}")
             else:
                 print(f"{pid:42s} {p['short_description']:44s} {prev:6.1%} [{ci[0]:.1%}-{ci[1]:.1%}] n={n}")
         for pid, p in dist:
@@ -675,7 +763,7 @@ def sibling_summary(ix, opid):
         else:
             out.update({"gate": "OK", "n": n, "prevalence": prev, "wilson95": ci,
                         "band": band_of(prev, is_floor(ix, p)),
-                        "summary": (f"at least {prev:.1%} declared — a floor (n={n})"
+                        "summary": (floor_figure(ix, p, prev, n)
                                     if is_floor(ix, p) else f"{prev:.1%} present (n={n})")})
     elif p["kind"] == "distribution":
         if s.get("n_parsed", 0) < MIN_DIST_N:
@@ -1142,8 +1230,29 @@ def print_reference_forms(p):
         print(f"  - {r['form']} [{r['license']}]: {r['position']}{tail}{quote}")
 
 
+def floor_kind(ix, p):
+    """None, "declared" or "screened". A declared rate counts only contracts that label the
+    provision. A screened reading is a floor while its recall is untested: the builder records how
+    many agreements read WHOLE had the term (reader_check.full_read_present), and under
+    MIN_RECALL_POSITIVES of them say nothing about what the screen misses."""
+    if measurement_of(ix, p) in FLOOR_KINDS:
+        return "declared"
+    rc = p.get("reader_check") or {}
+    if (p.get("kind") == "presence" and "full_read_present" in rc
+            and (rc.get("full_read_present") or 0) < MIN_RECALL_POSITIVES):
+        return "screened"
+    return None
+
+
 def is_floor(ix, p):
-    return measurement_of(ix, p) in FLOOR_KINDS
+    return floor_kind(ix, p) is not None
+
+
+def floor_figure(ix, p, prev, n):
+    """The one-line figure of a floor, with the qualifier that must travel with it."""
+    if floor_kind(ix, p) == "screened":
+        return f"at least {prev:.1%} found by a keyword screen — a floor (n={n})"
+    return f"at least {prev:.1%} declared — a floor (n={n})"
 
 
 _SIDE_FILES = {}
@@ -1257,9 +1366,12 @@ def build_query_payload(ix, pid, p, stratum):
             payload[key] = p[key]
     if not census and drafting_precedents(pid):
         payload["drafting_precedents"] = drafting_precedents(pid)
-    floor = is_floor(ix, p)
+    floor = floor_kind(ix, p)
     if floor:
         payload["floor"] = True
+        payload["floor_kind"] = floor
+    if not census:
+        payload["validation"] = validation_of(ix, p)
     w = staleness_flag(ix)
     if w:
         payload["staleness_warning"] = w
@@ -1296,7 +1408,9 @@ def build_query_payload(ix, pid, p, stratum):
             rc = 4
         else:
             payload["gate"] = "OK"
-            payload["confidence"] = tier(n)
+            payload["confidence"], capped = confidence_of(ix, p, n)
+            if capped:
+                payload["confidence_capped"] = CAP_NOTE
             payload["stats"] = s
             deferred = read_deferred_to(ix, pid, p, s)
             if deferred:
@@ -1345,7 +1459,9 @@ def build_query_payload(ix, pid, p, stratum):
             rc = 4
         else:
             payload["gate"] = "OK"
-            payload["confidence"] = tier(n_parsed)
+            payload["confidence"], capped = confidence_of(ix, p, n_parsed)
+            if capped:
+                payload["confidence_capped"] = CAP_NOTE
             payload["stats"] = s
             cov = s.get("coverage")
             payload["missingness_caution"] = bool(cov is not None and cov < LOW_COVERAGE)
@@ -1366,7 +1482,9 @@ def build_query_payload(ix, pid, p, stratum):
             rc = 4
         else:
             payload["gate"] = "OK"
-            payload["confidence"] = tier(n)
+            payload["confidence"], capped = confidence_of(ix, p, n)
+            if capped:
+                payload["confidence_capped"] = CAP_NOTE
             payload["stats"] = s
             k, v = max(s["counts"].items(), key=lambda kv: kv[1])
             payload["modal"] = {"value": k, "count": v, "share": round(v / n, 4)}
@@ -1485,7 +1603,8 @@ def query_presence(ix, pid, p, s, stratum, posture="ask"):
     if is_census(ix, p):
         return query_presence_census(ix, pid, p, s, stratum)
     t = tier(n)
-    print(f"CONFIDENCE  {t} (n={n})")
+    print(confidence_text(ix, p, n, f"n={n}"))
+    print_validation(ix, p)
     if t == "INSUFFICIENT":
         print(f"INSUFFICIENT EVIDENCE: n={n} below {MIN_N}. No market position can be stated from "
               "this stratum. Widen the stratum or say the data cannot support a claim.")
@@ -1500,6 +1619,13 @@ def query_presence(ix, pid, p, s, stratum, posture="ask"):
         print(f"            opposite position taken: {contra:.1%} ({s['contradicted']}/{n}); "
               f"silent: {s['silent']}/{n}")
         print_reader_adjusted(s)
+    elif floor_kind(ix, p) == "screened":
+        rc = p["reader_check"]
+        print(f"SCREENED PREVALENCE (a FLOOR)  at least {prev:.1%} ({s['present']}/{n}) carry the "
+              f"provision where a keyword screen found it, Wilson 95% CI [{ci[0]:.1%}-{ci[1]:.1%}] — "
+              "agreements the screen did not match were counted absent unread, and the screen's recall "
+              f"was tested on only {rc.get('full_read_present') or 0} agreement(s) with the term, so the "
+              "true share is higher by an unmeasured amount")
     elif is_floor(ix, p):
         print(f"DECLARED PREVALENCE (a FLOOR)  at least {prev:.1%} ({s['present']}/{n}) carry the "
               f"provision under its own heading, Wilson 95% CI [{ci[0]:.1%}-{ci[1]:.1%}] — the "
@@ -1508,7 +1634,7 @@ def query_presence(ix, pid, p, s, stratum, posture="ask"):
         print(f"PREVALENCE  provision present: {prev:.1%} ({s['present']}/{n}), "
               f"Wilson 95% CI [{ci[0]:.1%}-{ci[1]:.1%}]")
     print_reader_adjusted(s)
-    floor = is_floor(ix, p)
+    floor = floor_kind(ix, p)
     if s.get("not_applicable"):
         # conditional position (e.g. a disproportionate-impact qualifier exists only where
         # its carve-out does): n is the applicable subset, and quoting the figure against
@@ -1573,7 +1699,8 @@ def query_presence(ix, pid, p, s, stratum, posture="ask"):
 def query_categorical(ix, pid, p, s, stratum):
     n = s.get("n", 0)
     t = tier(n)
-    print(f"CONFIDENCE  {t} (n={n})")
+    print(confidence_text(ix, p, n, f"n={n}"))
+    print_validation(ix, p)
     if t == "INSUFFICIENT":
         print(f"INSUFFICIENT EVIDENCE: n={n} below {MIN_N}. Report the raw breakdown as anecdote "
               "only — never as a market share.")
@@ -1656,8 +1783,8 @@ def query_distribution(ix, pid, p, s, stratum):
               "distribution. Widen the stratum or say the data cannot support a claim.")
         print_named_cases(p, s)
         return 4
-    print(f"CONFIDENCE  {tier(n_parsed)} (parsed n={n_parsed} of {n_present} present; "
-          f"coverage {cov:.0%})")
+    print(confidence_text(ix, p, n_parsed, f"parsed n={n_parsed} of {n_present} present; coverage {cov:.0%}"))
+    print_validation(ix, p)
     print(f"DISTRIBUTION  p25={s['p25']} / p50={s['p50']} / p75={s['p75']} {s['unit']} "
           f"(range {s['min']}-{s['max']})")
     fl = focal_line(s)
@@ -2167,6 +2294,7 @@ def build_brief_payload(ix, asks, resists):
                 pb = q["postures"][posture]
                 if q.get("floor"):
                     row["floor"] = True
+                    row["floor_kind"] = q["floor_kind"]
                 row |= {"prevalence": prev, "wilson95": ci, "n": n,
                         "band": q["negotiation_band"], "leverage": pb["leverage"],
                         "say": pb["framing"]["say"], "avoid": pb["framing"]["avoid"]}
@@ -2225,7 +2353,8 @@ def _brief_figure(r):
     if r["kind"] in ("presence", "presence-nli"):
         ci = r["wilson95"]
         if r.get("floor"):
-            return f"at least {r['prevalence']:.1%} declared (a FLOOR, not an estimate) n={r['n']}"
+            how = "found by a keyword screen" if r.get("floor_kind") == "screened" else "declared"
+            return f"at least {r['prevalence']:.1%} {how} (a FLOOR, not an estimate) n={r['n']}"
         return (f"{r['prevalence']:.1%} [{ci[0]:.1%}-{ci[1]:.1%}] n={r['n']}"
                 + (" (of documents WITH the underlying provision)" if r.get("conditional") else ""))
     if r["kind"] == "distribution":

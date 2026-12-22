@@ -281,6 +281,7 @@ def records(rd):
         if not rs:
             continue
         rec = {"lead": u["lead"], "filer": u["filer"], "filed": u["filed"], "type": u["type"],
+               "signed_year": u["signed_year"],
                "exhibits": [r["id"] for r in rs]}
         for f in FIELDS:
             vals = [r[f]["present"] for r in rs]
@@ -404,7 +405,7 @@ def build_positions(recs, audit):
 
     def pos(kind, short, hyp, strata, key, see, extra=""):
         p = {"corpus": CORPUS_ID, "kind": kind,
-             "short_description": f"{short} (signed services and technology agreements, 2022 onward)",
+             "short_description": f"{short} (signed services and technology agreements, filed 2022 onward)",
              "hypothesis": hyp, "strata": strata, "caveat": caveat(key, extra),
              "reader_check": {"kind": "second-reader", "agreement": second[key]["agreement"],
                               "compared": second[key]["compared"]}}
@@ -498,7 +499,7 @@ def build(into):
         fh.write("\n")
     st = clauses._strata(recs)
     corpus = {
-        "name": "EDGAR signed services and technology agreements, 2022 onward: indemnity terms and acceptance",
+        "name": "EDGAR signed services and technology agreements, filed 2022 onward: indemnity terms and acceptance",
         "measurement": "model-extracted",
         "citation": ("The relationships of the edgar-ex10-2022 corpus (EX-10 exhibits filed on SEC EDGAR since "
                      "2022-01-01), every exhibit read again under " + RUBRIC + "; checked by a second reader "
@@ -511,7 +512,8 @@ def build(into):
         "strata_definitions": {
             "all": f"All {len(recs)} commercial relationships with governing terms on file",
             "technology": f"Software, cloud, data, compute, platform or outsourced technology services, n={len(st['technology'])}",
-            "other-services": f"Other services (clinical, logistics, administration, marketing), n={len(st['other-services'])}"},
+            "other-services": f"Other services (clinical, logistics, administration, marketing), n={len(st['other-services'])}",
+            **clauses.first.signed_definitions(recs)},
         "calibration_notes": [
             "MODEL-READ: a model read each exhibit in full under a fixed rubric. Every 'present' rests on a quote "
             "found verbatim in the filed text and every number on its appearing inside that quote; a call that "
@@ -534,6 +536,7 @@ def build(into):
             "unclear and excluded from that term's denominator; the count is printed on each position.",
             "Population: what public companies filed as material and what the searches found; exhibits over "
             "45,000 words were never read. The unit is a relationship between two parties.",
+            clauses.first.signed_note(recs)
         ],
     }
     if into:

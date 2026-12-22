@@ -461,8 +461,49 @@ def relationships(readings):
                       "type": "technology" if "technology" in types else "other-services",
                       "frame": "dpa" if any(r.get("frame", "dpa") == "dpa" for r in rs) else "title",
                       "governing_law": next((r["governing_law"] for r in rs if r["governing_law"]), None),
+                      "signed_year": signed_year(rs),
                       "answers": answers, "quotes": quotes})
     return units
+
+
+# "2022 onward" is the FILING window. An exhibit filed since 2022 may have been signed long before
+# (filed late, refiled with a later report, or amended), so the signing year is a stratum.
+SIGNED_CUT = 2022
+SIGNED_STRATA = ("signed-2022-plus", "signed-pre-2022")
+
+
+def signed_year(rs):
+    """The year the governing terms were signed: the lead exhibit's (full agreements first, then
+    the earliest filed), else the earliest year any exhibit of the relationship states."""
+    years = [r.get("agreement_year") for r in rs]
+    return years[0] or min((y for y in years if y), default=None)
+
+
+def signed_strata(recs):
+    return {"signed-2022-plus": [r for r in recs if (r.get("signed_year") or 0) >= SIGNED_CUT],
+            "signed-pre-2022": [r for r in recs if r.get("signed_year") and r["signed_year"] < SIGNED_CUT]}
+
+
+def signed_definitions(recs, unit="relationships"):
+    st = signed_strata(recs)
+    undated = len(recs) - len(st["signed-2022-plus"]) - len(st["signed-pre-2022"])
+    tail = f"; {undated} with no stated year appear in neither" if undated else ""
+    return {"signed-2022-plus": f"Agreement dated {SIGNED_CUT} or later (the year the agreement states), "
+                                f"n={len(st['signed-2022-plus'])}{tail}",
+            "signed-pre-2022": f"Agreement dated before {SIGNED_CUT} and filed since, n={len(st['signed-pre-2022'])}{tail}"}
+
+
+def signed_note(recs, unit="relationships"):
+    st = signed_strata(recs)
+    post, pre = len(st["signed-2022-plus"]), len(st["signed-pre-2022"])
+    years = sorted(r["signed_year"] for r in st["signed-pre-2022"])
+    return (f"'2022 onward' is when the exhibit was FILED, not when the agreement was signed. Of {len(recs)} "
+            f"{unit}, {post} are dated {SIGNED_CUT} or later, {pre} earlier "
+            f"({pre / (post + pre):.0%} of the dated ones; earliest {years[0]}, "
+            f"{sum(1 for y in years if y < 2020)} before 2020) and {len(recs) - post - pre} state no year. "
+            "The strata signed-2022-plus and signed-pre-2022 split every figure by that year; quote "
+            "signed-2022-plus when the claim is about recent drafting, and read a pre-2022 figure as older "
+            "paper still in force, not as today's practice.")
 
 
 def _adjudicated_note(a):
@@ -485,6 +526,7 @@ def build_positions(units, audit):
     if any(u["frame"] == "title" for u in units):
         strata["found-by-dpa"] = [u for u in units if u["frame"] == "dpa"]
         strata["found-by-title"] = [u for u in units if u["frame"] == "title"]
+    strata.update(signed_strata(units))
     positions = {}
     for key in audit["passed"]:
         cat, twin, short, hyp = FIELDS[key]
@@ -504,7 +546,7 @@ def build_positions(units, audit):
                 if ra:
                     per[s]["reader_adjusted"] = {"estimate": ra["estimate"], "interval95": ra["interval95"]}
         pos = {"corpus": CORPUS_ID, "kind": "presence",
-               "short_description": f"{short} (negotiated agreements, 2022 onward)", "hypothesis": hyp,
+               "short_description": f"{short} (negotiated agreements, filed 2022 onward)", "hypothesis": hyp,
                "strata": per,
                "caveat": (f"MODEL-READ. On {a['compared']} CUAD contracts read blind under the same rubric the "
                           f"reader agreed with CUAD's experts on {a['agreement']:.0%} "
@@ -556,7 +598,7 @@ def build(into):
     positions, strata = build_positions(units, audit)
     n = len(units)
     corpus = {
-        "name": "EDGAR negotiated services and technology agreements, 2022 onward",
+        "name": "EDGAR negotiated services and technology agreements, filed 2022 onward",
         "measurement": "model-extracted",
         "citation": ("EX-10 exhibits filed on SEC EDGAR since 2022-01-01, found by two full-text searches: "
                      "'data processing addendum' or 'data processing agreement', and the names of technology "
@@ -576,7 +618,8 @@ def build(into):
             **({"found-by-dpa": "Relationships with an exhibit found by the data-processing-addendum search "
                                 f"(the whole corpus until 2026-12-02), n={len(strata['found-by-dpa'])}",
                 "found-by-title": "Relationships found only by the name of a technology agreement, "
-                                  f"n={len(strata['found-by-title'])}"} if "found-by-title" in strata else {})},
+                                  f"n={len(strata['found-by-title'])}"} if "found-by-title" in strata else {}),
+            **signed_definitions(strata["all"])},
         "calibration_notes": [
             "MODEL-READ: a model read each agreement in full under a fixed rubric using CUAD's own category "
             "definitions. Every 'present' rests on a quote found verbatim in the filed text; a 'present' whose "
@@ -596,6 +639,7 @@ def build(into):
             "Filers may omit terms under Item 601(b)(10)(iv); a clause with an omitted figure still counts as present.",
             "Compare with the cuad-* twin only loosely: CUAD is mixed commercial contracts collected by 2021, "
             "many signed years earlier.",
+            signed_note(units)
         ],
     }
     if into:

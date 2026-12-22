@@ -371,6 +371,7 @@ def records(rd):
             continue
         rs = [by_id.get(e) for e in u["exhibits"]]
         rec = {"lead": u["lead"], "filer": u["filer"], "filed": u["filed"], "type": u["type"],
+               "signed_year": u["signed_year"],
                "exhibits": list(u["exhibits"])}
         for f in FIELDS:
             vals = [r[f]["present"] if r else False for r in rs]
@@ -472,7 +473,7 @@ def build_positions(recs, audit):
             continue
         extra = ("Narrower than CUAD's label where CUAD counted a right not to renew. " if f == TFC else "")
         p = {"corpus": CORPUS_ID, "kind": "presence",
-             "short_description": f"{short} (signed services and technology agreements, 2022 onward)",
+             "short_description": f"{short} (signed services and technology agreements, filed 2022 onward)",
              "hypothesis": hyp, "strata": clauses.presence(recs, lambda r, f=f: r[f]["present"]),
              "caveat": checks(f) + extra + clauses.lean_note(cuad[f], f == TFC) + tail,
              "reader_check": clauses.with_lean(check_of(f), cuad[f], f == TFC), "see_also": CUAD_TWIN[f]}
@@ -487,7 +488,7 @@ def build_positions(recs, audit):
             withheld[pid] = [k for k, ok in ((f, parent in positions), (detail, a["passed"] is not False)) if not ok]
             continue
         p = {"corpus": CORPUS_ID, "kind": "presence",
-             "short_description": f"{short} (signed services and technology agreements, 2022 onward)",
+             "short_description": f"{short} (signed services and technology agreements, filed 2022 onward)",
              "hypothesis": hyp,
              "strata": clauses.presence(recs, lambda r, v=value, ap=applies: (bool(v(r)) if ap(r) else None),
                                         lambda r, f=f, ap=applies: r[f]["present"] is True and ap(r)),
@@ -507,7 +508,7 @@ def build_positions(recs, audit):
     else:
         positions[pid] = {
             "corpus": CORPUS_ID, "kind": "distribution",
-            "short_description": f"{short} (signed services and technology agreements, 2022 onward)",
+            "short_description": f"{short} (signed services and technology agreements, filed 2022 onward)",
             "hypothesis": hyp,
             "strata": clauses.distribution(recs, lambda r: r[TFC].get("notice_days"),
                                            lambda r: r[TFC]["present"] is True, "days"),
@@ -552,7 +553,7 @@ def build(into):
     st = clauses._strata(recs)
     cs = audit["cuad_check"]
     corpus = {
-        "name": "EDGAR signed services and technology agreements, 2022 onward: termination for convenience, change of "
+        "name": "EDGAR signed services and technology agreements, filed 2022 onward: termination for convenience, change of "
                 "control and MFN",
         "measurement": "model-extracted",
         "citation": ("The relationships of the edgar-ex10-2022 corpus (EX-10 exhibits filed on SEC EDGAR since "
@@ -567,7 +568,8 @@ def build(into):
         "strata_definitions": {
             "all": f"All {len(recs)} commercial relationships with governing terms on file",
             "technology": f"Software, cloud, data, compute, platform or outsourced technology services, n={len(st['technology'])}",
-            "other-services": f"Other services (clinical, logistics, administration, marketing), n={len(st['other-services'])}"},
+            "other-services": f"Other services (clinical, logistics, administration, marketing), n={len(st['other-services'])}",
+            **clauses.first.signed_definitions(recs)},
         "calibration_notes": [
             "SCREENED, THEN MODEL-READ: every exhibit was searched for fixed word lists, one per term; only passages "
             f"near a match were read ({audit['screen']['exhibits_screened']} of {audit['screen']['exhibits']} "
@@ -584,6 +586,7 @@ def build(into):
             "the notice days) are shares of agreements with the term, never of all.",
             "Population: what public companies filed as material and what the searches found; exhibits over 45,000 "
             "words were never read by the first lens. The unit is a relationship between two parties.",
+            clauses.first.signed_note(recs)
         ],
     }
     if into:

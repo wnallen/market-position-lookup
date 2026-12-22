@@ -758,7 +758,7 @@ function calm(t) {
   out.push(t.slice(i)); return out;
 }
 function readText(s, posture) {
-  var t = T.reads[posture][s.band];
+  var t = (s.floor_kind === "screened" && T.screen_reads[posture][s.band]) || T.reads[posture][s.band];
   return s.contra ? t + " " + T.contra[posture] : t;
 }
 function framing(s, posture, conditional) {
@@ -825,7 +825,7 @@ function evalItem(it) {
   if (isPresence(p)) {
     var v = prevOf(p, s);
     r.lev = s.postures[it.posture].leverage;
-    r.fig = (s.floor ? "at least " + pct(v.prev) + " declared, a floor (n=" + v.n + ")" : pct(v.prev) + " present (95% CI " + pct(v.ci[0]) + " to " + pct(v.ci[1]) + ", n=" + v.n + ")") +
+    r.fig = (s.floor ? "at least " + pct(v.prev) + (s.floor_kind === "screened" ? " found by a keyword screen" : " declared") + ", a floor (n=" + v.n + ")" : pct(v.prev) + " present (95% CI " + pct(v.ci[0]) + " to " + pct(v.ci[1]) + ", n=" + v.n + ")") +
       (s.stats.not_applicable ? ", of documents with the underlying provision" : "");
     r.say = framing(s, it.posture, !!s.stats.not_applicable);
   } else if (p.kind === "distribution") {
@@ -1272,7 +1272,7 @@ function noteFor(p, c, s) {
   if (s.gate !== "OK") L.push("INSUFFICIENT EVIDENCE in this stratum: no market position can be stated.");
   else if (isPresence(p)) {
     var v = prevOf(p, s);
-    L.push((s.floor ? "Declared (a FLOOR, not an estimate) in at least " : "Present in ") + pct(v.prev) + " (" + v.k + "/" + v.n + "), Wilson 95% CI " + pct(v.ci[0]) + " to " + pct(v.ci[1]) + ". " + T.band_labels[s.band] + "." +
+    L.push((s.floor ? (s.floor_kind === "screened" ? "Found by a keyword screen (a FLOOR, not an estimate) in at least " : "Declared (a FLOOR, not an estimate) in at least ") : "Present in ") + pct(v.prev) + " (" + v.k + "/" + v.n + "), Wilson 95% CI " + pct(v.ci[0]) + " to " + pct(v.ci[1]) + ". " + T.band_labels[s.band] + "." +
       (s.stats.not_applicable ? " Conditional denominator: " + s.stats.not_applicable + " documents lack the underlying provision and are excluded." : "") +
       (s.stats.not_assessed ? " Coverage: " + s.stats.not_assessed + " documents not assessed for this field and excluded." : ""));
     if (p.kind === "presence-nli") L.push("Opposite position taken in " + pct(s.stats.contradicted / v.n) + "; silent in " + s.stats.silent + "/" + v.n + ".");

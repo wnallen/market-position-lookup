@@ -29,14 +29,6 @@ gaps:
       for an acceptable-use breach, not the policy itself.
 
   # --- termination and remedies ---
-  - id: step-in
-    title: Step-in rights
-    phrases: [step-in rights, step-in right, step-in]
-    why: Not labelled by any bundled corpus.
-    related: [cuad-post-termination-services]
-    related_note: Transition and wind-down assistance after termination, not a right to take
-      over performance during the term.
-
   # --- liability and indemnity ---
   - id: indemnity-cap-amount
     title: The amount of an indemnity's own cap, basket or deductible
@@ -55,11 +47,11 @@ gaps:
       agreement, not its size; the last two measure a seller's
       indemnity in purchase agreements for private targets, not in commercial contracts.
   - id: ip-warranty
-    title: IP and performance warranties
-    phrases: [ip warranty, non-infringement warranty, noninfringement warranty,
-      performance warranty, warranty of non-infringement]
+    title: Performance warranties (which warranties are given)
+    phrases: [performance warranty, performance warranties, conformance warranty]
     why: The corpora record warranty disclaimers and stated warranty durations, not which
-      warranties are given.
+      warranties are given; the IP non-infringement warranty alone is read, in the 2022-onward
+      signed agreements (edgar-ex10-ip-noninfringement-warranty).
     related: [vendor-warranty-disclaimer, cuad-warranty-duration, vendor-vendor-ip-indemnity]
     related_note: The disclaimer, the duration of a defect warranty, and the IP indemnity
       (the remedy vendors usually give in place of an IP warranty).
@@ -153,15 +145,12 @@ gaps:
   - id: change-control
     title: Change control and change orders
     phrases: [change control, change order, change request, change control procedure]
-    why: Not labelled by any bundled corpus.
+    why: Not labelled by any bundled corpus. The 2022-onward signed agreements were read for it
+      on 2026-12-22, but the reading was withheld under its fixed gate - read whole, 20 random
+      exhibits showed 8 with a change procedure and the screened reading had found 6 (both
+      misses worded without the screen's words).
     related_note: Not change of control (a transfer of ownership); query "change of control"
       for that.
-  - id: benchmarking
-    title: Benchmarking (price benchmarking; restrictions on publishing benchmarks)
-    phrases: [benchmarking, benchmark, price benchmarking, benchmark testing]
-    why: Not labelled by any bundled corpus, in either sense.
-    related: [cuad-most-favored-nation]
-    related_note: Most-favoured-customer pricing, the nearest price-protection label.
 
   # --- confidentiality and IP ---
   - id: feedback-open-source

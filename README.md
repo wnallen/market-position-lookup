@@ -46,7 +46,7 @@ python3 $Q query cuad-most-favored-nation --posture resist   # read it from the 
 python3 $Q check cuad-renewal-notice-magnitude "45 days"     # is THIS number market?
 python3 $Q check vendor-governing-law NY                     # or THIS formulation ("NY", "English law")
 python3 $Q query edgar-ex10-cap-on-liability --brief         # same figures and warnings, shorter lists
-python3 $Q query "step-in rights"                    # KNOWN GAP: not measured, why, and the nearest positions
+python3 $Q query "change control"                    # KNOWN GAP: not measured, why, and the nearest positions
 python3 $Q gaps                                      # everything the index knows it does not measure
 python3 $Q vendor "Salesforce"                       # the paper across the table: where to push, what they signed
 python3 $Q moves                                     # signed deals beside the same vendor's opening paper
@@ -243,6 +243,10 @@ page still matches the index.
   the screen misses, are the only checks, and they measure consistency, not accuracy. Concrete
   security safeguards were read too but withheld: the whole-text reading found 7 and the
   screened reading 4.
+  (19) Step-in rights, price benchmarking, a ban on publishing benchmarks and a supplier IP
+  non-infringement warranty in the same agreements — the same method and checks as (18), no
+  expert label. Change control was read too but withheld: the whole-text reading found 8 and the
+  screened reading 6.
 - **Statistics:** per position × stratum: present-share and addressed-either-way share, each with
   a Wilson 95% score interval. Contradiction is reported separately from silence — an active
   counter-position in market drafts is negotiation-relevant information that a bare presence rate
@@ -278,8 +282,8 @@ page still matches the index.
   liability", "non-solicit", "evergreen") to position ids so a vocabulary miss is not
   reported as out-of-corpus. Aliases affect resolution only, never statistics.
 - **Known gaps:** `data/coverage-gaps.yaml` lists provisions negotiators ask about that no
-  position measures (data residency, the amount of an
-  indemnity cap, step-in rights, the sizes of earn-outs, escrows and caps in private deals, and others; `gaps` lists all of them). A term naming one returns KNOWN GAP
+  position measures (change control, the amount of an
+  indemnity cap, security safeguards, the sizes of earn-outs, escrows and caps in private deals, and others; `gaps` lists all of them). A term naming one returns KNOWN GAP
   — the reason, and the nearest positions with a note on how they differ — instead of a bare
   NO MATCH, so "no figure exists" is told apart from "phrase not recognised". A gap never
   carries a figure; exit code 2 and the JSON gate `NO_MATCH` are unchanged, with a
@@ -471,6 +475,8 @@ market-position-lookup/               # the repository, named for the skill
 │   ├── ex10-renewal-notice-audit.json # reader against CUAD's experts on all 510, days against CUAD's spans; second-reader agreement
 │   ├── edgar-ex10-tech-gaps-readings.yaml # the screen, 287 screened exhibits read, 60 read twice and 20 read whole as checks
 │   ├── ex10-tech-gaps-audit.json     # second-reader agreement and the whole-text check per term; what was indexed and withheld
+│   ├── edgar-ex10-tech-gaps-2-readings.yaml # the same for step-in, benchmarking, change control and IP warranty: 250 screened, 60 twice, 20 whole
+│   ├── ex10-tech-gaps-2-audit.json   # second-reader agreement and the whole-text check per term; what was indexed and withheld
 │   ├── edgar-nda-residuals-readings.yaml # the 143 deal NDAs read again for residuals, with 30 blind second readings
 │   ├── vendor-reharvest.yaml         # vendors re-read from their current documents: batches, readings and what moved
 │   ├── vendor-tranche.yaml           # vendors added on 2026-12-20: both readings, the adjudication, what was not obtained
@@ -496,6 +502,7 @@ market-position-lookup/               # the repository, named for the skill
 │   ├── ex10-licences-rubric.md       # the fixed rubric for licence grant, non-transferable, perpetual or irrevocable, and affiliate licensee
 │   ├── ex10-renewal-notice-rubric.md # the fixed rubric for the notice period to stop or exercise a renewal, and its days
 │   ├── ex10-tech-gaps-rubric.md      # the fixed rubric for data residency, security standards and safeguards, and business continuity
+│   ├── ex10-tech-gaps-2-rubric.md    # the fixed rubric for step-in, benchmarking, change control and the IP non-infringement warranty
 │   ├── nda-residuals-rubric.md       # the fixed rubric for residuals in the deal NDAs
 │   ├── adjudication-rubric.md        # the rubric the two adjudicators followed on reader-vs-expert disagreements
 │   ├── vendor-harvest-protocol.md    # per-vendor harvest + extraction rubric
@@ -525,6 +532,7 @@ market-position-lookup/               # the repository, named for the skill
     ├── build_index_ex10_licences.py  # the screened licence reading, checked on CUAD: prepare | collect | build
     ├── build_index_ex10_renewal_notice.py # the screened renewal-notice reading, checked on all of CUAD with its days: prepare | collect | build
     ├── build_index_ex10_tech_gaps.py # the screened residency, security and continuity reading, no expert label: prepare | collect | build
+    ├── build_index_ex10_tech_gaps_2.py # the same machinery for step-in, benchmarking, change control and IP warranty
     ├── build_index_nda_residuals.py  # the residuals reading of the deal NDAs: prepare | collect (build_index_nda_edgar.py builds it)
     ├── vendor_dpa_terms.py           # the vendors' DPAs read for their terms: prepare | collect (first reading, and the seeded second)
     ├── rebuild_check.py              # the whole rebuild recipe in a scratch copy, compared with the shipped index and audits
@@ -615,6 +623,7 @@ has the current figures.
 | Indemnity terms and acceptance in signed agreements | Unreleased (2026-12-19) | The 275 relationships read again for an indemnity's own limit, the general cap, a basket, claim notice, late notice, control of the defence, consent to settle, an acceptance procedure, deemed acceptance and exit after repeated failure: 12 `edgar-ex10-*` positions (corpus `edgar-ex10-indemnity-acceptance-2022`); the acceptance gap closed and the indemnity-cap gap narrowed to amounts. Not yet part of `review_contract.py` |
 | Non-disparagement in signed agreements | Unreleased (2026-12-21) | The 275 relationships screened for a fixed word list and the passages read for a covenant on statements and whether it binds both: 2 `edgar-ex10-*` positions (corpus `edgar-ex10-nondisparagement-2022`); the screen and reader scored against CUAD's experts on all 510 contracts, and the CUAD-scope term withheld at 87% agreement. Not yet part of `review_contract.py` |
 | Early termination for convenience and change of control in signed agreements | Unreleased (2026-12-21) | The 275 relationships screened per term and the passages read for an early exit without cause (holder, scope, notice, fee) and a change-of-control trigger (and whether it gives a termination right): 7 `edgar-ex10-*` positions (corpus `edgar-ex10-coc-tfc-mfn-2022`); each term scored against CUAD's experts; MFN withheld at 71% sensitivity, and the whole-agreement scope share withheld at 90% second-reader agreement (just under the gate). Not yet part of `review_contract.py` |
+| Step-in, benchmarking and IP warranty in signed agreements | Unreleased (2026-12-22) | The 275 relationships screened and read for five terms no corpus labels: 7 `edgar-ex10-*` positions (corpus `edgar-ex10-tech-gaps-2-2022`); same checks as the security reading; change control withheld. Not yet part of `review_contract.py` |
 | Data residency, security standards and continuity in signed agreements | Unreleased (2026-12-22) | The 275 relationships screened and read for four terms no corpus labels: 7 `edgar-ex10-*` positions (corpus `edgar-ex10-tech-gaps-2022`); checked only by a second reader and a whole-text reading of 20 exhibits; concrete safeguards withheld. Not yet part of `review_contract.py` |
 | Renewal notice period in signed agreements | Unreleased (2026-12-22) | The 275 relationships screened and the passages read for the notice to stop or exercise a renewal: 3 `edgar-ex10-*` positions (corpus `edgar-ex10-renewal-notice-2022`), presence, auto-renewal share and days; checked against CUAD's experts on all 510, days included. Not yet part of `review_contract.py` |
 | Licence grants in signed agreements | Unreleased (2026-12-22) | The 275 relationships screened and the passages read for licence grants: 5 `edgar-ex10-*` positions (corpus `edgar-ex10-licences-2022`); each term scored against CUAD's experts on a random 250; non-transferable licence withheld at 89% agreement. Not yet part of `review_contract.py` |

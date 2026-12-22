@@ -7,6 +7,22 @@ that were not published; the candidates table in `README.md` carries their concl
 
 - **Unreleased**
 
+  - **2026-12-22** — step-in, benchmarking and IP non-infringement warranty in signed
+    agreements: 337 -> 344 positions, 21 -> 22 corpora; no existing figure moved. Known gaps:
+    step-in and benchmarking closed (their phrases are now aliases); the IP and performance
+    warranty gap narrowed to performance warranties; change control kept, with the reason.
+    `scripts/build_index_ex10_tech_gaps_2.py` (corpus `edgar-ex10-tech-gaps-2-2022`) uses the
+    machinery and checks of the security reading unchanged, under
+    `references/ex10-tech-gaps-2-rubric.md`, fixed before reading; 250 exhibits screened. No
+    expert label exists. Second reader (claude-sonnet against claude-opus, 60 exhibits): step-in
+    59/60, price benchmarking 60/60, benchmark publication 60/60, change control 58/60, IP warranty
+    59/60; mandatory change 17/17, knowledge qualifier 18/18. Whole-text check (20 exhibits):
+    change control 6 of 8, both misses outside the screen, WITHHELD with its detail; step-in 2/2
+    and IP warranty 3/4, too few to test. No quote failed its check. Figures: step-in in 16 of
+    275 relationships (5.8%; 5 of 16 a right to manufacture or use a back-up manufacturer, all in
+    other services); price benchmarking 3 (1.1%); a ban on publishing benchmarks 3 (1.1%); a
+    supplier IP non-infringement warranty 84 (30.5%), knowledge-qualified in 28 of 84.
+
   - **2026-12-22** — data residency, security standards and business continuity in signed
     agreements: 330 -> 337 positions, 20 -> 21 corpora; no existing figure moved. Known gaps:
     data residency and business continuity closed (their phrases are now aliases); security

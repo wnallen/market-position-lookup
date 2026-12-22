@@ -124,7 +124,7 @@ by eye. Aliases shared across corpora resolve AMBIGUOUS — that is cross-corpus
 not an error; ask the one question.
 
 KNOWN GAP (exit 2, no figure) means the term names a provision the index knows it does not
-measure — step-in rights, data residency, change control and the rest of
+measure — change control, security safeguards, performance warranties and the rest of
 `data/coverage-gaps.yaml` (`gaps` lists them). Tell the user the index has no figure for it
 and why, in the WHY line's terms. The NEAREST positions measure something DIFFERENT: offer
 them as a second query, with the NOTE's distinction, never as the answer. A plain NO MATCH
@@ -258,7 +258,12 @@ have `edgar-ex10-data-residency` (`-fixed-location`), `edgar-ex10-security-stand
 LABEL EXISTS for these: say that the figures rest on two readers agreeing and a whole-text check of
 20 exhibits, not on an accuracy measure, and that a term living only in an unfiled security
 policy or DPA is counted absent, so each is a floor. Concrete safeguards (encryption, access
-controls) and a recovery point objective stay known gaps. NDA residuals questions also have
+controls) and a recovery point objective stay known gaps. Step-in, benchmarking and IP warranty
+questions have `edgar-ex10-step-in` (`-manufacturing`), `edgar-ex10-price-benchmarking`
+(`-adjusts`), `edgar-ex10-benchmark-publication` and `edgar-ex10-ip-noninfringement-warranty`
+(`-knowledge`), read and checked the same way, with the same caveat; benchmarking is rare (3 of
+275 either way), so say the share is too small to call a market norm. Change control stays a
+known gap. NDA residuals questions also have
 `edgar-nda-residuals` (143 deal NDAs, also model-read, also unlabelled by ContractNLI).
 Boilerplate and general-clause questions ("is a severability clause standard", "how
 common is force majeure", "do contracts usually have a jury waiver") route to `ledgar-*`
@@ -672,7 +677,7 @@ python3 scripts/build_index_ledgar.py --jsonl sec_corpus_2016-2019.jsonl --out /
     --audit data/ledgar-audit.json --cuad-json CUADv1.json     # 1.4 GB raw file, ~2 min
 python3 scripts/merge_indexes.py /tmp/cnli.yaml /tmp/cuad.yaml /tmp/vendor.yaml /tmp/caps.yaml \
     /tmp/maud.yaml /tmp/ledgar.yaml --out data/market-index.yaml
-# the fifteen EDGAR corpora are not fragments: splice them into the merged index, or it ships 153 short
+# the sixteen EDGAR corpora are not fragments: splice them into the merged index, or it ships 160 short
 python3 scripts/build_index_merger_edgar.py build --from-readings --into data/market-index.yaml
 python3 scripts/build_index_ex10_edgar.py build --into data/market-index.yaml
 python3 scripts/build_index_ex10_terms.py build --into data/market-index.yaml   # after the line above: it reads that lens's relationships
@@ -686,17 +691,18 @@ python3 scripts/build_index_ex10_rare_clauses.py build --into data/market-index.
 python3 scripts/build_index_ex10_licences.py build --into data/market-index.yaml
 python3 scripts/build_index_ex10_renewal_notice.py build --into data/market-index.yaml
 python3 scripts/build_index_ex10_tech_gaps.py build --into data/market-index.yaml
+python3 scripts/build_index_ex10_tech_gaps_2.py build --into data/market-index.yaml
 python3 scripts/build_index_nda_edgar.py build --into data/market-index.yaml
 python3 scripts/build_index_private_edgar.py build --into data/market-index.yaml
-python3 scripts/query_market.py validate    # expect 337 positions across 21 corpora (124 vendors; 275 EX-10 relationships)
+python3 scripts/query_market.py validate    # expect 344 positions across 22 corpora (124 vendors; 275 EX-10 relationships)
 python3 scripts/build_exemplars_acord.py --acord-dir "ACORD Dataset & ReadMe (external)"
 python3 scripts/build_workbench.py          # the shipped workbench must follow the index
 python3 scripts/rebuild_check.py            # the whole recipe in a scratch copy, compared with what is shipped
 python3 -m unittest discover tests          # gates still hold; workbench matches the index
 ```
 
-`merge_indexes.py` writes only the fragments it is given, so the fifteen `build --into` lines are
-part of every re-merge. All fifteen run from committed files with no network: `--from-readings` takes
+`merge_indexes.py` writes only the fragments it is given, so the sixteen `build --into` lines are
+part of every re-merge. All sixteen run from committed files with no network: `--from-readings` takes
 the merger answers from `data/edgar-merger-readings.yaml`; without it the merger build
 re-reads all 612 exhibits (EDGAR cache or network, declared contact required).
 

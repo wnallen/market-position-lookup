@@ -136,7 +136,7 @@ INTERACT_DRIVER = """
 
   /* the issues list: a named provision is ticked, a loose match is offered and left off, and a line the
      index cannot answer goes on the sheet in the user's words with no figure */
-  go("intake"); type($("#intake-list"), "Limitation of liability\\nPayment terms net 30\\nzzzz no such clause\\nGoverning law: New York\\nRenewal notice period / 45 days\\nStep-in rights");
+  go("intake"); type($("#intake-list"), "Limitation of liability\\nPayment terms net 30\\nzzzz no such clause\\nGoverning law: New York\\nRenewal notice period / 45 days\\nPerformance warranty");
   var hits = $$("#pane .hit");
   ok("one row per line", hits.length === 6);
   ok("a named provision is ticked", hits[0] && hits[0].querySelector("input").checked);
@@ -817,10 +817,10 @@ class KnownGaps(unittest.TestCase):
                 self.assertEqual(qm.known_gap(IX, ph)["id"], g["id"], ph)
 
     def test_a_gap_is_named_and_carries_no_figure(self):
-        rc, out = run("query", "step-in rights")
+        rc, out = run("query", "performance warranty")
         self.assertEqual(rc, 2)
         self.assertIn("KNOWN GAP", out)
-        self.assertIn("cuad-post-termination-services", out)   # named as a neighbour only
+        self.assertIn("vendor-warranty-disclaimer", out)   # named as a neighbour only
         self.assertNotIn("%", out)
         self.assertNotIn("POSITION", out)
         rc, out = run("query", "overage fees", "--json")

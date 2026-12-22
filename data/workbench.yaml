@@ -38,6 +38,7 @@ vintage:
   edgar-ex10-licences-2022: {label: "agreements filed 2022 to November 2026", end: 2026}
   edgar-ex10-renewal-notice-2022: {label: "agreements filed 2022 to November 2026", end: 2026}
   edgar-ex10-tech-gaps-2022: {label: "agreements filed 2022 to November 2026", end: 2026}
+  edgar-ex10-tech-gaps-2-2022: {label: "agreements filed 2022 to November 2026", end: 2026}
 
 corpus_short:
   contractnli-v1: ContractNLI
@@ -61,6 +62,7 @@ corpus_short:
   edgar-ex10-licences-2022: EDGAR 2022+ licence grants and terms
   edgar-ex10-renewal-notice-2022: EDGAR 2022+ renewal notice period
   edgar-ex10-tech-gaps-2022: EDGAR 2022+ data residency, security and continuity
+  edgar-ex10-tech-gaps-2-2022: EDGAR 2022+ step-in, benchmarking, change control, IP warranty
 
 topics:
   - id: liability
@@ -94,15 +96,16 @@ topics:
                 edgar-ex10-indemnity-defence-control, edgar-ex10-indemnity-settlement-consent]
   - id: term-renewal
     title: Term, renewal and price
-    also: [auto-renewal, evergreen, notice of non-renewal, price increase, uplift]
+    also: [auto-renewal, evergreen, notice of non-renewal, price increase, uplift, benchmarking]
     positions: [vendor-auto-renewal, vendor-renewal-notice-magnitude,
                 vendor-renewal-price-increase-cap, cuad-renewal-term, edgar-ex10-renewal-term, cuad-renewal-term-magnitude,
                 cuad-initial-term-magnitude, cuad-notice-period-to-terminate-renewal,
                 cuad-renewal-notice-magnitude, edgar-ex10-renewal-notice, edgar-ex10-renewal-notice-auto-renews,
-                edgar-ex10-renewal-notice-magnitude]
+                edgar-ex10-renewal-notice-magnitude, edgar-ex10-price-benchmarking,
+                edgar-ex10-price-benchmarking-adjusts]
   - id: termination
     title: Termination and exit
-    also: [terminate for convenience, suspension, transition, wind-down, survival]
+    also: [terminate for convenience, suspension, transition, wind-down, survival, step-in]
     positions: [vendor-customer-tfc, vendor-customer-termination-for-cause, vendor-cure-period,
                 vendor-cure-period-magnitude, edgar-ex10-termination-for-breach, edgar-ex10-cure-period-magnitude,
                 edgar-ex10-termination-for-insolvency, vendor-breach-termination-refund, vendor-vendor-tfc,
@@ -113,11 +116,11 @@ topics:
                 edgar-ex10-early-termination-for-convenience-fee,
                 edgar-ex10-early-termination-for-convenience-notice-magnitude,
                 cuad-post-termination-services, edgar-ex10-transition-assistance,
-                edgar-ex10-transition-assistance-paid,
+                edgar-ex10-transition-assistance-paid, edgar-ex10-step-in, edgar-ex10-step-in-manufacturing,
                 ledgar-survival, nda-19, nda-16, nda-20]
   - id: service-levels
     title: Service levels and warranties
-    also: [SLA, uptime, availability, service credits, warranty, beta]
+    also: [SLA, uptime, availability, service credits, warranty, beta, IP warranty, benchmark testing]
     positions: [vendor-sla-commitment, vendor-sla-uptime-magnitude,
                 vendor-sla-credits-sole-remedy, vendor-sla-max-credit-magnitude,
                 vendor-sla-termination-right, vendor-sla-plan-scope, vendor-sla-obligation,
@@ -125,7 +128,8 @@ topics:
                 vendor-beta-carveout, cuad-warranty-duration, edgar-ex10-warranty-duration, cuad-warranty-duration-magnitude,
                 edgar-tech-sla-commitment, edgar-tech-sla-availability, edgar-tech-sla-uptime-magnitude,
                 edgar-tech-sla-credits, edgar-tech-sla-credits-sole-remedy, edgar-tech-sla-termination-right,
-                edgar-ex10-key-personnel]
+                edgar-ex10-key-personnel, edgar-ex10-ip-noninfringement-warranty,
+                edgar-ex10-ip-noninfringement-warranty-knowledge, edgar-ex10-benchmark-publication]
   - id: data-ai
     title: Data, security and AI terms
     also: [training, model, outputs, DPA, breach notice, privacy, security incident,

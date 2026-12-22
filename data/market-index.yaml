@@ -895,6 +895,45 @@ corpora:
       with the term, never of all.
     - 'Population: what public companies filed as material and what the searches found; exhibits over 45,000 words
       were never read by the first lens. The unit is a relationship between two parties.'
+  edgar-ex10-tech-gaps-2-2022:
+    name: 'EDGAR signed services and technology agreements, 2022 onward: step-in, benchmarking, change control and
+      IP warranty'
+    measurement: model-extracted
+    citation: The relationships of the edgar-ex10-2022 corpus (EX-10 exhibits filed on SEC EDGAR since 2022-01-01),
+      every exhibit screened and the passages found read under references/ex10-tech-gaps-2-rubric.md; checked by
+      a second reader of a different model on a random 60 exhibits and by reading a random 20 exhibits whole; no
+      expert labels exist
+    license: facts extracted from public SEC filings; quotes are brief excerpts for audit
+    n_documents: 275
+    contract_type: signed services and technology agreements filed as material contracts (US filers)
+    exhibits_read: 250
+    positions_withheld:
+      edgar-ex10-change-control:
+      - change_control (full read)
+      edgar-ex10-change-control-mandatory:
+      - change_control
+    strata_definitions:
+      all: All 275 commercial relationships with governing terms on file
+      technology: Software, cloud, data, compute, platform or outsourced technology services, n=155
+      other-services: Other services (clinical, logistics, administration, marketing), n=120
+    calibration_notes:
+    - 'NO EXPERT LABEL: no bundled corpus labels these terms, so nothing here is checked against an expert. Reader
+      agreement measures consistency, not accuracy.'
+    - 'SCREENED, THEN MODEL-READ: every exhibit was searched for fixed word lists, one per term; only passages near
+      a match were read (250 of 295 exhibits). An exhibit without a match is absent unread.'
+    - 'SECOND READER: 60 random screened exhibits read again, blind, by a different model: step in 98%; price benchmarking
+      100%; benchmark publication 100%; change control 97%; ip warranty 98%. A term is indexed only at 90% agreement
+      (and 80% positive agreement with five or more positives).'
+    - 'FULL READ: 20 random exhibits read whole without the screen; the screened reading found step in 2 of 2; price
+      benchmarking 0 of 0; benchmark publication 0 of 0; change control 6 of 8; ip warranty 3 of 4. A term needs
+      80% here with five or more found.'
+    - 'Withheld: edgar-ex10-change-control, edgar-ex10-change-control-mandatory.'
+    - 'A term that lives only in a schedule, statement of work or policy referred to but not filed is not read,
+      so it is counted absent: the figures are a floor.'
+    - CONDITIONAL positions (manufacturing step-in, a benchmark that adjusts price, mandatory change, a knowledge-qualified
+      warranty) are shares of agreements with the term, never of all.
+    - 'Population: what public companies filed as material and what the searches found; exhibits over 45,000 words
+      were never read by the first lens. The unit is a relationship between two parties.'
 built: '2026-12-22'
 positions:
   nda-1:
@@ -47346,3 +47385,476 @@ positions:
       agreement: null
       compared: 0
     source_presence_position: edgar-ex10-business-continuity
+  edgar-ex10-step-in:
+    corpus: edgar-ex10-tech-gaps-2-2022
+    kind: presence
+    short_description: Customer step-in right (take over performance during the term) (signed services and technology
+      agreements, 2022 onward)
+    hypothesis: While the agreement continues, the customer (or a third party it appoints) may take over performing
+      or managing the supplier's services or operations, or on a supply failure make the product itself or through
+      a back-up manufacturer, with the supplier's cooperation. Termination and cover, and transition help after
+      the end, are absent.
+    strata:
+      all:
+        n: 275
+        present: 16
+        absent: 259
+        unclear_excluded: 0
+        prevalence: 0.0582
+        wilson95:
+        - 0.0361
+        - 0.0924
+      technology:
+        n: 155
+        present: 8
+        absent: 147
+        unclear_excluded: 0
+        prevalence: 0.0516
+        wilson95:
+        - 0.0264
+        - 0.0985
+      other-services:
+        n: 120
+        present: 8
+        absent: 112
+        unclear_excluded: 0
+        prevalence: 0.0667
+        wilson95:
+        - 0.0342
+        - 0.1261
+    caveat: 'NO EXPERT LABEL EXISTS FOR THIS TERM: the checks below measure whether readers and the screen agree,
+      not whether they are right. MODEL-READ THROUGH A KEYWORD SCREEN. On 60 exhibits read twice by readers of different
+      models they agreed on 98% (positive agreement 80%). Of 20 random exhibits read whole without the screen, 2
+      had the term and the screened reading found 2 (too few to test). Every ''present'' rests on a quote found
+      verbatim in the filed text; ''absent'' has no quote behind it, and an exhibit the screen did not match is
+      absent unread. A term in a policy or exhibit referred to but not filed counts as absent. Services and technology
+      agreements a public company filed as material since 2022, found by a data-processing-addendum search or by
+      the name of a technology agreement: not a sample of all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 0.9833
+      compared: 60
+      positive_agreement: 0.8
+      full_read_recall: 1.0
+      full_read_present: 2
+    exemplars:
+    - doc_id: 0001493152-26-049569:ex10-1.htm
+      stratum: technology
+      filer: XMax Inc.  (XMAX)
+      text: XMAX or its permitted designated Affiliate has the right, but not the obligation, to exercise the step-in
+        right by completing the takeover within fifteen calendar days after receipt of KT’s notice, including execution
+        of the novation agreement
+    - doc_id: 0001213900-26-053566:ea028958501ex10-1.htm
+      stratum: technology
+      filer: Digi Power X Inc.  (DGXX)
+      text: 16.4 Customer Step-In Rights; Insolvency. (a) Notice and Cure Period. [***] (b) Step-In Election. [***]
+    - doc_id: 0001554855-25-001780:ex101_1.htm
+      stratum: other-services
+      filer: Eve Holding, Inc.  (EVEX, EVEX-WT)
+      text: to the extent the Embraer Parties have suspended the provision of any Services hereunder, the Eve Parties
+        shall be free to acquire such Services from an alternate source
+  edgar-ex10-price-benchmarking:
+    corpus: edgar-ex10-tech-gaps-2-2022
+    kind: presence
+    short_description: Price or service benchmarking against the market (signed services and technology agreements,
+      2022 onward)
+    hypothesis: The customer may have the supplier's prices, rates or service levels compared with the market or
+      with comparable suppliers or customers. A most-favoured-customer clause alone, an index-linked increase and
+      a bare invoice audit are absent.
+    strata:
+      all:
+        n: 275
+        present: 3
+        absent: 272
+        unclear_excluded: 0
+        prevalence: 0.0109
+        wilson95:
+        - 0.0037
+        - 0.0316
+      technology:
+        n: 155
+        present: 3
+        absent: 152
+        unclear_excluded: 0
+        prevalence: 0.0194
+        wilson95:
+        - 0.0066
+        - 0.0554
+      other-services:
+        n: 120
+        present: 0
+        absent: 120
+        unclear_excluded: 0
+        prevalence: 0.0
+        wilson95:
+        - 0.0
+        - 0.031
+    caveat: 'NO EXPERT LABEL EXISTS FOR THIS TERM: the checks below measure whether readers and the screen agree,
+      not whether they are right. MODEL-READ THROUGH A KEYWORD SCREEN. On 60 exhibits read twice by readers of different
+      models they agreed on 100%. Of 20 random exhibits read whole without the screen, none had the term (untested).
+      Every ''present'' rests on a quote found verbatim in the filed text; ''absent'' has no quote behind it, and
+      an exhibit the screen did not match is absent unread. A term in a policy or exhibit referred to but not filed
+      counts as absent. Services and technology agreements a public company filed as material since 2022, found
+      by a data-processing-addendum search or by the name of a technology agreement: not a sample of all negotiated
+      paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 1.0
+      compared: 60
+      positive_agreement: null
+      full_read_recall: null
+      full_read_present: 0
+    exemplars:
+    - doc_id: 0001628280-24-015065:exhibit1014-fx1a2.htm
+      stratum: technology
+      filer: ASPEN INSURANCE HOLDINGS LTD  (AHL-PC, AHL-PD, AHL-PE)
+      text: the Charges applicable to the Services it provides under this Agreement shall be competitive and offer
+        value for money to the Customer; and 1.1.2the Performance Standards applicable to the Services shall accord
+        with Good Industry Practice,
+    - doc_id: 0001628280-24-015065:exhibit1012-fx1a2.htm
+      stratum: technology
+      filer: ASPEN INSURANCE HOLDINGS LTD  (AHL-PC, AHL-PD, AHL-PE)
+      text: reviewed by a Benchmarker in order to evaluate the Service efficiency, effectiveness and productivity,
+        and whether the Charges, costs and Performance Standards applicable to the Services are competitive in the
+        market place.
+    - doc_id: 0001408075-24-000012:exhibit1033-nttmasterservi.htm
+      stratum: technology
+      filer: GRAPHIC PACKAGING HOLDING CO  (GPK)
+      text: If the Benchmark shows that the Charges are more than five percent (5%) higher than the highest price
+        paid by comparable users of services similar to the Designated Services which are in the top quartile for
+        paying the lowest price for such services
+  edgar-ex10-benchmark-publication:
+    corpus: edgar-ex10-tech-gaps-2-2022
+    kind: presence
+    short_description: Restriction on publishing benchmark test results (signed services and technology agreements,
+      2022 onward)
+    hypothesis: A party may not publish or disclose the results of benchmark or performance tests of the other's
+      software, product or service without consent.
+    strata:
+      all:
+        n: 275
+        present: 3
+        absent: 272
+        unclear_excluded: 0
+        prevalence: 0.0109
+        wilson95:
+        - 0.0037
+        - 0.0316
+      technology:
+        n: 155
+        present: 2
+        absent: 153
+        unclear_excluded: 0
+        prevalence: 0.0129
+        wilson95:
+        - 0.0035
+        - 0.0458
+      other-services:
+        n: 120
+        present: 1
+        absent: 119
+        unclear_excluded: 0
+        prevalence: 0.0083
+        wilson95:
+        - 0.0015
+        - 0.0457
+    caveat: 'NO EXPERT LABEL EXISTS FOR THIS TERM: the checks below measure whether readers and the screen agree,
+      not whether they are right. MODEL-READ THROUGH A KEYWORD SCREEN. On 60 exhibits read twice by readers of different
+      models they agreed on 100% (positive agreement 100%). Of 20 random exhibits read whole without the screen,
+      none had the term (untested). Every ''present'' rests on a quote found verbatim in the filed text; ''absent''
+      has no quote behind it, and an exhibit the screen did not match is absent unread. A term in a policy or exhibit
+      referred to but not filed counts as absent. Services and technology agreements a public company filed as material
+      since 2022, found by a data-processing-addendum search or by the name of a technology agreement: not a sample
+      of all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 1.0
+      compared: 60
+      positive_agreement: 1.0
+      full_read_recall: null
+      full_read_present: 0
+    exemplars:
+    - doc_id: 0001437749-26-030554:ex_1016096.htm
+      stratum: technology
+      filer: Stablecoin Development Corp  (SDEV)
+      text: disclose or provide to any of Fireblocks’ competitors the results of any comparisons, competitive analysis,
+        benchmark testing, technical results or other performance data relating to the Service(s);
+    - doc_id: 0001628280-26-019840:exhibiti1011-sx4a.htm
+      stratum: other-services
+      filer: AParadise Acquisition Corp.  (APAD, APADR, APADU)
+      text: publish or disclose any information or results relating to performance, performance comparisons or other
+        “benchmarking” activities related to the other Party’s Intellectual Property.
+    - doc_id: 0001493152-24-032123:ex10-105.htm
+      stratum: technology
+      filer: Soluna Holdings, Inc  (SLNH, SLNHP)
+      text: disclose any information relating to the performance or operation of HPC & AI Cloud Services (including
+        any benchmarking or other testing results) to any third party without the express prior written consent
+        of HPE
+  edgar-ex10-ip-noninfringement-warranty:
+    corpus: edgar-ex10-tech-gaps-2-2022
+    kind: presence
+    short_description: Supplier warrants non-infringement of third-party IP (signed services and technology agreements,
+      2022 onward)
+    hypothesis: The supplier warrants or represents that its services, deliverables, software or goods (or their
+      use) do not infringe or misappropriate a third party's intellectual property. An infringement indemnity alone,
+      and a warranty of ownership alone, are absent.
+    strata:
+      all:
+        n: 275
+        present: 84
+        absent: 191
+        unclear_excluded: 0
+        prevalence: 0.3055
+        wilson95:
+        - 0.254
+        - 0.3623
+      technology:
+        n: 155
+        present: 52
+        absent: 103
+        unclear_excluded: 0
+        prevalence: 0.3355
+        wilson95:
+        - 0.2659
+        - 0.413
+      other-services:
+        n: 120
+        present: 32
+        absent: 88
+        unclear_excluded: 0
+        prevalence: 0.2667
+        wilson95:
+        - 0.1957
+        - 0.3521
+    caveat: 'NO EXPERT LABEL EXISTS FOR THIS TERM: the checks below measure whether readers and the screen agree,
+      not whether they are right. MODEL-READ THROUGH A KEYWORD SCREEN. On 60 exhibits read twice by readers of different
+      models they agreed on 98% (positive agreement 97%). Of 20 random exhibits read whole without the screen, 4
+      had the term and the screened reading found 3 (too few to test). Every ''present'' rests on a quote found
+      verbatim in the filed text; ''absent'' has no quote behind it, and an exhibit the screen did not match is
+      absent unread. A term in a policy or exhibit referred to but not filed counts as absent. Services and technology
+      agreements a public company filed as material since 2022, found by a data-processing-addendum search or by
+      the name of a technology agreement: not a sample of all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 0.9833
+      compared: 60
+      positive_agreement: 0.973
+      full_read_recall: 0.75
+      full_read_present: 4
+    exemplars:
+    - doc_id: 0001493152-26-053621:ex10-7.htm
+      stratum: technology
+      filer: SOAR AI, Inc.  (SOAR, SOARW)
+      text: 'Service Provider represents and warrants to [***]: (i) that the Services will be provided using reasonable
+        care and skill; (ii) that [***]’ use of the Services as permitted hereunder will not infringe upon or misappropriate
+        the intellectual property rights of any third party;'
+    - doc_id: 0001935799-26-000024:ex1010-tdctechnologyservic.htm
+      stratum: technology
+      filer: Bally's Chicago, Inc.
+      text: (iv) the Technology System and the Services do not and will not infringe or misappropriate any third-party
+        intellectual property right;
+    - doc_id: 0001086222-26-000100:akam10q9302026ex101.htm
+      stratum: technology
+      filer: AKAMAI TECHNOLOGIES INC  (AKAM)
+      text: (d) to Akamai’s knowledge, the Services themselves will not infringe or misappropriate any valid third-party
+        Intellectual Property right;
+  edgar-ex10-step-in-manufacturing:
+    corpus: edgar-ex10-tech-gaps-2-2022
+    kind: presence
+    short_description: Step-in right is a right to manufacture (or have a back-up manufacturer make) the product
+      (signed services and technology agreements, 2022 onward)
+    hypothesis: 'Of agreements with a step-in right: it is a right to make the product itself or through a back-up
+      manufacturer on a supply failure, rather than to take over services or operations.'
+    strata:
+      all:
+        n: 16
+        present: 5
+        absent: 11
+        unclear_excluded: 0
+        prevalence: 0.3125
+        wilson95:
+        - 0.1416
+        - 0.556
+        not_applicable: 259
+      technology:
+        n: 8
+        present: 0
+        absent: 8
+        unclear_excluded: 0
+        prevalence: 0.0
+        wilson95:
+        - 0.0
+        - 0.3244
+        not_applicable: 147
+      other-services:
+        n: 8
+        present: 5
+        absent: 3
+        unclear_excluded: 0
+        prevalence: 0.625
+        wilson95:
+        - 0.3057
+        - 0.8632
+        not_applicable: 112
+    caveat: 'CONDITIONAL: a share of the agreements with the term, never of all. The detail: two readers gave the
+      same answer in 2 of 2 exhibits where both found the term (too few to test). NO EXPERT LABEL EXISTS FOR THIS
+      TERM: the checks below measure whether readers and the screen agree, not whether they are right. MODEL-READ
+      THROUGH A KEYWORD SCREEN. On 60 exhibits read twice by readers of different models they agreed on 98% (positive
+      agreement 80%). Of 20 random exhibits read whole without the screen, 2 had the term and the screened reading
+      found 2 (too few to test). Every ''present'' rests on a quote found verbatim in the filed text; ''absent''
+      has no quote behind it, and an exhibit the screen did not match is absent unread. A term in a policy or exhibit
+      referred to but not filed counts as absent. Services and technology agreements a public company filed as material
+      since 2022, found by a data-processing-addendum search or by the name of a technology agreement: not a sample
+      of all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 1.0
+      compared: 2
+    see_also: edgar-ex10-step-in
+    exemplars:
+    - doc_id: 0001193125-25-179853:ck0001798749-ex10_14.htm
+      stratum: other-services
+      filer: Jade Biosciences, Inc.  (JBIO)
+      text: Patheon will provide reasonable assistance to enable Client, its Affiliates, or such third party manufacturer
+        to manufacture Product, provided, however, it is the third party manufacturer’s full responsibility to manufacture
+        such Client Product after the transfer;
+    - doc_id: 0000950170-23-018435:etnb-ex10_4.htm
+      stratum: other-services
+      filer: 89bio, Inc.  (ETNB)
+      text: or, at any time during the Term of the Agreement upon 89bio’s request, Subject to that 89bio has fulfilled
+        payment obligation for undisputed fees hereunder, Provider will provide, upon the request of 89bio, its
+        assistance and cooperation in transferring the then-current Manufacturing process
+    - doc_id: 0000950170-23-009516:ivvd-ex10_17.htm
+      stratum: other-services
+      filer: Invivyd, Inc.  (IVVD)
+      text: Provider shall provide the technology transfer reasonably necessary for properly skilled personnel of
+        Client or Client’s Affiliate, to manufacture and release Product.
+  edgar-ex10-price-benchmarking-adjusts:
+    corpus: edgar-ex10-tech-gaps-2-2022
+    kind: presence
+    short_description: Benchmarking result can force a price reduction (or let the customer terminate) (signed services
+      and technology agreements, 2022 onward)
+    hypothesis: 'Of agreements with price or service benchmarking: the result can require the supplier to reduce
+      prices or improve service levels, or lets the customer terminate if it will not, rather than only leading
+      to discussion.'
+    strata:
+      all:
+        n: 3
+        present: 1
+        absent: 2
+        unclear_excluded: 0
+        prevalence: 0.3333
+        wilson95:
+        - 0.0615
+        - 0.7923
+        not_applicable: 272
+      technology:
+        n: 3
+        present: 1
+        absent: 2
+        unclear_excluded: 0
+        prevalence: 0.3333
+        wilson95:
+        - 0.0615
+        - 0.7923
+        not_applicable: 152
+      other-services:
+        n: 0
+        present: 0
+        absent: 0
+        unclear_excluded: 0
+        prevalence: null
+        wilson95:
+        - 0.0
+        - 0.0
+        not_applicable: 120
+    caveat: 'CONDITIONAL: a share of the agreements with the term, never of all. The detail: two readers gave the
+      same answer in 0 of 0 exhibits where both found the term (too few to test). NO EXPERT LABEL EXISTS FOR THIS
+      TERM: the checks below measure whether readers and the screen agree, not whether they are right. MODEL-READ
+      THROUGH A KEYWORD SCREEN. On 60 exhibits read twice by readers of different models they agreed on 100%. Of
+      20 random exhibits read whole without the screen, none had the term (untested). Every ''present'' rests on
+      a quote found verbatim in the filed text; ''absent'' has no quote behind it, and an exhibit the screen did
+      not match is absent unread. A term in a policy or exhibit referred to but not filed counts as absent. Services
+      and technology agreements a public company filed as material since 2022, found by a data-processing-addendum
+      search or by the name of a technology agreement: not a sample of all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: null
+      compared: 0
+    see_also: edgar-ex10-price-benchmarking
+    exemplars:
+    - doc_id: 0001408075-24-000012:exhibit1033-nttmasterservi.htm
+      stratum: technology
+      filer: GRAPHIC PACKAGING HOLDING CO  (GPK)
+      text: If the Benchmark shows that the Charges are more than five percent (5%) higher than the highest price
+        paid by comparable users of services similar to the Designated Services which are in the top quartile for
+        paying the lowest price for such services
+  edgar-ex10-ip-noninfringement-warranty-knowledge:
+    corpus: edgar-ex10-tech-gaps-2-2022
+    kind: presence
+    short_description: IP non-infringement warranty limited to the supplier's knowledge (signed services and technology
+      agreements, 2022 onward)
+    hypothesis: 'Of agreements with a supplier IP non-infringement warranty: the warranty is limited to the supplier''s
+      knowledge.'
+    strata:
+      all:
+        n: 84
+        present: 28
+        absent: 56
+        unclear_excluded: 0
+        prevalence: 0.3333
+        wilson95:
+        - 0.2418
+        - 0.4395
+        not_applicable: 191
+      technology:
+        n: 52
+        present: 13
+        absent: 39
+        unclear_excluded: 0
+        prevalence: 0.25
+        wilson95:
+        - 0.1523
+        - 0.3821
+        not_applicable: 103
+      other-services:
+        n: 32
+        present: 15
+        absent: 17
+        unclear_excluded: 0
+        prevalence: 0.4688
+        wilson95:
+        - 0.3087
+        - 0.6355
+        not_applicable: 88
+    caveat: 'CONDITIONAL: a share of the agreements with the term, never of all. The detail: two readers gave the
+      same answer in 18 of 18 exhibits where both found the term. NO EXPERT LABEL EXISTS FOR THIS TERM: the checks
+      below measure whether readers and the screen agree, not whether they are right. MODEL-READ THROUGH A KEYWORD
+      SCREEN. On 60 exhibits read twice by readers of different models they agreed on 98% (positive agreement 97%).
+      Of 20 random exhibits read whole without the screen, 4 had the term and the screened reading found 3 (too
+      few to test). Every ''present'' rests on a quote found verbatim in the filed text; ''absent'' has no quote
+      behind it, and an exhibit the screen did not match is absent unread. A term in a policy or exhibit referred
+      to but not filed counts as absent. Services and technology agreements a public company filed as material since
+      2022, found by a data-processing-addendum search or by the name of a technology agreement: not a sample of
+      all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 1.0
+      compared: 18
+    see_also: edgar-ex10-ip-noninfringement-warranty
+    exemplars:
+    - doc_id: 0001086222-26-000100:akam10q9302026ex101.htm
+      stratum: technology
+      filer: AKAMAI TECHNOLOGIES INC  (AKAM)
+      text: (d) to Akamai’s knowledge, the Services themselves will not infringe or misappropriate any valid third-party
+        Intellectual Property right;
+    - doc_id: 0002161470-26-000002:ex10_2.htm
+      stratum: technology
+      filer: Holvek Technologies Corp
+      text: the Work Product created specifically by the Developer will not knowingly infringe the intellectual
+        property rights of any third party;
+    - doc_id: 0001065949-26-000044:ex10_9.htm
+      stratum: technology
+      filer: YOUNEEQAI TECHNICAL SERVICES, INC.
+      text: AGEYE further represents that as of the Effective Date, it is not aware of any claim that the AGEYE
+        IP infringes any proprietary rights or breaches any valid agreement.

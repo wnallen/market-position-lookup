@@ -794,7 +794,40 @@ corpora:
       first refusal) are shares of agreements with the term, never of all.
     - 'Population: what public companies filed as material and what the searches found; exhibits over 45,000 words
       were never read by the first lens. The unit is a relationship between two parties.'
-built: '2026-12-21'
+  edgar-ex10-licences-2022:
+    name: 'EDGAR signed services and technology agreements, 2022 onward: licence grants and their terms'
+    measurement: model-extracted
+    citation: The relationships of the edgar-ex10-2022 corpus (EX-10 exhibits filed on SEC EDGAR since 2022-01-01),
+      every exhibit screened and the passages found read under references/ex10-licences-rubric.md; checked against
+      CUAD's experts and by a second reader of a different model on a random 60 exhibits
+    license: facts extracted from public SEC filings; quotes are brief excerpts for audit
+    n_documents: 275
+    contract_type: signed services and technology agreements filed as material contracts (US filers)
+    exhibits_read: 289
+    positions_withheld:
+      edgar-ex10-non-transferable-license:
+      - non_transferable (CUAD check)
+    strata_definitions:
+      all: All 275 commercial relationships with governing terms on file
+      technology: Software, cloud, data, compute, platform or outsourced technology services, n=155
+      other-services: Other services (clinical, logistics, administration, marketing), n=120
+    calibration_notes:
+    - 'SCREENED, THEN MODEL-READ: every exhibit was searched for fixed word lists, one per term; only passages near
+      a match were read (289 of 295 exhibits). An exhibit without a match is absent unread. Screen recall on CUAD
+      is in-sample.'
+    - 'CUAD CHECK: license grant 94% agreement, sensitivity 98%, specificity 90% (random 250); non transferable
+      89% agreement, sensitivity 92%, specificity 88% (random 250); perpetual irrevocable 98% agreement, sensitivity
+      100%, specificity 97% (random 250); affiliate licensee 96% agreement, sensitivity 100%, specificity 95% (random
+      250). A term is indexed only at 90% agreement and 80% sensitivity and specificity.'
+    - 'SECOND READER: 60 random screened exhibits read again, blind, by a different model. Withheld: edgar-ex10-non-transferable-license.'
+    - A LICENCE is any grant of a right or permission to use the grantor's IP, software, platform, content, data,
+      marks or name, in either direction; SaaS access rights count. The other three terms are properties of a licence
+      granted in the agreement, so an agreement with no licence is absent on them.
+    - CONDITIONAL positions (whether the licensee may sublicense; perpetual rather than only irrevocable) are shares
+      of agreements with the term, never of all.
+    - 'Population: what public companies filed as material and what the searches found; exhibits over 45,000 words
+      were never read by the first lens. The unit is a relationship between two parties.'
+built: '2026-12-22'
 positions:
   nda-1:
     corpus: contractnli-v1
@@ -46199,3 +46232,344 @@ positions:
       filer: SharonAI Holdings Inc.  (SHAZ, SHAZW)
       text: The Customer will have a right of first refusal to procure additional or increased capacity services
         from the Melbourne DC before such capacity is offered by the Service Provider to third parties.
+  edgar-ex10-license-grant:
+    corpus: edgar-ex10-licences-2022
+    kind: presence
+    short_description: Licence grant between the parties (signed services and technology agreements, 2022 onward)
+    hypothesis: One party grants the other (or its affiliates or users) a right or permission to use, access, copy,
+      distribute, sell or otherwise exploit its IP, software, platform, content, data, marks or name, whether or
+      not the word 'licence' is used. An assignment of ownership alone is absent.
+    strata:
+      all:
+        n: 275
+        present: 200
+        absent: 75
+        unclear_excluded: 0
+        prevalence: 0.7273
+        wilson95:
+        - 0.6718
+        - 0.7765
+      technology:
+        n: 155
+        present: 116
+        absent: 39
+        unclear_excluded: 0
+        prevalence: 0.7484
+        wilson95:
+        - 0.6746
+        - 0.8101
+      other-services:
+        n: 120
+        present: 84
+        absent: 36
+        unclear_excluded: 0
+        prevalence: 0.7
+        wilson95:
+        - 0.6128
+        - 0.7747
+    caveat: 'MODEL-READ THROUGH A KEYWORD SCREEN. On random 250 CUAD contracts the screen and reader together agreed
+      with CUAD''s experts on 94%: sensitivity 98% (129 of 132), specificity 90%. On 60 exhibits read twice by readers
+      of different models they agreed on 97% (positive agreement 98%). The screen reached 132 of 132 expert-labelled
+      CUAD contracts, in-sample. Every ''present'' rests on a quote found verbatim in the filed text; ''absent''
+      has no quote behind it, and an exhibit the screen did not match is absent unread. Services and technology
+      agreements a public company filed as material since 2022, found by a data-processing-addendum search or by
+      the name of a technology agreement: not a sample of all negotiated paper.'
+    reader_check:
+      kind: expert
+      agreement: 0.94
+      compared: 250
+      sensitivity: 0.9773
+      specificity: 0.8983
+      false_yes: 12
+      false_no: 3
+      second_reader_agreement: 0.9667
+    see_also: cuad-license-grant
+    exemplars:
+    - doc_id: 0001193125-26-472933:na-ex10_8.htm
+      stratum: technology
+      filer: Earlens Corp
+      text: Customer hereby grants Tavus a royalty-free, worldwide, transferable, sublicensable, irrevocable, perpetual
+        license to use or incorporate into the Tavus Platform
+    - doc_id: 0001493152-26-053621:ex10-7.htm
+      stratum: technology
+      filer: SOAR AI, Inc.  (SOAR, SOARW)
+      text: Service Provider hereby grants to [***] a non-sublicensable, non-transferable, non-exclusive right to
+        access and use the Platform in accordance with the terms and conditions of this Agreement and each applicable
+        Order.
+    - doc_id: 0001193125-26-465668:flyx-ex10_1.htm
+      stratum: other-services
+      filer: FLYEXCLUSIVE INC.  (FLYX, FLYX-WT)
+      text: make available to the Service Provider and its designees, promptly upon the Service Provider’s request
+        and at no additional cost to the Service Provider, all software licenses, tools, systems, platforms, databases,
+        data, documentation, credentials
+  edgar-ex10-perpetual-or-irrevocable-license:
+    corpus: edgar-ex10-licences-2022
+    kind: presence
+    short_description: Perpetual or irrevocable licence (signed services and technology agreements, 2022 onward)
+    hypothesis: A licence granted in the agreement is perpetual, irrevocable, in perpetuity, indefinite or survives
+      the end without a time limit. A licence for the term or a fixed tail is absent.
+    strata:
+      all:
+        n: 275
+        present: 107
+        absent: 168
+        unclear_excluded: 0
+        prevalence: 0.3891
+        wilson95:
+        - 0.3334
+        - 0.4479
+      technology:
+        n: 155
+        present: 59
+        absent: 96
+        unclear_excluded: 0
+        prevalence: 0.3806
+        wilson95:
+        - 0.308
+        - 0.4591
+      other-services:
+        n: 120
+        present: 48
+        absent: 72
+        unclear_excluded: 0
+        prevalence: 0.4
+        wilson95:
+        - 0.3168
+        - 0.4894
+    caveat: 'MODEL-READ THROUGH A KEYWORD SCREEN. On random 250 CUAD contracts the screen and reader together agreed
+      with CUAD''s experts on 98%: sensitivity 100% (32 of 32), specificity 97%. On 60 exhibits read twice by readers
+      of different models they agreed on 98% (positive agreement 97%). The screen reached 32 of 32 expert-labelled
+      CUAD contracts, in-sample. Every ''present'' rests on a quote found verbatim in the filed text; ''absent''
+      has no quote behind it, and an exhibit the screen did not match is absent unread. Services and technology
+      agreements a public company filed as material since 2022, found by a data-processing-addendum search or by
+      the name of a technology agreement: not a sample of all negotiated paper.'
+    reader_check:
+      kind: expert
+      agreement: 0.976
+      compared: 250
+      sensitivity: 1.0
+      specificity: 0.9725
+      false_yes: 6
+      false_no: 0
+      second_reader_agreement: 0.9833
+    see_also: cuad-irrevocable-or-perpetual-license
+    exemplars:
+    - doc_id: 0001193125-26-472933:na-ex10_8.htm
+      stratum: technology
+      filer: Earlens Corp
+      text: Customer hereby grants Tavus a royalty-free, worldwide, transferable, sublicensable, irrevocable, perpetual
+        license to use or incorporate into the Tavus Platform
+    - doc_id: 0001086222-26-000100:akam10q9302026ex103.htm
+      stratum: other-services
+      filer: AKAMAI TECHNOLOGIES INC  (AKAM)
+      text: grants to Akamai an irrevocable, royalty-free, non-exclusive right and license under Vendor’s Pre-Existing
+        Intellectual Property rights
+    - doc_id: 0002161470-26-000002:ex10_2.htm
+      stratum: technology
+      filer: Holvek Technologies Corp
+      text: the Developer grants the Client a perpetual, worldwide, non-exclusive, royalty-free license to use such
+        materials as part of the Work Product.
+  edgar-ex10-affiliate-license-licensee:
+    corpus: edgar-ex10-licences-2022
+    kind: presence
+    short_description: Licence extends to the licensee's affiliates (signed services and technology agreements,
+      2022 onward)
+    hypothesis: A licence granted in the agreement is granted to the licensee and its affiliates, may be used by
+      its affiliates, or may be sublicensed to them.
+    strata:
+      all:
+        n: 275
+        present: 90
+        absent: 185
+        unclear_excluded: 0
+        prevalence: 0.3273
+        wilson95:
+        - 0.2745
+        - 0.3848
+      technology:
+        n: 155
+        present: 56
+        absent: 99
+        unclear_excluded: 0
+        prevalence: 0.3613
+        wilson95:
+        - 0.2899
+        - 0.4394
+      other-services:
+        n: 120
+        present: 34
+        absent: 86
+        unclear_excluded: 0
+        prevalence: 0.2833
+        wilson95:
+        - 0.2104
+        - 0.3697
+    caveat: 'MODEL-READ THROUGH A KEYWORD SCREEN. On random 250 CUAD contracts the screen and reader together agreed
+      with CUAD''s experts on 96%: sensitivity 100% (26 of 26), specificity 95%. On 60 exhibits read twice by readers
+      of different models they agreed on 95% (positive agreement 91%). The screen reached 26 of 26 expert-labelled
+      CUAD contracts, in-sample. Every ''present'' rests on a quote found verbatim in the filed text; ''absent''
+      has no quote behind it, and an exhibit the screen did not match is absent unread. Services and technology
+      agreements a public company filed as material since 2022, found by a data-processing-addendum search or by
+      the name of a technology agreement: not a sample of all negotiated paper.'
+    reader_check:
+      kind: expert
+      agreement: 0.956
+      compared: 250
+      sensitivity: 1.0
+      specificity: 0.9509
+      false_yes: 11
+      false_no: 0
+      second_reader_agreement: 0.95
+    see_also: cuad-affiliate-license-licensee
+    exemplars:
+    - doc_id: 0001140361-26-042809:ny20061458x9_ex10-4.htm
+      stratum: other-services
+      filer: Trinzic, Inc.  (TZIC)
+      text: Supplier hereby grants and shall procure that each Service Affiliate shall grant, to Trinzic or the
+        relevant Recipient and its Affiliates a royalty-free, non-exclusive, non-transferable
+    - doc_id: 0001086222-26-000100:akam10q9302026ex101.htm
+      stratum: technology
+      filer: AKAMAI TECHNOLOGIES INC  (AKAM)
+      text: Customer expressly grants Akamai a universal, limited royalty-free, and affiliate sublicensable license
+        to continue the use of such Customer Intellectual Property
+    - doc_id: 0001493152-26-048438:ex10-11.htm
+      stratum: other-services
+      filer: LIS Technologies Inc
+      text: 'Laser Isotope Separation Technologies, Inc. and its subsidiaries and affiliates, (“LIST”). LIST and
+        Company agree as follows:'
+  edgar-ex10-license-grant-sublicensable:
+    corpus: edgar-ex10-licences-2022
+    kind: presence
+    short_description: Licensee may sublicense (signed services and technology agreements, 2022 onward)
+    hypothesis: 'Of agreements with a licence grant: the licensee may expressly grant sublicences (to anyone, including
+      affiliates, contractors or end users).'
+    strata:
+      all:
+        n: 200
+        present: 83
+        absent: 117
+        unclear_excluded: 0
+        prevalence: 0.415
+        wilson95:
+        - 0.3489
+        - 0.4843
+        not_applicable: 75
+      technology:
+        n: 116
+        present: 49
+        absent: 67
+        unclear_excluded: 0
+        prevalence: 0.4224
+        wilson95:
+        - 0.3364
+        - 0.5134
+        not_applicable: 39
+      other-services:
+        n: 84
+        present: 34
+        absent: 50
+        unclear_excluded: 0
+        prevalence: 0.4048
+        wilson95:
+        - 0.3062
+        - 0.5117
+        not_applicable: 36
+    caveat: 'CONDITIONAL: a share of the agreements with the term, never of all. The detail: two readers gave the
+      same answer in 43 of 44 exhibits where both found the term. MODEL-READ THROUGH A KEYWORD SCREEN. On random
+      250 CUAD contracts the screen and reader together agreed with CUAD''s experts on 94%: sensitivity 98% (129
+      of 132), specificity 90%. On 60 exhibits read twice by readers of different models they agreed on 97% (positive
+      agreement 98%). The screen reached 132 of 132 expert-labelled CUAD contracts, in-sample. Every ''present''
+      rests on a quote found verbatim in the filed text; ''absent'' has no quote behind it, and an exhibit the screen
+      did not match is absent unread. Services and technology agreements a public company filed as material since
+      2022, found by a data-processing-addendum search or by the name of a technology agreement: not a sample of
+      all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 0.9773
+      compared: 44
+    see_also: edgar-ex10-license-grant
+    exemplars:
+    - doc_id: 0001193125-26-472933:na-ex10_8.htm
+      stratum: technology
+      filer: Earlens Corp
+      text: Customer hereby grants Tavus a royalty-free, worldwide, transferable, sublicensable, irrevocable, perpetual
+        license to use or incorporate into the Tavus Platform
+    - doc_id: 0001140361-26-042809:ny20061458x9_ex10-4.htm
+      stratum: other-services
+      filer: Trinzic, Inc.  (TZIC)
+      text: royalty-free, non-exclusive, non-transferable (except as set out in Section 9.06), non-sub-licensable
+        (except to subcontractors permitted under this Agreement) license during the Term to use the Intellectual
+        Property controlled by the Recipient
+    - doc_id: 0001086222-26-000100:akam10q9302026ex101.htm
+      stratum: technology
+      filer: AKAMAI TECHNOLOGIES INC  (AKAM)
+      text: Customer expressly grants Akamai a universal, limited royalty-free, and affiliate sublicensable license
+        to continue the use of such Customer Intellectual Property for the corresponding Project Plan.
+  edgar-ex10-perpetual-or-irrevocable-license-perpetual:
+    corpus: edgar-ex10-licences-2022
+    kind: presence
+    short_description: Perpetual (not only irrevocable) licence (signed services and technology agreements, 2022
+      onward)
+    hypothesis: 'Of agreements with a perpetual or irrevocable licence: the licence is perpetual (alone or also
+      irrevocable), rather than only irrevocable.'
+    strata:
+      all:
+        n: 107
+        present: 94
+        absent: 13
+        unclear_excluded: 0
+        prevalence: 0.8785
+        wilson95:
+        - 0.8032
+        - 0.9276
+        not_applicable: 168
+      technology:
+        n: 59
+        present: 56
+        absent: 3
+        unclear_excluded: 0
+        prevalence: 0.9492
+        wilson95:
+        - 0.8608
+        - 0.9826
+        not_applicable: 96
+      other-services:
+        n: 48
+        present: 38
+        absent: 10
+        unclear_excluded: 0
+        prevalence: 0.7917
+        wilson95:
+        - 0.6574
+        - 0.8827
+        not_applicable: 72
+    caveat: 'CONDITIONAL: a share of the agreements with the term, never of all. The detail: two readers gave the
+      same answer in 18 of 18 exhibits where both found the term. MODEL-READ THROUGH A KEYWORD SCREEN. On random
+      250 CUAD contracts the screen and reader together agreed with CUAD''s experts on 98%: sensitivity 100% (32
+      of 32), specificity 97%. On 60 exhibits read twice by readers of different models they agreed on 98% (positive
+      agreement 97%). The screen reached 32 of 32 expert-labelled CUAD contracts, in-sample. Every ''present'' rests
+      on a quote found verbatim in the filed text; ''absent'' has no quote behind it, and an exhibit the screen
+      did not match is absent unread. Services and technology agreements a public company filed as material since
+      2022, found by a data-processing-addendum search or by the name of a technology agreement: not a sample of
+      all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 1.0
+      compared: 18
+    see_also: edgar-ex10-perpetual-or-irrevocable-license
+    exemplars:
+    - doc_id: 0001193125-26-472933:na-ex10_8.htm
+      stratum: technology
+      filer: Earlens Corp
+      text: Customer hereby grants Tavus a royalty-free, worldwide, transferable, sublicensable, irrevocable, perpetual
+        license to use or incorporate into the Tavus Platform
+    - doc_id: 0002161470-26-000002:ex10_2.htm
+      stratum: technology
+      filer: Holvek Technologies Corp
+      text: the Developer grants the Client a perpetual, worldwide, non-exclusive, royalty-free license to use such
+        materials as part of the Work Product.
+    - doc_id: 0000950103-26-015848:dp255212_ex1004.htm
+      stratum: other-services
+      filer: HERTZ GLOBAL HOLDINGS, INC  (HTZ, HTZWW)
+      text: Oro hereby grants to THC and its Affiliates a perpetual, irrevocable, royalty-free, fully paid up, non-transferable
+        (except as set forth in Section 11.02),

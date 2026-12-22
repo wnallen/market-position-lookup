@@ -7,6 +7,24 @@ that were not published; the candidates table in `README.md` carries their concl
 
 - **Unreleased**
 
+  - **2026-12-22** — licence grants in signed agreements: 322 -> 327 positions, 18 -> 19
+    corpora; no existing figure moved (three new concepts in `concepts.yaml` add sibling and
+    divergence lines to the CUAD queries). `scripts/build_index_ex10_licences.py` (corpus
+    `edgar-ex10-licences-2022`) screens every exhibit of the 275 EX-10 relationships and every
+    CUAD contract for licence, permission-to-use, transfer-limit, perpetual/irrevocable and
+    affiliate words and reads only the passages found, under
+    `references/ex10-licences-rubric.md`, fixed before reading. First readings by claude-opus
+    of 289 exhibits and the 236 screened CUAD contracts of a random 250, mixed blind; 60 random
+    screened exhibits read again blind by claude-sonnet. CUAD check on 250: licence grant 235
+    (94%), sensitivity 129/132, specificity 106/118; perpetual or irrevocable 244 (97.6%),
+    32/32, 212/218; affiliate licensee 239 (95.6%), 26/26, 213/224; non-transferable 223
+    (89.2%), under the 90% gate, so `edgar-ex10-non-transferable-license` is WITHHELD. Second
+    reader: 58/60, 60/60, 59/60 and 57/60; sublicensable 43/44, perpetual-or-irrevocable kind
+    18/18. No quote failed its check. Figures: a licence grant in 200 of 275 relationships
+    (72.7%, 95% CI 67.2% to 77.7%); perpetual or irrevocable in 107 (38.9%); extended to the
+    licensee's affiliates in 90 (32.7%). Of licence grants, 83 of 200 let the licensee
+    sublicense; of perpetual-or-irrevocable licences, 94 of 107 are perpetual.
+
   - **2026-12-21** — customer no-solicit, covenant not to sue and ROFR in signed agreements:
     315 -> 322 positions, 17 -> 18 corpora; no existing figure moved (three new concepts in
     `concepts.yaml` add sibling and divergence lines to the CUAD queries).

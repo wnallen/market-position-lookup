@@ -223,6 +223,12 @@ page still matches the index.
   (covenant not to sue) and 95% (ROFR); a blind second reader of a different model on 60
   exhibits agreed on 98% or more. Third-party beneficiary reached 89% against CUAD, under the
   90% gate, and is withheld.
+  (16) Licence grants in the same agreements — the 275 relationships of (7), SCREENED on
+  2026-12-22 for licence, permission-to-use, transfer, perpetual and affiliate words and
+  MODEL-READ under a rubric fixed beforehand; a random 250 CUAD contracts read as a check.
+  Licence grant 94% agreement with CUAD's experts, perpetual or irrevocable 98%, affiliate
+  licensee 96%; a blind second reader of a different model on 60 exhibits agreed on 91% or more.
+  Non-transferable licence reached 89% against CUAD, under the 90% gate, and is withheld.
 - **Statistics:** per position × stratum: present-share and addressed-either-way share, each with
   a Wilson 95% score interval. Contradiction is reported separately from silence — an active
   counter-position in market drafts is negotiation-relevant information that a bare presence rate
@@ -445,6 +451,8 @@ market-position-lookup/               # the repository, named for the skill
 │   ├── ex10-excl-uncap-transition-audit.json # reader against CUAD's experts per term; second-reader agreement; what was indexed and withheld
 │   ├── edgar-ex10-rare-clauses-readings.yaml # the screen, 288 screened exhibits read, 60 read twice, and 483 screened CUAD contracts read as a check
 │   ├── ex10-rare-clauses-audit.json  # reader against CUAD's experts on all 510 per term; second-reader agreement; what was indexed and withheld
+│   ├── edgar-ex10-licences-readings.yaml # the screen, 289 screened exhibits read, 60 read twice, and 236 screened CUAD contracts of a random 250 read as a check
+│   ├── ex10-licences-audit.json      # reader against CUAD's experts per term; second-reader agreement; what was indexed and withheld
 │   ├── edgar-nda-residuals-readings.yaml # the 143 deal NDAs read again for residuals, with 30 blind second readings
 │   ├── vendor-reharvest.yaml         # vendors re-read from their current documents: batches, readings and what moved
 │   ├── vendor-tranche.yaml           # vendors added on 2026-12-20: both readings, the adjudication, what was not obtained
@@ -467,6 +475,7 @@ market-position-lookup/               # the repository, named for the skill
 │   ├── ex10-coc-tfc-mfn-rubric.md    # the fixed rubric for early termination for convenience, change of control and MFN
 │   ├── ex10-excl-uncap-transition-rubric.md # the fixed rubric for exclusive dealing, uncapped liability and transition assistance
 │   ├── ex10-rare-clauses-rubric.md   # the fixed rubric for customer no-solicit, third-party beneficiary, covenant not to sue and ROFR
+│   ├── ex10-licences-rubric.md       # the fixed rubric for licence grant, non-transferable, perpetual or irrevocable, and affiliate licensee
 │   ├── nda-residuals-rubric.md       # the fixed rubric for residuals in the deal NDAs
 │   ├── adjudication-rubric.md        # the rubric the two adjudicators followed on reader-vs-expert disagreements
 │   ├── vendor-harvest-protocol.md    # per-vendor harvest + extraction rubric
@@ -493,6 +502,7 @@ market-position-lookup/               # the repository, named for the skill
     ├── build_index_ex10_coc_tfc_mfn.py # the screened early-termination, change-of-control and MFN reading, checked on CUAD: prepare | collect | build
     ├── build_index_ex10_excl_uncap_transition.py # the screened exclusivity, uncapped-liability and transition reading, checked on CUAD: prepare | collect | build
     ├── build_index_ex10_rare_clauses.py # the screened customer no-solicit, third-party beneficiary, covenant-not-to-sue and ROFR reading, checked on all of CUAD: prepare | collect | build
+    ├── build_index_ex10_licences.py  # the screened licence reading, checked on CUAD: prepare | collect | build
     ├── build_index_nda_residuals.py  # the residuals reading of the deal NDAs: prepare | collect (build_index_nda_edgar.py builds it)
     ├── vendor_dpa_terms.py           # the vendors' DPAs read for their terms: prepare | collect (first reading, and the seeded second)
     ├── rebuild_check.py              # the whole rebuild recipe in a scratch copy, compared with the shipped index and audits
@@ -583,6 +593,7 @@ has the current figures.
 | Indemnity terms and acceptance in signed agreements | Unreleased (2026-12-19) | The 275 relationships read again for an indemnity's own limit, the general cap, a basket, claim notice, late notice, control of the defence, consent to settle, an acceptance procedure, deemed acceptance and exit after repeated failure: 12 `edgar-ex10-*` positions (corpus `edgar-ex10-indemnity-acceptance-2022`); the acceptance gap closed and the indemnity-cap gap narrowed to amounts. Not yet part of `review_contract.py` |
 | Non-disparagement in signed agreements | Unreleased (2026-12-21) | The 275 relationships screened for a fixed word list and the passages read for a covenant on statements and whether it binds both: 2 `edgar-ex10-*` positions (corpus `edgar-ex10-nondisparagement-2022`); the screen and reader scored against CUAD's experts on all 510 contracts, and the CUAD-scope term withheld at 87% agreement. Not yet part of `review_contract.py` |
 | Early termination for convenience and change of control in signed agreements | Unreleased (2026-12-21) | The 275 relationships screened per term and the passages read for an early exit without cause (holder, scope, notice, fee) and a change-of-control trigger (and whether it gives a termination right): 7 `edgar-ex10-*` positions (corpus `edgar-ex10-coc-tfc-mfn-2022`); each term scored against CUAD's experts; MFN withheld at 71% sensitivity, and the whole-agreement scope share withheld at 90% second-reader agreement (just under the gate). Not yet part of `review_contract.py` |
+| Licence grants in signed agreements | Unreleased (2026-12-22) | The 275 relationships screened and the passages read for licence grants: 5 `edgar-ex10-*` positions (corpus `edgar-ex10-licences-2022`); each term scored against CUAD's experts on a random 250; non-transferable licence withheld at 89% agreement. Not yet part of `review_contract.py` |
 | Customer no-solicit, covenant not to sue and ROFR in signed agreements | Unreleased (2026-12-21) | The 275 relationships screened per term and the passages read for four rare CUAD clauses: 7 `edgar-ex10-*` positions (corpus `edgar-ex10-rare-clauses-2022`); each term scored against CUAD's experts on all 510 contracts; third-party beneficiary withheld at 89% agreement. Not yet part of `review_contract.py` |
 | Transition assistance in signed agreements | Unreleased (2026-12-21) | The 275 relationships screened per term and the passages read for exclusive dealing, uncapped liability and transition assistance: 2 `edgar-ex10-*` positions (corpus `edgar-ex10-excl-uncap-transition-2022`); exclusive dealing withheld at 75% CUAD specificity and uncapped liability at 42% CUAD sensitivity (CUAD's label also counts consequential-damages carve-outs). Not yet part of `review_contract.py` |
 | Payment terms in signed agreements | Unreleased (2026-12-19) | The 275 relationships read again for payment period, late-payment interest, withholding of disputed amounts, suspension for non-payment, taxes, withholding gross-up and fee increases: 10 `edgar-ex10-*` positions (corpus `edgar-ex10-payment-2022`); three known gaps closed. Not yet part of `review_contract.py` |

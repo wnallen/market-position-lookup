@@ -35,6 +35,7 @@ vintage:
   edgar-ex10-coc-tfc-mfn-2022: {label: "agreements filed 2022 to November 2026", end: 2026}
   edgar-ex10-excl-uncap-transition-2022: {label: "agreements filed 2022 to November 2026", end: 2026}
   edgar-ex10-rare-clauses-2022: {label: "agreements filed 2022 to November 2026", end: 2026}
+  edgar-ex10-licences-2022: {label: "agreements filed 2022 to November 2026", end: 2026}
 
 corpus_short:
   contractnli-v1: ContractNLI
@@ -55,6 +56,7 @@ corpus_short:
   edgar-ex10-coc-tfc-mfn-2022: EDGAR 2022+ early termination, change of control
   edgar-ex10-excl-uncap-transition-2022: EDGAR 2022+ transition assistance
   edgar-ex10-rare-clauses-2022: EDGAR 2022+ customer no-solicit, third-party rights, no-challenge, ROFR
+  edgar-ex10-licences-2022: EDGAR 2022+ licence grants and terms
 
 topics:
   - id: liability
@@ -173,9 +175,12 @@ topics:
     title: IP ownership and licence scope
     also: [license grant, work product, source code escrow, reverse engineering]
     positions: [cuad-ip-ownership-assignment, edgar-ex10-ip-ownership-assignment, cuad-joint-ip-ownership, cuad-license-grant,
+                edgar-ex10-license-grant, edgar-ex10-license-grant-sublicensable,
                 cuad-non-transferable-license, cuad-affiliate-license-licensor,
-                cuad-affiliate-license-licensee, cuad-unlimited-all-you-can-eat-license,
-                cuad-irrevocable-or-perpetual-license, cuad-source-code-escrow, edgar-ex10-source-code-escrow, nda-15, nda-11,
+                cuad-affiliate-license-licensee, edgar-ex10-affiliate-license-licensee,
+                cuad-unlimited-all-you-can-eat-license,
+                cuad-irrevocable-or-perpetual-license, edgar-ex10-perpetual-or-irrevocable-license,
+                edgar-ex10-perpetual-or-irrevocable-license-perpetual, cuad-source-code-escrow, edgar-ex10-source-code-escrow, nda-15, nda-11,
                 edgar-nda-15, edgar-nda-11]
   - id: commercial
     title: Commitments, pricing and audit

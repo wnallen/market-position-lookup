@@ -1447,6 +1447,76 @@ class Ex10ExclUncapTransition(unittest.TestCase):
             self.assertIn("CONDITIONAL", self.pos["edgar-ex10-transition-assistance-paid"]["caveat"])
 
 
+class Ex10RenewalNotice(unittest.TestCase):
+    """The EX-10 relationships screened and read for a notice period to stop (or exercise) a
+    renewal and its days, checked against CUAD's experts on all 510 contracts (the days against
+    the days parsed from CUAD's spans) and by a blind second reader of another model."""
+
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, SCRIPTS)
+        import build_index_ex10_renewal_notice as b
+        cls.b = b
+        cls.rd = b.load()
+        with open(os.path.join(ROOT, "data", "ex10-renewal-notice-audit.json")) as f:
+            cls.audit = json.load(f)
+        cls.pos = {k: v for k, v in P.items() if v["corpus"] == b.CORPUS_ID}
+
+    def test_audit_and_figures_follow_from_the_readings(self):
+        b = self.b
+        self.assertEqual(json.loads(json.dumps(b.second_reader_check(self.rd))), self.audit["second_reader"])
+        self.assertEqual(json.loads(json.dumps(b.cuad_check(self.rd))), self.audit["cuad_check"])
+        recs = b.records(self.rd)
+        positions, withheld = b.build_positions(recs, self.audit)
+        self.assertEqual(json.loads(json.dumps(positions)), json.loads(json.dumps(self.pos)))
+        self.assertEqual(sorted(positions), self.audit["indexed"])
+        self.assertEqual(withheld, self.audit["withheld"])
+        self.assertEqual(len(recs), C[b.CORPUS_ID]["n_documents"])
+
+    def test_the_screen_and_the_readings_cover_everything(self):
+        b = self.b
+        scr = self.rd["edgar_screen"]
+        screened = {k for k, v in scr.items() if v["matched"]}
+        self.assertEqual({r["id"] for r in self.rd["readings"]}, screened)
+        self.assertEqual(len({s["id"] for s in self.rd["second_readings"]}), b.SECOND_READS)
+        self.assertLessEqual({s["id"] for s in self.rd["second_readings"]}, screened)
+        cal = self.rd["cuad_calibration"]
+        self.assertEqual(len(cal), 510)
+        self.assertEqual(sum(1 for c in cal if c["sample"]), b.CUAD_SAMPLE)
+        firsts = {r["id"]: r["reader_model"] for r in self.rd["readings"]}
+        for s in self.rd["second_readings"]:
+            self.assertNotEqual(s["reader_model"], firsts[s["id"]], s["id"])
+        for f, (pat, pad) in b.SCREENS.items():
+            self.assertEqual(self.rd["screen"]["patterns"][f], {"pattern": pat, "pad_characters": pad})
+
+    def test_the_gates_and_the_caveats(self):
+        b = self.b
+        for f in b.FIELDS:
+            c = self.audit["cuad_check"][f]
+            want = (c["specificity"] >= 0.80 if f in b.NARROWER else
+                    c["agreement"] >= 0.90 and c["sensitivity"] >= 0.80 and c["specificity"] >= 0.80)
+            self.assertEqual(c["passed"], want, f)
+        for f in b.FIELDS:
+            pid = b.SHORT[f][0]
+            if not self.audit["cuad_check"][f]["passed"]:
+                self.assertFalse([p for p in self.pos if p.startswith(pid)], f)
+        for pid, p in self.pos.items():
+            self.assertIn("MODEL-READ", p["caveat"], pid)
+            self.assertIn(p.get("see_also"), set(P) | {None}, pid)
+            a = p["strata"]["all"]
+            for key in ("n", "present", "absent"):
+                if key in a:
+                    self.assertEqual(p["strata"]["technology"][key] + p["strata"]["other-services"][key], a[key],
+                                     f"{pid}/{key}")
+        d = self.audit["cuad_check"]["notice_days"]
+        if d["compared"] >= b.DAYS_MIN:
+            self.assertEqual(d["passed"], d["agreement"] >= b.DAYS_AGREEMENT)
+        self.assertEqual(b.NOTICE[0] in self.pos, b.NOTICE[0] not in self.audit["withheld"])
+        for pid in b.CONDITIONAL:
+            if pid in self.pos:
+                self.assertIn("CONDITIONAL", self.pos[pid]["caveat"], pid)
+
+
 class Ex10Licences(unittest.TestCase):
     """The EX-10 relationships screened and read for a licence grant and whether a licence is
     non-transferable, perpetual or irrevocable, or extends to the licensee's affiliates. Each term

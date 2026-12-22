@@ -7,6 +7,22 @@ that were not published; the candidates table in `README.md` carries their concl
 
 - **Unreleased**
 
+  - **2026-12-22** — renewal notice period in signed agreements: 327 -> 330 positions, 19 -> 20
+    corpora; no existing figure moved (a new `renewal-notice` concept and the 2022-onward days
+    added to `renewal-notice-period` add sibling and divergence lines to the CUAD queries).
+    `scripts/build_index_ex10_renewal_notice.py` (corpus `edgar-ex10-renewal-notice-2022`)
+    screens every exhibit of the 275 EX-10 relationships and every CUAD contract for renewal,
+    expiry and continuation words (screen recall on CUAD's expert positives, in-sample: 111/111)
+    and reads only the passages found, under `references/ex10-renewal-notice-rubric.md`, fixed
+    before reading. First readings by claude-opus of 288 exhibits and the 452 screened CUAD
+    contracts, mixed blind; 60 random screened exhibits read again blind by claude-sonnet. CUAD
+    check on all 510: 466 agree (91.4%), sensitivity 103/111, specificity 363/399; the days
+    matched the days parsed from CUAD's expert spans exactly in 93 of 95 (gate 80% on ten or
+    more). Second reader: 58/60, kind 23/23, days 21/21. No quote failed its check. Figures: a
+    renewal notice period in 126 of 275 relationships (45.8%, 95% CI 40.0% to 51.7%); of them 99
+    renew automatically unless notice is given (78.6%); days p25 30, median 90, p75 90 (110
+    parsed). Who must give the notice is not recorded; every caveat says so.
+
   - **2026-12-22** — licence grants in signed agreements: 322 -> 327 positions, 18 -> 19
     corpora; no existing figure moved (three new concepts in `concepts.yaml` add sibling and
     divergence lines to the CUAD queries). `scripts/build_index_ex10_licences.py` (corpus

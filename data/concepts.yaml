@@ -24,7 +24,10 @@ concepts:
   sla-credits-sole-remedy: [vendor-sla-credits-sole-remedy, edgar-tech-sla-credits-sole-remedy]
   sla-termination-right: [vendor-sla-termination-right, edgar-tech-sla-termination-right]
   auto-renewal: [cuad-renewal-term, vendor-auto-renewal, edgar-ex10-renewal-term]
-  renewal-notice-period: [cuad-renewal-notice-magnitude, vendor-renewal-notice-magnitude]
+  renewal-notice-period: [cuad-renewal-notice-magnitude, vendor-renewal-notice-magnitude,
+    edgar-ex10-renewal-notice-magnitude]
+  # the 2022-onward reading leaves out a contract terminable on notice from the start, which CUAD sometimes counts
+  renewal-notice: [cuad-notice-period-to-terminate-renewal, edgar-ex10-renewal-notice]
   # the 2022-onward signed agreements count only an EARLY exit without cause (at any time or
   # on notice before the term ends); a right not to renew is not counted
   termination-for-convenience: [cuad-termination-for-convenience, vendor-customer-tfc,

@@ -828,6 +828,35 @@ corpora:
       of agreements with the term, never of all.
     - 'Population: what public companies filed as material and what the searches found; exhibits over 45,000 words
       were never read by the first lens. The unit is a relationship between two parties.'
+  edgar-ex10-renewal-notice-2022:
+    name: 'EDGAR signed services and technology agreements, 2022 onward: renewal notice period'
+    measurement: model-extracted
+    citation: The relationships of the edgar-ex10-2022 corpus (EX-10 exhibits filed on SEC EDGAR since 2022-01-01),
+      every exhibit screened and the passages found read under references/ex10-renewal-notice-rubric.md; checked
+      against CUAD's experts and by a second reader of a different model on a random 60 exhibits
+    license: facts extracted from public SEC filings; quotes are brief excerpts for audit
+    n_documents: 275
+    contract_type: signed services and technology agreements filed as material contracts (US filers)
+    exhibits_read: 288
+    positions_withheld: {}
+    strata_definitions:
+      all: All 275 commercial relationships with governing terms on file
+      technology: Software, cloud, data, compute, platform or outsourced technology services, n=155
+      other-services: Other services (clinical, logistics, administration, marketing), n=120
+    calibration_notes:
+    - 'SCREENED, THEN MODEL-READ: every exhibit was searched for fixed word lists, one per term; only passages near
+      a match were read (288 of 295 exhibits). An exhibit without a match is absent unread. Screen recall on CUAD
+      is in-sample.'
+    - 'CUAD CHECK: renewal notice 91% agreement, sensitivity 93%, specificity 91% (all 510). A term is indexed only
+      at 90% agreement and 80% sensitivity and specificity.'
+    - 'SECOND READER: 60 random screened exhibits read again, blind, by a different model. Withheld: none.'
+    - RENEWAL NOTICE is notice before the end of a term to stop a renewal or continuation, or to renew; early termination
+      on notice during a fixed term is not counted (see edgar-ex10-early-termination-for-convenience).
+    - 'CUAD DAYS: the reader''s days matched the days parsed from CUAD''s expert spans exactly in 93 of 95 contracts.'
+    - CONDITIONAL positions (whether the term renews automatically; the days of notice) are shares of agreements
+      with the term, never of all.
+    - 'Population: what public companies filed as material and what the searches found; exhibits over 45,000 words
+      were never read by the first lens. The unit is a relationship between two parties.'
 built: '2026-12-22'
 positions:
   nda-1:
@@ -46590,3 +46619,237 @@ positions:
       filer: HERTZ GLOBAL HOLDINGS, INC  (HTZ, HTZWW)
       text: Oro hereby grants to THC and its Affiliates a perpetual, irrevocable, royalty-free, fully paid up, non-transferable
         (except as set forth in Section 11.02),
+  edgar-ex10-renewal-notice:
+    corpus: edgar-ex10-renewal-notice-2022
+    kind: presence
+    short_description: Notice period to stop (or exercise) a renewal (signed services and technology agreements,
+      2022 onward)
+    hypothesis: The agreement sets a period of notice, before the end of a term, that a party must give to stop
+      it renewing or continuing, or to renew or extend it. Early termination on notice during a fixed term, a contract
+      terminable on notice from the start, and a renewal with no notice period are absent.
+    strata:
+      all:
+        n: 275
+        present: 126
+        absent: 149
+        unclear_excluded: 0
+        prevalence: 0.4582
+        wilson95:
+        - 0.4003
+        - 0.5172
+      technology:
+        n: 155
+        present: 79
+        absent: 76
+        unclear_excluded: 0
+        prevalence: 0.5097
+        wilson95:
+        - 0.4317
+        - 0.5872
+      other-services:
+        n: 120
+        present: 47
+        absent: 73
+        unclear_excluded: 0
+        prevalence: 0.3917
+        wilson95:
+        - 0.309
+        - 0.4811
+    caveat: 'MODEL-READ THROUGH A KEYWORD SCREEN. On all 510 CUAD contracts the screen and reader together agreed
+      with CUAD''s experts on 91%: sensitivity 93% (103 of 111), specificity 91%. On 60 exhibits read twice by readers
+      of different models they agreed on 97% (positive agreement 96%). The screen reached 111 of 111 expert-labelled
+      CUAD contracts, in-sample. WHO GIVES THE NOTICE IS NOT RECORDED: most clauses let either party give it, but
+      some bind only the customer or only the supplier; no figure here says which. Every ''present'' rests on a
+      quote found verbatim in the filed text; ''absent'' has no quote behind it, and an exhibit the screen did not
+      match is absent unread. Services and technology agreements a public company filed as material since 2022,
+      found by a data-processing-addendum search or by the name of a technology agreement: not a sample of all negotiated
+      paper.'
+    reader_check:
+      kind: expert
+      agreement: 0.9137
+      compared: 510
+      sensitivity: 0.9279
+      specificity: 0.9098
+      false_yes: 36
+      false_no: 8
+      second_reader_agreement: 0.9667
+    see_also: cuad-notice-period-to-terminate-renewal
+    exemplars:
+    - doc_id: 0001193125-26-472933:na-ex10_8.htm
+      stratum: technology
+      filer: Earlens Corp
+      text: Either party may initiate renewal discussions no later than sixty (60) days prior to the end of the
+        Initial Term. Renewal is subject to a separate written agreement executed by both parties.
+    - doc_id: 0001935799-26-000024:ex1010-tdctechnologyservic.htm
+      stratum: technology
+      filer: Bally's Chicago, Inc.
+      text: upon the same terms and conditions, with Lessee or Lessor to deliver written notice of its request to
+        exercise an option to renew no less than ninety (90) days prior to the end of the Phase 2 Term, or then-current
+        Extension Term.
+    - doc_id: 0001213900-26-120630:ea031102801ex10-4.htm
+      stratum: technology
+      filer: Quanome Technologies, Inc.  (QNME)
+      text: Renewal. Not later than six (6) months prior to expiry of the Commitment Term of an Order, either Party
+        may initiate renewal negotiations
+  edgar-ex10-renewal-notice-auto-renews:
+    corpus: edgar-ex10-renewal-notice-2022
+    kind: presence
+    short_description: Renewal notice is notice of non-renewal (the term renews automatically) (signed services
+      and technology agreements, 2022 onward)
+    hypothesis: 'Of agreements with a renewal notice period: the agreement renews or continues automatically unless
+      notice is given, rather than notice being needed to renew.'
+    strata:
+      all:
+        n: 126
+        present: 99
+        absent: 27
+        unclear_excluded: 0
+        prevalence: 0.7857
+        wilson95:
+        - 0.7062
+        - 0.8483
+        not_applicable: 149
+      technology:
+        n: 79
+        present: 56
+        absent: 23
+        unclear_excluded: 0
+        prevalence: 0.7089
+        wilson95:
+        - 0.6009
+        - 0.7975
+        not_applicable: 76
+      other-services:
+        n: 47
+        present: 43
+        absent: 4
+        unclear_excluded: 0
+        prevalence: 0.9149
+        wilson95:
+        - 0.8007
+        - 0.9664
+        not_applicable: 73
+    caveat: 'CONDITIONAL: a share of the agreements with the term, never of all. The detail: two readers gave the
+      same answer in 23 of 23 exhibits where both found the term. MODEL-READ THROUGH A KEYWORD SCREEN. On all 510
+      CUAD contracts the screen and reader together agreed with CUAD''s experts on 91%: sensitivity 93% (103 of
+      111), specificity 91%. On 60 exhibits read twice by readers of different models they agreed on 97% (positive
+      agreement 96%). The screen reached 111 of 111 expert-labelled CUAD contracts, in-sample. WHO GIVES THE NOTICE
+      IS NOT RECORDED: most clauses let either party give it, but some bind only the customer or only the supplier;
+      no figure here says which. Every ''present'' rests on a quote found verbatim in the filed text; ''absent''
+      has no quote behind it, and an exhibit the screen did not match is absent unread. Services and technology
+      agreements a public company filed as material since 2022, found by a data-processing-addendum search or by
+      the name of a technology agreement: not a sample of all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 1.0
+      compared: 23
+    see_also: edgar-ex10-renewal-notice
+    exemplars:
+    - doc_id: 0001941536-26-000040:exhibit101toq3formxbridg.htm
+      stratum: other-services
+      filer: Bridger Aerospace Group Holdings, Inc.  (BAER, BAERW)
+      text: this Agreement shall renew with respect to the applicable Aircraft for one additional five (5)-year
+        term (the “Renewal Term”), unless either Party provides the other Party with written notice of its intent
+        not to renew at least six (6) months prior to expiration of the Initial Term.
+    - doc_id: 0001086222-26-000100:akam10q9302026ex103.htm
+      stratum: other-services
+      filer: AKAMAI TECHNOLOGIES INC  (AKAM)
+      text: the term of this Agreement shall automatically renew for successive 30-day periods unless or until (i)
+        either party terminates this Agreement by providing written notice thereof to the other no later than [***]
+        prior to the then-current 30-day extension period
+    - doc_id: 0001493152-26-049569:ex10-1.htm
+      stratum: technology
+      filer: XMax Inc.  (XMAX)
+      text: renewal is for successive one-year periods unless either party gives notice of non-renewal at least
+        thirty days before expiry
+  edgar-ex10-renewal-notice-magnitude:
+    corpus: edgar-ex10-renewal-notice-2022
+    kind: distribution
+    short_description: Renewal notice period (days) (signed services and technology agreements, 2022 onward)
+    hypothesis: 'Of agreements with a renewal notice period: the days of notice, where one number is stated (a month
+      counted as 30 days, a week as 7).'
+    strata:
+      all:
+        n_present: 126
+        n_parsed: 110
+        coverage: 0.873
+        unit: days
+        p25: 30.0
+        p50: 90.0
+        p75: 90.0
+        min: 30
+        max: 720
+        top_values:
+        - - 90
+          - 46
+        - - 30
+          - 30
+        - - 60
+          - 11
+        - - 180
+          - 9
+        - - 120
+          - 4
+        - - 360
+          - 4
+      technology:
+        n_present: 79
+        n_parsed: 72
+        coverage: 0.9114
+        unit: days
+        p25: 30.0
+        p50: 90.0
+        p75: 90.0
+        min: 30
+        max: 360
+        top_values:
+        - - 90
+          - 33
+        - - 30
+          - 20
+        - - 60
+          - 9
+        - - 180
+          - 6
+        - - 120
+          - 2
+        - - 360
+          - 2
+      other-services:
+        n_present: 47
+        n_parsed: 38
+        coverage: 0.8085
+        unit: days
+        p25: 33.75
+        p50: 90.0
+        p75: 165.0
+        min: 30
+        max: 720
+        top_values:
+        - - 90
+          - 13
+        - - 30
+          - 10
+        - - 180
+          - 3
+        - - 540
+          - 3
+        - - 60
+          - 2
+        - - 120
+          - 2
+    caveat: 'The number: two readers gave the same one in 21 of 21 exhibits where both gave one; against the days
+      parsed from CUAD''s expert spans it matched exactly in 93 of 95. MODEL-READ THROUGH A KEYWORD SCREEN. On all
+      510 CUAD contracts the screen and reader together agreed with CUAD''s experts on 91%: sensitivity 93% (103
+      of 111), specificity 91%. On 60 exhibits read twice by readers of different models they agreed on 97% (positive
+      agreement 96%). The screen reached 111 of 111 expert-labelled CUAD contracts, in-sample. WHO GIVES THE NOTICE
+      IS NOT RECORDED: most clauses let either party give it, but some bind only the customer or only the supplier;
+      no figure here says which. Every ''present'' rests on a quote found verbatim in the filed text; ''absent''
+      has no quote behind it, and an exhibit the screen did not match is absent unread. Services and technology
+      agreements a public company filed as material since 2022, found by a data-processing-addendum search or by
+      the name of a technology agreement: not a sample of all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 1.0
+      compared: 21
+    source_presence_position: edgar-ex10-renewal-notice

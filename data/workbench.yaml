@@ -36,6 +36,7 @@ vintage:
   edgar-ex10-excl-uncap-transition-2022: {label: "agreements filed 2022 to November 2026", end: 2026}
   edgar-ex10-rare-clauses-2022: {label: "agreements filed 2022 to November 2026", end: 2026}
   edgar-ex10-licences-2022: {label: "agreements filed 2022 to November 2026", end: 2026}
+  edgar-ex10-renewal-notice-2022: {label: "agreements filed 2022 to November 2026", end: 2026}
 
 corpus_short:
   contractnli-v1: ContractNLI
@@ -57,6 +58,7 @@ corpus_short:
   edgar-ex10-excl-uncap-transition-2022: EDGAR 2022+ transition assistance
   edgar-ex10-rare-clauses-2022: EDGAR 2022+ customer no-solicit, third-party rights, no-challenge, ROFR
   edgar-ex10-licences-2022: EDGAR 2022+ licence grants and terms
+  edgar-ex10-renewal-notice-2022: EDGAR 2022+ renewal notice period
 
 topics:
   - id: liability
@@ -94,7 +96,8 @@ topics:
     positions: [vendor-auto-renewal, vendor-renewal-notice-magnitude,
                 vendor-renewal-price-increase-cap, cuad-renewal-term, edgar-ex10-renewal-term, cuad-renewal-term-magnitude,
                 cuad-initial-term-magnitude, cuad-notice-period-to-terminate-renewal,
-                cuad-renewal-notice-magnitude]
+                cuad-renewal-notice-magnitude, edgar-ex10-renewal-notice, edgar-ex10-renewal-notice-auto-renews,
+                edgar-ex10-renewal-notice-magnitude]
   - id: termination
     title: Termination and exit
     also: [terminate for convenience, suspension, transition, wind-down, survival]

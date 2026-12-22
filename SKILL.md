@@ -246,7 +246,13 @@ customer is licensed (or the supplier is), and say so whenever you quote one. `e
 `edgar-ex10-affiliate-license-licensee`, each checked against CUAD's experts on a random 250;
 `-sublicensable` and `-perpetual` are CONDITIONAL shares. A non-transferable licence in these
 agreements is WITHHELD (89% CUAD agreement against a 90% gate): answer from
-`cuad-non-transferable-license`. NDA residuals questions also have
+`cuad-non-transferable-license`. Renewal notice questions ("how much notice of non-renewal is
+market?") have `edgar-ex10-renewal-notice` (notice before the end of a term to stop a renewal or
+continuation, or to renew; early termination on notice is `edgar-ex10-early-termination-for-convenience`),
+`-auto-renews` (CONDITIONAL: the share where the term renews unless notice is given) and
+`-magnitude` (days), all checked against CUAD's experts on all 510, the days against CUAD's spans.
+Which party must give the notice is not recorded: do not present a figure as the customer's (or
+the supplier's) notice. NDA residuals questions also have
 `edgar-nda-residuals` (143 deal NDAs, also model-read, also unlabelled by ContractNLI).
 Boilerplate and general-clause questions ("is a severability clause standard", "how
 common is force majeure", "do contracts usually have a jury waiver") route to `ledgar-*`
@@ -660,7 +666,7 @@ python3 scripts/build_index_ledgar.py --jsonl sec_corpus_2016-2019.jsonl --out /
     --audit data/ledgar-audit.json --cuad-json CUADv1.json     # 1.4 GB raw file, ~2 min
 python3 scripts/merge_indexes.py /tmp/cnli.yaml /tmp/cuad.yaml /tmp/vendor.yaml /tmp/caps.yaml \
     /tmp/maud.yaml /tmp/ledgar.yaml --out data/market-index.yaml
-# the thirteen EDGAR corpora are not fragments: splice them into the merged index, or it ships 143 short
+# the fourteen EDGAR corpora are not fragments: splice them into the merged index, or it ships 146 short
 python3 scripts/build_index_merger_edgar.py build --from-readings --into data/market-index.yaml
 python3 scripts/build_index_ex10_edgar.py build --into data/market-index.yaml
 python3 scripts/build_index_ex10_terms.py build --into data/market-index.yaml   # after the line above: it reads that lens's relationships
@@ -672,17 +678,18 @@ python3 scripts/build_index_ex10_coc_tfc_mfn.py build --into data/market-index.y
 python3 scripts/build_index_ex10_excl_uncap_transition.py build --into data/market-index.yaml
 python3 scripts/build_index_ex10_rare_clauses.py build --into data/market-index.yaml
 python3 scripts/build_index_ex10_licences.py build --into data/market-index.yaml
+python3 scripts/build_index_ex10_renewal_notice.py build --into data/market-index.yaml
 python3 scripts/build_index_nda_edgar.py build --into data/market-index.yaml
 python3 scripts/build_index_private_edgar.py build --into data/market-index.yaml
-python3 scripts/query_market.py validate    # expect 327 positions across 19 corpora (124 vendors; 275 EX-10 relationships)
+python3 scripts/query_market.py validate    # expect 330 positions across 20 corpora (124 vendors; 275 EX-10 relationships)
 python3 scripts/build_exemplars_acord.py --acord-dir "ACORD Dataset & ReadMe (external)"
 python3 scripts/build_workbench.py          # the shipped workbench must follow the index
 python3 scripts/rebuild_check.py            # the whole recipe in a scratch copy, compared with what is shipped
 python3 -m unittest discover tests          # gates still hold; workbench matches the index
 ```
 
-`merge_indexes.py` writes only the fragments it is given, so the thirteen `build --into` lines are
-part of every re-merge. All thirteen run from committed files with no network: `--from-readings` takes
+`merge_indexes.py` writes only the fragments it is given, so the fourteen `build --into` lines are
+part of every re-merge. All fourteen run from committed files with no network: `--from-readings` takes
 the merger answers from `data/edgar-merger-readings.yaml`; without it the merger build
 re-reads all 612 exhibits (EDGAR cache or network, declared contact required).
 

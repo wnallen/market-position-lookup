@@ -332,11 +332,29 @@ page still matches the index.
   in different corpora; queries print the sibling lenses' gated one-line figures (never
   blended — the lenses answer different questions), so an INSUFFICIENT lens still points at
   the corpus with a citable figure.
+- **Confidence and validation:** the `CONFIDENCE` tier is the sample size (30 to 199
+  MODERATE, 200 or more HIGH) held down by how the figure was checked. Every read prints a
+  `VALIDATION` line with one of five grades: `expert-annotated` (114 positions),
+  `expert-benchmarked` (61: a model or pattern reader scored against expert labels),
+  `model-agreement` (137: a second model reader only), `unchecked` (18: quote-audited, no
+  accuracy rate recorded) and `declared` (25). The last three never print HIGH: a large sample
+  narrows the interval, it does not make the reading right. No person has yet checked a
+  model-read figure (`review/spot-check-sheet.csv` is unfilled).
+- **Filed is not signed:** "2022 onward" is when an exhibit was filed. Of the 275 services and
+  technology relationships 196 are dated 2022 or later, 63 earlier (back to 2006) and 16 state
+  no year; of the 242 licence and distribution relationships, 136 against 88 (18 undated). Every position
+  of those fourteen corpora has the strata `signed-2022-plus` and `signed-pre-2022`. Five
+  figures differ by 15 points or more between them: early termination for convenience (57%
+  against 79%), assignment to an affiliate (60% | 45%), a customer indemnity in technology
+  agreements (91% | 74%), and insurance (50% | 77%) and audit rights (66% | 82%) in licence
+  and distribution agreements.
 - **Measurement kinds (schema 1.2):** every corpus declares how its numbers were measured —
   `expert-annotated` (ContractNLI, CUAD, cap layer, MAUD), `model-extracted` (vendor corpus),
   `census` (estate), `declared` (LEDGAR: a contract counts only when it HEADS a paragraph
   with the provision, so the figure is a floor — a high floor supports "standard", a low one
-  supports nothing, and the engine reads it that way), `pattern-read` (EDGAR merger
+  supports nothing, and the engine reads it that way; a keyword-SCREENED model reading whose
+  recall was tested on fewer than 30 agreements with the term is read as the same sort of
+  floor, because an agreement the screen did not match is absent unread), `pattern-read` (EDGAR merger
   agreements: fixed regular expressions over a located passage, shipped only for questions
   where the reader matched MAUD's expert labels on at least 95% of agreements, on the whole
   set and on a half kept out of tuning; the agreement rate prints in every figure's caveat
@@ -622,7 +640,7 @@ market-position-lookup/               # the repository, named for the skill
 
 Everything on the original roadmap has shipped; `CHANGELOG.md` is the record. Each row gives
 the counts as they stood at that release; later releases moved some (617 merger agreements
-are now 612, 31 known gaps are now 19, 40 vendors with an SLA are now 47). Methodology above
+are now 612, 31 known gaps are now 16, 40 vendors with an SLA are now 47). Methodology above
 has the current figures.
 
 | Item | Shipped | What it is |
@@ -641,6 +659,7 @@ has the current figures.
 | P8 and side layers | v0.16.0 | LEDGAR as a floor corpus; ACORD precedents; signed agreements |
 | SLA detail, named vendors | v0.17.0 | Vendors named behind every figure; DPAs and SLAs read; four SLA detail positions |
 | SEC-filed signed agreements | v0.18.0 | Ten EDGAR exhibits read as signed-agreement cases; EDGAR survey and client |
+| Evidence grade, screened floors and signing-year strata | Unreleased (2026-12-22) | No count or percentage moved. `CONFIDENCE` is HIGH only with an expert anchor: the 155 positions checked by a second model reader alone, or not checked, never print HIGH (36 did), and every read prints a `VALIDATION` line (`validation` in `--json`). Seven keyword-screened positions whose recall was tested on 0 to 4 agreements are read as floors, like LEDGAR's. "2022 onward" is the filing window, so the fourteen `EX-10` corpora carry the strata `signed-2022-plus` and `signed-pre-2022` (63 of 275 services and technology relationships were signed before 2022) and say "filed 2022 onward" in their names |
 | Licence and distribution agreements, 2022 on | Unreleased (2026-12-21) | 269 `EX-10` licence, distribution, reseller and franchise exhibits model-read, every screened one within the word limit (242 relationships): 11 CUAD categories as `edgar-ld-*` positions (corpus `edgar-licdist-2022`), strata `licensing` and `distribution-reseller` by CUAD's title rule; reader checked blind on 94 CUAD contracts of the same families in two draws; eight categories withheld; four flagged as leaning high or low, and every yes of liquidated damages and IP ownership reread |
 | Indemnity terms and acceptance in signed agreements | Unreleased (2026-12-19) | The 275 relationships read again for an indemnity's own limit, the general cap, a basket, claim notice, late notice, control of the defence, consent to settle, an acceptance procedure, deemed acceptance and exit after repeated failure: 12 `edgar-ex10-*` positions (corpus `edgar-ex10-indemnity-acceptance-2022`); the acceptance gap closed and the indemnity-cap gap narrowed to amounts. Not yet part of `review_contract.py` |
 | Non-disparagement in signed agreements | Unreleased (2026-12-21) | The 275 relationships screened for a fixed word list and the passages read for a covenant on statements and whether it binds both: 2 `edgar-ex10-*` positions (corpus `edgar-ex10-nondisparagement-2022`); the screen and reader scored against CUAD's experts on all 510 contracts, and the CUAD-scope term withheld at 87% agreement. Not yet part of `review_contract.py` |

@@ -7,6 +7,44 @@ that were not published; the candidates table in `README.md` carries their concl
 
 - **Unreleased**
 
+  - **2026-12-22** — Confidence now asks how a figure was checked; seven screened readings
+    are floors; "2022 onward" is split by the year signed. No count or percentage changed and
+    no position was added or removed (355 across 23 corpora); 264 position-strata were added.
+    *Why.* An audit of the repository found three places where the output said more than its
+    own caveats. (1) `CONFIDENCE` was sample size alone, so `edgar-ex10-security-standard`
+    printed HIGH (n=275) under a caveat that begins "NO EXPERT LABEL EXISTS". 137 positions are
+    checked only by a second model reader and 18 carry no recorded check. (2) The seven
+    positions of the two no-label readings are keyword-screened, an exhibit the screen missed
+    is absent unread, and recall was tested on 0 to 4 agreements with the term (business
+    continuity 1 of 2, IP warranty 3 of 4); they still read "GENUINE ASK — a minority position"
+    with leverage WEAK. (3) The `EX-10` lenses are named "2022 onward", which is when the
+    exhibits were filed: 63 of the 275 services and technology relationships and 88 of the 242
+    licence and distribution relationships state an earlier year, some back to 2004.
+    *How.* (1) `validation_of` in `query_market.py` grades every position: `expert-annotated`
+    (114), `expert-benchmarked` (61), `model-agreement` (137), `unchecked` (18), `declared`
+    (25). The last three cap the tier at MODERATE; the line says so (`HIGH by sample size, held
+    to MODERATE`), a `VALIDATION` line follows it, and `--json` carries `validation` and
+    `confidence_capped`. 36 positions that printed HIGH on their `all` stratum now print MODERATE. The
+    INSUFFICIENT gate is unchanged. (2) `floor_kind` returns `screened` for a presence position
+    whose `reader_check.full_read_present` is under 30 (`MIN_RECALL_POSITIVES`): the figure
+    prints as SCREENED PREVALENCE (a FLOOR), the read is AT LEAST COMMON or FLOOR ONLY in its
+    own words (`SCREEN_FLOOR_READS`), leverage below 60% is NO CALL, and such a figure takes no
+    part in lens divergence or deferral, as LEDGAR's does not. A reading whose recall is later
+    measured on 30 positives becomes an estimate again without a code change. The workbench
+    follows (`floor_kind`, `screen_reads`). (3) `relationships()` records `signed_year` (the
+    lead exhibit's stated year, else the earliest any exhibit states); `signed_strata`,
+    `signed_definitions` and `signed_note` in `build_index_ex10_edgar.py` give the fourteen
+    `EX-10` corpora the strata `signed-2022-plus` and `signed-pre-2022`, a calibration note with
+    the counts, and "filed 2022 onward" in every corpus name and position title. Five figures
+    differ by 15 points or more between the two strata and print DIVERGENCE: early termination
+    for convenience 57% (signed 2022 on) against 79%, assignment to an affiliate 60% | 45%,
+    customer indemnity in technology agreements 91% | 74%, insurance in licence and distribution
+    agreements 50% | 77%, audit rights there 66% | 82%. The deal NDAs already say their year is
+    the filing year; merger and purchase agreements are filed when signed.
+    *Not done.* No person has checked a model-read figure (`review/spot-check-sheet.csv` is
+    unfilled); recall of the seven screens is still unmeasured; `README.md`'s count of known
+    gaps was stale (19, now 16) and is corrected.
+
   - **2026-12-22** — The screened signed-agreement readings now say which way they err, and
     two positions wider than their name say so. No count or percentage changed; 355 positions
     across 23 corpora with the licence and distribution lens merged in.

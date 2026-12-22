@@ -164,7 +164,11 @@ a minimum commitment usual in a signed technology agreement") route to the `edga
 positions: 275 relationships filed as SEC material contracts since 2022, model-read and
 checked against CUAD. Quote the `technology` stratum (n=155) for software, cloud, data and
 compute deals; `found-by-dpa` and `found-by-title` are the two search frames, for checking
-that a figure does not depend on how the agreements were found. Say "model-read", give the
+that a figure does not depend on how the agreements were found. "2022 onward" is the FILING
+window: 63 of the 275 relationships were signed before 2022 (88 of the 224 dated licence and
+distribution relationships). Every `edgar-ex10-*`, `edgar-tech-*` and `edgar-ld-*` position
+has the strata `signed-2022-plus` and `signed-pre-2022`: quote `signed-2022-plus` when the
+user's claim is about recent drafting, and report a DIVERGENCE line that names either. Say "model-read", give the
 reader's agreement rate from the CAVEAT line, and say these are deals a public company
 judged material enough to file. There is no `edgar-ex10` termination-for-convenience
 position: the reader fell under the 90% check on it, so use `cuad-termination-for-convenience`.
@@ -272,7 +276,10 @@ have `edgar-ex10-data-residency` (`-fixed-location`), `edgar-ex10-security-stand
 `-iso27001`) and `edgar-ex10-business-continuity` (`-rto-magnitude`, one value only). NO EXPERT
 LABEL EXISTS for these: say that the figures rest on two readers agreeing and a whole-text check of
 20 exhibits, not on an accuracy measure, and that a term living only in an unfiled security
-policy or DPA is counted absent, so each is a floor. Concrete safeguards (encryption, access
+policy or DPA is counted absent, so each is a floor. The script reads them that way: a
+keyword-screened reading whose recall was tested on fewer than 30 agreements with the term
+prints SCREENED PREVALENCE (a FLOOR) and the AT LEAST COMMON or FLOOR ONLY read, never
+"minority position" and never a leverage call below 60%. Say "at least X%". Concrete safeguards (encryption, access
 controls) and a recovery point objective stay known gaps. Step-in, benchmarking and IP warranty
 questions have `edgar-ex10-step-in` (`-manufacturing`), `edgar-ex10-price-benchmarking`
 (`-adjusts`), `edgar-ex10-benchmark-publication` and `edgar-ex10-ip-noninfringement-warranty`
@@ -380,15 +387,21 @@ Report in this order, compact prose or a short table, mobile-readable:
    renewal-notice mechanism at all. When the script prints FOCAL VALUES, report them alongside
    the percentiles — negotiators anchor on the recurring numbers (30/60/90 days, 12/24/36
    months), and "p50=90" undersells that 30 days is the single most common value.
-3. **Negotiation read** — the script's band, adapted to the user's side and posture. If the user
+3. **Confidence and validation** — the CONFIDENCE tier and the VALIDATION line, as printed.
+   CONFIDENCE is HIGH only when the sample is 200 or more AND the reading has an expert anchor
+   (expert-annotated, or a reader scored against expert labels). A figure checked only by a
+   second model reader, or not checked, is held to MODERATE whatever its n: say "model-read,
+   agreement between model readers only" (or "no accuracy check") beside the number, and never
+   upgrade it in prose.
+4. **Negotiation read** — the script's band, adapted to the user's side and posture. If the user
    is resisting a clause, invert the read (a 13% provision is easy to strike; an 85% provision
    costs goodwill to fight).
-4. **Exemplar language** — 1–3 verbatim market clauses from the script output, when the user is
+5. **Exemplar language** — 1–3 verbatim market clauses from the script output, when the user is
    drafting or wants fallback language. The EXEMPLARS header names the corpus licence (CC BY
    4.0 for ContractNLI and CUAD; MIT for LEDGAR); exemplars are quotable with attribution. Exemplars
    are stratum-tagged and the script lists the active stratum's first — when quoting a
    stratum-specific read, prefer its own exemplar over one from another slice.
-5. **Cross-corpus lenses** — when the script prints a CROSS-CORPUS block (the same concept
+6. **Cross-corpus lenses** — when the script prints a CROSS-CORPUS block (the same concept
    measured in another corpus — NDA forms vs EDGAR commercial paper vs vendor opening terms),
    mention the other lens and its figure. Name each lens separately and never average or blend
    figures across corpora; the lenses answer different questions. Sibling figures shown there
@@ -400,7 +413,7 @@ Report in this order, compact prose or a short table, mobile-readable:
    a sibling of a different kind prints under OTHER MEASUREMENT KINDS — it is a different sort
    of number, never a second estimate of the same quantity: name the method when quoting it,
    and never present two kinds as comparable.
-6. **Calibration caveats** — the script's CALIBRATION notes for the corpus you quoted,
+7. **Calibration caveats** — the script's CALIBRATION notes for the corpus you quoted,
    condensed to one line, always included. They differ by corpus (NDA forms floor
    sophisticated practice; CUAD and MAUD predate 2021; the vendor corpus is opening paper
    skewed to AI and self-serve vendors; LEDGAR is a floor) — use the ones the script printed,

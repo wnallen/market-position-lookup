@@ -91,6 +91,8 @@ def stratum_record(ix, pid, p, stratum):
     rec = {"gate": q["gate"]}
     if q.get("floor"):
         rec["floor"] = True
+        if q["floor_kind"] != "declared":
+            rec["floor_kind"] = q["floor_kind"]
     for k in ("note", "n", "n_parsed", "named_cases", "stats", "confidence", "divergence", "modal",
               "missingness_caution", "base_rate", "band_edge", "census_note", "lens_divergence"):
         if k in q:
@@ -411,7 +413,9 @@ def shared_texts():
         "disclaimer": qm.DISCLAIMER,
         "vendor_call_order": list(qm.VENDOR_CALL_ORDER),
         "vendor_no_quote": list(qm.VENDOR_NO_QUOTE),
-        "reads": reads, "contra": contra, "conditional_say": cond,
+        "reads": reads, "contra": contra,
+        "screen_reads": {posture: {band: text for (po, band), text in qm.SCREEN_FLOOR_READS.items() if po == posture}
+                         for posture in ("ask", "resist")}, "conditional_say": cond,
         "framing": {f"{po}|{band}": v for (po, band), v in qm.FRAMING.items()},
         "band_labels": qm.BAND_LABELS, "place_reads": qm.PLACE_READS,
         "gap_reads": qm.PRESENCE_GAP_READS,

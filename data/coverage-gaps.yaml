@@ -29,14 +29,6 @@ gaps:
       for an acceptable-use breach, not the policy itself.
 
   # --- termination and remedies ---
-  - id: step-in
-    title: Step-in rights
-    phrases: [step-in rights, step-in right, step-in]
-    why: Not labelled by any bundled corpus.
-    related: [cuad-post-termination-services]
-    related_note: Transition and wind-down assistance after termination, not a right to take
-      over performance during the term.
-
   # --- liability and indemnity ---
   - id: indemnity-cap-amount
     title: The amount of an indemnity's own cap, basket or deductible
@@ -55,11 +47,11 @@ gaps:
       agreement, not its size; the last two measure a seller's
       indemnity in purchase agreements for private targets, not in commercial contracts.
   - id: ip-warranty
-    title: IP and performance warranties
-    phrases: [ip warranty, non-infringement warranty, noninfringement warranty,
-      performance warranty, warranty of non-infringement]
+    title: Performance warranties (which warranties are given)
+    phrases: [performance warranty, performance warranties, conformance warranty]
     why: The corpora record warranty disclaimers and stated warranty durations, not which
-      warranties are given.
+      warranties are given; the IP non-infringement warranty alone is read, in the 2022-onward
+      signed agreements (edgar-ex10-ip-noninfringement-warranty).
     related: [vendor-warranty-disclaimer, cuad-warranty-duration, vendor-vendor-ip-indemnity]
     related_note: The disclaimer, the duration of a defect warranty, and the IP indemnity
       (the remedy vendors usually give in place of an IP warranty).
@@ -77,14 +69,18 @@ gaps:
     related_note: The audit right and audit reports in vendors' published DPAs; and a general
       audit right in signed agreements, which includes security audits where they appear but
       does not isolate them.
-  - id: security-standards
-    title: Security standards and measures
-    phrases: [security standards, security requirements, security measures,
-      information security, encryption, security schedule]
-    why: Not a field in the vendor rubric and not a CUAD category.
-    related: [vendor-breach-notification, vendor-dpa-available]
-    related_note: Whether the vendor commits to notify a breach, and whether a DPA is offered;
-      neither says what security the vendor promises.
+  - id: security-measures
+    title: Security measures and safeguards
+    phrases: [security requirements, security measures, information security, encryption,
+      security schedule, security safeguards]
+    why: Not a field in the vendor rubric and not a CUAD category. The signed agreements were
+      read on 2026-12-22 for concrete safeguards (encryption, access controls, a security
+      programme), but the reading was withheld under its fixed gate - read whole, 20 random
+      exhibits showed 7 with the term and the screened reading had found only 4.
+    related: [edgar-ex10-security-standard, vendor-breach-notification, vendor-dpa-available]
+    related_note: Whether a signed agreement binds the supplier to a NAMED standard (SOC 2, ISO
+      27001 and the like), not what measures it must take; and the vendor's breach notice and
+      DPA.
   - id: subprocessors
     title: Subprocessor lists, flow-down and liability for subprocessors
     phrases: [subprocessor list, list of subprocessors, subprocessor liability,
@@ -95,15 +91,6 @@ gaps:
     related: [vendor-subprocessor-notice, vendor-subprocessor-objection, edgar-tech-subprocessor-control]
     related_note: Advance notice of a new subprocessor and the customer's right to object, in
       vendors' published DPAs.
-  - id: data-residency
-    title: Data residency and cross-border transfers
-    phrases: [data residency, data localization, data localisation, data location,
-      data sovereignty, cross-border transfer, international transfer,
-      standard contractual clauses, sccs]
-    why: The vendor DPA reading records subprocessor notice and objection, deletion at exit and
-      audit terms; no lens reads where data is kept or the terms on which it leaves a region.
-    related: [vendor-dpa-available]
-    related_note: Whether a DPA is linked or incorporated at all.
   - id: data-return-deletion
     title: Return, export and deletion of customer data
     phrases: [data retention, data portability, data export, data retrieval]
@@ -134,12 +121,15 @@ gaps:
       notified, not regime-specific terms.
     related: [vendor-dpa-available, vendor-breach-notification, vendor-breach-notification-magnitude]
     related_note: DPA availability and breach notification only.
-  - id: business-continuity
-    title: Business continuity and disaster recovery
-    phrases: [business continuity, disaster recovery, bcp, rto, rpo]
-    why: Not labelled by any bundled corpus.
-    related: [vendor-sla-commitment]
-    related_note: A quantified availability commitment, not a recovery commitment.
+  - id: recovery-point-objective
+    title: Recovery point objective (how much data may be lost)
+    phrases: [rpo, recovery point objective]
+    why: The signed agreements were read on 2026-12-22 for business continuity and a stated
+      recovery time objective (only 1 of the 49 agreements with a continuity obligation states
+      one); no reading records a recovery point objective.
+    related: [edgar-ex10-business-continuity, edgar-ex10-business-continuity-rto-magnitude, vendor-sla-commitment]
+    related_note: Whether a signed agreement has a continuity or disaster recovery obligation at
+      all, and the single stated recovery time; and a vendor's availability commitment.
 
   # --- delivery ---
   - id: subcontracting-personnel
@@ -155,15 +145,12 @@ gaps:
   - id: change-control
     title: Change control and change orders
     phrases: [change control, change order, change request, change control procedure]
-    why: Not labelled by any bundled corpus.
+    why: Not labelled by any bundled corpus. The 2022-onward signed agreements were read for it
+      on 2026-12-22, but the reading was withheld under its fixed gate - read whole, 20 random
+      exhibits showed 8 with a change procedure and the screened reading had found 6 (both
+      misses worded without the screen's words).
     related_note: Not change of control (a transfer of ownership); query "change of control"
       for that.
-  - id: benchmarking
-    title: Benchmarking (price benchmarking; restrictions on publishing benchmarks)
-    phrases: [benchmarking, benchmark, price benchmarking, benchmark testing]
-    why: Not labelled by any bundled corpus, in either sense.
-    related: [cuad-most-favored-nation]
-    related_note: Most-favoured-customer pricing, the nearest price-protection label.
 
   # --- confidentiality and IP ---
   - id: feedback-open-source

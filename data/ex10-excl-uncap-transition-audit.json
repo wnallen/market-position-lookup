@@ -1,0 +1,349 @@
+{
+ "what": "checks on the exclusivity, uncapped-liability and transition-assistance reading of the signed services and technology agreements (references/ex10-excl-uncap-transition-rubric.md)",
+ "rules": "fixed 2026-12-21 before reading; see the docstring of scripts/build_index_ex10_excl_uncap_transition.py",
+ "screen": {
+  "patterns": {
+   "exclusivity": {
+    "pattern": "exclusiv|\\bsole\\s+(?:and\\s+exclusive\\s+)?(?:source|supplier|provider|distributor|reseller|agent|licensee|purchaser|manufacturer)|\\bonly\\s+(?:distributor|supplier|provider|licensee|reseller|source)|requirements|\\bsolely\\s+(?:from|through|with|to)\\b|compet\\w*|only\\s+from|other\\s+than|anyone\\s+(?:other|else)|any\\s+other\\s+(?:\\w+\\s+)?(?:supplier|vendor|provider|source|distributor|manufacturer|party|person|compan|entit)|same\\s+or\\s+similar|similar\\s+(?:products|services)|protected\\s+territory|not\\s+(?:to\\s+)?(?:grant|appoint|engage|enter)",
+    "pad_characters": 400
+   },
+   "uncapped_liability": {
+    "pattern": "liabilit|\\bliable\\b|limitation|in\\s+no\\s+event|exceed|\\bcap\\b|unlimited|uncapped",
+    "pad_characters": 400
+   },
+   "transition_assistance": {
+    "pattern": "terminat|expir|transition|wind[\\s-]?down|run[\\s-]?off|surviv|continue\\s+to\\s+(?:provide|supply|perform|sell|purchase)|last[\\s-]time|disengag|exit\\s+(?:plan|assistance)|sell[\\s-]?off|after\\s+the\\s+end",
+    "pad_characters": 400
+   }
+  },
+  "exhibits": 295,
+  "exhibits_screened": 293,
+  "exhibits_matched_by_term": {
+   "exclusivity": 288,
+   "uncapped_liability": 292,
+   "transition_assistance": 291
+  }
+ },
+ "cuad_check": {
+  "contracts": 510,
+  "sample": 150,
+  "exclusivity": {
+   "population": "random 150",
+   "cuad_label": "Exclusivity",
+   "gated_on": "agreement, sensitivity and specificity",
+   "compared": 150,
+   "agree": 125,
+   "agreement": 0.8333,
+   "wilson95": [
+    0.7655,
+    0.8845
+   ],
+   "true_positive": 49,
+   "false_positive": 25,
+   "false_negative": 0,
+   "true_negative": 76,
+   "unclear_excluded": 0,
+   "sensitivity": 1.0,
+   "specificity": 0.7525,
+   "screen_recall": {
+    "expert_present": 49,
+    "matched_by_term_pattern": 49,
+    "note": "in-sample: the patterns were settled on CUAD's expert positives"
+   },
+   "false_positive_titles": [
+    "ASIANDRAGONGROUPINC_08_11_2005-EX-10.5-Reseller Agreement",
+    "BERKELEYLIGHTS,INC_06_26_2020-EX-10.12-COLLABORATION AGREEMENT",
+    "BICYCLETHERAPEUTICSPLC_03_10_2020-EX-10.11-SERVICE AGREEMENT",
+    "BIOAMBERINC_04_10_2013-EX-10.34-DEVELOPMENT AGREEMENT - First Amendment",
+    "BIOPURECORP_06_30_1999-EX-10.13-AGENCY AGREEMENT",
+    "CANOPETROLEUM,INC_12_13_2007-EX-10.1-Sponsorship Agreement",
+    "CYBERIANOUTPOSTINC_07_09_1998-EX-10.13-PROMOTION AGREEMENT",
+    "ETELOS,INC_03_09_2004-EX-10.8-DISTRIBUTOR AGREEMENT",
+    "FuelcellEnergyInc_20191106_8-K_EX-10.1_11868007_EX-10.1_Development Agreement",
+    "GOOSEHEADINSURANCE,INC_04_02_2018-EX-10.6-Franchise Agreement",
+    "INTERNATIONALFASTFOODCORP_04_04_1997-EX-99-FRANCHISE AGREEMENT",
+    "ImineCorp_20180725_S-1_EX-10.5_11275970_EX-10.5_Distributor Agreement",
+    "InmodeLtd_20190729_F-1A_EX-10.9_11743243_EX-10.9_Manufacturing Agreement",
+    "LifewayFoodsInc_20160316_10-K_EX-10.24_9489766_EX-10.24_Endorsement Agreement",
+    "MANAKOASERVICESCORP_11_21_2007-EX-7.5-STRATEGIC ALLIANCE AGREEMENT",
+    "MJBIOTECH,INC_12_06_2018-EX-99.01-JOINT VENTURE AGREEMENT",
+    "NeuroboPharmaceuticalsInc_20190903_S-4_EX-10.36_11802165_EX-10.36_Manufacturing Agreement_ Supply Agreement",
+    "ORBSATCORP_08_17_2007-EX-7.3-STRATEGIC ALLIANCE AGREEMENT",
+    "PANDIONTHERAPEUTICSHOLDCOLLC_05_22_2020-EX-10.17-CONSULTING AGREEMENT",
+    "PHREESIA,INC_05_28_2019-EX-10.18-STRATEGIC ALLIANCE AGREEMENT",
+    "RandWorldwideInc_20010402_8-KA_EX-10.2_2102464_EX-10.2_Co-Branding Agreement",
+    "SMITHELECTRICVEHICLESCORP_04_04_2012-EX-10.26-FLEET MAINTENANCE AGREEMENT",
+    "STAMPSCOMINC_06_24_1999-EX-10.18-SPONSORSHIP AGREEMENT",
+    "TheglobeComInc_19990503_S-1A_EX-10.20_5416126_EX-10.20_Co-Branding Agreement",
+    "WHITESMOKE,INC_11_08_2011-EX-10.26-PROMOTION AND DISTRIBUTION AGREEMENT"
+   ],
+   "false_negative_titles": [],
+   "passed": false
+  },
+  "uncapped_liability": {
+   "population": "random 150",
+   "cuad_label": "Uncapped Liability",
+   "gated_on": "agreement, sensitivity and specificity",
+   "compared": 150,
+   "agree": 132,
+   "agreement": 0.88,
+   "wilson95": [
+    0.8183,
+    0.9227
+   ],
+   "true_positive": 11,
+   "false_positive": 3,
+   "false_negative": 15,
+   "true_negative": 121,
+   "unclear_excluded": 0,
+   "sensitivity": 0.4231,
+   "specificity": 0.9758,
+   "screen_recall": {
+    "expert_present": 26,
+    "matched_by_term_pattern": 26,
+    "note": "in-sample: the patterns were settled on CUAD's expert positives"
+   },
+   "false_positive_titles": [
+    "SMITHELECTRICVEHICLESCORP_04_04_2012-EX-10.26-FLEET MAINTENANCE AGREEMENT",
+    "SUCAMPOPHARMACEUTICALS,INC_11_04_2015-EX-10.2-STRATEGIC ALLIANCE AGREEMENT",
+    "VERTICALNETINC_04_01_2002-EX-10.19-MAINTENANCE AND SUPPORT AGREEMENT"
+   ],
+   "false_negative_titles": [
+    "AimmuneTherapeuticsInc_20200205_8-K_EX-10.3_11967170_EX-10.3_Development Agreement",
+    "CardlyticsInc_20180112_S-1_EX-10.16_11002987_EX-10.16_Maintenance Agreement1",
+    "ENERGYXXILTD_05_08_2015-EX-10.13-Transportation AGREEMENT",
+    "FuelcellEnergyInc_20191106_8-K_EX-10.1_11868007_EX-10.1_Development Agreement",
+    "HarpoonTherapeuticsInc_20200312_10-K_EX-10.18_12051356_EX-10.18_Development Agreement",
+    "JOINTCORP_09_19_2014-EX-10.15-FRANCHISE AGREEMENT",
+    "KitovPharmaLtd_20190326_20-F_EX-4.15_11584449_EX-4.15_Manufacturing Agreement",
+    "LegacyEducationAllianceInc_20200330_10-K_EX-10.18_12090678_EX-10.18_Development Agreement",
+    "MEDIWOUNDLTD_01_15_2014-EX-10.6-SUPPLY AGREEMENT",
+    "MorganStanleyDirectLendingFund_20191119_10-12GA_EX-10.5_11898508_EX-10.5_Trademark License Agreement",
+    "NANOPHASETECHNOLOGIESCORP_11_01_2005-EX-99.1-DISTRIBUTOR AGREEMENT",
+    "PlayboyEnterprisesInc_20090220_10-QA_EX-10.2_4091580_EX-10.2_Content License Agreement_ Marketing Agreement_ Sales-Purchase Agreement1",
+    "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10.18_Supply Agreement",
+    "WEBHELPCOMINC_03_22_2000-EX-10.8-HOSTING AGREEMENT",
+    "ZogenixInc_20190509_10-Q_EX-10.2_11663313_EX-10.2_Distributor Agreement"
+   ],
+   "passed": false
+  },
+  "transition_assistance": {
+   "population": "random 150",
+   "cuad_label": "Post-Termination Services",
+   "gated_on": "specificity",
+   "compared": 150,
+   "agree": 101,
+   "agreement": 0.6733,
+   "wilson95": [
+    0.5948,
+    0.7432
+   ],
+   "true_positive": 15,
+   "false_positive": 5,
+   "false_negative": 44,
+   "true_negative": 86,
+   "unclear_excluded": 0,
+   "sensitivity": 0.2542,
+   "specificity": 0.9451,
+   "screen_recall": {
+    "expert_present": 59,
+    "matched_by_term_pattern": 59,
+    "note": "in-sample: the patterns were settled on CUAD's expert positives"
+   },
+   "false_positive_titles": [
+    "ELANDIAINTERNATIONALINC_04_25_2007-EX-10.21-Outsourcing Agreement",
+    "IDREAMSKYTECHNOLOGYLTD_07_03_2014-EX-10.39-Cooperation Agreement on Mobile Game Business",
+    "LEJUHOLDINGSLTD_03_12_2014-EX-10.34-INTERNET CHANNEL COOPERATION AGREEMENT",
+    "NETZEEINC_11_14_2002-EX-10.3-MAINTENANCE AGREEMENT",
+    "RandWorldwideInc_20010402_8-KA_EX-10.2_2102464_EX-10.2_Co-Branding Agreement"
+   ],
+   "false_negative_titles": [
+    "ALLIANCEBANCORPINCOFPENNSYLVANIA_10_18_2006-EX-1.2-AGENCY AGREEMENT",
+    "ASIANDRAGONGROUPINC_08_11_2005-EX-10.5-Reseller Agreement",
+    "BERKELEYLIGHTS,INC_06_26_2020-EX-10.12-COLLABORATION AGREEMENT",
+    "BICYCLETHERAPEUTICSPLC_03_10_2020-EX-10.11-SERVICE AGREEMENT",
+    "BIOFRONTERAAG_04_29_2019-EX-4.17-SUPPLY AGREEMENT",
+    "BellringBrandsInc_20190920_S-1_EX-10.12_11817081_EX-10.12_Manufacturing Agreement1",
+    "BravatekSolutionsInc_20170418_8-K_EX-10.1_10205739_EX-10.1_Reseller Agreement",
+    "DigitalCinemaDestinationsCorp_20111220_S-1_EX-10.10_7346719_EX-10.10_Affiliate Agreement",
+    "ENTERTAINMENTGAMINGASIAINC_02_15_2005-EX-10.5-DISTRIBUTOR AGREEMENT",
+    "ETELOS,INC_03_09_2004-EX-10.8-DISTRIBUTOR AGREEMENT",
+    "FIBROGENINC_10_01_2014-EX-10.11-COLLABORATION AGREEMENT",
+    "FTENETWORKS,INC_02_18_2016-EX-99.4-STRATEGIC ALLIANCE AGREEMENT",
+    "FuelcellEnergyInc_20191106_8-K_EX-10.1_11868007_EX-10.1_Development Agreement",
+    "GOOSEHEADINSURANCE,INC_04_02_2018-EX-10.6-Franchise Agreement",
+    "GlobalTechnologiesGroupInc_20050928_10KSB_EX-10.9_4148808_EX-10.9_Content License Agreement",
+    "GluMobileInc_20070319_S-1A_EX-10.09_436630_EX-10.09_Content License Agreement1",
+    "GridironBionutrientsInc_20171206_8-K_EX-10.1_10972555_EX-10.1_Endorsement Agreement",
+    "HarpoonTherapeuticsInc_20200312_10-K_EX-10.18_12051356_EX-10.18_Development Agreement",
+    "HealthcareIntegratedTechnologiesInc_20190812_8-K_EX-10.1_11776966_EX-10.1_Reseller Agreement",
+    "INTERNATIONALFASTFOODCORP_04_04_1997-EX-99-FRANCHISE AGREEMENT",
+    "INTRICONCORP_03_10_2009-EX-10.22-Strategic Alliance Agreement",
+    "InmodeLtd_20190729_F-1A_EX-10.9_11743243_EX-10.9_Manufacturing Agreement",
+    "JOINTCORP_09_19_2014-EX-10.15-FRANCHISE AGREEMENT",
+    "KINGPHARMACEUTICALSINC_08_09_2006-EX-10.1-PROMOTION AGREEMENT",
+    "KIROMICBIOPHARMA,INC_05_11_2020-EX-10.23-CONSULTING AGREEMENT",
+    "KNOWLABS,INC_08_15_2005-EX-10-INTELLECTUAL PROPERTY AGREEMENT",
+    "KitovPharmaLtd_20190326_20-F_EX-4.15_11584449_EX-4.15_Manufacturing Agreement",
+    "LEGACYTECHNOLOGYHOLDINGS,INC_12_09_2005-EX-10.2-DISTRIBUTOR AGREEMENT",
+    "LegacyEducationAllianceInc_20200330_10-K_EX-10.18_12090678_EX-10.18_Development Agreement",
+    "MJBIOTECH,INC_12_06_2018-EX-99.01-JOINT VENTURE AGREEMENT",
+    "MOVADOGROUPINC_04_30_2003-EX-10.28-ENDORSEMENT AGREEMENT",
+    "Monsanto Company - SECOND A_R EXCLUSIVE AGENCY AND MARKETING AGREEMENT ",
+    "NANOPHASETECHNOLOGIESCORP_11_01_2005-EX-99.1-DISTRIBUTOR AGREEMENT",
+    "NEONSYSTEMSINC_03_01_1999-EX-10.5-DISTRIBUTOR AGREEMENT_New",
+    "PerformanceSportsBrandsInc_20110909_S-1_EX-10.10_7220214_EX-10.10_Endorsement Agreement",
+    "ROCKYMOUNTAINCHOCOLATEFACTORY,INC_12_23_2019-EX-10.2-STRATEGIC ALLIANCE AGREEMENT",
+    "SPARKLINGSPRINGWATERHOLDINGSLTD_07_03_2002-EX-10.13-SOFTWARE LICENSE AND MAINTENANCE AGREEMENT",
+    "STAMPSCOMINC_06_24_1999-EX-10.18-SPONSORSHIP AGREEMENT",
+    "ScansourceInc_20190822_10-K_EX-10.38_11793958_EX-10.38_Distributor Agreement1",
+    "TRUENORTHENERGYCORP_02_08_2007-EX-10.1-DEVELOPMENT AGREEMENT",
+    "VISIUMTECHNOLOGIES,INC_10_20_2004-EX-10.20-DISTRIBUTOR AGREEMENT",
+    "WEBHELPCOMINC_03_22_2000-EX-10.8-HOSTING AGREEMENT",
+    "WOMENSGOLFUNLIMITEDINC_03_29_2000-EX-10.13-ENDORSEMENT AGREEMENT",
+    "WebmdHealthCorp_20050908_S-1A_EX-10.7_1027007_EX-10.7_Content License Agreement"
+   ],
+   "passed": true
+  }
+ },
+ "second_reader": {
+  "exhibits_read_twice": 60,
+  "fields": {
+   "exclusivity": {
+    "compared": 60,
+    "agree": 60,
+    "agreement": 1.0,
+    "wilson95": [
+     0.9398,
+     1.0
+    ],
+    "both_present": 13,
+    "first_only": 0,
+    "second_only": 0,
+    "positive_agreement": 1.0,
+    "positive_tested": true,
+    "passed": true
+   },
+   "uncapped_liability": {
+    "compared": 60,
+    "agree": 59,
+    "agreement": 0.9833,
+    "wilson95": [
+     0.9114,
+     0.9971
+    ],
+    "both_present": 25,
+    "first_only": 0,
+    "second_only": 1,
+    "positive_agreement": 0.9804,
+    "positive_tested": true,
+    "passed": true
+   },
+   "transition_assistance": {
+    "compared": 60,
+    "agree": 58,
+    "agreement": 0.9667,
+    "wilson95": [
+     0.8864,
+     0.9908
+    ],
+    "both_present": 25,
+    "first_only": 1,
+    "second_only": 1,
+    "positive_agreement": 0.9615,
+    "positive_tested": true,
+    "passed": true
+   },
+   "bound": {
+    "compared": 13,
+    "agree": 13,
+    "agreement": 1.0,
+    "wilson95": [
+     0.7719,
+     1.0
+    ],
+    "passed": true
+   },
+   "gross_negligence": {
+    "compared": 25,
+    "agree": 25,
+    "agreement": 1.0,
+    "wilson95": [
+     0.8668,
+     1.0
+    ],
+    "passed": true
+   },
+   "indemnity": {
+    "compared": 25,
+    "agree": 25,
+    "agreement": 1.0,
+    "wilson95": [
+     0.8668,
+     1.0
+    ],
+    "passed": true
+   },
+   "confidentiality": {
+    "compared": 25,
+    "agree": 24,
+    "agreement": 0.96,
+    "wilson95": [
+     0.8046,
+     0.9929
+    ],
+    "passed": true
+   },
+   "paid": {
+    "compared": 18,
+    "agree": 18,
+    "agreement": 1.0,
+    "wilson95": [
+     0.8241,
+     1.0
+    ],
+    "passed": true
+   }
+  }
+ },
+ "corpus": {
+  "exhibits_read": 293,
+  "relationships": 275,
+  "quotes_not_found": 0,
+  "numbers_dropped": {},
+  "corrections": []
+ },
+ "limits": [
+  "Second-reader agreement shows two readers of different models read alike, not that either is right; the CUAD check is the accuracy measure, on older contracts of every type.",
+  "The screen's recall on CUAD is in-sample. A clause worded without any listed word is missed and counted absent.",
+  "60 exhibits read twice and 150 CUAD contracts checked: each rate carries a wide interval.",
+  "Transition assistance is narrower than CUAD's Post-Termination Services by design; only its specificity against that label is a gate."
+ ],
+ "indexed": [
+  "edgar-ex10-transition-assistance",
+  "edgar-ex10-transition-assistance-paid"
+ ],
+ "withheld": {
+  "edgar-ex10-exclusive-dealing": [
+   "exclusivity (CUAD check)"
+  ],
+  "edgar-ex10-uncapped-liability-carveout": [
+   "uncapped_liability (CUAD check)"
+  ],
+  "edgar-ex10-exclusive-dealing-binds-supplier": [
+   "exclusivity"
+  ],
+  "edgar-ex10-exclusive-dealing-binds-customer": [
+   "exclusivity"
+  ],
+  "edgar-ex10-uncapped-liability-gross-negligence": [
+   "uncapped_liability"
+  ],
+  "edgar-ex10-uncapped-liability-indemnity": [
+   "uncapped_liability"
+  ],
+  "edgar-ex10-uncapped-liability-confidentiality": [
+   "uncapped_liability"
+  ]
+ }
+}

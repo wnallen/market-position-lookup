@@ -1,0 +1,239 @@
+{
+ "what": "checks on the step-in, benchmarking, change control and IP warranty reading of the signed services and technology agreements (references/ex10-tech-gaps-2-rubric.md)",
+ "rules": "fixed 2026-12-22 before reading; see the docstring of scripts/build_index_ex10_tech_gaps_2.py",
+ "screen": {
+  "patterns": {
+   "step_in": {
+    "pattern": "step[\\s-]*in|take\\s+over|assume\\s+(?:control|operation|performance|management|responsibility)|(?:itself|third\\s+part(?:y|ies))\\s+(?:to\\s+)?perform|perform\\s+(?:such|the|any)\\s+(?:\\w+\\s+){0,3}(?:itself|directly)|manufactur\\w*\\s+(?:\\w+\\s+){0,4}itself|right\\s+to\\s+(?:manufacture|make\\s+or\\s+have\\s+made)|back[\\s-]?up\\s+(?:manufactur|supplier|source)|technology\\s+transfer|(?:alternate|alternative|second|secondary)\\s+(?:source|supplier|manufacturer)",
+    "pad_characters": 250
+   },
+   "price_benchmarking": {
+    "pattern": "benchmark|competitive(?:ness)?\\s+(?:review|pricing|prices?|rates?)|price\\s+review|market\\s+(?:rates?|prices?|pricing)\\s+(?:review|comparison|survey)|comparable\\s+(?:services|customers|suppliers)",
+    "pad_characters": 250
+   },
+   "benchmark_publication": {
+    "pattern": "benchmark|competitive(?:ness)?\\s+(?:review|pricing|prices?|rates?)|price\\s+review|market\\s+(?:rates?|prices?|pricing)\\s+(?:review|comparison|survey)|comparable\\s+(?:services|customers|suppliers)",
+    "pad_characters": 250
+   },
+   "change_control": {
+    "pattern": "change\\s+(?:control|orders?|requests?|management|procedures?|notes?|forms?|proposals?|in\\s+(?:the\\s+)?scope)|chang\\w*\\s+(?:\\w+\\s+){0,2}to\\s+(?:the\\s+)?(?:scope|services|statements?\\s+of\\s+work|specifications|sows?|work)|out[\\s-]of[\\s-]scope|equitable\\s+adjustment",
+    "pad_characters": 250
+   },
+   "ip_warranty": {
+    "pattern": "infring|misappropriat|violat\\w*\\s+(?:\\w+\\s+){0,4}(?:intellectual|proprietary|patent|copyright)",
+    "pad_characters": 250
+   }
+  },
+  "exhibits": 295,
+  "exhibits_screened": 250,
+  "exhibits_matched_by_term": {
+   "step_in": 85,
+   "price_benchmarking": 39,
+   "benchmark_publication": 39,
+   "change_control": 127,
+   "ip_warranty": 219
+  }
+ },
+ "second_reader": {
+  "exhibits_read_twice": 60,
+  "fields": {
+   "step_in": {
+    "compared": 60,
+    "agree": 59,
+    "agreement": 0.9833,
+    "wilson95": [
+     0.9114,
+     0.9971
+    ],
+    "both_present": 2,
+    "first_only": 1,
+    "second_only": 0,
+    "positive_agreement": 0.8,
+    "positive_tested": false,
+    "passed": true
+   },
+   "price_benchmarking": {
+    "compared": 60,
+    "agree": 60,
+    "agreement": 1.0,
+    "wilson95": [
+     0.9398,
+     1.0
+    ],
+    "both_present": 0,
+    "first_only": 0,
+    "second_only": 0,
+    "positive_agreement": null,
+    "positive_tested": false,
+    "passed": true
+   },
+   "benchmark_publication": {
+    "compared": 60,
+    "agree": 60,
+    "agreement": 1.0,
+    "wilson95": [
+     0.9398,
+     1.0
+    ],
+    "both_present": 1,
+    "first_only": 0,
+    "second_only": 0,
+    "positive_agreement": 1.0,
+    "positive_tested": false,
+    "passed": true
+   },
+   "change_control": {
+    "compared": 60,
+    "agree": 58,
+    "agreement": 0.9667,
+    "wilson95": [
+     0.8864,
+     0.9908
+    ],
+    "both_present": 17,
+    "first_only": 0,
+    "second_only": 2,
+    "positive_agreement": 0.9444,
+    "positive_tested": true,
+    "passed": true
+   },
+   "ip_warranty": {
+    "compared": 60,
+    "agree": 59,
+    "agreement": 0.9833,
+    "wilson95": [
+     0.9114,
+     0.9971
+    ],
+    "both_present": 18,
+    "first_only": 1,
+    "second_only": 0,
+    "positive_agreement": 0.973,
+    "positive_tested": true,
+    "passed": true
+   },
+   "kind": {
+    "compared": 2,
+    "agree": 2,
+    "agreement": 1.0,
+    "wilson95": [
+     0.3424,
+     1.0
+    ],
+    "passed": null
+   },
+   "adjusts": {
+    "compared": 0,
+    "agree": 0,
+    "agreement": null,
+    "wilson95": [
+     0.0,
+     0.0
+    ],
+    "passed": null
+   },
+   "mandatory": {
+    "compared": 17,
+    "agree": 17,
+    "agreement": 1.0,
+    "wilson95": [
+     0.8157,
+     1.0
+    ],
+    "passed": true
+   },
+   "knowledge_qualified": {
+    "compared": 18,
+    "agree": 18,
+    "agreement": 1.0,
+    "wilson95": [
+     0.8241,
+     1.0
+    ],
+    "passed": true
+   }
+  }
+ },
+ "full_read_check": {
+  "exhibits_read_whole": 20,
+  "step_in": {
+   "full_read_present": 2,
+   "screened_reading_found": 2,
+   "recall": 1.0,
+   "missed_by_screen": [],
+   "missed_in_reading": [],
+   "screened_only": [],
+   "passed": null
+  },
+  "price_benchmarking": {
+   "full_read_present": 0,
+   "screened_reading_found": 0,
+   "recall": null,
+   "missed_by_screen": [],
+   "missed_in_reading": [],
+   "screened_only": [],
+   "passed": null
+  },
+  "benchmark_publication": {
+   "full_read_present": 0,
+   "screened_reading_found": 0,
+   "recall": null,
+   "missed_by_screen": [],
+   "missed_in_reading": [],
+   "screened_only": [],
+   "passed": null
+  },
+  "change_control": {
+   "full_read_present": 8,
+   "screened_reading_found": 6,
+   "recall": 0.75,
+   "missed_by_screen": [
+    "0001193125-22-215250:d373959dex1022.htm",
+    "0001411690-24-000049:bngo-ex108skorpiosmasterse.htm"
+   ],
+   "missed_in_reading": [],
+   "screened_only": [],
+   "passed": false
+  },
+  "ip_warranty": {
+   "full_read_present": 4,
+   "screened_reading_found": 3,
+   "recall": 0.75,
+   "missed_by_screen": [],
+   "missed_in_reading": [
+    "0000950170-22-016117:avro-ex10_3.htm"
+   ],
+   "screened_only": [],
+   "passed": null
+  }
+ },
+ "corpus": {
+  "exhibits_read": 250,
+  "relationships": 275,
+  "quotes_not_found": 0,
+  "numbers_dropped": {},
+  "corrections": []
+ },
+ "limits": [
+  "No expert label exists for any of these terms: second-reader agreement shows two readers of different models read alike, and the full read shows what the screen loses, not that any reading is right.",
+  "A clause worded without any listed word is missed and counted absent.",
+  "60 exhibits read twice and 20 read whole: each rate carries a wide interval."
+ ],
+ "indexed": [
+  "edgar-ex10-benchmark-publication",
+  "edgar-ex10-ip-noninfringement-warranty",
+  "edgar-ex10-ip-noninfringement-warranty-knowledge",
+  "edgar-ex10-price-benchmarking",
+  "edgar-ex10-price-benchmarking-adjusts",
+  "edgar-ex10-step-in",
+  "edgar-ex10-step-in-manufacturing"
+ ],
+ "withheld": {
+  "edgar-ex10-change-control": [
+   "change_control (full read)"
+  ],
+  "edgar-ex10-change-control-mandatory": [
+   "change_control"
+  ]
+ }
+}

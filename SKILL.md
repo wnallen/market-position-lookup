@@ -124,7 +124,7 @@ by eye. Aliases shared across corpora resolve AMBIGUOUS — that is cross-corpus
 not an error; ask the one question.
 
 KNOWN GAP (exit 2, no figure) means the term names a provision the index knows it does not
-measure — step-in rights, data residency, change control and the rest of
+measure — change control, security safeguards, performance warranties and the rest of
 `data/coverage-gaps.yaml` (`gaps` lists them). Tell the user the index has no figure for it
 and why, in the WHY line's terms. The NEAREST positions measure something DIFFERENT: offer
 them as a second query, with the NOTE's distinction, never as the answer. A plain NO MATCH
@@ -219,7 +219,66 @@ indemnity, and deemed acceptance and the exit after repeated failure are shares 
 agreements with an acceptance procedure (65 of 266): say so. The deemed-acceptance days
 are INSUFFICIENT (18 parsed). Amounts of an indemnity cap or basket remain a KNOWN GAP.
 Acceptance terms often sit in an unfiled statement of work; such relationships are unclear
-and left out. NDA residuals questions also have
+and left out. Non-disparagement questions have two lenses: `cuad-non-disparagement`
+(expert-labelled, 510 contracts c. 2020-21, CUAD's WIDER label: marks-use and
+reputation-conduct clauses count) and `edgar-ex10-non-disparagement` (the 275 relationships,
+2022 onward, the covenant on STATEMENTS only). The second is screened and model-read: only
+passages near a fixed word list were read, and its only check is a blind second reader of
+every screened exhibit, so say MODEL-READ and give the narrower scope whenever you set the two
+side by side. Its CUAD-scope twin failed its expert check and is withheld; do not compute
+one. `edgar-ex10-non-disparagement-mutual` is CONDITIONAL (of agreements with the covenant)
+and INSUFFICIENT on `all`. Termination-for-convenience questions have
+`edgar-ex10-early-termination-for-convenience` (the 275 relationships, 2022 onward): an EARLY
+exit without cause, at any time or on notice before the term ends; a right not to renew or to
+opt out of auto-renewal is NOT counted, so say so beside `cuad-termination-for-convenience`.
+Its `-customer`, `-supplier` and `-fee` shares are CONDITIONAL (of agreements with the right);
+`-notice-magnitude` gives the notice days. Change-of-control questions have
+`edgar-ex10-change-of-control-trigger` (termination right, consent, notice or deemed
+assignment on a change of control; a bare right to assign to a successor is absent) and the
+CONDITIONAL `-termination-right`. Both are screened and MODEL-READ, checked against CUAD's
+experts on a random 150 and by a blind second reader of 60. MFN in these agreements is
+WITHHELD (CUAD check sensitivity 71% against an 80% gate): answer MFN from
+`cuad-most-favored-nation` only, and do not compute a 2022-onward figure. Post-termination and
+transition questions have `edgar-ex10-transition-assistance` (services continued, or a handover
+to the customer or a successor, after the end; records, audit, data return and surviving terms
+alone are absent, so it is narrower than `cuad-post-termination-services` — say so) and the
+CONDITIONAL `-paid` share. Exclusivity and uncapped liability in these agreements are WITHHELD
+(CUAD specificity 75% and sensitivity 42% against gates of 80%): answer from `cuad-exclusivity`,
+`cuad-uncapped-liability` and, for technology caps, `edgar-tech-cap-carveouts`, and do not compute
+a 2022-onward figure. Customer no-solicit, covenant-not-to-sue and right-of-first-refusal
+questions have `edgar-ex10-no-solicit-of-customers`, `edgar-ex10-covenant-not-to-sue` (an IP
+no-challenge, or a covenant not to sue, release or waiver of claims outside the contract, as
+CUAD counts it; `-ip-challenge` is the no-challenge share) and `edgar-ex10-rofr-rofo-rofn`, each
+checked against CUAD's experts on all 510 contracts. Their shares are CONDITIONAL and, with fewer
+than 30 agreements behind them, INSUFFICIENT on every stratum; the ROFR kind (first refusal versus
+first offer or negotiation) had too few double readings to test, and the two readers agreed on
+only 1 of 4, so do not quote the first-refusal share. Third-party beneficiaries in these
+agreements are WITHHELD (89% CUAD agreement against a 90% gate): answer from
+`cuad-third-party-beneficiary` and `ledgar-third-party-beneficiaries`. Licence questions have
+`edgar-ex10-license-grant` (a licence in either direction, SaaS access rights included). None of
+these figures records who licenses whom: never present one as the share of agreements in which the
+customer is licensed (or the supplier is), and say so whenever you quote one. `edgar-ex10-perpetual-or-irrevocable-license` and
+`edgar-ex10-affiliate-license-licensee`, each checked against CUAD's experts on a random 250;
+`-sublicensable` and `-perpetual` are CONDITIONAL shares. A non-transferable licence in these
+agreements is WITHHELD (89% CUAD agreement against a 90% gate): answer from
+`cuad-non-transferable-license`. Renewal notice questions ("how much notice of non-renewal is
+market?") have `edgar-ex10-renewal-notice` (notice before the end of a term to stop a renewal or
+continuation, or to renew; early termination on notice is `edgar-ex10-early-termination-for-convenience`),
+`-auto-renews` (CONDITIONAL: the share where the term renews unless notice is given) and
+`-magnitude` (days), all checked against CUAD's experts on all 510, the days against CUAD's spans.
+Which party must give the notice is not recorded: do not present a figure as the customer's (or
+the supplier's) notice. Data residency, security certification and business continuity questions
+have `edgar-ex10-data-residency` (`-fixed-location`), `edgar-ex10-security-standard` (`-soc2`,
+`-iso27001`) and `edgar-ex10-business-continuity` (`-rto-magnitude`, one value only). NO EXPERT
+LABEL EXISTS for these: say that the figures rest on two readers agreeing and a whole-text check of
+20 exhibits, not on an accuracy measure, and that a term living only in an unfiled security
+policy or DPA is counted absent, so each is a floor. Concrete safeguards (encryption, access
+controls) and a recovery point objective stay known gaps. Step-in, benchmarking and IP warranty
+questions have `edgar-ex10-step-in` (`-manufacturing`), `edgar-ex10-price-benchmarking`
+(`-adjusts`), `edgar-ex10-benchmark-publication` and `edgar-ex10-ip-noninfringement-warranty`
+(`-knowledge`), read and checked the same way, with the same caveat; benchmarking is rare (3 of
+275 either way), so say the share is too small to call a market norm. Change control stays a
+known gap. NDA residuals questions also have
 `edgar-nda-residuals` (143 deal NDAs, also model-read, also unlabelled by ContractNLI).
 Boilerplate and general-clause questions ("is a severability clause standard", "how
 common is force majeure", "do contracts usually have a jury waiver") route to `ledgar-*`
@@ -633,25 +692,33 @@ python3 scripts/build_index_ledgar.py --jsonl sec_corpus_2016-2019.jsonl --out /
     --audit data/ledgar-audit.json --cuad-json CUADv1.json     # 1.4 GB raw file, ~2 min
 python3 scripts/merge_indexes.py /tmp/cnli.yaml /tmp/cuad.yaml /tmp/vendor.yaml /tmp/caps.yaml \
     /tmp/maud.yaml /tmp/ledgar.yaml --out data/market-index.yaml
-# the nine EDGAR corpora are not fragments: splice them into the merged index, or it ships 131 short
+# the seventeen EDGAR corpora are not fragments: splice them into the merged index, or it ships 171 short
 python3 scripts/build_index_merger_edgar.py build --from-readings --into data/market-index.yaml
 python3 scripts/build_index_ex10_edgar.py build --into data/market-index.yaml
 python3 scripts/build_index_ex10_terms.py build --into data/market-index.yaml   # after the line above: it reads that lens's relationships
 python3 scripts/build_index_ex10_clauses.py build --into data/market-index.yaml
 python3 scripts/build_index_ex10_payment.py build --into data/market-index.yaml
 python3 scripts/build_index_ex10_indemnity.py build --into data/market-index.yaml
+python3 scripts/build_index_ex10_nondisparagement.py build --into data/market-index.yaml
+python3 scripts/build_index_ex10_coc_tfc_mfn.py build --into data/market-index.yaml
+python3 scripts/build_index_ex10_excl_uncap_transition.py build --into data/market-index.yaml
+python3 scripts/build_index_ex10_rare_clauses.py build --into data/market-index.yaml
+python3 scripts/build_index_ex10_licences.py build --into data/market-index.yaml
+python3 scripts/build_index_ex10_renewal_notice.py build --into data/market-index.yaml
+python3 scripts/build_index_ex10_tech_gaps.py build --into data/market-index.yaml
+python3 scripts/build_index_ex10_tech_gaps_2.py build --into data/market-index.yaml
 python3 scripts/build_index_nda_edgar.py build --into data/market-index.yaml
 python3 scripts/build_index_private_edgar.py build --into data/market-index.yaml
 python3 scripts/build_index_licdist_edgar.py build --into data/market-index.yaml
-python3 scripts/query_market.py validate    # expect 315 positions across 15 corpora (124 vendors; 275 EX-10 relationships)
+python3 scripts/query_market.py validate    # expect 355 positions across 23 corpora (124 vendors; 275 EX-10 relationships)
 python3 scripts/build_exemplars_acord.py --acord-dir "ACORD Dataset & ReadMe (external)"
 python3 scripts/build_workbench.py          # the shipped workbench must follow the index
 python3 scripts/rebuild_check.py            # the whole recipe in a scratch copy, compared with what is shipped
 python3 -m unittest discover tests          # gates still hold; workbench matches the index
 ```
 
-`merge_indexes.py` writes only the fragments it is given, so the seven `build --into` lines are
-part of every re-merge. All seven run from committed files with no network: `--from-readings` takes
+`merge_indexes.py` writes only the fragments it is given, so the seventeen `build --into` lines are
+part of every re-merge. All seventeen run from committed files with no network: `--from-readings` takes
 the merger answers from `data/edgar-merger-readings.yaml`; without it the merger build
 re-reads all 612 exhibits (EDGAR cache or network, declared contact required).
 

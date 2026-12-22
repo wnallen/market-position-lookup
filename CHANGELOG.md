@@ -7,6 +7,189 @@ that were not published; the candidates table in `README.md` carries their concl
 
 - **Unreleased**
 
+  - **2026-12-22** — The screened signed-agreement readings now say which way they err, and
+    two positions wider than their name say so. No count or percentage changed; 355 positions
+    across 23 corpora with the licence and distribution lens merged in.
+    *Why.* The licence and distribution lens flags a field whose reader errs one way against
+    CUAD's experts; the eight screened readings of the 275 relationships did not, so the same
+    index applied the rule to some figures and not others. An audit of sampled quotes also
+    found general releases and waivers counted under "covenant not to sue", and standard
+    contractual clauses counted under "data residency": both follow the rubric, but the names
+    promised less.
+    *How.* The rule is the licence lens's, unchanged (one kind of disagreement at least twice
+    the other and at least five; `lean` in `build_index_ex10_clauses.py`). `LEANS HIGH` in the
+    caveat and `reader_check.leans`: renewal notice (36 reader-yes/expert-no against 8),
+    covenant not to sue (35 | 14), customer no-solicit (14 | 5), licence grant (12 | 3),
+    affiliate licensee (11 | 0), perpetual or irrevocable licence (6 | 0). Transition
+    assistance (5 | 44) is not called low: it is narrower than CUAD's label by design, so its
+    misses against that label are expected. `edgar-ex10-covenant-not-to-sue` is renamed
+    "Covenant not to sue, release or waiver of claims, or IP no-challenge" and its caveat gives
+    the IP no-challenge share (21 of 46); `edgar-ex10-data-residency` is renamed "Limits on
+    where data is kept or sent" and its caveat gives the share that fixes a location (15 of
+    37). Ids, aliases and readings are unchanged. Two tests (`Ex10LeanAndScope`).
+    *Limits.* A lean is a direction, not a correction: no figure was adjusted, and CUAD's
+    experts also miss clauses, so some reader-yes/expert-no answers are right. The rule was
+    applied after the figures were seen. Positions with no expert label (data residency,
+    security standard, business continuity, step-in, benchmarking, IP warranty) cannot carry
+    one.
+
+  - **2026-12-22** — step-in, benchmarking and IP non-infringement warranty in signed
+    agreements: 337 -> 344 positions, 21 -> 22 corpora; no existing figure moved. Known gaps:
+    step-in and benchmarking closed (their phrases are now aliases); the IP and performance
+    warranty gap narrowed to performance warranties; change control kept, with the reason.
+    `scripts/build_index_ex10_tech_gaps_2.py` (corpus `edgar-ex10-tech-gaps-2-2022`) uses the
+    machinery and checks of the security reading unchanged, under
+    `references/ex10-tech-gaps-2-rubric.md`, fixed before reading; 250 exhibits screened. No
+    expert label exists. Second reader (claude-sonnet against claude-opus, 60 exhibits): step-in
+    59/60, price benchmarking 60/60, benchmark publication 60/60, change control 58/60, IP warranty
+    59/60; mandatory change 17/17, knowledge qualifier 18/18. Whole-text check (20 exhibits):
+    change control 6 of 8, both misses outside the screen, WITHHELD with its detail; step-in 2/2
+    and IP warranty 3/4, too few to test. No quote failed its check. Figures: step-in in 16 of
+    275 relationships (5.8%; 5 of 16 a right to manufacture or use a back-up manufacturer, all in
+    other services); price benchmarking 3 (1.1%); a ban on publishing benchmarks 3 (1.1%); a
+    supplier IP non-infringement warranty 84 (30.5%), knowledge-qualified in 28 of 84.
+
+  - **2026-12-22** — data residency, security standards and business continuity in signed
+    agreements: 330 -> 337 positions, 20 -> 21 corpora; no existing figure moved. Known gaps:
+    data residency and business continuity closed (their phrases are now aliases); security
+    standards narrowed to security measures and safeguards; RTO/RPO narrowed to the recovery
+    point objective. `scripts/build_index_ex10_tech_gaps.py` (corpus `edgar-ex10-tech-gaps-2022`)
+    screens every exhibit of the 275 EX-10 relationships with one fixed pattern per term, drafted
+    from the rubric without reading any exhibit, and reads only the passages found under
+    `references/ex10-tech-gaps-rubric.md`, fixed before reading. No expert label exists, so the
+    checks, also fixed before reading, are a blind second reader (claude-sonnet against
+    claude-opus) on 60 random screened exhibits, and a whole-text reading of 20 random exhibits
+    to count what the screen and the passage reading miss (80% needed with five or more found).
+    Second reader: data residency 59/60, security standard 60/60, safeguards 59/60, continuity
+    57/60 (positive agreement 84%); fixed location, SOC 2 and ISO 27001 6/6 each; plan testing 7/8,
+    withheld. Whole-text check: safeguards 4 of 7 (one screen miss, two passages read but not
+    counted), WITHHELD; residency 1/1, standard 2/2 and continuity 1/2, too few to test. No quote
+    failed its check. Figures: data residency in 37 of 275 relationships (13.5%; 15 of 37 name a
+    country or region); a named security standard in 44 (16.0%; SOC 2 or SSAE 16/18 named in 35,
+    ISO 27001 in 14); business continuity in 49 (17.8%); one agreement states a recovery time
+    (72 hours). A term that lives only in an unfiled policy or DPA is counted absent.
+
+  - **2026-12-22** — renewal notice period in signed agreements: 327 -> 330 positions, 19 -> 20
+    corpora; no existing figure moved (a new `renewal-notice` concept and the 2022-onward days
+    added to `renewal-notice-period` add sibling and divergence lines to the CUAD queries).
+    `scripts/build_index_ex10_renewal_notice.py` (corpus `edgar-ex10-renewal-notice-2022`)
+    screens every exhibit of the 275 EX-10 relationships and every CUAD contract for renewal,
+    expiry and continuation words (screen recall on CUAD's expert positives, in-sample: 111/111)
+    and reads only the passages found, under `references/ex10-renewal-notice-rubric.md`, fixed
+    before reading. First readings by claude-opus of 288 exhibits and the 452 screened CUAD
+    contracts, mixed blind; 60 random screened exhibits read again blind by claude-sonnet. CUAD
+    check on all 510: 466 agree (91.4%), sensitivity 103/111, specificity 363/399; the days
+    matched the days parsed from CUAD's expert spans exactly in 93 of 95 (gate 80% on ten or
+    more). Second reader: 58/60, kind 23/23, days 21/21. No quote failed its check. Figures: a
+    renewal notice period in 126 of 275 relationships (45.8%, 95% CI 40.0% to 51.7%); of them 99
+    renew automatically unless notice is given (78.6%); days p25 30, median 90, p75 90 (110
+    parsed). Who must give the notice is not recorded; every caveat says so.
+
+  - **2026-12-22** — licence grants in signed agreements: 322 -> 327 positions, 18 -> 19
+    corpora; no existing figure moved (three new concepts in `concepts.yaml` add sibling and
+    divergence lines to the CUAD queries). `scripts/build_index_ex10_licences.py` (corpus
+    `edgar-ex10-licences-2022`) screens every exhibit of the 275 EX-10 relationships and every
+    CUAD contract for licence, permission-to-use, transfer-limit, perpetual/irrevocable and
+    affiliate words and reads only the passages found, under
+    `references/ex10-licences-rubric.md`, fixed before reading. First readings by claude-opus
+    of 289 exhibits and the 236 screened CUAD contracts of a random 250, mixed blind; 60 random
+    screened exhibits read again blind by claude-sonnet. CUAD check on 250: licence grant 235
+    (94%), sensitivity 129/132, specificity 106/118; perpetual or irrevocable 244 (97.6%),
+    32/32, 212/218; affiliate licensee 239 (95.6%), 26/26, 213/224; non-transferable 223
+    (89.2%), under the 90% gate, so `edgar-ex10-non-transferable-license` is WITHHELD. Second
+    reader: 58/60, 60/60, 59/60 and 57/60; sublicensable 43/44, perpetual-or-irrevocable kind
+    18/18. No quote failed its check. Figures: a licence grant in 200 of 275 relationships
+    (72.7%, 95% CI 67.2% to 77.7%); perpetual or irrevocable in 107 (38.9%); extended to the
+    licensee's affiliates in 90 (32.7%). Of licence grants, 83 of 200 let the licensee
+    sublicense; of perpetual-or-irrevocable licences, 94 of 107 are perpetual. A licence counts
+    whichever party grants it and the direction is not recorded; every caveat says so.
+
+  - **2026-12-21** — customer no-solicit, covenant not to sue and ROFR in signed agreements:
+    315 -> 322 positions, 17 -> 18 corpora; no existing figure moved (three new concepts in
+    `concepts.yaml` add sibling and divergence lines to the CUAD queries).
+    `scripts/build_index_ex10_rare_clauses.py` (corpus `edgar-ex10-rare-clauses-2022`) screens
+    every exhibit of the 275 EX-10 relationships and every CUAD contract for a fixed word list per
+    term (screen recall on CUAD's expert spans, in-sample: 34/34, 32/32, 100/100, 84/85) and reads
+    only the passages found, under `references/ex10-rare-clauses-rubric.md`, fixed before
+    reading. First readings by claude-opus of 288 exhibits and the 483 screened CUAD contracts,
+    mixed blind; 60 random screened exhibits read again blind by claude-sonnet. CUAD check on all
+    510: customer no-solicit 491/510 (96%), sensitivity 29/34, specificity 462/476; covenant not
+    to sue 461/510 (90.4%), sensitivity 86/100, specificity 375/410; ROFR 483/510 (95%),
+    sensitivity 69/85, specificity 414/425; third-party beneficiary 455/510 (89.2%), under the
+    90% gate, so `edgar-ex10-third-party-beneficiary` and its affiliates share are WITHHELD.
+    Second reader: no-solicit 60/60, third-party beneficiary 59/60, covenant not to sue 59/60,
+    ROFR 60/60; IP no-challenge 7/7; no-solicit tail and mutuality 4/4 each and ROFR kind 1/4,
+    all under five pairs and so untested by the rule fixed beforehand (the first-refusal share
+    is published with that flag). No quote failed its check. Figures: customer no-solicit in 22
+    of 275 relationships (8.0%, 95% CI 5.3% to 11.8%); covenant not to sue in 46 (16.7%, 12.8%
+    to 21.6%), 21 of them an IP no-challenge; ROFR in 22 (8.0%, 5.3% to 11.8%). The conditional
+    shares rest on 16 to 46 agreements.
+
+  - **2026-12-21** — transition assistance in signed agreements: 313 -> 315 positions, 16 -> 17
+    corpora; no existing figure moved (the new `post-termination-services` concept adds sibling
+    and divergence lines to the CUAD query). `scripts/build_index_ex10_excl_uncap_transition.py`
+    (corpus `edgar-ex10-excl-uncap-transition-2022`) screens every exhibit of the 275 EX-10
+    relationships for a fixed word list per term (293 of 295 exhibits matched) and reads only the
+    passages found, under `references/ex10-excl-uncap-transition-rubric.md`, fixed before
+    reading. First readings by claude-opus, a random 150 CUAD contracts mixed blind into the same
+    batches; 60 random screened exhibits read again blind by claude-sonnet. CUAD check: exclusive
+    dealing 125/150 (83%), sensitivity 49/49, specificity 76/101 (75%), under the 80% gate, so
+    `edgar-ex10-exclusive-dealing` and its two shares are WITHHELD; uncapped liability 132/150
+    (88%), specificity 121/124, sensitivity 11/26 (42%) — CUAD's label also counts carve-outs
+    from a consequential-damages exclusion, which the rubric excludes — so
+    `edgar-ex10-uncapped-liability-carveout` and its three shares are WITHHELD; transition
+    assistance, narrower than CUAD's Post-Termination Services by design and gated on specificity
+    only, 86/91 (95%), sensitivity 15/59 published. Second reader: exclusivity 60/60, uncapped
+    59/60, transition 58/60 (positive 96%), every detail at or above 96%. No quote failed its
+    check. Figures: transition assistance in 119 of 275 relationships (43.3%, 95% CI 37.6% to
+    49.2%; technology 69/155, other services 50/120); paid for in 87 of the 93 that say.
+
+  - **2026-12-21** — early termination for convenience and change of control in signed
+    agreements: 306 -> 313 positions, 15 -> 16 corpora; no existing figure moved (the two concepts
+    in `concepts.yaml` now list the new lenses, which adds sibling and divergence lines to the
+    CUAD and vendor queries). `scripts/build_index_ex10_coc_tfc_mfn.py` (corpus
+    `edgar-ex10-coc-tfc-mfn-2022`) screens every exhibit of the 275 EX-10 relationships for a
+    fixed word list per term and reads only the passages found (about 1.1 million words of
+    3.3 million), under `references/ex10-coc-tfc-mfn-rubric.md`, fixed before reading.
+    Termination for convenience is counted only as an EARLY exit without cause (at any time,
+    for convenience, or on notice before the current term ends); a right not to renew or to
+    opt out of an automatic renewal, a for-cause right and a trial-period right are absent.
+    First readings by claude-opus, CUAD contracts mixed blind into the same batches; 60 random
+    screened exhibits read again blind by claude-sonnet. CUAD check: termination for
+    convenience 138/150 (92%), sensitivity 46/51, specificity 92/99; change of control
+    141/150 (94%), sensitivity 26/30, specificity 115/120; MFN 490/510 (96%) but sensitivity
+    20/28 (71%), under the 80% gate fixed beforehand, so `edgar-ex10-most-favored-nation-clause`
+    is WITHHELD. Second reader: termination for convenience 59/60 (positive 98%), change of
+    control 55/60 (positive 80%), holder 28/29, notice days 21/21, fee 28/29, change-of-control
+    termination right 10/10; scope 26/29 (89.7%), under the 90% gate, so the whole-agreement
+    share is WITHHELD. No quote failed its check. Figures: early termination for convenience in
+    171 of 275 relationships (62.2%, 95% CI 56.3% to 67.7%; technology 79/155, other services
+    92/120); of those, held by the customer 164/171, by the supplier 81/171, with a fee 45/171;
+    notice p25/p50/p75 30/60/90 days (130 parsed). A change-of-control trigger in 93 of 275
+    (33.8%, 28.5% to 39.6%; technology 59/155, other services 34/120), giving a termination
+    right in 50 of the 93.
+
+  - **2026-12-21** — non-disparagement in signed agreements: 304 -> 306 positions, 14 -> 15
+    corpora; no existing figure moved. `scripts/build_index_ex10_nondisparagement.py` (corpus
+    `edgar-ex10-nondisparagement-2022`) screens every exhibit of the 275 EX-10 relationships
+    (295 exhibits) for a fixed word list and reads only the passages found, under
+    `references/ex10-nondisparagement-rubric.md`, fixed before reading: a covenant not to make
+    disparaging statements about the other party, whether it binds both, and CUAD's wider
+    "Non-Disparagement" scope. A full reading would have been about 3.3 million words for one
+    rare term; the screen read 171 exhibits' passages. Its cost in recall is measured on all
+    510 CUAD contracts, read blind in the same batches: the screen reached 38 of 38 expert
+    positives (in-sample: the word list was widened on them). First readings all by
+    claude-opus; every screened exhibit read again blind by claude-sonnet. Second-reader
+    agreement: covenant 169/171 (both found it in 11, one reader only in 2; positive agreement
+    92%), mutual 11/11, CUAD scope 169/171. CUAD check of the CUAD-scope call: 443/510 (87%),
+    sensitivity 37/38, specificity 406/472 — under the 90% gate fixed beforehand, so
+    `edgar-ex10-non-disparagement-cuad-scope` is WITHHELD (the reader counts reputation and
+    marks-use clauses CUAD's annotators often left unlabelled). No quote failed its check.
+    Figures: a non-disparagement covenant in 13 of 275 relationships (4.7%, 95% CI 2.8% to
+    7.9%; technology 7/155, other services 6/120); binding both parties in 7 of the 13
+    (INSUFFICIENT on `all`). On CUAD, 8 contracts the experts left unlabelled were read as
+    having the covenant (published in the audit, not a gate). `non-disparagement` joins
+    `cuad-non-disparagement` in `concepts.yaml`, with a comment that the scopes differ.
   - **2026-12-21** — The licence and distribution caveats now say which way the reader errs,
     and the two weakest fields carry a recheck. No count or percentage changed (index
     fingerprint 4159c34d7b2f0c82).

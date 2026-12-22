@@ -56,6 +56,7 @@ import textwrap
 import yaml
 
 import build_index_ex10_edgar as first
+import build_index_licdist_edgar as licdist
 import build_index_ex10_terms as terms
 from personal_data import names_a_person
 
@@ -310,6 +311,37 @@ def distribution(recs, value, applies, unit):
                 d["top_values"] = top
         per[s] = d
     return per
+
+
+def lean(c, narrower=False):
+    """Which way the screen and reader err against CUAD's experts, if clearly one way: the licence and
+    distribution lens's rule (build_index_licdist_edgar.LEAN). A term narrower than CUAD's label by design
+    is expected to say no where CUAD says yes, so it is never called low on that count."""
+    factor, least = licdist.LEAN
+    fy, fn = c["false_positive"], c["false_negative"]
+    if fy >= least and fy >= factor * fn:
+        return "high"
+    if fn >= least and fn >= factor * fy and not narrower:
+        return "low"
+    return None
+
+
+def lean_note(c, narrower=False):
+    side = lean(c, narrower)
+    if side == "high":
+        return (f"LEANS HIGH: on the CUAD check the screen and reader said yes where CUAD's experts said no "
+                f"{c['false_positive']} times and the reverse {c['false_negative']}, so the figure is more likely "
+                "too high than too low; its interval does not allow for that. ")
+    if side == "low":
+        return (f"LEANS LOW: on the CUAD check the screen and reader said no where CUAD's experts said yes "
+                f"{c['false_negative']} times and the reverse {c['false_positive']}, so the figure is more likely "
+                "too low than too high. ")
+    return ""
+
+
+def with_lean(check, c, narrower=False):
+    side = lean(c, narrower)
+    return dict(check, leans=side) if side else check
 
 
 def exemplars(recs, field, limit=3, when=lambda r: True):

@@ -1,0 +1,173 @@
+{
+ "what": "checks on the renewal-notice reading of the signed services and technology agreements (references/ex10-renewal-notice-rubric.md)",
+ "rules": "fixed 2026-12-22 before reading; see the docstring of scripts/build_index_ex10_renewal_notice.py",
+ "screen": {
+  "patterns": {
+   "renewal_notice": {
+    "pattern": "renew|extend|extension|expir|successive|evergreen|automatic|thereafter|month[\\s-]+to[\\s-]+month|year[\\s-]+to[\\s-]+year|until\\s+terminated|end\\s+of\\s+the\\s+(?:then[\\s-]*)?(?:current\\s+)?(?:initial\\s+)?term",
+    "pad_characters": 300
+   }
+  },
+  "exhibits": 295,
+  "exhibits_screened": 288,
+  "exhibits_matched_by_term": {
+   "renewal_notice": 288
+  }
+ },
+ "cuad_check": {
+  "contracts": 510,
+  "sample": 510,
+  "renewal_notice": {
+   "population": "all 510",
+   "cuad_label": "Notice Period To Terminate Renewal",
+   "gated_on": "agreement, sensitivity and specificity",
+   "compared": 510,
+   "agree": 466,
+   "agreement": 0.9137,
+   "wilson95": [
+    0.8862,
+    0.9351
+   ],
+   "true_positive": 103,
+   "false_positive": 36,
+   "false_negative": 8,
+   "true_negative": 363,
+   "unclear_excluded": 0,
+   "sensitivity": 0.9279,
+   "specificity": 0.9098,
+   "screen_recall": {
+    "expert_present": 111,
+    "matched_by_term_pattern": 111,
+    "note": "in-sample: the patterns were settled on CUAD's expert positives"
+   },
+   "false_positive_titles": [
+    "ACCELERATEDTECHNOLOGIESHOLDINGCORP_04_24_2003-EX-10.13-JOINT VENTURE AGREEMENT",
+    "AIRSPANNETWORKSINC_04_11_2000-EX-10.5-Distributor Agreement",
+    "AIRTECHINTERNATIONALGROUPINC_05_08_2000-EX-10.4-FRANCHISE AGREEMENT",
+    "BELLICUMPHARMACEUTICALS,INC_05_07_2019-EX-10.1-Supply Agreement",
+    "CERES,INC_01_25_2012-EX-10.20-Collaboration Agreement",
+    "DYNTEKINC_07_30_1999-EX-10-ONLINE HOSTING AGREEMENT",
+    "DigitalCinemaDestinationsCorp_20111220_S-1_EX-10.10_7346719_EX-10.10_Affiliate Agreement",
+    "FLOTEKINDUSTRIESINCCN_05_09_2019-EX-10.1-SUPPLY AGREEMENT",
+    "FOUNDATIONMEDICINE,INC_02_02_2015-EX-10.2-Collaboration Agreement",
+    "GentechHoldingsInc_20190808_1-A_EX1A-6 MAT CTRCT_11776814_EX1A-6 MAT CTRCT_Distributor Agreement",
+    "HEALTHGATEDATACORP_11_24_1999-EX-10.1-HOSTING AND MANAGEMENT AGREEMENT (1)",
+    "INTRICONCORP_03_10_2009-EX-10.22-Strategic Alliance Agreement",
+    "IVILLAGEINC_03_17_1999-EX-10.16-SPONSORSHIP AGREEMENT",
+    "JOINTCORP_09_19_2014-EX-10.15-FRANCHISE AGREEMENT",
+    "KINGPHARMACEUTICALSINC_08_09_2006-EX-10.1-PROMOTION AGREEMENT",
+    "LEJUHOLDINGSLTD_03_12_2014-EX-10.34-INTERNET CHANNEL COOPERATION AGREEMENT",
+    "LeadersonlineInc_20000427_S-1A_EX-10.8_4991089_EX-10.8_Co-Branding Agreement",
+    "MIDDLEBROOKPHARMACEUTICALS,INC_03_18_2010-EX-10.1-PROMOTION AGREEMENT",
+    "NEOMEDIATECHNOLOGIESINC_12_15_2005-EX-16.1-DISTRIBUTOR AGREEMENT",
+    "NakedBrandGroupInc_20150731_POS AM (on S-1)_EX-10.75_9196027_EX-10.75_Endorsement Agreement",
+    "OMINTO,INC_03_29_2004-EX-10-RESELLER AGREEMENT",
+    "PareteumCorp_20081001_8-K_EX-99.1_2654808_EX-99.1_Hosting Agreement",
+    "PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1",
+    "REWALKROBOTICSLTD_07_10_2014-EX-10.2-STRATEGIC ALLIANCE AGREEMENT",
+    "SFGFINANCIALCORP_05_12_2009-EX-10.1-SOFTWARE LICENSE AND MAINTENANCE AGREEMENT",
+    "SMITHELECTRICVEHICLESCORP_04_04_2012-EX-10.26-FLEET MAINTENANCE AGREEMENT",
+    "SOLUTIONSVENDINGINTERNATIONAL,INC_03_31_2020-EX1A-1 UNDR AGMT-SERVICES AGREEMENT",
+    "STARTECGLOBALCOMMUNICATIONSCORP_11_16_1998-EX-10.30-CONSTRUCTION AND MAINTENANCE AGREEMENT",
+    "ScansourceInc_20190822_10-K_EX-10.38_11793958_EX-10.38_Distributor Agreement1",
+    "SoupmanInc_20150814_8-K_EX-10.1_9230148_EX-10.1_Franchise Agreement1",
+    "StampscomInc_20001114_10-Q_EX-10.47_2631630_EX-10.47_Co-Branding Agreement",
+    "TELEGLOBEINTERNATIONALHOLDINGSLTD_03_29_2004-EX-10.10-CONSTRUCTION AND MAINTENANCE AGREEMENT",
+    "TICKETSCOMINC_06_22_1999-EX-10.22-SPONSORSHIP AGREEMENT",
+    "TRICITYBANKSHARESCORP_05_15_1998-EX-10-OUTSOURCING AGREEMENT",
+    "VALENCETECHNOLOGYINC_02_14_2003-EX-10-JOINT VENTURE CONTRACT",
+    "WOMENSGOLFUNLIMITEDINC_03_29_2000-EX-10.13-ENDORSEMENT AGREEMENT"
+   ],
+   "false_negative_titles": [
+    "AMERICANPHYSICIANSCAPITALINC_03_31_2003-EX-10.26-AGENCY AGREEMENT",
+    "AzulSa_20170303_F-1A_EX-10.3_9943903_EX-10.3_Maintenance Agreement1",
+    "ENERGYXXILTD_05_08_2015-EX-10.13-Transportation AGREEMENT",
+    "FUSIONPHARMACEUTICALSINC_06_05_2020-EX-10.17-Supply Agreement - FUSION",
+    "HEMISPHERX - Sales, Marketing, Distribution, and Supply Agreement",
+    "ParatekPharmaceuticalsInc_20170505_10-KA_EX-10.29_10323872_EX-10.29_Outsourcing Agreement",
+    "VAPOTHERM, INC. - Manufacturing and Supply Agreement",
+    "VARIABLESEPARATEACCOUNT_04_30_2014-EX-13.C-UNCONDITIONAL CAPITAL MAINTENANCE AGREEMENT"
+   ],
+   "passed": true
+  },
+  "notice_days": {
+   "compared": 95,
+   "agree": 93,
+   "agreement": 0.9789,
+   "wilson95": [
+    0.9265,
+    0.9942
+   ],
+   "note": "reader's days against days parsed from CUAD's expert span (parse_duration), exact",
+   "mismatches": [
+    [
+     15,
+     30
+    ],
+    [
+     180,
+     90
+    ]
+   ],
+   "passed": true
+  }
+ },
+ "second_reader": {
+  "exhibits_read_twice": 60,
+  "fields": {
+   "renewal_notice": {
+    "compared": 60,
+    "agree": 58,
+    "agreement": 0.9667,
+    "wilson95": [
+     0.8864,
+     0.9908
+    ],
+    "both_present": 23,
+    "first_only": 0,
+    "second_only": 2,
+    "positive_agreement": 0.9583,
+    "positive_tested": true,
+    "passed": true
+   },
+   "kind": {
+    "compared": 23,
+    "agree": 23,
+    "agreement": 1.0,
+    "wilson95": [
+     0.8569,
+     1.0
+    ],
+    "passed": true
+   },
+   "notice_days": {
+    "compared": 21,
+    "agree": 21,
+    "agreement": 1.0,
+    "wilson95": [
+     0.8454,
+     1.0
+    ],
+    "passed": true
+   }
+  }
+ },
+ "corpus": {
+  "exhibits_read": 288,
+  "relationships": 275,
+  "quotes_not_found": 0,
+  "numbers_dropped": {},
+  "corrections": []
+ },
+ "limits": [
+  "Second-reader agreement shows two readers of different models read alike, not that either is right; the CUAD check is the accuracy measure, on older contracts of every type.",
+  "The screen's recall on CUAD is in-sample. A clause worded without any listed word is missed and counted absent.",
+  "60 exhibits read twice and all 510 CUAD contracts checked: each rate carries a wide interval."
+ ],
+ "indexed": [
+  "edgar-ex10-renewal-notice",
+  "edgar-ex10-renewal-notice-auto-renews",
+  "edgar-ex10-renewal-notice-magnitude"
+ ],
+ "withheld": {}
+}

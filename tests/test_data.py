@@ -1406,6 +1406,586 @@ class Ex10Payment(unittest.TestCase):
             self.assertIn("CONDITIONAL", self.pos[pid]["caveat"], pid)
 
 
+class Ex10LeanAndScope(unittest.TestCase):
+    """The screened EX-10 readings checked against CUAD's experts say which way they err, by the licence
+    and distribution lens's rule, and the two positions wider than their everyday name say so."""
+
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, SCRIPTS)
+        cls.pos = P
+
+    def test_one_sided_expert_checks_say_which_way(self):
+        import build_index_ex10_clauses as clauses
+        import build_index_licdist_edgar as licdist
+        factor, least = licdist.LEAN
+        screened = ("edgar-ex10-coc-tfc-mfn-2022", "edgar-ex10-excl-uncap-transition-2022",
+                    "edgar-ex10-rare-clauses-2022", "edgar-ex10-licences-2022", "edgar-ex10-renewal-notice-2022")
+        high = set()
+        for k, p in self.pos.items():
+            rc = p.get("reader_check", {})
+            if p["corpus"] not in screened or rc.get("kind") != "expert":
+                continue
+            fy, fn = rc["false_yes"], rc["false_no"]
+            over = fy >= least and fy >= factor * fn
+            self.assertEqual(rc.get("leans") == "high", over, k)
+            self.assertEqual("LEANS HIGH" in p["caveat"], over, k)
+            if over:
+                high.add(k)
+        self.assertEqual(high, {"edgar-ex10-no-solicit-of-customers", "edgar-ex10-covenant-not-to-sue",
+                                "edgar-ex10-license-grant", "edgar-ex10-perpetual-or-irrevocable-license",
+                                "edgar-ex10-affiliate-license-licensee", "edgar-ex10-renewal-notice"})
+        # narrower than CUAD's label by design: its misses against that label are not a lean
+        ta = self.pos["edgar-ex10-transition-assistance"]
+        self.assertNotIn("leans", ta["reader_check"])
+        self.assertNotIn("LEANS", ta["caveat"])
+        c = {"false_positive": 1, "false_negative": 9}
+        self.assertEqual((clauses.lean(c), clauses.lean(c, narrower=True)), ("low", None))
+
+    def test_wide_positions_say_so_with_the_narrow_share(self):
+        for parent, child, flag in (
+                ("edgar-ex10-data-residency", "edgar-ex10-data-residency-fixed-location", "WIDER THAN DATA RESIDENCY"),
+                ("edgar-ex10-covenant-not-to-sue", "edgar-ex10-covenant-not-to-sue-ip-challenge",
+                 "WIDER THAN A COVENANT NOT TO SUE")):
+            p, c = self.pos[parent], self.pos[child]["strata"]["all"]
+            self.assertTrue(p["caveat"].startswith(flag) or flag in p["caveat"], parent)
+            self.assertIn(child, p["caveat"])
+            self.assertIn(f"{c['present']} of the {p['strata']['all']['present']}", p["caveat"], parent)
+
+
+class Ex10CocTfcMfn(unittest.TestCase):
+    """The EX-10 relationships screened and read for early termination for convenience, change of
+    control and MFN. Each term is scored against CUAD's experts (a random 150 for the first two,
+    all 510 for MFN) and a random 60 screened exhibits are read again blind by another model."""
+
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, SCRIPTS)
+        import build_index_ex10_coc_tfc_mfn as b
+        cls.b = b
+        cls.rd = b.load()
+        with open(os.path.join(ROOT, "data", "ex10-coc-tfc-mfn-audit.json")) as f:
+            cls.audit = json.load(f)
+        cls.pos = {k: v for k, v in P.items() if v["corpus"] == b.CORPUS_ID}
+
+    def test_audit_and_figures_follow_from_the_readings(self):
+        b = self.b
+        self.assertEqual(json.loads(json.dumps(b.second_reader_check(self.rd))), self.audit["second_reader"])
+        self.assertEqual(json.loads(json.dumps(b.cuad_check(self.rd))), self.audit["cuad_check"])
+        recs = b.records(self.rd)
+        positions, withheld = b.build_positions(recs, self.audit)
+        self.assertEqual(json.loads(json.dumps(positions)), json.loads(json.dumps(self.pos)))
+        self.assertEqual(sorted(positions), self.audit["indexed"])
+        self.assertEqual(withheld, self.audit["withheld"])
+        self.assertEqual(len(recs), C[b.CORPUS_ID]["n_documents"])
+
+    def test_the_screen_and_the_readings_cover_everything(self):
+        b = self.b
+        scr = self.rd["edgar_screen"]
+        screened = {k for k, v in scr.items() if v["matched"]}
+        self.assertEqual({r["id"] for r in self.rd["readings"]}, screened)
+        self.assertEqual(len({s["id"] for s in self.rd["second_readings"]}), b.SECOND_READS)
+        self.assertLessEqual({s["id"] for s in self.rd["second_readings"]}, screened)
+        cal = self.rd["cuad_calibration"]
+        self.assertEqual(len(cal), 510)
+        self.assertEqual(sum(1 for c in cal if c["sample"]), b.CUAD_SAMPLE)
+        firsts = {r["id"]: r["reader_model"] for r in self.rd["readings"]}
+        for s in self.rd["second_readings"]:
+            self.assertNotEqual(s["reader_model"], firsts[s["id"]], s["id"])
+        for f, (pat, pad) in b.SCREENS.items():
+            self.assertEqual(self.rd["screen"]["patterns"][f], {"pattern": pat, "pad_characters": pad})
+
+    def test_the_gates_and_the_caveats(self):
+        b = self.b
+        for f in b.FIELDS:
+            c = self.audit["cuad_check"][f]
+            self.assertEqual(c["passed"], c["agreement"] >= 0.90 and c["sensitivity"] >= 0.80
+                             and c["specificity"] >= 0.80, f)
+        if not self.audit["cuad_check"][b.MFN]["passed"]:
+            self.assertNotIn("edgar-ex10-most-favored-nation-clause", self.pos)
+        if self.audit["second_reader"]["fields"]["scope"]["passed"] is False:
+            self.assertNotIn("edgar-ex10-early-termination-for-convenience-whole-agreement", self.pos)
+        for pid, p in self.pos.items():
+            self.assertIn("MODEL-READ", p["caveat"], pid)
+            self.assertIn(p.get("see_also"), set(P) | {None}, pid)
+            a = p["strata"]["all"]
+            for key in ("n", "present", "absent"):
+                if key in a:
+                    self.assertEqual(p["strata"]["technology"][key] + p["strata"]["other-services"][key], a[key],
+                                     f"{pid}/{key}")
+        for pid in ("edgar-ex10-early-termination-for-convenience-customer",
+                    "edgar-ex10-early-termination-for-convenience-fee",
+                    "edgar-ex10-change-of-control-termination-right"):
+            self.assertIn("CONDITIONAL", self.pos[pid]["caveat"], pid)
+
+
+class Ex10ExclUncapTransition(unittest.TestCase):
+    """The EX-10 relationships screened and read for exclusive dealing, uncapped liability and
+    transition assistance. Each term is scored against CUAD's experts on a random 150 contracts
+    (transition assistance, narrower than CUAD's label by design, on specificity only) and a random
+    60 screened exhibits are read again blind by another model."""
+
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, SCRIPTS)
+        import build_index_ex10_excl_uncap_transition as b
+        cls.b = b
+        cls.rd = b.load()
+        with open(os.path.join(ROOT, "data", "ex10-excl-uncap-transition-audit.json")) as f:
+            cls.audit = json.load(f)
+        cls.pos = {k: v for k, v in P.items() if v["corpus"] == b.CORPUS_ID}
+
+    def test_audit_and_figures_follow_from_the_readings(self):
+        b = self.b
+        self.assertEqual(json.loads(json.dumps(b.second_reader_check(self.rd))), self.audit["second_reader"])
+        self.assertEqual(json.loads(json.dumps(b.cuad_check(self.rd))), self.audit["cuad_check"])
+        recs = b.records(self.rd)
+        positions, withheld = b.build_positions(recs, self.audit)
+        self.assertEqual(json.loads(json.dumps(positions)), json.loads(json.dumps(self.pos)))
+        self.assertEqual(sorted(positions), self.audit["indexed"])
+        self.assertEqual(withheld, self.audit["withheld"])
+        self.assertEqual(len(recs), C[b.CORPUS_ID]["n_documents"])
+
+    def test_the_screen_and_the_readings_cover_everything(self):
+        b = self.b
+        scr = self.rd["edgar_screen"]
+        screened = {k for k, v in scr.items() if v["matched"]}
+        self.assertEqual({r["id"] for r in self.rd["readings"]}, screened)
+        self.assertEqual(len({s["id"] for s in self.rd["second_readings"]}), b.SECOND_READS)
+        self.assertLessEqual({s["id"] for s in self.rd["second_readings"]}, screened)
+        cal = self.rd["cuad_calibration"]
+        self.assertEqual(len(cal), 510)
+        self.assertEqual(sum(1 for c in cal if c["sample"]), b.CUAD_SAMPLE)
+        firsts = {r["id"]: r["reader_model"] for r in self.rd["readings"]}
+        for s in self.rd["second_readings"]:
+            self.assertNotEqual(s["reader_model"], firsts[s["id"]], s["id"])
+        for f, (pat, pad) in b.SCREENS.items():
+            self.assertEqual(self.rd["screen"]["patterns"][f], {"pattern": pat, "pad_characters": pad})
+
+    def test_the_gates_and_the_caveats(self):
+        b = self.b
+        for f in b.FIELDS:
+            c = self.audit["cuad_check"][f]
+            want = (c["specificity"] >= 0.80 if f in b.NARROWER else
+                    c["agreement"] >= 0.90 and c["sensitivity"] >= 0.80 and c["specificity"] >= 0.80)
+            self.assertEqual(c["passed"], want, f)
+        if not self.audit["cuad_check"][b.EXCL]["passed"]:
+            self.assertFalse([p for p in self.pos if p.startswith("edgar-ex10-exclusive-dealing")])
+        if not self.audit["cuad_check"][b.UNCAP]["passed"]:
+            self.assertFalse([p for p in self.pos if p.startswith("edgar-ex10-uncapped-liability")])
+        for pid, p in self.pos.items():
+            self.assertIn("MODEL-READ", p["caveat"], pid)
+            self.assertIn(p.get("see_also"), set(P) | {None}, pid)
+            a = p["strata"]["all"]
+            for key in ("n", "present", "absent"):
+                if key in a:
+                    self.assertEqual(p["strata"]["technology"][key] + p["strata"]["other-services"][key], a[key],
+                                     f"{pid}/{key}")
+        if "edgar-ex10-transition-assistance-paid" in self.pos:
+            self.assertIn("CONDITIONAL", self.pos["edgar-ex10-transition-assistance-paid"]["caveat"])
+
+
+class Ex10TechGaps2(unittest.TestCase):
+    """The EX-10 relationships screened and read for step-in, price benchmarking, a ban on
+    publishing benchmarks, change control and an IP non-infringement warranty. No expert label exists: a random 60
+    screened exhibits are read again blind by another model, and a random 20 read whole without
+    the screen to measure what the screen and the passage reading miss."""
+
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, SCRIPTS)
+        import build_index_ex10_tech_gaps_2 as b
+        cls.b = b
+        cls.rd = b.load()
+        with open(os.path.join(ROOT, "data", "ex10-tech-gaps-2-audit.json")) as f:
+            cls.audit = json.load(f)
+        cls.pos = {k: v for k, v in P.items() if v["corpus"] == b.CORPUS_ID}
+
+    def test_audit_and_figures_follow_from_the_readings(self):
+        b = self.b
+        self.assertEqual(json.loads(json.dumps(b.second_reader_check(self.rd))), self.audit["second_reader"])
+        self.assertEqual(json.loads(json.dumps(b.full_read_check(self.rd))), self.audit["full_read_check"])
+        recs = b.records(self.rd)
+        positions, withheld = b.build_positions(recs, self.audit)
+        self.assertEqual(json.loads(json.dumps(positions)), json.loads(json.dumps(self.pos)))
+        self.assertEqual(sorted(positions), self.audit["indexed"])
+        self.assertEqual(withheld, self.audit["withheld"])
+        self.assertEqual(len(recs), C[b.CORPUS_ID]["n_documents"])
+
+    def test_the_screen_and_the_readings_cover_everything(self):
+        b = self.b
+        scr = self.rd["edgar_screen"]
+        screened = {k for k, v in scr.items() if v["matched"]}
+        self.assertEqual({r["id"] for r in self.rd["readings"]}, screened)
+        self.assertEqual(len({s["id"] for s in self.rd["second_readings"]}), b.SECOND_READS)
+        self.assertLessEqual({s["id"] for s in self.rd["second_readings"]}, screened)
+        self.assertEqual(len({s["id"] for s in self.rd["full_readings"]}), b.FULL_READS)
+        self.assertLessEqual({s["id"] for s in self.rd["full_readings"]}, set(scr))
+        firsts = {r["id"]: r["reader_model"] for r in self.rd["readings"]}
+        for s in self.rd["second_readings"]:
+            self.assertNotEqual(s["reader_model"], firsts[s["id"]], s["id"])
+        for f, (pat, pad) in b.SCREENS.items():
+            self.assertEqual(self.rd["screen"]["patterns"][f], {"pattern": pat, "pad_characters": pad})
+
+    def test_the_gates_and_the_caveats(self):
+        b = self.b
+        sr, fr = self.audit["second_reader"]["fields"], self.audit["full_read_check"]
+        for f in b.FIELDS:
+            pid = b.SHORT[f][0]
+            ok = sr[f]["passed"] and fr[f]["passed"] is not False
+            self.assertEqual(pid in self.pos, ok, f)
+            if fr[f]["full_read_present"] >= b.FULL_MIN:
+                self.assertEqual(fr[f]["passed"], fr[f]["recall"] >= b.FULL_FLOOR, f)
+            if not ok:
+                self.assertFalse([p for p in self.pos if p.startswith(pid)], f)
+        for pid, p in self.pos.items():
+            self.assertIn("NO EXPERT LABEL", p["caveat"], pid)
+            self.assertIn("MODEL-READ", p["caveat"], pid)
+            self.assertIn(p.get("see_also"), set(P) | {None}, pid)
+            a = p["strata"]["all"]
+            for key in ("n", "present", "absent"):
+                if key in a:
+                    self.assertEqual(p["strata"]["technology"][key] + p["strata"]["other-services"][key], a[key],
+                                     f"{pid}/{key}")
+        for pid in b.CONDITIONAL:
+            self.assertEqual(pid in self.pos, pid not in self.audit["withheld"], pid)
+            if pid in self.pos:
+                self.assertIn("CONDITIONAL", self.pos[pid]["caveat"], pid)
+
+
+class Ex10TechGaps(unittest.TestCase):
+    """The EX-10 relationships screened and read for data residency, a named security standard,
+    concrete security safeguards and business continuity. No expert label exists: a random 60
+    screened exhibits are read again blind by another model, and a random 20 read whole without
+    the screen to measure what the screen and the passage reading miss."""
+
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, SCRIPTS)
+        import build_index_ex10_tech_gaps as b
+        cls.b = b
+        cls.rd = b.load()
+        with open(os.path.join(ROOT, "data", "ex10-tech-gaps-audit.json")) as f:
+            cls.audit = json.load(f)
+        cls.pos = {k: v for k, v in P.items() if v["corpus"] == b.CORPUS_ID}
+
+    def test_audit_and_figures_follow_from_the_readings(self):
+        b = self.b
+        self.assertEqual(json.loads(json.dumps(b.second_reader_check(self.rd))), self.audit["second_reader"])
+        self.assertEqual(json.loads(json.dumps(b.full_read_check(self.rd))), self.audit["full_read_check"])
+        recs = b.records(self.rd)
+        positions, withheld = b.build_positions(recs, self.audit)
+        self.assertEqual(json.loads(json.dumps(positions)), json.loads(json.dumps(self.pos)))
+        self.assertEqual(sorted(positions), self.audit["indexed"])
+        self.assertEqual(withheld, self.audit["withheld"])
+        self.assertEqual(len(recs), C[b.CORPUS_ID]["n_documents"])
+
+    def test_the_screen_and_the_readings_cover_everything(self):
+        b = self.b
+        scr = self.rd["edgar_screen"]
+        screened = {k for k, v in scr.items() if v["matched"]}
+        self.assertEqual({r["id"] for r in self.rd["readings"]}, screened)
+        self.assertEqual(len({s["id"] for s in self.rd["second_readings"]}), b.SECOND_READS)
+        self.assertLessEqual({s["id"] for s in self.rd["second_readings"]}, screened)
+        self.assertEqual(len({s["id"] for s in self.rd["full_readings"]}), b.FULL_READS)
+        self.assertLessEqual({s["id"] for s in self.rd["full_readings"]}, set(scr))
+        firsts = {r["id"]: r["reader_model"] for r in self.rd["readings"]}
+        for s in self.rd["second_readings"]:
+            self.assertNotEqual(s["reader_model"], firsts[s["id"]], s["id"])
+        for f, (pat, pad) in b.SCREENS.items():
+            self.assertEqual(self.rd["screen"]["patterns"][f], {"pattern": pat, "pad_characters": pad})
+
+    def test_the_gates_and_the_caveats(self):
+        b = self.b
+        sr, fr = self.audit["second_reader"]["fields"], self.audit["full_read_check"]
+        for f in b.FIELDS:
+            pid = b.SHORT[f][0]
+            ok = sr[f]["passed"] and fr[f]["passed"] is not False
+            self.assertEqual(pid in self.pos, ok, f)
+            if fr[f]["full_read_present"] >= b.FULL_MIN:
+                self.assertEqual(fr[f]["passed"], fr[f]["recall"] >= b.FULL_FLOOR, f)
+            if not ok:
+                self.assertFalse([p for p in self.pos if p.startswith(pid)], f)
+        for pid, p in self.pos.items():
+            self.assertIn("NO EXPERT LABEL", p["caveat"], pid)
+            self.assertIn("MODEL-READ", p["caveat"], pid)
+            self.assertIn(p.get("see_also"), set(P) | {None}, pid)
+            a = p["strata"]["all"]
+            for key in ("n", "present", "absent"):
+                if key in a:
+                    self.assertEqual(p["strata"]["technology"][key] + p["strata"]["other-services"][key], a[key],
+                                     f"{pid}/{key}")
+        self.assertEqual(b.RTO[0] in self.pos, b.RTO[0] not in self.audit["withheld"])
+        for pid in b.CONDITIONAL:
+            self.assertEqual(pid in self.pos, pid not in self.audit["withheld"], pid)
+            if pid in self.pos:
+                self.assertIn("CONDITIONAL", self.pos[pid]["caveat"], pid)
+
+
+class Ex10RenewalNotice(unittest.TestCase):
+    """The EX-10 relationships screened and read for a notice period to stop (or exercise) a
+    renewal and its days, checked against CUAD's experts on all 510 contracts (the days against
+    the days parsed from CUAD's spans) and by a blind second reader of another model."""
+
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, SCRIPTS)
+        import build_index_ex10_renewal_notice as b
+        cls.b = b
+        cls.rd = b.load()
+        with open(os.path.join(ROOT, "data", "ex10-renewal-notice-audit.json")) as f:
+            cls.audit = json.load(f)
+        cls.pos = {k: v for k, v in P.items() if v["corpus"] == b.CORPUS_ID}
+
+    def test_audit_and_figures_follow_from_the_readings(self):
+        b = self.b
+        self.assertEqual(json.loads(json.dumps(b.second_reader_check(self.rd))), self.audit["second_reader"])
+        self.assertEqual(json.loads(json.dumps(b.cuad_check(self.rd))), self.audit["cuad_check"])
+        recs = b.records(self.rd)
+        positions, withheld = b.build_positions(recs, self.audit)
+        self.assertEqual(json.loads(json.dumps(positions)), json.loads(json.dumps(self.pos)))
+        self.assertEqual(sorted(positions), self.audit["indexed"])
+        self.assertEqual(withheld, self.audit["withheld"])
+        self.assertEqual(len(recs), C[b.CORPUS_ID]["n_documents"])
+
+    def test_the_screen_and_the_readings_cover_everything(self):
+        b = self.b
+        scr = self.rd["edgar_screen"]
+        screened = {k for k, v in scr.items() if v["matched"]}
+        self.assertEqual({r["id"] for r in self.rd["readings"]}, screened)
+        self.assertEqual(len({s["id"] for s in self.rd["second_readings"]}), b.SECOND_READS)
+        self.assertLessEqual({s["id"] for s in self.rd["second_readings"]}, screened)
+        cal = self.rd["cuad_calibration"]
+        self.assertEqual(len(cal), 510)
+        self.assertEqual(sum(1 for c in cal if c["sample"]), b.CUAD_SAMPLE)
+        firsts = {r["id"]: r["reader_model"] for r in self.rd["readings"]}
+        for s in self.rd["second_readings"]:
+            self.assertNotEqual(s["reader_model"], firsts[s["id"]], s["id"])
+        for f, (pat, pad) in b.SCREENS.items():
+            self.assertEqual(self.rd["screen"]["patterns"][f], {"pattern": pat, "pad_characters": pad})
+
+    def test_the_gates_and_the_caveats(self):
+        b = self.b
+        for f in b.FIELDS:
+            c = self.audit["cuad_check"][f]
+            want = (c["specificity"] >= 0.80 if f in b.NARROWER else
+                    c["agreement"] >= 0.90 and c["sensitivity"] >= 0.80 and c["specificity"] >= 0.80)
+            self.assertEqual(c["passed"], want, f)
+        for f in b.FIELDS:
+            pid = b.SHORT[f][0]
+            if not self.audit["cuad_check"][f]["passed"]:
+                self.assertFalse([p for p in self.pos if p.startswith(pid)], f)
+        for pid, p in self.pos.items():
+            self.assertIn("MODEL-READ", p["caveat"], pid)
+            self.assertIn(p.get("see_also"), set(P) | {None}, pid)
+            a = p["strata"]["all"]
+            for key in ("n", "present", "absent"):
+                if key in a:
+                    self.assertEqual(p["strata"]["technology"][key] + p["strata"]["other-services"][key], a[key],
+                                     f"{pid}/{key}")
+        d = self.audit["cuad_check"]["notice_days"]
+        if d["compared"] >= b.DAYS_MIN:
+            self.assertEqual(d["passed"], d["agreement"] >= b.DAYS_AGREEMENT)
+        self.assertEqual(b.NOTICE[0] in self.pos, b.NOTICE[0] not in self.audit["withheld"])
+        for pid in b.CONDITIONAL:
+            if pid in self.pos:
+                self.assertIn("CONDITIONAL", self.pos[pid]["caveat"], pid)
+
+
+class Ex10Licences(unittest.TestCase):
+    """The EX-10 relationships screened and read for a licence grant and whether a licence is
+    non-transferable, perpetual or irrevocable, or extends to the licensee's affiliates. Each term
+    is scored against CUAD's experts on a random sample of contracts and a random 60 screened
+    exhibits are read again blind by another model."""
+
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, SCRIPTS)
+        import build_index_ex10_licences as b
+        cls.b = b
+        cls.rd = b.load()
+        with open(os.path.join(ROOT, "data", "ex10-licences-audit.json")) as f:
+            cls.audit = json.load(f)
+        cls.pos = {k: v for k, v in P.items() if v["corpus"] == b.CORPUS_ID}
+
+    def test_audit_and_figures_follow_from_the_readings(self):
+        b = self.b
+        self.assertEqual(json.loads(json.dumps(b.second_reader_check(self.rd))), self.audit["second_reader"])
+        self.assertEqual(json.loads(json.dumps(b.cuad_check(self.rd))), self.audit["cuad_check"])
+        recs = b.records(self.rd)
+        positions, withheld = b.build_positions(recs, self.audit)
+        self.assertEqual(json.loads(json.dumps(positions)), json.loads(json.dumps(self.pos)))
+        self.assertEqual(sorted(positions), self.audit["indexed"])
+        self.assertEqual(withheld, self.audit["withheld"])
+        self.assertEqual(len(recs), C[b.CORPUS_ID]["n_documents"])
+
+    def test_the_screen_and_the_readings_cover_everything(self):
+        b = self.b
+        scr = self.rd["edgar_screen"]
+        screened = {k for k, v in scr.items() if v["matched"]}
+        self.assertEqual({r["id"] for r in self.rd["readings"]}, screened)
+        self.assertEqual(len({s["id"] for s in self.rd["second_readings"]}), b.SECOND_READS)
+        self.assertLessEqual({s["id"] for s in self.rd["second_readings"]}, screened)
+        cal = self.rd["cuad_calibration"]
+        self.assertEqual(len(cal), 510)
+        self.assertEqual(sum(1 for c in cal if c["sample"]), b.CUAD_SAMPLE)
+        firsts = {r["id"]: r["reader_model"] for r in self.rd["readings"]}
+        for s in self.rd["second_readings"]:
+            self.assertNotEqual(s["reader_model"], firsts[s["id"]], s["id"])
+        for f, (pat, pad) in b.SCREENS.items():
+            self.assertEqual(self.rd["screen"]["patterns"][f], {"pattern": pat, "pad_characters": pad})
+
+    def test_the_gates_and_the_caveats(self):
+        b = self.b
+        for f in b.FIELDS:
+            c = self.audit["cuad_check"][f]
+            want = (c["specificity"] >= 0.80 if f in b.NARROWER else
+                    c["agreement"] >= 0.90 and c["sensitivity"] >= 0.80 and c["specificity"] >= 0.80)
+            self.assertEqual(c["passed"], want, f)
+        for f in b.FIELDS:
+            pid = b.SHORT[f][0]
+            if not self.audit["cuad_check"][f]["passed"]:
+                self.assertFalse([p for p in self.pos if p.startswith(pid)], f)
+        for pid, p in self.pos.items():
+            self.assertIn("MODEL-READ", p["caveat"], pid)
+            self.assertIn(p.get("see_also"), set(P) | {None}, pid)
+            a = p["strata"]["all"]
+            for key in ("n", "present", "absent"):
+                if key in a:
+                    self.assertEqual(p["strata"]["technology"][key] + p["strata"]["other-services"][key], a[key],
+                                     f"{pid}/{key}")
+        for pid in b.CONDITIONAL:
+            if pid in self.pos:
+                self.assertIn("CONDITIONAL", self.pos[pid]["caveat"], pid)
+
+
+class Ex10RareClauses(unittest.TestCase):
+    """The EX-10 relationships screened and read for a customer no-solicit, a third-party
+    beneficiary, a covenant not to sue and a right of first refusal, offer or negotiation. Each
+    term is scored against CUAD's experts on all 510 contracts and a random 60 screened exhibits
+    are read again blind by another model."""
+
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, SCRIPTS)
+        import build_index_ex10_rare_clauses as b
+        cls.b = b
+        cls.rd = b.load()
+        with open(os.path.join(ROOT, "data", "ex10-rare-clauses-audit.json")) as f:
+            cls.audit = json.load(f)
+        cls.pos = {k: v for k, v in P.items() if v["corpus"] == b.CORPUS_ID}
+
+    def test_audit_and_figures_follow_from_the_readings(self):
+        b = self.b
+        self.assertEqual(json.loads(json.dumps(b.second_reader_check(self.rd))), self.audit["second_reader"])
+        self.assertEqual(json.loads(json.dumps(b.cuad_check(self.rd))), self.audit["cuad_check"])
+        recs = b.records(self.rd)
+        positions, withheld = b.build_positions(recs, self.audit)
+        self.assertEqual(json.loads(json.dumps(positions)), json.loads(json.dumps(self.pos)))
+        self.assertEqual(sorted(positions), self.audit["indexed"])
+        self.assertEqual(withheld, self.audit["withheld"])
+        self.assertEqual(len(recs), C[b.CORPUS_ID]["n_documents"])
+
+    def test_the_screen_and_the_readings_cover_everything(self):
+        b = self.b
+        scr = self.rd["edgar_screen"]
+        screened = {k for k, v in scr.items() if v["matched"]}
+        self.assertEqual({r["id"] for r in self.rd["readings"]}, screened)
+        self.assertEqual(len({s["id"] for s in self.rd["second_readings"]}), b.SECOND_READS)
+        self.assertLessEqual({s["id"] for s in self.rd["second_readings"]}, screened)
+        cal = self.rd["cuad_calibration"]
+        self.assertEqual(len(cal), 510)
+        self.assertEqual(sum(1 for c in cal if c["sample"]), b.CUAD_SAMPLE)
+        firsts = {r["id"]: r["reader_model"] for r in self.rd["readings"]}
+        for s in self.rd["second_readings"]:
+            self.assertNotEqual(s["reader_model"], firsts[s["id"]], s["id"])
+        for f, (pat, pad) in b.SCREENS.items():
+            self.assertEqual(self.rd["screen"]["patterns"][f], {"pattern": pat, "pad_characters": pad})
+
+    def test_the_gates_and_the_caveats(self):
+        b = self.b
+        for f in b.FIELDS:
+            c = self.audit["cuad_check"][f]
+            want = (c["specificity"] >= 0.80 if f in b.NARROWER else
+                    c["agreement"] >= 0.90 and c["sensitivity"] >= 0.80 and c["specificity"] >= 0.80)
+            self.assertEqual(c["passed"], want, f)
+        for f in b.FIELDS:
+            pid = b.SHORT[f][0]
+            if not self.audit["cuad_check"][f]["passed"]:
+                self.assertFalse([p for p in self.pos if p.startswith(pid)], f)
+        for pid, p in self.pos.items():
+            self.assertIn("MODEL-READ", p["caveat"], pid)
+            self.assertIn(p.get("see_also"), set(P) | {None}, pid)
+            a = p["strata"]["all"]
+            for key in ("n", "present", "absent"):
+                if key in a:
+                    self.assertEqual(p["strata"]["technology"][key] + p["strata"]["other-services"][key], a[key],
+                                     f"{pid}/{key}")
+        for pid in b.CONDITIONAL:
+            if pid in self.pos:
+                self.assertIn("CONDITIONAL", self.pos[pid]["caveat"], pid)
+
+
+class Ex10NonDisparagement(unittest.TestCase):
+    """The EX-10 relationships screened and read for non-disparagement. The narrow covenant has no
+    expert label (a blind second reader of every screened exhibit is its check); the CUAD-scope
+    term is scored against CUAD's experts on all 510 contracts."""
+
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, SCRIPTS)
+        import build_index_ex10_nondisparagement as b
+        cls.b = b
+        cls.rd = b.load()
+        with open(os.path.join(ROOT, "data", "ex10-nondisparagement-audit.json")) as f:
+            cls.audit = json.load(f)
+        cls.pos = {k: v for k, v in P.items() if v["corpus"] == b.CORPUS_ID}
+
+    def test_audit_and_figures_follow_from_the_readings(self):
+        b = self.b
+        self.assertEqual(json.loads(json.dumps(b.second_reader_check(self.rd))), self.audit["second_reader"])
+        self.assertEqual(json.loads(json.dumps(b.cuad_check(self.rd))), self.audit["cuad_check"])
+        recs = b.records(self.rd)
+        positions, withheld = b.build_positions(recs, self.audit)
+        self.assertEqual(json.loads(json.dumps(positions)), json.loads(json.dumps(self.pos)))
+        self.assertEqual(sorted(positions), self.audit["indexed"])
+        self.assertEqual(withheld, self.audit["withheld"])
+        self.assertEqual(len(recs), C[b.CORPUS_ID]["n_documents"])
+
+    def test_the_screen_and_the_readings_cover_everything(self):
+        b = self.b
+        scr = self.rd["edgar_screen"]
+        screened = {k for k, v in scr.items() if v["windows"]}
+        self.assertEqual({r["id"] for r in self.rd["readings"]}, screened)
+        self.assertEqual({r["id"] for r in self.rd["second_readings"]}, screened)
+        self.assertEqual(len(self.rd["cuad_calibration"]), 510)
+        for c in self.rd["cuad_calibration"]:
+            self.assertEqual("reading" in c, bool(c["windows"]), c["title"])
+        firsts = {r["id"]: r["reader_model"] for r in self.rd["readings"]}
+        for s in self.rd["second_readings"]:
+            self.assertNotEqual(s["reader_model"], firsts[s["id"]], s["id"])
+        self.assertEqual(self.rd["screen"]["pattern"], b.SCREEN)
+
+    def test_the_gates_and_the_caveats(self):
+        b = self.b
+        for k in b.FIELDS:
+            f = self.audit["second_reader"]["fields"][k]
+            self.assertEqual(f["passed"], f["agreement"] >= 0.90 and (f["positive_agreement"] or 0) >= 0.80, k)
+        c = self.audit["cuad_check"]["cuad_scope"]
+        self.assertEqual(c["passed"], c["agreement"] >= 0.90 and c["sensitivity"] >= 0.80 and c["specificity"] >= 0.80)
+        if not c["passed"]:
+            self.assertNotIn("edgar-ex10-non-disparagement-cuad-scope", self.pos)
+        for pid, p in self.pos.items():
+            self.assertIn("MODEL-READ", p["caveat"], pid)
+            self.assertGreaterEqual(p["reader_check"]["agreement"], 0.90, pid)
+            self.assertIn(p.get("see_also"), set(P) | {None}, pid)
+            a = p["strata"]["all"]
+            for key in ("n", "present", "absent"):
+                self.assertEqual(p["strata"]["technology"][key] + p["strata"]["other-services"][key], a[key],
+                                 f"{pid}/{key}")
+        self.assertIn("CONDITIONAL", self.pos["edgar-ex10-non-disparagement-mutual"]["caveat"])
+
+
 class Ex10Indemnity(unittest.TestCase):
     """The EX-10 relationships read for the terms of an indemnity and for acceptance. No expert labels:
     a blind second reader is the only check."""

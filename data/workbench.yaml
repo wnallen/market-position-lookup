@@ -32,6 +32,14 @@ vintage:
   edgar-ex10-payment-2022: {label: "agreements filed 2022 to November 2026", end: 2026}
   edgar-ex10-indemnity-acceptance-2022: {label: "agreements filed 2022 to November 2026", end: 2026}
   edgar-licdist-2022: {label: "agreements filed 2022 to December 2026", end: 2026}
+  edgar-ex10-nondisparagement-2022: {label: "agreements filed 2022 to November 2026", end: 2026}
+  edgar-ex10-coc-tfc-mfn-2022: {label: "agreements filed 2022 to November 2026", end: 2026}
+  edgar-ex10-excl-uncap-transition-2022: {label: "agreements filed 2022 to November 2026", end: 2026}
+  edgar-ex10-rare-clauses-2022: {label: "agreements filed 2022 to November 2026", end: 2026}
+  edgar-ex10-licences-2022: {label: "agreements filed 2022 to November 2026", end: 2026}
+  edgar-ex10-renewal-notice-2022: {label: "agreements filed 2022 to November 2026", end: 2026}
+  edgar-ex10-tech-gaps-2022: {label: "agreements filed 2022 to November 2026", end: 2026}
+  edgar-ex10-tech-gaps-2-2022: {label: "agreements filed 2022 to November 2026", end: 2026}
 
 corpus_short:
   contractnli-v1: ContractNLI
@@ -49,6 +57,14 @@ corpus_short:
   edgar-ex10-payment-2022: EDGAR 2022+ payment, taxes, fee increases
   edgar-ex10-indemnity-acceptance-2022: EDGAR 2022+ indemnity terms, acceptance
   edgar-licdist-2022: EDGAR 2022+ licence and distribution
+  edgar-ex10-nondisparagement-2022: EDGAR 2022+ non-disparagement
+  edgar-ex10-coc-tfc-mfn-2022: EDGAR 2022+ early termination, change of control
+  edgar-ex10-excl-uncap-transition-2022: EDGAR 2022+ transition assistance
+  edgar-ex10-rare-clauses-2022: EDGAR 2022+ customer no-solicit, third-party rights, no-challenge, ROFR
+  edgar-ex10-licences-2022: EDGAR 2022+ licence grants and terms
+  edgar-ex10-renewal-notice-2022: EDGAR 2022+ renewal notice period
+  edgar-ex10-tech-gaps-2022: EDGAR 2022+ data residency, security and continuity
+  edgar-ex10-tech-gaps-2-2022: EDGAR 2022+ step-in, benchmarking, change control, IP warranty
 
 topics:
   - id: liability
@@ -68,7 +84,8 @@ topics:
     title: Indemnities and insurance
     also: [indemnification, infringement, hold harmless]
     positions: [vendor-vendor-ip-indemnity, vendor-output-ip-indemnity, ledgar-indemnification,
-                cuad-covenant-not-to-sue, cuad-insurance, edgar-ex10-insurance,
+                cuad-covenant-not-to-sue, edgar-ex10-covenant-not-to-sue,
+                edgar-ex10-covenant-not-to-sue-ip-challenge, cuad-insurance, edgar-ex10-insurance,
                 edgar-ex10-insurance-cgl, edgar-ex10-insurance-cgl-limit-magnitude, edgar-ex10-insurance-eo,
                 edgar-ex10-insurance-eo-limit-magnitude, edgar-ex10-insurance-cyber,
                 edgar-ex10-insurance-cyber-limit-magnitude,
@@ -81,23 +98,31 @@ topics:
                 edgar-ex10-indemnity-defence-control, edgar-ex10-indemnity-settlement-consent]
   - id: term-renewal
     title: Term, renewal and price
-    also: [auto-renewal, evergreen, notice of non-renewal, price increase, uplift]
+    also: [auto-renewal, evergreen, notice of non-renewal, price increase, uplift, benchmarking]
     positions: [vendor-auto-renewal, vendor-renewal-notice-magnitude,
                 vendor-renewal-price-increase-cap, cuad-renewal-term, edgar-ex10-renewal-term, cuad-renewal-term-magnitude,
                 cuad-initial-term-magnitude, cuad-notice-period-to-terminate-renewal,
-                cuad-renewal-notice-magnitude]
+                cuad-renewal-notice-magnitude, edgar-ex10-renewal-notice, edgar-ex10-renewal-notice-auto-renews,
+                edgar-ex10-renewal-notice-magnitude, edgar-ex10-price-benchmarking,
+                edgar-ex10-price-benchmarking-adjusts]
   - id: termination
     title: Termination and exit
-    also: [terminate for convenience, suspension, transition, wind-down, survival]
+    also: [terminate for convenience, suspension, transition, wind-down, survival, step-in]
     positions: [vendor-customer-tfc, vendor-customer-termination-for-cause, vendor-cure-period,
                 vendor-cure-period-magnitude, edgar-ex10-termination-for-breach, edgar-ex10-cure-period-magnitude,
                 edgar-ex10-termination-for-insolvency, vendor-breach-termination-refund, vendor-vendor-tfc,
                 vendor-suspension-right, vendor-sla-termination-right,
-                cuad-termination-for-convenience, cuad-post-termination-services,
+                cuad-termination-for-convenience, edgar-ex10-early-termination-for-convenience,
+                edgar-ex10-early-termination-for-convenience-customer,
+                edgar-ex10-early-termination-for-convenience-supplier,
+                edgar-ex10-early-termination-for-convenience-fee,
+                edgar-ex10-early-termination-for-convenience-notice-magnitude,
+                cuad-post-termination-services, edgar-ex10-transition-assistance,
+                edgar-ex10-transition-assistance-paid, edgar-ex10-step-in, edgar-ex10-step-in-manufacturing,
                 ledgar-survival, nda-19, nda-16, nda-20]
   - id: service-levels
     title: Service levels and warranties
-    also: [SLA, uptime, availability, service credits, warranty, beta]
+    also: [SLA, uptime, availability, service credits, warranty, beta, IP warranty, benchmark testing]
     positions: [vendor-sla-commitment, vendor-sla-uptime-magnitude,
                 vendor-sla-credits-sole-remedy, vendor-sla-max-credit-magnitude,
                 vendor-sla-termination-right, vendor-sla-plan-scope, vendor-sla-obligation,
@@ -105,11 +130,13 @@ topics:
                 vendor-beta-carveout, cuad-warranty-duration, edgar-ex10-warranty-duration, cuad-warranty-duration-magnitude,
                 edgar-tech-sla-commitment, edgar-tech-sla-availability, edgar-tech-sla-uptime-magnitude,
                 edgar-tech-sla-credits, edgar-tech-sla-credits-sole-remedy, edgar-tech-sla-termination-right,
-                edgar-ex10-key-personnel]
+                edgar-ex10-key-personnel, edgar-ex10-ip-noninfringement-warranty,
+                edgar-ex10-ip-noninfringement-warranty-knowledge, edgar-ex10-benchmark-publication]
   - id: data-ai
     title: Data, security and AI terms
     also: [training, model, outputs, DPA, breach notice, privacy, security incident,
-           subprocessor, data deletion, audit, SOC 2]
+           subprocessor, data deletion, audit, SOC 2, data residency, ISO 27001,
+           business continuity, disaster recovery]
     positions: [vendor-customer-data-training, vendor-output-ownership,
                 vendor-output-ip-indemnity, vendor-model-deprecation-notice,
                 vendor-dpa-available, vendor-breach-notification,
@@ -121,7 +148,10 @@ topics:
                 edgar-tech-cap-carveout-data-protection-security,
                 edgar-tech-subprocessor-control, edgar-tech-security-audit-right,
                 edgar-tech-audit-reports, edgar-tech-data-return-deletion,
-                edgar-tech-data-deletion-magnitude]
+                edgar-tech-data-deletion-magnitude, edgar-ex10-data-residency,
+                edgar-ex10-data-residency-fixed-location, edgar-ex10-security-standard,
+                edgar-ex10-security-standard-soc2, edgar-ex10-security-standard-iso27001,
+                edgar-ex10-business-continuity, edgar-ex10-business-continuity-rto-magnitude]
   - id: confidentiality
     title: Confidentiality and publicity
     also: [NDA, non-disclosure, confidential information, publicity, logo]
@@ -135,8 +165,12 @@ topics:
     also: [restrictive covenants, no-hire, most favoured nation, MFN, right of first refusal]
     positions: [nda-18, edgar-nda-18, edgar-nda-employee-non-solicit-magnitude, edgar-nda-standstill,
                 edgar-nda-standstill-magnitude, cuad-no-solicit-of-employees, edgar-ex10-no-solicit-of-employees, cuad-no-solicit-of-customers,
+                edgar-ex10-no-solicit-of-customers, edgar-ex10-no-solicit-of-customers-after-term,
+                edgar-ex10-no-solicit-of-customers-mutual,
                 cuad-non-compete, edgar-ex10-non-compete, cuad-exclusivity, cuad-competitive-restriction-exception,
-                cuad-non-disparagement, cuad-most-favored-nation, cuad-rofr-rofo-rofn]
+                cuad-non-disparagement, edgar-ex10-non-disparagement,
+                edgar-ex10-non-disparagement-mutual, cuad-most-favored-nation, cuad-rofr-rofo-rofn,
+                edgar-ex10-rofr-rofo-rofn, edgar-ex10-rofr-rofo-rofn-first-refusal]
   - id: disputes
     title: Governing law and disputes
     also: [choice of law, venue, forum, arbitration, jury waiver, class action]
@@ -149,15 +183,19 @@ topics:
     title: Assignment and change of control
     also: [anti-assignment, transfer, third-party beneficiaries]
     positions: [cuad-anti-assignment, edgar-ex10-anti-assignment, edgar-ex10-assignment-to-affiliate,
-                edgar-ex10-assignment-on-merger, cuad-change-of-control, cuad-third-party-beneficiary,
+                edgar-ex10-assignment-on-merger, cuad-change-of-control, edgar-ex10-change-of-control-trigger,
+                edgar-ex10-change-of-control-termination-right, cuad-third-party-beneficiary,
                 ledgar-third-party-beneficiaries]
   - id: ip-licence
     title: IP ownership and licence scope
     also: [license grant, work product, source code escrow, reverse engineering]
     positions: [cuad-ip-ownership-assignment, edgar-ex10-ip-ownership-assignment, cuad-joint-ip-ownership, cuad-license-grant,
+                edgar-ex10-license-grant, edgar-ex10-license-grant-sublicensable,
                 cuad-non-transferable-license, cuad-affiliate-license-licensor,
-                cuad-affiliate-license-licensee, cuad-unlimited-all-you-can-eat-license,
-                cuad-irrevocable-or-perpetual-license, cuad-source-code-escrow, edgar-ex10-source-code-escrow, nda-15, nda-11,
+                cuad-affiliate-license-licensee, edgar-ex10-affiliate-license-licensee,
+                cuad-unlimited-all-you-can-eat-license,
+                cuad-irrevocable-or-perpetual-license, edgar-ex10-perpetual-or-irrevocable-license,
+                edgar-ex10-perpetual-or-irrevocable-license-perpetual, cuad-source-code-escrow, edgar-ex10-source-code-escrow, nda-15, nda-11,
                 edgar-nda-15, edgar-nda-11]
   - id: commercial
     title: Commitments, pricing and audit

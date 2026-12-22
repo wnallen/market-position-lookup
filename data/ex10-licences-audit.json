@@ -1,0 +1,318 @@
+{
+ "what": "checks on the licence reading of the signed services and technology agreements (references/ex10-licences-rubric.md)",
+ "rules": "fixed 2026-12-22 before reading; see the docstring of scripts/build_index_ex10_licences.py",
+ "screen": {
+  "patterns": {
+   "license_grant": {
+    "pattern": "licen[cs]|sub-?licen|right\\s+to\\s+(?:access|use|reproduce|distribute|sell|market|make)|grants?\\s+(?:to\\s+)?\\w+(?:\\s+\\w+){0,3}\\s+(?:a|an|the)\\s+(?:\\w+[\\s,-]+){0,6}right|hereby\\s+(?:grants?|permit)|(?:may|permitted\\s+to|allowed?\\s+to)\\s+(?:\\w+\\s+){0,2}use\\b|\\bgrants?\\s+to\\b|\\ballow\\w*\\s+\\w+\\s+to\\b|co-?brand|endorsement",
+    "pad_characters": 150
+   },
+   "non_transferable": {
+    "pattern": "non-?transferable|non-?assignable|not\\s+(?:be\\s+)?(?:transferable|assignable)|non-?sub-?licensable|without\\s+the\\s+right\\s+to\\s+(?:sub|transfer|assign)|(?:not|never)\\s+(?:\\w+\\s+){0,3}(?:sold|sell|transfer\\w*|assign\\w*|sub-?licens\\w*)",
+    "pad_characters": 150
+   },
+   "perpetual_irrevocable": {
+    "pattern": "perpetu|irrevocabl|in\\s+perpetuity|survive|fully\\s+paid|paid-up|indefinite",
+    "pad_characters": 150
+   },
+   "affiliate_licensee": {
+    "pattern": "affiliat|subsidiar",
+    "pad_characters": 150
+   }
+  },
+  "exhibits": 295,
+  "exhibits_screened": 289,
+  "exhibits_matched_by_term": {
+   "license_grant": 277,
+   "non_transferable": 205,
+   "perpetual_irrevocable": 264,
+   "affiliate_licensee": 274
+  }
+ },
+ "cuad_check": {
+  "contracts": 510,
+  "sample": 250,
+  "license_grant": {
+   "population": "random 250",
+   "cuad_label": "License Grant",
+   "gated_on": "agreement, sensitivity and specificity",
+   "compared": 250,
+   "agree": 235,
+   "agreement": 0.94,
+   "wilson95": [
+    0.9034,
+    0.9633
+   ],
+   "true_positive": 129,
+   "false_positive": 12,
+   "false_negative": 3,
+   "true_negative": 106,
+   "unclear_excluded": 0,
+   "sensitivity": 0.9773,
+   "specificity": 0.8983,
+   "screen_recall": {
+    "expert_present": 132,
+    "matched_by_term_pattern": 132,
+    "note": "in-sample: the patterns were settled on CUAD's expert positives"
+   },
+   "false_positive_titles": [
+    "AgapeAtpCorp_20191202_10-KA_EX-10.1_11911128_EX-10.1_Supply Agreement",
+    "Columbia Laboratories, (Bermuda) Ltd. - AMEND NO. 2 TO MANUFACTURING AND SUPPLY AGREEMENT",
+    "ELANDIAINTERNATIONALINC_04_25_2007-EX-10.21-Outsourcing Agreement",
+    "GAINSCOINC_01_21_2010-EX-10.41-SPONSORSHIP AGREEMENT",
+    "GluMobileInc_20070319_S-1A_EX-10.09_436630_EX-10.09_Content License Agreement4",
+    "ICORECONNECTINC_10_13_2010-EX-7.1-Strategic Alliance Agreement",
+    "IMAGEWARESYSTEMSINC_12_20_1999-EX-10.22-MAINTENANCE AGREEMENT",
+    "LinkPlusCorp_20050802_8-K_EX-10_3240252_EX-10_Affiliate Agreement",
+    "MERCATAINC_03_09_2000-EX-10.21-SPONSORSHIP AGREEMENT",
+    "ReedsInc_20191113_10-Q_EX-10.4_11888303_EX-10.4_Development Agreement",
+    "SightLife Surgical, Inc. - STRATEGIC SALES _ MARKETING AGREEMENT",
+    "Zounds Hearing, Inc. - MANUFACTURING DESIGN MARKETING AGREEMENT"
+   ],
+   "false_negative_titles": [
+    "CHEETAHMOBILEINC_04_22_2014-EX-10.43-Cooperation Agreement",
+    "GALACTICOMMTECHNOLOGIESINC_11_07_1997-EX-10.46-WEB HOSTING AGREEMENT",
+    "PhasebioPharmaceuticalsInc_20200330_10-K_EX-10.21_12086810_EX-10.21_Development Agreement"
+   ],
+   "passed": true
+  },
+  "non_transferable": {
+   "population": "random 250",
+   "cuad_label": "Non-Transferable License",
+   "gated_on": "agreement, sensitivity and specificity",
+   "compared": 250,
+   "agree": 223,
+   "agreement": 0.892,
+   "wilson95": [
+    0.8474,
+    0.9247
+   ],
+   "true_positive": 59,
+   "false_positive": 22,
+   "false_negative": 5,
+   "true_negative": 164,
+   "unclear_excluded": 0,
+   "sensitivity": 0.9219,
+   "specificity": 0.8817,
+   "screen_recall": {
+    "expert_present": 64,
+    "matched_by_term_pattern": 58,
+    "note": "in-sample: the patterns were settled on CUAD's expert positives"
+   },
+   "false_positive_titles": [
+    "ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT",
+    "AMBASSADOREYEWEARGROUPINC_11_17_1997-EX-10.28-ENDORSEMENT AGREEMENT",
+    "ArconicRolledProductsCorp_20191217_10-12B_EX-2.7_11923804_EX-2.7_Trademark License Agreement",
+    "BABCOCK_WILCOXENTERPRISES,INC_08_04_2015-EX-10.17-INTELLECTUAL PROPERTY AGREEMENT between THE BABCOCK _ WILCOX COMPANY and BABCOCK _ WILCOX ENTERPRISES, INC.",
+    "CybergyHoldingsInc_20140520_10-Q_EX-10.27_8605784_EX-10.27_Affiliate Agreement",
+    "ElPolloLocoHoldingsInc_20200306_10-K_EX-10.16_12041700_EX-10.16_Development Agreement",
+    "FIBROGENINC_10_01_2014-EX-10.11-COLLABORATION AGREEMENT",
+    "FOUNDATIONMEDICINE,INC_02_02_2015-EX-10.2-Collaboration Agreement",
+    "FuseMedicalInc_20190321_10-K_EX-10.43_11575454_EX-10.43_Distributor Agreement",
+    "ICORECONNECTINC_10_13_2010-EX-7.1-Strategic Alliance Agreement",
+    "IMAGEWARESYSTEMSINC_12_20_1999-EX-10.22-MAINTENANCE AGREEMENT",
+    "INNOVIVA,INC_08_07_2014-EX-10.1-COLLABORATION AGREEMENT",
+    "INTERNATIONALFASTFOODCORP_04_04_1997-EX-99-FRANCHISE AGREEMENT",
+    "IdeanomicsInc_20151124_8-K_EX-10.2_9354744_EX-10.2_Content License Agreement",
+    "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+    "MOSSIMOINC_04_14_2000-EX-10.14-ENDORSEMENT AGREEMENT",
+    "MusclepharmCorp_20170208_10-KA_EX-10.38_9893581_EX-10.38_Co-Branding Agreement",
+    "ReynoldsConsumerProductsInc_20200121_S-1A_EX-10.22_11948918_EX-10.22_Service Agreement",
+    "StampscomInc_20001114_10-Q_EX-10.47_2631630_EX-10.47_Co-Branding Agreement",
+    "TEARDROPGOLFCO_10_23_1996-EX-10.12-ENDORSEMENT AGREEMENT",
+    "UpjohnInc_20200121_10-12G_EX-2.6_11948692_EX-2.6_Manufacturing Agreement_ Supply Agreement",
+    "WHITESMOKE,INC_11_08_2011-EX-10.26-PROMOTION AND DISTRIBUTION AGREEMENT"
+   ],
+   "false_negative_titles": [
+    "AimmuneTherapeuticsInc_20200205_8-K_EX-10.3_11967170_EX-10.3_Development Agreement",
+    "CHEETAHMOBILEINC_04_22_2014-EX-10.43-Cooperation Agreement",
+    "CardlyticsInc_20180112_S-1_EX-10.16_11002987_EX-10.16_Maintenance Agreement1",
+    "RUBIOSRESTAURANTSINC_03_31_2008-EX-10.75-SPONSORSHIP AGREEMENT",
+    "XLITECHNOLOGIES,INC_12_11_2015-EX-10.1-Sponsorship Agreement"
+   ],
+   "passed": false
+  },
+  "perpetual_irrevocable": {
+   "population": "random 250",
+   "cuad_label": "Irrevocable Or Perpetual License",
+   "gated_on": "agreement, sensitivity and specificity",
+   "compared": 250,
+   "agree": 244,
+   "agreement": 0.976,
+   "wilson95": [
+    0.9486,
+    0.989
+   ],
+   "true_positive": 32,
+   "false_positive": 6,
+   "false_negative": 0,
+   "true_negative": 212,
+   "unclear_excluded": 0,
+   "sensitivity": 1.0,
+   "specificity": 0.9725,
+   "screen_recall": {
+    "expert_present": 32,
+    "matched_by_term_pattern": 32,
+    "note": "in-sample: the patterns were settled on CUAD's expert positives"
+   },
+   "false_positive_titles": [
+    "ELANDIAINTERNATIONALINC_04_25_2007-EX-10.21-Outsourcing Agreement",
+    "IMAGEWARESYSTEMSINC_12_20_1999-EX-10.22-MAINTENANCE AGREEMENT",
+    "INNOVIVA,INC_08_07_2014-EX-10.1-COLLABORATION AGREEMENT",
+    "NmfSlfIInc_20200115_10-12GA_EX-10.5_11946987_EX-10.5_Trademark License Agreement",
+    "ScansourceInc_20190822_10-K_EX-10.38_11793958_EX-10.38_Distributor Agreement2",
+    "XYBERNAUTCORP_07_12_2002-EX-4-SPONSORSHIP AGREEMENT"
+   ],
+   "false_negative_titles": [],
+   "passed": true
+  },
+  "affiliate_licensee": {
+   "population": "random 250",
+   "cuad_label": "Affiliate License-Licensee",
+   "gated_on": "agreement, sensitivity and specificity",
+   "compared": 250,
+   "agree": 239,
+   "agreement": 0.956,
+   "wilson95": [
+    0.9229,
+    0.9753
+   ],
+   "true_positive": 26,
+   "false_positive": 11,
+   "false_negative": 0,
+   "true_negative": 213,
+   "unclear_excluded": 0,
+   "sensitivity": 1.0,
+   "specificity": 0.9509,
+   "screen_recall": {
+    "expert_present": 26,
+    "matched_by_term_pattern": 26,
+    "note": "in-sample: the patterns were settled on CUAD's expert positives"
+   },
+   "false_positive_titles": [
+    "ACCURAYINC_09_01_2010-EX-10.31-DISTRIBUTOR AGREEMENT",
+    "BLUEFLYINC_03_27_2002-EX-10.27-e-business Hosting Agreement",
+    "CERES,INC_01_25_2012-EX-10.20-Collaboration Agreement",
+    "INNOVIVA,INC_08_07_2014-EX-10.1-COLLABORATION AGREEMENT",
+    "MOSSIMOINC_04_14_2000-EX-10.14-ENDORSEMENT AGREEMENT",
+    "Microgenics Corporation - Collaborative Development and Commercialization Agreement",
+    "MusclepharmCorp_20170208_10-KA_EX-10.38_9893581_EX-10.38_Co-Branding Agreement",
+    "RandWorldwideInc_20010402_8-KA_EX-10.2_2102464_EX-10.2_Co-Branding Agreement",
+    "SPARKLINGSPRINGWATERHOLDINGSLTD_07_03_2002-EX-10.13-SOFTWARE LICENSE AND MAINTENANCE AGREEMENT",
+    "StampscomInc_20001114_10-Q_EX-10.47_2631630_EX-10.47_Co-Branding Agreement",
+    "VISIUMTECHNOLOGIES,INC_10_20_2004-EX-10.20-DISTRIBUTOR AGREEMENT"
+   ],
+   "false_negative_titles": [],
+   "passed": true
+  }
+ },
+ "second_reader": {
+  "exhibits_read_twice": 60,
+  "fields": {
+   "license_grant": {
+    "compared": 60,
+    "agree": 58,
+    "agreement": 0.9667,
+    "wilson95": [
+     0.8864,
+     0.9908
+    ],
+    "both_present": 44,
+    "first_only": 0,
+    "second_only": 2,
+    "positive_agreement": 0.9778,
+    "positive_tested": true,
+    "passed": true
+   },
+   "non_transferable": {
+    "compared": 60,
+    "agree": 60,
+    "agreement": 1.0,
+    "wilson95": [
+     0.9398,
+     1.0
+    ],
+    "both_present": 31,
+    "first_only": 0,
+    "second_only": 0,
+    "positive_agreement": 1.0,
+    "positive_tested": true,
+    "passed": true
+   },
+   "perpetual_irrevocable": {
+    "compared": 60,
+    "agree": 59,
+    "agreement": 0.9833,
+    "wilson95": [
+     0.9114,
+     0.9971
+    ],
+    "both_present": 18,
+    "first_only": 0,
+    "second_only": 1,
+    "positive_agreement": 0.973,
+    "positive_tested": true,
+    "passed": true
+   },
+   "affiliate_licensee": {
+    "compared": 60,
+    "agree": 57,
+    "agreement": 0.95,
+    "wilson95": [
+     0.863,
+     0.9829
+    ],
+    "both_present": 15,
+    "first_only": 0,
+    "second_only": 3,
+    "positive_agreement": 0.9091,
+    "positive_tested": true,
+    "passed": true
+   },
+   "sublicensable": {
+    "compared": 44,
+    "agree": 43,
+    "agreement": 0.9773,
+    "wilson95": [
+     0.8819,
+     0.996
+    ],
+    "passed": true
+   },
+   "kind": {
+    "compared": 18,
+    "agree": 18,
+    "agreement": 1.0,
+    "wilson95": [
+     0.8241,
+     1.0
+    ],
+    "passed": true
+   }
+  }
+ },
+ "corpus": {
+  "exhibits_read": 289,
+  "relationships": 275,
+  "quotes_not_found": 0,
+  "numbers_dropped": {},
+  "corrections": []
+ },
+ "limits": [
+  "Second-reader agreement shows two readers of different models read alike, not that either is right; the CUAD check is the accuracy measure, on older contracts of every type.",
+  "The screen's recall on CUAD is in-sample. A clause worded without any listed word is missed and counted absent.",
+  "60 exhibits read twice and 250 CUAD contracts checked: each rate carries a wide interval."
+ ],
+ "indexed": [
+  "edgar-ex10-affiliate-license-licensee",
+  "edgar-ex10-license-grant",
+  "edgar-ex10-license-grant-sublicensable",
+  "edgar-ex10-perpetual-or-irrevocable-license",
+  "edgar-ex10-perpetual-or-irrevocable-license-perpetual"
+ ],
+ "withheld": {
+  "edgar-ex10-non-transferable-license": [
+   "non_transferable (CUAD check)"
+  ]
+ }
+}

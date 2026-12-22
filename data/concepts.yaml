@@ -18,14 +18,36 @@ concepts:
   super-cap: [vendor-liability-supercap, edgar-tech-supercap]
   supplier-ip-indemnity: [vendor-vendor-ip-indemnity, edgar-tech-supplier-ip-indemnity]
   breach-notification: [vendor-breach-notification, edgar-tech-breach-notification]
+  # SOC 2 reports: a vendor DPA or signed agreement that makes reports available, and a signed
+  # agreement that binds the supplier to a SOC 2 (or SSAE 16/18) standard
+  soc2-report: [vendor-audit-reports, edgar-tech-audit-reports, edgar-ex10-security-standard-soc2]
   breach-notification-deadline: [vendor-breach-notification-magnitude, edgar-tech-breach-notification-magnitude]
   availability-commitment: [vendor-sla-commitment, edgar-tech-sla-availability]
   uptime-percentage: [vendor-sla-uptime-magnitude, edgar-tech-sla-uptime-magnitude]
   sla-credits-sole-remedy: [vendor-sla-credits-sole-remedy, edgar-tech-sla-credits-sole-remedy]
   sla-termination-right: [vendor-sla-termination-right, edgar-tech-sla-termination-right]
   auto-renewal: [cuad-renewal-term, vendor-auto-renewal, edgar-ex10-renewal-term]
-  renewal-notice-period: [cuad-renewal-notice-magnitude, vendor-renewal-notice-magnitude]
-  termination-for-convenience: [cuad-termination-for-convenience, vendor-customer-tfc]
+  renewal-notice-period: [cuad-renewal-notice-magnitude, vendor-renewal-notice-magnitude,
+    edgar-ex10-renewal-notice-magnitude]
+  # the 2022-onward reading leaves out a contract terminable on notice from the start, which CUAD sometimes counts
+  renewal-notice: [cuad-notice-period-to-terminate-renewal, edgar-ex10-renewal-notice]
+  # the 2022-onward signed agreements count only an EARLY exit without cause (at any time or
+  # on notice before the term ends); a right not to renew is not counted
+  termination-for-convenience: [cuad-termination-for-convenience, vendor-customer-tfc,
+                                edgar-ex10-early-termination-for-convenience]
+  change-of-control: [cuad-change-of-control, edgar-ex10-change-of-control-trigger]
+  # the 2022-onward reading counts only continued performance or handover after the end, which is
+  # narrower than CUAD's Post-Termination Services (records, audit and wind-down duties included)
+  post-termination-services: [cuad-post-termination-services, edgar-ex10-transition-assistance]
+  customer-no-solicit: [cuad-no-solicit-of-customers, edgar-ex10-no-solicit-of-customers]
+  # the 2022-onward reading counts an IP no-challenge and a covenant not to sue or release for
+  # matters outside the contract, as CUAD's label does
+  covenant-not-to-sue: [cuad-covenant-not-to-sue, edgar-ex10-covenant-not-to-sue]
+  rofr: [cuad-rofr-rofo-rofn, edgar-ex10-rofr-rofo-rofn]
+  # the 2022-onward reading counts a licence in either direction, SaaS access rights included
+  license-grant: [cuad-license-grant, edgar-ex10-license-grant]
+  perpetual-license: [cuad-irrevocable-or-perpetual-license, edgar-ex10-perpetual-or-irrevocable-license]
+  affiliate-licensee: [cuad-affiliate-license-licensee, edgar-ex10-affiliate-license-licensee]
   governing-law: [cuad-governing-law, vendor-governing-law, edgar-nda-governing-law]
   # MAUD's expert labels (2020-2021 deals) beside the pattern-read 2022-onward filings: the
   # same question, a different measurement kind and a different selection of deals
@@ -48,6 +70,9 @@ concepts:
   ip-ownership-assignment: [cuad-ip-ownership-assignment, edgar-ex10-ip-ownership-assignment]
   liquidated-damages: [cuad-liquidated-damages, edgar-ex10-liquidated-damages]
   non-compete: [cuad-non-compete, edgar-ex10-non-compete]
+  # CUAD's label is wider (marks-use and reputation-conduct clauses too); the 2022-onward
+  # lens counts only the covenant on statements, so its figure is a narrower reading
+  non-disparagement: [cuad-non-disparagement, edgar-ex10-non-disparagement]
   source-code-escrow: [cuad-source-code-escrow, edgar-ex10-source-code-escrow]
   warranty-duration: [cuad-warranty-duration, edgar-ex10-warranty-duration]
   minimum-commitment: [cuad-minimum-commitment, edgar-ex10-minimum-commitment]

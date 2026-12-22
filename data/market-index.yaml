@@ -694,7 +694,299 @@ corpora:
     - Filers may omit terms under Item 601(b)(10)(iv); a clause with an omitted figure still counts as present.
     - The nearest like-for-like comparison is the same stratum of the cuad-* twin (same title rule), which is mostly
       older filings.
-built: '2026-12-21'
+  edgar-ex10-nondisparagement-2022:
+    name: 'EDGAR signed services and technology agreements, 2022 onward: non-disparagement'
+    measurement: model-extracted
+    citation: The relationships of the edgar-ex10-2022 corpus (EX-10 exhibits filed on SEC EDGAR since 2022-01-01),
+      every exhibit screened and the passages found read under references/ex10-nondisparagement-rubric.md; checked
+      against CUAD's experts on all 510 CUAD contracts and by a second reader of a different model on every screened
+      exhibit
+    license: facts extracted from public SEC filings; quotes are brief excerpts for audit
+    n_documents: 275
+    contract_type: signed services and technology agreements filed as material contracts (US filers)
+    exhibits_read: 171
+    positions_withheld:
+      edgar-ex10-non-disparagement-cuad-scope:
+      - cuad_scope (CUAD check)
+    strata_definitions:
+      all: All 275 commercial relationships with governing terms on file
+      technology: Software, cloud, data, compute, platform or outsourced technology services, n=155
+      other-services: Other services (clinical, logistics, administration, marketing), n=120
+    calibration_notes:
+    - 'SCREENED, THEN MODEL-READ: every exhibit was searched for a fixed list of words; only passages near a match
+      were read (171 of 295 exhibits had one). An exhibit without a match is absent unread. On CUAD the screen reached
+      38 of 38 expert-labelled contracts; that recall is in-sample, as the list was settled on them.'
+    - 'TWO TERMS. ''Non-disparagement'' is the covenant lawyers usually mean: no disparaging statements about the
+      other party. CUAD''s annotators used the label more widely (marks-use restraints, conduct harming reputation,
+      morals-clause termination). A CUAD-scope position measures that where it passes its gates; it is WITHHELD
+      here (see the CUAD check), so set the narrower figure beside cuad-non-disparagement only with the difference
+      in scope stated.'
+    - 'CUAD CHECK (CUAD scope only): agreement 87%, sensitivity 97%, specificity 86% on all 510 contracts. The narrow
+      covenant has no expert label; its check is a second reader.'
+    - 'SECOND READER: all 171 screened exhibits read again, blind, by a different model; a term is indexed only
+      at 90% agreement and 80% positive agreement. Withheld: edgar-ex10-non-disparagement-cuad-scope.'
+    - 'CONDITIONAL position (mutual): a share of agreements with the covenant, never of all.'
+    - 'Population: what public companies filed as material and what the searches found; exhibits over 45,000 words
+      were never read by the first lens. The unit is a relationship between two parties.'
+  edgar-ex10-tech-gaps-2-2022:
+    name: 'EDGAR signed services and technology agreements, 2022 onward: step-in, benchmarking, change control and
+      IP warranty'
+    measurement: model-extracted
+    citation: The relationships of the edgar-ex10-2022 corpus (EX-10 exhibits filed on SEC EDGAR since 2022-01-01),
+      every exhibit screened and the passages found read under references/ex10-tech-gaps-2-rubric.md; checked by
+      a second reader of a different model on a random 60 exhibits and by reading a random 20 exhibits whole; no
+      expert labels exist
+    license: facts extracted from public SEC filings; quotes are brief excerpts for audit
+    n_documents: 275
+    contract_type: signed services and technology agreements filed as material contracts (US filers)
+    exhibits_read: 250
+    positions_withheld:
+      edgar-ex10-change-control:
+      - change_control (full read)
+      edgar-ex10-change-control-mandatory:
+      - change_control
+    strata_definitions:
+      all: All 275 commercial relationships with governing terms on file
+      technology: Software, cloud, data, compute, platform or outsourced technology services, n=155
+      other-services: Other services (clinical, logistics, administration, marketing), n=120
+    calibration_notes:
+    - 'NO EXPERT LABEL: no bundled corpus labels these terms, so nothing here is checked against an expert. Reader
+      agreement measures consistency, not accuracy.'
+    - 'SCREENED, THEN MODEL-READ: every exhibit was searched for fixed word lists, one per term; only passages near
+      a match were read (250 of 295 exhibits). An exhibit without a match is absent unread.'
+    - 'SECOND READER: 60 random screened exhibits read again, blind, by a different model: step in 98%; price benchmarking
+      100%; benchmark publication 100%; change control 97%; ip warranty 98%. A term is indexed only at 90% agreement
+      (and 80% positive agreement with five or more positives).'
+    - 'FULL READ: 20 random exhibits read whole without the screen; the screened reading found step in 2 of 2; price
+      benchmarking 0 of 0; benchmark publication 0 of 0; change control 6 of 8; ip warranty 3 of 4. A term needs
+      80% here with five or more found.'
+    - 'Withheld: edgar-ex10-change-control, edgar-ex10-change-control-mandatory.'
+    - 'A term that lives only in a schedule, statement of work or policy referred to but not filed is not read,
+      so it is counted absent: the figures are a floor.'
+    - CONDITIONAL positions (manufacturing step-in, a benchmark that adjusts price, mandatory change, a knowledge-qualified
+      warranty) are shares of agreements with the term, never of all.
+    - 'Population: what public companies filed as material and what the searches found; exhibits over 45,000 words
+      were never read by the first lens. The unit is a relationship between two parties.'
+  edgar-ex10-coc-tfc-mfn-2022:
+    name: 'EDGAR signed services and technology agreements, 2022 onward: termination for convenience, change of
+      control and MFN'
+    measurement: model-extracted
+    citation: The relationships of the edgar-ex10-2022 corpus (EX-10 exhibits filed on SEC EDGAR since 2022-01-01),
+      every exhibit screened and the passages found read under references/ex10-coc-tfc-mfn-rubric.md; checked against
+      CUAD's experts and by a second reader of a different model on a random 60 exhibits
+    license: facts extracted from public SEC filings; quotes are brief excerpts for audit
+    n_documents: 275
+    contract_type: signed services and technology agreements filed as material contracts (US filers)
+    exhibits_read: 292
+    positions_withheld:
+      edgar-ex10-most-favored-nation-clause:
+      - most_favored_nation (CUAD check)
+      edgar-ex10-early-termination-for-convenience-whole-agreement:
+      - scope
+    strata_definitions:
+      all: All 275 commercial relationships with governing terms on file
+      technology: Software, cloud, data, compute, platform or outsourced technology services, n=155
+      other-services: Other services (clinical, logistics, administration, marketing), n=120
+    calibration_notes:
+    - 'SCREENED, THEN MODEL-READ: every exhibit was searched for fixed word lists, one per term; only passages near
+      a match were read (292 of 295 exhibits). An exhibit without a match is absent unread. Screen recall on CUAD
+      is in-sample.'
+    - 'CUAD CHECK: termination for convenience 92% agreement, sensitivity 90%, specificity 93% (random 150); change
+      of control 94% agreement, sensitivity 87%, specificity 96% (random 150); most favored nation 96% agreement,
+      sensitivity 71%, specificity 98% (all 510). A term is indexed only at 90% agreement and 80% sensitivity and
+      specificity.'
+    - 'SECOND READER: 60 random screened exhibits read again, blind, by a different model. Withheld: edgar-ex10-early-termination-for-convenience-whole-agreement,
+      edgar-ex10-most-favored-nation-clause.'
+    - TERMINATION FOR CONVENIENCE here is the right to end the agreement or its orders early without cause; a right
+      not to renew is not counted.
+    - CONDITIONAL positions (who holds the right, whole agreement, fee, change-of-control termination right; the
+      notice days) are shares of agreements with the term, never of all.
+    - 'Population: what public companies filed as material and what the searches found; exhibits over 45,000 words
+      were never read by the first lens. The unit is a relationship between two parties.'
+  edgar-ex10-excl-uncap-transition-2022:
+    name: 'EDGAR signed services and technology agreements, 2022 onward: exclusivity, uncapped liability and transition
+      assistance'
+    measurement: model-extracted
+    citation: The relationships of the edgar-ex10-2022 corpus (EX-10 exhibits filed on SEC EDGAR since 2022-01-01),
+      every exhibit screened and the passages found read under references/ex10-excl-uncap-transition-rubric.md;
+      checked against CUAD's experts and by a second reader of a different model on a random 60 exhibits
+    license: facts extracted from public SEC filings; quotes are brief excerpts for audit
+    n_documents: 275
+    contract_type: signed services and technology agreements filed as material contracts (US filers)
+    exhibits_read: 293
+    positions_withheld:
+      edgar-ex10-exclusive-dealing:
+      - exclusivity (CUAD check)
+      edgar-ex10-uncapped-liability-carveout:
+      - uncapped_liability (CUAD check)
+      edgar-ex10-exclusive-dealing-binds-supplier:
+      - exclusivity
+      edgar-ex10-exclusive-dealing-binds-customer:
+      - exclusivity
+      edgar-ex10-uncapped-liability-gross-negligence:
+      - uncapped_liability
+      edgar-ex10-uncapped-liability-indemnity:
+      - uncapped_liability
+      edgar-ex10-uncapped-liability-confidentiality:
+      - uncapped_liability
+    strata_definitions:
+      all: All 275 commercial relationships with governing terms on file
+      technology: Software, cloud, data, compute, platform or outsourced technology services, n=155
+      other-services: Other services (clinical, logistics, administration, marketing), n=120
+    calibration_notes:
+    - 'SCREENED, THEN MODEL-READ: every exhibit was searched for fixed word lists, one per term; only passages near
+      a match were read (293 of 295 exhibits). An exhibit without a match is absent unread. Screen recall on CUAD
+      is in-sample.'
+    - 'CUAD CHECK: exclusivity 83% agreement, sensitivity 100%, specificity 75% (random 150); uncapped liability
+      88% agreement, sensitivity 42%, specificity 98% (random 150); transition assistance 67% agreement, sensitivity
+      25%, specificity 95% (random 150). Exclusivity and uncapped liability are indexed only at 90% agreement and
+      80% sensitivity and specificity; transition assistance, narrower than CUAD''s label by design, only at 80%
+      specificity.'
+    - 'SECOND READER: 60 random screened exhibits read again, blind, by a different model. Withheld: edgar-ex10-exclusive-dealing,
+      edgar-ex10-exclusive-dealing-binds-customer, edgar-ex10-exclusive-dealing-binds-supplier, edgar-ex10-uncapped-liability-carveout,
+      edgar-ex10-uncapped-liability-confidentiality, edgar-ex10-uncapped-liability-gross-negligence, edgar-ex10-uncapped-liability-indemnity.'
+    - UNCAPPED LIABILITY here is a stated exception to a cap on amount; an agreement with no cap is absent. TRANSITION
+      ASSISTANCE is continued performance or handover after the end, not other surviving duties.
+    - CONDITIONAL positions (who exclusive dealing restricts, which claims are carved out of the cap, whether transition
+      assistance is paid) are shares of agreements with the term, never of all.
+    - 'Population: what public companies filed as material and what the searches found; exhibits over 45,000 words
+      were never read by the first lens. The unit is a relationship between two parties.'
+  edgar-ex10-rare-clauses-2022:
+    name: 'EDGAR signed services and technology agreements, 2022 onward: customer no-solicit, third-party beneficiary,
+      covenant not to sue and ROFR'
+    measurement: model-extracted
+    citation: The relationships of the edgar-ex10-2022 corpus (EX-10 exhibits filed on SEC EDGAR since 2022-01-01),
+      every exhibit screened and the passages found read under references/ex10-rare-clauses-rubric.md; checked against
+      CUAD's experts and by a second reader of a different model on a random 60 exhibits
+    license: facts extracted from public SEC filings; quotes are brief excerpts for audit
+    n_documents: 275
+    contract_type: signed services and technology agreements filed as material contracts (US filers)
+    exhibits_read: 288
+    positions_withheld:
+      edgar-ex10-third-party-beneficiary:
+      - third_party_beneficiary (CUAD check)
+      edgar-ex10-third-party-beneficiary-affiliates:
+      - third_party_beneficiary
+    strata_definitions:
+      all: All 275 commercial relationships with governing terms on file
+      technology: Software, cloud, data, compute, platform or outsourced technology services, n=155
+      other-services: Other services (clinical, logistics, administration, marketing), n=120
+    calibration_notes:
+    - 'SCREENED, THEN MODEL-READ: every exhibit was searched for fixed word lists, one per term; only passages near
+      a match were read (288 of 295 exhibits). An exhibit without a match is absent unread. Screen recall on CUAD
+      is in-sample.'
+    - 'CUAD CHECK: no solicit customers 96% agreement, sensitivity 85%, specificity 97% (all 510); third party beneficiary
+      89% agreement, sensitivity 84%, specificity 90% (all 510); covenant not to sue 90% agreement, sensitivity
+      86%, specificity 91% (all 510); rofr 95% agreement, sensitivity 81%, specificity 97% (all 510). A term is
+      indexed only at 90% agreement and 80% sensitivity and specificity.'
+    - 'SECOND READER: 60 random screened exhibits read again, blind, by a different model. Withheld: edgar-ex10-third-party-beneficiary,
+      edgar-ex10-third-party-beneficiary-affiliates.'
+    - CONDITIONAL positions (customer no-solicit after the term and mutual, affiliates as beneficiaries, IP no-challenge,
+      first refusal) are shares of agreements with the term, never of all.
+    - 'Population: what public companies filed as material and what the searches found; exhibits over 45,000 words
+      were never read by the first lens. The unit is a relationship between two parties.'
+  edgar-ex10-licences-2022:
+    name: 'EDGAR signed services and technology agreements, 2022 onward: licence grants and their terms'
+    measurement: model-extracted
+    citation: The relationships of the edgar-ex10-2022 corpus (EX-10 exhibits filed on SEC EDGAR since 2022-01-01),
+      every exhibit screened and the passages found read under references/ex10-licences-rubric.md; checked against
+      CUAD's experts and by a second reader of a different model on a random 60 exhibits
+    license: facts extracted from public SEC filings; quotes are brief excerpts for audit
+    n_documents: 275
+    contract_type: signed services and technology agreements filed as material contracts (US filers)
+    exhibits_read: 289
+    positions_withheld:
+      edgar-ex10-non-transferable-license:
+      - non_transferable (CUAD check)
+    strata_definitions:
+      all: All 275 commercial relationships with governing terms on file
+      technology: Software, cloud, data, compute, platform or outsourced technology services, n=155
+      other-services: Other services (clinical, logistics, administration, marketing), n=120
+    calibration_notes:
+    - 'SCREENED, THEN MODEL-READ: every exhibit was searched for fixed word lists, one per term; only passages near
+      a match were read (289 of 295 exhibits). An exhibit without a match is absent unread. Screen recall on CUAD
+      is in-sample.'
+    - 'CUAD CHECK: license grant 94% agreement, sensitivity 98%, specificity 90% (random 250); non transferable
+      89% agreement, sensitivity 92%, specificity 88% (random 250); perpetual irrevocable 98% agreement, sensitivity
+      100%, specificity 97% (random 250); affiliate licensee 96% agreement, sensitivity 100%, specificity 95% (random
+      250). A term is indexed only at 90% agreement and 80% sensitivity and specificity.'
+    - 'SECOND READER: 60 random screened exhibits read again, blind, by a different model. Withheld: edgar-ex10-non-transferable-license.'
+    - 'A LICENCE is any grant of a right or permission to use the grantor''s IP, software, platform, content, data,
+      marks or name, in either direction; SaaS access rights count. DIRECTION IS NOT RECORDED: no figure says who
+      licenses whom, so none is the share in which the customer (or the supplier) is licensed. The other three terms
+      are properties of a licence granted in the agreement, so an agreement with no licence is absent on them.'
+    - CONDITIONAL positions (whether the licensee may sublicense; perpetual rather than only irrevocable) are shares
+      of agreements with the term, never of all.
+    - 'Population: what public companies filed as material and what the searches found; exhibits over 45,000 words
+      were never read by the first lens. The unit is a relationship between two parties.'
+  edgar-ex10-renewal-notice-2022:
+    name: 'EDGAR signed services and technology agreements, 2022 onward: renewal notice period'
+    measurement: model-extracted
+    citation: The relationships of the edgar-ex10-2022 corpus (EX-10 exhibits filed on SEC EDGAR since 2022-01-01),
+      every exhibit screened and the passages found read under references/ex10-renewal-notice-rubric.md; checked
+      against CUAD's experts and by a second reader of a different model on a random 60 exhibits
+    license: facts extracted from public SEC filings; quotes are brief excerpts for audit
+    n_documents: 275
+    contract_type: signed services and technology agreements filed as material contracts (US filers)
+    exhibits_read: 288
+    positions_withheld: {}
+    strata_definitions:
+      all: All 275 commercial relationships with governing terms on file
+      technology: Software, cloud, data, compute, platform or outsourced technology services, n=155
+      other-services: Other services (clinical, logistics, administration, marketing), n=120
+    calibration_notes:
+    - 'SCREENED, THEN MODEL-READ: every exhibit was searched for fixed word lists, one per term; only passages near
+      a match were read (288 of 295 exhibits). An exhibit without a match is absent unread. Screen recall on CUAD
+      is in-sample.'
+    - 'CUAD CHECK: renewal notice 91% agreement, sensitivity 93%, specificity 91% (all 510). A term is indexed only
+      at 90% agreement and 80% sensitivity and specificity.'
+    - 'SECOND READER: 60 random screened exhibits read again, blind, by a different model. Withheld: none.'
+    - RENEWAL NOTICE is notice before the end of a term to stop a renewal or continuation, or to renew; early termination
+      on notice during a fixed term is not counted (see edgar-ex10-early-termination-for-convenience).
+    - 'CUAD DAYS: the reader''s days matched the days parsed from CUAD''s expert spans exactly in 93 of 95 contracts.'
+    - CONDITIONAL positions (whether the term renews automatically; the days of notice) are shares of agreements
+      with the term, never of all.
+    - 'Population: what public companies filed as material and what the searches found; exhibits over 45,000 words
+      were never read by the first lens. The unit is a relationship between two parties.'
+  edgar-ex10-tech-gaps-2022:
+    name: 'EDGAR signed services and technology agreements, 2022 onward: data residency, security and continuity'
+    measurement: model-extracted
+    citation: The relationships of the edgar-ex10-2022 corpus (EX-10 exhibits filed on SEC EDGAR since 2022-01-01),
+      every exhibit screened and the passages found read under references/ex10-tech-gaps-rubric.md; checked by a
+      second reader of a different model on a random 60 exhibits and by reading a random 20 exhibits whole; no expert
+      labels exist
+    license: facts extracted from public SEC filings; quotes are brief excerpts for audit
+    n_documents: 275
+    contract_type: signed services and technology agreements filed as material contracts (US filers)
+    exhibits_read: 287
+    positions_withheld:
+      edgar-ex10-security-obligations:
+      - security_obligations (full read)
+      edgar-ex10-business-continuity-tested:
+      - tested
+    strata_definitions:
+      all: All 275 commercial relationships with governing terms on file
+      technology: Software, cloud, data, compute, platform or outsourced technology services, n=155
+      other-services: Other services (clinical, logistics, administration, marketing), n=120
+    calibration_notes:
+    - 'NO EXPERT LABEL: no bundled corpus labels these terms, so nothing here is checked against an expert. Reader
+      agreement measures consistency, not accuracy.'
+    - 'SCREENED, THEN MODEL-READ: every exhibit was searched for fixed word lists, one per term; only passages near
+      a match were read (287 of 295 exhibits). An exhibit without a match is absent unread.'
+    - 'SECOND READER: 60 random screened exhibits read again, blind, by a different model: data residency 98%; security
+      standard 100%; security obligations 98%; business continuity 95%. A term is indexed only at 90% agreement
+      (and 80% positive agreement with five or more positives).'
+    - 'FULL READ: 20 random exhibits read whole without the screen; the screened reading found data residency 1
+      of 1; security standard 2 of 2; security obligations 4 of 7; business continuity 1 of 2. A term needs 80%
+      here with five or more found.'
+    - 'Withheld: edgar-ex10-business-continuity-tested, edgar-ex10-security-obligations.'
+    - 'A security policy, data protection addendum or continuity plan referred to by name but not filed is not read,
+      so a term that lives only there is counted absent: the figures are a floor.'
+    - CONDITIONAL positions (fixed location, SOC 2, ISO 27001, testing, recovery time) are shares of agreements
+      with the term, never of all.
+    - 'Population: what public companies filed as material and what the searches found; exhibits over 45,000 words
+      were never read by the first lens. The unit is a relationship between two parties.'
+built: '2026-12-22'
 positions:
   nda-1:
     corpus: contractnli-v1
@@ -45478,3 +45770,2810 @@ positions:
       filer: Sharewow Ltd
       text: they shall compensate the other party TWO HUNDRED THOUSAND CHINESE YUAN ONLY (IN WORDS) as liquidated
         damages.
+  edgar-ex10-non-disparagement:
+    corpus: edgar-ex10-nondisparagement-2022
+    kind: presence
+    short_description: Non-disparagement covenant (statements about the other party) (signed services and technology
+      agreements, 2022 onward)
+    hypothesis: A party promises not to make statements that disparage, defame, criticise or reflect adversely on
+      the other party, its business, products, services or people. Restraints only on how a party uses the other's
+      marks, and conduct-only reputation clauses, are absent (CUAD's wider label counts them).
+    strata:
+      all:
+        n: 275
+        present: 13
+        absent: 262
+        unclear_excluded: 0
+        prevalence: 0.0473
+        wilson95:
+        - 0.0278
+        - 0.0792
+      technology:
+        n: 155
+        present: 7
+        absent: 148
+        unclear_excluded: 0
+        prevalence: 0.0452
+        wilson95:
+        - 0.022
+        - 0.0903
+      other-services:
+        n: 120
+        present: 6
+        absent: 114
+        unclear_excluded: 0
+        prevalence: 0.05
+        wilson95:
+        - 0.0231
+        - 0.1048
+    caveat: 'MODEL-READ, AND NO EXPERT LABEL EXISTS FOR THIS TERM (CUAD''s label is wider). Two independent readers
+      of different models read every screened exhibit; they agreed on 99% of the 171 where both calls count, and
+      on 11 of the 13 that either found it (positive agreement 92%). That is consistency, not accuracy. On CUAD,
+      8 contracts the experts left unlabelled were read as having it. SCREENED: only passages near a fixed list
+      of words were read; an exhibit without one is absent unread. On CUAD the screen reached 38 of 38 expert-labelled
+      contracts, in-sample (the word list was settled on them). Every ''present'' rests on a quote found verbatim
+      in the filed text; ''absent'' has no quote behind it. Services and technology agreements a public company
+      filed as material since 2022, found by a data-processing-addendum search or by the name of a technology agreement:
+      not a sample of all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 0.9883
+      compared: 171
+      positive_agreement: 0.9167
+    see_also: cuad-non-disparagement
+    exemplars:
+    - doc_id: 0001193125-26-222174:swmr-ex10_25.htm
+      stratum: technology
+      filer: Swarmer, Inc  (SWMR)
+      text: That also includes that neither Party can make any adverse public statement or comment concerning the
+        other Party, the Integrated Product (in relation to the CUSTOMER) or the Software
+    - doc_id: 0001393052-26-000014:veev-fy2610xkxexhibit109.htm
+      stratum: technology
+      filer: VEEVA SYSTEMS INC  (VEEV)
+      text: Neither Party will make any false, misleading or disparaging statements regarding the other Party or
+        its Services or services, or their capabilities, features, functions or performance
+    - doc_id: 0001213900-25-069057:ea020717006ex10-10_transten.htm
+      stratum: other-services
+      filer: Transten Global Group Ltd
+      text: and shall not publish any negative information about Party A or its affiliates or make any remarks that
+        damage the reputation of Party A or its affiliates through public channels
+  edgar-ex10-non-disparagement-mutual:
+    corpus: edgar-ex10-nondisparagement-2022
+    kind: presence
+    short_description: Non-disparagement binds both parties (signed services and technology agreements, 2022 onward)
+    hypothesis: 'Of agreements with a non-disparagement covenant: it binds both parties, not one.'
+    strata:
+      all:
+        n: 13
+        present: 7
+        absent: 6
+        unclear_excluded: 0
+        prevalence: 0.5385
+        wilson95:
+        - 0.2914
+        - 0.7679
+        not_applicable: 262
+      technology:
+        n: 7
+        present: 5
+        absent: 2
+        unclear_excluded: 0
+        prevalence: 0.7143
+        wilson95:
+        - 0.3589
+        - 0.9178
+        not_applicable: 148
+      other-services:
+        n: 6
+        present: 2
+        absent: 4
+        unclear_excluded: 0
+        prevalence: 0.3333
+        wilson95:
+        - 0.0968
+        - 0.7
+        not_applicable: 114
+    caveat: 'CONDITIONAL: a share of the agreements with a non-disparagement covenant, never of all. The two readers
+      gave the same answer in 11 of 11 exhibits where both found the covenant. MODEL-READ, NO EXPERT LABEL. Every
+      ''present'' rests on a quote found verbatim in the filed text; ''absent'' has no quote behind it. Services
+      and technology agreements a public company filed as material since 2022, found by a data-processing-addendum
+      search or by the name of a technology agreement: not a sample of all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 1.0
+      compared: 11
+    see_also: edgar-ex10-non-disparagement
+    exemplars:
+    - doc_id: 0001193125-26-222174:swmr-ex10_25.htm
+      stratum: technology
+      filer: Swarmer, Inc  (SWMR)
+      text: That also includes that neither Party can make any adverse public statement or comment concerning the
+        other Party, the Integrated Product (in relation to the CUSTOMER) or the Software
+    - doc_id: 0001393052-26-000014:veev-fy2610xkxexhibit109.htm
+      stratum: technology
+      filer: VEEVA SYSTEMS INC  (VEEV)
+      text: Neither Party will make any false, misleading or disparaging statements regarding the other Party or
+        its Services or services, or their capabilities, features, functions or performance
+    - doc_id: 0001628280-25-026244:exhibit1010-sx1.htm
+      stratum: technology
+      filer: Voyager Technologies, Inc./DE
+      text: Any public use hereunder by either party (a) shall be consistent with any trademark or branding guidelines
+        provided by the other party and (b) shall in no event disparage or demean the other party.
+  edgar-ex10-step-in:
+    corpus: edgar-ex10-tech-gaps-2-2022
+    kind: presence
+    short_description: Customer step-in right (take over performance during the term) (signed services and technology
+      agreements, 2022 onward)
+    hypothesis: While the agreement continues, the customer (or a third party it appoints) may take over performing
+      or managing the supplier's services or operations, or on a supply failure make the product itself or through
+      a back-up manufacturer, with the supplier's cooperation. Termination and cover, and transition help after
+      the end, are absent.
+    strata:
+      all:
+        n: 275
+        present: 16
+        absent: 259
+        unclear_excluded: 0
+        prevalence: 0.0582
+        wilson95:
+        - 0.0361
+        - 0.0924
+      technology:
+        n: 155
+        present: 8
+        absent: 147
+        unclear_excluded: 0
+        prevalence: 0.0516
+        wilson95:
+        - 0.0264
+        - 0.0985
+      other-services:
+        n: 120
+        present: 8
+        absent: 112
+        unclear_excluded: 0
+        prevalence: 0.0667
+        wilson95:
+        - 0.0342
+        - 0.1261
+    caveat: 'NO EXPERT LABEL EXISTS FOR THIS TERM: the checks below measure whether readers and the screen agree,
+      not whether they are right. MODEL-READ THROUGH A KEYWORD SCREEN. On 60 exhibits read twice by readers of different
+      models they agreed on 98% (positive agreement 80%). Of 20 random exhibits read whole without the screen, 2
+      had the term and the screened reading found 2 (too few to test). Every ''present'' rests on a quote found
+      verbatim in the filed text; ''absent'' has no quote behind it, and an exhibit the screen did not match is
+      absent unread. A term in a policy or exhibit referred to but not filed counts as absent. Services and technology
+      agreements a public company filed as material since 2022, found by a data-processing-addendum search or by
+      the name of a technology agreement: not a sample of all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 0.9833
+      compared: 60
+      positive_agreement: 0.8
+      full_read_recall: 1.0
+      full_read_present: 2
+    exemplars:
+    - doc_id: 0001493152-26-049569:ex10-1.htm
+      stratum: technology
+      filer: XMax Inc.  (XMAX)
+      text: XMAX or its permitted designated Affiliate has the right, but not the obligation, to exercise the step-in
+        right by completing the takeover within fifteen calendar days after receipt of KT’s notice, including execution
+        of the novation agreement
+    - doc_id: 0001213900-26-053566:ea028958501ex10-1.htm
+      stratum: technology
+      filer: Digi Power X Inc.  (DGXX)
+      text: 16.4 Customer Step-In Rights; Insolvency. (a) Notice and Cure Period. [***] (b) Step-In Election. [***]
+    - doc_id: 0001554855-25-001780:ex101_1.htm
+      stratum: other-services
+      filer: Eve Holding, Inc.  (EVEX, EVEX-WT)
+      text: to the extent the Embraer Parties have suspended the provision of any Services hereunder, the Eve Parties
+        shall be free to acquire such Services from an alternate source
+  edgar-ex10-price-benchmarking:
+    corpus: edgar-ex10-tech-gaps-2-2022
+    kind: presence
+    short_description: Price or service benchmarking against the market (signed services and technology agreements,
+      2022 onward)
+    hypothesis: The customer may have the supplier's prices, rates or service levels compared with the market or
+      with comparable suppliers or customers. A most-favoured-customer clause alone, an index-linked increase and
+      a bare invoice audit are absent.
+    strata:
+      all:
+        n: 275
+        present: 3
+        absent: 272
+        unclear_excluded: 0
+        prevalence: 0.0109
+        wilson95:
+        - 0.0037
+        - 0.0316
+      technology:
+        n: 155
+        present: 3
+        absent: 152
+        unclear_excluded: 0
+        prevalence: 0.0194
+        wilson95:
+        - 0.0066
+        - 0.0554
+      other-services:
+        n: 120
+        present: 0
+        absent: 120
+        unclear_excluded: 0
+        prevalence: 0.0
+        wilson95:
+        - 0.0
+        - 0.031
+    caveat: 'NO EXPERT LABEL EXISTS FOR THIS TERM: the checks below measure whether readers and the screen agree,
+      not whether they are right. MODEL-READ THROUGH A KEYWORD SCREEN. On 60 exhibits read twice by readers of different
+      models they agreed on 100%. Of 20 random exhibits read whole without the screen, none had the term (untested).
+      Every ''present'' rests on a quote found verbatim in the filed text; ''absent'' has no quote behind it, and
+      an exhibit the screen did not match is absent unread. A term in a policy or exhibit referred to but not filed
+      counts as absent. Services and technology agreements a public company filed as material since 2022, found
+      by a data-processing-addendum search or by the name of a technology agreement: not a sample of all negotiated
+      paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 1.0
+      compared: 60
+      positive_agreement: null
+      full_read_recall: null
+      full_read_present: 0
+    exemplars:
+    - doc_id: 0001628280-24-015065:exhibit1014-fx1a2.htm
+      stratum: technology
+      filer: ASPEN INSURANCE HOLDINGS LTD  (AHL-PC, AHL-PD, AHL-PE)
+      text: the Charges applicable to the Services it provides under this Agreement shall be competitive and offer
+        value for money to the Customer; and 1.1.2the Performance Standards applicable to the Services shall accord
+        with Good Industry Practice,
+    - doc_id: 0001628280-24-015065:exhibit1012-fx1a2.htm
+      stratum: technology
+      filer: ASPEN INSURANCE HOLDINGS LTD  (AHL-PC, AHL-PD, AHL-PE)
+      text: reviewed by a Benchmarker in order to evaluate the Service efficiency, effectiveness and productivity,
+        and whether the Charges, costs and Performance Standards applicable to the Services are competitive in the
+        market place.
+    - doc_id: 0001408075-24-000012:exhibit1033-nttmasterservi.htm
+      stratum: technology
+      filer: GRAPHIC PACKAGING HOLDING CO  (GPK)
+      text: If the Benchmark shows that the Charges are more than five percent (5%) higher than the highest price
+        paid by comparable users of services similar to the Designated Services which are in the top quartile for
+        paying the lowest price for such services
+  edgar-ex10-benchmark-publication:
+    corpus: edgar-ex10-tech-gaps-2-2022
+    kind: presence
+    short_description: Restriction on publishing benchmark test results (signed services and technology agreements,
+      2022 onward)
+    hypothesis: A party may not publish or disclose the results of benchmark or performance tests of the other's
+      software, product or service without consent.
+    strata:
+      all:
+        n: 275
+        present: 3
+        absent: 272
+        unclear_excluded: 0
+        prevalence: 0.0109
+        wilson95:
+        - 0.0037
+        - 0.0316
+      technology:
+        n: 155
+        present: 2
+        absent: 153
+        unclear_excluded: 0
+        prevalence: 0.0129
+        wilson95:
+        - 0.0035
+        - 0.0458
+      other-services:
+        n: 120
+        present: 1
+        absent: 119
+        unclear_excluded: 0
+        prevalence: 0.0083
+        wilson95:
+        - 0.0015
+        - 0.0457
+    caveat: 'NO EXPERT LABEL EXISTS FOR THIS TERM: the checks below measure whether readers and the screen agree,
+      not whether they are right. MODEL-READ THROUGH A KEYWORD SCREEN. On 60 exhibits read twice by readers of different
+      models they agreed on 100% (positive agreement 100%). Of 20 random exhibits read whole without the screen,
+      none had the term (untested). Every ''present'' rests on a quote found verbatim in the filed text; ''absent''
+      has no quote behind it, and an exhibit the screen did not match is absent unread. A term in a policy or exhibit
+      referred to but not filed counts as absent. Services and technology agreements a public company filed as material
+      since 2022, found by a data-processing-addendum search or by the name of a technology agreement: not a sample
+      of all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 1.0
+      compared: 60
+      positive_agreement: 1.0
+      full_read_recall: null
+      full_read_present: 0
+    exemplars:
+    - doc_id: 0001437749-26-030554:ex_1016096.htm
+      stratum: technology
+      filer: Stablecoin Development Corp  (SDEV)
+      text: disclose or provide to any of Fireblocks’ competitors the results of any comparisons, competitive analysis,
+        benchmark testing, technical results or other performance data relating to the Service(s);
+    - doc_id: 0001628280-26-019840:exhibiti1011-sx4a.htm
+      stratum: other-services
+      filer: AParadise Acquisition Corp.  (APAD, APADR, APADU)
+      text: publish or disclose any information or results relating to performance, performance comparisons or other
+        “benchmarking” activities related to the other Party’s Intellectual Property.
+    - doc_id: 0001493152-24-032123:ex10-105.htm
+      stratum: technology
+      filer: Soluna Holdings, Inc  (SLNH, SLNHP)
+      text: disclose any information relating to the performance or operation of HPC & AI Cloud Services (including
+        any benchmarking or other testing results) to any third party without the express prior written consent
+        of HPE
+  edgar-ex10-ip-noninfringement-warranty:
+    corpus: edgar-ex10-tech-gaps-2-2022
+    kind: presence
+    short_description: Supplier warrants non-infringement of third-party IP (signed services and technology agreements,
+      2022 onward)
+    hypothesis: The supplier warrants or represents that its services, deliverables, software or goods (or their
+      use) do not infringe or misappropriate a third party's intellectual property. An infringement indemnity alone,
+      and a warranty of ownership alone, are absent.
+    strata:
+      all:
+        n: 275
+        present: 84
+        absent: 191
+        unclear_excluded: 0
+        prevalence: 0.3055
+        wilson95:
+        - 0.254
+        - 0.3623
+      technology:
+        n: 155
+        present: 52
+        absent: 103
+        unclear_excluded: 0
+        prevalence: 0.3355
+        wilson95:
+        - 0.2659
+        - 0.413
+      other-services:
+        n: 120
+        present: 32
+        absent: 88
+        unclear_excluded: 0
+        prevalence: 0.2667
+        wilson95:
+        - 0.1957
+        - 0.3521
+    caveat: 'NO EXPERT LABEL EXISTS FOR THIS TERM: the checks below measure whether readers and the screen agree,
+      not whether they are right. MODEL-READ THROUGH A KEYWORD SCREEN. On 60 exhibits read twice by readers of different
+      models they agreed on 98% (positive agreement 97%). Of 20 random exhibits read whole without the screen, 4
+      had the term and the screened reading found 3 (too few to test). Every ''present'' rests on a quote found
+      verbatim in the filed text; ''absent'' has no quote behind it, and an exhibit the screen did not match is
+      absent unread. A term in a policy or exhibit referred to but not filed counts as absent. Services and technology
+      agreements a public company filed as material since 2022, found by a data-processing-addendum search or by
+      the name of a technology agreement: not a sample of all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 0.9833
+      compared: 60
+      positive_agreement: 0.973
+      full_read_recall: 0.75
+      full_read_present: 4
+    exemplars:
+    - doc_id: 0001493152-26-053621:ex10-7.htm
+      stratum: technology
+      filer: SOAR AI, Inc.  (SOAR, SOARW)
+      text: 'Service Provider represents and warrants to [***]: (i) that the Services will be provided using reasonable
+        care and skill; (ii) that [***]’ use of the Services as permitted hereunder will not infringe upon or misappropriate
+        the intellectual property rights of any third party;'
+    - doc_id: 0001935799-26-000024:ex1010-tdctechnologyservic.htm
+      stratum: technology
+      filer: Bally's Chicago, Inc.
+      text: (iv) the Technology System and the Services do not and will not infringe or misappropriate any third-party
+        intellectual property right;
+    - doc_id: 0001086222-26-000100:akam10q9302026ex101.htm
+      stratum: technology
+      filer: AKAMAI TECHNOLOGIES INC  (AKAM)
+      text: (d) to Akamai’s knowledge, the Services themselves will not infringe or misappropriate any valid third-party
+        Intellectual Property right;
+  edgar-ex10-step-in-manufacturing:
+    corpus: edgar-ex10-tech-gaps-2-2022
+    kind: presence
+    short_description: Step-in right is a right to manufacture (or have a back-up manufacturer make) the product
+      (signed services and technology agreements, 2022 onward)
+    hypothesis: 'Of agreements with a step-in right: it is a right to make the product itself or through a back-up
+      manufacturer on a supply failure, rather than to take over services or operations.'
+    strata:
+      all:
+        n: 16
+        present: 5
+        absent: 11
+        unclear_excluded: 0
+        prevalence: 0.3125
+        wilson95:
+        - 0.1416
+        - 0.556
+        not_applicable: 259
+      technology:
+        n: 8
+        present: 0
+        absent: 8
+        unclear_excluded: 0
+        prevalence: 0.0
+        wilson95:
+        - 0.0
+        - 0.3244
+        not_applicable: 147
+      other-services:
+        n: 8
+        present: 5
+        absent: 3
+        unclear_excluded: 0
+        prevalence: 0.625
+        wilson95:
+        - 0.3057
+        - 0.8632
+        not_applicable: 112
+    caveat: 'CONDITIONAL: a share of the agreements with the term, never of all. The detail: two readers gave the
+      same answer in 2 of 2 exhibits where both found the term (too few to test). NO EXPERT LABEL EXISTS FOR THIS
+      TERM: the checks below measure whether readers and the screen agree, not whether they are right. MODEL-READ
+      THROUGH A KEYWORD SCREEN. On 60 exhibits read twice by readers of different models they agreed on 98% (positive
+      agreement 80%). Of 20 random exhibits read whole without the screen, 2 had the term and the screened reading
+      found 2 (too few to test). Every ''present'' rests on a quote found verbatim in the filed text; ''absent''
+      has no quote behind it, and an exhibit the screen did not match is absent unread. A term in a policy or exhibit
+      referred to but not filed counts as absent. Services and technology agreements a public company filed as material
+      since 2022, found by a data-processing-addendum search or by the name of a technology agreement: not a sample
+      of all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 1.0
+      compared: 2
+    see_also: edgar-ex10-step-in
+    exemplars:
+    - doc_id: 0001193125-25-179853:ck0001798749-ex10_14.htm
+      stratum: other-services
+      filer: Jade Biosciences, Inc.  (JBIO)
+      text: Patheon will provide reasonable assistance to enable Client, its Affiliates, or such third party manufacturer
+        to manufacture Product, provided, however, it is the third party manufacturer’s full responsibility to manufacture
+        such Client Product after the transfer;
+    - doc_id: 0000950170-23-018435:etnb-ex10_4.htm
+      stratum: other-services
+      filer: 89bio, Inc.  (ETNB)
+      text: or, at any time during the Term of the Agreement upon 89bio’s request, Subject to that 89bio has fulfilled
+        payment obligation for undisputed fees hereunder, Provider will provide, upon the request of 89bio, its
+        assistance and cooperation in transferring the then-current Manufacturing process
+    - doc_id: 0000950170-23-009516:ivvd-ex10_17.htm
+      stratum: other-services
+      filer: Invivyd, Inc.  (IVVD)
+      text: Provider shall provide the technology transfer reasonably necessary for properly skilled personnel of
+        Client or Client’s Affiliate, to manufacture and release Product.
+  edgar-ex10-price-benchmarking-adjusts:
+    corpus: edgar-ex10-tech-gaps-2-2022
+    kind: presence
+    short_description: Benchmarking result can force a price reduction (or let the customer terminate) (signed services
+      and technology agreements, 2022 onward)
+    hypothesis: 'Of agreements with price or service benchmarking: the result can require the supplier to reduce
+      prices or improve service levels, or lets the customer terminate if it will not, rather than only leading
+      to discussion.'
+    strata:
+      all:
+        n: 3
+        present: 1
+        absent: 2
+        unclear_excluded: 0
+        prevalence: 0.3333
+        wilson95:
+        - 0.0615
+        - 0.7923
+        not_applicable: 272
+      technology:
+        n: 3
+        present: 1
+        absent: 2
+        unclear_excluded: 0
+        prevalence: 0.3333
+        wilson95:
+        - 0.0615
+        - 0.7923
+        not_applicable: 152
+      other-services:
+        n: 0
+        present: 0
+        absent: 0
+        unclear_excluded: 0
+        prevalence: null
+        wilson95:
+        - 0.0
+        - 0.0
+        not_applicable: 120
+    caveat: 'CONDITIONAL: a share of the agreements with the term, never of all. The detail: two readers gave the
+      same answer in 0 of 0 exhibits where both found the term (too few to test). NO EXPERT LABEL EXISTS FOR THIS
+      TERM: the checks below measure whether readers and the screen agree, not whether they are right. MODEL-READ
+      THROUGH A KEYWORD SCREEN. On 60 exhibits read twice by readers of different models they agreed on 100%. Of
+      20 random exhibits read whole without the screen, none had the term (untested). Every ''present'' rests on
+      a quote found verbatim in the filed text; ''absent'' has no quote behind it, and an exhibit the screen did
+      not match is absent unread. A term in a policy or exhibit referred to but not filed counts as absent. Services
+      and technology agreements a public company filed as material since 2022, found by a data-processing-addendum
+      search or by the name of a technology agreement: not a sample of all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: null
+      compared: 0
+    see_also: edgar-ex10-price-benchmarking
+    exemplars:
+    - doc_id: 0001408075-24-000012:exhibit1033-nttmasterservi.htm
+      stratum: technology
+      filer: GRAPHIC PACKAGING HOLDING CO  (GPK)
+      text: If the Benchmark shows that the Charges are more than five percent (5%) higher than the highest price
+        paid by comparable users of services similar to the Designated Services which are in the top quartile for
+        paying the lowest price for such services
+  edgar-ex10-ip-noninfringement-warranty-knowledge:
+    corpus: edgar-ex10-tech-gaps-2-2022
+    kind: presence
+    short_description: IP non-infringement warranty limited to the supplier's knowledge (signed services and technology
+      agreements, 2022 onward)
+    hypothesis: 'Of agreements with a supplier IP non-infringement warranty: the warranty is limited to the supplier''s
+      knowledge.'
+    strata:
+      all:
+        n: 84
+        present: 28
+        absent: 56
+        unclear_excluded: 0
+        prevalence: 0.3333
+        wilson95:
+        - 0.2418
+        - 0.4395
+        not_applicable: 191
+      technology:
+        n: 52
+        present: 13
+        absent: 39
+        unclear_excluded: 0
+        prevalence: 0.25
+        wilson95:
+        - 0.1523
+        - 0.3821
+        not_applicable: 103
+      other-services:
+        n: 32
+        present: 15
+        absent: 17
+        unclear_excluded: 0
+        prevalence: 0.4688
+        wilson95:
+        - 0.3087
+        - 0.6355
+        not_applicable: 88
+    caveat: 'CONDITIONAL: a share of the agreements with the term, never of all. The detail: two readers gave the
+      same answer in 18 of 18 exhibits where both found the term. NO EXPERT LABEL EXISTS FOR THIS TERM: the checks
+      below measure whether readers and the screen agree, not whether they are right. MODEL-READ THROUGH A KEYWORD
+      SCREEN. On 60 exhibits read twice by readers of different models they agreed on 98% (positive agreement 97%).
+      Of 20 random exhibits read whole without the screen, 4 had the term and the screened reading found 3 (too
+      few to test). Every ''present'' rests on a quote found verbatim in the filed text; ''absent'' has no quote
+      behind it, and an exhibit the screen did not match is absent unread. A term in a policy or exhibit referred
+      to but not filed counts as absent. Services and technology agreements a public company filed as material since
+      2022, found by a data-processing-addendum search or by the name of a technology agreement: not a sample of
+      all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 1.0
+      compared: 18
+    see_also: edgar-ex10-ip-noninfringement-warranty
+    exemplars:
+    - doc_id: 0001086222-26-000100:akam10q9302026ex101.htm
+      stratum: technology
+      filer: AKAMAI TECHNOLOGIES INC  (AKAM)
+      text: (d) to Akamai’s knowledge, the Services themselves will not infringe or misappropriate any valid third-party
+        Intellectual Property right;
+    - doc_id: 0002161470-26-000002:ex10_2.htm
+      stratum: technology
+      filer: Holvek Technologies Corp
+      text: the Work Product created specifically by the Developer will not knowingly infringe the intellectual
+        property rights of any third party;
+    - doc_id: 0001065949-26-000044:ex10_9.htm
+      stratum: technology
+      filer: YOUNEEQAI TECHNICAL SERVICES, INC.
+      text: AGEYE further represents that as of the Effective Date, it is not aware of any claim that the AGEYE
+        IP infringes any proprietary rights or breaches any valid agreement.
+  edgar-ex10-early-termination-for-convenience:
+    corpus: edgar-ex10-coc-tfc-mfn-2022
+    kind: presence
+    short_description: Early termination for convenience (without cause, before the term ends) (signed services
+      and technology agreements, 2022 onward)
+    hypothesis: 'A party may end the agreement, or any order or statement of work under it, before the end of its
+      current term without cause: at any time, for convenience, or on a stated notice period. A right not to renew,
+      or to opt out of an automatic renewal, is absent; so is termination for any stated cause.'
+    strata:
+      all:
+        n: 275
+        present: 171
+        absent: 104
+        unclear_excluded: 0
+        prevalence: 0.6218
+        wilson95:
+        - 0.5632
+        - 0.6771
+      technology:
+        n: 155
+        present: 79
+        absent: 76
+        unclear_excluded: 0
+        prevalence: 0.5097
+        wilson95:
+        - 0.4317
+        - 0.5872
+      other-services:
+        n: 120
+        present: 92
+        absent: 28
+        unclear_excluded: 0
+        prevalence: 0.7667
+        wilson95:
+        - 0.6834
+        - 0.8333
+    caveat: 'MODEL-READ THROUGH A KEYWORD SCREEN. On random 150 CUAD contracts the screen and reader together agreed
+      with CUAD''s experts on 92%: sensitivity 90% (46 of 51), specificity 93%. On 60 exhibits read twice by readers
+      of different models they agreed on 98% (positive agreement 98%). The screen reached 50 of 51 expert-labelled
+      CUAD contracts, in-sample. Narrower than CUAD''s label where CUAD counted a right not to renew. Every ''present''
+      rests on a quote found verbatim in the filed text; ''absent'' has no quote behind it, and an exhibit the screen
+      did not match is absent unread. Services and technology agreements a public company filed as material since
+      2022, found by a data-processing-addendum search or by the name of a technology agreement: not a sample of
+      all negotiated paper.'
+    reader_check:
+      kind: expert
+      agreement: 0.92
+      compared: 150
+      sensitivity: 0.902
+      specificity: 0.9293
+      false_yes: 7
+      false_no: 5
+      second_reader_agreement: 0.9833
+    see_also: cuad-termination-for-convenience
+    exemplars:
+    - doc_id: 0001193125-26-472933:na-ex10_8.htm
+      stratum: technology
+      filer: Earlens Corp
+      text: Customer may elect not to continue, effective at the end of Year 1 or Year 2, by providing Tavus written
+        notice no later than 60 days before the end of the then-current year.
+    - doc_id: 0001193125-26-465668:flyx-ex10_1.htm
+      stratum: other-services
+      filer: FLYEXCLUSIVE INC.  (FLYX, FLYX-WT)
+      text: The Service Provider may terminate this Agreement, in whole or in part (including with respect to any
+        or all of the Services, any Company Entity or any aircraft), at any time, in its sole discretion, effective
+        immediately and without notice to the Company.
+    - doc_id: 0001935799-26-000024:ex1010-tdctechnologyservic.htm
+      stratum: technology
+      filer: Bally's Chicago, Inc.
+      text: By the Lessor, at any time during the Term, on not less than ninety (90) days’ prior written notice
+        and payment of the then-remaining MRC payments for the remaining Term of this Agreement for the Technology
+        Systems
+  edgar-ex10-change-of-control-trigger:
+    corpus: edgar-ex10-coc-tfc-mfn-2022
+    kind: presence
+    short_description: Change of control triggers termination, consent or notice (signed services and technology
+      agreements, 2022 onward)
+    hypothesis: A change of control of a party (merger, acquisition, sale of substantially all assets, transfer
+      of a controlling interest) gives the other a termination right, needs its consent or notice, or is deemed
+      an assignment needing consent. A bare permission to assign to a successor is absent.
+    strata:
+      all:
+        n: 275
+        present: 93
+        absent: 182
+        unclear_excluded: 0
+        prevalence: 0.3382
+        wilson95:
+        - 0.2848
+        - 0.396
+      technology:
+        n: 155
+        present: 59
+        absent: 96
+        unclear_excluded: 0
+        prevalence: 0.3806
+        wilson95:
+        - 0.308
+        - 0.4591
+      other-services:
+        n: 120
+        present: 34
+        absent: 86
+        unclear_excluded: 0
+        prevalence: 0.2833
+        wilson95:
+        - 0.2104
+        - 0.3697
+    caveat: 'MODEL-READ THROUGH A KEYWORD SCREEN. On random 150 CUAD contracts the screen and reader together agreed
+      with CUAD''s experts on 94%: sensitivity 87% (26 of 30), specificity 96%. On 60 exhibits read twice by readers
+      of different models they agreed on 92% (positive agreement 80%). The screen reached 30 of 30 expert-labelled
+      CUAD contracts, in-sample. Every ''present'' rests on a quote found verbatim in the filed text; ''absent''
+      has no quote behind it, and an exhibit the screen did not match is absent unread. Services and technology
+      agreements a public company filed as material since 2022, found by a data-processing-addendum search or by
+      the name of a technology agreement: not a sample of all negotiated paper.'
+    reader_check:
+      kind: expert
+      agreement: 0.94
+      compared: 150
+      sensitivity: 0.8667
+      specificity: 0.9583
+      false_yes: 5
+      false_no: 4
+      second_reader_agreement: 0.9167
+    see_also: cuad-change-of-control
+    exemplars:
+    - doc_id: 0001493152-26-053621:ex10-7.htm
+      stratum: technology
+      filer: SOAR AI, Inc.  (SOAR, SOARW)
+      text: (vi) any bankruptcy, insolvency, material regulatory action, or change in the ownership or control of
+        Service Provider that could reasonably be expected to affect the provision of Services; and
+    - doc_id: 0001193125-26-465668:flyx-ex10_1.htm
+      stratum: other-services
+      filer: FLYEXCLUSIVE INC.  (FLYX, FLYX-WT)
+      text: To the extent that any Company Entity receives any bona fide written offer from a third party to acquire
+        AAG, any AAG Interests or all or substantially all of the assets of
+    - doc_id: 0001213900-26-120630:ea031102801ex10-4.htm
+      stratum: technology
+      filer: Quanome Technologies, Inc.  (QNME)
+      text: A change of control of Party A is deemed an assignment requiring Party B's written consent, not to be
+        unreasonably withheld
+  edgar-ex10-early-termination-for-convenience-customer:
+    corpus: edgar-ex10-coc-tfc-mfn-2022
+    kind: presence
+    short_description: Early termination for convenience held by the customer (signed services and technology agreements,
+      2022 onward)
+    hypothesis: 'Of agreements with an early termination-for-convenience right between a customer and a supplier:
+      the customer holds it (alone or with the supplier).'
+    strata:
+      all:
+        n: 171
+        present: 164
+        absent: 7
+        unclear_excluded: 0
+        prevalence: 0.9591
+        wilson95:
+        - 0.9179
+        - 0.98
+        not_applicable: 104
+      technology:
+        n: 79
+        present: 78
+        absent: 1
+        unclear_excluded: 0
+        prevalence: 0.9873
+        wilson95:
+        - 0.9317
+        - 0.9978
+        not_applicable: 76
+      other-services:
+        n: 92
+        present: 86
+        absent: 6
+        unclear_excluded: 0
+        prevalence: 0.9348
+        wilson95:
+        - 0.8649
+        - 0.9698
+        not_applicable: 28
+    caveat: 'CONDITIONAL: a share of the agreements with the term, never of all. The detail: two readers gave the
+      same answer in 28 of 29 exhibits where both found the term. MODEL-READ THROUGH A KEYWORD SCREEN. On random
+      150 CUAD contracts the screen and reader together agreed with CUAD''s experts on 92%: sensitivity 90% (46
+      of 51), specificity 93%. On 60 exhibits read twice by readers of different models they agreed on 98% (positive
+      agreement 98%). The screen reached 50 of 51 expert-labelled CUAD contracts, in-sample. Every ''present'' rests
+      on a quote found verbatim in the filed text; ''absent'' has no quote behind it, and an exhibit the screen
+      did not match is absent unread. Services and technology agreements a public company filed as material since
+      2022, found by a data-processing-addendum search or by the name of a technology agreement: not a sample of
+      all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 0.9655
+      compared: 29
+    see_also: edgar-ex10-early-termination-for-convenience
+    exemplars:
+    - doc_id: 0001193125-26-472933:na-ex10_8.htm
+      stratum: technology
+      filer: Earlens Corp
+      text: Customer may elect not to continue, effective at the end of Year 1 or Year 2, by providing Tavus written
+        notice no later than 60 days before the end of the then-current year.
+    - doc_id: 0001193125-26-465668:flyx-ex10_1.htm
+      stratum: other-services
+      filer: FLYEXCLUSIVE INC.  (FLYX, FLYX-WT)
+      text: The Service Provider may terminate this Agreement, in whole or in part (including with respect to any
+        or all of the Services, any Company Entity or any aircraft), at any time, in its sole discretion, effective
+        immediately and without notice to the Company.
+    - doc_id: 0001935799-26-000024:ex1010-tdctechnologyservic.htm
+      stratum: technology
+      filer: Bally's Chicago, Inc.
+      text: By the Lessor, at any time during the Term, on not less than ninety (90) days’ prior written notice
+        and payment of the then-remaining MRC payments for the remaining Term of this Agreement for the Technology
+        Systems
+  edgar-ex10-early-termination-for-convenience-supplier:
+    corpus: edgar-ex10-coc-tfc-mfn-2022
+    kind: presence
+    short_description: Early termination for convenience held by the supplier (signed services and technology agreements,
+      2022 onward)
+    hypothesis: 'Of agreements with an early termination-for-convenience right between a customer and a supplier:
+      the supplier holds it (alone or with the customer).'
+    strata:
+      all:
+        n: 171
+        present: 81
+        absent: 90
+        unclear_excluded: 0
+        prevalence: 0.4737
+        wilson95:
+        - 0.4002
+        - 0.5483
+        not_applicable: 104
+      technology:
+        n: 79
+        present: 34
+        absent: 45
+        unclear_excluded: 0
+        prevalence: 0.4304
+        wilson95:
+        - 0.3269
+        - 0.5403
+        not_applicable: 76
+      other-services:
+        n: 92
+        present: 47
+        absent: 45
+        unclear_excluded: 0
+        prevalence: 0.5109
+        wilson95:
+        - 0.4104
+        - 0.6105
+        not_applicable: 28
+    caveat: 'CONDITIONAL: a share of the agreements with the term, never of all. The detail: two readers gave the
+      same answer in 28 of 29 exhibits where both found the term. MODEL-READ THROUGH A KEYWORD SCREEN. On random
+      150 CUAD contracts the screen and reader together agreed with CUAD''s experts on 92%: sensitivity 90% (46
+      of 51), specificity 93%. On 60 exhibits read twice by readers of different models they agreed on 98% (positive
+      agreement 98%). The screen reached 50 of 51 expert-labelled CUAD contracts, in-sample. Every ''present'' rests
+      on a quote found verbatim in the filed text; ''absent'' has no quote behind it, and an exhibit the screen
+      did not match is absent unread. Services and technology agreements a public company filed as material since
+      2022, found by a data-processing-addendum search or by the name of a technology agreement: not a sample of
+      all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 0.9655
+      compared: 29
+    see_also: edgar-ex10-early-termination-for-convenience
+    exemplars:
+    - doc_id: 0001193125-26-465668:flyx-ex10_1.htm
+      stratum: other-services
+      filer: FLYEXCLUSIVE INC.  (FLYX, FLYX-WT)
+      text: The Service Provider may terminate this Agreement, in whole or in part (including with respect to any
+        or all of the Services, any Company Entity or any aircraft), at any time, in its sole discretion, effective
+        immediately and without notice to the Company.
+    - doc_id: 0001086222-26-000100:akam10q9302026ex103.htm
+      stratum: other-services
+      filer: AKAMAI TECHNOLOGIES INC  (AKAM)
+      text: 'Termination for Convenience. This Agreement may be terminated: (i)at any time upon the mutual written
+        consent of the parties, or (ii) upon the date of termination set forth in a written notice given by one
+        party to the other not less than [***] prior to such date.'
+    - doc_id: 0001213900-26-102800:ea029775304ex10-18.htm
+      stratum: other-services
+      filer: PBT Land & Minerals, Inc.
+      text: On or following the second anniversary of the Effective Date, on the one hundred and eightieth (180th)
+        day following written notice (a “Termination Notice”) by either the Company Group or Service Provider
+  edgar-ex10-early-termination-for-convenience-fee:
+    corpus: edgar-ex10-coc-tfc-mfn-2022
+    kind: presence
+    short_description: Early termination for convenience carries a fee (signed services and technology agreements,
+      2022 onward)
+    hypothesis: 'Of agreements with an early termination-for-convenience right: the terminating party must pay a
+      termination fee or the fees for the rest of the term or a set period.'
+    strata:
+      all:
+        n: 171
+        present: 45
+        absent: 126
+        unclear_excluded: 0
+        prevalence: 0.2632
+        wilson95:
+        - 0.2029
+        - 0.3338
+        not_applicable: 104
+      technology:
+        n: 79
+        present: 23
+        absent: 56
+        unclear_excluded: 0
+        prevalence: 0.2911
+        wilson95:
+        - 0.2025
+        - 0.3991
+        not_applicable: 76
+      other-services:
+        n: 92
+        present: 22
+        absent: 70
+        unclear_excluded: 0
+        prevalence: 0.2391
+        wilson95:
+        - 0.1636
+        - 0.3356
+        not_applicable: 28
+    caveat: 'CONDITIONAL: a share of the agreements with the term, never of all. The detail: two readers gave the
+      same answer in 28 of 29 exhibits where both found the term. MODEL-READ THROUGH A KEYWORD SCREEN. On random
+      150 CUAD contracts the screen and reader together agreed with CUAD''s experts on 92%: sensitivity 90% (46
+      of 51), specificity 93%. On 60 exhibits read twice by readers of different models they agreed on 98% (positive
+      agreement 98%). The screen reached 50 of 51 expert-labelled CUAD contracts, in-sample. Every ''present'' rests
+      on a quote found verbatim in the filed text; ''absent'' has no quote behind it, and an exhibit the screen
+      did not match is absent unread. Services and technology agreements a public company filed as material since
+      2022, found by a data-processing-addendum search or by the name of a technology agreement: not a sample of
+      all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 0.9655
+      compared: 29
+    see_also: edgar-ex10-early-termination-for-convenience
+    exemplars:
+    - doc_id: 0001193125-26-465668:flyx-ex10_1.htm
+      stratum: other-services
+      filer: FLYEXCLUSIVE INC.  (FLYX, FLYX-WT)
+      text: The Service Provider may terminate this Agreement, in whole or in part (including with respect to any
+        or all of the Services, any Company Entity or any aircraft), at any time, in its sole discretion, effective
+        immediately and without notice to the Company.
+    - doc_id: 0001935799-26-000024:ex1010-tdctechnologyservic.htm
+      stratum: technology
+      filer: Bally's Chicago, Inc.
+      text: By the Lessor, at any time during the Term, on not less than ninety (90) days’ prior written notice
+        and payment of the then-remaining MRC payments for the remaining Term of this Agreement for the Technology
+        Systems
+    - doc_id: 0001140361-26-035517:ny20077915x3_ex10-39.htm
+      stratum: other-services
+      filer: Passage BIO, Inc.  (PASG)
+      text: Client may terminate the Project Agreement by giving [***] notice for any business reason and will be
+        subject to Section 7.3 below.
+  edgar-ex10-change-of-control-termination-right:
+    corpus: edgar-ex10-coc-tfc-mfn-2022
+    kind: presence
+    short_description: Change of control gives a termination right (signed services and technology agreements, 2022
+      onward)
+    hypothesis: 'Of agreements where a change of control triggers a consequence: the other party may terminate (not
+      only consent or notice).'
+    strata:
+      all:
+        n: 93
+        present: 50
+        absent: 43
+        unclear_excluded: 0
+        prevalence: 0.5376
+        wilson95:
+        - 0.4368
+        - 0.6355
+        not_applicable: 182
+      technology:
+        n: 59
+        present: 33
+        absent: 26
+        unclear_excluded: 0
+        prevalence: 0.5593
+        wilson95:
+        - 0.4329
+        - 0.6785
+        not_applicable: 96
+      other-services:
+        n: 34
+        present: 17
+        absent: 17
+        unclear_excluded: 0
+        prevalence: 0.5
+        wilson95:
+        - 0.3407
+        - 0.6593
+        not_applicable: 86
+    caveat: 'CONDITIONAL: a share of the agreements with the term, never of all. The detail: two readers gave the
+      same answer in 10 of 10 exhibits where both found the term. MODEL-READ THROUGH A KEYWORD SCREEN. On random
+      150 CUAD contracts the screen and reader together agreed with CUAD''s experts on 94%: sensitivity 87% (26
+      of 30), specificity 96%. On 60 exhibits read twice by readers of different models they agreed on 92% (positive
+      agreement 80%). The screen reached 30 of 30 expert-labelled CUAD contracts, in-sample. Every ''present'' rests
+      on a quote found verbatim in the filed text; ''absent'' has no quote behind it, and an exhibit the screen
+      did not match is absent unread. Services and technology agreements a public company filed as material since
+      2022, found by a data-processing-addendum search or by the name of a technology agreement: not a sample of
+      all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 1.0
+      compared: 10
+    see_also: edgar-ex10-change-of-control-trigger
+    exemplars:
+    - doc_id: 0001941536-26-000040:exhibit101toq3formxbridg.htm
+      stratum: other-services
+      filer: Bridger Aerospace Group Holdings, Inc.  (BAER, BAERW)
+      text: (iv) becomes subject to a receiver, trustee, administrator, or similar fiduciary not discharged within
+        sixty (60) days; (v) transfers all or substantially all of its assets; or (vi) ceases substantially all
+        business operations.
+    - doc_id: 0001140361-26-042809:ny20061458x9_ex10-4.htm
+      stratum: other-services
+      filer: Trinzic, Inc.  (TZIC)
+      text: (iv) if Trinzic undergoes a change of control, meaning that a third party acquires control over Trinzic
+    - doc_id: 0001086222-26-000100:akam10q9302026ex101.htm
+      stratum: technology
+      filer: AKAMAI TECHNOLOGIES INC  (AKAM)
+      text: terminate this MSA or any Project Plan, as of a date specified in the notice of termination without
+        liability in the event of a change in Control of Akamai to a Customer competitor
+  edgar-ex10-early-termination-for-convenience-notice-magnitude:
+    corpus: edgar-ex10-coc-tfc-mfn-2022
+    kind: distribution
+    short_description: Early termination for convenience — notice (days) (signed services and technology agreements,
+      2022 onward)
+    hypothesis: 'Of agreements with an early termination-for-convenience right: the days of notice, where one number
+      is stated (a month counted as 30 days).'
+    strata:
+      all:
+        n_present: 171
+        n_parsed: 130
+        coverage: 0.7602
+        unit: days
+        p25: 30.0
+        p50: 60.0
+        p75: 90.0
+        min: 3
+        max: 365
+        top_values:
+        - - 30
+          - 49
+        - - 90
+          - 28
+        - - 60
+          - 21
+        - - 180
+          - 14
+        - - 45
+          - 5
+        - - 120
+          - 3
+      technology:
+        n_present: 79
+        n_parsed: 60
+        coverage: 0.7595
+        unit: days
+        p25: 30.0
+        p50: 60.0
+        p75: 90.0
+        min: 20
+        max: 360
+        top_values:
+        - - 30
+          - 23
+        - - 60
+          - 12
+        - - 90
+          - 12
+        - - 180
+          - 8
+        - - 360
+          - 2
+      other-services:
+        n_present: 92
+        n_parsed: 70
+        coverage: 0.7609
+        unit: days
+        p25: 30.0
+        p50: 45.0
+        p75: 90.0
+        min: 3
+        max: 365
+        top_values:
+        - - 30
+          - 26
+        - - 90
+          - 16
+        - - 60
+          - 9
+        - - 180
+          - 6
+        - - 45
+          - 4
+        - - 7
+          - 2
+    caveat: 'The number: two readers gave the same one in 21 of 21 exhibits where both gave one. MODEL-READ THROUGH
+      A KEYWORD SCREEN. On random 150 CUAD contracts the screen and reader together agreed with CUAD''s experts
+      on 92%: sensitivity 90% (46 of 51), specificity 93%. On 60 exhibits read twice by readers of different models
+      they agreed on 98% (positive agreement 98%). The screen reached 50 of 51 expert-labelled CUAD contracts, in-sample.
+      Every ''present'' rests on a quote found verbatim in the filed text; ''absent'' has no quote behind it, and
+      an exhibit the screen did not match is absent unread. Services and technology agreements a public company
+      filed as material since 2022, found by a data-processing-addendum search or by the name of a technology agreement:
+      not a sample of all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 1.0
+      compared: 21
+    source_presence_position: edgar-ex10-early-termination-for-convenience
+  edgar-ex10-transition-assistance:
+    corpus: edgar-ex10-excl-uncap-transition-2022
+    kind: presence
+    short_description: Transition assistance after termination or expiry (signed services and technology agreements,
+      2022 onward)
+    hypothesis: After the agreement or a service ends, a party must (or may be required to) keep providing services,
+      supply or support for a period, or help move the work to the other party or a successor. Paying amounts owed,
+      keeping records, audit, confidentiality and returning data alone are absent.
+    strata:
+      all:
+        n: 275
+        present: 119
+        absent: 156
+        unclear_excluded: 0
+        prevalence: 0.4327
+        wilson95:
+        - 0.3755
+        - 0.4918
+      technology:
+        n: 155
+        present: 69
+        absent: 86
+        unclear_excluded: 0
+        prevalence: 0.4452
+        wilson95:
+        - 0.3692
+        - 0.5238
+      other-services:
+        n: 120
+        present: 50
+        absent: 70
+        unclear_excluded: 0
+        prevalence: 0.4167
+        wilson95:
+        - 0.3324
+        - 0.5061
+    caveat: 'MODEL-READ THROUGH A KEYWORD SCREEN. On random 150 CUAD contracts the screen and reader together agreed
+      with CUAD''s experts on 67%: sensitivity 25% (15 of 59), specificity 95%. On 60 exhibits read twice by readers
+      of different models they agreed on 97% (positive agreement 96%). The screen reached 59 of 59 expert-labelled
+      CUAD contracts, in-sample. Narrower than CUAD''s Post-Termination Services, which also counts record-keeping,
+      audit and payment duties after the end; sensitivity against that label is not a test of this term. Every ''present''
+      rests on a quote found verbatim in the filed text; ''absent'' has no quote behind it, and an exhibit the screen
+      did not match is absent unread. Services and technology agreements a public company filed as material since
+      2022, found by a data-processing-addendum search or by the name of a technology agreement: not a sample of
+      all negotiated paper.'
+    reader_check:
+      kind: expert
+      agreement: 0.6733
+      compared: 150
+      sensitivity: 0.2542
+      specificity: 0.9451
+      false_yes: 5
+      false_no: 44
+      second_reader_agreement: 0.9667
+    see_also: cuad-post-termination-services
+    exemplars:
+    - doc_id: 0001213900-26-121558:ea031210701ex10-7.htm
+      stratum: other-services
+      filer: Zone Frontier Inc.  (ZONE)
+      text: (2) make its key personnel reasonably available on a time and materials basis for a transition period
+        of one hundred eighty (180) days following the effective date of termination (or such longer period as the
+        Parties may agree) to assist the successor development manager;
+    - doc_id: 0001193125-26-465668:flyx-ex10_1.htm
+      stratum: other-services
+      filer: FLYEXCLUSIVE INC.  (FLYX, FLYX-WT)
+      text: Upon any termination or expiration of this Agreement, the parties shall cooperate in good faith to transition
+        the Services for a period of up to ninety (90) days thereafter, as determined by the Service Provider (the
+        “Transition Period”).
+    - doc_id: 0001935799-26-000024:ex1010-tdctechnologyservic.htm
+      stratum: technology
+      filer: Bally's Chicago, Inc.
+      text: Lessee shall cooperate in good faith with Lessor to facilitate an orderly transition of services. Any
+        transition assistance requested by Lessor beyond Lessee's express obligations under this Agreement shall
+        be subject to a separate agreement and reimbursement
+  edgar-ex10-transition-assistance-paid:
+    corpus: edgar-ex10-excl-uncap-transition-2022
+    kind: presence
+    short_description: Transition assistance is paid for (signed services and technology agreements, 2022 onward)
+    hypothesis: 'Of agreements with transition assistance where the contract says: the assistance is paid for (at
+      contract, then-current or agreed rates) rather than free.'
+    strata:
+      all:
+        n: 93
+        present: 87
+        absent: 6
+        unclear_excluded: 0
+        prevalence: 0.9355
+        wilson95:
+        - 0.8663
+        - 0.9701
+        not_applicable: 182
+      technology:
+        n: 54
+        present: 48
+        absent: 6
+        unclear_excluded: 0
+        prevalence: 0.8889
+        wilson95:
+        - 0.7781
+        - 0.9481
+        not_applicable: 101
+      other-services:
+        n: 39
+        present: 39
+        absent: 0
+        unclear_excluded: 0
+        prevalence: 1.0
+        wilson95:
+        - 0.9103
+        - 1.0
+        not_applicable: 81
+    caveat: 'CONDITIONAL: a share of the agreements with the term, never of all. The detail: two readers gave the
+      same answer in 18 of 18 exhibits where both found the term. MODEL-READ THROUGH A KEYWORD SCREEN. On random
+      150 CUAD contracts the screen and reader together agreed with CUAD''s experts on 67%: sensitivity 25% (15
+      of 59), specificity 95%. On 60 exhibits read twice by readers of different models they agreed on 97% (positive
+      agreement 96%). The screen reached 59 of 59 expert-labelled CUAD contracts, in-sample. Every ''present'' rests
+      on a quote found verbatim in the filed text; ''absent'' has no quote behind it, and an exhibit the screen
+      did not match is absent unread. Services and technology agreements a public company filed as material since
+      2022, found by a data-processing-addendum search or by the name of a technology agreement: not a sample of
+      all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 1.0
+      compared: 18
+    see_also: edgar-ex10-transition-assistance
+    exemplars:
+    - doc_id: 0001213900-26-121558:ea031210701ex10-7.htm
+      stratum: other-services
+      filer: Zone Frontier Inc.  (ZONE)
+      text: (2) make its key personnel reasonably available on a time and materials basis for a transition period
+        of one hundred eighty (180) days following the effective date of termination (or such longer period as the
+        Parties may agree) to assist the successor development manager;
+    - doc_id: 0001935799-26-000024:ex1010-tdctechnologyservic.htm
+      stratum: technology
+      filer: Bally's Chicago, Inc.
+      text: Lessee shall cooperate in good faith with Lessor to facilitate an orderly transition of services. Any
+        transition assistance requested by Lessor beyond Lessee's express obligations under this Agreement shall
+        be subject to a separate agreement and reimbursement
+    - doc_id: 0001941536-26-000040:exhibit101toq3formxbridg.htm
+      stratum: other-services
+      filer: Bridger Aerospace Group Holdings, Inc.  (BAER, BAERW)
+      text: 'Successor Operator Transition Support: If transition assistance is applicable following expiration
+        or termination, Bridger shall provide commercially reasonable assistance for up to ninety (90) days'
+  edgar-ex10-no-solicit-of-customers:
+    corpus: edgar-ex10-rare-clauses-2022
+    kind: presence
+    short_description: No-solicit of customers (signed services and technology agreements, 2022 onward)
+    hypothesis: A party may not solicit, divert, contact or take business from the other's customers, clients or
+      business partners (or those introduced under the agreement), during the term, after it or both. A no-hire
+      of employees alone, a general non-compete and confidentiality of customer lists are absent.
+    strata:
+      all:
+        n: 275
+        present: 22
+        absent: 253
+        unclear_excluded: 0
+        prevalence: 0.08
+        wilson95:
+        - 0.0534
+        - 0.1182
+      technology:
+        n: 155
+        present: 12
+        absent: 143
+        unclear_excluded: 0
+        prevalence: 0.0774
+        wilson95:
+        - 0.0448
+        - 0.1304
+      other-services:
+        n: 120
+        present: 10
+        absent: 110
+        unclear_excluded: 0
+        prevalence: 0.0833
+        wilson95:
+        - 0.0459
+        - 0.1466
+    caveat: 'MODEL-READ THROUGH A KEYWORD SCREEN. On all 510 CUAD contracts the screen and reader together agreed
+      with CUAD''s experts on 96%: sensitivity 85% (29 of 34), specificity 97%. On 60 exhibits read twice by readers
+      of different models they agreed on 100% (positive agreement 100%). The screen reached 34 of 34 expert-labelled
+      CUAD contracts, in-sample. LEANS HIGH: on the CUAD check the screen and reader said yes where CUAD''s experts
+      said no 14 times and the reverse 5, so the figure is more likely too high than too low; its interval does
+      not allow for that. Every ''present'' rests on a quote found verbatim in the filed text; ''absent'' has no
+      quote behind it, and an exhibit the screen did not match is absent unread. Services and technology agreements
+      a public company filed as material since 2022, found by a data-processing-addendum search or by the name of
+      a technology agreement: not a sample of all negotiated paper.'
+    reader_check:
+      kind: expert
+      agreement: 0.9627
+      compared: 510
+      sensitivity: 0.8529
+      specificity: 0.9706
+      false_yes: 14
+      false_no: 5
+      second_reader_agreement: 1.0
+      leans: high
+    see_also: cuad-no-solicit-of-customers
+    exemplars:
+    - doc_id: 0001493152-26-048438:ex10-11.htm
+      stratum: other-services
+      filer: LIS Technologies Inc
+      text: leave the employment of LIST or the Client, as applicable, cease providing products or Services to LIST
+        or a Client, or otherwise curtail, reduce, or cancel his/her/its business relationship with LIST or a Client.
+    - doc_id: 0001437749-26-021706:ex_981450.htm
+      stratum: other-services
+      filer: Texas Precious Metals Trust
+      text: it shall not directly or indirectly contact or communicate with any third-party service provider engaged
+        by Teucrium with respect to or regarding any Fund
+    - doc_id: 0001493152-26-023769:ex10-17.htm
+      stratum: technology
+      filer: SharonAI Holdings Inc.  (SHAZ, SHAZW)
+      text: the Parties shall not (directly or indirectly) knowingly and actively solicit, induce, or attempt to
+        solicit or induce any customer of the other Parties in relation to the provision or receipt of services
+        similar to the Services during the Term.
+  edgar-ex10-covenant-not-to-sue:
+    corpus: edgar-ex10-rare-clauses-2022
+    kind: presence
+    short_description: Covenant not to sue, release or waiver of claims, or IP no-challenge (signed services and
+      technology agreements, 2022 onward)
+    hypothesis: A party may not contest the other's ownership or the validity of its intellectual property, or covenants
+      not to sue or assert claims for matters outside the agreement (infringement, claims against customers, released
+      claims). A general release or waiver of claims counts, as it does under CUAD's label. Limitations of liability,
+      damages exclusions and indemnities are absent.
+    strata:
+      all:
+        n: 275
+        present: 46
+        absent: 229
+        unclear_excluded: 0
+        prevalence: 0.1673
+        wilson95:
+        - 0.1278
+        - 0.2159
+      technology:
+        n: 155
+        present: 27
+        absent: 128
+        unclear_excluded: 0
+        prevalence: 0.1742
+        wilson95:
+        - 0.1226
+        - 0.2416
+      other-services:
+        n: 120
+        present: 19
+        absent: 101
+        unclear_excluded: 0
+        prevalence: 0.1583
+        wilson95:
+        - 0.1038
+        - 0.2341
+    caveat: 'MODEL-READ THROUGH A KEYWORD SCREEN. On all 510 CUAD contracts the screen and reader together agreed
+      with CUAD''s experts on 90%: sensitivity 86% (86 of 100), specificity 91%. On 60 exhibits read twice by readers
+      of different models they agreed on 98% (positive agreement 93%). The screen reached 100 of 100 expert-labelled
+      CUAD contracts, in-sample. WIDER THAN A COVENANT NOT TO SUE: CUAD''s label is followed, so a release or waiver
+      of claims counts beside a covenant not to sue; 21 of the 46 agreements with the term bar a challenge to intellectual
+      property (edgar-ex10-covenant-not-to-sue-ip-challenge). Do not quote this figure as the share with a covenant
+      not to sue in the strict sense. LEANS HIGH: on the CUAD check the screen and reader said yes where CUAD''s
+      experts said no 35 times and the reverse 14, so the figure is more likely too high than too low; its interval
+      does not allow for that. Every ''present'' rests on a quote found verbatim in the filed text; ''absent'' has
+      no quote behind it, and an exhibit the screen did not match is absent unread. Services and technology agreements
+      a public company filed as material since 2022, found by a data-processing-addendum search or by the name of
+      a technology agreement: not a sample of all negotiated paper.'
+    reader_check:
+      kind: expert
+      agreement: 0.9039
+      compared: 510
+      sensitivity: 0.86
+      specificity: 0.9146
+      false_yes: 35
+      false_no: 14
+      second_reader_agreement: 0.9833
+      leans: high
+    see_also: cuad-covenant-not-to-sue
+    exemplars:
+    - doc_id: 0001193125-26-465668:flyx-ex10_1.htm
+      stratum: other-services
+      filer: FLYEXCLUSIVE INC.  (FLYX, FLYX-WT)
+      text: executing and delivering a release, in form and substance reasonably satisfactory to the Company and
+        the Service Provider, releasing the Service Provider and the Service Provider Related Parties from all liabilities
+        and claims arising prior to the Effective Date
+    - doc_id: 0000950103-26-015848:dp255212_ex1004.htm
+      stratum: other-services
+      filer: HERTZ GLOBAL HOLDINGS, INC  (HTZ, HTZWW)
+      text: Oro shall not make any unlicensed use of, or apply for, file or prosecute any new Trademarks or applications
+        for any Trademarks (other than the Oro Composite Marks) that consist of, incorporate, use, are confusingly
+        similar to
+    - doc_id: 0001437749-26-030554:ex_1016096.htm
+      stratum: technology
+      filer: Stablecoin Development Corp  (SDEV)
+      text: Client agrees to, releases and forever discharges Fireblocks and its respective predecessor, successor
+        and affiliate corporations or entities, assigns, officers, directors, owners, attorneys, agents, servants
+        and employees, as well as all other persons or entities named or unnamed, from all claims,
+  edgar-ex10-rofr-rofo-rofn:
+    corpus: edgar-ex10-rare-clauses-2022
+    kind: presence
+    short_description: Right of first refusal, offer or negotiation (signed services and technology agreements,
+      2022 onward)
+    hypothesis: 'A party has a first-in-line right to buy, license, market, distribute or supply something (equity,
+      technology, assets, new products, an extension): the other must offer it first, notify it before dealing with
+      others, or let it match. An ordinary renewal option is absent.'
+    strata:
+      all:
+        n: 275
+        present: 22
+        absent: 253
+        unclear_excluded: 0
+        prevalence: 0.08
+        wilson95:
+        - 0.0534
+        - 0.1182
+      technology:
+        n: 155
+        present: 13
+        absent: 142
+        unclear_excluded: 0
+        prevalence: 0.0839
+        wilson95:
+        - 0.0497
+        - 0.1382
+      other-services:
+        n: 120
+        present: 9
+        absent: 111
+        unclear_excluded: 0
+        prevalence: 0.075
+        wilson95:
+        - 0.04
+        - 0.1364
+    caveat: 'MODEL-READ THROUGH A KEYWORD SCREEN. On all 510 CUAD contracts the screen and reader together agreed
+      with CUAD''s experts on 95%: sensitivity 81% (69 of 85), specificity 97%. On 60 exhibits read twice by readers
+      of different models they agreed on 100% (positive agreement 100%). The screen reached 84 of 85 expert-labelled
+      CUAD contracts, in-sample. Every ''present'' rests on a quote found verbatim in the filed text; ''absent''
+      has no quote behind it, and an exhibit the screen did not match is absent unread. Services and technology
+      agreements a public company filed as material since 2022, found by a data-processing-addendum search or by
+      the name of a technology agreement: not a sample of all negotiated paper.'
+    reader_check:
+      kind: expert
+      agreement: 0.9471
+      compared: 510
+      sensitivity: 0.8118
+      specificity: 0.9741
+      false_yes: 11
+      false_no: 16
+      second_reader_agreement: 1.0
+    see_also: cuad-rofr-rofo-rofn
+    exemplars:
+    - doc_id: 0001193125-26-465668:flyx-ex10_1.htm
+      stratum: other-services
+      filer: FLYEXCLUSIVE INC.  (FLYX, FLYX-WT)
+      text: the Company shall promptly notify Service Provider of the terms and conditions of such offer and Service
+        Provider shall have a right of first refusal to meet the terms of any such third party offer
+    - doc_id: 0001941536-26-000040:exhibit101toq3formxbridg.htm
+      stratum: other-services
+      filer: Bridger Aerospace Group Holdings, Inc.  (BAER, BAERW)
+      text: Bridgeporth shall have 30 business days following receipt of the ROFR Notice to notify the Owner in
+        writing that it elects to purchase the Aircraft on the terms set out in the ROFR Notice.
+    - doc_id: 0001214659-26-007704:ex10_1.htm
+      stratum: technology
+      filer: Hyperscale Data, Inc.  (GPUS, GPUS-PD)
+      text: Customer shall have a continuing right of first offer (“ROFO”) to increase the Electrical Capacity by
+        up to an additional thirty-two (32) MW in the Building (the “ROFO Capacity”).
+  edgar-ex10-no-solicit-of-customers-after-term:
+    corpus: edgar-ex10-rare-clauses-2022
+    kind: presence
+    short_description: Customer no-solicit continues after the agreement ends (signed services and technology agreements,
+      2022 onward)
+    hypothesis: 'Of agreements with a no-solicit of customers where the period is clear: it continues for a period
+      after the agreement ends.'
+    strata:
+      all:
+        n: 16
+        present: 11
+        absent: 5
+        unclear_excluded: 0
+        prevalence: 0.6875
+        wilson95:
+        - 0.444
+        - 0.8584
+        not_applicable: 259
+      technology:
+        n: 8
+        present: 5
+        absent: 3
+        unclear_excluded: 0
+        prevalence: 0.625
+        wilson95:
+        - 0.3057
+        - 0.8632
+        not_applicable: 147
+      other-services:
+        n: 8
+        present: 6
+        absent: 2
+        unclear_excluded: 0
+        prevalence: 0.75
+        wilson95:
+        - 0.4093
+        - 0.9285
+        not_applicable: 112
+    caveat: 'CONDITIONAL: a share of the agreements with the term, never of all. The detail: two readers gave the
+      same answer in 4 of 4 exhibits where both found the term (too few to test). MODEL-READ THROUGH A KEYWORD SCREEN.
+      On all 510 CUAD contracts the screen and reader together agreed with CUAD''s experts on 96%: sensitivity 85%
+      (29 of 34), specificity 97%. On 60 exhibits read twice by readers of different models they agreed on 100%
+      (positive agreement 100%). The screen reached 34 of 34 expert-labelled CUAD contracts, in-sample. Every ''present''
+      rests on a quote found verbatim in the filed text; ''absent'' has no quote behind it, and an exhibit the screen
+      did not match is absent unread. Services and technology agreements a public company filed as material since
+      2022, found by a data-processing-addendum search or by the name of a technology agreement: not a sample of
+      all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 1.0
+      compared: 4
+    see_also: edgar-ex10-no-solicit-of-customers
+    exemplars:
+    - doc_id: 0001493152-26-048438:ex10-11.htm
+      stratum: other-services
+      filer: LIS Technologies Inc
+      text: leave the employment of LIST or the Client, as applicable, cease providing products or Services to LIST
+        or a Client, or otherwise curtail, reduce, or cancel his/her/its business relationship with LIST or a Client.
+    - doc_id: 0002093375-26-000002:dtnx_ex1012.htm
+      stratum: other-services
+      filer: DentonX Inc
+      text: during the term of this MSA and for twenty-four (24) months following its termination, the Client agrees
+        not to, directly or indirectly, solicit, circumvent, hire, or employ any employee, contractor, supplier,
+        investor, or contact introduced by the Consultant
+    - doc_id: 0001835830-25-000110:exhibit104-velocityglobalx.htm
+      stratum: other-services
+      filer: Klaviyo, Inc.  (KVYO)
+      text: interfere with, impair, disrupt or damage the other Party’s relationship with any of its clients or
+        business partners that are discovered as a result of this Agreement by soliciting or encouraging
+  edgar-ex10-no-solicit-of-customers-mutual:
+    corpus: edgar-ex10-rare-clauses-2022
+    kind: presence
+    short_description: Customer no-solicit binds both parties (signed services and technology agreements, 2022 onward)
+    hypothesis: 'Of agreements with a no-solicit of customers: it binds both parties.'
+    strata:
+      all:
+        n: 22
+        present: 6
+        absent: 16
+        unclear_excluded: 0
+        prevalence: 0.2727
+        wilson95:
+        - 0.1315
+        - 0.4815
+        not_applicable: 253
+      technology:
+        n: 12
+        present: 4
+        absent: 8
+        unclear_excluded: 0
+        prevalence: 0.3333
+        wilson95:
+        - 0.1381
+        - 0.6094
+        not_applicable: 143
+      other-services:
+        n: 10
+        present: 2
+        absent: 8
+        unclear_excluded: 0
+        prevalence: 0.2
+        wilson95:
+        - 0.0567
+        - 0.5098
+        not_applicable: 110
+    caveat: 'CONDITIONAL: a share of the agreements with the term, never of all. The detail: two readers gave the
+      same answer in 4 of 4 exhibits where both found the term (too few to test). MODEL-READ THROUGH A KEYWORD SCREEN.
+      On all 510 CUAD contracts the screen and reader together agreed with CUAD''s experts on 96%: sensitivity 85%
+      (29 of 34), specificity 97%. On 60 exhibits read twice by readers of different models they agreed on 100%
+      (positive agreement 100%). The screen reached 34 of 34 expert-labelled CUAD contracts, in-sample. Every ''present''
+      rests on a quote found verbatim in the filed text; ''absent'' has no quote behind it, and an exhibit the screen
+      did not match is absent unread. Services and technology agreements a public company filed as material since
+      2022, found by a data-processing-addendum search or by the name of a technology agreement: not a sample of
+      all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 1.0
+      compared: 4
+    see_also: edgar-ex10-no-solicit-of-customers
+    exemplars:
+    - doc_id: 0001493152-26-023769:ex10-17.htm
+      stratum: technology
+      filer: SharonAI Holdings Inc.  (SHAZ, SHAZW)
+      text: the Parties shall not (directly or indirectly) knowingly and actively solicit, induce, or attempt to
+        solicit or induce any customer of the other Parties in relation to the provision or receipt of services
+        similar to the Services during the Term.
+    - doc_id: 0001493152-26-012919:ex10-14.htm
+      stratum: technology
+      filer: Gravity AI
+      text: Each party must not approach any existing customer of the other party, or enter into any discussions
+        or contractual arrangements for the provision of Services that are deemed the same as covered within this
+        agreement, during the term of this Agreement
+    - doc_id: 0001835830-25-000110:exhibit104-velocityglobalx.htm
+      stratum: other-services
+      filer: Klaviyo, Inc.  (KVYO)
+      text: interfere with, impair, disrupt or damage the other Party’s relationship with any of its clients or
+        business partners that are discovered as a result of this Agreement by soliciting or encouraging
+  edgar-ex10-covenant-not-to-sue-ip-challenge:
+    corpus: edgar-ex10-rare-clauses-2022
+    kind: presence
+    short_description: Covenant not to sue is an IP no-challenge (signed services and technology agreements, 2022
+      onward)
+    hypothesis: 'Of agreements with a covenant not to sue or no-challenge: it bars contesting the other''s ownership
+      or the validity of its intellectual property.'
+    strata:
+      all:
+        n: 46
+        present: 21
+        absent: 25
+        unclear_excluded: 0
+        prevalence: 0.4565
+        wilson95:
+        - 0.3215
+        - 0.5982
+        not_applicable: 229
+      technology:
+        n: 27
+        present: 11
+        absent: 16
+        unclear_excluded: 0
+        prevalence: 0.4074
+        wilson95:
+        - 0.2451
+        - 0.5927
+        not_applicable: 128
+      other-services:
+        n: 19
+        present: 10
+        absent: 9
+        unclear_excluded: 0
+        prevalence: 0.5263
+        wilson95:
+        - 0.3171
+        - 0.7267
+        not_applicable: 101
+    caveat: 'CONDITIONAL: a share of the agreements with the term, never of all. The detail: two readers gave the
+      same answer in 7 of 7 exhibits where both found the term. MODEL-READ THROUGH A KEYWORD SCREEN. On all 510
+      CUAD contracts the screen and reader together agreed with CUAD''s experts on 90%: sensitivity 86% (86 of 100),
+      specificity 91%. On 60 exhibits read twice by readers of different models they agreed on 98% (positive agreement
+      93%). The screen reached 100 of 100 expert-labelled CUAD contracts, in-sample. Every ''present'' rests on
+      a quote found verbatim in the filed text; ''absent'' has no quote behind it, and an exhibit the screen did
+      not match is absent unread. Services and technology agreements a public company filed as material since 2022,
+      found by a data-processing-addendum search or by the name of a technology agreement: not a sample of all negotiated
+      paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 1.0
+      compared: 7
+    see_also: edgar-ex10-covenant-not-to-sue
+    exemplars:
+    - doc_id: 0000950103-26-015848:dp255212_ex1004.htm
+      stratum: other-services
+      filer: HERTZ GLOBAL HOLDINGS, INC  (HTZ, HTZWW)
+      text: Oro shall not make any unlicensed use of, or apply for, file or prosecute any new Trademarks or applications
+        for any Trademarks (other than the Oro Composite Marks) that consist of, incorporate, use, are confusingly
+        similar to
+    - doc_id: 0001104659-26-088674:lope-20260630xex10d2.htm
+      stratum: other-services
+      filer: Grand Canyon Education, Inc.  (LOPE)
+      text: Provider shall not challenge or assist others in challenging University’s ownership of the Course Materials
+        and/or University Marks.
+    - doc_id: 0001437749-26-020200:ex_973916.htm
+      stratum: technology
+      filer: QumulusAI, Inc.  (QMLS)
+      text: Customer has no ownership, leasehold, or other similar rights in or to any part of the Subscription
+        Services, and hereby waives, and agrees not to assert, any such rights.
+  edgar-ex10-rofr-rofo-rofn-first-refusal:
+    corpus: edgar-ex10-rare-clauses-2022
+    kind: presence
+    short_description: First-in-line right is a right of first refusal (signed services and technology agreements,
+      2022 onward)
+    hypothesis: 'Of agreements with a right of first refusal, offer or negotiation: it is a right to match or take
+      up an offer (first refusal) rather than a first offer or negotiation.'
+    strata:
+      all:
+        n: 22
+        present: 10
+        absent: 12
+        unclear_excluded: 0
+        prevalence: 0.4545
+        wilson95:
+        - 0.2692
+        - 0.6534
+        not_applicable: 253
+      technology:
+        n: 13
+        present: 5
+        absent: 8
+        unclear_excluded: 0
+        prevalence: 0.3846
+        wilson95:
+        - 0.1771
+        - 0.6448
+        not_applicable: 142
+      other-services:
+        n: 9
+        present: 5
+        absent: 4
+        unclear_excluded: 0
+        prevalence: 0.5556
+        wilson95:
+        - 0.2667
+        - 0.8112
+        not_applicable: 111
+    caveat: 'CONDITIONAL: a share of the agreements with the term, never of all. The detail: two readers gave the
+      same answer in 1 of 4 exhibits where both found the term (too few to test). MODEL-READ THROUGH A KEYWORD SCREEN.
+      On all 510 CUAD contracts the screen and reader together agreed with CUAD''s experts on 95%: sensitivity 81%
+      (69 of 85), specificity 97%. On 60 exhibits read twice by readers of different models they agreed on 100%
+      (positive agreement 100%). The screen reached 84 of 85 expert-labelled CUAD contracts, in-sample. Every ''present''
+      rests on a quote found verbatim in the filed text; ''absent'' has no quote behind it, and an exhibit the screen
+      did not match is absent unread. Services and technology agreements a public company filed as material since
+      2022, found by a data-processing-addendum search or by the name of a technology agreement: not a sample of
+      all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 0.25
+      compared: 4
+    see_also: edgar-ex10-rofr-rofo-rofn
+    exemplars:
+    - doc_id: 0001193125-26-465668:flyx-ex10_1.htm
+      stratum: other-services
+      filer: FLYEXCLUSIVE INC.  (FLYX, FLYX-WT)
+      text: the Company shall promptly notify Service Provider of the terms and conditions of such offer and Service
+        Provider shall have a right of first refusal to meet the terms of any such third party offer
+    - doc_id: 0001941536-26-000040:exhibit101toq3formxbridg.htm
+      stratum: other-services
+      filer: Bridger Aerospace Group Holdings, Inc.  (BAER, BAERW)
+      text: Bridgeporth shall have 30 business days following receipt of the ROFR Notice to notify the Owner in
+        writing that it elects to purchase the Aircraft on the terms set out in the ROFR Notice.
+    - doc_id: 0001493152-26-023769:ex10-17.htm
+      stratum: technology
+      filer: SharonAI Holdings Inc.  (SHAZ, SHAZW)
+      text: The Customer will have a right of first refusal to procure additional or increased capacity services
+        from the Melbourne DC before such capacity is offered by the Service Provider to third parties.
+  edgar-ex10-license-grant:
+    corpus: edgar-ex10-licences-2022
+    kind: presence
+    short_description: Licence grant between the parties (signed services and technology agreements, 2022 onward)
+    hypothesis: One party grants the other (or its affiliates or users) a right or permission to use, access, copy,
+      distribute, sell or otherwise exploit its IP, software, platform, content, data, marks or name, whether or
+      not the word 'licence' is used. Either direction counts and the direction is not recorded. An assignment of
+      ownership alone is absent.
+    strata:
+      all:
+        n: 275
+        present: 200
+        absent: 75
+        unclear_excluded: 0
+        prevalence: 0.7273
+        wilson95:
+        - 0.6718
+        - 0.7765
+      technology:
+        n: 155
+        present: 116
+        absent: 39
+        unclear_excluded: 0
+        prevalence: 0.7484
+        wilson95:
+        - 0.6746
+        - 0.8101
+      other-services:
+        n: 120
+        present: 84
+        absent: 36
+        unclear_excluded: 0
+        prevalence: 0.7
+        wilson95:
+        - 0.6128
+        - 0.7747
+    caveat: 'MODEL-READ THROUGH A KEYWORD SCREEN. On random 250 CUAD contracts the screen and reader together agreed
+      with CUAD''s experts on 94%: sensitivity 98% (129 of 132), specificity 90%. On 60 exhibits read twice by readers
+      of different models they agreed on 97% (positive agreement 98%). The screen reached 132 of 132 expert-labelled
+      CUAD contracts, in-sample. LEANS HIGH: on the CUAD check the screen and reader said yes where CUAD''s experts
+      said no 12 times and the reverse 3, so the figure is more likely too high than too low; its interval does
+      not allow for that. DIRECTION NOT RECORDED: a licence counts whichever party grants it (supplier to customer,
+      customer to supplier, or a licence back of IP built into deliverables), so this is NOT the share in which
+      the customer receives a licence, nor the share in which the supplier gives one; do not quote it as either.
+      Every ''present'' rests on a quote found verbatim in the filed text; ''absent'' has no quote behind it, and
+      an exhibit the screen did not match is absent unread. Services and technology agreements a public company
+      filed as material since 2022, found by a data-processing-addendum search or by the name of a technology agreement:
+      not a sample of all negotiated paper.'
+    reader_check:
+      kind: expert
+      agreement: 0.94
+      compared: 250
+      sensitivity: 0.9773
+      specificity: 0.8983
+      false_yes: 12
+      false_no: 3
+      second_reader_agreement: 0.9667
+      leans: high
+    see_also: cuad-license-grant
+    exemplars:
+    - doc_id: 0001193125-26-472933:na-ex10_8.htm
+      stratum: technology
+      filer: Earlens Corp
+      text: Customer hereby grants Tavus a royalty-free, worldwide, transferable, sublicensable, irrevocable, perpetual
+        license to use or incorporate into the Tavus Platform
+    - doc_id: 0001493152-26-053621:ex10-7.htm
+      stratum: technology
+      filer: SOAR AI, Inc.  (SOAR, SOARW)
+      text: Service Provider hereby grants to [***] a non-sublicensable, non-transferable, non-exclusive right to
+        access and use the Platform in accordance with the terms and conditions of this Agreement and each applicable
+        Order.
+    - doc_id: 0001193125-26-465668:flyx-ex10_1.htm
+      stratum: other-services
+      filer: FLYEXCLUSIVE INC.  (FLYX, FLYX-WT)
+      text: make available to the Service Provider and its designees, promptly upon the Service Provider’s request
+        and at no additional cost to the Service Provider, all software licenses, tools, systems, platforms, databases,
+        data, documentation, credentials
+  edgar-ex10-perpetual-or-irrevocable-license:
+    corpus: edgar-ex10-licences-2022
+    kind: presence
+    short_description: Perpetual or irrevocable licence (signed services and technology agreements, 2022 onward)
+    hypothesis: A licence granted in the agreement is perpetual, irrevocable, in perpetuity, indefinite or survives
+      the end without a time limit. A licence for the term or a fixed tail is absent.
+    strata:
+      all:
+        n: 275
+        present: 107
+        absent: 168
+        unclear_excluded: 0
+        prevalence: 0.3891
+        wilson95:
+        - 0.3334
+        - 0.4479
+      technology:
+        n: 155
+        present: 59
+        absent: 96
+        unclear_excluded: 0
+        prevalence: 0.3806
+        wilson95:
+        - 0.308
+        - 0.4591
+      other-services:
+        n: 120
+        present: 48
+        absent: 72
+        unclear_excluded: 0
+        prevalence: 0.4
+        wilson95:
+        - 0.3168
+        - 0.4894
+    caveat: 'MODEL-READ THROUGH A KEYWORD SCREEN. On random 250 CUAD contracts the screen and reader together agreed
+      with CUAD''s experts on 98%: sensitivity 100% (32 of 32), specificity 97%. On 60 exhibits read twice by readers
+      of different models they agreed on 98% (positive agreement 97%). The screen reached 32 of 32 expert-labelled
+      CUAD contracts, in-sample. LEANS HIGH: on the CUAD check the screen and reader said yes where CUAD''s experts
+      said no 6 times and the reverse 0, so the figure is more likely too high than too low; its interval does not
+      allow for that. DIRECTION NOT RECORDED: a licence counts whichever party grants it (supplier to customer,
+      customer to supplier, or a licence back of IP built into deliverables), so this is NOT the share in which
+      the customer receives a licence, nor the share in which the supplier gives one; do not quote it as either.
+      Every ''present'' rests on a quote found verbatim in the filed text; ''absent'' has no quote behind it, and
+      an exhibit the screen did not match is absent unread. Services and technology agreements a public company
+      filed as material since 2022, found by a data-processing-addendum search or by the name of a technology agreement:
+      not a sample of all negotiated paper.'
+    reader_check:
+      kind: expert
+      agreement: 0.976
+      compared: 250
+      sensitivity: 1.0
+      specificity: 0.9725
+      false_yes: 6
+      false_no: 0
+      second_reader_agreement: 0.9833
+      leans: high
+    see_also: cuad-irrevocable-or-perpetual-license
+    exemplars:
+    - doc_id: 0001193125-26-472933:na-ex10_8.htm
+      stratum: technology
+      filer: Earlens Corp
+      text: Customer hereby grants Tavus a royalty-free, worldwide, transferable, sublicensable, irrevocable, perpetual
+        license to use or incorporate into the Tavus Platform
+    - doc_id: 0001086222-26-000100:akam10q9302026ex103.htm
+      stratum: other-services
+      filer: AKAMAI TECHNOLOGIES INC  (AKAM)
+      text: grants to Akamai an irrevocable, royalty-free, non-exclusive right and license under Vendor’s Pre-Existing
+        Intellectual Property rights
+    - doc_id: 0002161470-26-000002:ex10_2.htm
+      stratum: technology
+      filer: Holvek Technologies Corp
+      text: the Developer grants the Client a perpetual, worldwide, non-exclusive, royalty-free license to use such
+        materials as part of the Work Product.
+  edgar-ex10-affiliate-license-licensee:
+    corpus: edgar-ex10-licences-2022
+    kind: presence
+    short_description: Licence extends to the licensee's affiliates (signed services and technology agreements,
+      2022 onward)
+    hypothesis: A licence granted in the agreement is granted to the licensee and its affiliates, may be used by
+      its affiliates, or may be sublicensed to them.
+    strata:
+      all:
+        n: 275
+        present: 90
+        absent: 185
+        unclear_excluded: 0
+        prevalence: 0.3273
+        wilson95:
+        - 0.2745
+        - 0.3848
+      technology:
+        n: 155
+        present: 56
+        absent: 99
+        unclear_excluded: 0
+        prevalence: 0.3613
+        wilson95:
+        - 0.2899
+        - 0.4394
+      other-services:
+        n: 120
+        present: 34
+        absent: 86
+        unclear_excluded: 0
+        prevalence: 0.2833
+        wilson95:
+        - 0.2104
+        - 0.3697
+    caveat: 'MODEL-READ THROUGH A KEYWORD SCREEN. On random 250 CUAD contracts the screen and reader together agreed
+      with CUAD''s experts on 96%: sensitivity 100% (26 of 26), specificity 95%. On 60 exhibits read twice by readers
+      of different models they agreed on 95% (positive agreement 91%). The screen reached 26 of 26 expert-labelled
+      CUAD contracts, in-sample. LEANS HIGH: on the CUAD check the screen and reader said yes where CUAD''s experts
+      said no 11 times and the reverse 0, so the figure is more likely too high than too low; its interval does
+      not allow for that. DIRECTION NOT RECORDED: a licence counts whichever party grants it (supplier to customer,
+      customer to supplier, or a licence back of IP built into deliverables), so this is NOT the share in which
+      the customer receives a licence, nor the share in which the supplier gives one; do not quote it as either.
+      Every ''present'' rests on a quote found verbatim in the filed text; ''absent'' has no quote behind it, and
+      an exhibit the screen did not match is absent unread. Services and technology agreements a public company
+      filed as material since 2022, found by a data-processing-addendum search or by the name of a technology agreement:
+      not a sample of all negotiated paper.'
+    reader_check:
+      kind: expert
+      agreement: 0.956
+      compared: 250
+      sensitivity: 1.0
+      specificity: 0.9509
+      false_yes: 11
+      false_no: 0
+      second_reader_agreement: 0.95
+      leans: high
+    see_also: cuad-affiliate-license-licensee
+    exemplars:
+    - doc_id: 0001140361-26-042809:ny20061458x9_ex10-4.htm
+      stratum: other-services
+      filer: Trinzic, Inc.  (TZIC)
+      text: Supplier hereby grants and shall procure that each Service Affiliate shall grant, to Trinzic or the
+        relevant Recipient and its Affiliates a royalty-free, non-exclusive, non-transferable
+    - doc_id: 0001086222-26-000100:akam10q9302026ex101.htm
+      stratum: technology
+      filer: AKAMAI TECHNOLOGIES INC  (AKAM)
+      text: Customer expressly grants Akamai a universal, limited royalty-free, and affiliate sublicensable license
+        to continue the use of such Customer Intellectual Property
+    - doc_id: 0001493152-26-048438:ex10-11.htm
+      stratum: other-services
+      filer: LIS Technologies Inc
+      text: 'Laser Isotope Separation Technologies, Inc. and its subsidiaries and affiliates, (“LIST”). LIST and
+        Company agree as follows:'
+  edgar-ex10-license-grant-sublicensable:
+    corpus: edgar-ex10-licences-2022
+    kind: presence
+    short_description: Licensee may sublicense (signed services and technology agreements, 2022 onward)
+    hypothesis: 'Of agreements with a licence grant: the licensee may expressly grant sublicences (to anyone, including
+      affiliates, contractors or end users).'
+    strata:
+      all:
+        n: 200
+        present: 83
+        absent: 117
+        unclear_excluded: 0
+        prevalence: 0.415
+        wilson95:
+        - 0.3489
+        - 0.4843
+        not_applicable: 75
+      technology:
+        n: 116
+        present: 49
+        absent: 67
+        unclear_excluded: 0
+        prevalence: 0.4224
+        wilson95:
+        - 0.3364
+        - 0.5134
+        not_applicable: 39
+      other-services:
+        n: 84
+        present: 34
+        absent: 50
+        unclear_excluded: 0
+        prevalence: 0.4048
+        wilson95:
+        - 0.3062
+        - 0.5117
+        not_applicable: 36
+    caveat: 'CONDITIONAL: a share of the agreements with the term, never of all. The detail: two readers gave the
+      same answer in 43 of 44 exhibits where both found the term. MODEL-READ THROUGH A KEYWORD SCREEN. On random
+      250 CUAD contracts the screen and reader together agreed with CUAD''s experts on 94%: sensitivity 98% (129
+      of 132), specificity 90%. On 60 exhibits read twice by readers of different models they agreed on 97% (positive
+      agreement 98%). The screen reached 132 of 132 expert-labelled CUAD contracts, in-sample. DIRECTION NOT RECORDED:
+      a licence counts whichever party grants it (supplier to customer, customer to supplier, or a licence back
+      of IP built into deliverables), so this is NOT the share in which the customer receives a licence, nor the
+      share in which the supplier gives one; do not quote it as either. Every ''present'' rests on a quote found
+      verbatim in the filed text; ''absent'' has no quote behind it, and an exhibit the screen did not match is
+      absent unread. Services and technology agreements a public company filed as material since 2022, found by
+      a data-processing-addendum search or by the name of a technology agreement: not a sample of all negotiated
+      paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 0.9773
+      compared: 44
+    see_also: edgar-ex10-license-grant
+    exemplars:
+    - doc_id: 0001193125-26-472933:na-ex10_8.htm
+      stratum: technology
+      filer: Earlens Corp
+      text: Customer hereby grants Tavus a royalty-free, worldwide, transferable, sublicensable, irrevocable, perpetual
+        license to use or incorporate into the Tavus Platform
+    - doc_id: 0001140361-26-042809:ny20061458x9_ex10-4.htm
+      stratum: other-services
+      filer: Trinzic, Inc.  (TZIC)
+      text: royalty-free, non-exclusive, non-transferable (except as set out in Section 9.06), non-sub-licensable
+        (except to subcontractors permitted under this Agreement) license during the Term to use the Intellectual
+        Property controlled by the Recipient
+    - doc_id: 0001086222-26-000100:akam10q9302026ex101.htm
+      stratum: technology
+      filer: AKAMAI TECHNOLOGIES INC  (AKAM)
+      text: Customer expressly grants Akamai a universal, limited royalty-free, and affiliate sublicensable license
+        to continue the use of such Customer Intellectual Property for the corresponding Project Plan.
+  edgar-ex10-perpetual-or-irrevocable-license-perpetual:
+    corpus: edgar-ex10-licences-2022
+    kind: presence
+    short_description: Perpetual (not only irrevocable) licence (signed services and technology agreements, 2022
+      onward)
+    hypothesis: 'Of agreements with a perpetual or irrevocable licence: the licence is perpetual (alone or also
+      irrevocable), rather than only irrevocable.'
+    strata:
+      all:
+        n: 107
+        present: 94
+        absent: 13
+        unclear_excluded: 0
+        prevalence: 0.8785
+        wilson95:
+        - 0.8032
+        - 0.9276
+        not_applicable: 168
+      technology:
+        n: 59
+        present: 56
+        absent: 3
+        unclear_excluded: 0
+        prevalence: 0.9492
+        wilson95:
+        - 0.8608
+        - 0.9826
+        not_applicable: 96
+      other-services:
+        n: 48
+        present: 38
+        absent: 10
+        unclear_excluded: 0
+        prevalence: 0.7917
+        wilson95:
+        - 0.6574
+        - 0.8827
+        not_applicable: 72
+    caveat: 'CONDITIONAL: a share of the agreements with the term, never of all. The detail: two readers gave the
+      same answer in 18 of 18 exhibits where both found the term. MODEL-READ THROUGH A KEYWORD SCREEN. On random
+      250 CUAD contracts the screen and reader together agreed with CUAD''s experts on 98%: sensitivity 100% (32
+      of 32), specificity 97%. On 60 exhibits read twice by readers of different models they agreed on 98% (positive
+      agreement 97%). The screen reached 32 of 32 expert-labelled CUAD contracts, in-sample. DIRECTION NOT RECORDED:
+      a licence counts whichever party grants it (supplier to customer, customer to supplier, or a licence back
+      of IP built into deliverables), so this is NOT the share in which the customer receives a licence, nor the
+      share in which the supplier gives one; do not quote it as either. Every ''present'' rests on a quote found
+      verbatim in the filed text; ''absent'' has no quote behind it, and an exhibit the screen did not match is
+      absent unread. Services and technology agreements a public company filed as material since 2022, found by
+      a data-processing-addendum search or by the name of a technology agreement: not a sample of all negotiated
+      paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 1.0
+      compared: 18
+    see_also: edgar-ex10-perpetual-or-irrevocable-license
+    exemplars:
+    - doc_id: 0001193125-26-472933:na-ex10_8.htm
+      stratum: technology
+      filer: Earlens Corp
+      text: Customer hereby grants Tavus a royalty-free, worldwide, transferable, sublicensable, irrevocable, perpetual
+        license to use or incorporate into the Tavus Platform
+    - doc_id: 0002161470-26-000002:ex10_2.htm
+      stratum: technology
+      filer: Holvek Technologies Corp
+      text: the Developer grants the Client a perpetual, worldwide, non-exclusive, royalty-free license to use such
+        materials as part of the Work Product.
+    - doc_id: 0000950103-26-015848:dp255212_ex1004.htm
+      stratum: other-services
+      filer: HERTZ GLOBAL HOLDINGS, INC  (HTZ, HTZWW)
+      text: Oro hereby grants to THC and its Affiliates a perpetual, irrevocable, royalty-free, fully paid up, non-transferable
+        (except as set forth in Section 11.02),
+  edgar-ex10-renewal-notice:
+    corpus: edgar-ex10-renewal-notice-2022
+    kind: presence
+    short_description: Notice period to stop (or exercise) a renewal (signed services and technology agreements,
+      2022 onward)
+    hypothesis: The agreement sets a period of notice, before the end of a term, that a party must give to stop
+      it renewing or continuing, or to renew or extend it. Early termination on notice during a fixed term, a contract
+      terminable on notice from the start, and a renewal with no notice period are absent.
+    strata:
+      all:
+        n: 275
+        present: 126
+        absent: 149
+        unclear_excluded: 0
+        prevalence: 0.4582
+        wilson95:
+        - 0.4003
+        - 0.5172
+      technology:
+        n: 155
+        present: 79
+        absent: 76
+        unclear_excluded: 0
+        prevalence: 0.5097
+        wilson95:
+        - 0.4317
+        - 0.5872
+      other-services:
+        n: 120
+        present: 47
+        absent: 73
+        unclear_excluded: 0
+        prevalence: 0.3917
+        wilson95:
+        - 0.309
+        - 0.4811
+    caveat: 'MODEL-READ THROUGH A KEYWORD SCREEN. On all 510 CUAD contracts the screen and reader together agreed
+      with CUAD''s experts on 91%: sensitivity 93% (103 of 111), specificity 91%. On 60 exhibits read twice by readers
+      of different models they agreed on 97% (positive agreement 96%). The screen reached 111 of 111 expert-labelled
+      CUAD contracts, in-sample. LEANS HIGH: on the CUAD check the screen and reader said yes where CUAD''s experts
+      said no 36 times and the reverse 8, so the figure is more likely too high than too low; its interval does
+      not allow for that. WHO GIVES THE NOTICE IS NOT RECORDED: most clauses let either party give it, but some
+      bind only the customer or only the supplier; no figure here says which. Every ''present'' rests on a quote
+      found verbatim in the filed text; ''absent'' has no quote behind it, and an exhibit the screen did not match
+      is absent unread. Services and technology agreements a public company filed as material since 2022, found
+      by a data-processing-addendum search or by the name of a technology agreement: not a sample of all negotiated
+      paper.'
+    reader_check:
+      kind: expert
+      agreement: 0.9137
+      compared: 510
+      sensitivity: 0.9279
+      specificity: 0.9098
+      false_yes: 36
+      false_no: 8
+      second_reader_agreement: 0.9667
+      leans: high
+    see_also: cuad-notice-period-to-terminate-renewal
+    exemplars:
+    - doc_id: 0001193125-26-472933:na-ex10_8.htm
+      stratum: technology
+      filer: Earlens Corp
+      text: Either party may initiate renewal discussions no later than sixty (60) days prior to the end of the
+        Initial Term. Renewal is subject to a separate written agreement executed by both parties.
+    - doc_id: 0001935799-26-000024:ex1010-tdctechnologyservic.htm
+      stratum: technology
+      filer: Bally's Chicago, Inc.
+      text: upon the same terms and conditions, with Lessee or Lessor to deliver written notice of its request to
+        exercise an option to renew no less than ninety (90) days prior to the end of the Phase 2 Term, or then-current
+        Extension Term.
+    - doc_id: 0001213900-26-120630:ea031102801ex10-4.htm
+      stratum: technology
+      filer: Quanome Technologies, Inc.  (QNME)
+      text: Renewal. Not later than six (6) months prior to expiry of the Commitment Term of an Order, either Party
+        may initiate renewal negotiations
+  edgar-ex10-renewal-notice-auto-renews:
+    corpus: edgar-ex10-renewal-notice-2022
+    kind: presence
+    short_description: Renewal notice is notice of non-renewal (the term renews automatically) (signed services
+      and technology agreements, 2022 onward)
+    hypothesis: 'Of agreements with a renewal notice period: the agreement renews or continues automatically unless
+      notice is given, rather than notice being needed to renew.'
+    strata:
+      all:
+        n: 126
+        present: 99
+        absent: 27
+        unclear_excluded: 0
+        prevalence: 0.7857
+        wilson95:
+        - 0.7062
+        - 0.8483
+        not_applicable: 149
+      technology:
+        n: 79
+        present: 56
+        absent: 23
+        unclear_excluded: 0
+        prevalence: 0.7089
+        wilson95:
+        - 0.6009
+        - 0.7975
+        not_applicable: 76
+      other-services:
+        n: 47
+        present: 43
+        absent: 4
+        unclear_excluded: 0
+        prevalence: 0.9149
+        wilson95:
+        - 0.8007
+        - 0.9664
+        not_applicable: 73
+    caveat: 'CONDITIONAL: a share of the agreements with the term, never of all. The detail: two readers gave the
+      same answer in 23 of 23 exhibits where both found the term. MODEL-READ THROUGH A KEYWORD SCREEN. On all 510
+      CUAD contracts the screen and reader together agreed with CUAD''s experts on 91%: sensitivity 93% (103 of
+      111), specificity 91%. On 60 exhibits read twice by readers of different models they agreed on 97% (positive
+      agreement 96%). The screen reached 111 of 111 expert-labelled CUAD contracts, in-sample. WHO GIVES THE NOTICE
+      IS NOT RECORDED: most clauses let either party give it, but some bind only the customer or only the supplier;
+      no figure here says which. Every ''present'' rests on a quote found verbatim in the filed text; ''absent''
+      has no quote behind it, and an exhibit the screen did not match is absent unread. Services and technology
+      agreements a public company filed as material since 2022, found by a data-processing-addendum search or by
+      the name of a technology agreement: not a sample of all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 1.0
+      compared: 23
+    see_also: edgar-ex10-renewal-notice
+    exemplars:
+    - doc_id: 0001941536-26-000040:exhibit101toq3formxbridg.htm
+      stratum: other-services
+      filer: Bridger Aerospace Group Holdings, Inc.  (BAER, BAERW)
+      text: this Agreement shall renew with respect to the applicable Aircraft for one additional five (5)-year
+        term (the “Renewal Term”), unless either Party provides the other Party with written notice of its intent
+        not to renew at least six (6) months prior to expiration of the Initial Term.
+    - doc_id: 0001086222-26-000100:akam10q9302026ex103.htm
+      stratum: other-services
+      filer: AKAMAI TECHNOLOGIES INC  (AKAM)
+      text: the term of this Agreement shall automatically renew for successive 30-day periods unless or until (i)
+        either party terminates this Agreement by providing written notice thereof to the other no later than [***]
+        prior to the then-current 30-day extension period
+    - doc_id: 0001493152-26-049569:ex10-1.htm
+      stratum: technology
+      filer: XMax Inc.  (XMAX)
+      text: renewal is for successive one-year periods unless either party gives notice of non-renewal at least
+        thirty days before expiry
+  edgar-ex10-renewal-notice-magnitude:
+    corpus: edgar-ex10-renewal-notice-2022
+    kind: distribution
+    short_description: Renewal notice period (days) (signed services and technology agreements, 2022 onward)
+    hypothesis: 'Of agreements with a renewal notice period: the days of notice, where one number is stated (a month
+      counted as 30 days, a week as 7).'
+    strata:
+      all:
+        n_present: 126
+        n_parsed: 110
+        coverage: 0.873
+        unit: days
+        p25: 30.0
+        p50: 90.0
+        p75: 90.0
+        min: 30
+        max: 720
+        top_values:
+        - - 90
+          - 46
+        - - 30
+          - 30
+        - - 60
+          - 11
+        - - 180
+          - 9
+        - - 120
+          - 4
+        - - 360
+          - 4
+      technology:
+        n_present: 79
+        n_parsed: 72
+        coverage: 0.9114
+        unit: days
+        p25: 30.0
+        p50: 90.0
+        p75: 90.0
+        min: 30
+        max: 360
+        top_values:
+        - - 90
+          - 33
+        - - 30
+          - 20
+        - - 60
+          - 9
+        - - 180
+          - 6
+        - - 120
+          - 2
+        - - 360
+          - 2
+      other-services:
+        n_present: 47
+        n_parsed: 38
+        coverage: 0.8085
+        unit: days
+        p25: 33.75
+        p50: 90.0
+        p75: 165.0
+        min: 30
+        max: 720
+        top_values:
+        - - 90
+          - 13
+        - - 30
+          - 10
+        - - 180
+          - 3
+        - - 540
+          - 3
+        - - 60
+          - 2
+        - - 120
+          - 2
+    caveat: 'The number: two readers gave the same one in 21 of 21 exhibits where both gave one; against the days
+      parsed from CUAD''s expert spans it matched exactly in 93 of 95. MODEL-READ THROUGH A KEYWORD SCREEN. On all
+      510 CUAD contracts the screen and reader together agreed with CUAD''s experts on 91%: sensitivity 93% (103
+      of 111), specificity 91%. On 60 exhibits read twice by readers of different models they agreed on 97% (positive
+      agreement 96%). The screen reached 111 of 111 expert-labelled CUAD contracts, in-sample. WHO GIVES THE NOTICE
+      IS NOT RECORDED: most clauses let either party give it, but some bind only the customer or only the supplier;
+      no figure here says which. Every ''present'' rests on a quote found verbatim in the filed text; ''absent''
+      has no quote behind it, and an exhibit the screen did not match is absent unread. Services and technology
+      agreements a public company filed as material since 2022, found by a data-processing-addendum search or by
+      the name of a technology agreement: not a sample of all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 1.0
+      compared: 21
+    source_presence_position: edgar-ex10-renewal-notice
+  edgar-ex10-data-residency:
+    corpus: edgar-ex10-tech-gaps-2022
+    kind: presence
+    short_description: Limits on where data is kept or sent (residency, or a condition on cross-border transfer)
+      (signed services and technology agreements, 2022 onward)
+    hypothesis: 'The agreement limits where customer data may be stored, processed or accessed: it must stay in
+      a named country or region, may not leave one (or only with consent), or may leave only under a stated transfer
+      mechanism such as standard contractual clauses. A bare duty to comply with data protection law is absent.'
+    strata:
+      all:
+        n: 275
+        present: 37
+        absent: 238
+        unclear_excluded: 0
+        prevalence: 0.1345
+        wilson95:
+        - 0.0992
+        - 0.1799
+      technology:
+        n: 155
+        present: 24
+        absent: 131
+        unclear_excluded: 0
+        prevalence: 0.1548
+        wilson95:
+        - 0.1063
+        - 0.2201
+      other-services:
+        n: 120
+        present: 13
+        absent: 107
+        unclear_excluded: 0
+        prevalence: 0.1083
+        wilson95:
+        - 0.0644
+        - 0.1766
+    caveat: 'WIDER THAN DATA RESIDENCY: a clause that lets data leave a region only with consent, or only under
+      a transfer mechanism such as standard contractual clauses, counts; 15 of the 37 agreements with the term keep
+      data in a named place (edgar-ex10-data-residency-fixed-location). Do not quote this figure as the share with
+      a residency requirement. NO EXPERT LABEL EXISTS FOR THIS TERM: the checks below measure whether readers and
+      the screen agree, not whether they are right. MODEL-READ THROUGH A KEYWORD SCREEN. On 60 exhibits read twice
+      by readers of different models they agreed on 98% (positive agreement 92%). Of 20 random exhibits read whole
+      without the screen, 1 had the term and the screened reading found 1 (too few to test). Every ''present'' rests
+      on a quote found verbatim in the filed text; ''absent'' has no quote behind it, and an exhibit the screen
+      did not match is absent unread. A term in a policy or exhibit referred to but not filed counts as absent.
+      Services and technology agreements a public company filed as material since 2022, found by a data-processing-addendum
+      search or by the name of a technology agreement: not a sample of all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 0.9833
+      compared: 60
+      positive_agreement: 0.9231
+      full_read_recall: 1.0
+      full_read_present: 1
+    exemplars:
+    - doc_id: 0001193125-26-472933:na-ex10_8.htm
+      stratum: technology
+      filer: Earlens Corp
+      text: To the extent that any Processing of Customer Personal Data under this DPA involves an EEA Restricted
+        Transfer from Customer to Tavus, the Parties shall comply with their respective obligations set out in the
+        SCCs
+    - doc_id: 0001213900-26-120630:ea031102801ex10-4.htm
+      stratum: technology
+      filer: Quanome Technologies, Inc.  (QNME)
+      text: Inference is processed within the Region stated in the Order. Party B shall not move processing outside
+        that Region during the Commitment Term of that Order except on Party A's written instruction.
+    - doc_id: 0001493152-26-049569:ex10-1.htm
+      stratum: technology
+      filer: XMax Inc.  (XMAX)
+      text: Permitted logical, physical and remote-management access is restricted to approved persons and actual
+        locations in Korea, Japan, Singapore and the United States, subject to the operative KT permission record.
+  edgar-ex10-security-standard:
+    corpus: edgar-ex10-tech-gaps-2022
+    kind: presence
+    short_description: Supplier bound to a named security standard or certification (signed services and technology
+      agreements, 2022 onward)
+    hypothesis: The supplier must hold, maintain, comply with or report against a named external security standard
+      (SOC 1 or 2, SSAE 16/18, ISAE 3402, ISO 27001, PCI DSS, NIST, FedRAMP, HITRUST and the like). 'Industry standard'
+      security with no standard named, and a named law alone, are absent.
+    strata:
+      all:
+        n: 275
+        present: 44
+        absent: 231
+        unclear_excluded: 0
+        prevalence: 0.16
+        wilson95:
+        - 0.1214
+        - 0.208
+      technology:
+        n: 155
+        present: 35
+        absent: 120
+        unclear_excluded: 0
+        prevalence: 0.2258
+        wilson95:
+        - 0.1671
+        - 0.2978
+      other-services:
+        n: 120
+        present: 9
+        absent: 111
+        unclear_excluded: 0
+        prevalence: 0.075
+        wilson95:
+        - 0.04
+        - 0.1364
+    caveat: 'NO EXPERT LABEL EXISTS FOR THIS TERM: the checks below measure whether readers and the screen agree,
+      not whether they are right. MODEL-READ THROUGH A KEYWORD SCREEN. On 60 exhibits read twice by readers of different
+      models they agreed on 100% (positive agreement 100%). Of 20 random exhibits read whole without the screen,
+      2 had the term and the screened reading found 2 (too few to test). Every ''present'' rests on a quote found
+      verbatim in the filed text; ''absent'' has no quote behind it, and an exhibit the screen did not match is
+      absent unread. A term in a policy or exhibit referred to but not filed counts as absent. Services and technology
+      agreements a public company filed as material since 2022, found by a data-processing-addendum search or by
+      the name of a technology agreement: not a sample of all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 1.0
+      compared: 60
+      positive_agreement: 1.0
+      full_read_recall: 1.0
+      full_read_present: 2
+    exemplars:
+    - doc_id: 0001193125-26-472933:na-ex10_8.htm
+      stratum: technology
+      filer: Earlens Corp
+      text: Tavus represents and warrants that, throughout the Term, it maintains a current SOC 2 Type II attestation
+        covering the Services
+    - doc_id: 0001935799-26-000024:ex1010-tdctechnologyservic.htm
+      stratum: technology
+      filer: Bally's Chicago, Inc.
+      text: Upon Lessor’s request, not more than once per calendar year, Lessee shall provide its most recent SOC
+        2 Type II report (or substantially equivalent independent assessment)
+    - doc_id: 0001213900-26-120630:ea031102801ex10-4.htm
+      stratum: technology
+      filer: Quanome Technologies, Inc.  (QNME)
+      text: Following that period, Party B shall delete them in accordance with NIST SP 800-88 within thirty (30)
+        days and, upon Party A's written request, provide a certificate of deletion.
+  edgar-ex10-business-continuity:
+    corpus: edgar-ex10-tech-gaps-2022
+    kind: presence
+    short_description: Business continuity or disaster recovery obligation (signed services and technology agreements,
+      2022 onward)
+    hypothesis: The supplier must maintain a business continuity or disaster recovery plan or capability, back up
+      the customer's data on a stated basis, or meet a recovery time or point objective. A force majeure clause
+      that only excuses performance, and an uptime commitment alone, are absent.
+    strata:
+      all:
+        n: 275
+        present: 49
+        absent: 226
+        unclear_excluded: 0
+        prevalence: 0.1782
+        wilson95:
+        - 0.1375
+        - 0.2277
+      technology:
+        n: 155
+        present: 32
+        absent: 123
+        unclear_excluded: 0
+        prevalence: 0.2065
+        wilson95:
+        - 0.1502
+        - 0.2769
+      other-services:
+        n: 120
+        present: 17
+        absent: 103
+        unclear_excluded: 0
+        prevalence: 0.1417
+        wilson95:
+        - 0.0904
+        - 0.2152
+    caveat: 'NO EXPERT LABEL EXISTS FOR THIS TERM: the checks below measure whether readers and the screen agree,
+      not whether they are right. MODEL-READ THROUGH A KEYWORD SCREEN. On 60 exhibits read twice by readers of different
+      models they agreed on 95% (positive agreement 84%). Of 20 random exhibits read whole without the screen, 2
+      had the term and the screened reading found 1 (too few to test). Every ''present'' rests on a quote found
+      verbatim in the filed text; ''absent'' has no quote behind it, and an exhibit the screen did not match is
+      absent unread. A term in a policy or exhibit referred to but not filed counts as absent. Services and technology
+      agreements a public company filed as material since 2022, found by a data-processing-addendum search or by
+      the name of a technology agreement: not a sample of all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 0.95
+      compared: 60
+      positive_agreement: 0.8421
+      full_read_recall: 0.5
+      full_read_present: 2
+    exemplars:
+    - doc_id: 0001193125-26-472933:na-ex10_8.htm
+      stratum: technology
+      filer: Earlens Corp
+      text: Business resiliency/continuity and disaster recovery procedures designed to maintain service and/or
+        recovery from foreseeable emergency situations or disasters.
+    - doc_id: 0000950103-26-015848:dp255212_ex1004.htm
+      stratum: other-services
+      filer: HERTZ GLOBAL HOLDINGS, INC  (HTZ, HTZWW)
+      text: continue the provision of the Services to the fullest extent possible during the Force Majeure Event,
+        including by implementing its business continuity and disaster recovery plans
+    - doc_id: 0001437749-26-030554:ex_1016096.htm
+      stratum: technology
+      filer: Stablecoin Development Corp  (SDEV)
+      text: Fireblocks will take appropriate and effective contingency measures to ensure the timely provision of
+        the Services, including replacement solutions, as may be required, for business continuity purposes and
+        to provide for a return to normal operations within a reasonable timeframe.
+  edgar-ex10-data-residency-fixed-location:
+    corpus: edgar-ex10-tech-gaps-2022
+    kind: presence
+    short_description: Data residency names a country or region the data must stay in (signed services and technology
+      agreements, 2022 onward)
+    hypothesis: 'Of agreements with a data residency term: it names a country or region the data must stay in, rather
+      than only setting conditions for a transfer.'
+    strata:
+      all:
+        n: 37
+        present: 15
+        absent: 22
+        unclear_excluded: 0
+        prevalence: 0.4054
+        wilson95:
+        - 0.2635
+        - 0.5651
+        not_applicable: 238
+      technology:
+        n: 24
+        present: 11
+        absent: 13
+        unclear_excluded: 0
+        prevalence: 0.4583
+        wilson95:
+        - 0.2789
+        - 0.6493
+        not_applicable: 131
+      other-services:
+        n: 13
+        present: 4
+        absent: 9
+        unclear_excluded: 0
+        prevalence: 0.3077
+        wilson95:
+        - 0.1268
+        - 0.5763
+        not_applicable: 107
+    caveat: 'CONDITIONAL: a share of the agreements with the term, never of all. The detail: two readers gave the
+      same answer in 6 of 6 exhibits where both found the term. NO EXPERT LABEL EXISTS FOR THIS TERM: the checks
+      below measure whether readers and the screen agree, not whether they are right. MODEL-READ THROUGH A KEYWORD
+      SCREEN. On 60 exhibits read twice by readers of different models they agreed on 98% (positive agreement 92%).
+      Of 20 random exhibits read whole without the screen, 1 had the term and the screened reading found 1 (too
+      few to test). Every ''present'' rests on a quote found verbatim in the filed text; ''absent'' has no quote
+      behind it, and an exhibit the screen did not match is absent unread. A term in a policy or exhibit referred
+      to but not filed counts as absent. Services and technology agreements a public company filed as material since
+      2022, found by a data-processing-addendum search or by the name of a technology agreement: not a sample of
+      all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 1.0
+      compared: 6
+    see_also: edgar-ex10-data-residency
+    exemplars:
+    - doc_id: 0001213900-26-120630:ea031102801ex10-4.htm
+      stratum: technology
+      filer: Quanome Technologies, Inc.  (QNME)
+      text: Inference is processed within the Region stated in the Order. Party B shall not move processing outside
+        that Region during the Commitment Term of that Order except on Party A's written instruction.
+    - doc_id: 0001493152-26-049569:ex10-1.htm
+      stratum: technology
+      filer: XMax Inc.  (XMAX)
+      text: Permitted logical, physical and remote-management access is restricted to approved persons and actual
+        locations in Korea, Japan, Singapore and the United States, subject to the operative KT permission record.
+    - doc_id: 0001493152-26-023769:ex10-17.htm
+      stratum: technology
+      filer: SharonAI Holdings Inc.  (SHAZ, SHAZW)
+      text: All data is processed and stored in Australian data centres. We adhere to the Australian Notifiable
+        Data Breaches (NDB) scheme and applicable privacy laws.
+  edgar-ex10-security-standard-soc2:
+    corpus: edgar-ex10-tech-gaps-2022
+    kind: presence
+    short_description: The named security standard includes a SOC 2 (or SSAE 16/18 SOC) report (signed services
+      and technology agreements, 2022 onward)
+    hypothesis: 'Of agreements binding the supplier to a named security standard: a SOC 2 or SSAE 16/18 SOC report
+      is named.'
+    strata:
+      all:
+        n: 44
+        present: 35
+        absent: 9
+        unclear_excluded: 0
+        prevalence: 0.7955
+        wilson95:
+        - 0.655
+        - 0.8885
+        not_applicable: 231
+      technology:
+        n: 35
+        present: 27
+        absent: 8
+        unclear_excluded: 0
+        prevalence: 0.7714
+        wilson95:
+        - 0.6098
+        - 0.8793
+        not_applicable: 120
+      other-services:
+        n: 9
+        present: 8
+        absent: 1
+        unclear_excluded: 0
+        prevalence: 0.8889
+        wilson95:
+        - 0.565
+        - 0.9801
+        not_applicable: 111
+    caveat: 'CONDITIONAL: a share of the agreements with the term, never of all. The detail: two readers gave the
+      same answer in 6 of 6 exhibits where both found the term. NO EXPERT LABEL EXISTS FOR THIS TERM: the checks
+      below measure whether readers and the screen agree, not whether they are right. MODEL-READ THROUGH A KEYWORD
+      SCREEN. On 60 exhibits read twice by readers of different models they agreed on 100% (positive agreement 100%).
+      Of 20 random exhibits read whole without the screen, 2 had the term and the screened reading found 2 (too
+      few to test). Every ''present'' rests on a quote found verbatim in the filed text; ''absent'' has no quote
+      behind it, and an exhibit the screen did not match is absent unread. A term in a policy or exhibit referred
+      to but not filed counts as absent. Services and technology agreements a public company filed as material since
+      2022, found by a data-processing-addendum search or by the name of a technology agreement: not a sample of
+      all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 1.0
+      compared: 6
+    see_also: edgar-ex10-security-standard
+    exemplars:
+    - doc_id: 0001193125-26-472933:na-ex10_8.htm
+      stratum: technology
+      filer: Earlens Corp
+      text: Tavus represents and warrants that, throughout the Term, it maintains a current SOC 2 Type II attestation
+        covering the Services
+    - doc_id: 0001935799-26-000024:ex1010-tdctechnologyservic.htm
+      stratum: technology
+      filer: Bally's Chicago, Inc.
+      text: Upon Lessor’s request, not more than once per calendar year, Lessee shall provide its most recent SOC
+        2 Type II report (or substantially equivalent independent assessment)
+    - doc_id: 0001437749-26-030554:ex_1016096.htm
+      stratum: technology
+      filer: Stablecoin Development Corp  (SDEV)
+      text: Fireblocks has obtained and will use reasonable endeavors to maintain during the Term its ISO 27001
+        (Information Security) and SOC 2, Type 2 Certification (collectively the “Certifications”).
+  edgar-ex10-security-standard-iso27001:
+    corpus: edgar-ex10-tech-gaps-2022
+    kind: presence
+    short_description: The named security standard includes ISO/IEC 27001 (signed services and technology agreements,
+      2022 onward)
+    hypothesis: 'Of agreements binding the supplier to a named security standard: ISO/IEC 27001 is named.'
+    strata:
+      all:
+        n: 44
+        present: 14
+        absent: 30
+        unclear_excluded: 0
+        prevalence: 0.3182
+        wilson95:
+        - 0.2
+        - 0.4656
+        not_applicable: 231
+      technology:
+        n: 35
+        present: 12
+        absent: 23
+        unclear_excluded: 0
+        prevalence: 0.3429
+        wilson95:
+        - 0.2083
+        - 0.5085
+        not_applicable: 120
+      other-services:
+        n: 9
+        present: 2
+        absent: 7
+        unclear_excluded: 0
+        prevalence: 0.2222
+        wilson95:
+        - 0.0632
+        - 0.5474
+        not_applicable: 111
+    caveat: 'CONDITIONAL: a share of the agreements with the term, never of all. The detail: two readers gave the
+      same answer in 6 of 6 exhibits where both found the term. NO EXPERT LABEL EXISTS FOR THIS TERM: the checks
+      below measure whether readers and the screen agree, not whether they are right. MODEL-READ THROUGH A KEYWORD
+      SCREEN. On 60 exhibits read twice by readers of different models they agreed on 100% (positive agreement 100%).
+      Of 20 random exhibits read whole without the screen, 2 had the term and the screened reading found 2 (too
+      few to test). Every ''present'' rests on a quote found verbatim in the filed text; ''absent'' has no quote
+      behind it, and an exhibit the screen did not match is absent unread. A term in a policy or exhibit referred
+      to but not filed counts as absent. Services and technology agreements a public company filed as material since
+      2022, found by a data-processing-addendum search or by the name of a technology agreement: not a sample of
+      all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 1.0
+      compared: 6
+    see_also: edgar-ex10-security-standard
+    exemplars:
+    - doc_id: 0001935799-26-000024:ex1010-tdctechnologyservic.htm
+      stratum: technology
+      filer: Bally's Chicago, Inc.
+      text: Upon Lessor’s request, not more than once per calendar year, Lessee shall provide its most recent SOC
+        2 Type II report (or substantially equivalent independent assessment)
+    - doc_id: 0001437749-26-030554:ex_1016096.htm
+      stratum: technology
+      filer: Stablecoin Development Corp  (SDEV)
+      text: Fireblocks has obtained and will use reasonable endeavors to maintain during the Term its ISO 27001
+        (Information Security) and SOC 2, Type 2 Certification (collectively the “Certifications”).
+    - doc_id: 0001193125-26-285636:filename9.htm
+      stratum: technology
+      filer: NSCALE Ltd
+      text: At Supplier’s cost, Supplier will maintain a valid certification under the International Organization
+        for Standardization standard ISO 27001 or a valid SOC 2 Type II attestation report (“Supplier Certification”).
+  edgar-ex10-business-continuity-rto-magnitude:
+    corpus: edgar-ex10-tech-gaps-2022
+    kind: distribution
+    short_description: Recovery time objective (hours) (signed services and technology agreements, 2022 onward)
+    hypothesis: 'Of agreements with a business continuity obligation: the recovery time objective in hours, where
+      one is stated (a day counted as 24 hours).'
+    strata:
+      all:
+        n_present: 49
+        n_parsed: 1
+        coverage: 0.0204
+        unit: hours
+        p25: 72.0
+        p50: 72.0
+        p75: 72.0
+        min: 72
+        max: 72
+      technology:
+        n_present: 32
+        n_parsed: 1
+        coverage: 0.0312
+        unit: hours
+        p25: 72.0
+        p50: 72.0
+        p75: 72.0
+        min: 72
+        max: 72
+      other-services:
+        n_present: 17
+        n_parsed: 0
+        coverage: 0.0
+        unit: hours
+    caveat: 'The number: two readers gave the same one in 0 of 0 exhibits where both gave one (too few to test).
+      NO EXPERT LABEL EXISTS FOR THIS TERM: the checks below measure whether readers and the screen agree, not whether
+      they are right. MODEL-READ THROUGH A KEYWORD SCREEN. On 60 exhibits read twice by readers of different models
+      they agreed on 95% (positive agreement 84%). Of 20 random exhibits read whole without the screen, 2 had the
+      term and the screened reading found 1 (too few to test). Every ''present'' rests on a quote found verbatim
+      in the filed text; ''absent'' has no quote behind it, and an exhibit the screen did not match is absent unread.
+      A term in a policy or exhibit referred to but not filed counts as absent. Services and technology agreements
+      a public company filed as material since 2022, found by a data-processing-addendum search or by the name of
+      a technology agreement: not a sample of all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: null
+      compared: 0
+    source_presence_position: edgar-ex10-business-continuity

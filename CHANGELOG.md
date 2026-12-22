@@ -23,7 +23,8 @@ that were not published; the candidates table in `README.md` carries their concl
     18/18. No quote failed its check. Figures: a licence grant in 200 of 275 relationships
     (72.7%, 95% CI 67.2% to 77.7%); perpetual or irrevocable in 107 (38.9%); extended to the
     licensee's affiliates in 90 (32.7%). Of licence grants, 83 of 200 let the licensee
-    sublicense; of perpetual-or-irrevocable licences, 94 of 107 are perpetual.
+    sublicense; of perpetual-or-irrevocable licences, 94 of 107 are perpetual. A licence counts
+    whichever party grants it and the direction is not recorded; every caveat says so.
 
   - **2026-12-21** — customer no-solicit, covenant not to sue and ROFR in signed agreements:
     315 -> 322 positions, 17 -> 18 corpora; no existing figure moved (three new concepts in

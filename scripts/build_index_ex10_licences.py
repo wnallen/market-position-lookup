@@ -371,7 +371,8 @@ POPULATION = clauses.POPULATION
 SHORT = {LIC: ("edgar-ex10-license-grant", "Licence grant between the parties",
                "One party grants the other (or its affiliates or users) a right or permission to use, access, copy, "
                "distribute, sell or otherwise exploit its IP, software, platform, content, data, marks or name, "
-               "whether or not the word 'licence' is used. An assignment of ownership alone is absent."),
+               "whether or not the word 'licence' is used. Either direction counts and the direction is not recorded. An "
+               "assignment of ownership alone is absent."),
          NONTR: ("edgar-ex10-non-transferable-license", "Licence limited in transfer",
                  "A licence granted in the agreement is non-transferable, non-assignable or non-sublicensable, or the "
                  "licensee may not sell, transfer or sublicense the licensed rights (with or without exceptions). An "
@@ -414,7 +415,10 @@ def build_positions(recs, audit):
                 f"{c['screen_recall']['matched_by_term_pattern']} of {c['screen_recall']['expert_present']} "
                 "expert-labelled CUAD contracts, in-sample. ")
 
-    tail = ("Every 'present' rests on a quote found verbatim in the filed text; 'absent' has no quote behind it, and "
+    tail = ("DIRECTION NOT RECORDED: a licence counts whichever party grants it (supplier to customer, customer to "
+            "supplier, or a licence back of IP built into deliverables), so this is NOT the share in which the customer "
+            "receives a licence, nor the share in which the supplier gives one; do not quote it as either. "
+            "Every 'present' rests on a quote found verbatim in the filed text; 'absent' has no quote behind it, and "
             "an exhibit the screen did not match is absent unread. " + POPULATION)
 
     def check_of(f):
@@ -521,7 +525,8 @@ def build(into):
             f"SECOND READER: {audit['second_reader']['exhibits_read_twice']} random screened exhibits read again, blind, "
             "by a different model. Withheld: " + (", ".join(sorted(withheld)) or "none") + ".",
             "A LICENCE is any grant of a right or permission to use the grantor's IP, software, platform, content, "
-            "data, marks or name, in either direction; SaaS access rights count. The other three terms are "
+            "data, marks or name, in either direction; SaaS access rights count. DIRECTION IS NOT RECORDED: no figure "
+            "says who licenses whom, so none is the share in which the customer (or the supplier) is licensed. The other three terms are "
             "properties of a licence granted in the agreement, so an agreement with no licence is absent on them.",
             "CONDITIONAL positions (whether the licensee may sublicense; perpetual rather than only irrevocable) "
             "are shares of agreements with the term, never of all.",

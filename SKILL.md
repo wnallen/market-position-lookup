@@ -240,8 +240,9 @@ first offer or negotiation) had too few double readings to test, and the two rea
 only 1 of 4, so do not quote the first-refusal share. Third-party beneficiaries in these
 agreements are WITHHELD (89% CUAD agreement against a 90% gate): answer from
 `cuad-third-party-beneficiary` and `ledgar-third-party-beneficiaries`. Licence questions have
-`edgar-ex10-license-grant` (a licence in either direction, SaaS access rights included; it does
-not say who licenses whom), `edgar-ex10-perpetual-or-irrevocable-license` and
+`edgar-ex10-license-grant` (a licence in either direction, SaaS access rights included). None of
+these figures records who licenses whom: never present one as the share of agreements in which the
+customer is licensed (or the supplier is), and say so whenever you quote one. `edgar-ex10-perpetual-or-irrevocable-license` and
 `edgar-ex10-affiliate-license-licensee`, each checked against CUAD's experts on a random 250;
 `-sublicensable` and `-perpetual` are CONDITIONAL shares. A non-transferable licence in these
 agreements is WITHHELD (89% CUAD agreement against a 90% gate): answer from

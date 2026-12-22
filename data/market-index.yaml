@@ -820,9 +820,10 @@ corpora:
       100%, specificity 97% (random 250); affiliate licensee 96% agreement, sensitivity 100%, specificity 95% (random
       250). A term is indexed only at 90% agreement and 80% sensitivity and specificity.'
     - 'SECOND READER: 60 random screened exhibits read again, blind, by a different model. Withheld: edgar-ex10-non-transferable-license.'
-    - A LICENCE is any grant of a right or permission to use the grantor's IP, software, platform, content, data,
-      marks or name, in either direction; SaaS access rights count. The other three terms are properties of a licence
-      granted in the agreement, so an agreement with no licence is absent on them.
+    - 'A LICENCE is any grant of a right or permission to use the grantor''s IP, software, platform, content, data,
+      marks or name, in either direction; SaaS access rights count. DIRECTION IS NOT RECORDED: no figure says who
+      licenses whom, so none is the share in which the customer (or the supplier) is licensed. The other three terms
+      are properties of a licence granted in the agreement, so an agreement with no licence is absent on them.'
     - CONDITIONAL positions (whether the licensee may sublicense; perpetual rather than only irrevocable) are shares
       of agreements with the term, never of all.
     - 'Population: what public companies filed as material and what the searches found; exhibits over 45,000 words
@@ -46238,7 +46239,8 @@ positions:
     short_description: Licence grant between the parties (signed services and technology agreements, 2022 onward)
     hypothesis: One party grants the other (or its affiliates or users) a right or permission to use, access, copy,
       distribute, sell or otherwise exploit its IP, software, platform, content, data, marks or name, whether or
-      not the word 'licence' is used. An assignment of ownership alone is absent.
+      not the word 'licence' is used. Either direction counts and the direction is not recorded. An assignment of
+      ownership alone is absent.
     strata:
       all:
         n: 275
@@ -46270,10 +46272,13 @@ positions:
     caveat: 'MODEL-READ THROUGH A KEYWORD SCREEN. On random 250 CUAD contracts the screen and reader together agreed
       with CUAD''s experts on 94%: sensitivity 98% (129 of 132), specificity 90%. On 60 exhibits read twice by readers
       of different models they agreed on 97% (positive agreement 98%). The screen reached 132 of 132 expert-labelled
-      CUAD contracts, in-sample. Every ''present'' rests on a quote found verbatim in the filed text; ''absent''
-      has no quote behind it, and an exhibit the screen did not match is absent unread. Services and technology
-      agreements a public company filed as material since 2022, found by a data-processing-addendum search or by
-      the name of a technology agreement: not a sample of all negotiated paper.'
+      CUAD contracts, in-sample. DIRECTION NOT RECORDED: a licence counts whichever party grants it (supplier to
+      customer, customer to supplier, or a licence back of IP built into deliverables), so this is NOT the share
+      in which the customer receives a licence, nor the share in which the supplier gives one; do not quote it as
+      either. Every ''present'' rests on a quote found verbatim in the filed text; ''absent'' has no quote behind
+      it, and an exhibit the screen did not match is absent unread. Services and technology agreements a public
+      company filed as material since 2022, found by a data-processing-addendum search or by the name of a technology
+      agreement: not a sample of all negotiated paper.'
     reader_check:
       kind: expert
       agreement: 0.94
@@ -46339,10 +46344,13 @@ positions:
     caveat: 'MODEL-READ THROUGH A KEYWORD SCREEN. On random 250 CUAD contracts the screen and reader together agreed
       with CUAD''s experts on 98%: sensitivity 100% (32 of 32), specificity 97%. On 60 exhibits read twice by readers
       of different models they agreed on 98% (positive agreement 97%). The screen reached 32 of 32 expert-labelled
-      CUAD contracts, in-sample. Every ''present'' rests on a quote found verbatim in the filed text; ''absent''
-      has no quote behind it, and an exhibit the screen did not match is absent unread. Services and technology
-      agreements a public company filed as material since 2022, found by a data-processing-addendum search or by
-      the name of a technology agreement: not a sample of all negotiated paper.'
+      CUAD contracts, in-sample. DIRECTION NOT RECORDED: a licence counts whichever party grants it (supplier to
+      customer, customer to supplier, or a licence back of IP built into deliverables), so this is NOT the share
+      in which the customer receives a licence, nor the share in which the supplier gives one; do not quote it as
+      either. Every ''present'' rests on a quote found verbatim in the filed text; ''absent'' has no quote behind
+      it, and an exhibit the screen did not match is absent unread. Services and technology agreements a public
+      company filed as material since 2022, found by a data-processing-addendum search or by the name of a technology
+      agreement: not a sample of all negotiated paper.'
     reader_check:
       kind: expert
       agreement: 0.976
@@ -46407,10 +46415,13 @@ positions:
     caveat: 'MODEL-READ THROUGH A KEYWORD SCREEN. On random 250 CUAD contracts the screen and reader together agreed
       with CUAD''s experts on 96%: sensitivity 100% (26 of 26), specificity 95%. On 60 exhibits read twice by readers
       of different models they agreed on 95% (positive agreement 91%). The screen reached 26 of 26 expert-labelled
-      CUAD contracts, in-sample. Every ''present'' rests on a quote found verbatim in the filed text; ''absent''
-      has no quote behind it, and an exhibit the screen did not match is absent unread. Services and technology
-      agreements a public company filed as material since 2022, found by a data-processing-addendum search or by
-      the name of a technology agreement: not a sample of all negotiated paper.'
+      CUAD contracts, in-sample. DIRECTION NOT RECORDED: a licence counts whichever party grants it (supplier to
+      customer, customer to supplier, or a licence back of IP built into deliverables), so this is NOT the share
+      in which the customer receives a licence, nor the share in which the supplier gives one; do not quote it as
+      either. Every ''present'' rests on a quote found verbatim in the filed text; ''absent'' has no quote behind
+      it, and an exhibit the screen did not match is absent unread. Services and technology agreements a public
+      company filed as material since 2022, found by a data-processing-addendum search or by the name of a technology
+      agreement: not a sample of all negotiated paper.'
     reader_check:
       kind: expert
       agreement: 0.956
@@ -46478,11 +46489,14 @@ positions:
       same answer in 43 of 44 exhibits where both found the term. MODEL-READ THROUGH A KEYWORD SCREEN. On random
       250 CUAD contracts the screen and reader together agreed with CUAD''s experts on 94%: sensitivity 98% (129
       of 132), specificity 90%. On 60 exhibits read twice by readers of different models they agreed on 97% (positive
-      agreement 98%). The screen reached 132 of 132 expert-labelled CUAD contracts, in-sample. Every ''present''
-      rests on a quote found verbatim in the filed text; ''absent'' has no quote behind it, and an exhibit the screen
-      did not match is absent unread. Services and technology agreements a public company filed as material since
-      2022, found by a data-processing-addendum search or by the name of a technology agreement: not a sample of
-      all negotiated paper.'
+      agreement 98%). The screen reached 132 of 132 expert-labelled CUAD contracts, in-sample. DIRECTION NOT RECORDED:
+      a licence counts whichever party grants it (supplier to customer, customer to supplier, or a licence back
+      of IP built into deliverables), so this is NOT the share in which the customer receives a licence, nor the
+      share in which the supplier gives one; do not quote it as either. Every ''present'' rests on a quote found
+      verbatim in the filed text; ''absent'' has no quote behind it, and an exhibit the screen did not match is
+      absent unread. Services and technology agreements a public company filed as material since 2022, found by
+      a data-processing-addendum search or by the name of a technology agreement: not a sample of all negotiated
+      paper.'
     reader_check:
       kind: second-reader
       agreement: 0.9773
@@ -46547,11 +46561,14 @@ positions:
       same answer in 18 of 18 exhibits where both found the term. MODEL-READ THROUGH A KEYWORD SCREEN. On random
       250 CUAD contracts the screen and reader together agreed with CUAD''s experts on 98%: sensitivity 100% (32
       of 32), specificity 97%. On 60 exhibits read twice by readers of different models they agreed on 98% (positive
-      agreement 97%). The screen reached 32 of 32 expert-labelled CUAD contracts, in-sample. Every ''present'' rests
-      on a quote found verbatim in the filed text; ''absent'' has no quote behind it, and an exhibit the screen
-      did not match is absent unread. Services and technology agreements a public company filed as material since
-      2022, found by a data-processing-addendum search or by the name of a technology agreement: not a sample of
-      all negotiated paper.'
+      agreement 97%). The screen reached 32 of 32 expert-labelled CUAD contracts, in-sample. DIRECTION NOT RECORDED:
+      a licence counts whichever party grants it (supplier to customer, customer to supplier, or a licence back
+      of IP built into deliverables), so this is NOT the share in which the customer receives a licence, nor the
+      share in which the supplier gives one; do not quote it as either. Every ''present'' rests on a quote found
+      verbatim in the filed text; ''absent'' has no quote behind it, and an exhibit the screen did not match is
+      absent unread. Services and technology agreements a public company filed as material since 2022, found by
+      a data-processing-addendum search or by the name of a technology agreement: not a sample of all negotiated
+      paper.'
     reader_check:
       kind: second-reader
       agreement: 1.0

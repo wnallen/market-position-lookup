@@ -227,7 +227,8 @@ page still matches the index.
   2026-12-22 for licence, permission-to-use, transfer, perpetual and affiliate words and
   MODEL-READ under a rubric fixed beforehand; a random 250 CUAD contracts read as a check.
   Licence grant 94% agreement with CUAD's experts, perpetual or irrevocable 98%, affiliate
-  licensee 96%; a blind second reader of a different model on 60 exhibits agreed on 91% or more.
+  licensee 96%. A licence counts in either direction and the direction is not recorded, so no
+  figure is the share in which the customer is licensed; a blind second reader of a different model on 60 exhibits agreed on 91% or more.
   Non-transferable licence reached 89% against CUAD, under the 90% gate, and is withheld.
 - **Statistics:** per position × stratum: present-share and addressed-either-way share, each with
   a Wilson 95% score interval. Contradiction is reported separately from silence — an active

@@ -168,7 +168,14 @@ that a figure does not depend on how the agreements were found. "2022 onward" is
 window: 63 of the 275 relationships were signed before 2022 (88 of the 224 dated licence and
 distribution relationships). Every `edgar-ex10-*`, `edgar-tech-*` and `edgar-ld-*` position
 has the strata `signed-2022-plus` and `signed-pre-2022`: quote `signed-2022-plus` when the
-user's claim is about recent drafting, and report a DIVERGENCE line that names either. Say "model-read", give the
+user's claim is about recent drafting, and report a DIVERGENCE line that names either. The
+same positions carry `filer-is-customer` / `filer-is-supplier` (which party filed the agreement,
+worked out from names; about three in ten are not placed) and `terms-omitted` / `filed-in-full`
+(whether the filer left terms out, counted in the filed text). Use a filer-side stratum when the
+user says which seat they sit in, and say it is the seat the SAMPLE was drawn from, never whose
+paper it is or whom the term favours. Never present `terms-omitted` against `filed-in-full` as
+the effect of redaction: the agreements with omissions are the longer ones. When quoting a
+magnitude from these lenses, say that omitted figures could not be read. Say "model-read", give the
 reader's agreement rate from the CAVEAT line, and say these are deals a public company
 judged material enough to file. There is no `edgar-ex10` termination-for-convenience
 position: the reader fell under the 90% check on it, so use `cuad-termination-for-convenience`.

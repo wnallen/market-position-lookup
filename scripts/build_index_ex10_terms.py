@@ -575,7 +575,7 @@ def _pct(vals, q):
 def _strata(recs):
     return {"all": recs, "found-by-dpa": [r for r in recs if r["frame"] == "dpa"],
             "found-by-title": [r for r in recs if r["frame"] == "title"],
-            **first.signed_strata(recs)}
+            **first.sample_strata(recs)}
 
 
 def presence(recs, value, applies=lambda r: True):
@@ -932,7 +932,7 @@ def build(into):
             "all": f"All {len(recs)} technology relationships with governing terms on file",
             "found-by-dpa": f"Relationships with an exhibit found by the data-processing-addendum search, n={len(st['found-by-dpa'])}",
             "found-by-title": f"Relationships found only by the name of a technology agreement, n={len(st['found-by-title'])}",
-            **first.signed_definitions(recs)},
+            **first.sample_definitions(recs)},
         "calibration_notes": [
             "MODEL-READ: a model read each exhibit in full under a fixed rubric. Every 'present' rests on a "
             "quote found verbatim in the filed text and every number on its appearing inside that quote; a "
@@ -954,7 +954,7 @@ def build(into):
             "share of those agreements, never of all.",
             "Population: what public companies filed as material and what two searches found; long agreements "
             "(over 45,000 words) were never read. The unit is a relationship between two parties.",
-            first.signed_note(recs)
+            *first.sample_notes(recs)
         ],
     }
     if into:

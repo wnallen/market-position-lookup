@@ -330,7 +330,7 @@ def build(into):
             "all": f"All {len(recs)} commercial relationships with governing terms on file",
             "technology": f"Software, cloud, data, compute, platform or outsourced technology services, n={len(st['technology'])}",
             "other-services": f"Other services (clinical, logistics, administration, marketing), n={len(st['other-services'])}",
-            **clauses.first.signed_definitions(recs)},
+            **clauses.first.sample_definitions(recs)},
         "calibration_notes": [
             "MODEL-READ: a model read each exhibit in full under a fixed rubric. Every 'present' rests on a quote "
             "found verbatim in the filed text and every number on its appearing inside that quote; a call that "
@@ -349,7 +349,7 @@ def build(into):
             "floating rates and 'the maximum the law allows' are present without a number.",
             "Population: what public companies filed as material and what the searches found; exhibits over "
             "45,000 words were never read. The unit is a relationship between two parties.",
-            clauses.first.signed_note(recs)
+            *clauses.first.sample_notes(recs)
         ],
     }
     if into:

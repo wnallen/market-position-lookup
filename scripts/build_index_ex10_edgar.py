@@ -57,6 +57,7 @@ import yaml
 
 from personal_data import names_a_person  # noqa: E402
 import adjudicate_readers  # noqa: E402
+import edgar_covariates  # noqa: E402
 import reader_error  # noqa: E402
 
 CORPUS_ID = "edgar-ex10-2022"       # "edgar-ex10-dpa-2022" until the second frame was added
@@ -506,6 +507,20 @@ def signed_note(recs, unit="relationships"):
             "paper still in force, not as today's practice.")
 
 
+# What every position of the filed-agreement lenses is also split by: the year signed (above),
+# the side that filed, and whether the filer omitted terms (scripts/edgar_covariates.py).
+def sample_strata(recs):
+    return {**signed_strata(recs), **edgar_covariates.strata(recs)}
+
+
+def sample_definitions(recs, roles=("customer", "supplier")):
+    return {**signed_definitions(recs), **edgar_covariates.definitions(recs, roles)}
+
+
+def sample_notes(recs, unit="relationships", roles=("customer", "supplier")):
+    return [signed_note(recs, unit), *edgar_covariates.notes(recs, unit, roles)]
+
+
 def _adjudicated_note(a):
     if "adjudication" not in a:
         return ""
@@ -526,7 +541,7 @@ def build_positions(units, audit):
     if any(u["frame"] == "title" for u in units):
         strata["found-by-dpa"] = [u for u in units if u["frame"] == "dpa"]
         strata["found-by-title"] = [u for u in units if u["frame"] == "title"]
-    strata.update(signed_strata(units))
+    strata.update(sample_strata(units))
     positions = {}
     for key in audit["passed"]:
         cat, twin, short, hyp = FIELDS[key]
@@ -619,7 +634,7 @@ def build(into):
                                 f"(the whole corpus until 2026-12-02), n={len(strata['found-by-dpa'])}",
                 "found-by-title": "Relationships found only by the name of a technology agreement, "
                                   f"n={len(strata['found-by-title'])}"} if "found-by-title" in strata else {}),
-            **signed_definitions(strata["all"])},
+            **sample_definitions(strata["all"])},
         "calibration_notes": [
             "MODEL-READ: a model read each agreement in full under a fixed rubric using CUAD's own category "
             "definitions. Every 'present' rests on a quote found verbatim in the filed text; a 'present' whose "
@@ -639,7 +654,7 @@ def build(into):
             "Filers may omit terms under Item 601(b)(10)(iv); a clause with an omitted figure still counts as present.",
             "Compare with the cuad-* twin only loosely: CUAD is mixed commercial contracts collected by 2021, "
             "many signed years earlier.",
-            signed_note(units)
+            *sample_notes(units)
         ],
     }
     if into:

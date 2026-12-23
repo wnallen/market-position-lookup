@@ -297,7 +297,7 @@ def build_positions(units, audit, pop):
     strata = {"all": units,
               "licensing": [u for u in units if "licensing" in u["strata"]],
               "distribution-reseller": [u for u in units if "distribution-reseller" in u["strata"]],
-              **first.signed_strata(units)}
+              **first.sample_strata(units)}
     positions = {}
     path = os.path.join(DATA, YES_CHECK)
     checked = _load(YES_CHECK)["fields"] if os.path.exists(path) else {}
@@ -401,7 +401,7 @@ def build(into):
             "licensing": f"The exhibit's title names a licence (CUAD's rule for its licensing stratum), n={len(strata['licensing'])}",
             "distribution-reseller": "The exhibit's title names distribution, a reseller or a franchise (CUAD's rule), "
                                      f"n={len(strata['distribution-reseller'])}",
-            **first.signed_definitions(strata["all"])},
+            **first.sample_definitions(strata["all"], roles=("licensee, distributor or franchisee", "licensor, supplier or franchisor"))},
         "calibration_notes": [
             f"A SAMPLE. Full-text search listed {listed} EX-10 exhibits containing one of the names; "
             f"{sampled} were downloaded: {sm['downloaded']['licence']} of the {sm['listed']['licence']} under a "
@@ -429,7 +429,7 @@ def build(into):
             "The unit is a relationship between two parties: several exhibits between them count once. "
             "Amendments and side letters filed without the governing terms are left out.",
             "Filers may omit terms under Item 601(b)(10)(iv); a clause with an omitted figure still counts as present.",
-            first.signed_note(units),
+            *first.sample_notes(units, roles=("licensee, distributor or franchisee", "licensor, supplier or franchisor")),
             "The nearest like-for-like comparison is the same stratum of the cuad-* twin (same title rule), "
             "which is mostly older filings.",
         ],

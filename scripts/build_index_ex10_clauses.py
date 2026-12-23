@@ -279,7 +279,7 @@ def records(rd):
 def _strata(recs):
     return {"all": recs, "technology": [r for r in recs if r["type"] == "technology"],
             "other-services": [r for r in recs if r["type"] == "other-services"],
-            **first.signed_strata(recs)}
+            **first.sample_strata(recs)}
 
 
 def presence(recs, value, applies=lambda r: True):
@@ -550,7 +550,7 @@ def build(into):
             "all": f"All {len(recs)} commercial relationships with governing terms on file",
             "technology": f"Software, cloud, data, compute, platform or outsourced technology services, n={len(st['technology'])}",
             "other-services": f"Other services (clinical, logistics, administration, marketing), n={len(st['other-services'])}",
-            **first.signed_definitions(recs)},
+            **first.sample_definitions(recs)},
         "calibration_notes": [
             "MODEL-READ: a model read each exhibit in full under a fixed rubric. Every 'present' rests on a quote "
             "found verbatim in the filed text and every number on its appearing inside that quote; a call that "
@@ -566,7 +566,7 @@ def build(into):
             "quoted as a share of those agreements, never of all.",
             "Population: what public companies filed as material and what the searches found; exhibits over "
             "45,000 words were never read. The unit is a relationship between two parties.",
-            first.signed_note(recs)
+            *first.sample_notes(recs)
         ],
     }
     if into:

@@ -3,7 +3,7 @@
 # Copyright (C) 2026 Warren Allen. Part of market-position-lookup; see LICENSE and NOTICE.
 """Does the shipped index follow from its inputs? Rebuild it and compare.
 
-The tests rebuild one corpus at a time. This runs the whole recipe (SKILL.md, Step 3) in a
+The tests rebuild one corpus at a time. This runs the whole recipe (references/rebuild-recipe.md) in a
 scratch copy of the repository and compares the result with what is committed: every corpus
 block and every position of data/market-index.yaml, and every audit file a builder writes
 beside it. Nothing in the working tree is touched.

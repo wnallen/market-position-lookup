@@ -607,7 +607,7 @@ class EdgarCorpora(unittest.TestCase):
 
     def test_a_re_merge_gets_both_edgar_corpora_back_offline(self):
         """merge_indexes.py writes only its fragments, so a full re-merge drops the two EDGAR
-        corpora; the rebuild recipe in SKILL.md splices them back from committed files."""
+        corpora; the rebuild recipe (references/rebuild-recipe.md) splices them back from committed files."""
         import tempfile
         drop = ("edgar-mergers-2022", "edgar-ex10-2022", "edgar-ex10-tech-terms-2022")
         with open(os.path.join(ROOT, "data", "market-index.yaml")) as f:

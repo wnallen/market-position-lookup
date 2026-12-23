@@ -5,7 +5,51 @@ figures that moved. The canonical current version is the one named in `SKILL.md`
 name two working files, `references/corpus-roadmap.md` and `references/corpus-candidates.md`,
 that were not published; the candidates table in `README.md` carries their conclusions.
 
-- **Unreleased**
+- **v0.32.0** (2026-12-23) — everything since v0.31.0: 279 -> 355 positions, 12 -> 23 corpora.
+  No figure of an older position was restated except where an entry below says so. The entries
+  below are the record, newest first; each was written when its change was made.
+
+  - **2026-12-23** — Deal context for a query, one-provision answers, filer industry, and the
+    review's later readings. No count or percentage of an `all` stratum changed and no position
+    was added or removed (355 across 23 corpora); 396 position-strata were added and two
+    filer-side strata gained members.
+    *Why:* thirty everyday phrasings were put to `query`; seventeen came back AMBIGUOUS, most
+    because the same provision is measured in several corpora, and one ("indemnification for IP
+    infringement") reached a generic position through a short alias inside it. The filed-agreement
+    lenses said nothing about the filer's industry, three in ten filers were not placed on a
+    side, and `review_contract.py` did not read the ten lens groups added since v0.31.0.
+    *How:* (1) `query --context nda|vendor|signed|services|licence|ma` keeps the corpora that
+    answer for one kind of agreement; a match outside the context gives way to its
+    `concepts.yaml` sibling inside it, and the output says so. (2) Candidates that are all
+    lenses on one concept answer `LENSES` (exit 0) with each lens's gated figure and a note that
+    they are not comparable; anything else stays `AMBIGUOUS` (exit 3), now with a `NARROW` line
+    naming the contexts that would split it and a `KNOWN GAP NEARBY` line. (3) Where an alias
+    explains only part of a term, positions carrying every content word of the term replace it.
+    (4) `tests/fixtures/retrieval-cases.yaml` pins what 34 phrasings must resolve to. (5)
+    `data/coverage-gaps.yaml` gains `force-majeure-terms` (17 gaps): events, notice and the
+    termination right of a commercial force majeure clause are not measured. (6)
+    `scripts/edgar_covariates.py collect-filers` reads one filing header per filer from EDGAR
+    (`data/edgar-filer-profile.yaml`: 492 filers, 481 with an industry code) and every position
+    of the fourteen filed-agreement corpora gains `filer-industry-technology`,
+    `filer-industry-life-sciences` and `filer-industry-other`. A fourth side rule tries the
+    filer's former names and co-registrants when its current name matched neither party. (7)
+    `review_contract.py` has fifteen rubrics for a services agreement (five core, ten later); a
+    keyword-screened floor never makes a term unusual to have. (8) `SKILL.md` is 837 -> about
+    540 lines: per-lens routing, the workbench guide and the rebuild recipe moved, unchanged,
+    to `references/lens-routing.md`, `workbench-guide.md` and `rebuild-recipe.md`.
+    *What it shows:* services and technology relationships by filer industry: 70 technology,
+    59 life sciences, 141 other (5 no code); licence and distribution: 22, 130, 85. Twenty-two
+    presence figures differ by 15 points or more between two industry groups of 30 or more
+    (IP ownership assignment 81% life sciences against 44% technology; insurance in licence and
+    distribution agreements 79% against 40% other). The former-name rule placed 20 exhibits:
+    filer side is now 130 customer and 68 supplier of 275 (was 125 and 66; 77 not placed, was
+    84) and 109 and 62 of 242 (was 106 and 60), so the figures of those four strata moved.
+    *Not done:* the filer's SIZE (needs EDGAR's submissions host, which this build could not
+    reach). Placing the remaining filers from subsidiary lists (EX-21): EDGAR's full-text search
+    answered 403 partway and the run stopped, as the client's rule requires. Recall of the seven
+    screened floors on 30 agreements with the term, and a reading of commercial force majeure:
+    both need whole-text reading of the 295 exhibits and were not run. The human spot-check
+    sheet (`review/spot-check-sheet.csv`) is still unfilled.
 
   - **2026-12-23** — The filed-agreement lenses are split by which party filed and by whether
     terms were omitted. No count or percentage changed and no position was added or removed

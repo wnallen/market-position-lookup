@@ -29,6 +29,22 @@ gaps:
       for an acceptable-use breach, not the policy itself.
 
   # --- termination and remedies ---
+  - id: force-majeure-terms
+    title: Force majeure in commercial agreements (what it covers and what follows from it)
+    phrases: [force majeure events, force majeure event, force majeure definition,
+      force majeure termination, force majeure termination right, force majeure notice,
+      force majeure payment, force majeure pandemic, commercial force majeure,
+      excused performance]
+    why: No bundled corpus labels force majeure in commercial agreements and no lens has read
+      it. CUAD has no category for it; the signed agreements were not read for it. The only
+      commercial figure is LEDGAR's count of paragraphs HEADED force majeure, a floor that
+      cannot show the clause is uncommon. The merger corpora measure a different thing, the
+      force majeure carve-out from a material adverse effect definition.
+    related: [ledgar-force-majeure, edgar-ex10-business-continuity, maud-mae-carveout-war-fm]
+    related_note: A floor on a headed force majeure paragraph in filed EX-10 exhibits (quote
+      its family-commercial stratum, and never as a rate); a keyword-screened floor on a
+      continuity or disaster recovery DUTY, which is the opposite of an excuse; and the
+      carve-out from a merger agreement's MAE definition, not a commercial excuse clause.
   # --- liability and indemnity ---
   - id: indemnity-cap-amount
     title: The amount of an indemnity's own cap, basket or deductible

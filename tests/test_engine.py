@@ -365,12 +365,14 @@ class Cli(unittest.TestCase):
         for pid in IX["positions"]:
             if pid.startswith("edgar-"):
                 self.assertTrue(al.get(pid), f"{pid} has no alias")
-        for term, want in (("limitation of liability", "edgar-ex10-cap-on-liability"),
-                           ("right to audit", "edgar-ex10-audit-rights"),
-                           ("reverse engineering", "edgar-nda-11"),
-                           ("pandemic carveout", "edgar-ma-mae-pandemic-carveout")):
+        # exit 3 where the candidates are different positions, 0 where they are all lenses on
+        # one provision (gate LENSES)
+        for term, want, code in (("limitation of liability", "edgar-ex10-cap-on-liability", 3),
+                                 ("right to audit", "edgar-ex10-audit-rights", 3),
+                                 ("reverse engineering", "edgar-nda-11", 0),
+                                 ("pandemic carveout", "edgar-ma-mae-pandemic-carveout", 3)):
             rc, out = run("query", term)
-            self.assertEqual(rc, 3, term)
+            self.assertEqual(rc, code, term)
             self.assertIn(want, out, term)
         # the British spelling reaches CUAD's position, now beside its 2022-onward twin
         mfn = run("query", "most favoured nation")[1]
@@ -1117,6 +1119,77 @@ class EvidenceGrade(unittest.TestCase):
         self.assertEqual((base["signed-2022-plus"]["n"], base["signed-pre-2022"]["n"]), (196, 63))
         _rc, out = run("query", "edgar-ex10-early-termination-for-convenience")
         self.assertIn("DIVERGENCE  stratum 'signed-pre-2022' differs materially", out)
+
+
+class Retrieval(unittest.TestCase):
+    """tests/fixtures/retrieval-cases.yaml: what a phrasing must resolve to, with and without a
+    deal context. Retrieval changes no figure, so a row names positions and gates only."""
+
+    @classmethod
+    def setUpClass(cls):
+        import yaml
+        with open(os.path.join(ROOT, "tests", "fixtures", "retrieval-cases.yaml")) as f:
+            cls.cases = yaml.safe_load(f)["cases"]
+
+    def test_every_case_resolves_as_recorded(self):
+        self.assertGreaterEqual(len(self.cases), 30)
+        codes = {"OK": 0, "LENSES": 0, "AMBIGUOUS": 3, "KNOWN_GAP": 2, "NO_MATCH": 2}
+        for c in self.cases:
+            tag = f"{c['term']!r} context={c.get('context')}"
+            args = ["query", c["term"], "--json"] + (["--context", c["context"]] if c.get("context") else [])
+            rc, out = run(*args)
+            d = json.loads(out)
+            self.assertEqual(rc, codes[c["gate"]], tag)
+            if c["gate"] in ("KNOWN_GAP", "NO_MATCH"):
+                self.assertEqual(d["gate"], "NO_MATCH", tag)
+                self.assertEqual((d.get("known_gap") or {}).get("id"), c.get("gap"), tag)
+                continue
+            got = [d["position"]] if "position" in d else [m["position"] for m in d["matches"]]
+            if c["gate"] == "OK":
+                self.assertEqual(len(got), 1, tag)
+            else:
+                self.assertEqual(d["gate"], c["gate"], tag)
+            if "is" in c:
+                self.assertEqual(sorted(got), sorted(c["is"]), tag)
+            for pid in c.get("has", []):
+                self.assertIn(pid, got, tag)
+            for pid in c.get("not", []):
+                self.assertNotIn(pid, got, tag)
+            for pid in got + c.get("not", []):
+                self.assertIn(pid, IX["positions"], tag)
+
+    def test_lenses_gate_lists_gated_figures_and_says_they_do_not_compare(self):
+        rc, out = run("query", "governing law")
+        self.assertEqual(rc, 0)
+        self.assertTrue(out.startswith("LENSES: "))
+        self.assertIn("NOT directly comparable", out)
+        d = json.loads(run("query", "SLA uptime", "--json")[1])
+        self.assertEqual((d["gate"], d["concept"]), ("LENSES", "uptime-percentage"))
+        # a lens below its gate stays gated inside the list
+        self.assertTrue(any(m["summary"].startswith("INSUFFICIENT") for m in d["matches"]))
+        self.assertTrue(set(d) & FIGURE_KEYS == set())
+
+    def test_context_never_changes_a_figure(self):
+        plain = json.loads(run("query", "edgar-ex10-audit-rights", "--json")[1])
+        ctx = json.loads(run("query", "audit rights", "--json", "--context", "signed")[1])
+        self.assertIn("edgar-ex10-audit-rights", ctx.pop("context_note"))
+        self.assertEqual(ctx.pop("context"), "signed")
+        self.assertEqual(ctx, plain)
+        # every corpus of the bundled index sits in a context, and every context holds a corpus
+        for cid in IX["corpora"]:
+            pid = next(p for p, v in IX["positions"].items() if v["corpus"] == cid)
+            self.assertTrue(any(qm.in_context(IX, pid, c) for c in qm.CONTEXTS), cid)
+        for c in qm.CONTEXTS:
+            self.assertTrue(any(qm.in_context(IX, p, c) for p in IX["positions"]), c)
+
+    def test_an_ambiguous_term_names_how_to_narrow_it_and_a_gap_beside_it(self):
+        rc, out = run("query", "force majeure")
+        self.assertEqual(rc, 3)
+        self.assertIn("NARROW  --context", out)
+        self.assertIn("KNOWN GAP NEARBY  force-majeure-terms", out)
+        d = json.loads(run("query", "force majeure", "--json")[1])
+        self.assertIn("ma", d["narrow_with_context"])
+        self.assertEqual(d["known_gaps_nearby"][0]["id"], "force-majeure-terms")
 
 
 if __name__ == "__main__":

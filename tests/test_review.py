@@ -24,6 +24,8 @@ FIX = os.path.join(ROOT, "tests", "fixtures", "review")
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import review_contract as rc  # noqa: E402
 
+IX = rc.qm.load_index(rc.qm.DEFAULT_INDEX)
+
 
 def cli(*args):
     p = subprocess.run([sys.executable, SCRIPT, *args], capture_output=True, text=True)
@@ -59,7 +61,7 @@ class ReviewCase(unittest.TestCase):
 
 class TestPrepare(ReviewCase):
     def test_type_is_guessed_and_rubrics_named(self):
-        for name, kind, n in (("msa", "services", 5), ("nda", "nda", 2)):
+        for name, kind, n in (("msa", "services", 15), ("nda", "nda", 2)):
             run = self.run_dir(name, readings=False)
             with open(os.path.join(run, "manifest.json")) as fh:
                 m = json.load(fh)
@@ -246,6 +248,83 @@ class TestServices(ReviewCase):
         # no restriction on assignment: its exceptions do not arise
         self.assertEqual(f["assignment_merger"]["status"], "not-applicable")
         self.assertEqual(payload["quotes_not_found"], [])
+
+    def test_the_later_readings_are_compared_like_the_first_five(self):
+        payload, code = rc.build_review(self.run_dir("msa"))
+        self.assertEqual((code, payload["not_read"], payload["quotes_not_found"], payload["numbers_dropped"]),
+                         (0, [], [], []))
+        f = self.by_field(payload)
+        groups = {x["group"] for x in payload["findings"]}
+        self.assertLessEqual({k for k, _r, _w in rc.RUBRICS["services"][rc.CORE_RUBRICS:]}, groups)
+        # a number is placed in the market's band
+        n = f["coc-tfc-mfn.termination_for_convenience.notice_days"]
+        self.assertEqual((n["contract"]["value"], n["status"]), (180, "outside-band"))
+        self.assertEqual(f["payment.payment_period.days"]["contract"]["value"], 30)
+        self.assertEqual(f["renewal-notice.renewal_notice.notice_days"]["contract"]["value"], 60)
+        # a detail is asked only where its term is present
+        self.assertEqual(f["coc-tfc-mfn.termination_for_convenience.early-termination-for-convenience-customer"]["contract"]["call"], "present")
+        self.assertEqual(f["coc-tfc-mfn.change_of_control.change-of-control-termination-right"]["status"], "not-applicable")
+        self.assertEqual(f["indemnity.deemed_acceptance"]["status"], "not-applicable")
+        self.assertEqual(f["payment.fee_increase.index_linked"]["status"], "not-applicable")
+        # a term the builder withheld has no position, so nothing is compared (MFN failed its CUAD check)
+        self.assertNotIn("coc-tfc-mfn.most_favored_nation", f)
+        self.assertNotIn("excl-uncap-transition.uncapped_liability", f)
+        # every position compared belongs to the reading's own corpus family
+        for x in payload["findings"]:
+            if x["group"] in groups - {"categories", "terms", "clauses", "data"}:
+                self.assertTrue(x["position"].startswith("edgar-ex10-"), x["field"])
+                self.assertIn(x["position"], IX["positions"])
+
+    def test_every_later_position_of_the_index_is_reachable_from_a_reading(self):
+        """A lens added to the index and not to the review is caught here."""
+        import itertools
+        run = self.run_dir("msa")
+        reach = set()
+        for mod in (rc.payment, rc.indemnity):
+            reach |= {row[0] for row in itertools.chain(mod.PRESENCE.values(), mod.DISTRIBUTIONS.values())}
+        reach |= {rc.payment.SUB_POSITION[0], "edgar-ex10-non-disparagement", "edgar-ex10-non-disparagement-mutual"}
+        for mod, mags in rc.SCREENED.values():
+            reach |= {v[0] for v in mod.SHORT.values()} | set(mod.CONDITIONAL) | {getattr(mod, a)[0] for a in mags}
+        later = {pid for pid, p in IX["positions"].items()
+                 if p["corpus"].startswith("edgar-ex10-") and p["corpus"] not in (
+                     "edgar-ex10-2022", "edgar-ex10-tech-terms-2022", "edgar-ex10-clauses-2022")}
+        self.assertEqual(later - reach, set())
+        self.assertTrue(os.path.isdir(run))
+
+    def test_a_floor_never_makes_a_term_unusual_to_have(self):
+        run = self.run_dir("msa")
+        self.edit(run, "tech-gaps-2", lambda r: r.update(price_benchmarking={
+            "present": True, "quote": "If Provider offers the Service to any other customer of similar size at "
+                                      "prices lower than those charged to Customer"}))
+        payload, _ = rc.build_review(run)
+        f = self.by_field(payload)["tech-gaps-2.price_benchmarking"]     # 3 of 275 through a keyword screen
+        self.assertEqual(f["market"]["floor"], "screened")
+        self.assertLess(f["market"]["wilson95"][1], rc.RARE_LINE)
+        self.assertEqual((f["status"], f["section"]), ("ordinary", "in_line"))
+        self.assertIn("a floor", " ".join(f["notes"]))
+        code, out, _ = cli("review", "--run", run)
+        self.assertRegex(out, r"at least \d+\.\d% have it \(a floor\)")
+
+    def test_a_later_quote_not_in_the_text_is_not_counted(self):
+        run = self.run_dir("msa")
+        self.edit(run, "payment", lambda r: r["payment_period"].update(
+            quote="Customer shall pay all invoices within forty-five (45) days of receipt.", days=45))
+        self.edit(run, "renewal-notice", lambda r: r["renewal_notice"].update(notice_days=90))
+        payload, _ = rc.build_review(run)
+        f = self.by_field(payload)
+        self.assertEqual(f["payment.payment_period"]["status"], "unverified")
+        self.assertNotIn("payment.payment_period.days", f)
+        self.assertIn("payment.payment_period", payload["quotes_not_found"])
+        self.assertIn("renewal-notice.renewal_notice.notice_days", payload["numbers_dropped"])
+
+    def test_the_core_review_stands_without_the_later_readings(self):
+        run = self.run_dir("msa")
+        for k, _r, _w in rc.RUBRICS["services"][rc.CORE_RUBRICS:]:
+            os.remove(os.path.join(run, "out", k + ".json"))
+        payload, code = rc.build_review(run)
+        self.assertEqual(code, 0)
+        self.assertEqual(len(payload["not_read"]), len(rc.RUBRICS["services"]) - rc.CORE_RUBRICS)
+        self.assertEqual({x["group"] for x in payload["findings"]}, {"categories", "terms", "clauses", "data"})
 
     def test_every_flag_obeys_the_interval_rule(self):
         payload, _ = rc.build_review(self.run_dir("msa"))

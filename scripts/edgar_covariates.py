@@ -24,6 +24,15 @@ records the count of omission marks and whether the exhibit carries an omission 
     EDGAR_USER_AGENT="<name> <contact email>" python3 scripts/edgar_covariates.py collect
     python3 scripts/edgar_covariates.py show          # the counts behind the strata
 
+FILER PROFILE. `collect-filers` fetches one filing header per filer (the most recent filing an
+exhibit of the two lenses came from) and records what EDGAR holds about the registrant: its
+industry code (SIC), its former names, and any co-registrant of the filing, in
+`data/edgar-filer-profile.yaml`. The industry splits every figure three ways (INDUSTRY_STRATA);
+a former name or a co-registrant places a filer that its current name could not (the fourth
+rule of SIDE_BASES).
+
+    EDGAR_USER_AGENT="<name> <contact email>" python3 scripts/edgar_covariates.py collect-filers
+
 A covariate is not a reading: nothing here says what a term is, only where the sample came from.
 """
 import argparse
@@ -38,11 +47,13 @@ import yaml
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "..", "data")
 REDACTION = "edgar-exhibit-redaction.yaml"
+PROFILE = "edgar-filer-profile.yaml"
 LENSES = {"ex10": "edgar-ex10-readings.yaml", "licdist": "edgar-licdist-readings.yaml"}
 _LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
 
 SIDE_STRATA = ("filer-is-customer", "filer-is-supplier")
 REDACTION_STRATA = ("terms-omitted", "filed-in-full")
+INDUSTRY_STRATA = ("filer-industry-technology", "filer-industry-life-sciences", "filer-industry-other")
 
 
 def _load(name):
@@ -75,6 +86,10 @@ SIDE_BASES = {
                   "first distinctive word of one party and not of the other: a parent, holding company or "
                   "renamed company of that party. Not applied to an acquisition company, which "
                   "files its target's contracts under an unrelated name",
+    "former-name": "no rule above matches either party, and a former name of the filer, or a "
+                   "co-registrant of the filing or its former name (EDGAR's own record: "
+                   "data/edgar-filer-profile.yaml), matches one party by the first rule: a company "
+                   "renamed since it signed, or an acquisition company filing with its target",
     "institution": "one party is a university, a research foundation or a government body, which does not "
                    "file such contracts, and the filer's name matches neither: the filer stands with the "
                    "other party",
@@ -109,10 +124,10 @@ def _blank_cheque(filer):
     return bool(re.search(r"\bacquisition\b", filer or "", re.I))
 
 
-def side_of(filer, supplier, customer):
+def side_of(filer, supplier, customer, other_names=()):
     """(side, basis): 'supplier' or 'customer' and the rule that placed it, or (None, None)
     when no party is named, nothing matches, or the filer matches both parties (an agreement
-    inside one group)."""
+    inside one group). `other_names` are the filer's former names and co-registrants."""
     f, s, c = name_words(filer), name_words(supplier), name_words(customer)
     for basis, rule in (("name", _same), ("first-word", _first)):
         if basis == "first-word" and _blank_cheque(filer):
@@ -122,6 +137,18 @@ def side_of(filer, supplier, customer):
             return None, None
         if is_s or is_c:
             return ("supplier" if is_s else "customer"), basis
+    sides = set()
+    for name in other_names:
+        o = name_words(name)
+        is_s, is_c = _same(o, s), _same(o, c)
+        if is_s and is_c:
+            return None, None
+        if is_s or is_c:
+            sides.add("supplier" if is_s else "customer")
+    if len(sides) == 2:
+        return None, None
+    if sides:
+        return sides.pop(), "former-name"
     inst_s, inst_c = (bool(_INSTITUTION.search(x or "")) for x in (supplier, customer))
     if inst_s != inst_c and supplier and customer:
         return ("customer" if inst_s else "supplier"), "institution"
@@ -129,9 +156,23 @@ def side_of(filer, supplier, customer):
 
 
 @functools.lru_cache(maxsize=None)
+def _profiles():
+    """cik -> the filer's record in data/edgar-filer-profile.yaml."""
+    return {f["cik"]: f for f in _load(PROFILE)["filers"]}
+
+
+def other_names(cik):
+    f = _profiles().get(cik) or {}
+    out = list(f.get("former_names") or [])
+    for co in f.get("co_registrants") or []:
+        out += [co["name"], *(co.get("former_names") or [])]
+    return tuple(out)
+
+
+@functools.lru_cache(maxsize=None)
 def _side_table():
     """exhibit id -> (side, basis), for every exhibit of the two lenses."""
-    return {r["id"]: side_of(r["filer"], r["supplier"], r["customer"])
+    return {r["id"]: side_of(r["filer"], r["supplier"], r["customer"], other_names(r["cik"]))
             for name in LENSES.values() for r in _load(name)["readings"]}
 
 
@@ -166,6 +207,75 @@ def side_note(recs, unit="relationships", roles=("customer", "supplier")):
             "filer-is-supplier split every figure by that. It is the seat the sample was drawn from, worked "
             "out from names, not a reading of whose paper it is or whom a term favours: a difference between "
             "the two says the lens mixes two populations, and which one fits the deal is for the user.")
+
+
+# -------------------------------------------------------------------------------- industry
+
+# The filer's industry, from the SIC code EDGAR holds for the registrant. Three groups, fixed
+# before any figure was split by them: the two industries that file most of these agreements,
+# and the rest. A code is the registrant's own, assigned when it first registered: a company
+# that has changed its business may still carry the old one.
+def industry_of(sic):
+    """'technology', 'life-sciences' or 'other' for a four-digit SIC code; None without one."""
+    if not sic:
+        return None
+    n = int(sic)
+    if 3570 <= n <= 3579 or 3660 <= n <= 3679 or 7370 <= n <= 7379 or 4800 <= n <= 4899:
+        return "technology"           # computers, communications equipment, semiconductors, software and data services, telecoms
+    if 2830 <= n <= 2836 or n == 3826 or 3840 <= n <= 3851 or n in (8071, 8731, 8734):
+        return "life-sciences"        # drugs and biologics, laboratory and medical instruments, labs, research
+    return "other"
+
+
+INDUSTRY_WORDS = {
+    "technology": "a technology company (SIC 357x computers, 366x-367x communications equipment and "
+                  "semiconductors, 737x software and data services, 48xx communications)",
+    "life-sciences": "a life sciences company (SIC 283x drugs and biologics, 3826 and 384x-385x laboratory "
+                     "and medical instruments, 8071 laboratories, 8731 and 8734 research and testing)",
+    "other": "a company in any other industry (the largest groups: finance, health services, vehicles, "
+             "machinery)",
+}
+
+
+@functools.lru_cache(maxsize=None)
+def _industry_table():
+    """exhibit id -> the industry group of its filer, None where EDGAR holds no code."""
+    prof = _profiles()
+    return {r["id"]: industry_of((prof.get(r["cik"]) or {}).get("sic"))
+            for name in LENSES.values() for r in _load(name)["readings"]}
+
+
+def industry(rec):
+    """The industry of a relationship's filer: one group on every exhibit, or None (no code, or
+    two parties in different industries each filed a copy)."""
+    table = _industry_table()
+    groups = {table.get(e) for e in rec["exhibits"]}
+    return groups.pop() if len(groups) == 1 else None
+
+
+def industry_strata(recs):
+    return {f"filer-industry-{g}": [r for r in recs if industry(r) == g] for g in INDUSTRY_WORDS}
+
+
+def industry_definitions(recs):
+    st = industry_strata(recs)
+    rest = len(recs) - sum(len(v) for v in st.values())
+    tail = f"; {rest} in no group (no industry code on EDGAR, or filed from two industries)" if rest else ""
+    return {k: f"Filed by {INDUSTRY_WORDS[k.removeprefix('filer-industry-')]}, n={len(v)}{tail}"
+            for k, v in st.items()}
+
+
+def industry_note(recs, unit="relationships"):
+    st = {k.removeprefix("filer-industry-"): len(v) for k, v in industry_strata(recs).items()}
+    return (f"WHOSE INDUSTRY: the sample is the companies that file, not the companies that contract. Of "
+            f"{len(recs)} {unit}, {st['technology']} were filed by a technology company, "
+            f"{st['life-sciences']} by a life sciences company and {st['other']} by a company in another "
+            f"industry ({len(recs) - sum(st.values())} in no group), by the industry code EDGAR holds for the "
+            f"filer (data/{PROFILE}). The strata filer-industry-technology, filer-industry-life-sciences and "
+            "filer-industry-other split every figure by that. It is the FILER's industry, not the "
+            "agreement's subject and not the other party's: a drug company's cloud contract is in "
+            "life sciences. Nothing here measures the filer's size; a contract is material more easily "
+            "to a small company, so small filers are over-represented by an unmeasured amount.")
 
 
 # ------------------------------------------------------------------------------- redaction
@@ -273,15 +383,15 @@ def redaction_note(recs, unit="relationships"):
 # ---------------------------------------------------------------- what the builders call
 
 def strata(recs):
-    return {**side_strata(recs), **redaction_strata(recs)}
+    return {**side_strata(recs), **redaction_strata(recs), **industry_strata(recs)}
 
 
 def definitions(recs, roles=("customer", "supplier")):
-    return {**side_definitions(recs, roles), **redaction_definitions(recs)}
+    return {**side_definitions(recs, roles), **redaction_definitions(recs), **industry_definitions(recs)}
 
 
 def notes(recs, unit="relationships", roles=("customer", "supplier")):
-    return [side_note(recs, unit, roles), redaction_note(recs, unit)]
+    return [side_note(recs, unit, roles), redaction_note(recs, unit), industry_note(recs, unit)]
 
 
 # ----------------------------------------------------------------------------- the commands
@@ -329,6 +439,75 @@ def collect(cache):
     print(f"{len(rows)} exhibits written to data/{REDACTION}")
 
 
+_BLOCK = re.compile(r"\n(?=(?:FILER|SUBJECT COMPANY|FILED BY|ISSUER|REPORTING-OWNER):)")
+
+
+def parse_header(raw):
+    """The registrants named in a filing's header: [{cik, name, sic, sic_name, former_names}]."""
+    out = []
+    for block in _BLOCK.split(raw)[1:]:
+        cik = re.search(r"CENTRAL INDEX KEY:\s*(\d+)", block)
+        name = re.search(r"COMPANY CONFORMED NAME:\s*([^\n]+)", block)
+        if not (cik and name):
+            continue
+        sic = re.search(r"STANDARD INDUSTRIAL CLASSIFICATION:\s*([^\n\[]*)\[(\d{4})\]", block)
+        former = []
+        for f in re.findall(r"FORMER CONFORMED NAME:\s*([^\n]+)", block):
+            if f.strip() not in former:
+                former.append(f.strip())
+        row = {"cik": int(cik.group(1)), "name": name.group(1).strip()}
+        if sic:
+            row.update(sic=sic.group(2), sic_name=sic.group(1).strip())
+        if former:
+            row["former_names"] = former
+        out.append(row)
+    return out
+
+
+def collect_filers(cache):
+    sys.path.insert(0, HERE)
+    import html
+
+    import edgar_client
+    latest = {}
+    for name in LENSES.values():
+        for r in _load(name)["readings"]:
+            acc = r["id"].split(":")[0]
+            if r["cik"] not in latest or (r["filed"], acc) > latest[r["cik"]]:
+                latest[r["cik"]] = (r["filed"], acc)
+    rows = []
+    for cik, (_filed, acc) in sorted(latest.items()):
+        url = (f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc.replace('-', '')}/"
+               f"{acc}-index-headers.html")
+        regs = parse_header(html.unescape(edgar_client.get(url, cache).decode("utf-8", "replace")))
+        own = next((r for r in regs if r["cik"] == cik), None)
+        row = {"cik": cik, "filing": acc}
+        if own:
+            row.update({k: v for k, v in own.items() if k != "cik"})
+        co = [{k: v for k, v in r.items() if k in ("name", "former_names")} for r in regs if r["cik"] != cik]
+        if co:
+            row["co_registrants"] = co
+        rows.append(row)
+        if len(rows) % 50 == 0:
+            print(f"{len(rows)} filers read", flush=True)
+    head = {
+        "what": "what EDGAR's filing header holds about each filer of an exhibit read for the 2022-onward "
+                "services and technology lens and the licence and distribution lens: industry code, former "
+                "names and co-registrants; see scripts/edgar_covariates.py",
+        "collected": str(__import__("datetime").date.today()),
+        "source": "the header of the most recent filing an exhibit of the two lenses came from "
+                  "(<accession>-index-headers.html under /Archives/edgar/data), one request a filer",
+        "limits": ["The industry code is the registrant's own and is not revised when its business changes.",
+                   "A filer with no code (a new shell, a trust) is in no industry stratum.",
+                   "Former names are those EDGAR records for the registrant; a subsidiary that signed under "
+                   "its own, unrelated name is not among them.",
+                   "Nothing here is the filer's size."],
+        "filers": rows}
+    with open(os.path.join(DATA, PROFILE), "w") as fh:
+        yaml.safe_dump(head, fh, sort_keys=False, width=110, allow_unicode=True)
+    print(f"{len(rows)} filers written to data/{PROFILE}")
+
+
 def show():
     red = _load(REDACTION)["exhibits"]
     print("REDACTION, per exhibit:", dict(collections.Counter(
@@ -339,6 +518,8 @@ def show():
         print(f"FILER SIDE, per exhibit ({lens}):",
               dict(collections.Counter(f"{a} by {b}" if a else "unplaced"
                                        for a, b in (_side_table()[r["id"]] for r in rs))))
+        print(f"INDUSTRY, per exhibit ({lens}):",
+              dict(collections.Counter(str(_industry_table()[r["id"]]) for r in rs)))
 
 
 def main():
@@ -346,10 +527,14 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("collect", help="fetch each exhibit once and count its omission marks")
     c.add_argument("--cache", default=".edgar-cache")
+    f = sub.add_parser("collect-filers", help="fetch one filing header a filer: industry code and former names")
+    f.add_argument("--cache", default=".edgar-cache")
     sub.add_parser("show", help="the counts behind the strata")
     args = ap.parse_args()
     if args.cmd == "collect":
         collect(args.cache)
+    elif args.cmd == "collect-filers":
+        collect_filers(args.cache)
     else:
         show()
 

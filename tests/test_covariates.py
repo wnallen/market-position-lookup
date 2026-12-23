@@ -1,7 +1,8 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # Copyright (C) 2026 Warren Allen. Part of market-position-lookup; see LICENSE and NOTICE.
-"""The two covariates of a filed exhibit (scripts/edgar_covariates.py): the side that filed it
-and whether terms were omitted from it. Both split every figure of the filed-agreement lenses."""
+"""The covariates of a filed exhibit (scripts/edgar_covariates.py): the side that filed it,
+whether terms were omitted from it, and the filer's industry. Each splits every figure of the
+filed-agreement lenses."""
 import os
 import subprocess
 import sys
@@ -15,7 +16,7 @@ import edgar_covariates as ec  # noqa: E402
 
 with open(os.path.join(ROOT, "data", "market-index.yaml")) as fh:
     IX = yaml.load(fh, Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))
-NEW = (*ec.SIDE_STRATA, *ec.REDACTION_STRATA)
+NEW = (*ec.SIDE_STRATA, *ec.REDACTION_STRATA, *ec.INDUSTRY_STRATA)
 
 
 def run(*args):
@@ -54,11 +55,61 @@ class FilerSide(unittest.TestCase):
         self.assertEqual(ec.side_of("Aclarion, Inc.", "The Regents of the University of California", "Nocimed, LLC"),
                          ("customer", "institution"))
 
+    def test_a_former_name_or_a_co_registrant_places_a_filer_its_own_name_could_not(self):
+        args = ("Invivyd, Inc.  (IVVD)", "WuXi Biologics (Hong Kong) Limited", "Adagio Therapeutics, Inc.")
+        self.assertEqual(ec.side_of(*args), (None, None))
+        self.assertEqual(ec.side_of(*args, ("Adagio Therapeutics, Inc.",)), ("customer", "former-name"))
+        # an acquisition company is placed by the target it files with, never by a shared word
+        self.assertEqual(ec.side_of("Ares Acquisition Corp II  (AACT)", "Kodiak Robotics, Inc.",
+                                    "Fountainhead Logistics LLC", ("Kodiak Robotics, Inc.",)),
+                         ("supplier", "former-name"))
+        # a filer its own name matched to BOTH parties stays unplaced whatever it used to be called
+        self.assertEqual(ec.side_of("MARRIOTT INTERNATIONAL INC /MD/", "Marriott International, Inc.",
+                                    "Marriott Vacations Worldwide Corporation", ("NEW MARRIOTT MI INC",)),
+                         (None, None))
+        # other names that point both ways place nothing
+        self.assertEqual(ec.side_of("Zed Holdings", "Alpha Widgets Inc", "Bravo Gadgets LLC",
+                                    ("Alpha Widgets Inc", "Bravo Gadgets LLC")), (None, None))
+        # the rule only ever adds: what the first rules place, the profile does not move
+        by_basis = [b for _s, b in ec._side_table().values()]
+        self.assertEqual(by_basis.count("former-name"), 20)
+
     def test_a_relationship_whose_exhibits_disagree_is_in_neither_stratum(self):
         table = ec._side_table()
         ids = {s: next(e for e, (side, _b) in table.items() if side == s) for s in ("supplier", "customer")}
         self.assertEqual(ec.side({"exhibits": [ids["supplier"]]}), "supplier")
         self.assertIsNone(ec.side({"exhibits": list(ids.values())}))
+
+
+class Industry(unittest.TestCase):
+    def test_a_code_falls_in_one_of_three_groups(self):
+        for sic, want in (("7372", "technology"), ("3674", "technology"), ("4813", "technology"),
+                          ("2834", "life-sciences"), ("3841", "life-sciences"), ("8731", "life-sciences"),
+                          ("6199", "other"), ("3711", "other"), ("8000", "other"), (None, None), ("", None)):
+            self.assertEqual(ec.industry_of(sic), want, sic)
+
+    def test_the_header_is_read_per_registrant(self):
+        raw = ("<SEC-HEADER>\nFILER:\n\n\tCOMPANY DATA:\t\n\t\tCOMPANY CONFORMED NAME:\t\t\tAcme Acquisition Corp\n"
+               "\t\tCENTRAL INDEX KEY:\t\t\t0000000011\n\t\tSTANDARD INDUSTRIAL CLASSIFICATION:\tBLANK CHECKS [6770]\n"
+               "\n\tFORMER COMPANY:\t\n\t\tFORMER CONFORMED NAME:\tOld Acme Corp\n\t\tDATE OF NAME CHANGE:\t20200101\n"
+               "\nFILER:\n\n\tCOMPANY DATA:\t\n\t\tCOMPANY CONFORMED NAME:\t\t\tTarget Robotics, Inc.\n"
+               "\t\tCENTRAL INDEX KEY:\t\t\t0000000022\n</SEC-HEADER>")
+        self.assertEqual(ec.parse_header(raw), [
+            {"cik": 11, "name": "Acme Acquisition Corp", "sic": "6770", "sic_name": "BLANK CHECKS",
+             "former_names": ["Old Acme Corp"]},
+            {"cik": 22, "name": "Target Robotics, Inc."}])
+
+    def test_every_filer_of_both_lenses_has_a_profile(self):
+        prof = ec._profiles()
+        ciks = {r["cik"] for name in ec.LENSES.values() for r in ec._load(name)["readings"]}
+        self.assertEqual(ciks, set(prof))
+        self.assertGreaterEqual(sum(1 for f in prof.values() if f.get("sic")), 0.95 * len(prof))
+
+    def test_a_relationship_filed_from_two_industries_is_in_no_group(self):
+        table = ec._industry_table()
+        ids = {g: next(e for e, x in table.items() if x == g) for g in ("technology", "life-sciences")}
+        self.assertEqual(ec.industry({"exhibits": [ids["technology"]]}), "technology")
+        self.assertIsNone(ec.industry({"exhibits": list(ids.values())}))
 
 
 class Redaction(unittest.TestCase):
@@ -106,27 +157,31 @@ class InTheIndex(unittest.TestCase):
             self.assertLessEqual(set(NEW), set(c["strata_definitions"]), cid)
             self.assertTrue(any(n.startswith("WHOSE FILING") for n in c["calibration_notes"]), cid)
             self.assertTrue(any(n.startswith("OMITTED TERMS") for n in c["calibration_notes"]), cid)
+            self.assertTrue(any(n.startswith("WHOSE INDUSTRY") for n in c["calibration_notes"]), cid)
         for pid, p in IX["positions"].items():
             if p["corpus"] not in split:
                 continue
             self.assertLessEqual(set(NEW), set(p["strata"]), pid)
             if p["kind"] == "presence":
                 a = p["strata"]["all"]
-                for pair in (ec.SIDE_STRATA, ec.REDACTION_STRATA):
-                    x, y = (p["strata"][k] for k in pair)
-                    # two halves never hold more than the whole: what could not be placed is in neither
-                    self.assertLessEqual(x["n"] + y["n"], a["n"], pid)
-                    self.assertLessEqual(x["present"] + y["present"], a["present"], pid)
+                for group in (ec.SIDE_STRATA, ec.REDACTION_STRATA, ec.INDUSTRY_STRATA):
+                    parts = [p["strata"][k] for k in group]
+                    # the parts never hold more than the whole: what could not be placed is in none
+                    self.assertLessEqual(sum(x["n"] for x in parts), a["n"], pid)
+                    self.assertLessEqual(sum(x["present"] for x in parts), a["present"], pid)
 
     def test_the_counts_are_the_ones_the_notes_give(self):
         ex10 = IX["positions"]["edgar-ex10-cap-on-liability"]["strata"]
-        self.assertEqual([ex10[k]["n"] for k in NEW], [125, 66, 149, 125])
+        self.assertEqual([ex10[k]["n"] for k in NEW], [130, 68, 149, 125, 70, 59, 141])
         ld = IX["positions"]["edgar-ld-audit-rights"]["strata"]
-        self.assertEqual([ld[k]["n"] for k in NEW], [106, 60, 137, 105])
+        self.assertEqual([ld[k]["n"] for k in NEW], [109, 62, 137, 105, 22, 130, 85])
         _rc, out = run("query", "edgar-ex10-early-termination-for-convenience")
         self.assertIn("DIVERGENCE  stratum 'filer-is-supplier' differs materially", out)
         _rc, out = run("query", "edgar-ld-insurance")
         self.assertIn("DIVERGENCE  stratum 'filed-in-full' differs materially", out)
+
+        _rc, out = run("query", "edgar-ex10-ip-ownership-assignment")
+        self.assertIn("DIVERGENCE  stratum 'filer-industry-life-sciences' differs materially", out)
 
     def test_a_split_reads_like_any_other_stratum(self):
         rc, out = run("query", "edgar-ex10-cap-on-liability", "--stratum", "filer-is-customer")

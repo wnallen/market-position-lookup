@@ -7,6 +7,42 @@ that were not published; the candidates table in `README.md` carries their concl
 
 - **Unreleased**
 
+  - **2026-12-23** — The filed-agreement lenses are split by which party filed and by whether
+    terms were omitted. No count or percentage changed and no position was added or removed
+    (355 across 23 corpora); 528 position-strata were added.
+    *Why.* An audit found the index blind to two things about its own sample. A contract is on
+    EDGAR because one party found it material, and that is the customer for some agreements and
+    the supplier for others; and filers leave figures out under Item 601(b)(10)(iv), which the
+    readings recorded only inside quotes.
+    *How.* `scripts/edgar_covariates.py`, and `sample_strata`, `sample_definitions` and
+    `sample_notes` in `build_index_ex10_edgar.py`, which the fourteen `EX-10` builders now call in
+    place of the `signed_*` functions they wrap. (1) Filer side, at build time, from `filer`,
+    `supplier` and `customer` in the readings, by three rules tried in order: the names match
+    (company forms, tickers and state suffixes aside); the first distinctive word matches one
+    party only (five letters or more, not a common word, not an acquisition company); the other
+    party is a university, research foundation or government body. A filer matching both parties,
+    or neither, is unplaced; a relationship whose exhibits disagree is in neither stratum. 191
+    of 275 services and technology relationships are placed (125 customer, 66 supplier) and 166
+    of 242 licence and distribution relationships (106 licensee side, 60 licensor side). (2)
+    Omitted terms: `collect` fetched each of the 646 exhibits once from EDGAR (declared contact,
+    cached, under 2 requests a second) and counted bracketed asterisk marks, lone `[*]` marks,
+    bare asterisk runs and an omission legend in the filed text, into
+    `data/edgar-exhibit-redaction.yaml`. An exhibit has terms omitted with a legend, or with at
+    least 2 bracketed marks, 3 lone marks or 5 bare runs; a mark after a contact or account word
+    is not counted (a personal detail, not a term), nor is a blank in an unsigned form. 149 of
+    275 and 137 of 242 relationships have terms omitted; one 37-word exhibit could not be scanned.
+    *What it shows.* Where the supplier filed, early termination for convenience is 47% against
+    70% where the customer did, late-payment interest 34% against 58%, IP ownership assignment
+    45% against 66%. Agreements with omitted terms are longer (median 11,000 words against
+    7,400 in services and technology, 12,100 against 5,400 in licence and distribution) and carry more of many clauses: insurance in
+    licence and distribution agreements 78% against 36%, control of the defence of an indemnity
+    71% against 44%. 34 pairs of strata differ by 15 points or more and print DIVERGENCE.
+    *Not done.* About three in ten relationships are unplaced, most of them filed by a parent
+    or an acquisition company under an unrelated name; placing them needs ownership data the
+    repository does not hold. The legend and mark patterns were checked by reading the borderline
+    exhibits, not against a labelled set. The side says who filed, not who drafted or whom a term
+    favours. Neither covariate is yet used by `review_contract.py` or the vendor view.
+
   - **2026-12-22** — Confidence now asks how a figure was checked; seven screened readings
     are floors; "2022 onward" is split by the year signed. No count or percentage changed and
     no position was added or removed (355 across 23 corpora); 264 position-strata were added.

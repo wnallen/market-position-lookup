@@ -348,6 +348,24 @@ page still matches the index.
   against 79%), assignment to an affiliate (60% | 45%), a customer indemnity in technology
   agreements (91% | 74%), and insurance (50% | 77%) and audit rights (66% | 82%) in licence
   and distribution agreements.
+- **Whose filing, and what was left out:** two covariates of a filed exhibit that no rubric
+  reads split every position of the same fourteen corpora (`scripts/edgar_covariates.py`).
+  `filer-is-customer` and `filer-is-supplier` say which party put the agreement on EDGAR, worked
+  out from the names the readings hold by three fixed rules (the filer's name matches one party;
+  its first distinctive word does; or the other party is a university or public body): 125
+  against 66 of the 275 services and technology relationships (84 not placed) and 106 against
+  60 of the 242 licence and distribution relationships (76 not placed). A filer that is a parent
+  under an unrelated name stays unplaced: nothing is placed from recall of who owns whom. It is
+  the seat the sample was drawn from, not a reading of whose paper it is or whom a term favours.
+  `terms-omitted` and `filed-in-full` say whether the filer left terms out under Item
+  601(b)(10)(iv): each of the 646 exhibits was fetched once and its omission marks and legend
+  counted in the filed text (`data/edgar-exhibit-redaction.yaml`; marks hiding a contact detail
+  are not counted). 149 of 275 and 137 of 242 relationships have terms omitted. Those are the
+  longer agreements and carry more of many clauses (insurance in licence and distribution
+  agreements 78% against 36%), so the split shows two populations, not an effect of omission;
+  for a NUMBER it is a warning that the values on file are the ones filers chose to show.
+  Early termination for convenience is 70% where the customer filed and 47% where the supplier
+  did; late-payment interest 58% against 34%.
 - **Measurement kinds (schema 1.2):** every corpus declares how its numbers were measured —
   `expert-annotated` (ContractNLI, CUAD, cap layer, MAUD), `model-extracted` (vendor corpus),
   `census` (estate), `declared` (LEDGAR: a contract counts only when it HEADS a paragraph
@@ -481,6 +499,7 @@ market-position-lookup/               # the repository, named for the skill
 │   ├── ex10-reader-audit.json        # per-field agreement with CUAD: which fields passed
 │   ├── edgar-licdist-manifest.yaml   # 1,534 EX-10 exhibits found by the name of a licence or distribution agreement: title, family, duplicates
 │   ├── edgar-licdist-readings.yaml   # the model readers' answers and quotes for 269 licence and distribution exhibits
+│   ├── edgar-exhibit-redaction.yaml  # omission marks and legends counted in the filed text of those 646 exhibits
 │   ├── licdist-calibration-readings.yaml # the same readers on 94 CUAD licence and distribution contracts, beside CUAD's expert labels
 │   ├── licdist-reader-audit.json     # per-field agreement with CUAD, pooled and by draw: which fields passed
 │   ├── licdist-yes-check.yaml        # every "yes" behind two lean-high licdist fields, reread from its quote: clear, arguable or not
@@ -585,6 +604,7 @@ market-position-lookup/               # the repository, named for the skill
     ├── build_index_ledgar.py         # LEDGAR declared-prevalence fragment + CUAD calibration
     ├── personal_data.py              # keeps individuals out of exemplars and exhibit titles (pattern check)
     ├── edgar_client.py               # throttled, cached SEC EDGAR client (declared contact required)
+    ├── edgar_covariates.py           # filer side (from names) and omitted terms (counted in the filed text) as strata
     ├── harvest_edgar.py              # lists, downloads, titles and de-duplicates an EDGAR exhibit population (network)
     ├── merger_reader.py              # pattern reader: MAE definition, interim covenants, tail period, specific performance, knowledge
     ├── vendor_sla_rescore.py         # prepare | collect | apply | show: the corpus-wide SLA re-score (obligation and remedy)
@@ -660,6 +680,7 @@ has the current figures.
 | SLA detail, named vendors | v0.17.0 | Vendors named behind every figure; DPAs and SLAs read; four SLA detail positions |
 | SEC-filed signed agreements | v0.18.0 | Ten EDGAR exhibits read as signed-agreement cases; EDGAR survey and client |
 | Evidence grade, screened floors and signing-year strata | Unreleased (2026-12-22) | No count or percentage moved. `CONFIDENCE` is HIGH only with an expert anchor: the 155 positions checked by a second model reader alone, or not checked, never print HIGH (36 did), and every read prints a `VALIDATION` line (`validation` in `--json`). Seven keyword-screened positions whose recall was tested on 0 to 4 agreements are read as floors, like LEDGAR's. "2022 onward" is the filing window, so the fourteen `EX-10` corpora carry the strata `signed-2022-plus` and `signed-pre-2022` (63 of 275 services and technology relationships were signed before 2022) and say "filed 2022 onward" in their names |
+| Filer-side and omitted-terms strata | Unreleased (2026-12-23) | No count or percentage moved. Every position of the fourteen filed-agreement corpora gains the strata `filer-is-customer`, `filer-is-supplier`, `terms-omitted` and `filed-in-full` (528 position-strata) and two calibration notes; `scripts/edgar_covariates.py` works the side out from names and counts omission marks in the filed text of all 646 exhibits |
 | Licence and distribution agreements, 2022 on | Unreleased (2026-12-21) | 269 `EX-10` licence, distribution, reseller and franchise exhibits model-read, every screened one within the word limit (242 relationships): 11 CUAD categories as `edgar-ld-*` positions (corpus `edgar-licdist-2022`), strata `licensing` and `distribution-reseller` by CUAD's title rule; reader checked blind on 94 CUAD contracts of the same families in two draws; eight categories withheld; four flagged as leaning high or low, and every yes of liquidated damages and IP ownership reread |
 | Indemnity terms and acceptance in signed agreements | Unreleased (2026-12-19) | The 275 relationships read again for an indemnity's own limit, the general cap, a basket, claim notice, late notice, control of the defence, consent to settle, an acceptance procedure, deemed acceptance and exit after repeated failure: 12 `edgar-ex10-*` positions (corpus `edgar-ex10-indemnity-acceptance-2022`); the acceptance gap closed and the indemnity-cap gap narrowed to amounts. Not yet part of `review_contract.py` |
 | Non-disparagement in signed agreements | Unreleased (2026-12-21) | The 275 relationships screened for a fixed word list and the passages read for a covenant on statements and whether it binds both: 2 `edgar-ex10-*` positions (corpus `edgar-ex10-nondisparagement-2022`); the screen and reader scored against CUAD's experts on all 510 contracts, and the CUAD-scope term withheld at 87% agreement. Not yet part of `review_contract.py` |

@@ -545,7 +545,7 @@ def build(into):
             "all": f"All {len(recs)} commercial relationships with governing terms on file",
             "technology": f"Software, cloud, data, compute, platform or outsourced technology services, n={len(st['technology'])}",
             "other-services": f"Other services (clinical, logistics, administration, marketing), n={len(st['other-services'])}",
-            **clauses.first.signed_definitions(recs)},
+            **clauses.first.sample_definitions(recs)},
         "calibration_notes": [
             "SCREENED, THEN MODEL-READ: every exhibit was searched for fixed word lists, one per term; only passages "
             f"near a match were read ({audit['screen']['exhibits_screened']} of {audit['screen']['exhibits']} "
@@ -563,7 +563,7 @@ def build(into):
             "transition assistance is paid) are shares of agreements with the term, never of all.",
             "Population: what public companies filed as material and what the searches found; exhibits over 45,000 "
             "words were never read by the first lens. The unit is a relationship between two parties.",
-            clauses.first.signed_note(recs)
+            *clauses.first.sample_notes(recs)
         ],
     }
     if into:

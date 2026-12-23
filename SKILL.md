@@ -149,7 +149,7 @@ CALIBRATION lines are never a substitute for it, nor it for them.
 | An NDA provision; strata and vintages; public-target M&A deal points | `nda-*`, `cuad-*`, `maud-*` | Strata, and the expert-annotated corpora |
 | A private-target stock, equity or asset purchase | `edgar-pd-*` (never `maud-*`) | Private-target purchase agreements |
 | Governing law | `cuad-governing-law`, `vendor-governing-law` | Governing law |
-| What parties SIGN for services and technology; the signed-year, filer-side, omitted-terms and filer-industry strata | `edgar-ex10-*` | Signed services and technology agreements |
+| What parties SIGN for services and technology; the signed-year, filer-side, omitted-terms, filer-industry and filer-size strata | `edgar-ex10-*` | Signed services and technology agreements |
 | A licence, distribution, reseller or franchise agreement | `edgar-ld-*` (quote `licensing` or `distribution-reseller`, never `all`) | Licence and distribution agreements |
 | Cap multiple, carve-outs, super-cap, indemnities, breach notice, service levels in signed technology deals | `edgar-tech-*` | Signed technology terms |
 | Termination, cure, assignment, mediation, insurance, key personnel, residuals in signed deals | `edgar-ex10-clauses-2022` | Termination, assignment, disputes, insurance, personnel |
@@ -530,7 +530,7 @@ Canonical version for this skill: **v0.32.0**. `CHANGELOG.md` is the record of e
 release (what changed, and the figures that moved) and must not contradict this line; read it
 there when the history matters, not here.
 
-- **v0.32.0** — 279 -> 355 positions across 23 corpora; no older figure restated. Eleven later readings of the signed agreements and the licence and distribution lens; confidence graded by validation and screened readings read as floors; filed-agreement strata by year signed, filer side, omitted terms and filer industry; `query --context` and the LENSES gate; `review_contract.py` reads all fifteen services rubrics; per-lens routing, the workbench guide and the rebuild recipe moved to `references/`.
+- **v0.32.0** — 279 -> 355 positions across 23 corpora; no older figure restated. Eleven later readings of the signed agreements and the licence and distribution lens; confidence graded by validation and screened readings read as floors; filed-agreement strata by year signed, filer side, omitted terms, filer industry and filer size; `query --context` and the LENSES gate; `review_contract.py` reads all fifteen services rubrics; per-lens routing, the workbench guide and the rebuild recipe moved to `references/`.
 - **v0.31.0** — first tagged public release; 234 -> 279 positions across 12 corpora: single-contract review, private-target deal terms, signed-agreement clauses, residuals and data terms; licence `AGPL-3.0-only`.
 - **v0.30.0** — signed technology terms (`edgar-tech-*`); 209 -> 234 positions, nothing else moved.
 - **v0.29.0** — counterparty view (`vendor NAME`, `moves`); no figure moved.

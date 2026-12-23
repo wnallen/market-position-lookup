@@ -16,7 +16,7 @@ import edgar_covariates as ec  # noqa: E402
 
 with open(os.path.join(ROOT, "data", "market-index.yaml")) as fh:
     IX = yaml.load(fh, Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))
-NEW = (*ec.SIDE_STRATA, *ec.REDACTION_STRATA, *ec.INDUSTRY_STRATA)
+NEW = (*ec.SIDE_STRATA, *ec.REDACTION_STRATA, *ec.INDUSTRY_STRATA, *ec.SIZE_STRATA)
 
 
 def run(*args):
@@ -79,6 +79,31 @@ class FilerSide(unittest.TestCase):
         ids = {s: next(e for e, (side, _b) in table.items() if side == s) for s in ("supplier", "customer")}
         self.assertEqual(ec.side({"exhibits": [ids["supplier"]]}), "supplier")
         self.assertIsNone(ec.side({"exhibits": list(ids.values())}))
+
+
+class Size(unittest.TestCase):
+    def test_a_category_falls_in_one_of_two_groups_or_neither(self):
+        for cat, want in ((["Large accelerated filer"], "large"),
+                          (["Non-accelerated filer", "Smaller reporting company"], "smaller"),
+                          (["Emerging growth company"], "smaller"),
+                          (["Accelerated filer", "Smaller reporting company"], "smaller"),
+                          (["Accelerated filer"], None), ([], None), (None, None)):
+            self.assertEqual(ec.size_of(cat), want, cat)
+
+    def test_the_submissions_path_is_the_only_one_fetched_from_the_data_host(self):
+        import edgar_client
+        self.assertTrue(edgar_client.allowed(edgar_client.SUBMISSIONS.format(31667)))
+        for url in ("https://data.sec.gov/api/xbrl/companyfacts/CIK0000031667.json",
+                    "https://data.sec.gov/submissions/CIK31667.json",
+                    "http://data.sec.gov/submissions/CIK0000031667.json"):
+            self.assertFalse(edgar_client.allowed(url), url)
+
+    def test_the_profile_keeps_the_category_and_nothing_else_of_the_record(self):
+        rows = ec._load(ec.PROFILE)["filers"]
+        self.assertGreater(sum(1 for r in rows if r.get("category")), 440)
+        self.assertLessEqual({k for r in rows for k in r},
+                             {"cik", "filing", "name", "sic", "sic_name", "former_names", "co_registrants",
+                              "category"})
 
 
 class Industry(unittest.TestCase):
@@ -164,7 +189,7 @@ class InTheIndex(unittest.TestCase):
             self.assertLessEqual(set(NEW), set(p["strata"]), pid)
             if p["kind"] == "presence":
                 a = p["strata"]["all"]
-                for group in (ec.SIDE_STRATA, ec.REDACTION_STRATA, ec.INDUSTRY_STRATA):
+                for group in (ec.SIDE_STRATA, ec.REDACTION_STRATA, ec.INDUSTRY_STRATA, ec.SIZE_STRATA):
                     parts = [p["strata"][k] for k in group]
                     # the parts never hold more than the whole: what could not be placed is in none
                     self.assertLessEqual(sum(x["n"] for x in parts), a["n"], pid)
@@ -172,9 +197,9 @@ class InTheIndex(unittest.TestCase):
 
     def test_the_counts_are_the_ones_the_notes_give(self):
         ex10 = IX["positions"]["edgar-ex10-cap-on-liability"]["strata"]
-        self.assertEqual([ex10[k]["n"] for k in NEW], [130, 68, 149, 125, 70, 59, 141])
+        self.assertEqual([ex10[k]["n"] for k in NEW], [130, 68, 149, 125, 70, 59, 141, 39, 201])
         ld = IX["positions"]["edgar-ld-audit-rights"]["strata"]
-        self.assertEqual([ld[k]["n"] for k in NEW], [109, 62, 137, 105, 22, 130, 85])
+        self.assertEqual([ld[k]["n"] for k in NEW], [109, 62, 137, 105, 22, 130, 85, 23, 183])
         _rc, out = run("query", "edgar-ex10-early-termination-for-convenience")
         self.assertIn("DIVERGENCE  stratum 'filer-is-supplier' differs materially", out)
         _rc, out = run("query", "edgar-ld-insurance")
@@ -182,6 +207,9 @@ class InTheIndex(unittest.TestCase):
 
         _rc, out = run("query", "edgar-ex10-ip-ownership-assignment")
         self.assertIn("DIVERGENCE  stratum 'filer-industry-life-sciences' differs materially", out)
+        _rc, out = run("query", "edgar-ex10-audit-rights")
+        self.assertIn("DIVERGENCE  stratum 'filer-size-large' differs materially", out)
+        self.assertIn("HOW LARGE A FILER", out)
 
     def test_a_split_reads_like_any_other_stratum(self):
         rc, out = run("query", "edgar-ex10-cap-on-liability", "--stratum", "filer-is-customer")

@@ -41,6 +41,7 @@ import functools
 import os
 import re
 import sys
+import urllib.error
 
 import yaml
 
@@ -53,6 +54,7 @@ _LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
 
 SIDE_STRATA = ("filer-is-customer", "filer-is-supplier")
 REDACTION_STRATA = ("terms-omitted", "filed-in-full")
+SIZE_STRATA = ("filer-size-large", "filer-size-smaller")
 INDUSTRY_STRATA = ("filer-industry-technology", "filer-industry-life-sciences", "filer-industry-other")
 
 
@@ -274,8 +276,66 @@ def industry_note(recs, unit="relationships"):
             f"filer (data/{PROFILE}). The strata filer-industry-technology, filer-industry-life-sciences and "
             "filer-industry-other split every figure by that. It is the FILER's industry, not the "
             "agreement's subject and not the other party's: a drug company's cloud contract is in "
-            "life sciences. Nothing here measures the filer's size; a contract is material more easily "
-            "to a small company, so small filers are over-represented by an unmeasured amount.")
+            "life sciences.")
+
+
+# ------------------------------------------------------------------------------- filer size
+
+def size_of(category):
+    """'large', 'smaller' or None for the filer categories EDGAR lists. 'large' is a large
+    accelerated filer (public float of $700 million or more). 'smaller' is a smaller reporting
+    company, a non-accelerated filer or an emerging growth company. An accelerated filer with
+    none of those labels (float between the two), and a filer with no category, is in neither."""
+    cats = {c.lower() for c in category or ()}
+    if "large accelerated filer" in cats:
+        return "large"
+    if cats & {"smaller reporting company", "non-accelerated filer", "emerging growth company"}:
+        return "smaller"
+    return None
+
+
+SIZE_WORDS = {
+    "large": "a large accelerated filer (public float of $700 million or more)",
+    "smaller": "a smaller reporting company, a non-accelerated filer or an emerging growth company",
+}
+
+
+@functools.lru_cache(maxsize=None)
+def _size_table():
+    prof = _profiles()
+    return {r["id"]: size_of((prof.get(r["cik"]) or {}).get("category"))
+            for name in LENSES.values() for r in _load(name)["readings"]}
+
+
+def size(rec):
+    """The size group of a relationship's filer: one group on every exhibit, else None."""
+    table = _size_table()
+    groups = {table.get(e) for e in rec["exhibits"]}
+    return groups.pop() if len(groups) == 1 else None
+
+
+def size_strata(recs):
+    return {f"filer-size-{g}": [r for r in recs if size(r) == g] for g in SIZE_WORDS}
+
+
+def size_definitions(recs):
+    st = size_strata(recs)
+    rest = len(recs) - sum(len(v) for v in st.values())
+    return {k: f"Filed by a company EDGAR now lists as {SIZE_WORDS[k.removeprefix('filer-size-')]}, "
+               f"n={len(v)}; {rest} in neither group" for k, v in st.items()}
+
+
+def size_note(recs, unit="relationships"):
+    st = {k.removeprefix("filer-size-"): len(v) for k, v in size_strata(recs).items()}
+    return (f"HOW LARGE A FILER: a contract is material more easily to a small company, so small filers "
+            f"are over-represented. Of {len(recs)} {unit}, {st['large']} were filed by a company EDGAR now "
+            f"lists as a large accelerated filer (public float of $700 million or more) and {st['smaller']} "
+            f"by a smaller reporting company, a non-accelerated filer or an emerging growth company "
+            f"({len(recs) - sum(st.values())} in neither: an accelerated filer between the two, or no "
+            f"category on record, as for a company that has stopped reporting). The strata "
+            "filer-size-large and filer-size-smaller split every figure by that. It is the category EDGAR "
+            "holds TODAY, not the filer's size when the agreement was signed or filed, and it is the "
+            "filer's size only: the other party may be far larger or smaller.")
 
 
 # ------------------------------------------------------------------------------- redaction
@@ -383,15 +443,18 @@ def redaction_note(recs, unit="relationships"):
 # ---------------------------------------------------------------- what the builders call
 
 def strata(recs):
-    return {**side_strata(recs), **redaction_strata(recs), **industry_strata(recs)}
+    return {**side_strata(recs), **redaction_strata(recs), **industry_strata(recs),
+            **size_strata(recs)}
 
 
 def definitions(recs, roles=("customer", "supplier")):
-    return {**side_definitions(recs, roles), **redaction_definitions(recs), **industry_definitions(recs)}
+    return {**side_definitions(recs, roles), **redaction_definitions(recs), **industry_definitions(recs),
+            **size_definitions(recs)}
 
 
 def notes(recs, unit="relationships", roles=("customer", "supplier")):
-    return [side_note(recs, unit, roles), redaction_note(recs, unit), industry_note(recs, unit)]
+    return [side_note(recs, unit, roles), redaction_note(recs, unit), industry_note(recs, unit),
+            size_note(recs, unit)]
 
 
 # ----------------------------------------------------------------------------- the commands
@@ -508,6 +571,35 @@ def collect_filers(cache):
     print(f"{len(rows)} filers written to data/{PROFILE}")
 
 
+def collect_size(cache):
+    """Add each filer's CURRENT filer category, from EDGAR's submissions record, to the profile."""
+    sys.path.insert(0, HERE)
+    import json
+
+    import edgar_client
+    with open(os.path.join(DATA, PROFILE)) as fh:
+        head = yaml.load(fh, Loader=_LOADER)
+    for n, row in enumerate(head["filers"], 1):
+        try:
+            rec = json.loads(edgar_client.get(edgar_client.SUBMISSIONS.format(row["cik"]), cache))
+        except urllib.error.HTTPError:          # a 404: EDGAR holds no record under that number
+            row.pop("category", None)
+            continue
+        cat = [c.strip() for c in re.split(r"<br\s*/?>", rec.get("category") or "") if c.strip()]
+        row.pop("category", None)
+        if cat:
+            row["category"] = cat
+        if n % 50 == 0:
+            print(f"{n} filers read", flush=True)
+    head["size_collected"] = str(__import__("datetime").date.today())
+    head["size_source"] = ("the `category` field of the filer's record at data.sec.gov/submissions, one "
+                           "request a filer; nothing else of that record is kept")
+    head["limits"] = [x for x in head["limits"] if x != "Nothing here is the filer's size."]
+    with open(os.path.join(DATA, PROFILE), "w") as fh:
+        yaml.safe_dump(head, fh, sort_keys=False, width=110, allow_unicode=True)
+    print(collections.Counter("; ".join(r.get("category", ["(none)"])) for r in head["filers"]))
+
+
 def show():
     red = _load(REDACTION)["exhibits"]
     print("REDACTION, per exhibit:", dict(collections.Counter(
@@ -518,6 +610,8 @@ def show():
         print(f"FILER SIDE, per exhibit ({lens}):",
               dict(collections.Counter(f"{a} by {b}" if a else "unplaced"
                                        for a, b in (_side_table()[r["id"]] for r in rs))))
+        print(f"SIZE, per exhibit ({lens}):",
+              dict(collections.Counter(str(_size_table()[r["id"]]) for r in rs)))
         print(f"INDUSTRY, per exhibit ({lens}):",
               dict(collections.Counter(str(_industry_table()[r["id"]]) for r in rs)))
 
@@ -527,6 +621,8 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("collect", help="fetch each exhibit once and count its omission marks")
     c.add_argument("--cache", default=".edgar-cache")
+    z = sub.add_parser("collect-size", help="fetch each filer's record once: its current filer category")
+    z.add_argument("--cache", default=".edgar-cache")
     f = sub.add_parser("collect-filers", help="fetch one filing header a filer: industry code and former names")
     f.add_argument("--cache", default=".edgar-cache")
     sub.add_parser("show", help="the counts behind the strata")
@@ -535,6 +631,8 @@ def main():
         collect(args.cache)
     elif args.cmd == "collect-filers":
         collect_filers(args.cache)
+    elif args.cmd == "collect-size":
+        collect_size(args.cache)
     else:
         show()
 

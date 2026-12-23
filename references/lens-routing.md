@@ -69,9 +69,15 @@ Added v0.32.0: the same positions also carry `filer-industry-technology`,
 `filer-industry-life-sciences` and `filer-industry-other`, from the industry code EDGAR holds for
 the FILER (not the agreement's subject and not the other party). Quote one when the user names their
 industry and it clears the gate; say it is the filer's industry; report a DIVERGENCE line that names
-one (IP ownership assignment, insurance and early termination for convenience differ most). Nothing
-measures the filer's size: small filers are over-represented by an unmeasured amount, so say so when
-the user is a large enterprise.
+one (IP ownership assignment, insurance and early termination for convenience differ most).
+`filer-size-large` (a large accelerated filer: public float of $700 million or more) and
+`filer-size-smaller` (a smaller reporting company, non-accelerated filer or emerging growth company)
+split the same positions by the filer category EDGAR lists. Small filers dominate the sample (201
+of 275 relationships against 39 large), so when the user is, or faces, a large public company quote
+`filer-size-large` beside `all` wherever it clears the gate (it does not on the licence and
+distribution lens: 23). Say every time: it is the category EDGAR holds TODAY, not at signing; it is
+the filer's size, never the other party's; and large filers' agreements differ in kind as well as
+in size, so the gap is not an effect of size alone.
 
 ## Licence and distribution agreements (`edgar-ld-*`)
 

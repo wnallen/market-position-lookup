@@ -380,8 +380,16 @@ page still matches the index.
   subject. Twenty-two presence figures differ by 15 points or more between two groups of 30 or
   more: IP ownership assignment is 81% where a life sciences company filed and 44% where a
   technology company did; insurance in licence and distribution agreements 79% against 40%
-  elsewhere. The filer's size is not measured: a contract is material more easily to a small
-  company, so small filers are over-represented by an unmeasured amount.
+  elsewhere.
+  `filer-size-large` and `filer-size-smaller` split them by the filer category EDGAR lists
+  today (`category` in the same file, from EDGAR's submissions record; 446 of 492 filers have
+  one): 39 relationships filed by a large accelerated filer against 201 by a smaller reporting
+  company, non-accelerated filer or emerging growth company, of 275 (35 in neither), and 23
+  against 183 of 242. A contract is material more easily to a small company, and the split
+  shows it: five in six placed relationships come from the smaller group. Nineteen presence
+  figures differ by 15 points or more between the two: a dispute escalation step 74% against
+  30%, audit rights 90% against 59%, a right to withhold disputed amounts 72% against 45%. It
+  is today's category, not the filer's size at signing, and never the other party's.
 - **Measurement kinds (schema 1.2):** every corpus declares how its numbers were measured —
   `expert-annotated` (ContractNLI, CUAD, cap layer, MAUD), `model-extracted` (vendor corpus),
   `census` (estate), `declared` (LEDGAR: a contract counts only when it HEADS a paragraph
@@ -516,7 +524,7 @@ market-position-lookup/               # the repository, named for the skill
 │   ├── edgar-licdist-manifest.yaml   # 1,534 EX-10 exhibits found by the name of a licence or distribution agreement: title, family, duplicates
 │   ├── edgar-licdist-readings.yaml   # the model readers' answers and quotes for 269 licence and distribution exhibits
 │   ├── edgar-exhibit-redaction.yaml  # omission marks and legends counted in the filed text of those 646 exhibits
-│   ├── edgar-filer-profile.yaml      # industry code, former names and co-registrants of their 492 filers, from EDGAR's filing headers
+│   ├── edgar-filer-profile.yaml      # industry code, former names, co-registrants and current filer category of their 492 filers, from EDGAR
 │   ├── licdist-calibration-readings.yaml # the same readers on 94 CUAD licence and distribution contracts, beside CUAD's expert labels
 │   ├── licdist-reader-audit.json     # per-field agreement with CUAD, pooled and by draw: which fields passed
 │   ├── licdist-yes-check.yaml        # every "yes" behind two lean-high licdist fields, reread from its quote: clear, arguable or not
@@ -624,7 +632,7 @@ market-position-lookup/               # the repository, named for the skill
     ├── build_index_ledgar.py         # LEDGAR declared-prevalence fragment + CUAD calibration
     ├── personal_data.py              # keeps individuals out of exemplars and exhibit titles (pattern check)
     ├── edgar_client.py               # throttled, cached SEC EDGAR client (declared contact required)
-    ├── edgar_covariates.py           # filer side (from names), omitted terms (counted in the filed text) and filer industry (SIC) as strata
+    ├── edgar_covariates.py           # filer side (from names), omitted terms (counted in the filed text), filer industry (SIC) and filer size (filer category) as strata
     ├── harvest_edgar.py              # lists, downloads, titles and de-duplicates an EDGAR exhibit population (network)
     ├── merger_reader.py              # pattern reader: MAE definition, interim covenants, tail period, specific performance, knowledge
     ├── vendor_sla_rescore.py         # prepare | collect | apply | show: the corpus-wide SLA re-score (obligation and remedy)
@@ -700,7 +708,7 @@ has the current figures.
 | SLA detail, named vendors | v0.17.0 | Vendors named behind every figure; DPAs and SLAs read; four SLA detail positions |
 | SEC-filed signed agreements | v0.18.0 | Ten EDGAR exhibits read as signed-agreement cases; EDGAR survey and client |
 | Evidence grade, screened floors and signing-year strata | v0.32.0 (2026-12-22) | No count or percentage moved. `CONFIDENCE` is HIGH only with an expert anchor: the 155 positions checked by a second model reader alone, or not checked, never print HIGH (36 did), and every read prints a `VALIDATION` line (`validation` in `--json`). Seven keyword-screened positions whose recall was tested on 0 to 4 agreements are read as floors, like LEDGAR's. "2022 onward" is the filing window, so the fourteen `EX-10` corpora carry the strata `signed-2022-plus` and `signed-pre-2022` (63 of 275 services and technology relationships were signed before 2022) and say "filed 2022 onward" in their names |
-| Deal context, one-provision answers and the review's later readings | v0.32.0 (2026-12-23) | No count or percentage moved. `query --context` narrows a term to one kind of agreement; candidates that are all lenses on one concept answer as `LENSES` (exit 0) instead of `AMBIGUOUS`; a short alias inside a longer term no longer answers for it; `tests/fixtures/retrieval-cases.yaml` holds what a phrasing must resolve to. Force majeure in commercial agreements is a known gap (17). Every position of the fourteen filed-agreement corpora gains three filer-industry strata (396 position-strata) and a former name or co-registrant places 20 more exhibits (`data/edgar-filer-profile.yaml`). `review_contract.py` reads the ten later lens groups: fifteen rubrics for a services agreement |
+| Deal context, one-provision answers and the review's later readings | v0.32.0 (2026-12-23) | No count or percentage moved. `query --context` narrows a term to one kind of agreement; candidates that are all lenses on one concept answer as `LENSES` (exit 0) instead of `AMBIGUOUS`; a short alias inside a longer term no longer answers for it; `tests/fixtures/retrieval-cases.yaml` holds what a phrasing must resolve to. Force majeure in commercial agreements is a known gap (17). Every position of the fourteen filed-agreement corpora gains three filer-industry and two filer-size strata (660 position-strata) and a former name or co-registrant places 20 more exhibits (`data/edgar-filer-profile.yaml`). `review_contract.py` reads the ten later lens groups: fifteen rubrics for a services agreement |
 | Filer-side and omitted-terms strata | v0.32.0 (2026-12-23) | No count or percentage moved. Every position of the fourteen filed-agreement corpora gains the strata `filer-is-customer`, `filer-is-supplier`, `terms-omitted` and `filed-in-full` (528 position-strata) and two calibration notes; `scripts/edgar_covariates.py` works the side out from names and counts omission marks in the filed text of all 646 exhibits |
 | Licence and distribution agreements, 2022 on | v0.32.0 (2026-12-21) | 269 `EX-10` licence, distribution, reseller and franchise exhibits model-read, every screened one within the word limit (242 relationships): 11 CUAD categories as `edgar-ld-*` positions (corpus `edgar-licdist-2022`), strata `licensing` and `distribution-reseller` by CUAD's title rule; reader checked blind on 94 CUAD contracts of the same families in two draws; eight categories withheld; four flagged as leaning high or low, and every yes of liquidated damages and IP ownership reread |
 | Indemnity terms and acceptance in signed agreements | v0.32.0 (2026-12-19) | The 275 relationships read again for an indemnity's own limit, the general cap, a basket, claim notice, late notice, control of the defence, consent to settle, an acceptance procedure, deemed acceptance and exit after repeated failure: 12 `edgar-ex10-*` positions (corpus `edgar-ex10-indemnity-acceptance-2022`); the acceptance gap closed and the indemnity-cap gap narrowed to amounts. Part of `review_contract.py` since 2026-12-23 |

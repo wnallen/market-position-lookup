@@ -11,7 +11,7 @@ that were not published; the candidates table in `README.md` carries their concl
 
   - **2026-12-23** — Deal context for a query, one-provision answers, filer industry, and the
     review's later readings. No count or percentage of an `all` stratum changed and no position
-    was added or removed (355 across 23 corpora); 396 position-strata were added and two
+    was added or removed (355 across 23 corpora); 660 position-strata were added and two
     filer-side strata gained members.
     *Why:* thirty everyday phrasings were put to `query`; seventeen came back AMBIGUOUS, most
     because the same provision is measured in several corpora, and one ("indemnification for IP
@@ -44,8 +44,15 @@ that were not published; the candidates table in `README.md` carries their concl
     distribution agreements 79% against 40% other). The former-name rule placed 20 exhibits:
     filer side is now 130 customer and 68 supplier of 275 (was 125 and 66; 77 not placed, was
     84) and 109 and 62 of 242 (was 106 and 60), so the figures of those four strata moved.
-    *Not done:* the filer's SIZE (needs EDGAR's submissions host, which this build could not
-    reach). Placing the remaining filers from subsidiary lists (EX-21): EDGAR's full-text search
+    (9) Filer size: `edgar_covariates.py collect-size` reads the `category` field of each filer's
+    record at `data.sec.gov/submissions` (446 of 492 have one; nothing else of the record is
+    kept) and the same positions gain `filer-size-large` (a large accelerated filer) and
+    `filer-size-smaller` (a smaller reporting company, non-accelerated filer or emerging growth
+    company): 39 against 201 of the 275 services and technology relationships, 23 against 183
+    of the 242 licence and distribution relationships. Nineteen presence figures differ by 15
+    points or more between the two (dispute escalation 74% against 30%; audit rights 90% against
+    59%). The category is the one EDGAR holds today, not the filer's size at signing.
+    *Not done:* Placing the remaining filers from subsidiary lists (EX-21): EDGAR's full-text search
     answered 403 partway and the run stopped, as the client's rule requires. Recall of the seven
     screened floors on 30 agreements with the term, and a reading of commercial force majeure:
     both need whole-text reading of the 295 exhibits and were not run. The human spot-check

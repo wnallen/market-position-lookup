@@ -421,5 +421,88 @@
   "positive_agreement": 0.8
  },
  "sample": 300,
- "what": "the two blind readings of the GSA sample compared; no expert labels exist for these terms"
+ "values": {
+  "breach_notification_hours": {
+   "compared": 10,
+   "given": 26,
+   "indexable": false,
+   "label": "Breach notification deadline \u2014 magnitude (hours)",
+   "pair_agreement": 1.0,
+   "same": 10,
+   "unit": "hours"
+  },
+  "cap_basis": {
+   "compared": 72,
+   "given": 272,
+   "indexable": true,
+   "label": "Liability cap basis",
+   "pair_agreement": 0.9306,
+   "same": 67,
+   "unit": null
+  },
+  "cap_lookback_months": {
+   "compared": 40,
+   "given": 171,
+   "indexable": true,
+   "label": "Liability cap fee lookback \u2014 magnitude (months)",
+   "pair_agreement": 1.0,
+   "same": 40,
+   "unit": "months"
+  },
+  "customer_data_training": {
+   "compared": 76,
+   "given": 285,
+   "indexable": true,
+   "label": "Training on customer data",
+   "pair_agreement": 1.0,
+   "same": 76,
+   "unit": null
+  },
+  "customer_tfc_source": {
+   "compared": 73,
+   "given": 277,
+   "indexable": true,
+   "label": "Customer termination for convenience: where the right comes from",
+   "pair_agreement": 0.9589,
+   "same": 70,
+   "unit": null
+  },
+  "renewal_notice_days": {
+   "compared": 4,
+   "given": 17,
+   "indexable": false,
+   "label": "Non-renewal notice \u2014 magnitude (days)",
+   "pair_agreement": 1.0,
+   "same": 4,
+   "unit": "days"
+  },
+  "sla_max_credit_pct": {
+   "compared": 10,
+   "given": 30,
+   "indexable": false,
+   "label": "SLA maximum service credit \u2014 magnitude (percent)",
+   "pair_agreement": 1.0,
+   "same": 10,
+   "unit": "percent"
+  },
+  "sla_plan_scope": {
+   "compared": 21,
+   "given": 61,
+   "indexable": true,
+   "label": "SLA coverage: all paid plans or named plans only",
+   "pair_agreement": 0.9524,
+   "same": 20,
+   "unit": null
+  },
+  "sla_uptime_pct": {
+   "compared": 21,
+   "given": 61,
+   "indexable": true,
+   "label": "SLA uptime commitment \u2014 magnitude (percent)",
+   "pair_agreement": 1.0,
+   "same": 21,
+   "unit": "percent"
+  }
+ },
+ "what": "the two blind readings of the GSA agreements compared; no expert labels exist for these terms"
 }

@@ -72,6 +72,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import build_index_ex10_edgar as ex10  # noqa: E402
 import build_index_vendor as biv  # noqa: E402
+import gsa_detail  # noqa: E402
 import ota_sync  # noqa: E402
 import vendor_second_reading as vsr  # noqa: E402
 
@@ -259,7 +260,8 @@ def audit():
            "quotes_not_found": {"first": sum(len(r["quotes_not_found"]) for r in first["readings"]),
                                 "second": sum(len(r["quotes_not_found"]) for r in second["readings"])},
            "indexable": [k for k, f in fields.items() if f["indexable"]],
-           "fields": fields}
+           "fields": fields,
+           "values": gsa_detail.audit_values(first["readings"], second["readings"])}
     with open(AUDIT, "w") as fh:
         json.dump(out, fh, indent=1, sort_keys=True)
         fh.write("\n")
@@ -285,7 +287,8 @@ def build(into):
                "strata": {"all": {"n": yes + no, "present": yes, "absent": no,
                                   "unclear_excluded": n - yes - no,
                                   "prevalence": round(yes / (yes + no), 4),
-                                  "wilson95": [round(lo, 4), round(hi, 4)]}},
+                                  "wilson95": [round(lo, 4), round(hi, 4)]},
+                          **gsa_detail.paper_strata(readings, key)},
                "caveat": (f"MODEL-READ, with no expert check: none exists for these terms. A second reader of a "
                           f"different model read {f['read_twice']} of the {n} agreements again, blind; on the "
                           f"{f['compared']} where both decided this term they agreed on {f['pair_agreement']:.0%} "
@@ -313,6 +316,7 @@ def build(into):
         if exs:
             pos["exemplars"] = exs
         positions[f"gsa-csa-{key.replace('_', '-')}"] = pos
+    positions.update(gsa_detail.value_positions(readings, a["values"], CORPUS_ID, known, a["read_twice"]))
     corpus = {
         "name": "GSA-approved Commercial Supplier Agreements (Carahsoft schedule), 2026",
         "measurement": "model-extracted",
@@ -325,7 +329,9 @@ def build(into):
         "contract_type": "software and cloud manufacturers' supplier agreements as approved for federal buyers",
         "fields_passed": len(positions),
         "fields_failed": [k for k in FIELDS if k not in a["indexable"]],
-        "strata_definitions": {"all": f"All {n} agreements; each rate is over the files that decide the term"},
+        "strata_definitions": {"all": f"All {n} agreements; each rate is over the files that decide the term",
+                               **gsa_detail.strata_definitions(readings)},
+        "values_withheld": [k for k, f in a["values"].items() if not f["indexable"]],
         "calibration_notes": [
             "MODEL-READ with no expert labels. The check is a second, blind reader of a different model on "
             f"{a['read_twice']} of the {n}: a field is indexed at {PAIR_AGREEMENT:.0%} agreement on at least "

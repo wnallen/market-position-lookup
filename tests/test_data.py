@@ -1288,8 +1288,30 @@ class NdaCorpus(unittest.TestCase):
                 self.assertGreaterEqual(f["compared"], g.MIN_COMPARED, key)
                 self.assertGreaterEqual(f["present"] + f["absent"], g.MIN_DECIDED, key)
         mine = {k: p for k, p in IX["positions"].items() if p["corpus"] == g.CORPUS_ID}
-        self.assertEqual(sorted(mine), sorted(f"gsa-csa-{k.replace('_', '-')}" for k in a["indexable"]))
+        import gsa_detail as gd
+        want = [f"gsa-csa-{k.replace('_', '-')}" for k in a["indexable"]]
+        want += [f"gsa-csa-{gd.VALUES[k][0]}" for k, f in a["values"].items() if f["indexable"]]
+        self.assertEqual(sorted(mine), sorted(want))
         self.assertTrue(mine)
+        # the value fields and the kinds of paper: recomputed from the readings and the committed tags
+        self.assertEqual(a["values"], gd.audit_values(first["readings"], second["readings"]))
+        tg = gd.tags()
+        self.assertEqual(set(tg), set(one))
+        self.assertEqual({t["paper"] for t in tg.values()}, set(gd.KINDS))
+        for k, f in a["values"].items():
+            if f["indexable"]:
+                self.assertGreaterEqual(f["given"], gd.MIN_VALUES, k)
+                self.assertGreaterEqual(f["compared"], gd.MIN_COMPARED, k)
+                self.assertGreaterEqual(f["pair_agreement"], gd.PAIR_AGREEMENT, k)
+        src = mine["gsa-csa-customer-tfc-source"]["strata"]["all"]
+        calls = [gd.tfc_source(r, tg) for r in first["readings"]]
+        self.assertEqual(src["counts"], {c: calls.count(c) for c in src["counts"]})
+        self.assertEqual(src["n"] + src["unclear_excluded"], len(drawn))
+        for key in a["indexable"]:
+            st = mine[f"gsa-csa-{key.replace('_', '-')}"]["strata"]
+            parts = [st[f"paper-{k}"] for k in gd.KINDS]
+            self.assertEqual(sum(p["present"] for p in parts), st["all"]["present"], key)
+            self.assertEqual(sum(p["absent"] for p in parts), st["all"]["absent"], key)
         for key in a["indexable"]:
             st = mine[f"gsa-csa-{key.replace('_', '-')}"]["strata"]["all"]
             self.assertEqual((st["present"], st["absent"]), (a["fields"][key]["present"], a["fields"][key]["absent"]))

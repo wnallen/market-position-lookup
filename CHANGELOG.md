@@ -5,6 +5,31 @@ figures that moved. The canonical current version is the one named in `SKILL.md`
 name two working files, `references/corpus-roadmap.md` and `references/corpus-candidates.md`,
 that were not published; the candidates table in `README.md` carries their conclusions.
 
+- **v0.40.0** (2026-12-24) — GSA agreements: kinds of paper, where termination comes from, and the
+  values. 397 -> 403 positions, 27 corpora. Nothing was read again; only `gsa-csa-2026` moved, and
+  none of its eighteen 'all' figures changed.
+
+  - Rules committed before anything was counted (`scripts/gsa_detail.py`). What had been seen: how
+    many files contain each marker phrase.
+  - Kinds of paper, a pattern match on each file's text (`data/gsa-csa-file-tags.yaml`): 47 carry a
+    government rider, 230 have no rider but are written for a federal buyer, 23 are commercial paper
+    as it stands. Each presence position has a stratum for each. The riders explain much of what
+    looked like federal drafting: automatic renewal 0 of 47 under a rider, 10 of 208 federalized, 6
+    of 22 commercial-form; unilateral amendment 2 of 46, 77 of 225, 3 of 20; publicity 1 of 47, 77 of
+    224, 5 of 20. The commercial-form stratum is under the floor and prints no rate.
+  - `gsa-csa-customer-tfc-source`: of 277 files, the right is in the supplier's own words in 47,
+    reached only by a citation to FAR 52.212-4 or its GSA counterpart in 67, and not granted in 163;
+    23 fit none. Under a rider it is by citation in 42 of 46. The two readings give the same class in
+    70 of 73. 'Not granted' describes the supplier's paper: every schedule order carries the clause.
+  - Values the readers had already given, indexed where the first reader gave thirty and the two
+    readers give the same value in 90% of at least fifteen: cap basis (fees over a lookback 162,
+    fees paid 81, greater-of 14, other 13, fixed 2 of 272; readers identical in 67 of 72), lookback
+    months (12 in 160 of 171), uptime percentage (median 99.9, 61 agreements), SLA plan scope (all
+    paid plans in 60 of 61) and training on customer data (not addressed in 254 of 285, opt-in 16,
+    permitted 8, no training 7).
+  - Withheld: breach-notice hours (26 values), renewal-notice days (17), largest SLA credit (30
+    values, but only 10 compared).
+
 - **v0.39.0** (2026-12-24) — GSA-approved supplier agreements, read whole. 394 -> 397 positions, 27
   corpora. Only `gsa-csa-2026` moved.
 

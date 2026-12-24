@@ -49,7 +49,7 @@ import sys
 import yaml
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import build_index_ex10 as ex10  # noqa: E402
+import build_index_ex10_edgar as ex10  # noqa: E402
 import build_index_vendor as biv  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
@@ -204,7 +204,7 @@ def _stats(rows, key, unit, tg):
     vals = [value(r, key, tg) for r in rows]
     given = [v for v in vals if v is not None]
     if unit:
-        nums = [float(v) for v in given]
+        nums = sorted(float(v) for v in given)
         if not nums:
             return {"n_present": 0, "n_parsed": 0}
         return biv.distribution_stats(nums, unit, n_present=len(nums), ndigits=3 if unit == "percent" else 1)

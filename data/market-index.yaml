@@ -1968,13 +1968,23 @@ corpora:
     license: facts extracted from publicly posted agreements; quotes are brief excerpts for audit
     n_documents: 300
     contract_type: software and cloud manufacturers' supplier agreements as approved for federal buyers
-    fields_passed: 18
+    fields_passed: 24
     fields_failed:
     - output_ownership
     - output_ip_indemnity
     - model_deprecation_notice
     strata_definitions:
       all: All 300 agreements; each rate is over the files that decide the term
+      paper-rider: 'The 47 files that carry a government rider over the manufacturer''s terms (a pattern match on
+        the text: data/gsa-csa-file-tags.yaml)'
+      paper-federalized: 'The 230 files with no rider whose terms are written for a federal buyer (a pattern match
+        on the text: data/gsa-csa-file-tags.yaml)'
+      paper-commercial-form: 'The 23 files that are the manufacturer''s commercial paper as it stands (a pattern
+        match on the text: data/gsa-csa-file-tags.yaml)'
+    values_withheld:
+    - breach_notification_hours
+    - renewal_notice_days
+    - sla_max_credit_pct
     calibration_notes:
     - 'MODEL-READ with no expert labels. The check is a second, blind reader of a different model on 80 of the 300:
       a field is indexed at 90% agreement on at least 15 calls both readers decided. It is an upper bound on accuracy.'
@@ -67629,6 +67639,33 @@ positions:
         wilson95:
         - 0.9117
         - 0.9655
+      paper-rider:
+        n: 44
+        present: 42
+        absent: 2
+        unclear_excluded: 3
+        prevalence: 0.9545
+        wilson95:
+        - 0.8487
+        - 0.9874
+      paper-federalized:
+        n: 222
+        present: 212
+        absent: 10
+        unclear_excluded: 8
+        prevalence: 0.955
+        wilson95:
+        - 0.9191
+        - 0.9754
+      paper-commercial-form:
+        n: 22
+        present: 18
+        absent: 4
+        unclear_excluded: 1
+        prevalence: 0.8182
+        wilson95:
+        - 0.6148
+        - 0.9269
     caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
       read 80 of the 300 agreements again, blind; on the 77 where both decided this term they agreed on 100% (first
       reader found it in 72, second in 72, both in 72). Two readers who agree in error are not detected, the figure
@@ -67673,6 +67710,33 @@ positions:
         wilson95:
         - 0.0359
         - 0.0918
+      paper-rider:
+        n: 47
+        present: 0
+        absent: 47
+        unclear_excluded: 0
+        prevalence: 0.0
+        wilson95:
+        - 0.0
+        - 0.0756
+      paper-federalized:
+        n: 208
+        present: 10
+        absent: 198
+        unclear_excluded: 22
+        prevalence: 0.0481
+        wilson95:
+        - 0.0263
+        - 0.0862
+      paper-commercial-form:
+        n: 22
+        present: 6
+        absent: 16
+        unclear_excluded: 1
+        prevalence: 0.2727
+        wilson95:
+        - 0.1315
+        - 0.4815
     caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
       read 80 of the 300 agreements again, blind; on the 70 where both decided this term they agreed on 99% (first
       reader found it in 4, second in 5, both in 4). Two readers who agree in error are not detected, the figure
@@ -67718,6 +67782,33 @@ positions:
         wilson95:
         - 0.212
         - 0.3275
+      paper-rider:
+        n: 5
+        present: 5
+        absent: 0
+        unclear_excluded: 42
+        prevalence: 1.0
+        wilson95:
+        - 0.5655
+        - 1.0
+      paper-federalized:
+        n: 197
+        present: 49
+        absent: 148
+        unclear_excluded: 33
+        prevalence: 0.2487
+        wilson95:
+        - 0.1936
+        - 0.3135
+      paper-commercial-form:
+        n: 20
+        present: 5
+        absent: 15
+        unclear_excluded: 3
+        prevalence: 0.25
+        wilson95:
+        - 0.1119
+        - 0.4687
     caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
       read 80 of the 300 agreements again, blind; on the 55 where both decided this term they agreed on 100% (first
       reader found it in 11, second in 11, both in 11). Two readers who agree in error are not detected, the figure
@@ -67762,6 +67853,33 @@ positions:
         wilson95:
         - 0.0053
         - 0.0347
+      paper-rider:
+        n: 47
+        present: 0
+        absent: 47
+        unclear_excluded: 0
+        prevalence: 0.0
+        wilson95:
+        - 0.0
+        - 0.0756
+      paper-federalized:
+        n: 225
+        present: 2
+        absent: 223
+        unclear_excluded: 5
+        prevalence: 0.0089
+        wilson95:
+        - 0.0024
+        - 0.0318
+      paper-commercial-form:
+        n: 20
+        present: 2
+        absent: 18
+        unclear_excluded: 3
+        prevalence: 0.1
+        wilson95:
+        - 0.0279
+        - 0.301
     caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
       read 80 of the 300 agreements again, blind; on the 79 where both decided this term they agreed on 100% (first
       reader found it in 1, second in 1, both in 1). Two readers who agree in error are not detected, the figure
@@ -67806,6 +67924,33 @@ positions:
         wilson95:
         - 0.0095
         - 0.0444
+      paper-rider:
+        n: 46
+        present: 0
+        absent: 46
+        unclear_excluded: 1
+        prevalence: 0.0
+        wilson95:
+        - 0.0
+        - 0.0771
+      paper-federalized:
+        n: 224
+        present: 6
+        absent: 218
+        unclear_excluded: 6
+        prevalence: 0.0268
+        wilson95:
+        - 0.0123
+        - 0.0572
+      paper-commercial-form:
+        n: 20
+        present: 0
+        absent: 20
+        unclear_excluded: 3
+        prevalence: 0.0
+        wilson95:
+        - 0.0
+        - 0.1611
     caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
       read 80 of the 300 agreements again, blind; on the 77 where both decided this term they agreed on 100% (first
       reader found it in 0, second in 0, both in 0). Two readers who agree in error are not detected, the figure
@@ -67850,6 +67995,33 @@ positions:
         wilson95:
         - 0.6645
         - 0.7683
+      paper-rider:
+        n: 44
+        present: 32
+        absent: 12
+        unclear_excluded: 3
+        prevalence: 0.7273
+        wilson95:
+        - 0.5815
+        - 0.8365
+      paper-federalized:
+        n: 220
+        present: 162
+        absent: 58
+        unclear_excluded: 10
+        prevalence: 0.7364
+        wilson95:
+        - 0.6744
+        - 0.7902
+      paper-commercial-form:
+        n: 21
+        present: 11
+        absent: 10
+        unclear_excluded: 2
+        prevalence: 0.5238
+        wilson95:
+        - 0.3237
+        - 0.7166
     caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
       read 80 of the 300 agreements again, blind; on the 75 where both decided this term they agreed on 99% (first
       reader found it in 61, second in 60, both in 60). Two readers who agree in error are not detected, the figure
@@ -67895,6 +68067,33 @@ positions:
         wilson95:
         - 0.9558
         - 0.9905
+      paper-rider:
+        n: 44
+        present: 44
+        absent: 0
+        unclear_excluded: 3
+        prevalence: 1.0
+        wilson95:
+        - 0.9197
+        - 1.0
+      paper-federalized:
+        n: 226
+        present: 220
+        absent: 6
+        unclear_excluded: 4
+        prevalence: 0.9735
+        wilson95:
+        - 0.9433
+        - 0.9878
+      paper-commercial-form:
+        n: 21
+        present: 21
+        absent: 0
+        unclear_excluded: 2
+        prevalence: 1.0
+        wilson95:
+        - 0.8454
+        - 1.0
     caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
       read 80 of the 300 agreements again, blind; on the 77 where both decided this term they agreed on 100% (first
       reader found it in 76, second in 76, both in 76). Two readers who agree in error are not detected, the figure
@@ -67939,6 +68138,33 @@ positions:
         wilson95:
         - 0.226
         - 0.3286
+      paper-rider:
+        n: 44
+        present: 3
+        absent: 41
+        unclear_excluded: 3
+        prevalence: 0.0682
+        wilson95:
+        - 0.0235
+        - 0.1823
+      paper-federalized:
+        n: 224
+        present: 73
+        absent: 151
+        unclear_excluded: 6
+        prevalence: 0.3259
+        wilson95:
+        - 0.2679
+        - 0.3898
+      paper-commercial-form:
+        n: 20
+        present: 3
+        absent: 17
+        unclear_excluded: 3
+        prevalence: 0.15
+        wilson95:
+        - 0.0524
+        - 0.3604
     caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
       read 80 of the 300 agreements again, blind; on the 76 where both decided this term they agreed on 99% (first
       reader found it in 20, second in 21, both in 20). Two readers who agree in error are not detected, the figure
@@ -67983,6 +68209,33 @@ positions:
         wilson95:
         - 0.2364
         - 0.3396
+      paper-rider:
+        n: 47
+        present: 1
+        absent: 46
+        unclear_excluded: 0
+        prevalence: 0.0213
+        wilson95:
+        - 0.0038
+        - 0.1111
+      paper-federalized:
+        n: 224
+        present: 77
+        absent: 147
+        unclear_excluded: 6
+        prevalence: 0.3438
+        wilson95:
+        - 0.2847
+        - 0.4081
+      paper-commercial-form:
+        n: 20
+        present: 5
+        absent: 15
+        unclear_excluded: 3
+        prevalence: 0.25
+        wilson95:
+        - 0.1119
+        - 0.4687
     caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
       read 80 of the 300 agreements again, blind; on the 78 where both decided this term they agreed on 100% (first
       reader found it in 18, second in 18, both in 18). Two readers who agree in error are not detected, the figure
@@ -68029,6 +68282,33 @@ positions:
         wilson95:
         - 0.0399
         - 0.0966
+      paper-rider:
+        n: 44
+        present: 1
+        absent: 43
+        unclear_excluded: 3
+        prevalence: 0.0227
+        wilson95:
+        - 0.004
+        - 0.1181
+      paper-federalized:
+        n: 223
+        present: 17
+        absent: 206
+        unclear_excluded: 7
+        prevalence: 0.0762
+        wilson95:
+        - 0.0481
+        - 0.1187
+      paper-commercial-form:
+        n: 21
+        present: 0
+        absent: 21
+        unclear_excluded: 2
+        prevalence: 0.0
+        wilson95:
+        - 0.0
+        - 0.1546
     caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
       read 80 of the 300 agreements again, blind; on the 77 where both decided this term they agreed on 100% (first
       reader found it in 4, second in 4, both in 4). Two readers who agree in error are not detected, the figure
@@ -68075,6 +68355,33 @@ positions:
         wilson95:
         - 0.1949
         - 0.3009
+      paper-rider:
+        n: 39
+        present: 5
+        absent: 34
+        unclear_excluded: 8
+        prevalence: 0.1282
+        wilson95:
+        - 0.056
+        - 0.2671
+      paper-federalized:
+        n: 193
+        present: 54
+        absent: 139
+        unclear_excluded: 37
+        prevalence: 0.2798
+        wilson95:
+        - 0.2212
+        - 0.3469
+      paper-commercial-form:
+        n: 18
+        present: 2
+        absent: 16
+        unclear_excluded: 5
+        prevalence: 0.1111
+        wilson95:
+        - 0.031
+        - 0.328
     caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
       read 80 of the 300 agreements again, blind; on the 67 where both decided this term they agreed on 99% (first
       reader found it in 21, second in 22, both in 21). Two readers who agree in error are not detected, the figure
@@ -68122,6 +68429,33 @@ positions:
         wilson95:
         - 0.267
         - 0.3794
+      paper-rider:
+        n: 42
+        present: 5
+        absent: 37
+        unclear_excluded: 5
+        prevalence: 0.119
+        wilson95:
+        - 0.0519
+        - 0.25
+      paper-federalized:
+        n: 201
+        present: 76
+        absent: 125
+        unclear_excluded: 29
+        prevalence: 0.3781
+        wilson95:
+        - 0.314
+        - 0.4468
+      paper-commercial-form:
+        n: 19
+        present: 3
+        absent: 16
+        unclear_excluded: 4
+        prevalence: 0.1579
+        wilson95:
+        - 0.0552
+        - 0.3757
     caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
       read 80 of the 300 agreements again, blind; on the 70 where both decided this term they agreed on 99% (first
       reader found it in 24, second in 23, both in 23). Two readers who agree in error are not detected, the figure
@@ -68168,6 +68502,33 @@ positions:
         wilson95:
         - 0.376
         - 0.4899
+      paper-rider:
+        n: 43
+        present: 10
+        absent: 33
+        unclear_excluded: 4
+        prevalence: 0.2326
+        wilson95:
+        - 0.1315
+        - 0.3774
+      paper-federalized:
+        n: 225
+        present: 110
+        absent: 115
+        unclear_excluded: 5
+        prevalence: 0.4889
+        wilson95:
+        - 0.4243
+        - 0.5538
+      paper-commercial-form:
+        n: 19
+        present: 4
+        absent: 15
+        unclear_excluded: 4
+        prevalence: 0.2105
+        wilson95:
+        - 0.0851
+        - 0.4333
     caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
       read 80 of the 300 agreements again, blind; on the 78 where both decided this term they agreed on 95% (first
       reader found it in 33, second in 35, both in 32). Two readers who agree in error are not detected, the figure
@@ -68213,6 +68574,33 @@ positions:
         wilson95:
         - 0.0216
         - 0.0675
+      paper-rider:
+        n: 44
+        present: 2
+        absent: 42
+        unclear_excluded: 3
+        prevalence: 0.0455
+        wilson95:
+        - 0.0126
+        - 0.1513
+      paper-federalized:
+        n: 221
+        present: 7
+        absent: 214
+        unclear_excluded: 9
+        prevalence: 0.0317
+        wilson95:
+        - 0.0154
+        - 0.0639
+      paper-commercial-form:
+        n: 21
+        present: 2
+        absent: 19
+        unclear_excluded: 2
+        prevalence: 0.0952
+        wilson95:
+        - 0.0265
+        - 0.2891
     caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
       read 80 of the 300 agreements again, blind; on the 76 where both decided this term they agreed on 99% (first
       reader found it in 2, second in 3, both in 2). Two readers who agree in error are not detected, the figure
@@ -68259,6 +68647,33 @@ positions:
         wilson95:
         - 0.2285
         - 0.3319
+      paper-rider:
+        n: 44
+        present: 5
+        absent: 39
+        unclear_excluded: 3
+        prevalence: 0.1136
+        wilson95:
+        - 0.0495
+        - 0.2398
+      paper-federalized:
+        n: 222
+        present: 72
+        absent: 150
+        unclear_excluded: 8
+        prevalence: 0.3243
+        wilson95:
+        - 0.2662
+        - 0.3884
+      paper-commercial-form:
+        n: 19
+        present: 2
+        absent: 17
+        unclear_excluded: 4
+        prevalence: 0.1053
+        wilson95:
+        - 0.0294
+        - 0.3139
     caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
       read 80 of the 300 agreements again, blind; on the 77 where both decided this term they agreed on 100% (first
       reader found it in 17, second in 17, both in 17). Two readers who agree in error are not detected, the figure
@@ -68302,6 +68717,33 @@ positions:
         wilson95:
         - 0.2332
         - 0.3361
+      paper-rider:
+        n: 46
+        present: 2
+        absent: 44
+        unclear_excluded: 1
+        prevalence: 0.0435
+        wilson95:
+        - 0.012
+        - 0.1453
+      paper-federalized:
+        n: 225
+        present: 77
+        absent: 148
+        unclear_excluded: 5
+        prevalence: 0.3422
+        wilson95:
+        - 0.2833
+        - 0.4064
+      paper-commercial-form:
+        n: 20
+        present: 3
+        absent: 17
+        unclear_excluded: 3
+        prevalence: 0.15
+        wilson95:
+        - 0.0524
+        - 0.3604
     caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
       read 80 of the 300 agreements again, blind; on the 79 where both decided this term they agreed on 91% (first
       reader found it in 19, second in 26, both in 19). Two readers who agree in error are not detected, the figure
@@ -68348,6 +68790,33 @@ positions:
         wilson95:
         - 0.433
         - 0.6749
+      paper-rider:
+        n: 5
+        present: 1
+        absent: 4
+        unclear_excluded: 42
+        prevalence: 0.2
+        wilson95:
+        - 0.0362
+        - 0.6245
+      paper-federalized:
+        n: 54
+        present: 32
+        absent: 22
+        unclear_excluded: 176
+        prevalence: 0.5926
+        wilson95:
+        - 0.4597
+        - 0.7132
+      paper-commercial-form:
+        n: 2
+        present: 1
+        absent: 1
+        unclear_excluded: 21
+        prevalence: 0.5
+        wilson95:
+        - 0.0945
+        - 0.9055
     caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
       read 80 of the 300 agreements again, blind; on the 21 where both decided this term they agreed on 100% (first
       reader found it in 12, second in 12, both in 12). Two readers who agree in error are not detected, the figure
@@ -68395,6 +68864,33 @@ positions:
         wilson95:
         - 0.081
         - 0.2611
+      paper-rider:
+        n: 4
+        present: 0
+        absent: 4
+        unclear_excluded: 43
+        prevalence: 0.0
+        wilson95:
+        - 0.0
+        - 0.4899
+      paper-federalized:
+        n: 54
+        present: 9
+        absent: 45
+        unclear_excluded: 176
+        prevalence: 0.1667
+        wilson95:
+        - 0.0902
+        - 0.2874
+      paper-commercial-form:
+        n: 2
+        present: 0
+        absent: 2
+        unclear_excluded: 21
+        prevalence: 0.0
+        wilson95:
+        - 0.0
+        - 0.6576
     caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
       read 80 of the 300 agreements again, blind; on the 21 where both decided this term they agreed on 100% (first
       reader found it in 2, second in 2, both in 2). Two readers who agree in error are not detected, the figure
@@ -68425,3 +68921,348 @@ positions:
       filer: Laserfiche
       text: Subscriber will have the right to terminate the Agreement if Laserfiche Cloud’s Uptime in two or more
         consecutive months within a calendar year is lower than 85% in each of such months.
+  gsa-csa-cap-lookback-magnitude:
+    corpus: gsa-csa-2026
+    kind: distribution
+    short_description: Liability cap fee lookback — magnitude (months) (GSA-approved supplier agreements, Carahsoft
+      schedule)
+    hypothesis: 'What the manufacturer''s GSA-approved supplier agreement states: Liability cap fee lookback — magnitude
+      (months).'
+    strata:
+      all:
+        n_present: 171
+        n_parsed: 171
+        coverage: 1.0
+        unit: months
+        p25: 12.0
+        p50: 12.0
+        p75: 12.0
+        min: 1.0
+        max: 36.0
+        top_values:
+        - - 12.0
+          - 160
+        - - 18.0
+          - 3
+        - - 3.0
+          - 2
+        - - 6.0
+          - 2
+        - - 24.0
+          - 2
+      paper-rider:
+        n_present: 22
+        n_parsed: 22
+        coverage: 1.0
+        unit: months
+        p25: 12.0
+        p50: 12.0
+        p75: 12.0
+        min: 6.0
+        max: 12.0
+        top_values:
+        - - 12.0
+          - 21
+      paper-federalized:
+        n_present: 141
+        n_parsed: 141
+        coverage: 1.0
+        unit: months
+        p25: 12.0
+        p50: 12.0
+        p75: 12.0
+        min: 3.0
+        max: 36.0
+        top_values:
+        - - 12.0
+          - 133
+        - - 18.0
+          - 3
+        - - 3.0
+          - 2
+      paper-commercial-form:
+        n_present: 8
+        n_parsed: 8
+        coverage: 1.0
+        unit: months
+        p25: 12.0
+        p50: 12.0
+        p75: 12.0
+        min: 1.0
+        max: 24.0
+        top_values:
+        - - 12.0
+          - 6
+    caveat: MODEL-READ, with no expert check. The first reader gave a value in 171 of 300 agreements; the second
+      reader, of a different model and blind, gave one for 40 of the same files and the two are identical in 100%.
+      The figure is the first reader's and disagreements were not adjudicated. Federal paper as GSA approved it,
+      not a commercial contract and not what an agency signed.
+    reader_check:
+      kind: second-reader
+      compared: 40
+      agreement: 1.0
+      read_twice: 80
+    see_also: vendor-cap-lookback-magnitude
+  gsa-csa-sla-uptime-magnitude:
+    corpus: gsa-csa-2026
+    kind: distribution
+    short_description: SLA uptime commitment — magnitude (percent) (GSA-approved supplier agreements, Carahsoft
+      schedule)
+    hypothesis: 'What the manufacturer''s GSA-approved supplier agreement states: SLA uptime commitment — magnitude
+      (percent).'
+    strata:
+      all:
+        n_present: 61
+        n_parsed: 61
+        coverage: 1.0
+        unit: percent
+        p25: 99.5
+        p50: 99.9
+        p75: 99.9
+        min: 95.0
+        max: 99.999
+        top_values:
+        - - 99.9
+          - 29
+        - - 99.5
+          - 16
+        - - 99.0
+          - 6
+        - - 99.99
+          - 3
+      paper-rider:
+        n_present: 5
+        n_parsed: 5
+        coverage: 1.0
+        unit: percent
+        p25: 99.5
+        p50: 99.7
+        p75: 99.9
+        min: 99.5
+        max: 99.9
+        top_values:
+        - - 99.5
+          - 2
+        - - 99.9
+          - 2
+      paper-federalized:
+        n_present: 54
+        n_parsed: 54
+        coverage: 1.0
+        unit: percent
+        p25: 99.5
+        p50: 99.9
+        p75: 99.9
+        min: 95.0
+        max: 99.999
+        top_values:
+        - - 99.9
+          - 25
+        - - 99.5
+          - 14
+        - - 99.0
+          - 6
+        - - 99.99
+          - 3
+      paper-commercial-form:
+        n_present: 2
+        n_parsed: 2
+        coverage: 1.0
+        unit: percent
+        p25: 99.9
+        p50: 99.9
+        p75: 99.9
+        min: 99.9
+        max: 99.9
+        top_values:
+        - - 99.9
+          - 2
+    caveat: MODEL-READ, with no expert check. The first reader gave a value in 61 of 300 agreements; the second
+      reader, of a different model and blind, gave one for 21 of the same files and the two are identical in 100%.
+      The figure is the first reader's and disagreements were not adjudicated. Federal paper as GSA approved it,
+      not a commercial contract and not what an agency signed.
+    reader_check:
+      kind: second-reader
+      compared: 21
+      agreement: 1.0
+      read_twice: 80
+    see_also: vendor-sla-uptime-magnitude
+  gsa-csa-cap-basis:
+    corpus: gsa-csa-2026
+    kind: categorical
+    short_description: Liability cap basis (GSA-approved supplier agreements, Carahsoft schedule)
+    hypothesis: 'What the manufacturer''s GSA-approved supplier agreement states: Liability cap basis.'
+    strata:
+      all:
+        n: 272
+        counts:
+          fees-lookback: 162
+          fees-paid: 81
+          greater-of: 14
+          other: 13
+          fixed: 2
+        unclear_excluded: 28
+      paper-rider:
+        n: 42
+        counts:
+          fees-lookback: 21
+          fees-paid: 12
+          other: 4
+          greater-of: 3
+          fixed: 2
+        unclear_excluded: 5
+      paper-federalized:
+        n: 212
+        counts:
+          fees-lookback: 134
+          fees-paid: 62
+          greater-of: 10
+          other: 6
+        unclear_excluded: 18
+      paper-commercial-form:
+        n: 18
+        counts:
+          fees-paid: 7
+          fees-lookback: 7
+          other: 3
+          greater-of: 1
+        unclear_excluded: 5
+    caveat: MODEL-READ, with no expert check. The first reader gave a value in 272 of 300 agreements; the second
+      reader, of a different model and blind, gave one for 72 of the same files and the two are identical in 93%.
+      The figure is the first reader's and disagreements were not adjudicated. Federal paper as GSA approved it,
+      not a commercial contract and not what an agency signed.
+    reader_check:
+      kind: second-reader
+      compared: 72
+      agreement: 0.9306
+      read_twice: 80
+    see_also: vendor-cap-basis
+  gsa-csa-sla-plan-scope:
+    corpus: gsa-csa-2026
+    kind: categorical
+    short_description: 'SLA coverage: all paid plans or named plans only (GSA-approved supplier agreements, Carahsoft
+      schedule)'
+    hypothesis: 'What the manufacturer''s GSA-approved supplier agreement states: SLA coverage: all paid plans or
+      named plans only.'
+    strata:
+      all:
+        n: 61
+        counts:
+          all-paid: 60
+          plan-gated: 1
+        unclear_excluded: 239
+      paper-rider:
+        n: 5
+        counts:
+          all-paid: 5
+        unclear_excluded: 42
+      paper-federalized:
+        n: 54
+        counts:
+          all-paid: 53
+          plan-gated: 1
+        unclear_excluded: 176
+      paper-commercial-form:
+        n: 2
+        counts:
+          all-paid: 2
+        unclear_excluded: 21
+    caveat: MODEL-READ, with no expert check. The first reader gave a value in 61 of 300 agreements; the second
+      reader, of a different model and blind, gave one for 21 of the same files and the two are identical in 95%.
+      The figure is the first reader's and disagreements were not adjudicated. Federal paper as GSA approved it,
+      not a commercial contract and not what an agency signed.
+    reader_check:
+      kind: second-reader
+      compared: 21
+      agreement: 0.9524
+      read_twice: 80
+    see_also: vendor-sla-plan-scope
+  gsa-csa-customer-data-training:
+    corpus: gsa-csa-2026
+    kind: categorical
+    short_description: Training on customer data (GSA-approved supplier agreements, Carahsoft schedule)
+    hypothesis: 'What the manufacturer''s GSA-approved supplier agreement states: Training on customer data.'
+    strata:
+      all:
+        n: 285
+        counts:
+          not-addressed: 254
+          opt-in: 16
+          permitted: 8
+          no-training: 7
+        unclear_excluded: 15
+      paper-rider:
+        n: 44
+        counts:
+          not-addressed: 44
+        unclear_excluded: 3
+      paper-federalized:
+        n: 222
+        counts:
+          not-addressed: 191
+          opt-in: 16
+          permitted: 8
+          no-training: 7
+        unclear_excluded: 8
+      paper-commercial-form:
+        n: 19
+        counts:
+          not-addressed: 19
+        unclear_excluded: 4
+    caveat: MODEL-READ, with no expert check. The first reader gave a value in 285 of 300 agreements; the second
+      reader, of a different model and blind, gave one for 76 of the same files and the two are identical in 100%.
+      The figure is the first reader's and disagreements were not adjudicated. Federal paper as GSA approved it,
+      not a commercial contract and not what an agency signed.
+    reader_check:
+      kind: second-reader
+      compared: 76
+      agreement: 1.0
+      read_twice: 80
+    see_also: vendor-customer-data-training
+  gsa-csa-customer-tfc-source:
+    corpus: gsa-csa-2026
+    kind: categorical
+    short_description: 'Customer termination for convenience: where the right comes from (GSA-approved supplier
+      agreements, Carahsoft schedule)'
+    hypothesis: 'What the manufacturer''s GSA-approved supplier agreement states: Customer termination for convenience:
+      where the right comes from.'
+    strata:
+      all:
+        n: 277
+        counts:
+          not-granted: 163
+          by-regulation: 67
+          own-text: 47
+        unclear_excluded: 23
+      paper-rider:
+        n: 46
+        counts:
+          by-regulation: 42
+          own-text: 4
+        unclear_excluded: 1
+      paper-federalized:
+        n: 211
+        counts:
+          not-granted: 148
+          own-text: 38
+          by-regulation: 25
+        unclear_excluded: 19
+      paper-commercial-form:
+        n: 20
+        counts:
+          not-granted: 15
+          own-text: 5
+        unclear_excluded: 3
+    caveat: 'MODEL-READ, with no expert check. The first reader gave a value in 277 of 300 agreements; the second
+      reader, of a different model and blind, gave one for 73 of the same files and the two are identical in 96%.
+      The figure is the first reader''s and disagreements were not adjudicated. Federal paper as GSA approved it,
+      not a commercial contract and not what an agency signed. The split is a rule, not a reading: ''by-regulation''
+      means the right is found only by a citation to FAR 52.212-4 or its GSA counterpart, whose paragraph (l) gives
+      the Government termination for its convenience. Every schedule order carries that clause whatever the file
+      says, so ''not-granted'' describes the supplier''s paper and not the buyer''s position.'
+    reader_check:
+      kind: second-reader
+      compared: 73
+      agreement: 0.9589
+      read_twice: 80
+    see_also: gsa-csa-customer-tfc

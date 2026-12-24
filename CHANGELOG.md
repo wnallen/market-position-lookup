@@ -5,6 +5,28 @@ figures that moved. The canonical current version is the one named in `SKILL.md`
 name two working files, `references/corpus-roadmap.md` and `references/corpus-candidates.md`,
 that were not published; the candidates table in `README.md` carries their conclusions.
 
+- **after v0.35.0** (2026-12-24) — every negotiated clause checked for unrecorded changes,
+  both NASPO masters. 45 cases as before; no prevalence figure or gate changed.
+
+  Earlier passes treated a clause as dealt with once one recorded item named it. A further
+  reader listed each change in each clause and checked every one against the recorded items.
+
+  - *2026-2036 master*: all 918 sections and exhibit clauses the copy headers list. 693
+    fully covered, 161 no change of substance, 64 with a change no item stated (7%).
+    58 quoted variations added (600).
+  - *2016 master, main terms and SaaS exhibit*: the first clause-level check of these. 461
+    clauses differ from the unnegotiated copies across 17 copies. 286 fully covered, 52 no
+    change of substance, 123 with a change no item stated (27%). 131 quoted variations
+    added (705). Kyndryl (22 of 38 clauses), Oracle (20 of 62), IBM (19 of 60) and AT&T
+    (15 of 55) account for most.
+  - 1,305 quoted variations across both masters. 21 further changes are deletions with
+    nothing to quote and are stated in prose in the new `clause_review`, which also gives
+    the counts per supplier; `supplier NAME` prints them.
+  - Left out: additions that restate the State's own wording from another edition (seven
+    "may retain monies against claims" items).
+  - This pass was read once. Its quotes and figures were checked mechanically; its
+    "covered" and "minor" verdicts were not re-read.
+
 - **after v0.35.0** (2026-12-24) — the PaaS and IaaS exhibit calls read a second time.
   45 cases as before; no prevalence figure or gate changed.
 

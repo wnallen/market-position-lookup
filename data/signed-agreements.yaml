@@ -63,6 +63,8 @@
 # (a deletion: the words left are the template's) or not_located.
 # `paas_iaas_exhibits` (2016 NASPO master) counts, per supplier, the PaaS and IaaS exhibit clauses
 # that differ from the unnegotiated copies and how each was classed.
+# `clause_review` counts, per supplier, the clauses read to check that every change in them is
+# recorded (covered, uncovered, minor) and states in prose the uncovered changes with no words to quote.
 # `supplier_proposals` (Sourcewell) holds, per supplier, the categories awarded, whether a
 # redline of requested exceptions was uploaded (its content is not published) and quoted
 # `commitments` from the proposal's answers with their Sourcewell `line_item`. These are the
@@ -1238,7 +1240,12 @@ agreements:
     near the quote. The five copies whose header is a single line (''Change made to X.2''; Computer Aid, Grant Street, Nava,
     Trace3, World Wide Technology) were read twice in full against the template: all nine sections those headers name are
     recorded, and Grant Street''s copy also differs in three places its header does not name. ''Minor'' and ''no change found''
-    are the readers'' judgement and were not re-read. Oracle and Red Hat largely replace the template with their own terms.'
+    are the readers'' judgement and were not re-read. Oracle and Red Hat largely replace the template with their own terms.
+    CLAUSE REVIEW (2026-12-24): a further reader went through every section and exhibit clause the copy headers list (918
+    in all, Oracle''s merged exhibit included), listing each change in the clause and checking each against the recorded items,
+    because earlier passes had treated a section as dealt with once one item named it. 693 were fully covered, 161 held no
+    change of substance and 64 held a change no item stated; those yielded 58 further quoted variations, and deletions with
+    nothing to quote are stated in prose in clause_review. clause_review gives the counts per supplier.'
   state_addenda:
     what: 'Executed participating addenda: each State that buys under the master signs its own addendum with each supplier
       and may change the terms. Screened mechanically on 2026-11-29 for a sentence that limits liability to a stated amount
@@ -2150,6 +2157,115 @@ agreements:
     quote: The service provider shall provide notice to public jurisdiction of updates to the service through a subscription
       to the Service Guides
     also_in_other_copies: 0
+  - supplier: AT&T Enterprises, LLC
+    sections:
+    - '6.2'
+    area: payment
+    topic: Pricing Schedule may set late charge
+    what: A Pricing Schedule is added, alongside a Participating Addendum or Order, as a document that may specify a different
+      late payment amount and the manner in which payments are remitted. The unnegotiated text names only the Participating
+      Addendum or Order.
+    quote: unless a different late payment amount is specified in a Participating Addendum, Pricing Schedule, or Order, or
+      otherwise prescribed by applicable law
+    also_in_other_copies: 0
+  - supplier: AT&T Enterprises, LLC
+    sections:
+    - '7.1'
+    area: other
+    topic: Order numbers not required on correspondence
+    what: Master Agreement and Purchase Order numbers must be shown on acknowledgments and packing slips where applicable
+      and on invoices. The unnegotiated text requires them on all acknowledgments, packing slips, invoices and all correspondence.
+    quote: must be clearly shown on all acknowledgments and packing slips, where applicable, and must be clearly shown on
+      invoices
+    also_in_other_copies: 0
+  - supplier: AT&T Enterprises, LLC
+    sections:
+    - 7.5.2.2
+    area: payment
+    topic: Buyer confirms current-period funds are appropriated
+    what: In the added non-appropriation clause a government Purchasing Entity agrees, by participating, that it has funds
+      appropriated and available to pay all amounts due through the end of its current fiscal period; termination for lack
+      of funding takes effect on the last day for which funds were appropriated. The unnegotiated text has no such clause.
+    quote: Purchasing Entity agrees that Purchasing Entity has funds appropriated and available to pay all amounts due hereunder
+      through the end of Purchasing Entity's current fiscal period
+    also_in_other_copies: 0
+  - supplier: AT&T Enterprises, LLC
+    sections:
+    - '14.3'
+    area: confidentiality
+    topic: 'Injunctive relief: seek, not seek and obtain'
+    what: For breach of the confidentiality section the Purchasing Entity may seek injunctive relief; the unnegotiated text
+      says it may seek and obtain injunctive relief.
+    quote: Accordingly, Purchasing Entity may seek injunctive relief against the breach or threatened breach of the foregoing
+      undertakings, in addition to any other legal remedies that may be available.
+    also_in_other_copies: 1
+  - supplier: AT&T Enterprises, LLC
+    sections:
+    - 14.15.2.2
+    area: termination
+    topic: Buyer pays charges when Contractor terminates for cause
+    what: Where the Contractor terminates a Participating Addendum, Service or Service Component for cause, the Participating
+      Entity or Purchasing Entity financially responsible for it is liable for termination charges. The unnegotiated text
+      has no termination charges.
+    quote: If Contractor terminates a PA, or an affected Service or Service Component for cause, then the corresponding Participating
+      Entity or Purchasing Entity
+    also_in_other_copies: 0
+  - supplier: AT&T Enterprises, LLC
+    sections:
+    - 14.15.2.2
+    area: termination
+    topic: Pre-Cutover termination charges
+    what: If a Service or Service Component is terminated before Cutover other than for cause, the Purchasing Entity pays
+      any pre-Cutover termination or cancellation charges in a Pricing Schedule or, absent those, reimburses the Contractor's
+      time and materials plus third-party charges. The unnegotiated text has no such charges.
+    quote: will reimburse Contractor for time and materials incurred prior to the effective date of termination, plus any
+      third party charges resulting from the termination
+    also_in_other_copies: 0
+  - supplier: AT&T Enterprises, LLC
+    sections:
+    - A1 8
+    - A1 8a
+    area: data breach
+    topic: Incident communications need no mutual agreement
+    what: In the incident response paragraph of the SaaS and IaaS exhibits, communications with outside parties and the handling
+      of incident discussions are as defined by law or contained in the contract. The unnegotiated text also refers to what
+      is mutually agreed upon in both places.
+    quote: which may include contacting law enforcement, fielding media inquiries and seeking external expertise, defined
+      by law or contained in the contract
+    also_in_other_copies: 0
+  - supplier: AT&T Enterprises, LLC
+    sections:
+    - A1 14
+    - A1 14a
+    area: audit
+    topic: Security reports only as applicable to Services
+    what: 'The duty to provide security log reports is qualified: in the SaaS exhibit reports are in the SLA or End User Agreement
+      format and as applicable to the Services provided, and in the IaaS exhibit the API-call history is owed unless otherwise
+      agreed and applicable to the Services provided. The unnegotiated text has no such qualifier.'
+    quote: The service provider shall provide reports to the public jurisdiction in a format specified in the SLA or End User
+      Agreement and as applicable to the Services provided.
+    also_in_other_copies: 0
+  - supplier: AT&T Enterprises, LLC
+    sections:
+    - A1 18
+    area: audit
+    topic: Regulator examination help subject to fees
+    what: Where the customer is subject to audit by governmental or regulatory authorities, AT&T gives reasonable assistance
+      subject to the customer's written agreement to pay fees proportional to AT&T's anticipated costs and to the same audit
+      restrictions. The unnegotiated clause has no such provision.
+    quote: AT&T will provide reasonable assistance as requested by Customer to facilitate such examinations, subject to Customer's
+      written agreement to pay reasonable fees that are proportional to AT&T's anticipated costs in facilitating the examination
+    also_in_other_copies: 0
+  - supplier: AT&T Enterprises, LLC
+    sections:
+    - A1 18
+    area: audit
+    topic: SaaS annual audit cost wording removed
+    what: In the SaaS exhibit the sentence requiring an annual StateRAMP and/or FedRAMP audit of relevant data centers ends
+      without the unnegotiated words placing it at the data center provider's expense; the IaaS exhibit keeps those words.
+    quote: An annual audit as required by StateRAMP and/or FedRAMP shall be performed for all relevant data centers associated
+      with the provision of a cloud service. Once during a rolling 12-month period
+    also_in_other_copies: 0
   - supplier: CDW-G, LLC
     sections:
     - XIV.15
@@ -2241,6 +2357,17 @@ agreements:
       to be updated; the template requires confirmation that the Contractor's own website has been updated.
     quote: confirmation that the Contractor has provided sufficient information for the NASPO ValuePoint website to be updated
       to properly reflect the scope and terms of the Master Agreement
+    also_in_other_copies: 0
+  - supplier: CGI Technologies & Solutions, Inc.
+    sections:
+    - V.2.1
+    area: payment
+    topic: Administrative fee payable electronically or by check
+    what: A sentence is added allowing the Contractor to submit the NASPO ValuePoint Administrative Fee electronically or
+      by check. The template does not state a payment method.
+    quote: The NASPO ValuePoint Administrative Fee must be submitted quarterly and is based on all sales of Products and Services
+      under the Master Agreement (less any charges for taxes or shipping). Contractor may submit payment electronically or
+      by check.
     also_in_other_copies: 0
   - supplier: CherryRoad Technologies, Inc.
     sections:
@@ -2828,6 +2955,29 @@ agreements:
     quote: 'Unless otherwise provided in the Master Agreement, service provider grants to a Purchasing Entity a license to:
       (1) access and use the Service for its only business purposes'
     also_in_other_copies: 0
+  - supplier: CherryRoad Technologies, Inc.
+    sections:
+    - X.1
+    area: warranty
+    topic: Warranty terms yield to other agreements
+    what: The warranty section applies unless otherwise specified in the Master Agreement, Participating Addendum, ordering
+      document or any other agreement between the Participating Entity and Contractor. The unnegotiated text lists only the
+      first three documents.
+    quote: Unless otherwise specified in the Master Agreement, Participating Addendum, ordering document or other agreement
+      between the Participating Entity and Contractor, the terms of this Section X will apply.
+    also_in_other_copies: 0
+  - supplier: CherryRoad Technologies, Inc.
+    sections:
+    - A1 1g
+    - A1 1h
+    area: definitions
+    topic: Third-party providers covered only when acting for provider
+    what: The exhibits' definition of service provider includes a Third-party Provider only where it provides Services on
+      behalf of the service provider under the contract. The unnegotiated text includes any Third-party Provider providing
+      services under the contract.
+    quote: Service provider also includes a Third-party Provider providing Services on behalf of the service provider under
+      the contract.
+    also_in_other_copies: 0
   - supplier: Computer Aid, Inc.
     sections:
     - XII.2.5
@@ -3267,6 +3417,28 @@ agreements:
     quote: 'Statement of Work: A written statement in a solicitation document or contract that describes the public jurisdiction''s
       service needs and expectations.'
     also_in_other_copies: 4
+  - supplier: CSRA State & Local Solutions, LLC dba GDIT
+    sections:
+    - 5.3.5
+    area: other
+    topic: Executive summary contents a closed list
+    what: The executive summary provided on NASPO ValuePoint's request includes the listed items (active Participating Addenda,
+      states in negotiation, roll-out activities and issues); the unnegotiated text says it includes but is not limited to
+      them.
+    quote: provide NASPO ValuePoint with an executive summary that includes, a list of states with an active Participating
+      Addendum, states with which Contractor is in negotiations
+    also_in_other_copies: 0
+  - supplier: CSRA State & Local Solutions, LLC dba GDIT
+    sections:
+    - 14.8.4
+    area: termination
+    topic: Order-level default remedies limited to Participating Addendum
+    what: For a default under an Order, the party claiming default has the rights and remedies under any applicable Participating
+      Addendum. The unnegotiated text gives a Purchasing Entity the rights and remedies under the Master Agreement default
+      paragraph as well as those under the Participating Addendum.
+    quote: a party claiming default shall provide written notice of default as described in this section and have all of the
+      rights and remedies under any applicable Participating Addendum with respect to an Order placed by the Purchasing Entity
+    also_in_other_copies: 0
   - supplier: Deloitte Consulting, LLP
     sections:
     - XIV.14
@@ -3630,6 +3802,17 @@ agreements:
     quote: or which might reasonably require access to the data of the public jurisdiction, unless prohibited by law from
       providing such notice
     also_in_other_copies: 0
+  - supplier: Deloitte Consulting, LLP
+    sections:
+    - XI.3
+    area: intellectual property
+    topic: Modifications treated as pre-existing IP
+    what: The definition of Pre-existing Intellectual Property includes any modifications or enhancements to the Contractor's
+      intellectual property, as well as its derivatives; the unnegotiated text covers the intellectual property and its derivatives
+      only.
+    quote: plus any modifications or enhancements thereto and its derivatives, used or delivered under this Master Agreement,
+      but not created under it
+    also_in_other_copies: 0
   - supplier: Ernst & Young, LLP
     sections:
     - XIV.14
@@ -3798,6 +3981,37 @@ agreements:
       be unreasonably withheld. The template requires prior written approval without that qualification.
     quote: in whole or in part, without the prior written approval of the Lead State, which shall not be unreasonably withheld.
     also_in_other_copies: 1
+  - supplier: Grant Street Group, LLC
+    sections:
+    - '1.8'
+    area: definitions
+    topic: Statement of Work counted as End User Agreement
+    what: The definition of End User Agreement lists a Statement of Work among the documents it covers. The unnegotiated list
+      does not name a Statement of Work.
+    quote: customer agreement, memorandum of understanding, Statement of Work, lease agreement, Contractor's order form, terms
+      of use, or any other named document to the same effect
+    also_in_other_copies: 0
+  - supplier: Grant Street Group, LLC
+    sections:
+    - A1 5
+    area: data protection
+    topic: Follow the Sun support permitted by default
+    what: The data location clause adds that the service provider may provide technical user support on a 24/7 basis using
+      a Follow the Sun model unless otherwise prohibited in the contract. The unnegotiated clause only cross-refers to the
+      offshore access and follow the sun provisions.
+    quote: The service provider may provide technical user support on a 24/7 basis using a Follow the Sun model, unless otherwise
+      prohibited in this contract.
+    also_in_other_copies: 5
+  - supplier: Grant Street Group, LLC
+    sections:
+    - A1 4
+    area: data protection
+    topic: Privacy controls tied to current NIST version
+    what: In the SaaS exhibit the data mining and data transfer restrictions refer to NIST SP 800-53 (current version) Privacy
+      Controls. The unnegotiated text refers to the then current version or a prior version compliant with the appropriate
+      certification body's requirements.
+    quote: without permission from the public jurisdiction in accordance with NIST SP 800-53 (current version) Privacy Controls.
+    also_in_other_copies: 5
   - supplier: Hewlett Packard Enterprise Co.
     sections:
     - XV
@@ -4261,6 +4475,17 @@ agreements:
       each apply unless otherwise stipulated.
     quote: Unless otherwise stipulated, the system shall be available 24/7/365, with agreed-upon maintenance downtime, and
       provide service to customers as defined in the SLA or End User Agreement.
+    also_in_other_copies: 0
+  - supplier: Hewlett Packard Enterprise Co.
+    sections:
+    - XI.3
+    area: intellectual property
+    topic: Licence transfer on resale removed
+    what: The pre-existing IP licence allows use with any sale of tangible media or Product, where the template grants a right
+      to transfer the licence with such a sale. It covers Contractor IP delivered under the agreement, where the template
+      says used or delivered.
+    quote: a nonexclusive, royalty-free, license to use with any sale of tangible media or Product, perform, display, and
+      dispose of the Contractor Intellectual Property, delivered under this Master Agreement, but not created under it
     also_in_other_copies: 0
   - supplier: IBM Corp.
     sections:
@@ -5003,6 +5228,127 @@ agreements:
     quote: The Service Provider shall identify corporate entities related to services provided under this contract who shall
       be involved in any application development and/or operations.
     also_in_other_copies: 0
+  - supplier: IBM Corp.
+    sections:
+    - VII.5.4
+    area: termination
+    topic: Order rights and payment duty survive
+    what: Adds that the parties' rights and obligations under Orders outstanding at expiration or termination, including the
+      Purchasing Entity's obligation to pay for Products and Services delivered and accepted, survive until those Orders are
+      completed or terminated. The unnegotiated text states only the Contractor's duty to perform outstanding Orders.
+    quote: The rights and obligations of the parties with respect to such Orders, including the Purchasing Entity's obligation
+      to pay for Products and Services properly delivered and accepted, shall survive until such Orders are completed or otherwise
+      terminated in accordance with their terms.
+    also_in_other_copies: 0
+  - supplier: IBM Corp.
+    sections:
+    - X
+    area: warranty
+    topic: Warranties void on misuse or modification
+    what: Adds that the warranties do not apply where there has been misuse, modification, damage not caused by IBM, failure
+      to follow IBM's written instructions, or as a Transaction Document states; the hardware warranty also does not apply
+      where the Purchasing Entity did not allow IBM to carry out a required installation. The unnegotiated text has no such
+      conditions.
+    quote: IBM warranties will not apply if there has been misuse, modification, damage not caused by IBM, failure to comply
+      with written instructions provided by IBM, or if otherwise stated in a Transaction Document.
+    also_in_other_copies: 0
+  - supplier: IBM Corp.
+    sections:
+    - X
+    area: warranty
+    topic: No responsibility for internet or customer content
+    what: Adds that IBM is not responsible for delays, delivery failures or damage from problems inherent in communications
+      facilities including the internet, nor for performance, operation or security issues arising from the Purchasing Entity's
+      content, save for failures within IBM's control and its data security, confidentiality and breach notification obligations.
+      The unnegotiated text has no such exclusion.
+    quote: IBM is not responsible for any delays, delivery failures, or other damage resulting from such problems; provided
+      that this limitation shall not apply to failures within IBM's control
+    also_in_other_copies: 0
+  - supplier: IBM Corp.
+    sections:
+    - X
+    area: warranty
+    topic: Cloud warranty runs with service term
+    what: The warranty period for Cloud Services starts on the date the service is first made available, runs concurrently
+      with the Cloud Service term and ends when that term expires or terminates. The unnegotiated text starts every warranty
+      period upon acceptance.
+    quote: for Cloud Services (including SaaS, PaaS, and IaaS) on the date the applicable Cloud Service is first made available
+      to the Purchasing Entity.
+    also_in_other_copies: 0
+  - supplier: IBM Corp.
+    sections:
+    - X
+    area: warranty
+    topic: Written notice required for Services warranty claim
+    what: Adds a duty on the Purchasing Entity to give IBM prompt written notice describing the deficiency where Services
+      were not performed as warranted. The unnegotiated text refers only to nonconformance discovered and made known to the
+      Contractor.
+    quote: Purchasing Entity must promptly provide written notice to IBM that describes the deficiency in the Services
+    also_in_other_copies: 0
+  - supplier: IBM Corp.
+    sections:
+    - X
+    area: warranty
+    topic: Purchasing Entity warrants its authority
+    what: Adds a mutual warranty under which the Purchasing Entity, as well as IBM, represents that it has authority to enter
+      into the Master Agreement or Order, that its signatories are authorized, and that the obligations are binding and enforceable
+      against it. The unnegotiated text contains warranties by the Contractor only.
+    quote: Purchasing Entity and IBM each warrants and represents that (i) it has the authority to enter into this Master
+      Agreement or an Order;
+    also_in_other_copies: 0
+  - supplier: IBM Corp.
+    sections:
+    - XI
+    area: intellectual property
+    topic: Third-party rights assurance removed from IP license
+    what: The pre-existing IP license no longer includes the right to transfer with any sale of tangible media or Product,
+      and the unnegotiated text's sentence making the Contractor responsible for ensuring the license is consistent with third-party
+      rights in the pre-existing IP is deleted.
+    quote: Contractor grants to the Purchasing Entity a nonexclusive, irrevocable, license to use, publish, translate, reproduce,
+      perform, display, and dispose of works of authorship that are embedded in the Service deliverables
+    also_in_other_copies: 0
+  - supplier: IBM Corp.
+    sections:
+    - XII.2
+    area: indemnity
+    topic: Combination cover needs Contractor's written specification
+    what: For infringement claims involving a combination with another product, the indemnity applies where that product was
+      specified by the Contractor in writing to work with the Product, or reasonably expected by the Contractor to be used
+      with it. The unnegotiated text does not require writing and does not tie the expectation to the Contractor.
+    quote: XII.2.1.2 specified by the Contractor in writing to work with the Product;
+    also_in_other_copies: 0
+  - supplier: IBM Corp.
+    sections:
+    - XII.3
+    area: indemnity
+    topic: Settlement consent only for non-monetary remedies
+    what: The Indemnified Party's consent is required only for a settlement that involves a remedy other than the payment
+      of money by the indemnifying party. The unnegotiated text requires its written consent for any money damages or obligations
+      for which it may be responsible.
+    quote: no settlement of a Claim that involves a remedy other than the payment of money by the Indemnifying Party will
+      be entered without the consent of the Indemnified Party.
+    also_in_other_copies: 0
+  - supplier: IBM Corp.
+    sections:
+    - A1 3
+    area: data protection
+    topic: Use restriction limited to Public Jurisdiction Data
+    what: The bar on using material collected in connection with the service for any purpose other than fulfilling the service
+      applies to Public Jurisdiction Data; the unnegotiated text applies it to any information collected.
+    quote: The Service Provider shall not use any Public Jurisdiction Data collected in connection with the service issued
+      from this contract for any purpose other than fulfilling the service.
+    also_in_other_copies: 1
+  - supplier: IBM Corp.
+    sections:
+    - A1 21
+    area: service levels
+    topic: Upgrade notice tied to provider's expectation
+    what: Advance notice of upgrades is 'reasonable' advance notice and is owed for upgrades that the Service Provider expects
+      may impact service availability and performance; the unnegotiated text requires advance notice of any upgrades that
+      may have that impact.
+    quote: of any upgrades (e.g., major upgrades, minor upgrades or system changes) that the Service Provider expects may
+      impact service availability and performance.
+    also_in_other_copies: 0
   - supplier: Insight Public Sector, Inc.
     sections:
     - XIV.15
@@ -5261,6 +5607,16 @@ agreements:
       and affiliates, and refers to those performing rather than providing the services.
     quote: The Contractor and its employees, Subcontractors, agents, affiliates, and SaaS providers who are performing the
       services agreed to under the contract.
+    also_in_other_copies: 0
+  - supplier: Insight Public Sector, Inc.
+    sections:
+    - A1 9
+    area: data breach
+    topic: Security incident notice needs actual incident
+    what: Immediate telephone notice of a security incident is due if there has been a security incident. The unnegotiated
+      text requires it when the service provider reasonably believes there has been one.
+    quote: shall immediately notify the appropriate public jurisdiction identified contact by telephone in accordance with
+      the agreed upon security plan or security procedures if there has been a security incident.
     also_in_other_copies: 0
   - supplier: Kyndryl, Inc.
     sections:
@@ -5943,6 +6299,73 @@ agreements:
     what: The assignment of antitrust claims to a Participating Entity covers only offensive claims and only to the extent
       the goods or services were provided to and paid for solely by the Participating Entity.
     quote: to the extent that such goods or services were provide to and paid for solely by the Participating Entity.
+    also_in_other_copies: 0
+  - supplier: Kyndryl, Inc.
+    sections:
+    - VI.1
+    area: payment
+    topic: Each order states a fixed price or rate
+    what: Adds that each order will identify the fixed price, or the fixed rate or rates, applicable to the quantity of Products
+      ordered, and describes the Master Agreement figures as not-to-exceed prices and rates. The unnegotiated text only says
+      the prices are the not-to-exceed price to any Purchasing Entity.
+    quote: Each order will identify the fixed price or, if applicable, the fixed rate (or rates, if variable based on quantity)
+      applicable to the quantity of Product(s) ordered by the Purchasing Entity.
+    also_in_other_copies: 0
+  - supplier: Kyndryl, Inc.
+    sections:
+    - IX.5
+    - IX.5.3
+    area: other
+    topic: Acceptance tested against Order-defined specifications
+    what: Acceptance testing measures the Product against the standard of performance or specifications defined in the associated
+      Order, and the industry standards for the process are to be specified in an Order. The unnegotiated text refers to industry
+      standards and the standard of performance or specifications without tying them to the Order.
+    quote: to ascertain whether the Product meets the standard of performance or specifications defined in the associated
+      Order prior to acceptance by the Purchasing Entity
+    also_in_other_copies: 0
+  - supplier: Kyndryl, Inc.
+    sections:
+    - X.6.2
+    area: warranty
+    topic: Warranties void on misuse or modification
+    what: A new clause states that Kyndryl's warranties do not apply where there has been misuse, modification, damage not
+      caused by Kyndryl, or failure to comply with Kyndryl's instructions. The unnegotiated text has no such exclusions.
+    quote: Kyndryl warranties will not apply if there has been misuse, modification, damage not caused by Kyndryl, failure
+      to comply with instructions provided by Kyndryl, or if otherwise stated in an attachment
+    also_in_other_copies: 0
+  - supplier: Kyndryl, Inc.
+    sections:
+    - XI.3
+    area: intellectual property
+    topic: Pre-existing IP includes enhancements made during Services
+    what: Pre-Existing Intellectual Property is defined as works of authorship delivered but not created under the Order and
+      includes modifications or enhancements made while performing the Services. The unnegotiated definition covers only Intellectual
+      Property not created under the Master Agreement, and its sentence making the Contractor responsible for consistency
+      with third-party rights is not in this copy.
+    quote: Pre-Existing Intellectual Property are works of authorship delivered to the Participating Entity, but not created
+      under the Order, and includes any modifications or enhancements of such Pre-Existing Intellectual Property made during
+      the performance of the Services.
+    also_in_other_copies: 0
+  - supplier: Kyndryl, Inc.
+    sections:
+    - XIV.1
+    area: audit
+    topic: Audit conduct limits; no re-audit of charges
+    what: Adds that an audit must be conducted during normal business hours with minimal disruption to the Contractor's business
+      and that charges or invoices included in a previous audit are not included in a second audit unless the parties agree.
+      The unnegotiated text has neither limit.
+    quote: agrees that charges or invoices which are included in a previous audit will not be included in a second audit unless
+      otherwise mutually agreed to between the parties
+    also_in_other_copies: 0
+  - supplier: Kyndryl, Inc.
+    sections:
+    - A1 15
+    area: data protection
+    topic: Log retention period may be varied
+    what: Security logs and reports are retained for a minimum of 6 years and a maximum of 6 years beyond termination of the
+      contract or as otherwise agreed upon. The unnegotiated text states the periods without the option to agree otherwise.
+    quote: for a minimum of 6 years and a maximum retention/archival of 6 years beyond the termination of the contract or
+      as otherwise agreed upon
     also_in_other_copies: 0
   - supplier: Nava, a Public Benefit Corp.
     sections:
@@ -6777,6 +7200,203 @@ agreements:
     quote: Means an event that creates suspicion of or indicates destruction, loss, alteration, unauthorized disclosure of,
       or access to Your Content transmitted, stored, or otherwise processed.
     also_in_other_copies: 0
+  - supplier: Oracle America, Inc.
+    sections:
+    - IV.7
+    area: other
+    topic: Resale ban without template exceptions
+    what: Purchasing Entities may not resell goods, software or Services unless a Participating Addendum explicitly permits
+      it. The template sentence stating that the ban does not prohibit payments by employees, sales to the public as surplus
+      property or fees for inventory transactions with other governmental or nonprofit entities does not appear.
+    quote: Subject to any explicit permission in a Participating Addendum, Purchasing Entities may not resell goods, software,
+      or Services obtained under this Master Agreement.
+    also_in_other_copies: 0
+  - supplier: Oracle America, Inc.
+    sections:
+    - VII.1
+    area: other
+    topic: Order numbers on invoices if provided
+    what: Master Agreement and Purchase Order numbers, if provided, go on invoices and, where commercially practicable and
+      applicable, on order acknowledgments and packing slips. The template requires them to be clearly shown on all acknowledgments,
+      packing slips, invoices and correspondence.
+    quote: shall be included on invoices and, where commercially practicable and applicable, on order acknowledgments and
+      packing slips.
+    also_in_other_copies: 0
+  - supplier: Oracle America, Inc.
+    sections:
+    - VII.3
+    area: other
+    topic: 'Buyer rules: familiarity depends on information supplied'
+    what: The Contractor is expected to become familiar with a Purchasing Entity's ordering rules, policies and procedures
+      if the Purchasing Entity provides the necessary information. The template states the expectation without that condition.
+    quote: If Purchasing Entity provides the necessary information to Contractor, Contractor is expected to become familiar
+      with the Purchasing Entities' rules, policies, and procedures
+    also_in_other_copies: 0
+  - supplier: Oracle America, Inc.
+    sections:
+    - VII.6.6
+    area: payment
+    topic: Not-to-exceed total only for Professional Services
+    what: An Order must state a not-to-exceed total only for Professional Services and only if the Purchasing Entity requests
+      it. The template requires a not-to-exceed total for the Products or Services in every Order.
+    quote: A not-to-exceed total for the Professional Services being ordered if requested by the Purchasing Entity; and
+    also_in_other_copies: 0
+  - supplier: Oracle America, Inc.
+    sections:
+    - X
+    area: warranty
+    topic: Exclusive remedy confined to Services Warranty
+    what: Adds a statement that the exclusive warranty remedy applies only to breach of the Services Warranty and does not
+      limit the Purchasing Entity's remedies for breach of other provisions, including a claim for Oracle's breach of its
+      security practices, in each case subject to the Master Agreement's limitation of liability. The template has no such
+      statement.
+    quote: THE EXCLUSIVE REMEDY STATED IN THIS SECTION APPLIES SOLELY TO A BREACH OF THE SERVICES WARRANTY AND DOES NOT LIMIT
+      THE PURCHASING ENTITY'S RIGHTS OR REMEDIES WITH RESPECT TO ORACLE'S BREACH OF ANY OTHER PROVISION OF THE MASTER AGREEMENT
+    also_in_other_copies: 0
+  - supplier: Oracle America, Inc.
+    sections:
+    - XII
+    area: indemnity
+    topic: IP indemnity runs to Purchasing Entity only
+    what: The intellectual property indemnity is given to the Purchasing Entity against which a third party makes a claim.
+      The template indemnity also protects NASPO, NASPO ValuePoint, the Lead State and Participating Entities and their officers
+      and employees.
+    quote: If a third party makes a claim against Purchasing Entity ("Recipient"), that any information, design, specification,
+      instruction, software, service, data, hardware, or material (collectively, "Material") furnished by Contractor ("Provider")
+      infringes the third party's intellectual property rights
+    also_in_other_copies: 0
+  - supplier: Oracle America, Inc.
+    sections:
+    - XIV.4
+    area: other
+    topic: Personnel changes limited to Contract Manager
+    what: The Contractor notifies the Lead State of changes to its Contract Manager, and the Lead State may approve or reject
+      those changes. The template covers all key administrative personnel and requires replacements with substantially equal
+      or better education, training and experience.
+    quote: The Lead State reserves the right to approve or reject changes to the Contractor's Contract Manager.
+    also_in_other_copies: 0
+  - supplier: Oracle America, Inc.
+    sections:
+    - XIV.9
+    area: other
+    topic: Waiver clause extended to Contractor
+    what: Failure to declare a default or enforce rights is not a waiver for the Contractor as well as the Lead State, Participating
+      Entity and Purchasing Entity, and the Contractor's waivers must also be in writing; the clause also names Orders. The
+      template protects only the government parties.
+    quote: Failure of the Lead State, Participating Entity, or Purchasing Entity or Contractor to declare a default or enforce
+      any rights and remedies will not operate as a waiver
+    also_in_other_copies: 0
+  - supplier: Oracle America, Inc.
+    sections:
+    - A1 3
+    area: data protection
+    topic: Content use as permitted by Oracle documents
+    what: Oracle may use Your Content as permitted by the Master Agreement, the Order and the Service Specifications. The
+      template bars use of collected information for any purpose other than fulfilling the service, bars copying or retaining
+      data for other transactions, and says all data obtained becomes the buyer's property; those sentences are not in the
+      copy.
+    quote: Oracle will only use Your Content as permitted by this Master Agreement, the applicable Order, and the applicable
+      Service Specifications.
+    also_in_other_copies: 0
+  - supplier: Oracle America, Inc.
+    sections:
+    - A1 5
+    - A1 16
+    area: data protection
+    topic: Portable-device storage bar replaced by laptop encryption
+    what: Oracle encrypts Oracle-managed desktops and laptops that process buyer information with Oracle-approved software.
+      The template bars storing data on portable devices outside US data centres, requires FIPS 140-2 hard drive encryption
+      where storage is necessary, and allows remote access to data only for technical support.
+    quote: Oracle will encrypt Oracle-managed desktops and laptops that process Purchasing Entity information using Oracle-approved
+      encryption software.
+    also_in_other_copies: 0
+  - supplier: Oracle America, Inc.
+    sections:
+    - A1 7
+    area: data protection
+    topic: Data import and export per Service Specifications
+    what: The buyer may import or export its data in accordance with the Master Agreement and the Service Specifications.
+      The template wording on doing so without interference, with provider support, to or from other service providers and
+      at intervals the buyer requires is not in the copy.
+    quote: The Purchasing Entity shall have the ability to import or export its data in piecemeal or in entirety at its discretion
+      in accordance with the Master Agreement and the Service Specifications.
+    also_in_other_copies: 0
+  - supplier: Oracle America, Inc.
+    sections:
+    - A1 8
+    area: data breach
+    topic: Breach cooperation replaced by information updates
+    what: After a breach Oracle provides, as information becomes available, a description of its nature and consequences,
+      the mitigation measures and the types of information affected. The template duties to cooperate with the buyer as reasonably
+      requested to investigate and resolve the breach and to document actions taken, including post-incident review, are not
+      in the copy.
+    quote: Oracle will also provide the Purchasing Entity with (i) a description of the nature and reasonably anticipated
+      consequences of the Information/Data Breach
+    also_in_other_copies: 0
+  - supplier: Oracle America, Inc.
+    sections:
+    - A1 11
+    area: confidentiality
+    topic: Staff NDA requirement removed
+    what: Oracle enforces separation of job duties and limits staff knowledge of buyer data to what is necessary. The template
+      also requires the provider to require commercially reasonable non-disclosure agreements; that requirement is not in
+      the copy.
+    quote: Oracle shall enforce separation of job duties and limit staff knowledge of the Purchasing Entity data to that which
+      is absolutely necessary to perform job duties.
+    also_in_other_copies: 0
+  - supplier: Oracle America, Inc.
+    sections:
+    - A1 12
+    area: other
+    topic: Removed person barred from applicable order only
+    what: A removed individual may not be assigned to any aspect of the applicable order without the buyer's consent. The
+      template bar extends to any aspect of the contract or future work orders.
+    quote: Oracle shall not assign the person to any aspect of the applicable order without the Purchasing Entity's consent.
+    also_in_other_copies: 0
+  - supplier: Oracle America, Inc.
+    sections:
+    - A1 13
+    area: data protection
+    topic: Security disclosures on written request only
+    what: Oracle makes its client and public-facing non-proprietary security protocols available on written request, the listed
+      topics may be included as applicable, and security roles are as described in the Master Agreement, Order and Service
+      Specifications. The template requires disclosure without a request, says the disclosures shall include the listed topics,
+      and has roles documented in the SLA or End User Agreement.
+    quote: Upon written request, Oracle shall make available its client and public-facing non-proprietary security protocols,
+      processes, tools and technical limitations to the Purchasing Entity.
+    also_in_other_copies: 0
+  - supplier: Oracle America, Inc.
+    sections:
+    - A1 17
+    area: audit
+    topic: Audit report shared with Oracle; use restricted
+    what: The buyer must give Oracle a copy of its audit report, which is subject to confidentiality terms, and may use audit
+      reports only to meet regulatory audit requirements or confirm compliance with the Data Processing Agreement; audits
+      run in business hours under Oracle's policies. The template has no such conditions.
+    quote: The Purchasing Entity may use the audit reports only for the purposes of meeting its regulatory audit requirements
+      and/or confirming compliance with the requirements of the Data Processing Agreement.
+    also_in_other_copies: 0
+  - supplier: Oracle America, Inc.
+    sections:
+    - A1 17
+    area: audit
+    topic: Oracle may raise additional audit charges
+    what: Each party bears its own audit costs unless Oracle, on reviewing the audit plan, says it expects additional charges
+      or fees not covered by the agreement's fees, which the parties then negotiate in good faith. The template says only
+      that the cost of the audit is the buyer's responsibility.
+    quote: unless Oracle promptly informs the Purchasing Entity upon reviewing the Purchasing Entity's audit plan that it
+      expects to incur additional charges or fees in the performance of the audit
+    also_in_other_copies: 0
+  - supplier: Oracle America, Inc.
+    sections:
+    - A1 22
+    area: other
+    topic: Subcontractor disclosure by reference to DPA
+    what: The clause consists of a reference to the Oracle Affiliates and Third Party Subprocessors section of the Data Processing
+      Agreement. The template requires the provider to identify all strategic business partners, subcontractors and joint-venture
+      parties involved in application development or operations.
+    quote: 'Subcontractor Disclosure: See Oracle Affiliates and Third Party Subprocessors section of the DPA.'
+    also_in_other_copies: 0
   - supplier: Peraton, Inc.
     sections:
     - XII.2.4
@@ -7125,6 +7745,28 @@ agreements:
       is assigned.
     quote: Any Participating Entity pursuing such assigned claim shall do so at its own expense and shall be responsible for
       all costs.
+    also_in_other_copies: 0
+  - supplier: Red Hat, LLC
+    sections:
+    - X.2
+    area: warranty
+    topic: Buyer representations on authority and lawful use
+    what: The warranty section adds representations by the Participating Entity that it has authority to enter into the agreement,
+      that its use of Red Hat Products will comply with applicable laws, and that it will not use them for illegal activity.
+      The unnegotiated warranty section contains Contractor warranties only.
+    quote: Participating Entity represents that (a) it has the authority to enter into this Agreement; and (b) its use of
+      Red Hat Products will comply with all applicable laws, and it will not use the Red Hat Products for any illegal activity.
+    also_in_other_copies: 0
+  - supplier: Red Hat, LLC
+    sections:
+    - XI.3
+    area: intellectual property
+    topic: Unauthorized subscription use is a breach
+    what: The copy states that Subscription Services are term-based and expire if not renewed, and that engaging in Unauthorized
+      Subscription Services Use is a breach of the Master Agreement, without affecting open-source licence rights. The unnegotiated
+      text has no such provision.
+    quote: Engaging in Unauthorized Subscription Services Use is a breach of this Master Agreement but does not affect its
+      rights under the free and open-source software licenses that govern the Software.
     also_in_other_copies: 0
   - supplier: RedMane Technology, LLC
     sections:
@@ -7538,21 +8180,21 @@ agreements:
       - A1 21
       - A1 23
       - A1 28d
+      - '6.2'
+      - '7.1'
+      - '14.3'
+      - A1 8a
+      - A1 14
+      - A1 14a
       minor:
         '1.16': Renumbered; "consumer" replaced by "Purchasing Entity"
         '1.31': Renumbered; "consumer"/"provider" replaced by "Purchasing Entity"/"Contractor"
         '1.41': Renumbered; "(SLA)" styling and missing list number "(7)" restored
         5.4.4: Logo use allowed where a logo agreement was previously executed and is effective
-        '6.2': '"Pricing Schedule" added to documents that may set late charge and remittance'
-        '7.1': Order numbers required on invoices; on slips where applicable; "all correspondence" dropped
         '7.2': '"compete" reads "complete"; otherwise identical apart from numbering'
         '13.1': '"full force and effect" shortened to "effect"'
-        '14.3': Renumbered; "seek and obtain" injunctive relief reads "seek"
         A1 1c: 'IaaS definition: "consumer" replaced by "Purchasing Entity"; lettered "c. d."'
         A1 1h: 'SaaS definition: "consumer" replaced by "Purchasing Entity"'
-        A1 8a: '"as mutually agreed upon" removed twice from the incident response subclause'
-        A1 14: Reports qualified by "as applicable to the Services provided"; a/b lettering dropped
-        A1 14a: Adds "and applicable to the Services provided" to the API-history sentence
         A1 15: '"preservation" reads "reservation"; otherwise identical'
       no_change_found:
         5.5.11.3.1: Hosted Catalog text identical apart from numbering
@@ -7585,9 +8227,9 @@ agreements:
       - XII.1
       - XII.2.5
       - XIII.3
+      - V.2.1
       minor:
         IV.2: Example ordering document reads "Scope of Work" instead of "contract"
-        V.2.1: Adds that the administrative fee may be paid electronically or by check
     CherryRoad Technologies, Inc.:
       recorded:
       - '1.25'
@@ -7669,6 +8311,9 @@ agreements:
       - A1 26
       - A1 28c
       - A1 28d
+      - X.1
+      - A1 1g
+      - A1 1h
       minor:
         '1.20': Abbreviation 'or PA' added to the defined term.
         '1.28': '''provider'' and ''public jurisdiction'' replaced by Contractor and Purchasing Entity.'
@@ -7676,14 +8321,11 @@ agreements:
         V.4.2: '''launch the agreement'' becomes ''launch the agreements with the Participating Entity''.'
         IX.2: '''if applicable'' added after the commercial code reference.'
         IX.5.1: Testing period may also be varied by agreement of Participating Entity and Contractor.
-        X.1: '''Other agreement between the Participating Entity and Contractor'' added to the list of overriding documents.'
         XIV.2.5: '''Rights granted to Purchasing Entities and Contractor''s obligations'' shortened to ''rights and obligations''.'
         XIV.12.2: '''RFP'' replaced by ''Solicitation''.'
         A1 1a: Capitalisation of 'Public Jurisdiction' only.
         A1 1c: 'PaaS definition reworded: contractor-owned or third-party infrastructure; sentence distinguishing SaaS added.'
         A1 1e: Capitalisation of 'Public Jurisdiction' only.
-        A1 1g: '''Services'' capitalised; Third-party Provider acts ''on behalf of the service provider''.'
-        A1 1h: '''Services'' capitalised; Third-party Provider acts ''on behalf of the services provider''.'
         A1 2: '''data'' replaced by defined term ''Public Jurisdiction Data''; capitalisation.'
         A1 3e: Capitalisation of 'Public Jurisdiction' only.
         A1 7a: '''SOW'' added to documents describing support; defined-term capitalisation.'
@@ -7750,8 +8392,8 @@ agreements:
       - A1 12
       - A1 17
       - A1 22
+      - 5.3.5
       minor:
-        5.3.5: '''but is not limited to'' removed from executive summary contents'
         8.1.1: '''as applicable'' added after warranty obligations'
         '13.4': Premium duty clarified as policies required under this Agreement
         A1 13: Roles to be documented; 'understand' dropped; defined terms capitalised
@@ -8012,12 +8654,13 @@ agreements:
       - A1 23
       - A1 26
       - A1 28
+      - VII.5.4
+      - A1 21
       minor:
         '1.13': New defined term 'IBM' naming the Contractor entity.
         '1.33': Adds that SLAs may sit in a SOW, Order or Service Description.
         III.1.7: Marked Reserved; template's 'other Attachments' item renumbered III.1.8.
         VII.3: Contractor to become 'reasonably' familiar with purchasing rules.
-        VII.5.4: Adds statement that rights and payment duties under outstanding Orders survive.
         IX.2: Adds mutually agreed Transaction Document to documents that can displace Section IX.
         XII.3.2: Renumbered from XII.2.4; cross-reference written as XII.2.
         XIV.2.7.1: AI-specific standard to be negotiated in a Transaction Document.
@@ -8029,7 +8672,6 @@ agreements:
         A1 7: Import/export made subject to Section IX.1 laws and regulations.
         A1 11: '''Absolutely'' removed before ''necessary''; capitalisation.'
         A1 15: '''Reservation'' corrected to ''preservation''; Transaction Document added as location.'
-        A1 21: Notice is 'reasonable' and covers upgrades the Service Provider expects may impact service.
         A1 24: '''The applicable'' added before accessibility standards.'
         A1 25: Adds 'or other services as described in an applicable Transaction Document'.
         A1 27: Capitalisation; 'contract' replaced by 'Master Agreement'.
@@ -8158,8 +8800,9 @@ agreements:
       - A1 18
       - A1 18a
       - A1 23
+      - VI.1
+      - A1 15
       minor:
-        VI.1: Adds 'and rates' and that each order identifies the fixed price or rate.
         VI.1.2: '''Requests'' becomes ''Contractor requests'' for discount adjustments.'
         IX.2: '''the applicable commercial code'' becomes ''an applicable commercial code, if any''.'
         IX.3: '''if applicable'' added after Contractor in access and return-expense sentences.'
@@ -8173,7 +8816,6 @@ agreements:
         A1 8a: Defined terms capitalised only.
         A1 8c: '''public jurisdiction content'' becomes ''Public Jurisdiction Data''; capitalisation; 48 hours unchanged.'
         A1 10: Capitalisation; 'information' becomes 'Data'.
-        A1 15: Adds 'or as otherwise agreed upon' to six-year log retention.
         A1 26: Capitalisation; 'the contractor's documentation' becomes 'Service Provider's documentation'.
         A1 28b: '''digital content'' becomes ''Public Jurisdiction Data''; capitalisation.'
         A1 28c: '''digital content'' becomes ''Data''; capitalisation; 45/60-day periods unchanged.'
@@ -8246,6 +8888,12 @@ agreements:
       - XXV
       - XXIV
       - A1
+      - IV.7
+      - VII.1
+      - VII.3
+      - VII.6.6
+      - XIV.4
+      - XIV.9
       minor:
         '1.6': Fulfillment Partner defined as authorized reseller; channel mechanics and Lead State approval.
         '1.19': 'New definition: Oracle means the Contractor.'
@@ -8258,16 +8906,10 @@ agreements:
         '1.37': Renumbered; 'Contractor's applications' reworded as applications made available by Contractor.
         IV.1: Adds Fulfillment Partner and Services.
         IV.2: Adds Fulfillment Partner to consent wording.
-        IV.7: Resale bar shortened; solicitation conditions and listed exceptions dropped.
         IV.8: Adds Fulfillment Partner to agreement and invoicing wording.
         V.3.3: Adds Attachment F reporting format for OracleDatabase@X transactions.
-        VII.1: Order numbers on invoices; other documents where commercially practicable.
-        VII.3: Familiarity with buyer rules conditional on buyer providing information.
         VII.4: Adds Fulfillment Partner; requires Ordering Document as well as Purchase Order.
         VII.5.4: Adds 'attempted to be' before placed.
-        VII.6.6: Not-to-exceed total only for Professional Services, if buyer requests.
-        XIV.4: Approval right limited to Contract Manager; replacement-qualification sentence dropped.
-        XIV.9: Waiver clause extended to Contractor and to Orders.
         XIV.12.2: '''RFP'' replaced by ''this Master Agreement or a Participating Addendum''.'
         XIV.14: Adds sentence listing liability, indemnity and payment provisions as surviving.
         '1.2': New definition cross-referring Confidential Information to XIV.2.
@@ -8372,6 +9014,158 @@ agreements:
     World Wide Technology, LLC:
       recorded:
       - '13.3'
+  clause_review:
+    Accenture, LLP:
+      reviewed: 33
+      covered: 30
+      uncovered: 0
+      minor: 3
+    AskReply, Inc. dba B2Gnow:
+      reviewed: 1
+      covered: 1
+      uncovered: 0
+      minor: 0
+    AT&T Enterprises, LLC:
+      reviewed: 89
+      covered: 54
+      uncovered: 11
+      minor: 24
+      changed_not_quoted:
+      - '4.4: Template sentence that Participating Entities incur no financial obligations on behalf of other Purchasing Entities
+        is deleted; deletion, nearest remaining text quoted.'
+    CDW-G, LLC:
+      reviewed: 2
+      covered: 2
+      uncovered: 0
+      minor: 0
+    CGI Technologies & Solutions, Inc.:
+      reviewed: 8
+      covered: 6
+      uncovered: 1
+      minor: 1
+    CherryRoad Technologies, Inc.:
+      reviewed: 103
+      covered: 80
+      uncovered: 3
+      minor: 20
+    Computer Aid, Inc.:
+      reviewed: 5
+      covered: 4
+      uncovered: 0
+      minor: 1
+    Conduent State Healthcare, LLC:
+      reviewed: 10
+      covered: 10
+      uncovered: 0
+      minor: 0
+    CSRA State & Local Solutions, LLC dba GDIT:
+      reviewed: 41
+      covered: 34
+      uncovered: 2
+      minor: 5
+    Deloitte Consulting, LLP:
+      reviewed: 50
+      covered: 45
+      uncovered: 1
+      minor: 4
+    Ernst & Young, LLP:
+      reviewed: 13
+      covered: 13
+      uncovered: 0
+      minor: 0
+    Grant Street Group, LLC:
+      reviewed: 11
+      covered: 4
+      uncovered: 3
+      minor: 4
+    Hewlett Packard Enterprise Co.:
+      reviewed: 87
+      covered: 73
+      uncovered: 4
+      minor: 10
+      changed_not_quoted:
+      - 'XIV.4: Lead State''s right to approve or reject key personnel changes, and the equal-qualification replacement duty,
+        are removed. Deletion; quote is the remaining text.'
+      - 'XIV.6: Sentence allowing immediate cancellation of the Master Agreement for Contractor default is removed. Deletion;
+        quote is the remaining text.'
+      - 'XIV.7: Lead State''s right to terminate where force majeure delay will prevent successful performance is removed.
+        Deletion; quote is the remaining text.'
+    IBM Corp.:
+      reviewed: 111
+      covered: 82
+      uncovered: 8
+      minor: 21
+      changed_not_quoted:
+      - 'IV.7: Template exceptions to resale ban (employee payments, surplus sales, inventory transfers) deleted.'
+    Insight Public Sector, Inc.:
+      reviewed: 31
+      covered: 30
+      uncovered: 1
+      minor: 0
+    Kyndryl, Inc.:
+      reviewed: 104
+      covered: 76
+      uncovered: 8
+      minor: 20
+      changed_not_quoted:
+      - 'XII.2: Template right of Indemnified Party to assume defence at Contractor''s cost if Contractor fails to vigorously
+        pursue it is deleted (XII.2.3); deletion, nothing to quote.'
+      - 'XII.2.3: Indemnified Party''s right to assume the defence, with Contractor liable for all costs and attorneys'' fees,
+        is deleted; deletion, nothing to quote.'
+    Nava, a Public Benefit Corp.:
+      reviewed: 2
+      covered: 1
+      uncovered: 0
+      minor: 1
+    Oracle America, Inc.:
+      reviewed: 114
+      covered: 74
+      uncovered: 20
+      minor: 20
+      changed_not_quoted:
+      - 'A1 20: Template sentences making provider responsible for all hardware, software, network support and environment
+        management removed; deletion, nothing to quote'
+      - 'A1 25: Duty to use web services exclusively to interface with buyer data marked Reserved; deletion, nothing to quote'
+    Peraton, Inc.:
+      reviewed: 6
+      covered: 5
+      uncovered: 0
+      minor: 1
+    Red Hat, LLC:
+      reviewed: 35
+      covered: 32
+      uncovered: 2
+      minor: 1
+    RedMane Technology, LLC:
+      reviewed: 2
+      covered: 2
+      uncovered: 0
+      minor: 0
+    SHI International Corp.:
+      reviewed: 2
+      covered: 2
+      uncovered: 0
+      minor: 0
+    Softchoice Corp.:
+      reviewed: 24
+      covered: 24
+      uncovered: 0
+      minor: 0
+    Trace3 Government, LLC:
+      reviewed: 2
+      covered: 1
+      uncovered: 0
+      minor: 1
+    Unisys Corp.:
+      reviewed: 7
+      covered: 7
+      uncovered: 0
+      minor: 0
+    World Wide Technology, LLC:
+      reviewed: 25
+      covered: 1
+      uncovered: 0
+      minor: 24
 - agreement: NASPO ValuePoint Cloud Solutions master agreement (2016)
   kind: buyer-master
   buyer: State of Utah (Lead State), acting on behalf of NASPO ValuePoint
@@ -8655,7 +9449,13 @@ agreements:
     classed as already recorded or minor (215 calls), reading the clause before the first reader''s note: 37 calls were overturned,
     adding 21 quoted variations; the rest are stated in prose under changed_not_quotable. The counts in paas_iaas_exhibits
     are after that second reading. CGI and Unisys do not carry the State''s exhibits, Presidio has only the SaaS exhibit and
-    Kyndryl only the IaaS one. The baseline holds only the SaaS exhibit, so PaaS and IaaS exhibit changes were not compared.'
+    Kyndryl only the IaaS one. The baseline holds only the SaaS exhibit, so PaaS and IaaS exhibit changes were not compared.
+    CLAUSE REVIEW (2026-12-24): the master terms and SaaS exhibit were then split into numbered clauses and each clause that
+    differs from the unnegotiated copies (461 across 17 copies) was read beside the State''s text, each change in it checked
+    against the recorded items. 286 were fully covered, 52 held no change of substance and 123 held a change no item stated;
+    those yielded 131 further quoted variations, and deletions with nothing to quote are stated in prose in clause_review.
+    clause_review gives the counts per supplier. Additions that restate the State''s own wording from another edition (the
+    right to retain monies against claims) were left out.'
   state_addenda:
     what: 'Executed participating addenda: each State that buys under the master signs its own addendum with each supplier
       and may change the terms. Screened mechanically on 2026-11-29 for a sentence that limits liability to a stated amount
@@ -9437,6 +10237,200 @@ agreements:
       to interface with the Purchasing Entity's data in near real time.
     quote: '22. Web Services: See Attachment A §§8(c), and 30.'
     also_in_other_copies: 0
+  - supplier: AT&T Enterprises, LLC
+    sections:
+    - Master cl. 2
+    area: definitions
+    topic: Off-the-shelf suppliers are not Subcontractors
+    what: A Subcontractor definition is added covering only parties engaged specifically and exclusively for the Purchasing
+      Entity's Services; suppliers, manufacturers and providers of off-the-shelf goods or services are not Subcontractors.
+      The template has no such definition.
+    quote: For avoidance of doubt, suppliers, manufacturers, and providers of off-the-shelf, commercially-available goods
+      or services shall not be deemed Subcontractors.
+    also_in_other_copies: 0
+  - supplier: AT&T Enterprises, LLC
+    sections:
+    - Master cl. 2
+    area: definitions
+    topic: Purchasing Entity responsible for Users
+    what: A User definition is added under which the Purchasing Entity must cause Users to comply with the Agreement and is
+      responsible for their use of any Service. The template has no such term.
+    quote: Purchasing Entity will cause Users to comply with this Agreement and is responsible for Users’ use of any Service
+      unless expressly provided to the contrary in an applicable Service Guide.
+    also_in_other_copies: 0
+  - supplier: AT&T Enterprises, LLC
+    sections:
+    - Master cl. 5
+    area: assignment
+    topic: Lead State assignment limited to NASPO ValuePoint
+    what: The Lead State may assign without the Contractor's consent only to NASPO ValuePoint, on notice; any other assignment
+      needs the Contractor's consent. The template reserves to the Lead State the right to assign any rights or duties.
+    quote: Lead State may, without Contractor’s consent but upon notice to Contractor, assign in whole or relevant part its
+      rights and obligations under this Master Agreement to the NASPO Cooperative Purchasing Organization LLC
+    also_in_other_copies: 0
+  - supplier: AT&T Enterprises, LLC
+    sections:
+    - Master cl. 5
+    - Exhibit 1 cl. 18
+    area: assignment
+    topic: Assignment to local service providers abroad
+    what: Where the Contractor has no Affiliate in a country it may assign its rights and obligations for a Service to a local
+      service provider, and the Purchasing Entity may be required to contract directly with that provider. The template has
+      no such term.
+    quote: In certain countries, Purchasing Entity may be required to contract directly with the local service provider.
+    also_in_other_copies: 0
+  - supplier: AT&T Enterprises, LLC
+    sections:
+    - Master cl. 8
+    area: confidentiality
+    topic: Contractor may use confidential information for network operations
+    what: Confidential Information may be used for using the Services, evaluating proposals for new services or performing
+      the Agreement, which for the Contractor includes detecting fraud, checking quality and operating, maintaining and enhancing
+      its network and Services. The template limits use to what is necessary to perform Orders.
+    quote: including in the case of Contractor to detect fraud, to check quality and to operate, maintain and enhance the
+      network and Services
+    also_in_other_copies: 0
+  - supplier: AT&T Enterprises, LLC
+    sections:
+    - Master cl. 8
+    - Master cl. 30
+    area: confidentiality
+    topic: Account representative may disclose network information
+    what: Unless directed otherwise in writing, a dedicated account representative is authorised to discuss and disclose the
+      customer's proprietary network information to any of its employees or agents without further authentication. The template
+      has no such term.
+    quote: authorizes that representative to discuss and disclose Purchasing Entity’s customer proprietary network information
+      to any employee or agent of Purchasing Entity without a need for further authentication or authorization
+    also_in_other_copies: 0
+  - supplier: AT&T Enterprises, LLC
+    sections:
+    - Master cl. 9
+    area: termination
+    topic: Publicity breach termination subject to cure
+    what: Termination for cause for breach of the publicity restrictions is made subject to notice and the Contractor's ability
+      to cure under the defaults section; the template states only that failure may result in termination for cause.
+    quote: Failure to adhere to this requirement may result in termination of the Master Agreement for cause subject to notice
+      and Contractor’s ability to cure pursuant to §10.
+    also_in_other_copies: 0
+  - supplier: AT&T Enterprises, LLC
+    sections:
+    - Master cl. 10
+    area: termination
+    topic: 'Hazardous materials: Contractor may suspend or terminate'
+    what: If the Contractor encounters Hazardous Materials at the Site it may terminate the affected Services or suspend performance
+      until the Purchasing Entity removes and remediates them at its own expense. The template has no such term.
+    quote: If Contractor encounters any Hazardous Materials at the Site, Contractor may terminate the affected Services or
+      Service Components or may suspend performance until Purchasing Entity removes and remediates the Hazardous Materials
+      at Purchasing Entity’s expense
+    also_in_other_copies: 0
+  - supplier: AT&T Enterprises, LLC
+    sections:
+    - Master cl. 10
+    area: termination
+    topic: Charges on termination before Cutover
+    what: Where a Service is terminated before Cutover, the Purchasing Entity pays the pre-Cutover cancellation charges in
+      a Pricing Schedule or Service Guide or, absent those, reimburses the Contractor's time and materials plus third-party
+      charges. The template has no termination charges.
+    quote: will reimburse Contractor for time and materials incurred prior to the effective date of termination, plus any
+      third party charges resulting from the termination
+    also_in_other_copies: 0
+  - supplier: AT&T Enterprises, LLC
+    sections:
+    - Master cl. 14
+    area: other
+    topic: No-authority-to-bind wording removed
+    what: The clause states that each party is an independent contractor and neither controls the other. The template's statements
+      that the Contractor has no authority to bind the Lead State or other entities and will not hold itself out as agent
+      do not appear.
+    quote: Neither party controls the other, and neither party nor its Affiliates, employees, agents or contractors are Affiliates,
+      employees, agents or contractors of the other party.
+    also_in_other_copies: 0
+  - supplier: AT&T Enterprises, LLC
+    sections:
+    - Master cl. 19
+    area: other
+    topic: Services may start on Participating Addendum alone
+    what: The Contractor may not begin Services without an appropriate Participating Addendum; the template requires a valid
+      Service Level Agreement or other appropriate commitment document. A survival clause is also added naming the confidentiality,
+      limitation of liability and third-party claims sections.
+    quote: Contractor shall not begin providing Services without an appropriate Participating Addendum compliant with the
+      law of the Purchasing Entity.
+    also_in_other_copies: 0
+  - supplier: AT&T Enterprises, LLC
+    sections:
+    - Master cl. 21
+    area: payment
+    topic: Charges run from service availability
+    what: The obligation to pay for a Service Component begins when it is made available to the Purchasing Entity, unless
+      a Service Guide says otherwise, and Service Guide promotions, credits and discounts do not apply. The template has no
+      such terms.
+    quote: Unless a Service Guide specifies otherwise, Purchasing Entity’s obligation to pay for a Service Component begins
+      upon availability of the
+    also_in_other_copies: 0
+  - supplier: AT&T Enterprises, LLC
+    sections:
+    - Master cl. 21
+    area: payment
+    topic: Six-month limit on late invoicing
+    what: The Purchasing Entity need not pay charges first invoiced more than six months after the close of the billing period
+      in which they were incurred. The template has no such limit.
+    quote: Purchasing Entity will not be required to pay charges for Services initially invoiced more than six (6) months
+      after close of the billing period in which the charges were incurred.
+    also_in_other_copies: 0
+  - supplier: AT&T Enterprises, LLC
+    sections:
+    - Master cl. 31
+    area: liability cap
+    topic: Liability limits extend to affiliates and suppliers
+    what: The disclaimers and liability limits apply whatever the form of action and whether or not damages were foreseeable,
+      limit the liability of each party's Affiliates, employees, directors, subcontractors and suppliers, and survive failure
+      of any exclusive remedy. The template has no such term.
+    quote: will apply so as to limit the liability of each party and its Affiliates and their respective employees, directors,
+      subcontractors and suppliers
+    also_in_other_copies: 0
+  - supplier: AT&T Enterprises, LLC
+    sections:
+    - Master cl. 43
+    area: service levels
+    topic: Services subject to availability limitations
+    what: The Contractor or an Affiliate provides the Services subject to the availability and operational limitations of
+      systems, facilities and equipment. The template has no such qualification.
+    quote: Contractor will either provide or arrange to have a Contractor Affiliate provide Services to Purchasing Entity
+      and its Users, subject to the availability and operational limitations of systems, facilities and equipment.
+    also_in_other_copies: 0
+  - supplier: AT&T Enterprises, LLC
+    sections:
+    - Master cl. 43
+    - Exhibit 1 cl. 24
+    area: own terms
+    topic: 'Third-party services: role limited to ordering'
+    what: Unless a Service Guide says otherwise, the Contractor's only responsibility for Third-Party Services is to place
+      the customer's orders, though it may invoice and collect payment for them. The template has no such term.
+    quote: AT&T’s sole responsibility with respect to Third-Party Services is to place Customer’s orders for Third-Party Services,
+      except that AT&T may invoice and collect payment from Customer for the Third-Party Services.
+    also_in_other_copies: 0
+  - supplier: AT&T Enterprises, LLC
+    sections:
+    - Master cl. 43
+    area: service levels
+    topic: Site access duties; SLAs lapse if entry refused
+    what: The Purchasing Entity must give site access, obtain third-party access at its expense, furnish space, power, conduit
+      and permits and keep the site safe and free of Hazardous Materials; if it unreasonably refuses consent to enter, the
+      Service Level Agreements for those Services do not apply. The template has no such terms.
+    quote: If Purchasing Entity unreasonably refuses such consent, then any applicable Service Level Agreements associated
+      with the corresponding Services will not apply.
+    also_in_other_copies: 0
+  - supplier: AT&T Enterprises, LLC
+    sections:
+    - Exhibit 1 cl. 18
+    area: assignment
+    topic: Subcontractor disclosure duty not included
+    what: The SaaS exhibit has an assignment and subcontracting clause under which AT&T may subcontract work to an Affiliate
+      or third party while remaining financially responsible. The unnegotiated duty to identify all strategic business partners
+      and subcontractors involved in application development or operations does not appear.
+    quote: AT&T may subcontract to an Affiliate or a third-party work to be performed under this Agreement but will remain
+      financially responsible for the performance of such obligations.
+    also_in_other_copies: 0
   - supplier: Carahsoft Technology Corp.
     sections:
     - 13.b.i
@@ -9532,6 +10526,27 @@ agreements:
     what: The IaaS exhibit says no Contractor terms apply to Purchasing Entities unless they are included in the Master Agreement
       via amendment; the unnegotiated text, and this copy's SaaS and PaaS exhibits, say only 'included in this Master Agreement'.
     quote: shall apply to Purchasing Entities unless such terms are included in this Master Agreement via amendment
+    also_in_other_copies: 0
+  - supplier: Carahsoft Technology Corp.
+    sections:
+    - Master cl. 16
+    area: insurance
+    topic: Crime insurance column added to cloud table
+    what: The cloud minimum insurance table has two coverage columns, one for Data Breach and Privacy/Cyber Liability including
+      Technology Errors and Omissions and one for Crime Insurance, each at $2,000,000, $5,000,000 and $10,000,000 by risk
+      level. The unnegotiated table has a single coverage column and no crime insurance.
+    quote: Data Breach and Privacy/Cyber Liability including Technology Crime Insurance Level of Errors and Omissions Minimum
+      Insurance Risk Minimum Insurance Coverage Coverage Low $2,000,000 $2,000,000
+    also_in_other_copies: 0
+  - supplier: Carahsoft Technology Corp.
+    sections:
+    - Master cl. 23
+    area: other
+    topic: Contractor must maintain Solicitation certifications
+    what: The operations management clause adds that the Contractor must maintain any certifications required under the Solicitation.
+      The unnegotiated clause ends with the duty to maintain infrastructure at the level specified in the Solicitation.
+    quote: at a level equal to or more stringent than those specified in the Solicitation. Contractor must maintain any certifications
+      required under the Solicitation.
     also_in_other_copies: 0
   - supplier: CDW-G, LLC
     area: liability cap
@@ -9878,6 +10893,49 @@ agreements:
     quote: those expenditures must be validated by an independent, internationally-recognized third party industry expert
       chosen by both parties
     also_in_other_copies: 2
+  - supplier: CDW-G, LLC
+    sections:
+    - Master cl. 13
+    area: indemnity
+    topic: Injury defence tied to product defect
+    what: The death, injury and property defence applies in the event of a defect or deficiency in Contractor Products or
+      Services purchased, and Contractor need not defend an entity whose laws require a third party's approval that is not
+      received. The unnegotiated indemnity has neither condition and also names NASPO among those protected.
+    quote: in the event of any defect or deficiency in any Contractor Products or Services purchased by a Participating Entity
+      or Purchasing Entity, Contractor agrees to defend
+    also_in_other_copies: 0
+  - supplier: CDW-G, LLC
+    sections:
+    - Master cl. 13
+    area: indemnity
+    topic: IP cover is defence-only, four right types
+    what: Contractor agrees to defend claims by an unaffiliated third party that a Product or Service infringes its patent,
+      copyright or trademark or makes unlawful use of its trade secret. The unnegotiated text requires Contractor to defend,
+      indemnify and hold harmless against claims that the Product infringes Intellectual Property rights of another person.
+    quote: Contractor agrees to defend the NASPO Participants against any claims made by an unaffiliated third party that
+      any Product or Service or its proper or reasonably expected or acceptable use infringes that third party's patent, copyright,
+      or trademark
+    also_in_other_copies: 0
+  - supplier: CDW-G, LLC
+    sections:
+    - Master cl. 30
+    area: data protection
+    topic: Data categorization meeting and IRS 1075 removed
+    what: The data privacy clause requires compliance with applicable data privacy and security laws and refers to the Microsoft
+      terms. The unnegotiated text's reference to IRS Pub 1075 and its requirement to meet before an SLA to determine and
+      document the Data Categorization do not appear.
+    quote: Refer to Attachment E, Appendix A to the Microsoft NASPO VAluePoint Enterprise Agreement for Government Partners
+    also_in_other_copies: 0
+  - supplier: CDW-G, LLC
+    sections:
+    - Master cl. 33
+    area: other
+    topic: Non-waiver rule applies to any party
+    what: Failure of 'a party' to declare a default or enforce rights is not a waiver, and any waiver by a party must be in
+      writing. The unnegotiated text gives this protection to the Lead State, Participating Entity and Purchasing Entity only.
+    quote: Failure of a party to declare a default or enforce any rights and remedies shall not operate as a waiver under
+      this Master Agreement or Participating Addendum. Any waiver by a party must be in writing.
+    also_in_other_copies: 2
   - supplier: CGI Technologies & Solutions, Inc.
     area: liability cap
     topic: Liability capped at 2x order charges or $1M
@@ -10209,6 +11267,70 @@ agreements:
     quote: Unless otherwise agreed in the applicable Participating Addendum, no click-through, or other end user terms and
       conditions or agreements required by the Contractor
     also_in_other_copies: 0
+  - supplier: CGI Technologies & Solutions, Inc.
+    sections:
+    - Master cl. 2
+    area: confidentiality
+    topic: Contract documents and CGI system confidential unmarked
+    what: The Confidential Information definition states that the Contract Documents, CGI Materials and the CGI System are
+      Confidential Information whether or not marked. The unnegotiated definition covers only information obtained by the
+      Contractor and belonging to the Purchasing Entity.
+    quote: Confidential Information also includes the Contract Documents, CGI Materials, and the CGI System, whether or not
+      marked as such.
+    also_in_other_copies: 0
+  - supplier: CGI Technologies & Solutions, Inc.
+    sections:
+    - Master cl. 2
+    area: definitions
+    topic: Risk-tier and Data Breach definitions removed
+    what: Non-Public Data is defined as data not subject to public distribution, without the unnegotiated limit to High Risk
+      Data and Moderate Risk Data; the definitions of Data Breach, Data Categorization and the High, Moderate and Low Risk
+      Data tiers do not appear.
+    quote: Non-Public Data means data that is not subject to distribution to the public as public information.
+    also_in_other_copies: 0
+  - supplier: CGI Technologies & Solutions, Inc.
+    sections:
+    - Master cl. 2
+    area: definitions
+    topic: Personal Data extended to biometric identifiers
+    what: The Personal Data definition is also labelled Personally Identifiable Information and adds digital representations
+      of biological identity information such as fingerprints and voiceprints to the listed examples; the unnegotiated list
+      has no such item.
+    quote: digital representation of any biological identity information (e.g. fingerprint, voiceprint, biological geometry
+      or vascular representation), or Protected Health Information (PHI) relating to a person.
+    also_in_other_copies: 0
+  - supplier: CGI Technologies & Solutions, Inc.
+    sections:
+    - Master cl. 11
+    area: other
+    topic: Key personnel limited to single contact
+    what: A sentence is added defining 'key personnel', for the Lead State's right to approve changes, as the person designated
+      in writing by the Contractor as its point of contact for the Lead State. The unnegotiated clause has no such definition.
+    quote: '"key personnel" means the person designated in writing by Contractor as its point of contact for Lead State with
+      respect to this Master Agreement.'
+    also_in_other_copies: 0
+  - supplier: CGI Technologies & Solutions, Inc.
+    sections:
+    - Master cl. 30
+    area: warranty
+    topic: Performance warranty drops proposal representations
+    what: The Contractor warrants it will perform materially as described in the Master Agreement, including the warranties
+      in Section 8 of the CGI Advantage360 SaaS terms, and the Participating Addendum. The unnegotiated warranty also covers
+      the SLA, the Statement of Work and performance representations in the Contractor's response to the Solicitation.
+    quote: Contractor will perform materially as described as applicable, in this Master Agreement, including warranties specified
+      in Section 8 of the CGI Advantage360 SaaS terms and conditions, as applicable, and the applicable Participating Addendum.
+    also_in_other_copies: 0
+  - supplier: CGI Technologies & Solutions, Inc.
+    sections:
+    - Master cl. 32
+    area: other
+    topic: Non-waiver extended to Contractor
+    what: The non-waiver clause covers the Contractor's failure to declare a default or enforce rights, and the Contractor's
+      waivers, alongside those of the Lead State, Participating Entity and Purchasing Entity. The unnegotiated clause protects
+      only the government parties.
+    quote: Failure of the Contractor, Lead State, Participating Entity, or Purchasing Entity to declare a default or enforce
+      any rights and remedies shall not operate as a waiver
+    also_in_other_copies: 0
   - supplier: CherryRoad Technologies, Inc.
     area: liability cap
     topic: Liability capped at fees or $5M
@@ -10391,6 +11513,39 @@ agreements:
       related service agreement.
     quote: shall have the right to either (1) request immediate replacement of the person, or (2) terminate any related service
       agreement
+    also_in_other_copies: 0
+  - supplier: CherryRoad Technologies, Inc.
+    sections:
+    - Master cl. 2
+    area: definitions
+    topic: Confidential Information definition covers Contractor records
+    what: The definition of Confidential Information extends to information obtained by the Purchasing Entity or its clients
+      and lists Contractor records and financial records. The unnegotiated definition covers only information obtained by
+      the Contractor, Purchasing Entity records and personnel records.
+    quote: obtained by Contractor or its employees or agents or the Purchasing Entity's or Purchasing Entity's clients in
+      the performance of this Master Agreement, including, but not necessarily limited to (1) any Purchasing Entity's or Contractor
+      records, (2) personnel or financial records
+    also_in_other_copies: 0
+  - supplier: CherryRoad Technologies, Inc.
+    sections:
+    - Master cl. 7
+    area: termination
+    topic: Liability limit and non-solicitation survive termination
+    what: The list of rights and obligations that a termination does not affect adds Non-Solicitation and Limitation of Liability.
+      The unnegotiated list does not name them.
+    quote: Contractor obligations under Termination and Suspension of Service, Non-Solicitation, Limitation of Liability and
+      any responsibilities arising out of a Security Incident or Data Breach
+    also_in_other_copies: 0
+  - supplier: CherryRoad Technologies, Inc.
+    sections:
+    - Master cl. 33
+    area: other
+    topic: Non-waiver clause extended to Contractor
+    what: 'The non-waiver clause applies to the Contractor as well as the Lead State, Participating Entity and Purchasing
+      Entity: the Contractor''s failure to declare a default is not a waiver, and a waiver by the Contractor must be in writing.
+      The unnegotiated clause protects only the government parties.'
+    quote: Failure of the Lead State, Participating Entity, Purchasing Entity, or Contractor to declare a default or enforce
+      any rights and remedies shall not operate as a waiver under this Master Agreement or Participating Addendum.
     also_in_other_copies: 0
   - supplier: CSRA State & Local Solutions, LLC
     sections:
@@ -11005,6 +12160,51 @@ agreements:
       must work with the Purchasing Entity to perform it.
     quote: If requested, Contractor will share the results of the test with the Purchasing Entity upon execution of an NDA.
     also_in_other_copies: 0
+  - supplier: Environmental Systems Research Institute (ESRI), Inc.
+    sections:
+    - Master cl. 16
+    area: insurance
+    topic: Professional liability folded into Tech E&O policy
+    what: A clarification added to the professional liability requirement says the professional liability limits are included
+      in the Contractor's Technical E and O policy. The unnegotiated text lists a Professional Liability Insurance Policy
+      as its own category with $1,000,000 per occurrence and aggregate limits.
+    quote: The Professional liability limits are included in the Technical E and O policy which well exceeds the limits specified
+      under (2) Cloud Minimum Insurance coverage.
+    also_in_other_copies: 0
+  - supplier: Environmental Systems Research Institute (ESRI), Inc.
+    sections:
+    - Master cl. 31
+    area: warranty
+    topic: Contractor data accuracy not guaranteed
+    what: Added text says any Contractor data supplied is not guaranteed to be accurate or complete, may contain errors or
+      omissions, and that the customer should always verify it. The unnegotiated warranty clause has no such disclaimer.
+    quote: THE CONTRACTOR DATA HAS BEEN OBTAINED FROM SOURCES BELIEVED TO BE RELIABLE, BUT ITS ACCURACY AND COMPLETENESS ARE
+      NOT GUARANTEED
+    also_in_other_copies: 0
+  - supplier: Environmental Systems Research Institute (ESRI), Inc.
+    sections:
+    - Master cl. 31
+    area: liability cap
+    topic: No liability for internet discontinuance; U.S. availability only
+    what: Added text has the customer acknowledge that the internet is not secure and states that Contractor is not liable
+      under any theory of law for damages related to discontinuance or regulation of the internet; it also says Contractor
+      does not warrant that Managed Services will be available outside the United States. The unnegotiated text has neither
+      statement.
+    quote: CONTRACTOR IS NOT LIABLE FOR DAMAGES UNDER ANY THEORY OF LAW RELATED TO THE DISCONTINUANCE OF OPERATION OF ANY
+      PORTION OF THE INTERNET
+    also_in_other_copies: 0
+  - supplier: Environmental Systems Research Institute (ESRI), Inc.
+    sections:
+    - Master cl. 43
+    area: intellectual property
+    topic: No reverse engineering of deliverables
+    what: Added provisions have the Ordering Entity agree, insofar as its rights may be legally restricted, not to reverse
+      engineer or decompile Deliverables or Services Output delivered in object code or similar secure formats, and limit
+      disclosure of items marked Confidential without Contractor's written consent. The unnegotiated text has no such restriction
+      on the customer.
+    quote: Ordering Entity agrees not to reverse engineer or decompile Deliverables or Services Output delivered only in object
+      code, executable code, or formats subject to similar or greater means of access control
+    also_in_other_copies: 0
   - supplier: Hewlett Packard Enterprise Co.
     area: liability cap
     topic: Liability capped at greater of $3M or price paid
@@ -11449,6 +12649,93 @@ agreements:
       of mobile devices storing Purchasing Entity Data. The unnegotiated IaaS exhibit has no clauses of those numbers.
     quote: The Contractor shall comply with and adhere to applicable Accessibility Standards of Section 508 Amendment to the
       Rehabilitation Act of 1973 or any other state disability laws
+    also_in_other_copies: 0
+  - supplier: Hewlett Packard Enterprise Co.
+    sections:
+    - Master cl. 7
+    area: termination
+    topic: Default termination tied to Section 10
+    what: Termination of the Master Agreement due to Contractor default may be immediate pursuant to Section 10, Defaults
+      and Remedies. The unnegotiated text says only that such termination may be immediate.
+    quote: Termination of the Master Agreement due to Contractor default may be immediate pursuant to Section 10, Defaults
+      and Remedies.
+    also_in_other_copies: 0
+  - supplier: Hewlett Packard Enterprise Co.
+    sections:
+    - Master cl. 16
+    area: insurance
+    topic: Thirty-day notice endorsement removed
+    what: The general liability endorsement no longer has to provide that alteration, cancellation, non-renewal or expiration
+      is ineffective without 30 days' prior written notice to the Participating State, and additional insured status may be
+      met by a blanket endorsement. The certificate need not list exclusions and endorsements or acknowledge the cancellation
+      notice requirement.
+    quote: includes the Participating States identified in the Request for Proposal as additional insureds, which may be met
+      through the use of a "blanket" insured endorsement, and (2) provides that the Contractor's liability insurance policy
+      shall be primary
+    also_in_other_copies: 0
+  - supplier: Hewlett Packard Enterprise Co.
+    sections:
+    - Master cl. 19
+    area: other
+    topic: Orders must include SOW and SLA
+    what: 'The minimum contents of an Order gain an eighth item: a Statement of Work, including SLA when applicable. The unnegotiated
+      list ends at seven items.'
+    quote: (7) The Master Agreement identifier and the Participating State contract identifier; (8) Statement of Work, including
+      SLA when applicable.
+    also_in_other_copies: 0
+  - supplier: Hewlett Packard Enterprise Co.
+    sections:
+    - Master cl. 22
+    area: data protection
+    topic: Data sharing allowed to fulfil agreement
+    what: The bar on sharing a Purchasing Entity's Data with the Contractor's parent, affiliates or other third parties without
+      express written consent applies except to fulfill the terms of the Master Agreement. The unnegotiated text has no such
+      exception.
+    quote: Except to fulfill the terms of this Master Agreement, Contractor may not share a Purchasing Entity's Data with
+      its parent corporation, other affiliates, or any other third party without the Purchasing Entity's express written consent.
+    also_in_other_copies: 0
+  - supplier: Hewlett Packard Enterprise Co.
+    sections:
+    - Master cl. 31
+    area: warranty
+    topic: Compatible environments updated in Supporting Materials
+    what: The warranty that the Services operate with any environment specified in the Contractor's Solicitation response
+      refers to that specification as updated from time to time in Supporting Materials. The unnegotiated text refers to the
+      response alone.
+    quote: specified by the Contractor in its response to the Solicitation by the Lead State as updated from time to time
+      in Supporting Materials.
+    also_in_other_copies: 0
+  - supplier: Hewlett Packard Enterprise Co.
+    sections:
+    - Master cl. 34
+    area: other
+    topic: Antitrust assignment limited to indirect-purchaser bar
+    what: The assignment of antitrust claims to a Participating Entity state, including the right to control the litigation,
+      applies to the extent the assignment is necessary to overcome the federal or state bar on indirect purchases. The unnegotiated
+      assignment has no such limit.
+    quote: to the extent the assignment is necessary for the Participating Entity to overcome Federal or State's bar on indirect
+      purchases.
+    also_in_other_copies: 0
+  - supplier: Hewlett Packard Enterprise Co.
+    sections:
+    - Master cl. 48
+    area: other
+    topic: Adding products subject to Lead State approval
+    what: An added clause lets products and services offered change during the term subject to Lead State approval, with additions
+      required to be commercially available and within the awarded categories, and lets the Contractor add new SKUs to its
+      pricelists if approved. The unnegotiated text has no such clause.
+    quote: During the term of the Master Agreement, changes to the products and services offered may occur, subject to Lead
+      State approval.
+    also_in_other_copies: 0
+  - supplier: Hewlett Packard Enterprise Co.
+    sections:
+    - Master cl. 50
+    area: other
+    topic: Signed change order for scope changes
+    what: An added clause requires a change order signed by the Purchasing Entity and the Contractor for any Purchasing Entity
+      request to change the scope of services or products on an Order. The unnegotiated text has no such clause.
+    quote: Purchasing Entity requests to change the scope of services or products, on a per-Order basis, will require a change
+      order signed by the Purchasing Entity and the Contractor.
     also_in_other_copies: 0
   - supplier: IBM Corp.
     area: liability cap
@@ -12041,6 +13328,256 @@ agreements:
     quote: 'If set forth in an applicable TD, Contractor grants to a Purchasing Entity the ability to: (i) access and use
       the Service for its business purposes'
     also_in_other_copies: 1
+  - supplier: IBM Corp.
+    sections:
+    - Master cl. 1
+    area: order of precedence
+    topic: Purchase order and portal terms excluded
+    what: The copy adds that the listed documents supersede the terms of any purchase order, procurement portal or other non-IBM
+      document and that no terms in such documents apply to the Services. The unnegotiated text instead resolves conflicts
+      by the listed order and limits Contractor terms to those expressly accepted by the Lead State in writing and attached.
+    quote: shall supersede the terms in any purchase order, procurement internet portal, or other similar non-IBM
+    also_in_other_copies: 0
+  - supplier: IBM Corp.
+    sections:
+    - Master cl. 1
+    area: other
+    topic: No third party beneficiaries
+    what: The copy adds a sentence that the Master Agreement creates no third party beneficiary relationships. The unnegotiated
+      clause has no such sentence.
+    quote: No third party beneficiary relationships are created by this Master Agreement.
+    also_in_other_copies: 2
+  - supplier: IBM Corp.
+    sections:
+    - Master cl. 2
+    area: definitions
+    topic: Data limited to categorized information
+    what: Data means information that has received a Data Categorization as High, Moderate or Low Risk Data, and the copy
+      adds that categorization is the Purchasing Entity's responsibility and that it must inform Contractor of any Non-Public
+      Data classification. The unnegotiated definition covers all information originating with a Participating or Purchasing
+      Entity, with no such allocation.
+    quote: For purposes of clarity, the categorization of the data is the responsibility of the Purchasing Entity.
+    also_in_other_copies: 1
+  - supplier: IBM Corp.
+    sections:
+    - Master cl. 2
+    area: own terms
+    topic: Order means Contractor standard ordering document
+    what: The copy adds a definition under which an Order or Ordering Document is the Contractor's or its authorized reseller's
+      standard ordering document signed by the Purchasing Entity. The unnegotiated definitions have no such term.
+    quote: Order or Ordering Document means the Contractor's or Contractor's authorized reseller's standard ordering document
+      signed by Purchasing Entity when placing an order for Service pursuant to the Master Agreement.
+    also_in_other_copies: 1
+  - supplier: IBM Corp.
+    sections:
+    - Master cl. 2
+    area: definitions
+    topic: Fulfillment Partners limited to remarketing
+    what: A Fulfillment Partner may fulfill the remarketing requirements of the Master Agreement and bill customers. The unnegotiated
+      definition lets a Fulfillment Partner fulfill any requirement of the Master Agreement, including providing Services.
+    quote: who may, to the extent authorized by Contractor, fulfill remarketing requirements of this Master Agreement and
+      billing customers directly for such services
+    also_in_other_copies: 1
+  - supplier: IBM Corp.
+    sections:
+    - Master cl. 2
+    area: data breach
+    topic: Security Breach defined as misappropriation of Personal Data
+    what: The unnegotiated definition of Security Incident (possible or actual unauthorized access to Non-Public Data and
+      Personal Data) does not appear. The copy defines Security Breach, for handling an incident under the Data Processing
+      Agreement, as misappropriation of Personal Data on IBM systems or the Cloud Services environment, and Incident as one
+      creating suspicion of unauthorized access to or handling of Personal Data.
+    quote: Security Breach for the specific purpose of handling an incident in the Data Processing Agreement means the misappropriation
+      of Personal Data located on IBM systems or the Cloud Services environment that compromises the security, confidentiality
+      or integrity of such information.
+    also_in_other_copies: 0
+  - supplier: IBM Corp.
+    sections:
+    - Master cl. 10
+    area: governing law
+    topic: UN sale of goods convention excluded
+    what: The copy adds that the United Nations Convention on Contracts for the International Sale of Goods does not apply
+      to transactions under the Master Agreement. The unnegotiated clause has no such sentence.
+    quote: The United Nations Convention on Contracts for the International Sale of Goods does not apply to transactions under
+      this Master Agreement.
+    also_in_other_copies: 1
+  - supplier: IBM Corp.
+    sections:
+    - Master cl. 11
+    area: other
+    topic: Key personnel limited to two roles
+    what: Key administrative personnel, whose changes must be notified and may be approved by the Lead State, are the Contract
+      Manager and Report Administrator. The unnegotiated text refers to the key personnel identified in the Contractor's proposal.
+    quote: changes in the Contractor's key administrative personnel, consisting of Contract Manager & Report Administrator,
+      in writing within 10 calendar days of the change
+    also_in_other_copies: 1
+  - supplier: IBM Corp.
+    sections:
+    - Master cl. 13
+    area: indemnity
+    topic: 'General indemnity: third-party, direct, tangible property only'
+    what: The death, injury and property indemnity covers defined third-party claims brought against an Indemnified Party
+      that arise directly from Contractor's acts, for bodily injury or damage to real or tangible personal property, and tangible
+      personal property excludes software, documentation, data and data files. The unnegotiated text covers claims arising
+      directly or indirectly for any death, injury or damage to property.
+    quote: As used in this Section 13(a), the term "tangible personal property" shall not include software, documentation,
+      data or data files.
+    also_in_other_copies: 1
+  - supplier: IBM Corp.
+    sections:
+    - Master cl. 16
+    area: insurance
+    topic: General liability scope drops independent contractors
+    what: The Commercial General Liability coverage list omits 'independent contractors', which the unnegotiated text includes,
+      and an added sentence lets IBM select new carriers or obtain new or amended policies at any time as long as the stated
+      coverage is maintained.
+    quote: Nothing in this Master Agreement shall be deemed to preclude IBM from selecting a new insurance carrier or carriers
+      or obtaining new or amended policies at any time, as long as the above insurance coverage is maintained.
+    also_in_other_copies: 0
+  - supplier: IBM Corp.
+    sections:
+    - Master cl. 18
+    area: governing law
+    topic: Sovereign immunity shortened; federal venue fixed
+    what: The copy says the Lead State, Participating Entity or Purchasing Entity does not waive sovereign immunity by entering
+      the contract, and adds that a claim that must be brought in a federal forum must be brought solely in the United States
+      District Court of the Participating Entity's State or the Lead State. The unnegotiated text preserves all defenses and
+      immunities, including under the Eleventh Amendment, states it is not consent to be sued in federal court, and has no
+      venue sentence.
+    quote: If a claim must be brought in a federal forum, then it must be brought and adjudicated solely and exclusively within
+      the United States District Court of (a) a Participating Entity's State
+    also_in_other_copies: 1
+  - supplier: IBM Corp.
+    sections:
+    - Master cl. 25
+    area: data protection
+    topic: Usage-information bar reworded; perpetuity qualified
+    what: The unnegotiated sentence that no information about the Purchasing Entity's use of the Service may be disclosed,
+      provided, rented or sold to any third party is reworded to say such information will not be used by the Contractor for
+      personal gain or other improper use. The obligation's survival in perpetuity gains an exception where Protected Data
+      is subject to an applicable statute of limitation or survival terms.
+    quote: The obligation shall extend beyond the term of this Master Agreement in perpetuity except if Protected Data is
+      legally or contractually subject to application Statue of Limitation or Survival terms.
+    also_in_other_copies: 0
+  - supplier: IBM Corp.
+    sections:
+    - Master cl. 26
+    area: audit
+    topic: Audit excludes costs; record-keeping duty dropped
+    what: The unnegotiated duty to maintain books, records and other evidence, and the right to inspect, copy and transcribe
+      them, do not appear. Contractor assists in auditing only information, excluding costs, relevant to the Services purchased,
+      the Purchasing Entity must obtain a confidentiality agreement from auditing agents, and auditors get no access to other
+      customers' data or, beyond what is necessary, Contractor's Confidential Information.
+    quote: in auditing only information (excluding costs) which is relevant to the provision of Services purchased under this
+      Master Agreement
+    also_in_other_copies: 1
+  - supplier: IBM Corp.
+    sections:
+    - Master cl. 29
+    area: intellectual property
+    topic: IP created or enhanced through Services excluded
+    what: An added sentence says ownership of intellectual property rights does not include copyrights, patents, trade secrets
+      or other rights created outside of, or modified or enhanced as a result of, the Services or an order document, including
+      pre-existing rights. The unnegotiated clause has only the API license sentence.
+    quote: shall not include any copyrights, patents, moral rights, trademarks, trade dress, trade secrets, or any other intellectual
+      property rights created outside of or modified or enhanced as a result of the Services
+    also_in_other_copies: 1
+  - supplier: IBM Corp.
+    sections:
+    - Master cl. 33
+    area: other
+    topic: Non-waiver protection extended to Contractor
+    what: Failure by the Contractor to declare a default or enforce rights is also not a waiver, and Contractor waivers must
+      be in writing. The unnegotiated text gives this protection to the Lead State, Participating Entity and Purchasing Entity
+      only.
+    quote: Failure of the Lead State, Master Agreement Administrator, Participating Entity, Purchasing Entity or Contractor
+      to declare a default or enforce any rights and remedies shall not operate as a waiver
+    also_in_other_copies: 1
+  - supplier: IBM Corp.
+    sections:
+    - Master cl. 35
+    area: other
+    topic: Debarment certification omits proposed debarment
+    what: Contractor certifies that it and its principals are not presently debarred, suspended, declared ineligible or voluntarily
+      excluded. The unnegotiated certification also covers being proposed for debarment.
+    quote: neither it nor its principals are presently debarred, suspended, declared ineligible, or voluntarily excluded from
+      participation in this transaction (contract) by any governmental department or agency
+    also_in_other_copies: 1
+  - supplier: IBM Corp.
+    sections:
+    - Master cl. 36
+    area: payment
+    topic: Post-expiry payment and IBM order condition
+    what: Agreements running past the Master Agreement term stay in effect provided all Services were purchased through an
+      IBM Ordering Document, and an added sentence requires Services to be paid in accordance with the invoice even after
+      the Master Agreement expires. The unnegotiated text has neither.
+    quote: All Services which require payment must be paid in accordance with the invoice even after the expiration of the
+      Master Agreement.
+    also_in_other_copies: 2
+  - supplier: IBM Corp.
+    sections:
+    - Master cl. 41
+    area: other
+    topic: Government support may be required by order
+    what: The statement that no support, facility space, materials, special access, personnel or other obligations are required
+      of the states or Participating Entities, other than payment, applies unless otherwise provided in an Ordering Document.
+      The unnegotiated text has no such exception.
+    quote: Unless otherwise provided in an Ordering Document, no support, facility space, materials, special access, personnel
+      or other obligations on behalf of
+    also_in_other_copies: 1
+  - supplier: IBM Corp.
+    sections:
+    - Master cl. 42
+    area: other
+    topic: No personal use by public employees
+    what: The unnegotiated paragraph on reporting sales to employees for personal use is replaced by a statement that IBM
+      does not permit personal use of the Master Agreement by Public Entity employees.
+    quote: Reserved - IBM does not permit personal use of this master agreement by Public Entity employees.
+    also_in_other_copies: 0
+  - supplier: IBM Corp.
+    sections:
+    - Master cl. 44
+    area: termination
+    topic: No use of Services on financing default
+    what: An added term says that if the Purchasing Entity paid for an Order through an IBM Financing Division contract and
+      is in default under it, the Purchasing Entity may not use the Services subject to that contract. The unnegotiated text
+      has no such term.
+    quote: the Purchasing Entity is in default under that contract, the Purchasing Entity may not use the Services that are
+      subject to such contract
+    also_in_other_copies: 1
+  - supplier: IBM Corp.
+    sections:
+    - Master cl. 44
+    area: payment
+    topic: Payment not contingent on other orders
+    what: An added term treats each purchase of Cloud Services, Professional Services or other offerings as a separate offer
+      and says the obligation to pay under any Order is not contingent on performance of any other service offering or delivery
+      of programs or products. The unnegotiated text has no such term.
+    quote: obligation to pay under any Order is not contingent on performance of any other service offerings or delivery of
+      programs or products
+    also_in_other_copies: 2
+  - supplier: IBM Corp.
+    sections:
+    - Master cl. 44
+    area: other
+    topic: Buyer obtains third-party consents at own expense
+    what: An added term requires the Purchasing Entity to obtain, at its sole expense, the third-party rights and consents
+      needed for its content, applications, Third Party Content and other vendors' products used with the Services, including
+      those IBM needs to perform. The unnegotiated text has no such term.
+    quote: The Purchasing Entity shall obtain at the Purchasing Entity's sole expense any rights and consents from third parties
+      necessary for Purchasing Entity Content, Purchasing Entity Applications, and Third Party Content
+    also_in_other_copies: 1
+  - supplier: IBM Corp.
+    sections:
+    - Master cl. 44
+    area: other
+    topic: IBM notices by portal or email
+    what: An added term lets IBM give notices applicable to its Cloud Services customer base by a general notice on the IBM
+      portal, and notices specific to a Purchasing Entity by e-mail or post to the address in IBM's account information. The
+      unnegotiated text has no such term.
+    quote: IBM may give notices applicable to IBM's Cloud Services customer base by means of a general notice on the IBM portal
+      for the Cloud Services
+    also_in_other_copies: 0
   - supplier: Insight Public Sector, Inc.
     area: liability cap
     topic: Re-performance, else 2x fees or $1M
@@ -12218,6 +13755,51 @@ agreements:
     quote: Coverage shall be written on an occurrence basis, cyber liability and professional liability is written on a claims
       made basis
     also_in_other_copies: 0
+  - supplier: Insight Public Sector, Inc.
+    sections:
+    - Master cl. 2
+    area: data breach
+    topic: Security Incident limited to actual unlawful access
+    what: Security Incident means unlawful access, use, theft or destruction of Customer Data on the Service Provider's equipment
+      or facilities, or unauthorized access to them resulting in such loss. The unnegotiated definition also covers possible
+      unauthorized access the Contractor believes could reasonably result in use, disclosure or theft, and any major security
+      breach of the Contractor's system.
+    quote: Security Incident means any unlawful access, use, theft or destruction to any Customer Data stored onService Provider's
+      equipment or in Service Provider's facilities
+    also_in_other_copies: 0
+  - supplier: Insight Public Sector, Inc.
+    sections:
+    - Master cl. 13
+    area: indemnity
+    topic: Defence procedure applies to every indemnity claim
+    what: The notice, control-of-defence and assumption-of-defence rules run between an Indemnified Party and an Indemnifying
+      Party for any Claim, so they also apply to the general indemnity and to the Participating Entities' indemnity of the
+      Contractor. The unnegotiated text applies them only to Intellectual Property Claims defended by the Contractor.
+    quote: If the Indemnifying Party promptly and reasonably investigates and defends any Claim, it shall have control over
+      the defense and settlement of it.
+    also_in_other_copies: 0
+  - supplier: Insight Public Sector, Inc.
+    sections:
+    - Master cl. 32
+    area: data protection
+    topic: Transition plan and data security duty removed
+    what: The clause consists only of guidance on exporting data and a Statement of Work for transition services. The unnegotiated
+      subsections requiring a Transition Plan Document when reasonable, and requiring the Contractor to maintain the confidentiality
+      and security of a Purchasing Entity's Data during the transition services and afterwards, do not appear.
+    quote: The Contractor shall assist a Purchasing Entity if requested, by providing guidance, in exporting and extracting
+      a Purchasing Entity's Data.
+    also_in_other_copies: 0
+  - supplier: Insight Public Sector, Inc.
+    sections:
+    - Master cl. 33
+    area: other
+    topic: Waiver clause applies to any party
+    what: Failure to declare a default or enforce rights is not a waiver for any party, and any party's waiver must be in
+      writing, so the clause also protects the Contractor. The unnegotiated text applies only to the Lead State, Participating
+      Entity and Purchasing Entity.
+    quote: Failure of a party to declare a default or enforce any rights and remedies shall not operate as a waiver under
+      this Master Agreement or Participating Addendum.
+    also_in_other_copies: 2
   - supplier: Kyndryl, Inc.
     area: liability cap
     topic: Liability capped at 2x fees or $1M
@@ -12699,6 +14281,268 @@ agreements:
     quote: maintain & follow documented incident response policies consistent with NIST guidelines for computer security incident
       handling and will comply with data breach notifications terms of the Contractor's Cloud Services Agreement
     also_in_other_copies: 1
+  - supplier: Kyndryl, Inc.
+    sections:
+    - Master cl. 1
+    area: order of precedence
+    topic: Purchase order and portal terms do not apply
+    what: The order of precedence clause states that the listed documents supersede the terms in any purchase order, procurement
+      portal or other non-Kyndryl document and that no such terms apply to the Services; the Master Agreement prevails over
+      an Order and no third-party beneficiary relationships are created. The unnegotiated text ranks the Solicitation, the
+      Contractor's response and an SLA and has none of these statements.
+    quote: no terms included in any such purchase order, portal, or other non-Kyndryl document shall apply to the Services
+      ordered
+    also_in_other_copies: 0
+  - supplier: Kyndryl, Inc.
+    sections:
+    - Master cl. 2
+    area: definitions
+    topic: Data limited to categorised data; customer categorises
+    what: The definition of Data covers information that has received a risk categorisation as High, Moderate or Low Risk
+      Data, and added sentences make categorising the data and informing Contractor of Non-Public classification the Purchasing
+      Entity's responsibility. The unnegotiated definition covers all information originating with the Participating or Purchasing
+      Entity and does not allocate categorisation.
+    quote: For purposes of clarity, the categorization of the data is the responsibility of the Purchasing Entity.
+    also_in_other_copies: 1
+  - supplier: Kyndryl, Inc.
+    sections:
+    - Master cl. 2
+    area: definitions
+    topic: Fulfillment Partners limited to remarketing
+    what: A Fulfillment Partner may fulfil remarketing requirements of the Master Agreement and bill customers directly. The
+      unnegotiated definition lets a Fulfillment Partner fulfil any of the requirements of the Master Agreement, including
+      providing Services.
+    quote: who may, to the extent authorized by Contractor, fulfill remarketing requirements of this Master Agreement and
+      billing customers directly for such services
+    also_in_other_copies: 1
+  - supplier: Kyndryl, Inc.
+    sections:
+    - Master cl. 2
+    area: data breach
+    topic: Security Breach defined as misappropriation of Personal Data
+    what: The definitions add Incident and Security Breach, the latter meaning misappropriation of Personal Data located on
+      Kyndryl systems or the Cloud Services environment that compromises its security, confidentiality or integrity. The unnegotiated
+      definition of Disabling Code does not appear in the copy.
+    quote: means the misappropriation of Personal Data located on Kyndryl systems or the Cloud Services environment that compromises
+      the security, confidentiality or integrity of such information
+    also_in_other_copies: 0
+  - supplier: Kyndryl, Inc.
+    sections:
+    - Master cl. 2
+    - Master cl. 19
+    area: own terms
+    topic: Orders placed on Contractor's standard ordering document
+    what: An Order or Ordering Document is defined as the Contractor's or its authorised reseller's standard ordering document
+      signed by the Purchasing Entity, and Services may not begin without an Ordering Document. The unnegotiated text requires
+      a valid Service Level Agreement or other commitment document compliant with the law of the Purchasing Entity.
+    quote: Order or Ordering Document means the Contractor's or Contractor's authorized reseller's standard ordering document
+      signed by Purchasing Entity when placing an order for Service pursuant to the Master Agreement
+    also_in_other_copies: 1
+  - supplier: Kyndryl, Inc.
+    sections:
+    - Master cl. 5
+    area: assignment
+    topic: No transfer of Services; payment rights assignable
+    what: Added sentences bar a Purchasing Entity from giving or transferring the Services ordered under an Ordering Document
+      to another individual or entity and state that assignment of Kyndryl's rights to receive payments is not restricted.
+      The unnegotiated text has neither sentence.
+    quote: No Purchasing Entity may give or transfer the Services ordered under an Ordering Document to another individual
+      or entity. Assignment of Kyndryl rights to receive payments is not restricted.
+    also_in_other_copies: 0
+  - supplier: Kyndryl, Inc.
+    sections:
+    - Master cl. 9
+    area: confidentiality
+    topic: Kyndryl may name customers orally in sales
+    what: An added sentence lets Kyndryl orally refer to the Master Agreement and orally reference the Lead State or a Participating
+      Entity as a customer in sales presentations and activities. The unnegotiated text requires prior approval for any release
+      of such information.
+    quote: may orally reference the Lead State or a Participating Entity as a customer in sales presentations and activities
+    also_in_other_copies: 2
+  - supplier: Kyndryl, Inc.
+    sections:
+    - Master cl. 11
+    area: other
+    topic: Key personnel limited to two roles
+    what: The key administrative personnel whose changes must be notified and may be approved by the Lead State are defined
+      as the Contract Manager and Report Administrator. The unnegotiated text refers to key personnel as identified in the
+      Contractor's proposal.
+    quote: changes in the Contractor's key administrative personnel, consisting of Contract Manager & Report Administrator,
+      in writing within 10 calendar days of the change
+    also_in_other_copies: 1
+  - supplier: Kyndryl, Inc.
+    sections:
+    - Master cl. 13
+    area: indemnity
+    topic: IP indemnity excludes customer content and old versions
+    what: Added text removes responsibility for infringement claims based on non-Contractor products, items not provided by
+      Contractor, violations caused by the customer's content, materials, designs or specifications, or use of a non-current
+      version when a current one would have avoided the claim. The unnegotiated text has only the combination exclusion.
+    quote: use of a non-current version or release of a Contractor Product when an infringement claim could have been avoided
+      by using a current version or release
+    also_in_other_copies: 1
+  - supplier: Kyndryl, Inc.
+    sections:
+    - Master cl. 13
+    area: indemnity
+    topic: Infringing Service may be discontinued for a credit
+    what: Contractor reserves the right to modify or replace a Service with an equivalent non-infringing one or, if replacement
+      is not reasonably available, to discontinue the Service and credit any pre-paid unexpired term. The unnegotiated text
+      has no such right.
+    quote: to discontinue a Service and provide a credit for any pre-paid unexpired term
+    also_in_other_copies: 1
+  - supplier: Kyndryl, Inc.
+    sections:
+    - Master cl. 13
+    area: liability cap
+    topic: Indemnity section stated subject to liability limits
+    what: The closing sentence of the indemnification clause says the section is subject to any limitations of liability in
+      the Master Agreement or related documents; the unnegotiated text says it is not subject to them. The added limitation
+      of liability clause separately says the indemnity obligations apply without regard to its limits.
+    quote: This section is subject to any limitations of liability in this Master Agreement or in any other document executed
+      in conjunction with this Master Agreement.
+    also_in_other_copies: 1
+  - supplier: Kyndryl, Inc.
+    sections:
+    - Master cl. 18
+    area: governing law
+    topic: Sovereign immunity clause rewritten with federal venue
+    what: The clause says the Lead State, Participating Entity or Purchasing Entity does not waive sovereign immunity and
+      retains all immunities and defences provided by law, and adds that a claim that must be brought in a federal forum goes
+      exclusively to the District Court of the Participating Entity's State or the Lead State. The unnegotiated wording on
+      Eleventh Amendment immunity and on not consenting to be sued in federal court does not appear.
+    quote: If a claim must be brought in a federal forum, then it must be brought and adjudicated solely and exclusively within
+      the United States District Court
+    also_in_other_copies: 1
+  - supplier: Kyndryl, Inc.
+    sections:
+    - Master cl. 25
+    area: data protection
+    topic: Usage information bar reworded to improper use
+    what: The sentence on information about a Purchasing Entity's use of the Service says it will not be used by the Contractor
+      for personal gain or other improper use. The unnegotiated text says no such information may be disclosed, provided,
+      rented or sold to any third party for any reason unless required by law or court order.
+    quote: No information regarding Purchasing Entity's use of the Service will be used by the Contractor for personal gain
+      or make any other improper use of such application information
+    also_in_other_copies: 1
+  - supplier: Kyndryl, Inc.
+    sections:
+    - Master cl. 26
+    area: termination
+    topic: Contractor may end Services if audit fees unpaid
+    what: Under the added Contractor audit right, if the Purchasing Entity does not pay fees for use in excess of its rights,
+      Contractor can end the Purchasing Entity's Services and/or its Order. The unnegotiated text gives the Contractor no
+      audit or termination right.
+    quote: If the Purchasing Entity does not pay, Contractor can end the Purchasing Entity's Services and/or the Purchasing
+      Entity's Order.
+    also_in_other_copies: 1
+  - supplier: Kyndryl, Inc.
+    sections:
+    - Master cl. 29
+    area: intellectual property
+    topic: Ancillary Software under third-party licence terms
+    what: Added text says intellectual property created outside of or pre-existing the Services is not included in any ownership
+      passing under the clause, and that Ancillary Software licensed under separate third-party terms is subject solely to
+      those terms. The unnegotiated clause deals only with the API licence.
+    quote: If Ancillary Software is licensed to the Purchasing Entity under separate third party license terms, then the Purchasing
+      Entity's use of such software is subject solely to such separate terms.
+    also_in_other_copies: 2
+  - supplier: Kyndryl, Inc.
+    sections:
+    - Master cl. 31
+    area: warranty
+    topic: Purchasing Entity warrants authority and enforceability
+    what: The rewritten warranty clause has the Purchasing Entity, as well as Kyndryl, warrant that it has authority to enter
+      into the Agreement or Ordering Document and that they are binding and enforceable against it and do not violate any
+      other agreement or court order. The unnegotiated text contains warranties by the Contractor only.
+    quote: 'Purchasing Entity and Kyndryl each warrants and represents that: (i) it has the authority to enter into the Agreement
+      or Ordering Document'
+    also_in_other_copies: 0
+  - supplier: Kyndryl, Inc.
+    sections:
+    - Master cl. 31
+    area: warranty
+    topic: No responsibility for communications or customer content issues
+    what: The warranty clause states that Kyndryl is not responsible for delays, delivery failures or other damage from problems
+      inherent in communications facilities including the internet, or for performance, operation or security issues arising
+      from the Purchasing Entity's content, applications or third-party content, and that warranties do not apply on misuse
+      or modification. The unnegotiated text has no such exclusions.
+    quote: KYNDRYL IS NOT RESPONSIBLE FOR ANY ISSUES RELATED TO THE PERFORMANCE, OPERATION, OR SECURITY OF THE SERVICES THAT
+      ARISE FROM PURCHASING ENTITY'S CONTENT, ITS APPLICATIONS, OR THIRD-PARTY CONTENT
+    also_in_other_copies: 0
+  - supplier: Kyndryl, Inc.
+    sections:
+    - Master cl. 33
+    area: other
+    topic: Non-waiver extends to Contractor
+    what: Failure by the Contractor to declare a default or enforce rights does not operate as a waiver, and a waiver by the
+      Contractor must be in writing. The unnegotiated text gives this protection to the Lead State, Participating Entity and
+      Purchasing Entity only.
+    quote: Any waiver by the Lead State, Participating Entity, Purchasing Entity, or Contractor must be in writing.
+    also_in_other_copies: 1
+  - supplier: Kyndryl, Inc.
+    sections:
+    - Master cl. 36
+    area: payment
+    topic: Post-expiry survival tied to Kyndryl Ordering Document
+    what: Agreements running past the Master Agreement remain in effect provided all Services were purchased through a Kyndryl
+      Ordering Document, and an added sentence requires Services to be paid in accordance with the invoice even after expiration.
+      The unnegotiated text has neither the proviso nor the payment sentence.
+    quote: All Services which require payment must be paid in accordance with the invoice even after the expiration of the
+      Master Agreement.
+    also_in_other_copies: 2
+  - supplier: Kyndryl, Inc.
+    sections:
+    - Master cl. 40
+    area: other
+    topic: Kyndryl may decline federally funded Orders
+    what: An added sentence reserves to Kyndryl the right to negotiate federal contract requirements proposed for Orders using
+      federal funds and to decline such Orders. The unnegotiated text has no such reservation.
+    quote: Kyndryl reserves the right to negotiate such terms and to decline such Orders.
+    also_in_other_copies: 0
+  - supplier: Kyndryl, Inc.
+    sections:
+    - Master cl. 41
+    area: other
+    topic: Ordering Document may require government support
+    what: The statement that no support, facility space, materials, special access, personnel or other obligations are required
+      of the states or Participating Entities beyond payment applies unless otherwise provided in an Ordering Document. The
+      unnegotiated text has no such qualification.
+    quote: Unless otherwise provided in an Ordering Document, no support, facility space, materials, special access, personnel
+      or other obligations on behalf of the states or other Participating Entities
+    also_in_other_copies: 0
+  - supplier: Kyndryl, Inc.
+    sections:
+    - Master cl. 42
+    area: other
+    topic: No personal use by public employees
+    what: The paragraph on reporting sales to employees for personal use is replaced by a statement that Kyndryl does not
+      permit personal use of the master agreement by Public Entity employees.
+    quote: Reserved - Kyndryl does not permit personal use of this master agreement by Public Entity employees.
+    also_in_other_copies: 0
+  - supplier: Kyndryl, Inc.
+    sections:
+    - Master cl. 44
+    area: other
+    topic: Notices by portal posting or e-mail
+    what: Added notice terms let Kyndryl give notices applicable to its Cloud Services customer base by a general notice on
+      its portal, and notices specific to the Purchasing Entity by e-mail to the address on record. The unnegotiated text
+      has no such notice provision.
+    quote: Kyndryl may give notices applicable to Kyndryl's Cloud Services customer base by means of a general notice on the
+      Kyndryl portal for the Cloud Services
+    also_in_other_copies: 0
+  - supplier: Kyndryl, Inc.
+    sections:
+    - Master cl. 46
+    area: own terms
+    topic: Documents referenced in orders incorporated on acceptance
+    what: The entire agreement clause adds that each Service Description, SOW, Order or Transaction Document may reference
+      associated documents or terms which, upon acceptance, are incorporated as part of the Cloud Services, and that terms
+      may be modified with a Purchasing Entity as well as in a Participating Addendum. The unnegotiated text has no such incorporation
+      wording.
+    quote: each Service Description, SOW, Order, or Transaction Document may contain references to associated documents or
+      terms which, upon acceptance, will be incorporated as part of the Cloud Services
+    also_in_other_copies: 1
   - supplier: Oracle America, Inc.
     area: liability cap
     topic: 'Cap: 2x 12-month fees or $1M'
@@ -13168,6 +15012,258 @@ agreements:
     quote: '17. Affiliates and Subprocessors: Reserved. See Affiliates and Subprocessors section of Data Processing Agreement
       which is subject to change from time to time at Oracle''s discretion.'
     also_in_other_copies: 0
+  - supplier: Oracle America, Inc.
+    sections:
+    - Master cl. 1
+    area: order of precedence
+    topic: Solicitation and proposal not contract documents
+    what: The documents making up an Order are the Oracle Ordering Document, the Participating Addendum and the Master Agreement
+      terms with exhibits, stated to be the complete agreement superseding prior representations. The unnegotiated text also
+      lists the Solicitation and the Contractor's accepted response to it.
+    quote: is the complete agreement for the Services ordered by the Purchasing Entity and supersedes all prior or contemporaneous
+      agreements or representations, written or oral, regarding such Services
+    also_in_other_copies: 2
+  - supplier: Oracle America, Inc.
+    sections:
+    - Master cl. 1
+    area: order of precedence
+    topic: Data Processing Agreement prevails over an Order
+    what: Unless an Order expressly says otherwise, Oracle's Data Processing Agreement takes precedence over inconsistent
+      terms in the Order. The unnegotiated text has no such document in its order of precedence.
+    quote: unless expressly stated otherwise in an Order, the terms of the Data Processing Agreement (a copy of which, current
+      as of the effective date of this Master Agreement, is attached hereto as Addendum 2
+    also_in_other_copies: 0
+  - supplier: Oracle America, Inc.
+    sections:
+    - Master cl. 2
+    area: definitions
+    topic: Personal Data limited to data given to Oracle
+    what: Personal Data is defined as information about an identifiable natural person that the customer or its end users
+      provide to Oracle as part of the Cloud Services. The unnegotiated definition covers data identifying an individual that
+      is not a public record, naming government ID numbers, financial account information and health information, and the
+      separate Non-Public Data definition is removed.
+    quote: person that customer or its end users provide to Oracle as part of the Cloud Services; an identified or identifiable
+      natural person
+    also_in_other_copies: 0
+  - supplier: Oracle America, Inc.
+    sections:
+    - Master cl. 2
+    area: definitions
+    topic: Contractor defined as Oracle America only
+    what: Contractor means Oracle America, Inc. The unnegotiated definition also includes the Contractor's employees, subcontractors,
+      agents and affiliates who provide the services.
+    quote: Contractor means Oracle America, Inc. Data Center Region refers to the geographic region in which the Services
+      Environment is physically located.
+    also_in_other_copies: 0
+  - supplier: Oracle America, Inc.
+    sections:
+    - Master cl. 2
+    area: definitions
+    topic: Fulfillment Partner definition replaced by resale note
+    what: The Fulfillment Partner entry says only that a Participating Addendum may set out how far a third party may resell
+      the Services. The unnegotiated definition requires approval by the Participating State and states that a Fulfillment
+      Partner cannot amend the Master Agreement or bind the Contractor to additional terms.
+    quote: The Participating Addendum may set forth the extent to which a third party may resell the Services under the terms
+      of this Master Agreement.
+    also_in_other_copies: 0
+  - supplier: Oracle America, Inc.
+    sections:
+    - Master cl. 5
+    area: assignment
+    topic: No transfer of Services; delegation limit dropped
+    what: A Purchasing Entity may not give or transfer ordered Services to another individual or entity. The Contractor's
+      restriction now covers only assignment; the unnegotiated words barring it from selling, transferring, subletting rights
+      or delegating responsibilities without approval are deleted.
+    quote: No Purchasing Entity may give or transfer the Services ordered under an Ordering Document to another individual
+      or entity.
+    also_in_other_copies: 2
+  - supplier: Oracle America, Inc.
+    sections:
+    - Master cl. 8
+    area: confidentiality
+    topic: Content protected per Oracle security practices
+    what: Oracle protects the confidentiality of customer content under the security practices in its Service Specifications.
+      The unnegotiated duties to use at least the industry standard of confidentiality, to use Confidential Information only
+      for performing Orders, and to report suspected violations immediately and cooperate at its expense in seeking relief
+      do not appear.
+    quote: Oracle will protect the confidentiality of Your Content or Your Applications residing in the Services Environment
+      in accordance with the Oracle security practices defined as part of the Service Specifications applicable to the Purchasing
+      Entity's Order
+    also_in_other_copies: 0
+  - supplier: Oracle America, Inc.
+    sections:
+    - Master cl. 11
+    area: other
+    topic: Personnel change notice limited to Contract Manager
+    what: Notice to and approval by the Lead State apply only to changes of the Contractor's Contract Manager. The unnegotiated
+      text covers key administrative personnel and requires replacement key personnel of substantially equal or better education,
+      training and experience.
+    quote: The Lead State reserves the right to approve changes to the Contractor's Contract Manager.
+    also_in_other_copies: 0
+  - supplier: Oracle America, Inc.
+    sections:
+    - Master cl. 18
+    - Master cl. 37
+    area: governing law
+    topic: Sovereign immunity non-waiver clauses reserved
+    what: Clause 18 reads Reserved where the unnegotiated master has its No Waiver of Sovereign Immunity clause, and the governing
+      law paragraph stating that the section is not a waiver of sovereign or Eleventh Amendment immunity is also marked Reserved.
+    quote: or the Purchasing Entity state if a named party. d. Reserved.
+    also_in_other_copies: 0
+  - supplier: Oracle America, Inc.
+    sections:
+    - Master cl. 19
+    area: other
+    topic: Order contents and start condition reduced
+    what: Services may begin on a valid Ordering Document, where the unnegotiated text requires a Service Level Agreement
+      or other commitment document compliant with the Purchasing Entity's law. The minimum Order contents no longer include
+      place and time of delivery, billing address, price per unit or a ceiling amount.
+    quote: Contractor shall not begin providing Services without a valid Ordering Document.
+    also_in_other_copies: 0
+  - supplier: Oracle America, Inc.
+    sections:
+    - Master cl. 20
+    area: other
+    topic: Chief Information Officer approval clause reserved
+    what: The paragraph making services accessed by state executive branch agencies subject to the authority and approval
+      of the Participating Entity's Chief Information Officer's Office is replaced by Reserved.
+    quote: is subject to the approval of the respective State Chief Procurement Official. c. Reserved.
+    also_in_other_copies: 0
+  - supplier: Oracle America, Inc.
+    sections:
+    - Master cl. 21
+    area: payment
+    topic: Customer pays taxes and services expenses
+    what: The Purchasing Entity pays sales, value-added and similar taxes and reimburses Oracle's reasonable expenses for
+      Professional Services, with fees stated exclusive of taxes and expenses. The unnegotiated payment clause describes Orders
+      as fixed-price or fixed-rate and not cost reimbursement contracts.
+    quote: Also, Purchasing Entity will reimburse Oracle for reasonable expenses related to providing any Professional Services.
+      Fees for Services listed in an Order are exclusive of taxes and expenses.
+    also_in_other_copies: 0
+  - supplier: Oracle America, Inc.
+    sections:
+    - Master cl. 22
+    area: data protection
+    topic: Data access controls clause reserved
+    what: The clause is marked Reserved and refers to Oracle's Data Processing Agreement. The unnegotiated text limits access
+      to staff who need it, bars sharing a Purchasing Entity's Data with the parent, affiliates or any third party without
+      express written consent, and requires annual data-protection instruction for staff.
+    quote: '22. Data Access Controls: Reserved. See the Technical and Organizational Measures section of the Data Processing
+      Agreement, which is subject to change from time to time at Oracle''s discretion.'
+    also_in_other_copies: 0
+  - supplier: Oracle America, Inc.
+    sections:
+    - Master cl. 23
+    area: service levels
+    topic: Operations management clause reserved
+    what: The clause is marked Reserved. The unnegotiated text requires the Contractor to maintain its administrative, physical,
+      technical and procedural infrastructure at a level equal to or more stringent than specified in the Solicitation.
+    quote: '23. Operations Management: Reserved. 24. Public Information: Subject to the requirements of Section 8'
+    also_in_other_copies: 0
+  - supplier: Oracle America, Inc.
+    sections:
+    - Master cl. 28
+    area: warranty
+    topic: System failure restoration duty reserved
+    what: The clause is marked Reserved and refers to the warranty section. The unnegotiated text requires the Contractor
+      to use its best efforts to restore the system to operational capacity after failure or damage caused by the Contractor
+      or its Services.
+    quote: '28. System Failure or Damage: Reserved. See Section 31: Warranties, Disclaimers, and Exclusive Remedies.'
+    also_in_other_copies: 0
+  - supplier: Oracle America, Inc.
+    sections:
+    - Master cl. 33
+    area: other
+    topic: Non-waiver extended to the Contractor
+    what: The Contractor's failure to declare a default or enforce a right is also not a waiver, and the Contractor is added
+      to the parties whose waiver must be in writing. The unnegotiated clause protects only the Lead State, Participating
+      Entity and Purchasing Entity.
+    quote: Any waiver by the Lead State, Participating State, Participating Entity, or Contractor must be in writing.
+    also_in_other_copies: 0
+  - supplier: Oracle America, Inc.
+    sections:
+    - Master cl. 41
+    area: other
+    topic: Government support clause reserved
+    what: The clause is marked Reserved. The unnegotiated text states that no support, facility space, materials, special
+      access, personnel or other obligations on behalf of the states or Participating Entities, other than payment, are required.
+    quote: '41. Government Support: Reserved. 42. NASPO ValuePoint Summary and Detailed Usage Reports:'
+    also_in_other_copies: 0
+  - supplier: Oracle America, Inc.
+    sections:
+    - Master cl. 43
+    - Exhibit 1 cl. 23
+    area: own terms
+    topic: Bar on click-through terms removed
+    what: The entire agreement includes information incorporated by written reference, including content at a URL or in a
+      referenced policy. The unnegotiated statements that no click-through or other end user terms required by the Contractor
+      bind Participating or Purchasing Entities, and that no Contractor website or privacy policy terms apply unless included
+      in the Master Agreement, are deleted.
+    quote: the information which is incorporated into the Master Agreement by written reference (including reference to information
+      contained in a URL or referenced policy), and any written addenda thereto
+    also_in_other_copies: 0
+  - supplier: Oracle America, Inc.
+    sections:
+    - Master cl. 44
+    area: other
+    topic: Customer responsible for all account activity
+    what: The Purchasing Entity is responsible for identifying and authenticating Users and for all activity under its Users'
+      usernames, passwords or accounts, and Oracle is not responsible for harm caused by Users, including unauthorized individuals
+      whose access was not terminated. The unnegotiated text has no such clause.
+    quote: The Purchasing Entity is responsible for all activities that occur under the Purchasing Entity's and the Purchasing
+      Entity's Users' usernames, passwords or accounts
+    also_in_other_copies: 1
+  - supplier: Oracle America, Inc.
+    sections:
+    - Master cl. 44
+    area: other
+    topic: Oracle may remove content without liability
+    what: Oracle may take remedial action, including removing or disabling access to material that violates the acceptable
+      use restrictions, and has no liability to the Purchasing Entity for doing so. The unnegotiated text has no such clause.
+    quote: Oracle shall have no liability to the Purchasing Entity in the event that Oracle takes such action.
+    also_in_other_copies: 0
+  - supplier: Oracle America, Inc.
+    sections:
+    - Master cl. 44
+    area: other
+    topic: Export control duties placed on customer
+    what: The Purchasing Entity agrees to comply with export laws in its use of the Services and is solely responsible for
+      export control and geographic transfer of its content and applications. The unnegotiated text has no such clause.
+    quote: The Purchasing Entity is solely responsible for the authorization and management of User accounts, as well as export
+      control and geographic transfer of Your Content and Your Applications.
+    also_in_other_copies: 0
+  - supplier: Oracle America, Inc.
+    sections:
+    - Master cl. 44
+    area: other
+    topic: Oracle notices by portal posting or email
+    what: Oracle may give notices to its Cloud Services customers by a general notice on its portal and to the Purchasing
+      Entity by email, while the Purchasing Entity must send dispute and indemnification notices in writing to Oracle's General
+      Counsel and request termination by service request. The unnegotiated text has no such clause.
+    quote: Oracle may give notices applicable to Oracle's Cloud Services customer base by means of a general notice on the
+      Oracle portal for the Cloud Services
+    also_in_other_copies: 0
+  - supplier: Oracle America, Inc.
+    sections:
+    - Master cl. 44
+    area: other
+    topic: Customer obtains third-party consents at own cost
+    what: The Purchasing Entity must obtain at its sole expense any third-party rights and consents needed for its content,
+      applications, third-party content and other vendors' products used with the Services. The unnegotiated text has no such
+      clause.
+    quote: The Purchasing Entity shall obtain at the Purchasing Entity's sole expense any rights and consents from third parties
+      necessary for Your Content, Your Applications, and Third Party Content
+    also_in_other_copies: 0
+  - supplier: Oracle America, Inc.
+    sections:
+    - Master cl. 44
+    area: payment
+    topic: Payment not contingent on other Orders
+    what: Each purchase is a separate offer, and the obligation to pay under an Order is not contingent on performance of
+      any other service offering or delivery of programs or products. The unnegotiated text has no such clause.
+    quote: The Purchasing Entity's obligation to pay under any Order is not contingent on performance of any other service
+      offerings or delivery of programs or products.
+    also_in_other_copies: 2
   - supplier: Presidio Networked Solutions, LLC
     sections:
     - 13.c.i
@@ -13731,6 +15827,61 @@ agreements:
       information about devices, systems, related software, services, or peripherals associated with Customer’s use of the
       Services (excluding Customer Content).
     also_in_other_copies: 0
+  - supplier: SHI International Corp.
+    sections:
+    - Master cl. 13
+    area: indemnity
+    topic: IP defence step-in right removed
+    what: The intellectual property indemnity does not include the unnegotiated sentence letting the Indemnified Party assume
+      the defense or settlement, at the Contractor's cost, if the Contractor fails to vigorously pursue it. The paragraph
+      goes from the duty to furnish assistance straight to the Contractor's procure-or-modify options.
+    quote: The Indemnified Party shall furnish, at the Contractor's reasonable request and expense, information and assistance
+      necessary for such defense. If Contractor reasonably believes that a Service may infringe or misappropriate a third
+      party's intellectual property rights
+    also_in_other_copies: 1
+  - supplier: SHI International Corp.
+    sections:
+    - Master cl. 13
+    area: liability cap
+    topic: IP indemnity no longer stated as uncapped
+    what: The unnegotiated closing sentence, that the intellectual property indemnity section is not subject to any limitations
+      of liability in the Master Agreement or any other document, does not appear. The section ends with the Contractor's
+      right to terminate license or access rights.
+    quote: or if required by a valid judicial or government order, Contractor may terminate Participating Entity/Purchasing
+      Entity's license or access rights in the Service.
+    also_in_other_copies: 1
+  - supplier: SHI International Corp.
+    sections:
+    - Master cl. 28
+    area: other
+    topic: System restoration duty reserved
+    what: Section 28 reads RESERVED. The unnegotiated clause requires the Contractor to use its best efforts to restore or
+      assist in restoring the system to operational capacity after system failure or damage caused by the Contractor or its
+      Services.
+    quote: '28. System Failure or Damage: RESERVED 29. Title to License: If access to the Product requires an application
+      program interface (API)'
+    also_in_other_copies: 0
+  - supplier: SHI International Corp.
+    sections:
+    - Master cl. 31
+    area: warranty
+    topic: Malware-free warranty removed
+    what: Warranty paragraph f keeps the duty to use industry-leading technology to detect and remove malicious code but omits
+      the unnegotiated warranty that the Products provided under the Master Agreement are free of malware.
+    quote: f. The Contractor must use industry-leading technology to detect and remove worms, Trojans, rootkits, rogues, dialers,
+      spyware, etc.
+    also_in_other_copies: 0
+  - supplier: SHI International Corp.
+    sections:
+    - Master cl. 43
+    area: own terms
+    topic: No-click-through sentence removed
+    what: The entire agreement clause omits the unnegotiated sentence that no click-through or other end user terms required
+      by the Contractor bind Participating Entities or Purchasing Entities, even where use of the Services requires accepting
+      them.
+    quote: contains the entire understanding of the parties hereto with respect to the Master Agreement unless a term is modified
+      in a Participating Addendum with a Participating Entity. 44. Limitation of Liability
+    also_in_other_copies: 1
   - supplier: Strategic Communications, LLC
     sections:
     - Cover 6-7
@@ -14100,6 +16251,71 @@ agreements:
       it.
     quote: neither Customer nor Partner will have access to, or the ability to export, the Customer Data
     also_in_other_copies: 1
+  - supplier: Unisys Corp.
+    sections:
+    - Master cl. 2
+    area: definitions
+    topic: Cloud providers are not Contractor's subcontractors
+    what: The Contractor definition adds that cloud services providers supplying public and hybrid cloud services are not
+      Contractor's subcontractors or agents and their agreements with Contractor are not subcontracts. The unnegotiated definition
+      includes subcontractors and agents without this exclusion.
+    quote: The cloud services providers providing public and hybrid cloud services are not Contractor's subcontractors or
+      agents and the agreements between Contractor and these cloud services providers are not subcontracts.
+    also_in_other_copies: 0
+  - supplier: Unisys Corp.
+    sections:
+    - Master cl. 2
+    area: definitions
+    topic: Data limited to uploaded, exportable information
+    what: Data covers information originating with the entity that is uploaded into the Service and information available
+      and authorized by the service provider for export or download. The unnegotiated definition covers all information, oral
+      or written, originating with the entity and all output of processing it.
+    quote: all information that is uploaded into the Service and information that is uploaded into the Service and available
+      and authorized by the service provider for export/download from the Service
+    also_in_other_copies: 0
+  - supplier: Unisys Corp.
+    sections:
+    - Master cl. 2
+    area: definitions
+    topic: PHI limited to data held by provider
+    what: Protected Health Information takes its HIPAA meaning and is limited to such information received, transmitted, maintained
+      or created by the service provider on behalf of the Participating or Purchasing Entity. The unnegotiated definition
+      has no such limit.
+    quote: limited to such protected health information received by service provider or transmitted, maintained, created or
+      received by service provider on behalf of Participating/Purchasing Entity
+    also_in_other_copies: 0
+  - supplier: Unisys Corp.
+    sections:
+    - Master cl. 13
+    area: indemnity
+    topic: IP step-in right and cap exemption removed
+    what: The IP indemnity section no longer contains the unnegotiated sentences letting the Indemnified Party assume the
+      defence at Contractor's cost if Contractor fails to vigorously pursue it and stating that the section is not subject
+      to any limitation of liability. The text passes from the assistance sentence directly to the remedy provisions.
+    quote: The Indemnified Party shall furnish, at the Contractor's reasonable request and expense, information and assistance
+      necessary for such defense. If Contractor reasonably believes that a Service may infringe
+    also_in_other_copies: 1
+  - supplier: Unisys Corp.
+    sections:
+    - Master cl. 13
+    area: indemnity
+    topic: IP exclusions for entity designs and inputs
+    what: The IP indemnity excludes claims based on Contractor's compliance with the entity's designs, specifications or instructions,
+      use of technology the entity provided, non-Contractor software, entity modifications and use of Contractor's trademark.
+      The unnegotiated text excludes only certain combinations with other products.
+    quote: Contractor's compliance with Participating Entity/Purchasing Entity's designs, specifications or instructions or
+      (b) Contractor's use of technical information or technology provided by the Participating Entity/Purchasing Entity
+    also_in_other_copies: 0
+  - supplier: Unisys Corp.
+    sections:
+    - Master cl. 33
+    area: other
+    topic: Non-waiver rule extended to Contractor
+    what: Contractor is added to the parties whose failure to declare a default or enforce rights is not a waiver and whose
+      waivers must be in writing. The unnegotiated text names only the Lead State, Participating Entity and Purchasing Entity.
+    quote: Failure of the Lead State, Participating Entity, Purchasing Entity or Contractor to declare a default or enforce
+      any rights and remedies shall not operate as a waiver
+    also_in_other_copies: 0
   copies_compared: '2026-12-24'
   paas_iaas_exhibits:
     Accenture, LLP:
@@ -14236,6 +16452,118 @@ agreements:
       second_reading:
         checked: 12
         overturned: 0
+  clause_review:
+    Accenture, LLP:
+      reviewed: 3
+      covered: 1
+      uncovered: 1
+      minor: 1
+    AT&T Enterprises, LLC:
+      reviewed: 55
+      covered: 31
+      uncovered: 15
+      minor: 9
+    Carahsoft Technology Corp.:
+      reviewed: 15
+      covered: 3
+      uncovered: 3
+      minor: 9
+    CDW-G, LLC:
+      reviewed: 33
+      covered: 26
+      uncovered: 5
+      minor: 2
+      changed_not_quoted:
+      - 'Master cl. 29: API licence clause replaced by ''Reserved''; the irrevocable, perpetual API licence is gone. Deletion,
+        nothing to quote.'
+    CGI Technologies & Solutions, Inc.:
+      reviewed: 25
+      covered: 16
+      uncovered: 5
+      minor: 4
+      changed_not_quoted:
+      - 'Master cl. 41: Template cl. 41 Government Support (no state support or facilities unless agreed in a PA) replaced
+        by ''Reserved''; deletion, nothing to quote.'
+    CherryRoad Technologies, Inc.:
+      reviewed: 16
+      covered: 11
+      uncovered: 4
+      minor: 1
+    CSRA State & Local Solutions, LLC:
+      reviewed: 18
+      covered: 17
+      uncovered: 0
+      minor: 1
+    DLT Solutions, LLC:
+      reviewed: 6
+      covered: 6
+      uncovered: 0
+      minor: 0
+    Environmental Systems Research Institute (ESRI), Inc.:
+      reviewed: 21
+      covered: 16
+      uncovered: 3
+      minor: 2
+    Hewlett Packard Enterprise Co.:
+      reviewed: 47
+      covered: 34
+      uncovered: 8
+      minor: 5
+    IBM Corp.:
+      reviewed: 60
+      covered: 34
+      uncovered: 19
+      minor: 7
+      changed_not_quoted:
+      - 'Master cl. 43: 43.g (notify Lead State and NASPO of most-favored-customer provisions in third-party contracts) is
+        "Reserved"; deletion, nothing to quote.'
+      - 'Exhibit 1 cl. 18: Right to Remove Individuals clause is "Reserved": deletion, nothing to quote.'
+    Insight Public Sector, Inc.:
+      reviewed: 18
+      covered: 12
+      uncovered: 5
+      minor: 1
+      changed_not_quoted:
+      - 'Master cl. 44: Sentence that click-through or other end user terms required by the Contractor do not bind Participating
+        or Purchasing Entities is deleted.'
+    Kyndryl, Inc.:
+      reviewed: 38
+      covered: 13
+      uncovered: 22
+      minor: 3
+      changed_not_quoted:
+      - 'Master cl. 35: "proposed for debarment" removed from the certification; deletion, nothing to quote.'
+      - 'Master cl. 43: Duty to notify most-favored-customer provisions in third-party contracts replaced by "Reserved"; deletion,
+        nothing to quote.'
+    Oracle America, Inc.:
+      reviewed: 62
+      covered: 41
+      uncovered: 20
+      minor: 1
+      changed_not_quoted:
+      - 'Master cl. 35: Sentence making the debarment certification recur at each Order deleted.'
+      - 'Master cl. 42: Lead State and NASPO perpetual right to use report data deleted; employee-sales reporting sentence
+        deleted.'
+    Presidio Networked Solutions, LLC:
+      reviewed: 4
+      covered: 1
+      uncovered: 1
+      minor: 2
+    SHI International Corp.:
+      reviewed: 15
+      covered: 9
+      uncovered: 5
+      minor: 1
+    Unisys Corp.:
+      reviewed: 25
+      covered: 15
+      uncovered: 7
+      minor: 3
+      changed_not_quoted:
+      - 'Master cl. 7: Sentence ''Termination may be in whole or in part'' removed. Deletion, nothing to quote.'
+      - 'Master cl. 38: Contractor''s acknowledgment that it conducted its own due diligence is removed. Deletion, nothing
+        to quote.'
+      - 'Master cl. 43: Sentence that no click-through or end user terms bind Participating or Purchasing Entities is removed.'
 - agreement: Google Cloud × Block.one (Google Cloud Master Agreement)
   kind: vendor-negotiated
   buyer: Block.one LLC

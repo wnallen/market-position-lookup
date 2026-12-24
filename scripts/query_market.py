@@ -3422,6 +3422,8 @@ def _supplier_master(ix, a, name, basis, contract):
         g.setdefault("notable_terms", []).append(row)
     if copies and (a.get("copy_headers") or {}).get(name):
         g["copy_header"] = str(a["copy_headers"][name])
+    if copies and (a.get("clause_review") or {}).get(name):
+        g["clause_review"] = a["clause_review"][name]
     if copies and (a.get("paas_iaas_exhibits") or {}).get(name):
         g["paas_iaas_exhibits"] = a["paas_iaas_exhibits"][name]
     if copies and (a.get("section_coverage") or {}).get(name):
@@ -3544,6 +3546,12 @@ def cmd_supplier(ix, term, as_json=False):
             print(f"    THIS SUPPLIER'S WORDING  {sec}{r.get('topic')}: {_clip(r.get('what'), 300)}")
             if r.get("quote"):
                 print(f"        \"{_clip(r['quote'], 300)}\"")
+        cr = g.get("clause_review")
+        if cr:
+            print(f"    CLAUSE REVIEW  {cr['reviewed']} clauses read for unrecorded changes: {cr['covered']} fully recorded, "
+                  f"{cr['uncovered']} had a change no item stated (now added), {cr['minor']} no change of substance")
+            for note in cr.get("changed_not_quoted") or []:
+                print(f"    CHANGED, NO QUOTE  {_clip(note, 400)}")
         px = g.get("paas_iaas_exhibits")
         if px:
             print(f"    PAAS AND IAAS EXHIBITS  {px['differing_clauses']} clauses differ from the unnegotiated copies: "

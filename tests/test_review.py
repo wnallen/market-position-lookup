@@ -61,7 +61,7 @@ class ReviewCase(unittest.TestCase):
 
 class TestPrepare(ReviewCase):
     def test_type_is_guessed_and_rubrics_named(self):
-        for name, kind, n in (("msa", "services", 15), ("nda", "nda", 2)):
+        for name, kind, n in (("msa", "services", 16), ("nda", "nda", 2)):
             run = self.run_dir(name, readings=False)
             with open(os.path.join(run, "manifest.json")) as fh:
                 m = json.load(fh)
@@ -282,6 +282,8 @@ class TestServices(ReviewCase):
         reach = set()
         for mod in (rc.payment, rc.indemnity):
             reach |= {row[0] for row in itertools.chain(mod.PRESENCE.values(), mod.DISTRIBUTIONS.values())}
+        reach |= {rc.whole_read.SHORT[rc.whole_read.FM][0], rc.whole_read.DAYS[0]} | {
+            pid for pid, row in rc.whole_read.CONDITIONAL.items() if row[0] == rc.whole_read.FM}
         reach |= {rc.payment.SUB_POSITION[0], "edgar-ex10-non-disparagement", "edgar-ex10-non-disparagement-mutual"}
         for mod, mags in rc.SCREENED.values():
             reach |= {v[0] for v in mod.SHORT.values()} | set(mod.CONDITIONAL) | {getattr(mod, a)[0] for a in mags}

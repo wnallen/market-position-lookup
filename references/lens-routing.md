@@ -212,26 +212,55 @@ to renew; early termination on notice is `edgar-ex10-early-termination-for-conve
 Which party must give the notice is not recorded: do not present a figure as the customer's (or the
 supplier's) notice.
 
-## Data residency, security standards, business continuity (screened floors)
+## Data residency, security standards, business continuity
 
 Data residency, security certification and business continuity questions have
 `edgar-ex10-data-residency` (`-fixed-location`), `edgar-ex10-security-standard` (`-soc2`,
-`-iso27001`) and `edgar-ex10-business-continuity` (`-rto-magnitude`, one value only). NO EXPERT
-LABEL EXISTS for these: say that the figures rest on two readers agreeing and a whole-text check of
-20 exhibits, not on an accuracy measure, and that a term living only in an unfiled security policy
-or DPA is counted absent, so each is a floor. The script reads them that way: a keyword-screened
-reading whose recall was tested on fewer than 30 agreements with the term prints SCREENED PREVALENCE
-(a FLOOR) and the AT LEAST COMMON or FLOOR ONLY read, never "minority position" and never a leverage
-call below 60%. Say "at least X%". Concrete safeguards (encryption, access controls) and a recovery
-point objective stay known gaps.
+`-iso27001`) and `edgar-ex10-business-continuity` (`-rto-magnitude`, one value only). They were read
+through a keyword screen, and NO EXPERT LABEL EXISTS: say that the figures rest on two readers
+agreeing, not on an accuracy measure, and that a term living only in an unfiled security policy or
+DPA is counted absent. Since v0.33.0 every exhibit has also been read whole: the screened reading
+had found 81%, 85% and 91% of the exhibits where the whole reading found the term (43, 53 and 55
+exhibits), so these three are no longer printed as floors and carry an ordinary read. The figure is
+still the screened count; the CAVEAT gives the whole reading's count beside it (43, 51 and 53 of 275
+relationships against 37, 44 and 49): give both when the user needs the higher bound. Concrete
+safeguards are `edgar-ex10-security-obligations` (read whole, not screened: see "Force majeure and
+security obligations"). A recovery point objective stays a known gap.
 
-## Step-in, benchmarking, IP warranty (screened floors)
+## Step-in, benchmarking, IP warranty (step-in and benchmarking are floors)
 
 Step-in, benchmarking and IP warranty questions have `edgar-ex10-step-in` (`-manufacturing`),
 `edgar-ex10-price-benchmarking` (`-adjusts`), `edgar-ex10-benchmark-publication` and
-`edgar-ex10-ip-noninfringement-warranty` (`-knowledge`), read and checked the same way, with the
-same caveat; benchmarking is rare (3 of 275 either way), so say the share is too small to call a
-market norm. Change control stays a known gap.
+`edgar-ex10-ip-noninfringement-warranty` (`-knowledge`), read through a keyword screen with no
+expert label. Read whole (v0.33.0), the IP warranty screen had found 93% of 90 exhibits with the
+term: it is an estimate, not a floor. STEP-IN IS A FLOOR AND A LOW ONE: the screen had found only
+37% of the 35 exhibits where the whole reading found a step-in right (16 relationships by the
+screen, 35 by the whole reading), and the two whole readers agreed poorly on it (positive agreement
+67%). Say "at least 6%, and by a fuller reading about twice that; the term is hard to read
+consistently", and make no market call. Benchmarking stays a floor because it is rare (6 exhibits
+read whole had price benchmarking, 3 a publication ban): say the share is too small to call a market
+norm. The script prints SCREENED PREVALENCE (a FLOOR) and the AT LEAST COMMON or FLOOR ONLY read for
+these three, never "minority position" and never a leverage call below 60%. Change control stays a
+known gap: read whole, two readers agreed on only 87% of 60 exhibits.
+
+## Force majeure and security obligations (every exhibit read whole)
+
+Force majeure questions about a commercial agreement ("is a force majeure clause standard", "does
+force majeure excuse payment", "can we terminate for prolonged force majeure", "how long before
+termination") route to `edgar-ex10-force-majeure` and its details: `-mutual`, `-payment-excluded`,
+`-epidemic-named`, `-notice-required`, `-termination-right` (all CONDITIONAL: shares of the
+agreements with a clause) and `-termination-magnitude` (days, of those with the right). The bare
+term "force majeure" offers three lenses; use `--context signed` (or `ma` for the MAE carve-out).
+Concrete security safeguards ("security requirements", "encryption", "information security
+programme") route to `edgar-ex10-security-obligations`. Both come from the 275 signed services and
+technology relationships with EVERY exhibit read whole, no keyword screen. Say every time:
+model-read with NO EXPERT LABEL; the only check is a second reader of a different model on 60
+exhibits (100% agreement on force majeure and each of its details, 95% on security obligations),
+which is consistency, not accuracy; a clause in a schedule or policy that was not filed is counted
+absent, so the figures lean low; agreements a public company filed as material.
+`ledgar-force-majeure` is a different thing (a HEADED paragraph in any filed contract, a floor of
+about 2%): never set it beside the 2022-onward figure as a trend. An exclusion from a service-level
+calculation alone is not a force majeure clause here.
 
 ## NDA residuals
 

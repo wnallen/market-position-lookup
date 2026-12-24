@@ -1770,7 +1770,99 @@ corpora:
       has stopped reporting). The strata filer-size-large and filer-size-smaller split every figure by that. It
       is the category EDGAR holds TODAY, not the filer''s size when the agreement was signed or filed, and it is
       the filer''s size only: the other party may be far larger or smaller.'
-built: '2026-12-23'
+  edgar-ex10-whole-read-2022:
+    name: 'EDGAR signed services and technology agreements, filed 2022 onward: force majeure, security obligations
+      and change control, every exhibit read whole'
+    measurement: model-extracted
+    citation: The relationships of the edgar-ex10-2022 corpus (EX-10 exhibits filed on SEC EDGAR since 2022-01-01),
+      every exhibit read whole under references/ex10-tech-gaps-rubric.md, references/ex10-tech-gaps-2-rubric.md,
+      references/ex10-force-majeure-rubric.md; checked by a second reader of a different model on a random 60 exhibits;
+      no expert labels exist
+    license: facts extracted from public SEC filings; quotes are brief excerpts for audit
+    n_documents: 275
+    contract_type: signed services and technology agreements filed as material contracts (US filers)
+    exhibits_read: 295
+    positions_withheld:
+      edgar-ex10-change-control:
+      - change_control (second reader)
+      edgar-ex10-change-control-mandatory:
+      - change_control
+    strata_definitions:
+      all: All 275 commercial relationships with governing terms on file
+      technology: Software, cloud, data, compute, platform or outsourced technology services, n=155
+      other-services: Other services (clinical, logistics, administration, marketing), n=120
+      signed-2022-plus: Agreement dated 2022 or later (the year the agreement states), n=196; 16 with no stated
+        year appear in neither
+      signed-pre-2022: Agreement dated before 2022 and filed since, n=63; 16 with no stated year appear in neither
+      filer-is-customer: Filed by the customer (its name matches that party's), n=130; 77 not placed (in neither
+        stratum)
+      filer-is-supplier: Filed by the supplier (its name matches that party's), n=68; 77 not placed (in neither
+        stratum)
+      terms-omitted: The filer omitted terms from an exhibit of the relationship (an omission legend, or repeated
+        marks such as [***], in the filed text), n=149; 1 with no scannable text (in neither stratum)
+      filed-in-full: No omission legend and no repeated omission marks in any exhibit, n=125; 1 with no scannable
+        text (in neither stratum)
+      filer-industry-technology: Filed by a technology company (SIC 357x computers, 366x-367x communications equipment
+        and semiconductors, 737x software and data services, 48xx communications), n=70; 5 in no group (no industry
+        code on EDGAR, or filed from two industries)
+      filer-industry-life-sciences: Filed by a life sciences company (SIC 283x drugs and biologics, 3826 and 384x-385x
+        laboratory and medical instruments, 8071 laboratories, 8731 and 8734 research and testing), n=59; 5 in no
+        group (no industry code on EDGAR, or filed from two industries)
+      filer-industry-other: 'Filed by a company in any other industry (the largest groups: finance, health services,
+        vehicles, machinery), n=141; 5 in no group (no industry code on EDGAR, or filed from two industries)'
+      filer-size-large: Filed by a company EDGAR now lists as a large accelerated filer (public float of $700 million
+        or more), n=39; 35 in neither group
+      filer-size-smaller: Filed by a company EDGAR now lists as a smaller reporting company, a non-accelerated filer
+        or an emerging growth company, n=201; 35 in neither group
+    calibration_notes:
+    - 'NO EXPERT LABEL: no bundled corpus labels these terms, so nothing here is checked against an expert. Reader
+      agreement measures consistency, not accuracy.'
+    - 'READ WHOLE: every one of the 295 exhibits was read from first line to last, with no keyword screen, by one
+      model answering three rubrics.'
+    - 'SECOND READER: 60 random exhibits read whole again, blind, by a different model: force majeure 100%; security
+      obligations 95%; change control 87%. A term is indexed only at 90% agreement (and 80% positive agreement with
+      five or more positives).'
+    - 'Withheld: edgar-ex10-change-control, edgar-ex10-change-control-mandatory.'
+    - 'A term that lives only in a schedule, statement of work or policy referred to but not filed is not read,
+      so it is counted absent: the figures lean low.'
+    - CONDITIONAL positions (who is excused, payment, epidemic, notice, the termination right, mandatory change)
+      are shares of agreements with the term, never of all.
+    - 'Population: what public companies filed as material and what the searches found; exhibits over 45,000 words
+      were never read by the first lens. The unit is a relationship between two parties.'
+    - '''2022 onward'' is when the exhibit was FILED, not when the agreement was signed. Of 275 relationships, 196
+      are dated 2022 or later, 63 earlier (24% of the dated ones; earliest 2006, 18 before 2020) and 16 state no
+      year. The strata signed-2022-plus and signed-pre-2022 split every figure by that year; quote signed-2022-plus
+      when the claim is about recent drafting, and read a pre-2022 figure as older paper still in force, not as
+      today''s practice.'
+    - 'WHOSE FILING: a contract is on EDGAR because one party found it material enough to file. Of 275 relationships,
+      130 were filed by the customer and 68 by the supplier; 77 could not be placed (the filer is a parent or affiliate
+      under another name, a party is not named, or the agreement is inside one group). The strata filer-is-customer
+      and filer-is-supplier split every figure by that. It is the seat the sample was drawn from, worked out from
+      names, not a reading of whose paper it is or whom a term favours: a difference between the two says the lens
+      mixes two populations, and which one fits the deal is for the user.'
+    - 'OMITTED TERMS: a filer may leave out terms it treats as confidential (Item 601(b)(10)(iv)) and marks the
+      places. Of 275 relationships, 149 have an exhibit with terms omitted (54%) and 125 were filed in full, counted
+      in the filed text (data/edgar-exhibit-redaction.yaml). The strata terms-omitted and filed-in-full split every
+      figure by that. A clause with an omitted figure still counts as present, so an omission hides no clause from
+      the count. The two groups are still different agreements: those with omissions are longer (median 11,000 words
+      against 7,400), and several clauses are 15 points or more commoner in them (DIVERGENCE names them). Read that
+      as two populations, not as an effect of omission. A NUMBER is another matter: an omitted amount, rate or period
+      cannot be read, so every magnitude describes the terms filers were willing to show, and the missing values
+      are not missing at random.'
+    - 'WHOSE INDUSTRY: the sample is the companies that file, not the companies that contract. Of 275 relationships,
+      70 were filed by a technology company, 59 by a life sciences company and 141 by a company in another industry
+      (5 in no group), by the industry code EDGAR holds for the filer (data/edgar-filer-profile.yaml). The strata
+      filer-industry-technology, filer-industry-life-sciences and filer-industry-other split every figure by that.
+      It is the FILER''s industry, not the agreement''s subject and not the other party''s: a drug company''s cloud
+      contract is in life sciences.'
+    - 'HOW LARGE A FILER: a contract is material more easily to a small company, so small filers are over-represented.
+      Of 275 relationships, 39 were filed by a company EDGAR now lists as a large accelerated filer (public float
+      of $700 million or more) and 201 by a smaller reporting company, a non-accelerated filer or an emerging growth
+      company (35 in neither: an accelerated filer between the two, or no category on record, as for a company that
+      has stopped reporting). The strata filer-size-large and filer-size-smaller split every figure by that. It
+      is the category EDGAR holds TODAY, not the filer''s size when the agreement was signed or filed, and it is
+      the filer''s size only: the other party may be far larger or smaller.'
+built: '2026-12-24'
 positions:
   nda-1:
     corpus: contractnli-v1
@@ -62559,18 +62651,22 @@ positions:
       a residency requirement. NO EXPERT LABEL EXISTS FOR THIS TERM: the checks below measure whether readers and
       the screen agree, not whether they are right. MODEL-READ THROUGH A KEYWORD SCREEN. On 60 exhibits read twice
       by readers of different models they agreed on 98% (positive agreement 92%). Of 20 random exhibits read whole
-      without the screen, 1 had the term and the screened reading found 1 (too few to test). Every ''present'' rests
-      on a quote found verbatim in the filed text; ''absent'' has no quote behind it, and an exhibit the screen
-      did not match is absent unread. A term in a policy or exhibit referred to but not filed counts as absent.
-      Services and technology agreements a public company filed as material since 2022, found by a data-processing-addendum
-      search or by the name of a technology agreement: not a sample of all negotiated paper.'
+      without the screen, 1 had the term and the screened reading found 1 (too few to test). Every exhibit was then
+      read whole without the screen (43 had the term): the screened reading had found 35 of them, a recall of 81%
+      (95% interval 67%-90%). By the whole reading 43 of 275 relationships have the term, against 37 by the screened
+      reading that this figure counts (35 by both). The whole reading is one model''s and has no expert check either.
+      Every ''present'' rests on a quote found verbatim in the filed text; ''absent'' has no quote behind it, and
+      an exhibit the screen did not match is absent unread. A term in a policy or exhibit referred to but not filed
+      counts as absent. Services and technology agreements a public company filed as material since 2022, found
+      by a data-processing-addendum search or by the name of a technology agreement: not a sample of all negotiated
+      paper.'
     reader_check:
       kind: second-reader
       agreement: 0.9833
       compared: 60
       positive_agreement: 0.9231
-      full_read_recall: 1.0
-      full_read_present: 1
+      full_read_recall: 0.814
+      full_read_present: 43
     exemplars:
     - doc_id: 0001193125-26-472933:na-ex10_8.htm
       stratum: technology
@@ -62726,18 +62822,21 @@ positions:
     caveat: 'NO EXPERT LABEL EXISTS FOR THIS TERM: the checks below measure whether readers and the screen agree,
       not whether they are right. MODEL-READ THROUGH A KEYWORD SCREEN. On 60 exhibits read twice by readers of different
       models they agreed on 100% (positive agreement 100%). Of 20 random exhibits read whole without the screen,
-      2 had the term and the screened reading found 2 (too few to test). Every ''present'' rests on a quote found
-      verbatim in the filed text; ''absent'' has no quote behind it, and an exhibit the screen did not match is
-      absent unread. A term in a policy or exhibit referred to but not filed counts as absent. Services and technology
-      agreements a public company filed as material since 2022, found by a data-processing-addendum search or by
-      the name of a technology agreement: not a sample of all negotiated paper.'
+      2 had the term and the screened reading found 2 (too few to test). Every exhibit was then read whole without
+      the screen (53 had the term): the screened reading had found 45 of them, a recall of 85% (95% interval 73%-92%).
+      By the whole reading 51 of 275 relationships have the term, against 44 by the screened reading that this figure
+      counts (43 by both). The whole reading is one model''s and has no expert check either. Every ''present'' rests
+      on a quote found verbatim in the filed text; ''absent'' has no quote behind it, and an exhibit the screen
+      did not match is absent unread. A term in a policy or exhibit referred to but not filed counts as absent.
+      Services and technology agreements a public company filed as material since 2022, found by a data-processing-addendum
+      search or by the name of a technology agreement: not a sample of all negotiated paper.'
     reader_check:
       kind: second-reader
       agreement: 1.0
       compared: 60
       positive_agreement: 1.0
-      full_read_recall: 1.0
-      full_read_present: 2
+      full_read_recall: 0.8491
+      full_read_present: 53
     exemplars:
     - doc_id: 0001193125-26-472933:na-ex10_8.htm
       stratum: technology
@@ -62892,18 +62991,21 @@ positions:
     caveat: 'NO EXPERT LABEL EXISTS FOR THIS TERM: the checks below measure whether readers and the screen agree,
       not whether they are right. MODEL-READ THROUGH A KEYWORD SCREEN. On 60 exhibits read twice by readers of different
       models they agreed on 95% (positive agreement 84%). Of 20 random exhibits read whole without the screen, 2
-      had the term and the screened reading found 1 (too few to test). Every ''present'' rests on a quote found
-      verbatim in the filed text; ''absent'' has no quote behind it, and an exhibit the screen did not match is
-      absent unread. A term in a policy or exhibit referred to but not filed counts as absent. Services and technology
-      agreements a public company filed as material since 2022, found by a data-processing-addendum search or by
-      the name of a technology agreement: not a sample of all negotiated paper.'
+      had the term and the screened reading found 1 (too few to test). Every exhibit was then read whole without
+      the screen (55 had the term): the screened reading had found 50 of them, a recall of 91% (95% interval 80%-96%).
+      By the whole reading 53 of 275 relationships have the term, against 49 by the screened reading that this figure
+      counts (48 by both). The whole reading is one model''s and has no expert check either. Every ''present'' rests
+      on a quote found verbatim in the filed text; ''absent'' has no quote behind it, and an exhibit the screen
+      did not match is absent unread. A term in a policy or exhibit referred to but not filed counts as absent.
+      Services and technology agreements a public company filed as material since 2022, found by a data-processing-addendum
+      search or by the name of a technology agreement: not a sample of all negotiated paper.'
     reader_check:
       kind: second-reader
       agreement: 0.95
       compared: 60
       positive_agreement: 0.8421
-      full_read_recall: 0.5
-      full_read_present: 2
+      full_read_recall: 0.9091
+      full_read_present: 55
     exemplars:
     - doc_id: 0001193125-26-472933:na-ex10_8.htm
       stratum: technology
@@ -63717,18 +63819,21 @@ positions:
     caveat: 'NO EXPERT LABEL EXISTS FOR THIS TERM: the checks below measure whether readers and the screen agree,
       not whether they are right. MODEL-READ THROUGH A KEYWORD SCREEN. On 60 exhibits read twice by readers of different
       models they agreed on 98% (positive agreement 80%). Of 20 random exhibits read whole without the screen, 2
-      had the term and the screened reading found 2 (too few to test). Every ''present'' rests on a quote found
-      verbatim in the filed text; ''absent'' has no quote behind it, and an exhibit the screen did not match is
-      absent unread. A term in a policy or exhibit referred to but not filed counts as absent. Services and technology
-      agreements a public company filed as material since 2022, found by a data-processing-addendum search or by
-      the name of a technology agreement: not a sample of all negotiated paper.'
+      had the term and the screened reading found 2 (too few to test). Every exhibit was then read whole without
+      the screen (35 had the term): the screened reading had found 13 of them, a recall of 37% (95% interval 23%-54%).
+      By the whole reading 35 of 275 relationships have the term, against 16 by the screened reading that this figure
+      counts (13 by both). The whole reading is one model''s and has no expert check either. Every ''present'' rests
+      on a quote found verbatim in the filed text; ''absent'' has no quote behind it, and an exhibit the screen
+      did not match is absent unread. A term in a policy or exhibit referred to but not filed counts as absent.
+      Services and technology agreements a public company filed as material since 2022, found by a data-processing-addendum
+      search or by the name of a technology agreement: not a sample of all negotiated paper.'
     reader_check:
       kind: second-reader
       agreement: 0.9833
       compared: 60
       positive_agreement: 0.8
-      full_read_recall: 1.0
-      full_read_present: 2
+      full_read_recall: 0.3714
+      full_read_present: 35
     exemplars:
     - doc_id: 0001493152-26-049569:ex10-1.htm
       stratum: technology
@@ -63883,18 +63988,21 @@ positions:
     caveat: 'NO EXPERT LABEL EXISTS FOR THIS TERM: the checks below measure whether readers and the screen agree,
       not whether they are right. MODEL-READ THROUGH A KEYWORD SCREEN. On 60 exhibits read twice by readers of different
       models they agreed on 100%. Of 20 random exhibits read whole without the screen, none had the term (untested).
-      Every ''present'' rests on a quote found verbatim in the filed text; ''absent'' has no quote behind it, and
-      an exhibit the screen did not match is absent unread. A term in a policy or exhibit referred to but not filed
-      counts as absent. Services and technology agreements a public company filed as material since 2022, found
-      by a data-processing-addendum search or by the name of a technology agreement: not a sample of all negotiated
-      paper.'
+      Every exhibit was then read whole without the screen (6 had the term): the screened reading had found 3 of
+      them, a recall of 50% (95% interval 19%-81%), on fewer than 30 exhibits. By the whole reading 6 of 275 relationships
+      have the term, against 3 by the screened reading that this figure counts (3 by both). The whole reading is
+      one model''s and has no expert check either. Every ''present'' rests on a quote found verbatim in the filed
+      text; ''absent'' has no quote behind it, and an exhibit the screen did not match is absent unread. A term
+      in a policy or exhibit referred to but not filed counts as absent. Services and technology agreements a public
+      company filed as material since 2022, found by a data-processing-addendum search or by the name of a technology
+      agreement: not a sample of all negotiated paper.'
     reader_check:
       kind: second-reader
       agreement: 1.0
       compared: 60
       positive_agreement: null
-      full_read_recall: null
-      full_read_present: 0
+      full_read_recall: 0.5
+      full_read_present: 6
     exemplars:
     - doc_id: 0001628280-24-015065:exhibit1014-fx1a2.htm
       stratum: technology
@@ -64051,18 +64159,21 @@ positions:
     caveat: 'NO EXPERT LABEL EXISTS FOR THIS TERM: the checks below measure whether readers and the screen agree,
       not whether they are right. MODEL-READ THROUGH A KEYWORD SCREEN. On 60 exhibits read twice by readers of different
       models they agreed on 100% (positive agreement 100%). Of 20 random exhibits read whole without the screen,
-      none had the term (untested). Every ''present'' rests on a quote found verbatim in the filed text; ''absent''
-      has no quote behind it, and an exhibit the screen did not match is absent unread. A term in a policy or exhibit
-      referred to but not filed counts as absent. Services and technology agreements a public company filed as material
-      since 2022, found by a data-processing-addendum search or by the name of a technology agreement: not a sample
-      of all negotiated paper.'
+      none had the term (untested). Every exhibit was then read whole without the screen (3 had the term): the screened
+      reading had found 3 of them, a recall of 100% (95% interval 44%-100%), on fewer than 30 exhibits. By the whole
+      reading 3 of 275 relationships have the term, against 3 by the screened reading that this figure counts (3
+      by both). The whole reading is one model''s and has no expert check either. Every ''present'' rests on a quote
+      found verbatim in the filed text; ''absent'' has no quote behind it, and an exhibit the screen did not match
+      is absent unread. A term in a policy or exhibit referred to but not filed counts as absent. Services and technology
+      agreements a public company filed as material since 2022, found by a data-processing-addendum search or by
+      the name of a technology agreement: not a sample of all negotiated paper.'
     reader_check:
       kind: second-reader
       agreement: 1.0
       compared: 60
       positive_agreement: 1.0
-      full_read_recall: null
-      full_read_present: 0
+      full_read_recall: 1.0
+      full_read_present: 3
     exemplars:
     - doc_id: 0001437749-26-030554:ex_1016096.htm
       stratum: technology
@@ -64218,18 +64329,21 @@ positions:
     caveat: 'NO EXPERT LABEL EXISTS FOR THIS TERM: the checks below measure whether readers and the screen agree,
       not whether they are right. MODEL-READ THROUGH A KEYWORD SCREEN. On 60 exhibits read twice by readers of different
       models they agreed on 98% (positive agreement 97%). Of 20 random exhibits read whole without the screen, 4
-      had the term and the screened reading found 3 (too few to test). Every ''present'' rests on a quote found
-      verbatim in the filed text; ''absent'' has no quote behind it, and an exhibit the screen did not match is
-      absent unread. A term in a policy or exhibit referred to but not filed counts as absent. Services and technology
-      agreements a public company filed as material since 2022, found by a data-processing-addendum search or by
-      the name of a technology agreement: not a sample of all negotiated paper.'
+      had the term and the screened reading found 3 (too few to test). Every exhibit was then read whole without
+      the screen (90 had the term): the screened reading had found 84 of them, a recall of 93% (95% interval 86%-97%).
+      By the whole reading 87 of 275 relationships have the term, against 84 by the screened reading that this figure
+      counts (83 by both). The whole reading is one model''s and has no expert check either. Every ''present'' rests
+      on a quote found verbatim in the filed text; ''absent'' has no quote behind it, and an exhibit the screen
+      did not match is absent unread. A term in a policy or exhibit referred to but not filed counts as absent.
+      Services and technology agreements a public company filed as material since 2022, found by a data-processing-addendum
+      search or by the name of a technology agreement: not a sample of all negotiated paper.'
     reader_check:
       kind: second-reader
       agreement: 0.9833
       compared: 60
       positive_agreement: 0.973
-      full_read_recall: 0.75
-      full_read_present: 4
+      full_read_recall: 0.9333
+      full_read_present: 90
     exemplars:
     - doc_id: 0001493152-26-053621:ex10-7.htm
       stratum: technology
@@ -64777,3 +64891,1545 @@ positions:
       filer: YOUNEEQAI TECHNICAL SERVICES, INC.
       text: AGEYE further represents that as of the Effective Date, it is not aware of any claim that the AGEYE
         IP infringes any proprietary rights or breaches any valid agreement.
+  edgar-ex10-force-majeure:
+    corpus: edgar-ex10-whole-read-2022
+    kind: presence
+    short_description: Force majeure clause (performance excused for events beyond control) (signed services and
+      technology agreements, filed 2022 onward)
+    hypothesis: The agreement excuses or suspends a party's performance, or its liability for delay or failure,
+      for events beyond its reasonable control, whatever the clause is called. An exclusion from a service-level
+      calculation alone, an estimated delivery date and a risk-of-loss clause are absent.
+    strata:
+      all:
+        n: 275
+        present: 227
+        absent: 48
+        unclear_excluded: 0
+        prevalence: 0.8255
+        wilson95:
+        - 0.7762
+        - 0.8657
+      technology:
+        n: 155
+        present: 132
+        absent: 23
+        unclear_excluded: 0
+        prevalence: 0.8516
+        wilson95:
+        - 0.7872
+        - 0.899
+      other-services:
+        n: 120
+        present: 95
+        absent: 25
+        unclear_excluded: 0
+        prevalence: 0.7917
+        wilson95:
+        - 0.7105
+        - 0.8547
+      signed-2022-plus:
+        n: 196
+        present: 164
+        absent: 32
+        unclear_excluded: 0
+        prevalence: 0.8367
+        wilson95:
+        - 0.7786
+        - 0.8819
+      signed-pre-2022:
+        n: 63
+        present: 49
+        absent: 14
+        unclear_excluded: 0
+        prevalence: 0.7778
+        wilson95:
+        - 0.6609
+        - 0.8627
+      filer-is-customer:
+        n: 130
+        present: 111
+        absent: 19
+        unclear_excluded: 0
+        prevalence: 0.8538
+        wilson95:
+        - 0.783
+        - 0.9044
+      filer-is-supplier:
+        n: 68
+        present: 53
+        absent: 15
+        unclear_excluded: 0
+        prevalence: 0.7794
+        wilson95:
+        - 0.6674
+        - 0.8615
+      terms-omitted:
+        n: 149
+        present: 131
+        absent: 18
+        unclear_excluded: 0
+        prevalence: 0.8792
+        wilson95:
+        - 0.8171
+        - 0.9222
+      filed-in-full:
+        n: 125
+        present: 96
+        absent: 29
+        unclear_excluded: 0
+        prevalence: 0.768
+        wilson95:
+        - 0.6867
+        - 0.8333
+      filer-industry-technology:
+        n: 70
+        present: 55
+        absent: 15
+        unclear_excluded: 0
+        prevalence: 0.7857
+        wilson95:
+        - 0.6761
+        - 0.8656
+      filer-industry-life-sciences:
+        n: 59
+        present: 51
+        absent: 8
+        unclear_excluded: 0
+        prevalence: 0.8644
+        wilson95:
+        - 0.7546
+        - 0.9297
+      filer-industry-other:
+        n: 141
+        present: 117
+        absent: 24
+        unclear_excluded: 0
+        prevalence: 0.8298
+        wilson95:
+        - 0.7592
+        - 0.8829
+      filer-size-large:
+        n: 39
+        present: 37
+        absent: 2
+        unclear_excluded: 0
+        prevalence: 0.9487
+        wilson95:
+        - 0.8311
+        - 0.9858
+      filer-size-smaller:
+        n: 201
+        present: 164
+        absent: 37
+        unclear_excluded: 0
+        prevalence: 0.8159
+        wilson95:
+        - 0.7566
+        - 0.8634
+    caveat: 'NO EXPERT LABEL EXISTS FOR THIS TERM: the check below measures whether two readers agree, not whether
+      they are right. MODEL-READ, every exhibit read whole (no keyword screen). On 60 exhibits read whole twice
+      by readers of different models they agreed on 100% (positive agreement 100%). Every ''present'' rests on a
+      quote found verbatim in the filed text; ''absent'' has no quote behind it. A term in a schedule, statement
+      of work or policy referred to but not filed counts as absent, so the figure leans low by an unmeasured amount.
+      Services and technology agreements a public company filed as material since 2022, found by a data-processing-addendum
+      search or by the name of a technology agreement: not a sample of all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 1.0
+      compared: 60
+      positive_agreement: 1.0
+    exemplars:
+    - doc_id: 0001193125-26-472933:na-ex10_8.htm
+      stratum: technology
+      filer: Earlens Corp
+      text: Any delay in the performance of any duties or obligations of either party (except the payment of Fees
+        owed) will not be considered a breach of this Agreement if such delay is caused by a labor dispute, shortage
+        of materials, fire, earthquake, flood, or any other event beyond the control
+    - doc_id: 0001493152-26-053621:ex10-7.htm
+      stratum: technology
+      filer: SOAR AI, Inc.  (SOAR, SOARW)
+      text: neither Party will be liable or responsible for any delay or failure in performance of any part of this
+        Agreement or the applicable Service Order that is caused by any Force Majeure Event
+    - doc_id: 0001213900-26-121558:ea031210701ex10-7.htm
+      stratum: other-services
+      filer: Zone Frontier Inc.  (ZONE)
+      text: Any ZONE funding delay or other Excused Cause that actually prevents or materially impedes timely performance
+        by [***] shall automatically extend all affected milestones, including the Baseline Delivery Date, to the
+        extent such delay actually prevents
+  edgar-ex10-security-obligations:
+    corpus: edgar-ex10-whole-read-2022
+    kind: presence
+    short_description: Supplier bound to concrete security safeguards (signed services and technology agreements,
+      filed 2022 onward)
+    hypothesis: The supplier must maintain a written information security programme or at least one concrete safeguard
+      (encryption, access controls, vulnerability testing, logging, background checks, a security exhibit given
+      in the filing). Bare confidentiality, 'reasonable security' and breach notice alone are absent.
+    strata:
+      all:
+        n: 275
+        present: 107
+        absent: 168
+        unclear_excluded: 0
+        prevalence: 0.3891
+        wilson95:
+        - 0.3334
+        - 0.4479
+      technology:
+        n: 155
+        present: 79
+        absent: 76
+        unclear_excluded: 0
+        prevalence: 0.5097
+        wilson95:
+        - 0.4317
+        - 0.5872
+      other-services:
+        n: 120
+        present: 28
+        absent: 92
+        unclear_excluded: 0
+        prevalence: 0.2333
+        wilson95:
+        - 0.1667
+        - 0.3166
+      signed-2022-plus:
+        n: 196
+        present: 81
+        absent: 115
+        unclear_excluded: 0
+        prevalence: 0.4133
+        wilson95:
+        - 0.3466
+        - 0.4832
+      signed-pre-2022:
+        n: 63
+        present: 20
+        absent: 43
+        unclear_excluded: 0
+        prevalence: 0.3175
+        wilson95:
+        - 0.2159
+        - 0.44
+      filer-is-customer:
+        n: 130
+        present: 48
+        absent: 82
+        unclear_excluded: 0
+        prevalence: 0.3692
+        wilson95:
+        - 0.2911
+        - 0.4548
+      filer-is-supplier:
+        n: 68
+        present: 29
+        absent: 39
+        unclear_excluded: 0
+        prevalence: 0.4265
+        wilson95:
+        - 0.316
+        - 0.5448
+      terms-omitted:
+        n: 149
+        present: 67
+        absent: 82
+        unclear_excluded: 0
+        prevalence: 0.4497
+        wilson95:
+        - 0.3721
+        - 0.5298
+      filed-in-full:
+        n: 125
+        present: 40
+        absent: 85
+        unclear_excluded: 0
+        prevalence: 0.32
+        wilson95:
+        - 0.2446
+        - 0.4061
+      filer-industry-technology:
+        n: 70
+        present: 27
+        absent: 43
+        unclear_excluded: 0
+        prevalence: 0.3857
+        wilson95:
+        - 0.2805
+        - 0.5028
+      filer-industry-life-sciences:
+        n: 59
+        present: 12
+        absent: 47
+        unclear_excluded: 0
+        prevalence: 0.2034
+        wilson95:
+        - 0.1204
+        - 0.3227
+      filer-industry-other:
+        n: 141
+        present: 66
+        absent: 75
+        unclear_excluded: 0
+        prevalence: 0.4681
+        wilson95:
+        - 0.3877
+        - 0.5502
+      filer-size-large:
+        n: 39
+        present: 20
+        absent: 19
+        unclear_excluded: 0
+        prevalence: 0.5128
+        wilson95:
+        - 0.362
+        - 0.6613
+      filer-size-smaller:
+        n: 201
+        present: 74
+        absent: 127
+        unclear_excluded: 0
+        prevalence: 0.3682
+        wilson95:
+        - 0.3045
+        - 0.4367
+    caveat: 'NO EXPERT LABEL EXISTS FOR THIS TERM: the check below measures whether two readers agree, not whether
+      they are right. MODEL-READ, every exhibit read whole (no keyword screen). On 60 exhibits read whole twice
+      by readers of different models they agreed on 95% (positive agreement 95%). Every ''present'' rests on a quote
+      found verbatim in the filed text; ''absent'' has no quote behind it. A term in a schedule, statement of work
+      or policy referred to but not filed counts as absent, so the figure leans low by an unmeasured amount. Services
+      and technology agreements a public company filed as material since 2022, found by a data-processing-addendum
+      search or by the name of a technology agreement: not a sample of all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 0.95
+      compared: 60
+      positive_agreement: 0.9455
+    exemplars:
+    - doc_id: 0001193125-26-472933:na-ex10_8.htm
+      stratum: technology
+      filer: Earlens Corp
+      text: Data security controls which include at a minimum logical segregation of data, restricted (e.g. role-based)
+        access and monitoring, and utilisation of commercially available and industry standard encryption technologies
+        for Customer Personal Data.
+    - doc_id: 0001493152-26-053621:ex10-7.htm
+      stratum: technology
+      filer: SOAR AI, Inc.  (SOAR, SOARW)
+      text: Access controls are in place to limit access to [***] Data on an “as needed” basis, managed through
+        a third party access control platform
+    - doc_id: 0001935799-26-000024:ex1010-tdctechnologyservic.htm
+      stratum: technology
+      filer: Bally's Chicago, Inc.
+      text: Lessee shall implement and maintain a written information security program consistent with NIST CSF
+        or ISO 27001 covering the Technology System, including access controls and least-privilege principles, secure
+        configuration and patch management
+  edgar-ex10-force-majeure-mutual:
+    corpus: edgar-ex10-whole-read-2022
+    kind: presence
+    short_description: Force majeure excuses either party (signed services and technology agreements, filed 2022
+      onward)
+    hypothesis: 'Of agreements with a force majeure clause: either party''s performance can be excused, rather than
+      only the supplier''s or only the customer''s.'
+    strata:
+      all:
+        n: 227
+        present: 205
+        absent: 22
+        unclear_excluded: 0
+        prevalence: 0.9031
+        wilson95:
+        - 0.8576
+        - 0.9351
+        not_applicable: 48
+      technology:
+        n: 132
+        present: 118
+        absent: 14
+        unclear_excluded: 0
+        prevalence: 0.8939
+        wilson95:
+        - 0.8298
+        - 0.9358
+        not_applicable: 23
+      other-services:
+        n: 95
+        present: 87
+        absent: 8
+        unclear_excluded: 0
+        prevalence: 0.9158
+        wilson95:
+        - 0.8425
+        - 0.9567
+        not_applicable: 25
+      signed-2022-plus:
+        n: 164
+        present: 145
+        absent: 19
+        unclear_excluded: 0
+        prevalence: 0.8841
+        wilson95:
+        - 0.8261
+        - 0.9246
+        not_applicable: 32
+      signed-pre-2022:
+        n: 49
+        present: 46
+        absent: 3
+        unclear_excluded: 0
+        prevalence: 0.9388
+        wilson95:
+        - 0.8348
+        - 0.979
+        not_applicable: 14
+      filer-is-customer:
+        n: 111
+        present: 104
+        absent: 7
+        unclear_excluded: 0
+        prevalence: 0.9369
+        wilson95:
+        - 0.8755
+        - 0.9691
+        not_applicable: 19
+      filer-is-supplier:
+        n: 53
+        present: 50
+        absent: 3
+        unclear_excluded: 0
+        prevalence: 0.9434
+        wilson95:
+        - 0.8463
+        - 0.9806
+        not_applicable: 15
+      terms-omitted:
+        n: 131
+        present: 119
+        absent: 12
+        unclear_excluded: 0
+        prevalence: 0.9084
+        wilson95:
+        - 0.8467
+        - 0.9468
+        not_applicable: 18
+      filed-in-full:
+        n: 96
+        present: 86
+        absent: 10
+        unclear_excluded: 0
+        prevalence: 0.8958
+        wilson95:
+        - 0.8188
+        - 0.9424
+        not_applicable: 29
+      filer-industry-technology:
+        n: 55
+        present: 48
+        absent: 7
+        unclear_excluded: 0
+        prevalence: 0.8727
+        wilson95:
+        - 0.7598
+        - 0.937
+        not_applicable: 15
+      filer-industry-life-sciences:
+        n: 51
+        present: 48
+        absent: 3
+        unclear_excluded: 0
+        prevalence: 0.9412
+        wilson95:
+        - 0.8408
+        - 0.9798
+        not_applicable: 8
+      filer-industry-other:
+        n: 117
+        present: 105
+        absent: 12
+        unclear_excluded: 0
+        prevalence: 0.8974
+        wilson95:
+        - 0.8293
+        - 0.9404
+        not_applicable: 24
+      filer-size-large:
+        n: 37
+        present: 33
+        absent: 4
+        unclear_excluded: 0
+        prevalence: 0.8919
+        wilson95:
+        - 0.7529
+        - 0.9571
+        not_applicable: 2
+      filer-size-smaller:
+        n: 164
+        present: 148
+        absent: 16
+        unclear_excluded: 0
+        prevalence: 0.9024
+        wilson95:
+        - 0.8474
+        - 0.9391
+        not_applicable: 37
+    caveat: 'CONDITIONAL: a share of the agreements with the term, never of all. The detail: two readers gave the
+      same answer in 51 of 51 exhibits where both found the term. NO EXPERT LABEL EXISTS FOR THIS TERM: the check
+      below measures whether two readers agree, not whether they are right. MODEL-READ, every exhibit read whole
+      (no keyword screen). On 60 exhibits read whole twice by readers of different models they agreed on 100% (positive
+      agreement 100%). Every ''present'' rests on a quote found verbatim in the filed text; ''absent'' has no quote
+      behind it. A term in a schedule, statement of work or policy referred to but not filed counts as absent, so
+      the figure leans low by an unmeasured amount. Services and technology agreements a public company filed as
+      material since 2022, found by a data-processing-addendum search or by the name of a technology agreement:
+      not a sample of all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 1.0
+      compared: 51
+    see_also: edgar-ex10-force-majeure
+    exemplars:
+    - doc_id: 0001193125-26-472933:na-ex10_8.htm
+      stratum: technology
+      filer: Earlens Corp
+      text: Any delay in the performance of any duties or obligations of either party (except the payment of Fees
+        owed) will not be considered a breach of this Agreement if such delay is caused by a labor dispute, shortage
+        of materials, fire, earthquake, flood, or any other event beyond the control
+    - doc_id: 0001493152-26-053621:ex10-7.htm
+      stratum: technology
+      filer: SOAR AI, Inc.  (SOAR, SOARW)
+      text: neither Party will be liable or responsible for any delay or failure in performance of any part of this
+        Agreement or the applicable Service Order that is caused by any Force Majeure Event
+    - doc_id: 0001193125-26-465668:flyx-ex10_1.htm
+      stratum: other-services
+      filer: FLYEXCLUSIVE INC.  (FLYX, FLYX-WT)
+      text: Except with respect to payment obligations, a party shall not be liable nor deemed to be in default
+        of this Agreement for any delay or failure in performance under this Agreement resulting, directly or indirectly,
+        from acts of God, civil or military authority
+  edgar-ex10-force-majeure-payment-excluded:
+    corpus: edgar-ex10-whole-read-2022
+    kind: presence
+    short_description: Force majeure does not excuse payment (signed services and technology agreements, filed 2022
+      onward)
+    hypothesis: 'Of agreements with a force majeure clause: the clause says obligations to pay money are not excused.'
+    strata:
+      all:
+        n: 227
+        present: 89
+        absent: 138
+        unclear_excluded: 0
+        prevalence: 0.3921
+        wilson95:
+        - 0.3309
+        - 0.4569
+        not_applicable: 48
+      technology:
+        n: 132
+        present: 53
+        absent: 79
+        unclear_excluded: 0
+        prevalence: 0.4015
+        wilson95:
+        - 0.3218
+        - 0.4868
+        not_applicable: 23
+      other-services:
+        n: 95
+        present: 36
+        absent: 59
+        unclear_excluded: 0
+        prevalence: 0.3789
+        wilson95:
+        - 0.2879
+        - 0.4794
+        not_applicable: 25
+      signed-2022-plus:
+        n: 164
+        present: 68
+        absent: 96
+        unclear_excluded: 0
+        prevalence: 0.4146
+        wilson95:
+        - 0.342
+        - 0.4911
+        not_applicable: 32
+      signed-pre-2022:
+        n: 49
+        present: 15
+        absent: 34
+        unclear_excluded: 0
+        prevalence: 0.3061
+        wilson95:
+        - 0.1952
+        - 0.4453
+        not_applicable: 14
+      filer-is-customer:
+        n: 111
+        present: 43
+        absent: 68
+        unclear_excluded: 0
+        prevalence: 0.3874
+        wilson95:
+        - 0.302
+        - 0.4803
+        not_applicable: 19
+      filer-is-supplier:
+        n: 53
+        present: 21
+        absent: 32
+        unclear_excluded: 0
+        prevalence: 0.3962
+        wilson95:
+        - 0.2759
+        - 0.5306
+        not_applicable: 15
+      terms-omitted:
+        n: 131
+        present: 57
+        absent: 74
+        unclear_excluded: 0
+        prevalence: 0.4351
+        wilson95:
+        - 0.3533
+        - 0.5207
+        not_applicable: 18
+      filed-in-full:
+        n: 96
+        present: 32
+        absent: 64
+        unclear_excluded: 0
+        prevalence: 0.3333
+        wilson95:
+        - 0.2471
+        - 0.4324
+        not_applicable: 29
+      filer-industry-technology:
+        n: 55
+        present: 19
+        absent: 36
+        unclear_excluded: 0
+        prevalence: 0.3455
+        wilson95:
+        - 0.2336
+        - 0.4775
+        not_applicable: 15
+      filer-industry-life-sciences:
+        n: 51
+        present: 20
+        absent: 31
+        unclear_excluded: 0
+        prevalence: 0.3922
+        wilson95:
+        - 0.2703
+        - 0.5291
+        not_applicable: 8
+      filer-industry-other:
+        n: 117
+        present: 49
+        absent: 68
+        unclear_excluded: 0
+        prevalence: 0.4188
+        wilson95:
+        - 0.3334
+        - 0.5094
+        not_applicable: 24
+      filer-size-large:
+        n: 37
+        present: 13
+        absent: 24
+        unclear_excluded: 0
+        prevalence: 0.3514
+        wilson95:
+        - 0.2183
+        - 0.5124
+        not_applicable: 2
+      filer-size-smaller:
+        n: 164
+        present: 65
+        absent: 99
+        unclear_excluded: 0
+        prevalence: 0.3963
+        wilson95:
+        - 0.3247
+        - 0.4728
+        not_applicable: 37
+    caveat: 'CONDITIONAL: a share of the agreements with the term, never of all. The detail: two readers gave the
+      same answer in 51 of 51 exhibits where both found the term. NO EXPERT LABEL EXISTS FOR THIS TERM: the check
+      below measures whether two readers agree, not whether they are right. MODEL-READ, every exhibit read whole
+      (no keyword screen). On 60 exhibits read whole twice by readers of different models they agreed on 100% (positive
+      agreement 100%). Every ''present'' rests on a quote found verbatim in the filed text; ''absent'' has no quote
+      behind it. A term in a schedule, statement of work or policy referred to but not filed counts as absent, so
+      the figure leans low by an unmeasured amount. Services and technology agreements a public company filed as
+      material since 2022, found by a data-processing-addendum search or by the name of a technology agreement:
+      not a sample of all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 1.0
+      compared: 51
+    see_also: edgar-ex10-force-majeure
+    exemplars:
+    - doc_id: 0001193125-26-472933:na-ex10_8.htm
+      stratum: technology
+      filer: Earlens Corp
+      text: Any delay in the performance of any duties or obligations of either party (except the payment of Fees
+        owed) will not be considered a breach of this Agreement if such delay is caused by a labor dispute, shortage
+        of materials, fire, earthquake, flood, or any other event beyond the control
+    - doc_id: 0001493152-26-053621:ex10-7.htm
+      stratum: technology
+      filer: SOAR AI, Inc.  (SOAR, SOARW)
+      text: neither Party will be liable or responsible for any delay or failure in performance of any part of this
+        Agreement or the applicable Service Order that is caused by any Force Majeure Event
+    - doc_id: 0001193125-26-465668:flyx-ex10_1.htm
+      stratum: other-services
+      filer: FLYEXCLUSIVE INC.  (FLYX, FLYX-WT)
+      text: Except with respect to payment obligations, a party shall not be liable nor deemed to be in default
+        of this Agreement for any delay or failure in performance under this Agreement resulting, directly or indirectly,
+        from acts of God, civil or military authority
+  edgar-ex10-force-majeure-epidemic-named:
+    corpus: edgar-ex10-whole-read-2022
+    kind: presence
+    short_description: Force majeure events name an epidemic, pandemic or public health emergency (signed services
+      and technology agreements, filed 2022 onward)
+    hypothesis: 'Of agreements with a force majeure clause: the listed events include an epidemic, pandemic, disease
+      outbreak, quarantine or public health emergency.'
+    strata:
+      all:
+        n: 227
+        present: 128
+        absent: 99
+        unclear_excluded: 0
+        prevalence: 0.5639
+        wilson95:
+        - 0.4988
+        - 0.6268
+        not_applicable: 48
+      technology:
+        n: 132
+        present: 74
+        absent: 58
+        unclear_excluded: 0
+        prevalence: 0.5606
+        wilson95:
+        - 0.4754
+        - 0.6424
+        not_applicable: 23
+      other-services:
+        n: 95
+        present: 54
+        absent: 41
+        unclear_excluded: 0
+        prevalence: 0.5684
+        wilson95:
+        - 0.4681
+        - 0.6634
+        not_applicable: 25
+      signed-2022-plus:
+        n: 164
+        present: 99
+        absent: 65
+        unclear_excluded: 0
+        prevalence: 0.6037
+        wilson95:
+        - 0.5272
+        - 0.6753
+        not_applicable: 32
+      signed-pre-2022:
+        n: 49
+        present: 21
+        absent: 28
+        unclear_excluded: 0
+        prevalence: 0.4286
+        wilson95:
+        - 0.3002
+        - 0.5673
+        not_applicable: 14
+      filer-is-customer:
+        n: 111
+        present: 61
+        absent: 50
+        unclear_excluded: 0
+        prevalence: 0.5495
+        wilson95:
+        - 0.4569
+        - 0.6389
+        not_applicable: 19
+      filer-is-supplier:
+        n: 53
+        present: 34
+        absent: 19
+        unclear_excluded: 0
+        prevalence: 0.6415
+        wilson95:
+        - 0.5069
+        - 0.757
+        not_applicable: 15
+      terms-omitted:
+        n: 131
+        present: 83
+        absent: 48
+        unclear_excluded: 0
+        prevalence: 0.6336
+        wilson95:
+        - 0.5484
+        - 0.7112
+        not_applicable: 18
+      filed-in-full:
+        n: 96
+        present: 45
+        absent: 51
+        unclear_excluded: 0
+        prevalence: 0.4688
+        wilson95:
+        - 0.3721
+        - 0.5678
+        not_applicable: 29
+      filer-industry-technology:
+        n: 55
+        present: 34
+        absent: 21
+        unclear_excluded: 0
+        prevalence: 0.6182
+        wilson95:
+        - 0.4861
+        - 0.7348
+        not_applicable: 15
+      filer-industry-life-sciences:
+        n: 51
+        present: 28
+        absent: 23
+        unclear_excluded: 0
+        prevalence: 0.549
+        wilson95:
+        - 0.4138
+        - 0.6773
+        not_applicable: 8
+      filer-industry-other:
+        n: 117
+        present: 66
+        absent: 51
+        unclear_excluded: 0
+        prevalence: 0.5641
+        wilson95:
+        - 0.4736
+        - 0.6505
+        not_applicable: 24
+      filer-size-large:
+        n: 37
+        present: 26
+        absent: 11
+        unclear_excluded: 0
+        prevalence: 0.7027
+        wilson95:
+        - 0.5422
+        - 0.8251
+        not_applicable: 2
+      filer-size-smaller:
+        n: 164
+        present: 91
+        absent: 73
+        unclear_excluded: 0
+        prevalence: 0.5549
+        wilson95:
+        - 0.4784
+        - 0.6288
+        not_applicable: 37
+    caveat: 'CONDITIONAL: a share of the agreements with the term, never of all. The detail: two readers gave the
+      same answer in 51 of 51 exhibits where both found the term. NO EXPERT LABEL EXISTS FOR THIS TERM: the check
+      below measures whether two readers agree, not whether they are right. MODEL-READ, every exhibit read whole
+      (no keyword screen). On 60 exhibits read whole twice by readers of different models they agreed on 100% (positive
+      agreement 100%). Every ''present'' rests on a quote found verbatim in the filed text; ''absent'' has no quote
+      behind it. A term in a schedule, statement of work or policy referred to but not filed counts as absent, so
+      the figure leans low by an unmeasured amount. Services and technology agreements a public company filed as
+      material since 2022, found by a data-processing-addendum search or by the name of a technology agreement:
+      not a sample of all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 1.0
+      compared: 51
+    see_also: edgar-ex10-force-majeure
+    exemplars:
+    - doc_id: 0001193125-26-465668:flyx-ex10_1.htm
+      stratum: other-services
+      filer: FLYEXCLUSIVE INC.  (FLYX, FLYX-WT)
+      text: Except with respect to payment obligations, a party shall not be liable nor deemed to be in default
+        of this Agreement for any delay or failure in performance under this Agreement resulting, directly or indirectly,
+        from acts of God, civil or military authority
+    - doc_id: 0001213900-26-120630:ea031102801ex10-4.htm
+      stratum: technology
+      filer: Quanome Technologies, Inc.  (QNME)
+      text: Neither Party is in breach for failure to perform caused by events beyond its reasonable control (including
+        acts of God, fire, earthquake, flood, war, terrorism, epidemic
+    - doc_id: 0001941536-26-000040:exhibit101toq3formxbridg.htm
+      stratum: other-services
+      filer: Bridger Aerospace Group Holdings, Inc.  (BAER, BAERW)
+      text: Neither Party shall be liable for delay or failure to perform to the extent and for the duration actually
+        prevented or materially delayed by events beyond its reasonable control, including acts of God, war, terrorism,
+        civil disturbance, government action
+  edgar-ex10-force-majeure-notice-required:
+    corpus: edgar-ex10-whole-read-2022
+    kind: presence
+    short_description: 'Force majeure: the affected party must give notice (signed services and technology agreements,
+      filed 2022 onward)'
+    hypothesis: 'Of agreements with a force majeure clause: the affected party must notify the other of the event.'
+    strata:
+      all:
+        n: 227
+        present: 132
+        absent: 95
+        unclear_excluded: 0
+        prevalence: 0.5815
+        wilson95:
+        - 0.5165
+        - 0.6438
+        not_applicable: 48
+      technology:
+        n: 132
+        present: 73
+        absent: 59
+        unclear_excluded: 0
+        prevalence: 0.553
+        wilson95:
+        - 0.4679
+        - 0.6352
+        not_applicable: 23
+      other-services:
+        n: 95
+        present: 59
+        absent: 36
+        unclear_excluded: 0
+        prevalence: 0.6211
+        wilson95:
+        - 0.5206
+        - 0.7121
+        not_applicable: 25
+      signed-2022-plus:
+        n: 164
+        present: 94
+        absent: 70
+        unclear_excluded: 0
+        prevalence: 0.5732
+        wilson95:
+        - 0.4966
+        - 0.6463
+        not_applicable: 32
+      signed-pre-2022:
+        n: 49
+        present: 30
+        absent: 19
+        unclear_excluded: 0
+        prevalence: 0.6122
+        wilson95:
+        - 0.4725
+        - 0.7357
+        not_applicable: 14
+      filer-is-customer:
+        n: 111
+        present: 70
+        absent: 41
+        unclear_excluded: 0
+        prevalence: 0.6306
+        wilson95:
+        - 0.5379
+        - 0.7146
+        not_applicable: 19
+      filer-is-supplier:
+        n: 53
+        present: 35
+        absent: 18
+        unclear_excluded: 0
+        prevalence: 0.6604
+        wilson95:
+        - 0.5259
+        - 0.7731
+        not_applicable: 15
+      terms-omitted:
+        n: 131
+        present: 81
+        absent: 50
+        unclear_excluded: 0
+        prevalence: 0.6183
+        wilson95:
+        - 0.5329
+        - 0.697
+        not_applicable: 18
+      filed-in-full:
+        n: 96
+        present: 51
+        absent: 45
+        unclear_excluded: 0
+        prevalence: 0.5312
+        wilson95:
+        - 0.4322
+        - 0.6279
+        not_applicable: 29
+      filer-industry-technology:
+        n: 55
+        present: 31
+        absent: 24
+        unclear_excluded: 0
+        prevalence: 0.5636
+        wilson95:
+        - 0.4327
+        - 0.6863
+        not_applicable: 15
+      filer-industry-life-sciences:
+        n: 51
+        present: 34
+        absent: 17
+        unclear_excluded: 0
+        prevalence: 0.6667
+        wilson95:
+        - 0.5297
+        - 0.7803
+        not_applicable: 8
+      filer-industry-other:
+        n: 117
+        present: 66
+        absent: 51
+        unclear_excluded: 0
+        prevalence: 0.5641
+        wilson95:
+        - 0.4736
+        - 0.6505
+        not_applicable: 24
+      filer-size-large:
+        n: 37
+        present: 24
+        absent: 13
+        unclear_excluded: 0
+        prevalence: 0.6486
+        wilson95:
+        - 0.4876
+        - 0.7817
+        not_applicable: 2
+      filer-size-smaller:
+        n: 164
+        present: 92
+        absent: 72
+        unclear_excluded: 0
+        prevalence: 0.561
+        wilson95:
+        - 0.4845
+        - 0.6347
+        not_applicable: 37
+    caveat: 'CONDITIONAL: a share of the agreements with the term, never of all. The detail: two readers gave the
+      same answer in 51 of 51 exhibits where both found the term. NO EXPERT LABEL EXISTS FOR THIS TERM: the check
+      below measures whether two readers agree, not whether they are right. MODEL-READ, every exhibit read whole
+      (no keyword screen). On 60 exhibits read whole twice by readers of different models they agreed on 100% (positive
+      agreement 100%). Every ''present'' rests on a quote found verbatim in the filed text; ''absent'' has no quote
+      behind it. A term in a schedule, statement of work or policy referred to but not filed counts as absent, so
+      the figure leans low by an unmeasured amount. Services and technology agreements a public company filed as
+      material since 2022, found by a data-processing-addendum search or by the name of a technology agreement:
+      not a sample of all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 1.0
+      compared: 51
+    see_also: edgar-ex10-force-majeure
+    exemplars:
+    - doc_id: 0001193125-26-472933:na-ex10_8.htm
+      stratum: technology
+      filer: Earlens Corp
+      text: Any delay in the performance of any duties or obligations of either party (except the payment of Fees
+        owed) will not be considered a breach of this Agreement if such delay is caused by a labor dispute, shortage
+        of materials, fire, earthquake, flood, or any other event beyond the control
+    - doc_id: 0001493152-26-053621:ex10-7.htm
+      stratum: technology
+      filer: SOAR AI, Inc.  (SOAR, SOARW)
+      text: neither Party will be liable or responsible for any delay or failure in performance of any part of this
+        Agreement or the applicable Service Order that is caused by any Force Majeure Event
+    - doc_id: 0001213900-26-121558:ea031210701ex10-7.htm
+      stratum: other-services
+      filer: Zone Frontier Inc.  (ZONE)
+      text: Any ZONE funding delay or other Excused Cause that actually prevents or materially impedes timely performance
+        by [***] shall automatically extend all affected milestones, including the Baseline Delivery Date, to the
+        extent such delay actually prevents
+  edgar-ex10-force-majeure-termination-right:
+    corpus: edgar-ex10-whole-read-2022
+    kind: presence
+    short_description: Right to terminate for prolonged force majeure (signed services and technology agreements,
+      filed 2022 onward)
+    hypothesis: 'Of agreements with a force majeure clause: a party may terminate the agreement, or the affected
+      order or services, when the event or the non-performance continues beyond a stated period.'
+    strata:
+      all:
+        n: 227
+        present: 100
+        absent: 127
+        unclear_excluded: 0
+        prevalence: 0.4405
+        wilson95:
+        - 0.3775
+        - 0.5056
+        not_applicable: 48
+      technology:
+        n: 132
+        present: 58
+        absent: 74
+        unclear_excluded: 0
+        prevalence: 0.4394
+        wilson95:
+        - 0.3576
+        - 0.5246
+        not_applicable: 23
+      other-services:
+        n: 95
+        present: 42
+        absent: 53
+        unclear_excluded: 0
+        prevalence: 0.4421
+        wilson95:
+        - 0.3464
+        - 0.5423
+        not_applicable: 25
+      signed-2022-plus:
+        n: 164
+        present: 77
+        absent: 87
+        unclear_excluded: 0
+        prevalence: 0.4695
+        wilson95:
+        - 0.3947
+        - 0.5457
+        not_applicable: 32
+      signed-pre-2022:
+        n: 49
+        present: 19
+        absent: 30
+        unclear_excluded: 0
+        prevalence: 0.3878
+        wilson95:
+        - 0.2643
+        - 0.5275
+        not_applicable: 14
+      filer-is-customer:
+        n: 111
+        present: 49
+        absent: 62
+        unclear_excluded: 0
+        prevalence: 0.4414
+        wilson95:
+        - 0.3526
+        - 0.5342
+        not_applicable: 19
+      filer-is-supplier:
+        n: 53
+        present: 26
+        absent: 27
+        unclear_excluded: 0
+        prevalence: 0.4906
+        wilson95:
+        - 0.3612
+        - 0.6212
+        not_applicable: 15
+      terms-omitted:
+        n: 131
+        present: 66
+        absent: 65
+        unclear_excluded: 0
+        prevalence: 0.5038
+        wilson95:
+        - 0.4193
+        - 0.5881
+        not_applicable: 18
+      filed-in-full:
+        n: 96
+        present: 34
+        absent: 62
+        unclear_excluded: 0
+        prevalence: 0.3542
+        wilson95:
+        - 0.2658
+        - 0.4538
+        not_applicable: 29
+      filer-industry-technology:
+        n: 55
+        present: 24
+        absent: 31
+        unclear_excluded: 0
+        prevalence: 0.4364
+        wilson95:
+        - 0.3137
+        - 0.5673
+        not_applicable: 15
+      filer-industry-life-sciences:
+        n: 51
+        present: 23
+        absent: 28
+        unclear_excluded: 0
+        prevalence: 0.451
+        wilson95:
+        - 0.3227
+        - 0.5862
+        not_applicable: 8
+      filer-industry-other:
+        n: 117
+        present: 52
+        absent: 65
+        unclear_excluded: 0
+        prevalence: 0.4444
+        wilson95:
+        - 0.3576
+        - 0.5348
+        not_applicable: 24
+      filer-size-large:
+        n: 37
+        present: 22
+        absent: 15
+        unclear_excluded: 0
+        prevalence: 0.5946
+        wilson95:
+        - 0.4349
+        - 0.7365
+        not_applicable: 2
+      filer-size-smaller:
+        n: 164
+        present: 69
+        absent: 95
+        unclear_excluded: 0
+        prevalence: 0.4207
+        wilson95:
+        - 0.3478
+        - 0.4973
+        not_applicable: 37
+    caveat: 'CONDITIONAL: a share of the agreements with the term, never of all. The detail: two readers gave the
+      same answer in 51 of 51 exhibits where both found the term. NO EXPERT LABEL EXISTS FOR THIS TERM: the check
+      below measures whether two readers agree, not whether they are right. MODEL-READ, every exhibit read whole
+      (no keyword screen). On 60 exhibits read whole twice by readers of different models they agreed on 100% (positive
+      agreement 100%). Every ''present'' rests on a quote found verbatim in the filed text; ''absent'' has no quote
+      behind it. A term in a schedule, statement of work or policy referred to but not filed counts as absent, so
+      the figure leans low by an unmeasured amount. Services and technology agreements a public company filed as
+      material since 2022, found by a data-processing-addendum search or by the name of a technology agreement:
+      not a sample of all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 1.0
+      compared: 51
+    see_also: edgar-ex10-force-majeure
+    exemplars:
+    - doc_id: 0001493152-26-053621:ex10-7.htm
+      stratum: technology
+      filer: SOAR AI, Inc.  (SOAR, SOARW)
+      text: neither Party will be liable or responsible for any delay or failure in performance of any part of this
+        Agreement or the applicable Service Order that is caused by any Force Majeure Event
+    - doc_id: 0001213900-26-120630:ea031102801ex10-4.htm
+      stratum: technology
+      filer: Quanome Technologies, Inc.  (QNME)
+      text: Neither Party is in breach for failure to perform caused by events beyond its reasonable control (including
+        acts of God, fire, earthquake, flood, war, terrorism, epidemic
+    - doc_id: 0001140361-26-042809:ny20061458x9_ex10-4.htm
+      stratum: other-services
+      filer: Trinzic, Inc.  (TZIC)
+      text: shall have any Liability or responsibility for failure to fulfill any obligation (other than a payment
+        obligation) under this Agreement so long as and to the extent to which the fulfillment of such obligation
+        is prevented, frustrated, hindered or delayed
+  edgar-ex10-force-majeure-termination-magnitude:
+    corpus: edgar-ex10-whole-read-2022
+    kind: distribution
+    short_description: 'Force majeure: days an event must continue before a party may terminate (signed services
+      and technology agreements, filed 2022 onward)'
+    hypothesis: 'Of agreements with a right to terminate for prolonged force majeure: the period the event or the
+      non-performance must continue, in days (a month counted as 30).'
+    strata:
+      all:
+        n_present: 100
+        n_parsed: 77
+        coverage: 0.77
+        unit: days
+        p25: 30.0
+        p50: 40.0
+        p75: 60.0
+        min: 3
+        max: 180
+        top_values:
+        - - 30
+          - 26
+        - - 60
+          - 15
+        - - 90
+          - 8
+        - - 15
+          - 5
+        - - 45
+          - 5
+        - - 10
+          - 4
+      technology:
+        n_present: 58
+        n_parsed: 49
+        coverage: 0.8448
+        unit: days
+        p25: 30.0
+        p50: 30.0
+        p75: 60.0
+        min: 3
+        max: 180
+        top_values:
+        - - 30
+          - 21
+        - - 60
+          - 12
+        - - 90
+          - 3
+        - - 14
+          - 2
+        - - 15
+          - 2
+        - - 45
+          - 2
+      other-services:
+        n_present: 42
+        n_parsed: 28
+        coverage: 0.6667
+        unit: days
+        p25: 30.0
+        p50: 50.5
+        p75: 90.0
+        min: 10
+        max: 180
+        top_values:
+        - - 30
+          - 5
+        - - 90
+          - 5
+        - - 10
+          - 3
+        - - 15
+          - 3
+        - - 45
+          - 3
+        - - 60
+          - 3
+      signed-2022-plus:
+        n_present: 77
+        n_parsed: 59
+        coverage: 0.7662
+        unit: days
+        p25: 30.0
+        p50: 45.0
+        p75: 75.0
+        min: 3
+        max: 180
+        top_values:
+        - - 30
+          - 18
+        - - 60
+          - 13
+        - - 90
+          - 7
+        - - 180
+          - 4
+        - - 10
+          - 3
+        - - 15
+          - 3
+      signed-pre-2022:
+        n_present: 19
+        n_parsed: 15
+        coverage: 0.7895
+        unit: days
+        p25: 30.0
+        p50: 30.0
+        p75: 50.5
+        min: 10
+        max: 90
+        top_values:
+        - - 30
+          - 8
+        - - 45
+          - 2
+        - - 56
+          - 2
+      filer-is-customer:
+        n_present: 49
+        n_parsed: 36
+        coverage: 0.7347
+        unit: days
+        p25: 30.0
+        p50: 45.0
+        p75: 67.5
+        min: 10
+        max: 180
+        top_values:
+        - - 30
+          - 9
+        - - 60
+          - 7
+        - - 45
+          - 5
+        - - 180
+          - 4
+        - - 90
+          - 3
+        - - 10
+          - 2
+      filer-is-supplier:
+        n_present: 26
+        n_parsed: 20
+        coverage: 0.7692
+        unit: days
+        p25: 30.0
+        p50: 30.0
+        p75: 60.0
+        min: 10
+        max: 90
+        top_values:
+        - - 30
+          - 10
+        - - 60
+          - 5
+        - - 90
+          - 3
+      terms-omitted:
+        n_present: 66
+        n_parsed: 43
+        coverage: 0.6515
+        unit: days
+        p25: 30.0
+        p50: 45.0
+        p75: 60.0
+        min: 10
+        max: 180
+        top_values:
+        - - 30
+          - 17
+        - - 60
+          - 6
+        - - 45
+          - 5
+        - - 90
+          - 5
+        - - 10
+          - 3
+        - - 56
+          - 2
+      filed-in-full:
+        n_present: 34
+        n_parsed: 34
+        coverage: 1.0
+        unit: days
+        p25: 30.0
+        p50: 35.0
+        p75: 60.0
+        min: 3
+        max: 180
+        top_values:
+        - - 30
+          - 9
+        - - 60
+          - 9
+        - - 15
+          - 5
+        - - 90
+          - 3
+        - - 180
+          - 2
+      filer-industry-technology:
+        n_present: 24
+        n_parsed: 20
+        coverage: 0.8333
+        unit: days
+        p25: 30.0
+        p50: 30.0
+        p75: 60.0
+        min: 10
+        max: 180
+        top_values:
+        - - 30
+          - 11
+        - - 60
+          - 5
+        - - 90
+          - 2
+      filer-industry-life-sciences:
+        n_present: 23
+        n_parsed: 13
+        coverage: 0.5652
+        unit: days
+        p25: 45.0
+        p50: 60.0
+        p75: 90.0
+        min: 10
+        max: 180
+        top_values:
+        - - 90
+          - 4
+        - - 10
+          - 2
+        - - 56
+          - 2
+        - - 60
+          - 2
+      filer-industry-other:
+        n_present: 52
+        n_parsed: 43
+        coverage: 0.8269
+        unit: days
+        p25: 30.0
+        p50: 30.0
+        p75: 60.0
+        min: 3
+        max: 180
+        top_values:
+        - - 30
+          - 14
+        - - 60
+          - 8
+        - - 15
+          - 5
+        - - 45
+          - 3
+        - - 120
+          - 3
+        - - 14
+          - 2
+      filer-size-large:
+        n_present: 22
+        n_parsed: 14
+        coverage: 0.6364
+        unit: days
+        p25: 11.25
+        p50: 30.0
+        p75: 77.5
+        min: 3
+        max: 180
+        top_values:
+        - - 30
+          - 4
+        - - 10
+          - 3
+        - - 90
+          - 2
+        - - 180
+          - 2
+      filer-size-smaller:
+        n_present: 69
+        n_parsed: 57
+        coverage: 0.8261
+        unit: days
+        p25: 30.0
+        p50: 45.0
+        p75: 60.0
+        min: 10
+        max: 180
+        top_values:
+        - - 30
+          - 19
+        - - 60
+          - 14
+        - - 90
+          - 6
+        - - 45
+          - 5
+        - - 15
+          - 3
+        - - 120
+          - 3
+    caveat: 'The number: two readers gave the same one in 15 of 15 exhibits where both gave one. NO EXPERT LABEL
+      EXISTS FOR THIS TERM: the check below measures whether two readers agree, not whether they are right. MODEL-READ,
+      every exhibit read whole (no keyword screen). On 60 exhibits read whole twice by readers of different models
+      they agreed on 100% (positive agreement 100%). Every ''present'' rests on a quote found verbatim in the filed
+      text; ''absent'' has no quote behind it. A term in a schedule, statement of work or policy referred to but
+      not filed counts as absent, so the figure leans low by an unmeasured amount. Services and technology agreements
+      a public company filed as material since 2022, found by a data-processing-addendum search or by the name of
+      a technology agreement: not a sample of all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 1.0
+      compared: 15
+    source_presence_position: edgar-ex10-force-majeure-termination-right

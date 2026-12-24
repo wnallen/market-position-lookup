@@ -93,6 +93,7 @@ import build_index_ex10_licences as licences  # noqa: E402
 import build_index_ex10_renewal_notice as renewal_notice  # noqa: E402
 import build_index_ex10_tech_gaps as tech_gaps  # noqa: E402
 import build_index_ex10_tech_gaps_2 as tech_gaps_2  # noqa: E402
+import build_index_ex10_whole_read as whole_read  # noqa: E402
 import build_index_nda_edgar as nda  # noqa: E402
 import build_index_nda_residuals as residuals  # noqa: E402
 
@@ -116,7 +117,7 @@ RUBRICS = {
          "subprocessors, security audit, audit reports (its question 2 is superseded by data-return)"),
         ("data-return", "references/ex10-data-return-rubric.md",
          "return or deletion of the customer's data at exit"),
-        # the ten later readings of the same 275 relationships (CORE_RUBRICS is the five above)
+        # the eleven later readings of the same 275 relationships (CORE_RUBRICS is the five above)
         ("payment", payment.RUBRIC,
          "payment period, late-payment interest, disputed amounts, suspension for non-payment, taxes, fee increases"),
         ("indemnity", indemnity.RUBRIC,
@@ -133,6 +134,8 @@ RUBRICS = {
          "data residency, named security standards, security safeguards, business continuity"),
         ("tech-gaps-2", tech_gaps_2.RUBRIC,
          "step-in, benchmarking, publication of benchmark tests, change control, IP non-infringement warranty"),
+        ("force-majeure", whole_read.FM_RUBRIC,
+         "force majeure: who is excused, payment, epidemics, notice, the right to terminate and its period"),
     ),
     "nda": (
         ("nda", "references/nda-reading-rubric.md",
@@ -963,7 +966,7 @@ def _present(d):
 
 
 def review_later_readings(rv, raws, prefer):
-    """The ten readings made of the 275 relationships after the first five rubrics. Each goes
+    """The eleven readings made of the 275 relationships after the first five rubrics. Each goes
     through its builder's own `reading_of`; a term the builder withheld has no position in the
     index and is not compared."""
     have = rv.ix["positions"]
@@ -1009,6 +1012,24 @@ def review_later_readings(rv, raws, prefer):
         mutual = "n/a" if st["present"] is False else None if st["present"] is None else st.get("mutual")
         add(group, "statements.mutual", mutual, "edgar-ex10-non-disparagement-mutual",
             quote=st.get("quote") if mutual is True else None)
+    if "force-majeure" in raws:
+        group, FM = "force-majeure", whole_read.FM
+        raw = raws[group].get(FM) if isinstance(raws[group], dict) else None
+        fm = whole_read.fm_reading_of(raw, rv.text)
+        rv.unverified += [f"{group}.{b}" for b in fm["quotes_not_found"]]
+        rv.dropped += [f"{group}.{d}" for d in fm["dropped"]]
+        add(group, FM, fm["present"], whole_read.SHORT[FM][0], quote=fm.get("quote"))
+        rec = {FM: fm}
+        for pid, (f, _short, _hyp, value, applies, _detail) in whole_read.CONDITIONAL.items():
+            if f != FM:
+                continue
+            got = fm["present"]
+            call = None if got is None else "n/a" if got is False or not applies(rec) else bool(value(rec))
+            add(group, f"{FM}.{pid.removeprefix('edgar-ex10-')}", call, pid,
+                quote=(fm.get("termination_quote") if pid.endswith("termination-right") else fm.get("quote"))
+                if call is True else None)
+        if fm["present"] is True and fm.get("termination_days") is not None:
+            add(group, f"{FM}.termination_days", True, whole_read.DAYS[0], value=fm["termination_days"])
     for group, (mod, magnitudes) in SCREENED.items():
         if group not in raws:
             continue

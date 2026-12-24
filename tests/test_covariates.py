@@ -175,7 +175,7 @@ class Redaction(unittest.TestCase):
 class InTheIndex(unittest.TestCase):
     def test_every_filed_agreement_position_is_split_both_ways(self):
         split = [cid for cid, c in IX["corpora"].items() if "filer-is-customer" in c["strata_definitions"]]
-        self.assertEqual(len(split), 14)
+        self.assertEqual(len(split), 15)
         self.assertEqual(split, [cid for cid, c in IX["corpora"].items() if "signed-pre-2022" in c["strata_definitions"]])
         for cid in split:
             c = IX["corpora"][cid]

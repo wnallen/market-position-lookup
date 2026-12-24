@@ -74,9 +74,9 @@ absent and at or above 60%; a number outside p25 to p75). Terms on which the rea
 calibration are shown but never flagged, and every "unusual to lack" is screened by keyword
 because an absence has no quote behind it. The first rubric says what the document is: read it
 first, since nothing is compared without it and a document outside the lenses is refused on it
-alone. A services or technology agreement has fifteen rubrics: the first five are the core
-review, the other ten the later readings (payment, indemnity and acceptance, licence grants,
-renewal notice and the rest), reported under their reading's name; a keyword-screened floor is
+alone. A services or technology agreement has sixteen rubrics: the first five are the core
+review, the other eleven the later readings (payment, indemnity and acceptance, licence grants,
+renewal notice, force majeure and the rest), reported under their reading's name; a keyword-screened floor is
 printed as "at least X%" and never makes a term unusual to have. An NDA is read against deal NDAs where the reading finds a standstill, otherwise against
 NDAs at large, unless `--nda-lens` says which. Text and markdown carry the same caveats. Each quote names the clause it sits in (and the page
 of a PDF); a .docx's automatic clause numbers, which Word keeps out of the text, are rebuilt
@@ -558,6 +558,8 @@ market-position-lookup/               # the repository, named for the skill
 │   ├── ex10-tech-gaps-audit.json     # second-reader agreement and the whole-text check per term; what was indexed and withheld
 │   ├── edgar-ex10-tech-gaps-2-readings.yaml # the same for step-in, benchmarking, change control and IP warranty: 250 screened, 60 twice, 20 whole
 │   ├── ex10-tech-gaps-2-audit.json   # second-reader agreement and the whole-text check per term; what was indexed and withheld
+│   ├── edgar-ex10-whole-readings.yaml # every exhibit of the 275 relationships read whole under three rubrics (295), and 60 read whole twice
+│   ├── ex10-whole-read-audit.json    # second-reader agreement per term, and the recall of the two screened readings against the whole one
 │   ├── edgar-nda-residuals-readings.yaml # the 143 deal NDAs read again for residuals, with 30 blind second readings
 │   ├── vendor-reharvest.yaml         # vendors re-read from their current documents: batches, readings and what moved
 │   ├── vendor-tranche.yaml           # vendors added on 2026-12-20: both readings, the adjudication, what was not obtained
@@ -588,6 +590,7 @@ market-position-lookup/               # the repository, named for the skill
 │   ├── ex10-renewal-notice-rubric.md # the fixed rubric for the notice period to stop or exercise a renewal, and its days
 │   ├── ex10-tech-gaps-rubric.md      # the fixed rubric for data residency, security standards and safeguards, and business continuity
 │   ├── ex10-tech-gaps-2-rubric.md    # the fixed rubric for step-in, benchmarking, change control and the IP non-infringement warranty
+│   ├── ex10-force-majeure-rubric.md  # the fixed rubric for force majeure, read from the whole exhibit
 │   ├── nda-residuals-rubric.md       # the fixed rubric for residuals in the deal NDAs
 │   ├── adjudication-rubric.md        # the rubric the two adjudicators followed on reader-vs-expert disagreements
 │   ├── vendor-harvest-protocol.md    # per-vendor harvest + extraction rubric
@@ -618,6 +621,7 @@ market-position-lookup/               # the repository, named for the skill
     ├── build_index_ex10_renewal_notice.py # the screened renewal-notice reading, checked on all of CUAD with its days: prepare | collect | build
     ├── build_index_ex10_tech_gaps.py # the screened residency, security and continuity reading, no expert label: prepare | collect | build
     ├── build_index_ex10_tech_gaps_2.py # the same machinery for step-in, benchmarking, change control and IP warranty
+    ├── build_index_ex10_whole_read.py # every exhibit read whole: force majeure, security obligations, and the screens' recall: prepare | collect | build
     ├── build_index_nda_residuals.py  # the residuals reading of the deal NDAs: prepare | collect (build_index_nda_edgar.py builds it)
     ├── vendor_dpa_terms.py           # the vendors' DPAs read for their terms: prepare | collect (first reading, and the seeded second)
     ├── rebuild_check.py              # the whole rebuild recipe in a scratch copy, compared with the shipped index and audits
@@ -688,7 +692,7 @@ market-position-lookup/               # the repository, named for the skill
 
 Everything on the original roadmap has shipped; `CHANGELOG.md` is the record. Each row gives
 the counts as they stood at that release; later releases moved some (617 merger agreements
-are now 612, 31 known gaps are now 17, 40 vendors with an SLA are now 47). Methodology above
+are now 612, 31 known gaps are now 15, 40 vendors with an SLA are now 47). Methodology above
 has the current figures.
 
 | Item | Shipped | What it is |
@@ -708,6 +712,7 @@ has the current figures.
 | SLA detail, named vendors | v0.17.0 | Vendors named behind every figure; DPAs and SLAs read; four SLA detail positions |
 | SEC-filed signed agreements | v0.18.0 | Ten EDGAR exhibits read as signed-agreement cases; EDGAR survey and client |
 | Evidence grade, screened floors and signing-year strata | v0.32.0 (2026-12-22) | No count or percentage moved. `CONFIDENCE` is HIGH only with an expert anchor: the 155 positions checked by a second model reader alone, or not checked, never print HIGH (36 did), and every read prints a `VALIDATION` line (`validation` in `--json`). Seven keyword-screened positions whose recall was tested on 0 to 4 agreements are read as floors, like LEDGAR's. "2022 onward" is the filing window, so the fourteen `EX-10` corpora carry the strata `signed-2022-plus` and `signed-pre-2022` (63 of 275 services and technology relationships were signed before 2022) and say "filed 2022 onward" in their names |
+| Signed agreements read whole: force majeure, security obligations, and the recall of the screens | v0.33.0 (2026-12-24) | All 295 exhibits of the 275 relationships read whole under three rubrics, 60 of them twice by a different model: 8 positions (corpus `edgar-ex10-whole-read-2022`). A force majeure clause is in 83% (227 of 275); of those, 90% excuse either party, 39% say payment is not excused, 56% name an epidemic or pandemic, 58% require notice, 44% give a right to terminate after a median 40 days (30 the commonest). Concrete security obligations are in 39% (51% of technology agreements). The keyword-screened readings keep their counts; against the whole reading they had found 81% (data residency), 85% (security standards), 91% (business continuity) and 93% (IP warranty) of the exhibits with the term, so those four are no longer floors. Step-in (37%) and benchmarking (too rare) stay floors; change control stays withheld (two whole readers agreed on 87%). No expert label exists for any of these. Known gaps 17 to 15 |
 | Deal context, one-provision answers and the review's later readings | v0.32.0 (2026-12-23) | No count or percentage moved. `query --context` narrows a term to one kind of agreement; candidates that are all lenses on one concept answer as `LENSES` (exit 0) instead of `AMBIGUOUS`; a short alias inside a longer term no longer answers for it; `tests/fixtures/retrieval-cases.yaml` holds what a phrasing must resolve to. Force majeure in commercial agreements is a known gap (17). Every position of the fourteen filed-agreement corpora gains three filer-industry and two filer-size strata (660 position-strata) and a former name or co-registrant places 20 more exhibits (`data/edgar-filer-profile.yaml`). `review_contract.py` reads the ten later lens groups: fifteen rubrics for a services agreement |
 | Filer-side and omitted-terms strata | v0.32.0 (2026-12-23) | No count or percentage moved. Every position of the fourteen filed-agreement corpora gains the strata `filer-is-customer`, `filer-is-supplier`, `terms-omitted` and `filed-in-full` (528 position-strata) and two calibration notes; `scripts/edgar_covariates.py` works the side out from names and counts omission marks in the filed text of all 646 exhibits |
 | Licence and distribution agreements, 2022 on | v0.32.0 (2026-12-21) | 269 `EX-10` licence, distribution, reseller and franchise exhibits model-read, every screened one within the word limit (242 relationships): 11 CUAD categories as `edgar-ld-*` positions (corpus `edgar-licdist-2022`), strata `licensing` and `distribution-reseller` by CUAD's title rule; reader checked blind on 94 CUAD contracts of the same families in two draws; eight categories withheld; four flagged as leaning high or low, and every yes of liquidated damages and IP ownership reread |

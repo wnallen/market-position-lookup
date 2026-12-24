@@ -207,6 +207,110 @@
    "passed": null
   }
  },
+ "whole_read_check": {
+  "exhibits_read_whole": 295,
+  "read": "2026-12-24",
+  "step_in": {
+   "whole_read_present": 35,
+   "screened_reading_found": 13,
+   "recall": 0.3714,
+   "recall_wilson95": [
+    0.2317,
+    0.5366
+   ],
+   "missed_by_screen": 21,
+   "missed_in_reading": 1,
+   "screened_only": 3,
+   "relationships": {
+    "whole_read": 35,
+    "screened": 16,
+    "both": 13,
+    "of": 275
+   },
+   "tested": true,
+   "passed": false
+  },
+  "price_benchmarking": {
+   "whole_read_present": 6,
+   "screened_reading_found": 3,
+   "recall": 0.5,
+   "recall_wilson95": [
+    0.1876,
+    0.8124
+   ],
+   "missed_by_screen": 3,
+   "missed_in_reading": 0,
+   "screened_only": 0,
+   "relationships": {
+    "whole_read": 6,
+    "screened": 3,
+    "both": 3,
+    "of": 275
+   },
+   "tested": false,
+   "passed": null
+  },
+  "benchmark_publication": {
+   "whole_read_present": 3,
+   "screened_reading_found": 3,
+   "recall": 1.0,
+   "recall_wilson95": [
+    0.4385,
+    1.0
+   ],
+   "missed_by_screen": 0,
+   "missed_in_reading": 0,
+   "screened_only": 0,
+   "relationships": {
+    "whole_read": 3,
+    "screened": 3,
+    "both": 3,
+    "of": 275
+   },
+   "tested": false,
+   "passed": null
+  },
+  "change_control": {
+   "whole_read_present": 107,
+   "screened_reading_found": 64,
+   "recall": 0.5981,
+   "recall_wilson95": [
+    0.5034,
+    0.6861
+   ],
+   "missed_by_screen": 36,
+   "missed_in_reading": 7,
+   "screened_only": 3,
+   "relationships": {
+    "whole_read": 105,
+    "screened": 64,
+    "both": 62,
+    "of": 275
+   },
+   "tested": true,
+   "passed": false
+  },
+  "ip_warranty": {
+   "whole_read_present": 90,
+   "screened_reading_found": 84,
+   "recall": 0.9333,
+   "recall_wilson95": [
+    0.8621,
+    0.9691
+   ],
+   "missed_by_screen": 4,
+   "missed_in_reading": 2,
+   "screened_only": 1,
+   "relationships": {
+    "whole_read": 87,
+    "screened": 84,
+    "both": 83,
+    "of": 275
+   },
+   "tested": true,
+   "passed": true
+  }
+ },
  "corpus": {
   "exhibits_read": 250,
   "relationships": 275,

@@ -28,23 +28,6 @@ gaps:
       commercial contracts, not SaaS usage tiers); the suspension right is the usual remedy
       for an acceptable-use breach, not the policy itself.
 
-  # --- termination and remedies ---
-  - id: force-majeure-terms
-    title: Force majeure in commercial agreements (what it covers and what follows from it)
-    phrases: [force majeure events, force majeure event, force majeure definition,
-      force majeure termination, force majeure termination right, force majeure notice,
-      force majeure payment, force majeure pandemic, commercial force majeure,
-      excused performance]
-    why: No bundled corpus labels force majeure in commercial agreements and no lens has read
-      it. CUAD has no category for it; the signed agreements were not read for it. The only
-      commercial figure is LEDGAR's count of paragraphs HEADED force majeure, a floor that
-      cannot show the clause is uncommon. The merger corpora measure a different thing, the
-      force majeure carve-out from a material adverse effect definition.
-    related: [ledgar-force-majeure, edgar-ex10-business-continuity, maud-mae-carveout-war-fm]
-    related_note: A floor on a headed force majeure paragraph in filed EX-10 exhibits (quote
-      its family-commercial stratum, and never as a rate); a keyword-screened floor on a
-      continuity or disaster recovery DUTY, which is the opposite of an excuse; and the
-      carve-out from a merger agreement's MAE definition, not a commercial excuse clause.
   # --- liability and indemnity ---
   - id: indemnity-cap-amount
     title: The amount of an indemnity's own cap, basket or deductible
@@ -85,18 +68,6 @@ gaps:
     related_note: The audit right and audit reports in vendors' published DPAs; and a general
       audit right in signed agreements, which includes security audits where they appear but
       does not isolate them.
-  - id: security-measures
-    title: Security measures and safeguards
-    phrases: [security requirements, security measures, information security, encryption,
-      security schedule, security safeguards]
-    why: Not a field in the vendor rubric and not a CUAD category. The signed agreements were
-      read on 2026-12-22 for concrete safeguards (encryption, access controls, a security
-      programme), but the reading was withheld under its fixed gate - read whole, 20 random
-      exhibits showed 7 with the term and the screened reading had found only 4.
-    related: [edgar-ex10-security-standard, vendor-breach-notification, vendor-dpa-available]
-    related_note: Whether a signed agreement binds the supplier to a NAMED standard (SOC 2, ISO
-      27001 and the like), not what measures it must take; and the vendor's breach notice and
-      DPA.
   - id: subprocessors
     title: Subprocessor lists, flow-down and liability for subprocessors
     phrases: [subprocessor list, list of subprocessors, subprocessor liability,
@@ -164,7 +135,10 @@ gaps:
     why: Not labelled by any bundled corpus. The 2022-onward signed agreements were read for it
       on 2026-12-22, but the reading was withheld under its fixed gate - read whole, 20 random
       exhibits showed 8 with a change procedure and the screened reading had found 6 (both
-      misses worded without the screen's words).
+      misses worded without the screen's words). Every exhibit was then read whole on
+      2026-12-24, and two readers of different models agreed on 87% of 60 exhibits, under the 90%
+      a term needs, so it is still withheld. The whole reading found a change procedure in 105
+      of 275 relationships and the screened one in 64; neither is a figure to quote.
     related_note: Not change of control (a transfer of ownership); query "change of control"
       for that.
 

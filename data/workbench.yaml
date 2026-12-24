@@ -40,6 +40,7 @@ vintage:
   edgar-ex10-renewal-notice-2022: {label: "agreements filed 2022 to November 2026", end: 2026}
   edgar-ex10-tech-gaps-2022: {label: "agreements filed 2022 to November 2026", end: 2026}
   edgar-ex10-tech-gaps-2-2022: {label: "agreements filed 2022 to November 2026", end: 2026}
+  edgar-ex10-whole-read-2022: {label: "agreements filed 2022 to November 2026", end: 2026}
 
 corpus_short:
   contractnli-v1: ContractNLI
@@ -65,6 +66,7 @@ corpus_short:
   edgar-ex10-renewal-notice-2022: EDGAR 2022+ renewal notice period
   edgar-ex10-tech-gaps-2022: EDGAR 2022+ data residency, security and continuity
   edgar-ex10-tech-gaps-2-2022: EDGAR 2022+ step-in, benchmarking, change control, IP warranty
+  edgar-ex10-whole-read-2022: EDGAR 2022+ force majeure and security obligations, read whole
 
 topics:
   - id: liability
@@ -151,7 +153,8 @@ topics:
                 edgar-tech-data-deletion-magnitude, edgar-ex10-data-residency,
                 edgar-ex10-data-residency-fixed-location, edgar-ex10-security-standard,
                 edgar-ex10-security-standard-soc2, edgar-ex10-security-standard-iso27001,
-                edgar-ex10-business-continuity, edgar-ex10-business-continuity-rto-magnitude]
+                edgar-ex10-business-continuity, edgar-ex10-business-continuity-rto-magnitude,
+                edgar-ex10-security-obligations]
   - id: confidentiality
     title: Confidentiality and publicity
     also: [NDA, non-disclosure, confidential information, publicity, logo]
@@ -221,7 +224,10 @@ topics:
     also: [unilateral amendment, entire agreement, severability, notices, force majeure, waiver]
     positions: [vendor-unilateral-amendment, ledgar-amendment, ledgar-waiver,
                 ledgar-entire-agreement, ledgar-severability, ledgar-notices,
-                ledgar-force-majeure, ledgar-compliance-with-laws, ledgar-counterparts,
+                ledgar-force-majeure, edgar-ex10-force-majeure, edgar-ex10-force-majeure-mutual,
+                edgar-ex10-force-majeure-payment-excluded, edgar-ex10-force-majeure-epidemic-named,
+                edgar-ex10-force-majeure-notice-required, edgar-ex10-force-majeure-termination-right,
+                edgar-ex10-force-majeure-termination-magnitude, ledgar-compliance-with-laws, ledgar-counterparts,
                 ledgar-further-assurances, ledgar-expenses, ledgar-headings,
                 ledgar-relationship-of-parties, ledgar-setoff, ledgar-time-of-essence]
   - id: mae

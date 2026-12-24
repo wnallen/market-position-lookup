@@ -78,6 +78,8 @@ _EXPERT_CHECK_KEYS = {"false_yes", "false_no", "adjudicated", "expert_no_total",
                       "expert_minority_total", "located", "sensitivity", "specificity"}
 # a screened reading whose recall was tested on fewer positives than this is a floor
 MIN_RECALL_POSITIVES = 30
+# ... and so is one whose measured recall is under this: the screen is known to lose too much
+MIN_RECALL = 0.80
 
 
 def validation_of(ix, p):
@@ -146,12 +148,12 @@ FLOOR_READS = {
 
 SCREEN_FLOOR_READS = {
     ("ask", "floor-common"): (
-        "AT LEAST COMMON — this is a FLOOR: the count comes from a keyword screen whose misses were "
-        "never measured, so at least this share carry the provision and more may. 'Commonly seen' is "
+        "AT LEAST COMMON — this is a FLOOR: the count comes from a keyword screen whose misses are "
+        "unmeasured or large, so at least this share carry the provision and more may. 'Commonly seen' is "
         "supported; 'standard' is not established by this figure, and neither is 'unusual'."),
     ("ask", "floor-only"): (
         "FLOOR ONLY — a keyword screen found this share; agreements it did not match were counted "
-        "absent without being read, and its recall is untested. A low figure is a lower bound, not "
+        "absent without being read, and its recall is untested or low. A low figure is a lower bound, not "
         "evidence that the provision is uncommon. This figure supports no market claim either way. "
         "Lead with your reason."),
     ("resist", "floor-common"): (
@@ -159,7 +161,7 @@ SCREEN_FLOOR_READS = {
         "seen and may be standard. 'Unusual' or 'off-market' is not supported. Resist on deal-specific "
         "grounds."),
     ("resist", "floor-only"): (
-        "FLOOR ONLY — a keyword screen found this share and its misses were never measured; a low "
+        "FLOOR ONLY — a keyword screen found this share and its misses are unmeasured or large; a low "
         "figure does NOT show the provision is uncommon. Do not call it unusual or non-customary on "
         "this figure. Resist on deal-specific grounds only."),
 }
@@ -1037,6 +1039,10 @@ def resolve(ix, term):
     # description, otherwise only the alias found inside the term
     explained = len(tn) if hits else 0
     span = dict.fromkeys(hits, len(tn))
+    # a position NAMED by the term (in its description or id) against one that only mentions it
+    # in its definition, often as what it excludes ("a force majeure clause alone is absent")
+    named = {pid for pid in hits if _phrase_in(tn, _norm(positions[pid].get("short_description", "")))
+             or _phrase_in(tn, _norm(pid))}
     al = load_aliases()
     for pid, aliases in al.items():
         if pid not in positions or not isinstance(aliases, list):
@@ -1045,6 +1051,7 @@ def resolve(ix, term):
                            or re.search(rf"\b{re.escape(t)}\b", str(a).lower())) else len(_norm(a))
                for a in aliases if _alias_hit(t, a)]
         if got:
+            named.add(pid)
             explained = max(explained, max(got))
             span[pid] = max(span.get(pid, 0), max(got))
             if pid not in hits:
@@ -1059,6 +1066,8 @@ def resolve(ix, term):
         # some position accounts for the whole term: one reached only through a shorter alias
         # found inside it ('indemnity' in 'indemnity cap') is a weaker answer and is dropped
         hits = [pid for pid in hits if span[pid] >= len(tn)]
+        if any(pid in named for pid in hits):
+            hits = [pid for pid in hits if pid in named]
     if not hits or explained < len(tn):
         # word-order-free fallback ("liability cap", "cap liability", "notice renewal days"):
         # every content word must appear somewhere in the position's searchable text. It also
@@ -1074,7 +1083,34 @@ def resolve(ix, term):
                     whole.append(pid)
         if whole:
             hits = whole
-    return hits
+    return _without_details(positions, hits, t, al)
+
+
+def _without_details(positions, hits, t, al):
+    """Drop a conditional share of a provision (it names its parent in see_also, within one corpus)
+    when the parent itself matched and the term is not one of the share's own aliases: 'force
+    majeure' is a question about the clause, and its details are reached by their own words or
+    from the parent's page. A magnitude stays ('notice period' asks for one) unless it hangs off
+    a share that was dropped."""
+    if len(hits) < 2:
+        return hits
+    got = set(hits)
+
+    def own(pid):
+        aliases = al.get(pid) if isinstance(al.get(pid), list) else []
+        return any(t == str(a).lower().strip() for a in aliases)
+
+    def share_of_a_hit(pid):
+        par = positions[pid].get("see_also")
+        return (isinstance(par, str) and par in got
+                and positions[par]["corpus"] == positions[pid]["corpus"] and not own(pid))
+
+    def dropped(pid):
+        src = positions[pid].get("source_presence_position")
+        return share_of_a_hit(pid) or (isinstance(src, str) and src in got and share_of_a_hit(src)
+                                       and not own(pid))
+
+    return [pid for pid in hits if not dropped(pid)] or hits
 
 
 def _stem(w):
@@ -1304,8 +1340,9 @@ def floor_kind(ix, p):
     if measurement_of(ix, p) in FLOOR_KINDS:
         return "declared"
     rc = p.get("reader_check") or {}
-    if (p.get("kind") == "presence" and "full_read_present" in rc
-            and (rc.get("full_read_present") or 0) < MIN_RECALL_POSITIVES):
+    if p.get("kind") == "presence" and "full_read_present" in rc and (
+            (rc.get("full_read_present") or 0) < MIN_RECALL_POSITIVES
+            or (rc.get("full_read_recall") or 0) < MIN_RECALL):
         return "screened"
     return None
 
@@ -1746,9 +1783,13 @@ def query_presence(ix, pid, p, s, stratum, posture="ask"):
         rc = p["reader_check"]
         print(f"SCREENED PREVALENCE (a FLOOR)  at least {prev:.1%} ({s['present']}/{n}) carry the "
               f"provision where a keyword screen found it, Wilson 95% CI [{ci[0]:.1%}-{ci[1]:.1%}] — "
-              "agreements the screen did not match were counted absent unread, and the screen's recall "
-              f"was tested on only {rc.get('full_read_present') or 0} agreement(s) with the term, so the "
-              "true share is higher by an unmeasured amount")
+              "agreements the screen did not match were counted absent unread, and "
+              + (f"read whole, {rc['full_read_present']} exhibits had the term of which the screened reading "
+                 f"had found only {rc['full_read_recall']:.0%}, so the true share is well above this (the "
+                 "CAVEAT gives the whole reading's count)"
+                 if (rc.get("full_read_present") or 0) >= MIN_RECALL_POSITIVES else
+                 f"the screen's recall was tested on only {rc.get('full_read_present') or 0} exhibit(s) with "
+                 "the term, so the true share is higher by an unmeasured amount"))
     elif is_floor(ix, p):
         print(f"DECLARED PREVALENCE (a FLOOR)  at least {prev:.1%} ({s['present']}/{n}) carry the "
               f"provision under its own heading, Wilson 95% CI [{ci[0]:.1%}-{ci[1]:.1%}] — the "

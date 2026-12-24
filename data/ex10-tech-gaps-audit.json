@@ -190,6 +190,90 @@
    "passed": null
   }
  },
+ "whole_read_check": {
+  "exhibits_read_whole": 295,
+  "read": "2026-12-24",
+  "data_residency": {
+   "whole_read_present": 43,
+   "screened_reading_found": 35,
+   "recall": 0.814,
+   "recall_wilson95": [
+    0.6738,
+    0.9026
+   ],
+   "missed_by_screen": 6,
+   "missed_in_reading": 2,
+   "screened_only": 2,
+   "relationships": {
+    "whole_read": 43,
+    "screened": 37,
+    "both": 35,
+    "of": 275
+   },
+   "tested": true,
+   "passed": true
+  },
+  "security_standard": {
+   "whole_read_present": 53,
+   "screened_reading_found": 45,
+   "recall": 0.8491,
+   "recall_wilson95": [
+    0.7295,
+    0.9215
+   ],
+   "missed_by_screen": 4,
+   "missed_in_reading": 4,
+   "screened_only": 1,
+   "relationships": {
+    "whole_read": 51,
+    "screened": 44,
+    "both": 43,
+    "of": 275
+   },
+   "tested": true,
+   "passed": true
+  },
+  "security_obligations": {
+   "whole_read_present": 109,
+   "screened_reading_found": 75,
+   "recall": 0.6881,
+   "recall_wilson95": [
+    0.596,
+    0.7674
+   ],
+   "missed_by_screen": 23,
+   "missed_in_reading": 11,
+   "screened_only": 1,
+   "relationships": {
+    "whole_read": 107,
+    "screened": 74,
+    "both": 73,
+    "of": 275
+   },
+   "tested": true,
+   "passed": false
+  },
+  "business_continuity": {
+   "whole_read_present": 55,
+   "screened_reading_found": 50,
+   "recall": 0.9091,
+   "recall_wilson95": [
+    0.8042,
+    0.9605
+   ],
+   "missed_by_screen": 1,
+   "missed_in_reading": 4,
+   "screened_only": 1,
+   "relationships": {
+    "whole_read": 53,
+    "screened": 49,
+    "both": 48,
+    "of": 275
+   },
+   "tested": true,
+   "passed": true
+  }
+ },
  "corpus": {
   "exhibits_read": 287,
   "relationships": 275,

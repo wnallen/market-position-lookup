@@ -421,11 +421,22 @@ def build_positions(recs, audit):
             "an exhibit the screen did not match is absent unread. A term in a policy or exhibit referred to but not "
             "filed counts as absent. " + POPULATION)
 
+    whole = audit.get("whole_read_check")      # every exhibit read whole, later: build_index_ex10_whole_read.py
+
     def check_of(f):
         a, fr = second[f], full[f]
-        return {"kind": "second-reader", "agreement": a["agreement"], "compared": a["compared"],
-                "positive_agreement": a["positive_agreement"], "full_read_recall": fr["recall"],
-                "full_read_present": fr["full_read_present"]}
+        out = {"kind": "second-reader", "agreement": a["agreement"], "compared": a["compared"],
+               "positive_agreement": a["positive_agreement"], "full_read_recall": fr["recall"],
+               "full_read_present": fr["full_read_present"]}
+        if whole:       # the larger check replaces the 20-exhibit one as the measure of recall
+            out.update(full_read_recall=whole[f]["recall"], full_read_present=whole[f]["whole_read_present"])
+        return out
+
+    def recall_note(f):
+        if not whole:
+            return ""
+        import build_index_ex10_whole_read as whole_read
+        return whole_read.recall_sentence(whole[f])
 
     for f in FIELDS:
         pid, short, hyp = SHORT[f]
@@ -437,7 +448,7 @@ def build_positions(recs, audit):
         p = {"corpus": CORPUS_ID, "kind": "presence",
              "short_description": f"{short} (signed services and technology agreements, filed 2022 onward)",
              "hypothesis": hyp, "strata": clauses.presence(recs, lambda r, f=f: r[f]["present"]),
-             "caveat": checks(f) + tail, "reader_check": check_of(f)}
+             "caveat": checks(f) + recall_note(f) + tail, "reader_check": check_of(f)}
         exs = clauses.exemplars(recs, f)
         if exs:
             p["exemplars"] = exs
@@ -465,6 +476,15 @@ def build_positions(recs, audit):
     return positions, withheld
 
 
+def _whole_read(rd):
+    """The recall of this screened reading against the later whole reading of every exhibit, where
+    that reading is on file. It never gates a position: the 20-exhibit check fixed on 2026-12-22 does."""
+    import build_index_ex10_whole_read as whole_read
+    if not whole_read.available():
+        return {}
+    return {"whole_read_check": whole_read.recall_check("tech_gaps_2", rd)}
+
+
 def build(into):
     rd = load()
     recs = records(rd)
@@ -478,6 +498,7 @@ def build(into):
                    "exhibits_matched_by_term": {f: sum(1 for v in scr.values() if f in v["matched"]) for f in FIELDS}},
         "second_reader": second_reader_check(rd),
         "full_read_check": full_read_check(rd),
+        **_whole_read(rd),
         "corpus": {"exhibits_read": len(rd["readings"]), "relationships": len(recs),
                    "quotes_not_found": sum(len(r["quotes_not_found"]) for r in rd["readings"]),
                    "numbers_dropped": dict(collections.Counter(

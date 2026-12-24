@@ -5,6 +5,49 @@ figures that moved. The canonical current version is the one named in `SKILL.md`
 name two working files, `references/corpus-roadmap.md` and `references/corpus-candidates.md`,
 that were not published; the candidates table in `README.md` carries their conclusions.
 
+- **v0.33.0** (2026-12-24) — the signed services and technology agreements read whole. 355 ->
+  363 positions, 23 -> 24 corpora. No existing count or percentage moved.
+
+  *Why:* seven figures of the two keyword-screened readings were printed as floors because the
+  check of what a screen loses had only 20 exhibits behind it (0 to 4 with a term); two terms
+  (security obligations, change control) were withheld on that check; and force majeure in a
+  commercial agreement had no reading at all.
+  *How:* `scripts/build_index_ex10_whole_read.py`, with rules and the force majeure rubric
+  (`references/ex10-force-majeure-rubric.md`) fixed and committed on 2026-12-23 before any
+  exhibit was read. Every one of the 295 exhibits (3.3 million words) was read from first line
+  to last by one model answering three rubrics, in 163 batches; a random 60 were read whole
+  again, blind, by a different model. Every quote was found verbatim (none failed). A term is
+  indexed from this reading at 90% agreement between the two readers (80% positive agreement).
+  The screened figures still count the screened reading; the whole reading measures them:
+  recall is, of the exhibits where the whole reading finds a term, the share where the
+  screened reading had found it. `query_market.floor_kind` now calls a screened figure a floor
+  unless that recall rests on 30 or more exhibits and is 80% or more.
+  *What it shows:*
+  - Force majeure (two readers agreed on all 60 exhibits, and on every detail): a clause in
+    227 of 275 relationships (83%; technology 85%). Of those: either party excused 90%;
+    payment not excused 39%; an epidemic, pandemic or public health emergency named 56%;
+    notice required 58%; a right to terminate for a prolonged event 44%, after a median of 40
+    days (p25 30, p75 60; 30 days the commonest, 26 of 77 stated).
+  - Concrete security obligations (95% agreement): 107 of 275 (39%; technology 51%).
+  - Recall of the screened readings, per exhibit: data residency 35 of 43 (81%), security
+    standards 45 of 53 (85%), business continuity 50 of 55 (91%), IP non-infringement warranty
+    84 of 90 (93%): no longer floors. Step-in 13 of 35 (37%; 21 of the misses lay outside the
+    passages the screen laid out): still a floor, and the output now says the screen found
+    only 37%. Price benchmarking 3 of 6 and benchmark publication 3 of 3: too few, still floors.
+  - Change control stays withheld: the two whole readers agreed on 87% of 60 exhibits. The
+    whole reading found a procedure in 105 relationships and the screened one in 64.
+  *Also:* the known gaps for force majeure and security measures are retired (17 -> 15);
+  `query` drops a provision's conditional shares when the provision itself matched and prefers
+  a position the term names over one whose definition only mentions it ("force majeure" now
+  offers three lenses, and `--context signed` answers); `review_contract.py` gains a
+  force majeure rubric (sixteen for a services agreement).
+  *Not done:* no expert label exists for any of these terms. The whole reading is one model's,
+  so recall is measured against a model, and a clause both readings miss is counted by
+  neither. The whole readers agreed poorly on step-in (positive agreement 67%) and on data
+  residency's positives (77%), so those two recall figures are the least firm. The screened
+  figures were not replaced by the whole reading's counts. Exhibits were fetched from EDGAR
+  after two 429 answers and a wait of some twenty hours.
+
 - **v0.32.0** (2026-12-23) — everything since v0.31.0: 279 -> 355 positions, 12 -> 23 corpora.
   No figure of an older position was restated except where an entry below says so. The entries
   below are the record, newest first; each was written when its change was made.

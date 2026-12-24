@@ -161,8 +161,9 @@ CALIBRATION lines are never a substitute for it, nor it for them.
 | Customer no-solicit, covenant not to sue, ROFR, third-party beneficiaries | `edgar-ex10-no-solicit-of-customers` and siblings | Customer no-solicit, covenant not to sue, ROFR |
 | Licence grants in signed agreements | `edgar-ex10-license-grant` and siblings | Licence grants in signed agreements |
 | Notice of non-renewal | `edgar-ex10-renewal-notice` (`-auto-renews`, `-magnitude`) | Renewal notice |
-| Data residency, security certification, business continuity | `edgar-ex10-data-residency`, `-security-standard`, `-business-continuity` (floors: "at least X%") | Data residency, security standards, business continuity |
-| Step-in, benchmarking, IP non-infringement warranty | `edgar-ex10-step-in` and siblings (floors) | Step-in, benchmarking, IP warranty |
+| Data residency, security certification, business continuity | `edgar-ex10-data-residency`, `-security-standard`, `-business-continuity` | Data residency, security standards, business continuity |
+| Step-in, benchmarking, IP non-infringement warranty | `edgar-ex10-step-in` and siblings (step-in and benchmarking are floors: "at least X%") | Step-in, benchmarking, IP warranty |
+| Force majeure in a commercial agreement; concrete security safeguards | `edgar-ex10-force-majeure` and its details, `edgar-ex10-security-obligations` (every exhibit read whole) | Force majeure and security obligations |
 | Residuals in an NDA | `edgar-nda-residuals` | NDA residuals |
 | An NDA signed ahead of an acquisition (standstill, term, non-solicit period); tail period, specific performance, knowledge definition in merger agreements | `edgar-nda-*`, `edgar-ma-*` | Deal NDAs and the pattern-read merger questions |
 | Boilerplate and general clauses | `ledgar-*` (a FLOOR: "at least X%"; quote `family-commercial`) | Boilerplate and general clauses |
@@ -422,11 +423,11 @@ python3 "$R" review --run "$RUN" [--nda-lens general|m-and-a] [--stratum S] [--b
 2. **Read.** Follow `READ.md` and each rubric to the letter: every line of the text, quotes
    copied character for character, the rubric's own JSON shape. Do not adapt a rubric, answer
    from what such agreements usually say, or fill a field you did not read for. Where you can
-   start subagents, give each rubric to its own reader. A services agreement has fifteen rubrics,
-   an NDA two. The first five of a services agreement are the core review; the other ten widen
+   start subagents, give each rubric to its own reader. A services agreement has sixteen rubrics,
+   an NDA two. The first five of a services agreement are the core review; the other eleven widen
    it to the later readings (payment, indemnity and acceptance, non-disparagement, early
    termination and change of control, transition assistance, the rare clauses, licence grants,
-   renewal notice, the two security and operations readings). Read all fifteen unless the user
+   renewal notice, the two security and operations readings, force majeure). Read all sixteen unless the user
    asks for a quick pass; a rubric left unread is reported as not read, never guessed. **Read the first
    rubric `READ.md` lists first and run `review` once before the rest:** it says what the
    document is, so exit 3 stops an out-of-lens document before the other readings are spent,
@@ -457,8 +458,8 @@ Reporting rules, on top of the hard rules above:
   or "should be changed". Whether a departure matters, and for whom, is the user's call.
 - **Every 'unusual to lack' is a prompt to read, not a finding of fact.** 'Absent' has no
   quote behind it. Pass on the SCREEN lines and tell the user to check them.
-- **A floor never makes a term unusual to have.** Data residency, security standards,
-  business continuity, step-in, benchmarking and the IP warranty are keyword-screened floors:
+- **A floor never makes a term unusual to have.** Step-in and the two benchmarking terms are
+  keyword-screened floors (the screen is known to miss most step-in rights, and benchmarking is rare):
   the report prints "at least X% have it (a floor)" and flags only their absence where the
   floor itself is at or above 60%. Relay "at least".
 - **The later readings carry their reading's name** (`payment.payment_period`,
@@ -499,9 +500,9 @@ engine prints this caveat automatically — do not strip it when summarizing.
 ## Step 3 — Rebuild (only when asked)
 
 Read `references/rebuild-recipe.md` and run it in order: the six fragment builders, the merge,
-the seventeen `build --into` splices (the merge writes only the fragments it is given, so they
+the eighteen `build --into` splices (the merge writes only the fragments it is given, so they
 are part of every re-merge), then `validate`, the workbench build, `rebuild_check.py` and the
-tests. Expect 355 positions across 23 corpora. Bump the Version section below (mirrored in
+tests. Expect 363 positions across 24 corpora. Bump the Version section below (mirrored in
 `CHANGELOG.md`) on any release that changes shipped data, positions or engine behaviour.
 
 ## Integration notes
@@ -526,10 +527,11 @@ installed, skip its note and say plainly that the neighbouring job is outside th
 
 ## Version
 
-Canonical version for this skill: **v0.32.0**. `CHANGELOG.md` is the record of every
+Canonical version for this skill: **v0.33.0**. `CHANGELOG.md` is the record of every
 release (what changed, and the figures that moved) and must not contradict this line; read it
 there when the history matters, not here.
 
+- **v0.33.0** — 355 -> 363 positions across 24 corpora; no existing count moved. Every exhibit of the 275 signed services and technology relationships read whole: force majeure and its details and concrete security obligations are indexed; four keyword-screened readings have a measured recall of 80% or more and are no longer floors (step-in, at 37%, and benchmarking stay floors); change control stays withheld. `review_contract.py` reads sixteen services rubrics.
 - **v0.32.0** — 279 -> 355 positions across 23 corpora; no older figure restated. Eleven later readings of the signed agreements and the licence and distribution lens; confidence graded by validation and screened readings read as floors; filed-agreement strata by year signed, filer side, omitted terms, filer industry and filer size; `query --context` and the LENSES gate; `review_contract.py` reads all fifteen services rubrics; per-lens routing, the workbench guide and the rebuild recipe moved to `references/`.
 - **v0.31.0** — first tagged public release; 234 -> 279 positions across 12 corpora: single-contract review, private-target deal terms, signed-agreement clauses, residuals and data terms; licence `AGPL-3.0-only`.
 - **v0.30.0** — signed technology terms (`edgar-tech-*`); 209 -> 234 positions, nothing else moved.

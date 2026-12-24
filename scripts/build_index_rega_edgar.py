@@ -61,6 +61,26 @@ fields passed; data/rega-reader-audit.json) and BEFORE any second reading was ma
   * if at least one field survives, `build` writes the corpus edgar-rega-2022 with those
     fields only, each over the services and technology relationships (at least 30, or nothing
     is written). If none survives, no corpus is written and the audit says so.
+
+The licence set (`--set licence`). Rules fixed on 2026-12-24, before any of its exhibits was
+opened by a reader:
+  * the 42 draftings the frame titles as licence, collaboration or supply agreements
+    (family `licence-collaboration-supply`), none over the word limit left in, are read under
+    references/licdist-reading-rubric.md: the same nineteen fields, the licence lens's type
+    values and party labels;
+  * every CUAD contract whose title names a licence, distribution, a reseller or a franchise
+    was already read by the licence and distribution lens, so none is unused. The calibration
+    contracts are 41 of them drawn at random (seed 20261224) and read afresh, blind, by these
+    readers under neutral file names. No earlier answer on them is used;
+  * two readers of different models read every exhibit and calibration contract, each blind
+    to the other; the first is the counted one. The pass rule (90% against CUAD, five expert
+    yes) and the three second-reading rules above apply unchanged, and the second reading can
+    only withhold;
+  * the unit is the relationship between two parties with governing terms on file, of any
+    type the first reader calls commercial (licence, distribution, both, other commercial);
+  * a corpus (edgar-rega-licence-2022) is written only if at least 30 such relationships were
+    read and at least one field survives both checks. Otherwise the readings are a record
+    with no position, and the audit says so.
 """
 import argparse
 import collections
@@ -77,6 +97,7 @@ import yaml
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import build_index_ex10_edgar as ex10  # noqa: E402
+import build_index_licdist_edgar as licdist  # noqa: E402
 
 DATA = os.path.join(HERE, "..", "data")
 INDEX = os.path.join(DATA, "market-index.yaml")
@@ -92,6 +113,51 @@ MIN_FOUND = 5
 SECOND_FLOOR = ex10.DRAW_FLOOR   # the second reader against CUAD
 SHUFFLE_SEED = 20261224
 FIELDS = ex10.FIELDS
+CORPUS_ID = "edgar-rega-2022"
+RUBRIC = "references/ex10-reading-rubric.md"
+FAMILIES = ex10.READ_FAMILIES
+COUNTED = ex10.SERVICE_TYPES            # the reader's type calls that are counted
+CALL_KEY = "same_services_or_technology_call"
+LICENCE_CALIBRATION = 41
+LICENCE_TYPES = ("licence", "licence-and-distribution")
+
+
+def use(name):
+    """Switch the module to the licence set: its families, rubric, files and corpus id."""
+    if name == "services":
+        return
+    g = globals()
+    for k in ("READINGS", "CALIBRATION", "AUDIT", "SECOND", "SECOND_CALIBRATION"):
+        g[k] = g[k].replace("rega-", "rega-licence-")
+    g.update(CORPUS_ID="edgar-rega-licence-2022", RUBRIC=licdist.RUBRIC,
+             FAMILIES=("licence-collaboration-supply",), COUNTED=licdist.COMMERCIAL,
+             CALL_KEY="same_commercial_call")
+
+
+def units_of(readings):
+    """Relationships with governing terms, of the types this set counts."""
+    if COUNTED == ex10.SERVICE_TYPES:
+        return ex10.relationships(readings)
+    by = {r["id"]: r for r in readings}
+    units = ex10.relationships([dict(r, agreement_type="other-services") for r in readings
+                                if r["agreement_type"] in COUNTED])
+    for u in units:
+        types = {by[i]["agreement_type"] for i in u["exhibits"]}
+        u["type"] = ("licence" if types & set(LICENCE_TYPES)
+                     else "distribution" if "distribution" in types else "other-commercial")
+    return units
+
+
+def calibration_pool(cuad):
+    """The CUAD contracts read blind beside the exhibits."""
+    if COUNTED == ex10.SERVICE_TYPES:
+        used = {r["title"] for r in _load(os.path.join(DATA, "ex10-calibration-readings.yaml"))["readings"]}
+        return sorted((d for d in cuad if re.search(ex10.CUAD_TITLES, d["title"], re.I)
+                       and d["title"] not in used), key=lambda d: d["title"])
+    pool = sorted((d for d in cuad if re.search(licdist.CUAD_TITLES, d["title"], re.I)
+                   and len(d["paragraphs"][0]["context"].split()) <= ex10.MAX_WORDS),
+                  key=lambda d: d["title"])
+    return sorted(random.Random(SHUFFLE_SEED).sample(pool, LICENCE_CALIBRATION), key=lambda d: d["title"])
 
 
 def _load(path):
@@ -102,13 +168,12 @@ def _load(path):
 def to_read(manifest):
     return [r for r in manifest
             if not any(k in r for k in ("duplicate_of", "same_form_as", "in_manifest"))
-            and r["family"] in ex10.READ_FAMILIES]
+            and r["family"] in FAMILIES]
 
 
 def prepare(run, cuad_json, cache):
     import edgar_client
     import harvest_edgar
-    used = {r["title"] for r in _load(os.path.join(DATA, "ex10-calibration-readings.yaml"))["readings"]}
     items, too_long = [], []
     for row in to_read(_load(MANIFEST)["exhibits"]):
         text = harvest_edgar.to_text(edgar_client.get(row["url"], cache))
@@ -117,9 +182,7 @@ def prepare(run, cuad_json, cache):
             continue
         items.append({"src": "edgar", "key": row["id"], "words": len(text.split()), "text": text})
     with open(cuad_json) as fh:
-        cuad = sorted((d for d in json.load(fh)["data"]
-                       if re.search(ex10.CUAD_TITLES, d["title"], re.I) and d["title"] not in used),
-                      key=lambda d: d["title"])
+        cuad = calibration_pool(json.load(fh)["data"])
     for d in cuad:
         text = d["paragraphs"][0]["context"]
         items.append({"src": "cuad", "key": d["title"], "words": len(text.split()), "text": text})
@@ -192,7 +255,7 @@ def collect(run, cuad_json, second=False):
                           "supplier": raw.get("supplier"), "customer": raw.get("customer"),
                           "agreement_year": raw.get("agreement_year"), "governing_law": gl,
                           "answers": answers, "quotes": quotes, "quotes_not_found": bad})
-    head = {"rubric": "references/ex10-reading-rubric.md",
+    head = {"rubric": RUBRIC,
             "reader": "a general-purpose model, one batch of documents per run, calibration contracts "
                       "mixed in under neutral file names",
             "answer_values": "true = present, with a quote found verbatim in the document; false = absent; "
@@ -204,9 +267,13 @@ def collect(run, cuad_json, second=False):
         yaml.safe_dump(head | {"frame": "data/edgar-rega-manifest.yaml", "agreements": len(edgar),
                                "readings": edgar}, fh, sort_keys=False, width=110, allow_unicode=True)
     with open(SECOND_CALIBRATION if second else CALIBRATION, "w", encoding="utf-8") as fh:
-        yaml.safe_dump(head | {"source": "CUAD v1 (CC BY 4.0): every contract with a services, outsourcing, "
-                                         "maintenance, support, hosting, software or development title that "
-                                         "the EX-10 lens had not used as calibration",
+        source = ("CUAD v1 (CC BY 4.0): every contract with a services, outsourcing, maintenance, support, "
+                  "hosting, software or development title that the EX-10 lens had not used as calibration"
+                  if COUNTED == ex10.SERVICE_TYPES else
+                  f"CUAD v1 (CC BY 4.0): {LICENCE_CALIBRATION} contracts drawn at random (seed {SHUFFLE_SEED}) "
+                  "from those whose title names a licence, distribution, a reseller or a franchise; the "
+                  "licence and distribution lens read them before, and these are fresh blind readings")
+        yaml.safe_dump(head | {"source": source,
                                "contracts": len(calib), "readings": calib}, fh, sort_keys=False,
                        width=110, allow_unicode=True)
     print(f"{len(edgar)} EDGAR and {len(calib)} calibration readings collected; missing: {missing}")
@@ -215,7 +282,7 @@ def collect(run, cuad_json, second=False):
 def summary():
     """What was read, from the committed readings: counts only, by the reader's own type call."""
     readings = _load(READINGS)["readings"]
-    units = ex10.relationships(readings)
+    units = units_of(readings)
     out = {"exhibits_read": len(readings),
            "by_agreement_type": dict(collections.Counter(r["agreement_type"] for r in readings).most_common()),
            "by_scope": dict(collections.Counter(r["scope"] for r in readings).most_common()),
@@ -242,9 +309,8 @@ def second_check(first_passed):
            "exhibits_read_twice": len(ids), "exhibits_not_read_twice": sorted(set(first) - set(second)),
            "same_agreement_type": sum(1 for i in ids
                                       if first[i]["agreement_type"] == second[i]["agreement_type"]),
-           "same_services_or_technology_call": sum(
-               1 for i in ids if (first[i]["agreement_type"] in ex10.SERVICE_TYPES)
-               == (second[i]["agreement_type"] in ex10.SERVICE_TYPES)),
+           CALL_KEY: sum(1 for i in ids if (first[i]["agreement_type"] in COUNTED)
+                         == (second[i]["agreement_type"] in COUNTED)),
            "rule": (f"a field the first reading passed is indexed only with pair agreement of at least "
                     f"{PAIR_AGREEMENT}, positive agreement of at least {POSITIVE_AGREEMENT} where either "
                     f"reader found the term in {MIN_FOUND} exhibits or more, and the second reader at "
@@ -279,7 +345,9 @@ def audit():
     a = ex10.audit_of(_load(CALIBRATION)["readings"])
     a["limits"][2] = ("The calibration contracts are the services, software and support titles the EX-10 lens "
                       "left unused: the nearest CUAD has, and filed by reporting companies, not Regulation A "
-                      "issuers.")
+                      "issuers." if COUNTED == ex10.SERVICE_TYPES else
+                      "The calibration contracts are CUAD's licence and distribution titles, filed by "
+                      "reporting companies, not Regulation A issuers.")
     a["pass_rule"] = (f"agreement of at least {ex10.PASS_AGREEMENT} over the calibration contracts and at least "
                       f"{ex10.MIN_EXPERT_YES} contracts in which CUAD's experts marked the term; both set "
                       "before any exhibit was read")
@@ -293,8 +361,6 @@ def audit():
         fh.write("\n")
     return a
 
-
-CORPUS_ID = "edgar-rega-2022"
 
 
 def build(into):
@@ -429,10 +495,13 @@ def main():
     c.add_argument("--run", required=True)
     c.add_argument("--cuad-json", required=True)
     c.add_argument("--second", action="store_true", help="the run is the second reading")
-    sub.add_parser("audit")
+    au = sub.add_parser("audit")
     b = sub.add_parser("build")
     b.add_argument("--into")
+    for x in (p, c, au, b):
+        x.add_argument("--set", choices=("services", "licence"), default="services")
     a = ap.parse_args()
+    use(a.set)
     if a.cmd == "prepare":
         prepare(a.run, a.cuad_json, a.cache)
     elif a.cmd == "collect":

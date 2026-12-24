@@ -3422,6 +3422,8 @@ def _supplier_master(ix, a, name, basis, contract):
         g.setdefault("notable_terms", []).append(row)
     if copies and (a.get("copy_headers") or {}).get(name):
         g["copy_header"] = str(a["copy_headers"][name])
+    if copies and (a.get("paas_iaas_exhibits") or {}).get(name):
+        g["paas_iaas_exhibits"] = a["paas_iaas_exhibits"][name]
     if copies and (a.get("section_coverage") or {}).get(name):
         g["section_coverage"] = a["section_coverage"][name]
     key = supplier_key(name)
@@ -3542,6 +3544,12 @@ def cmd_supplier(ix, term, as_json=False):
             print(f"    THIS SUPPLIER'S WORDING  {sec}{r.get('topic')}: {_clip(r.get('what'), 300)}")
             if r.get("quote"):
                 print(f"        \"{_clip(r['quote'], 300)}\"")
+        px = g.get("paas_iaas_exhibits")
+        if px:
+            print(f"    PAAS AND IAAS EXHIBITS  {px['differing_clauses']} clauses differ from the unnegotiated copies: "
+                  f"{px['already_recorded']} already recorded, {px['new']} new, {px['minor_or_extraction_noise']} minor or noise")
+            for note in px.get("changed_not_quotable") or []:
+                print(f"    CHANGED, NO QUOTE  {_clip(note, 400)}")
         for line in _coverage_lines(g.get("section_coverage")):
             print(f"    {line}")
         pr = g.get("proposals")

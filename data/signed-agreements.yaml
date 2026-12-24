@@ -61,6 +61,8 @@
 # gives, per supplier, one outcome for every section the copy's header lists as negotiated:
 # recorded (named by a variation), minor (what changed), no_change_found, changed_not_quotable
 # (a deletion: the words left are the template's) or not_located.
+# `paas_iaas_exhibits` (2016 NASPO master) counts, per supplier, the PaaS and IaaS exhibit clauses
+# that differ from the unnegotiated copies and how each was classed.
 # `supplier_proposals` (Sourcewell) holds, per supplier, the categories awarded, whether a
 # redline of requested exceptions was uploaded (its content is not published) and quoted
 # `commitments` from the proposal's answers with their Sourcewell `line_item`. These are the
@@ -8645,7 +8647,13 @@ agreements:
     its signed contract attaches as Attachment E; its master terms are the template''s. Each quote was matched mechanically
     against that copy and against the unnegotiated copies, and every figure in a summary was checked against the copy near
     the quote. These copies carry no list of negotiated sections, so completeness cannot be checked section by section as
-    it is for the 2026-2036 master. The baseline holds only the SaaS exhibit, so PaaS and IaaS exhibit changes were not compared.'
+    it is for the 2026-2036 master. PAAS AND IAAS EXHIBITS (2026-12-24): the template copy has only the SaaS exhibit, so each
+    copy''s Exhibit 2 and Exhibit 3 clauses were compared with the unnegotiated copies that carry them (Deloitte, Peraton,
+    Strategic Communications; Armedia for PaaS). 274 clauses differ across 14 copies; a reader classed each as already recorded
+    (168), new (59) or minor or extraction noise (47), and paas_iaas_exhibits gives the counts per supplier. The 59 new clauses
+    yielded 30 quoted variations and two changes with no distinctive words to quote. CGI and Unisys do not carry the State''s
+    exhibits, Presidio has only the SaaS exhibit and Kyndryl only the IaaS one. The baseline holds only the SaaS exhibit,
+    so PaaS and IaaS exhibit changes were not compared.'
   state_addenda:
     what: 'Executed participating addenda: each State that buys under the master signs its own addendum with each supplier
       and may change the terms. Screened mechanically on 2026-11-29 for a sentence that limits liability to a stated amount
@@ -9367,6 +9375,32 @@ agreements:
     quote: must be received by the Lead State and NASPO ValuePoint Cooperative Development Team no later than sixty (60) days
       after the end of the reporting period
     also_in_other_copies: 0
+  - supplier: AT&T Enterprises, LLC
+    sections:
+    - Exhibit 1 cl. 9
+    - Exhibit 2 cl. 9
+    - Exhibit 3 cl. 9
+    area: data protection
+    topic: Security log and report duty removed
+    what: The SaaS, PaaS and IaaS clauses on access to security logs and reports consist only of a cross-reference to the
+      Data Security Addendum sections on security incident management and security incidents. The unnegotiated text requires
+      the Contractor to give the Purchasing Entity scheduled reports (user access, access history and security logs for SaaS
+      and PaaS; a history of all API calls for IaaS).
+    quote: 'Access to Security Logs and Reports: See Attachment B, §§2(h), and 5.'
+    also_in_other_copies: 0
+  - supplier: AT&T Enterprises, LLC
+    sections:
+    - Exhibit 1 cl. 14
+    - Exhibit 2 cl. 14
+    - Exhibit 3 cl. 14
+    area: confidentiality
+    topic: Separation of duties and staff NDA duty removed
+    what: The SaaS, PaaS and IaaS clauses on non-disclosure and separation of duties consist only of a cross-reference to
+      the general and security-program sections of the Data Security Addendum. The unnegotiated text requires the Contractor
+      to enforce separation of job duties, require non-disclosure agreements and limit staff knowledge of Purchasing Entity
+      data to what is absolutely necessary.
+    quote: 'Non-disclosure and Separation of Duties: See Attachment B, §§1.1-1.5, and 2.'
+    also_in_other_copies: 0
   - supplier: Carahsoft Technology Corp.
     sections:
     - 13.b.i
@@ -9453,6 +9487,15 @@ agreements:
     quote: If legally permissible, the Contractor shall contact the Purchasing Entity upon receipt of any electronic discovery,
       litigation holds, discovery searches and expert testimonies related to the Purchasing Entity’s data under the Master
       Agreement
+    also_in_other_copies: 0
+  - supplier: Carahsoft Technology Corp.
+    sections:
+    - Exhibit 3 cl. 19
+    area: own terms
+    topic: Supplier terms apply only via amendment
+    what: The IaaS exhibit says no Contractor terms apply to Purchasing Entities unless they are included in the Master Agreement
+      via amendment; the unnegotiated text, and this copy's SaaS and PaaS exhibits, say only 'included in this Master Agreement'.
+    quote: shall apply to Purchasing Entities unless such terms are included in this Master Agreement via amendment
     also_in_other_copies: 0
   - supplier: CDW-G, LLC
     area: liability cap
@@ -9762,6 +9805,17 @@ agreements:
       around technical limits, and renting, reselling or hosting the services for third parties.
     quote: Purchasing Entity may not rent, lease, lend, resell, transfer, or host In-Scope Services to or for third
     also_in_other_copies: 2
+  - supplier: CDW-G, LLC
+    sections:
+    - Exhibit 1 cl. 16
+    - Exhibit 2 cl. 16
+    - Exhibit 3 cl. 16
+    area: service levels
+    topic: Maintenance downtime qualifier removed from uptime clause
+    what: The uptime clause in the SaaS, PaaS and IaaS exhibits says the system shall be available 24/7/365 and provide service
+      as defined in the SLA. The unnegotiated text's words '(with agreed-upon maintenance downtime)' do not appear.
+    quote: The system shall be available 24/7/365, and provide service to customers as defined in the SLA.
+    also_in_other_copies: 1
   - supplier: CGI Technologies & Solutions, Inc.
     area: liability cap
     topic: Liability capped at 2x order charges or $1M
@@ -10264,6 +10318,17 @@ agreements:
       as set forth in a Statement of Work.
     quote: Product means any deliverable provided by Contractor under this Master Agreement, including Services, software,
       and any incidental tangible goods as set forth in a Statement of Work
+    also_in_other_copies: 0
+  - supplier: CherryRoad Technologies, Inc.
+    sections:
+    - Exhibit 2 cl. 8
+    area: termination
+    topic: Background-check termination right narrowed
+    what: Where personnel are not acceptable after a background check, the Purchasing Entity may request replacement or terminate
+      any related service agreement. The unnegotiated text lets it immediately terminate the Participating Addendum and any
+      related service agreement.
+    quote: shall have the right to either (1) request immediate replacement of the person, or (2) terminate any related service
+      agreement
     also_in_other_copies: 0
   - supplier: CSRA State & Local Solutions, LLC
     sections:
@@ -10815,6 +10880,47 @@ agreements:
     quote: During any period of service suspension, during the term of the Master Agreement, the Contractor shall not take
       any action to intentionally erase or otherwise dispose of any of the Purchasing Entity's data.
     also_in_other_copies: 0
+  - supplier: Environmental Systems Research Institute (ESRI), Inc.
+    sections:
+    - Exhibit 1 cl. 2
+    - Exhibit 2 cl. 2
+    - Exhibit 3 cl. 2
+    area: data protection
+    topic: ArcGIS Online excluded from encryption at rest
+    what: Notes added to the encryption commitments in the SaaS, PaaS and IaaS exhibits say personal and non-public data would
+      be managed under the EMCS or FedRAMP offerings and that ArcGIS Online (AGOL) is excluded because it does not encrypt
+      data at rest. The unnegotiated text requires encryption of all Personal Data and Non-Public Data at rest and in transit
+      without exception by offering.
+    quote: Any personal data would be managed under EMCS, FedRAMP, SAAS Offering, and AGOL SAAS is excluded as it does not
+      encrypt data at rest.
+    also_in_other_copies: 0
+  - supplier: Environmental Systems Research Institute (ESRI), Inc.
+    sections:
+    - Exhibit 1 cl. 2
+    - Exhibit 1 cl. 22
+    - Exhibit 2 cl. 2
+    - Exhibit 2 cl. 21
+    - Exhibit 3 cl. 2
+    area: data protection
+    topic: Statement that no PII or PHI is held
+    what: The data protection and encryption-at-rest clauses add a statement that Contractor will not be holding PII or PHI
+      data in the cloud GIS offerings under the agreement; the breach responsibilities clauses add that they should therefore
+      not be applicable. The unnegotiated text has no such statement.
+    quote: Contractor will not be holding any PII or PHI data in the Cloud GIS offerings provided under this Agreement.
+    also_in_other_copies: 0
+  - supplier: Environmental Systems Research Institute (ESRI), Inc.
+    sections:
+    - Exhibit 1 cl. 8
+    - Exhibit 2 cl. 8
+    - Exhibit 3 cl. 8
+    area: other
+    topic: Background check costs may fall on Ordering Entity
+    what: The background checks clause in the SaaS, PaaS and IaaS exhibits adds that, if specified in a Participating Addendum,
+      all costs associated with compliance are borne by the respective Ordering Entity. The unnegotiated text does not allocate
+      these costs to the customer.
+    quote: If specified in a Participating Addendum, all costs associated with compliance shall be borne by the respective
+      Ordering entity.
+    also_in_other_copies: 0
   - supplier: Hewlett Packard Enterprise Co.
     area: liability cap
     topic: Liability capped at greater of $3M or price paid
@@ -11131,6 +11237,80 @@ agreements:
       EEA or Switzerland; on request Contractor enters into EU Model Contracts in its own current form, and the Purchasing
       Entity appoints Contractor as its agent to execute them.
     quote: Purchasing Entity appoints Contractor as its agent to execute EU Model Contracts on Purchasing Entity's behalf.
+    also_in_other_copies: 0
+  - supplier: Hewlett Packard Enterprise Co.
+    sections:
+    - Exhibit 2 cl. 1
+    - Exhibit 3 cl. 1
+    - Exhibit 1 cl. 1
+    area: data protection
+    topic: Contractor appointed processor of PII
+    what: The Data Ownership clause adds that the Purchasing Entity is the Data Controller of its Data at all times and appoints
+      the Contractor as a processor of PII in connection with the Services. The unnegotiated text has no such sentence.
+    quote: The Purchasing Entity will be the Data Controller of its Data at all times and appoints Contractor as a processor
+      of PII in connection with the Services.
+    also_in_other_copies: 0
+  - supplier: Hewlett Packard Enterprise Co.
+    sections:
+    - Exhibit 2 cl. 3
+    - Exhibit 3 cl. 3
+    - Exhibit 1 cl. 3
+    area: data protection
+    topic: U.S. data location subject to Order
+    what: The requirement to provide services solely from U.S. data centers applies unless otherwise stated in the Order Statement
+      of Work, and remote access to Purchasing Entity data is allowed for general Order administration as well as technical
+      support. The unnegotiated text has neither qualification.
+    quote: Unless otherwise stated in the Order Statement of Work, the Contractor shall provide its services to the Purchasing
+      Entity and its end users solely from data centers in the U.S.
+    also_in_other_copies: 0
+  - supplier: Hewlett Packard Enterprise Co.
+    sections:
+    - Exhibit 2 cl. 6
+    - Exhibit 3 cl. 6
+    - Exhibit 1 cl. 6
+    area: data protection
+    topic: Legal request notice unless prohibited by law
+    what: The duty to contact the Purchasing Entity on receipt of electronic discovery, litigation holds, discovery searches
+      and expert testimonies applies unless prohibited by law. The unnegotiated text states that duty without the qualification.
+    quote: Unless prohibited by law, the Contractor shall contact the Purchasing Entity upon receipt of any electronic discovery,
+      litigation holds, discovery searches and expert testimonies
+    also_in_other_copies: 0
+  - supplier: Hewlett Packard Enterprise Co.
+    sections:
+    - Exhibit 2 cl. 8
+    - Exhibit 3 cl. 8
+    area: other
+    topic: Background check bar limited to five years
+    what: The bar on using staff convicted of a crime of dishonesty or of a felony or misdemeanor carrying up to 1 year of
+      incarceration is limited to convictions within the past five years. The unnegotiated text has no time limit.
+    quote: or otherwise convicted of any felony or misdemeanor offense for which incarceration for up to 1 year is an authorized
+      penalty within the past five years.
+    also_in_other_copies: 0
+  - supplier: Hewlett Packard Enterprise Co.
+    sections:
+    - Exhibit 2 cl. 9
+    - Exhibit 3 cl. 9
+    area: audit
+    topic: Security reports only if SLA requires
+    what: The Contractor provides security log reports only if required by the applicable SLA; in the PaaS exhibit the listed
+      report contents apply if available as part of the Services, and in the IaaS exhibit the API call history is provided
+      if required by the SLA. The unnegotiated text requires the reports outright and the API call history unless otherwise
+      agreed in the SLA.
+    quote: If required by the applicable SLA, the Contractor shall provide reports on a schedule specified in the SLA to the
+      Purchasing Entity in a format as specified in the SLA
+    also_in_other_copies: 0
+  - supplier: Hewlett Packard Enterprise Co.
+    sections:
+    - Exhibit 2 cl. 16
+    - Exhibit 3 cl. 16
+    area: service levels
+    topic: Infrastructure responsibility limited to included Services
+    what: The Contractor is responsible for acquiring and operating hardware, software and network support to the extent included
+      with the Services, and 24/7/365 availability is subject to agreed maintenance downtime, Force Majeure or as otherwise
+      agreed by the parties. The unnegotiated text states the responsibility without that limit and excepts only agreed maintenance
+      downtime.
+    quote: To the extent included with the Services, the Contractor shall be responsible for the acquisition and operation
+      of all hardware, software and network support related to the Services being provided.
     also_in_other_copies: 0
   - supplier: IBM Corp.
     area: liability cap
@@ -11585,6 +11765,86 @@ agreements:
       the Lead State or a Participating Entity as a customer in sales presentations.
     quote: may orally reference the Lead State or a Participating Entity as a customer in sales presentations and activities
     also_in_other_copies: 2
+  - supplier: IBM Corp.
+    sections:
+    - Exhibit 2 cl. 1
+    - Exhibit 3 cl. 1
+    area: data protection
+    topic: Data access and use exceptions widened
+    what: Contractor may access Purchasing Entity accounts and Data for compliance with applicable laws, may collect or use
+      user-specific Data beyond what is strictly necessary where a Transaction Document says so, and may disclose information
+      about a Purchasing Entity's use of the Service if it is publicly available. The unnegotiated text has none of these
+      three exceptions; the 'publicly available' exception is also in this copy's SaaS exhibit.
+    quote: Unless set forth in a TD, Contractor shall not collect, access, or use user-specific Purchasing Entity Data except
+      as strictly necessary to provide Service to the Purchasing Entity
+    also_in_other_copies: 1
+  - supplier: IBM Corp.
+    sections:
+    - Exhibit 2 cl. 2
+    - Exhibit 3 cl. 2
+    area: data protection
+    topic: Data reuse bar limited to Confidential data
+    what: The bar on Contractor copying, disclosing or retaining Purchasing Entity data or processes for other transactions
+      applies to Data or processes defined as Confidential, and the purpose limit covers Purchasing Entity Data; the unnegotiated
+      text covers any data or processes and any information collected in connection with the Services. Security measures are
+      those described in the Transaction Document instead of recognized industry practice no less stringent than Contractor's
+      own. The same wording is in the SaaS exhibit.
+    quote: At no time shall any Data or processes defined as Confidential
+    also_in_other_copies: 1
+  - supplier: IBM Corp.
+    sections:
+    - Exhibit 2 cl. 4
+    - Exhibit 3 cl. 4
+    - Exhibit 1 cl. 4
+    area: data breach
+    topic: Security incidents not reported immediately
+    what: 'The clause covers Data Breaches only: a Security Breach is reported on the same terms as a confirmed Data Breach
+      under 4(c) instead of immediately, and the required notice contents (persons affected, their identities, information
+      disclosed) are replaced by notice based on the security requirements selected in the Transaction Document. The same
+      wording is in the SaaS exhibit.'
+    quote: the Contractor shall report a Security Breach subject to the same requirements in section 4(c) below related to
+      its service under the Master Agreement
+    also_in_other_copies: 1
+  - supplier: IBM Corp.
+    sections:
+    - Exhibit 2 cl. 9
+    - Exhibit 3 cl. 9
+    - Exhibit 1 cl. 9
+    area: audit
+    topic: Security log reports only as ordered
+    what: Contractor provides the reports specified in a Transaction Document, and depending on the offering they may include
+      latency statistics, user access and security logs. The unnegotiated PaaS text says reports will include those items
+      on an SLA schedule, and the unnegotiated IaaS text requires a history of all API calls sufficient for security analysis
+      and compliance auditing; neither commitment appears. The same wording is in the SaaS exhibit.
+    quote: Depending upon offering being purchased, reports may include latency statistics, user access, user access IP address,
+      user access history and security logs
+    also_in_other_copies: 1
+  - supplier: IBM Corp.
+    sections:
+    - Exhibit 2 cl. 10
+    - Exhibit 3 cl. 10
+    - Exhibit 1 cl. 10
+    area: audit
+    topic: Contract audit limited to financial records
+    what: The Purchasing Entity may audit financial data and records for conformance with Section 26 (Records and Audit Administration).
+      The unnegotiated text lets it audit conformance to the Master Agreement terms, itself or through a third party at its
+      own expense; that sentence does not appear. The same wording is in the SaaS exhibit.
+    quote: The Contractor shall allow the Purchasing Entity to audit financial data and records for conformance with Section
+      26 of the Master Agreement
+    also_in_other_copies: 1
+  - supplier: IBM Corp.
+    sections:
+    - Exhibit 2 cl. 19
+    - Exhibit 1 cl. 20
+    area: other
+    topic: Accessibility rules as set out in order
+    what: Contractor complies with applicable legal requirements including Section 508 or other legally applicable state laws
+      or regulations identified by the Participating Entity as set forth in a Transaction Document. The unnegotiated text
+      requires compliance with Section 508 or any other state laws or regulations the Participating Entity identifies, without
+      reference to an order document. The same wording is in the SaaS exhibit.
+    quote: or other legally applicable state laws or administrative regulations identified by the Participating Entity as
+      set forth in an applicable TD
+    also_in_other_copies: 0
   - supplier: Insight Public Sector, Inc.
     area: liability cap
     topic: Re-performance, else 2x fees or $1M
@@ -12161,6 +12421,42 @@ agreements:
     quote: If requested as part of the Services, the Contractor shall provide a business continuity and disaster recovery
       (BC/DR) plan upon request, based on the Purchasing Entity's recovery time objective (RTO) of XXX hours/days
     also_in_other_copies: 1
+  - supplier: Kyndryl, Inc.
+    sections:
+    - Exhibit 3 cl. 9
+    area: data protection
+    topic: Security reports only as set in TD
+    what: The IaaS exhibit requires only the reports specified in an applicable Transaction Document, which may include access
+      and security logs depending on the offering purchased. The unnegotiated text requires scheduled reports and, unless
+      otherwise agreed, a history of all API calls for the account sufficient for security analysis, change tracking and compliance
+      auditing.
+    quote: The Contractor shall provide reports specified in an applicable TD to the Purchasing Entity Depending upon offering
+      being purchased, reports may include latency statistics, user access, user access IP address, user access history and
+      security logs
+    also_in_other_copies: 1
+  - supplier: Kyndryl, Inc.
+    sections:
+    - Exhibit 3 cl. 2
+    area: data protection
+    topic: Data-use bars narrowed to defined data
+    what: The bar on copying, disclosing or retaining data or processes for other transactions applies only to those defined
+      as Confidential, and the purpose limitation covers Purchasing Entity Data rather than any information collected in connection
+      with the Services. A further item states that the clause does not enlarge the Contractor's confidentiality responsibilities
+      under Section 8.
+    quote: The Contractor shall not use any Purchasing Entity Data in connection with the Services issued from this Master
+      Agreement for any purpose other than fulfilling the Services.
+    also_in_other_copies: 1
+  - supplier: Kyndryl, Inc.
+    sections:
+    - Exhibit 3 cl. 19
+    area: intellectual property
+    topic: Service access grant conditional on TD
+    what: The IaaS exhibit grants the Purchasing Entity the 'ability' to access and use the Service, the underlying software
+      and documentation only if set forth in an applicable Transaction Document; the unnegotiated text grants a licence outright.
+      Contractor terms may apply where included in an applicable TD as well as in the Master Agreement.
+    quote: 'If set forth in an applicable TD, Contractor grants to a Purchasing Entity the ability to: (i) access and use
+      the Service for its business purposes'
+    also_in_other_copies: 1
   - supplier: Oracle America, Inc.
     area: liability cap
     topic: 'Cap: 2x 12-month fees or $1M'
@@ -12537,6 +12833,98 @@ agreements:
     what: 'Restrictions on the Purchasing Entity are added: no reverse engineering, no benchmark or performance tests, no
       vulnerability scanning or penetration testing of the Services Environment, and no use to build competing products.'
     quote: perform or disclose any benchmark or performance tests of the Services, including the Oracle Programs
+    also_in_other_copies: 0
+  - supplier: Oracle America, Inc.
+    sections:
+    - Exhibit 1 cl. 2
+    - Exhibit 2 cl. 2
+    - Exhibit 2 cl. 21
+    - Exhibit 3 cl. 2
+    area: data protection
+    topic: Encryption and security-measure duties removed
+    what: The Data Protection clause no longer requires security measures in line with recognized industry practice or encryption
+      of Personal Data and Non-Public Data at rest and in transit; safeguards are those defined in Oracle's Service Specifications.
+      The PaaS exhibit's FIPS 140-2 encryption-at-rest clause is marked Reserved.
+    quote: The Service Specifications applicable to the Purchasing Entity's Order define the administrative, physical, technical
+      and other safeguards applied to Your Content residing in the Services Environment
+    also_in_other_copies: 0
+  - supplier: Oracle America, Inc.
+    sections:
+    - Exhibit 1 cl. 2
+    - Exhibit 2 cl. 2
+    - Exhibit 3 cl. 2
+    area: data protection
+    topic: Customer responsible for vulnerabilities in its content
+    what: Adds that the Purchasing Entity is responsible for security vulnerabilities arising from its content and applications,
+      must provide notices and obtain consents for processing of Personal Data, and that Oracle is no longer responsible for
+      content the Purchasing Entity transfers to a third party. The unnegotiated clause has none of these.
+    quote: The Purchasing Entity is responsible for any security vulnerabilities, and the consequences of such vulnerabilities,
+      arising from Your Content and Your Applications
+    also_in_other_copies: 0
+  - supplier: Oracle America, Inc.
+    sections:
+    - Exhibit 1 cl. 9
+    - Exhibit 1 cl. 13
+    - Exhibit 2 cl. 9
+    - Exhibit 2 cl. 13
+    - Exhibit 2 cl. 20
+    - Exhibit 3 cl. 9
+    - Exhibit 3 cl. 13
+    area: data protection
+    topic: Security logs and security plan clauses reserved
+    what: The clauses requiring security log and access reports to the Purchasing Entity and disclosure of non-proprietary
+      security plans on request are marked Reserved with no replacement text; the PaaS exhibit's web services clause is also
+      marked Reserved.
+    quote: '9. Access to Security Logs and Reports: Reserved.'
+    also_in_other_copies: 0
+  - supplier: Oracle America, Inc.
+    sections:
+    - Exhibit 1 cl. 11
+    - Exhibit 2 cl. 11
+    - Exhibit 3 cl. 11
+    area: audit
+    topic: Annual data center audit clause reserved
+    what: The clause requiring an independent audit of the Contractor's data centers at least annually at its expense, with
+      the report provided on request, is marked Reserved and refers to the Audit Rights clause, which is itself Reserved.
+    quote: '11. Data Center Audit: Reserved. See section 10 (Audit Rights) above.'
+    also_in_other_copies: 0
+  - supplier: Oracle America, Inc.
+    sections:
+    - Exhibit 1 cl. 14
+    - Exhibit 2 cl. 14
+    - Exhibit 3 cl. 14
+    area: confidentiality
+    topic: Staff non-disclosure agreement requirement removed
+    what: The clause keeps separation of job duties and limits on staff knowledge of Purchasing Entity data, but the unnegotiated
+      requirement to obtain commercially reasonable non-disclosure agreements is deleted.
+    quote: The Contractor shall enforce separation of job duties and limit staff knowledge of Purchasing Entity data to that
+      which is absolutely necessary to perform job duties.
+    also_in_other_copies: 0
+  - supplier: Oracle America, Inc.
+    sections:
+    - Exhibit 1 cl. 15
+    - Exhibit 2 cl. 15
+    - Exhibit 3 cl. 15
+    area: data protection
+    topic: Import and export of data right replaced
+    what: The unnegotiated clause giving the Purchasing Entity the ability to import or export its data in part or in whole
+      at any time during the term, including to and from other contractors, is replaced by a Reserved clause titled Controller
+      of Data that refers to Oracle's Data Processing Agreement.
+    quote: '15. Controller of Data: Reserved. See Controller of Data section of Data Processing Agreement, which is subject
+      to change from time to time at Oracle''s discretion.'
+    also_in_other_copies: 0
+  - supplier: Oracle America, Inc.
+    sections:
+    - Exhibit 1 cl. 17
+    - Exhibit 2 cl. 17
+    - Exhibit 3 cl. 17
+    area: other
+    topic: Subcontractor disclosure replaced by DPA reference
+    what: The unnegotiated duty to identify all strategic business partners and subcontractors involved in application development
+      or operations is replaced by a Reserved clause referring to the Affiliates and Subprocessors section of Oracle's Data
+      Processing Agreement, which Oracle may change.
+    quote: '17. Affiliates and Subprocessors: Reserved. See Affiliates and Subprocessors section of Data Processing Agreement
+      which is subject to change from time to time at Oracle''s discretion.'
     also_in_other_copies: 0
   - supplier: Presidio Networked Solutions, LLC
     sections:
@@ -13471,6 +13859,85 @@ agreements:
     quote: neither Customer nor Partner will have access to, or the ability to export, the Customer Data
     also_in_other_copies: 1
   copies_compared: '2026-12-24'
+  paas_iaas_exhibits:
+    Accenture, LLP:
+      differing_clauses: 12
+      already_recorded: 0
+      new: 0
+      minor_or_extraction_noise: 12
+    AT&T Enterprises, LLC:
+      differing_clauses: 32
+      already_recorded: 26
+      new: 4
+      minor_or_extraction_noise: 2
+    Carahsoft Technology Corp.:
+      differing_clauses: 6
+      already_recorded: 5
+      new: 1
+      minor_or_extraction_noise: 0
+    CDW-G, LLC:
+      differing_clauses: 32
+      already_recorded: 28
+      new: 4
+      minor_or_extraction_noise: 0
+      changed_not_quotable:
+      - 'CDW-G''s PaaS and IaaS termination clauses (cl. 7) carry the SaaS exhibit''s wording: data kept 10, 30 and 60 days
+        where the unnegotiated PaaS and IaaS text keeps it 45 days after termination for convenience, and no sentence barring
+        fees for access and retrieval after termination for cause. The words are the State''s own SaaS wording, so this may
+        be an edition difference.'
+    CherryRoad Technologies, Inc.:
+      differing_clauses: 4
+      already_recorded: 2
+      new: 1
+      minor_or_extraction_noise: 1
+    CSRA State & Local Solutions, LLC:
+      differing_clauses: 13
+      already_recorded: 12
+      new: 0
+      minor_or_extraction_noise: 1
+    DLT Solutions, LLC:
+      differing_clauses: 1
+      already_recorded: 0
+      new: 0
+      minor_or_extraction_noise: 1
+    Environmental Systems Research Institute (ESRI), Inc.:
+      differing_clauses: 23
+      already_recorded: 16
+      new: 5
+      minor_or_extraction_noise: 2
+    Hewlett Packard Enterprise Co.:
+      differing_clauses: 37
+      already_recorded: 20
+      new: 12
+      minor_or_extraction_noise: 5
+    IBM Corp.:
+      differing_clauses: 41
+      already_recorded: 23
+      new: 11
+      minor_or_extraction_noise: 7
+    Insight Public Sector, Inc.:
+      differing_clauses: 1
+      already_recorded: 0
+      new: 0
+      minor_or_extraction_noise: 1
+    Kyndryl, Inc.:
+      differing_clauses: 19
+      already_recorded: 13
+      new: 3
+      minor_or_extraction_noise: 3
+    Oracle America, Inc.:
+      differing_clauses: 41
+      already_recorded: 23
+      new: 18
+      minor_or_extraction_noise: 0
+      changed_not_quotable:
+      - Oracle's Data Ownership clause (cl. 1) ends after the permitted grounds for Contractor access; the sentences limiting
+        collection and use of user-specific information are absent. The remaining words are the State's.
+    SHI International Corp.:
+      differing_clauses: 12
+      already_recorded: 0
+      new: 0
+      minor_or_extraction_noise: 12
 - agreement: Google Cloud × Block.one (Google Cloud Master Agreement)
   kind: vendor-negotiated
   buyer: Block.one LLC

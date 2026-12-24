@@ -5,6 +5,23 @@ figures that moved. The canonical current version is the one named in `SKILL.md`
 name two working files, `references/corpus-roadmap.md` and `references/corpus-candidates.md`,
 that were not published; the candidates table in `README.md` carries their conclusions.
 
+- **after v0.35.0** (2026-12-24) — PaaS and IaaS exhibits compared under the 2016 NASPO
+  master. 45 cases as before; no prevalence figure or gate changed.
+
+  - The template copy has only the SaaS exhibit, so each copy's Exhibit 2 and Exhibit 3 was
+    compared clause by clause with the unnegotiated copies that carry them. 274 clauses
+    differ across 14 copies: 168 state a change already recorded, 59 are new, 47 are minor
+    or extraction noise. `paas_iaas_exhibits` gives the counts per supplier.
+  - 30 quoted variations added (553 under this master; 1,095 across both). Most also sit in
+    the SaaS exhibit, where they had been missed: IBM's audit right limited to financial
+    records, Oracle's encryption duties removed, AT&T's security-log duty replaced by a
+    cross-reference, HPE's U.S. data location "unless otherwise stated" in the order.
+  - Two changes have no distinctive words to quote and are stated in prose (CDW-G's
+    termination periods, Oracle's usage-information sentences).
+  - CGI and Unisys do not carry the State's exhibits; Presidio has only SaaS, Kyndryl only
+    IaaS. Each clause was classed by one reader; quotes and figures were checked
+    mechanically.
+
 - **after v0.35.0** (2026-12-24) — every differing NASPO copy read twice. 45 cases as
   before; no prevalence figure or gate changed.
 

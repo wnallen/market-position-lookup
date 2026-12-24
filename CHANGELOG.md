@@ -5,6 +5,23 @@ figures that moved. The canonical current version is the one named in `SKILL.md`
 name two working files, `references/corpus-roadmap.md` and `references/corpus-candidates.md`,
 that were not published; the candidates table in `README.md` carries their conclusions.
 
+- **v0.41.0** (2026-12-24) — GSA agreements: the linked service level and data processing pages. 403
+  positions, unchanged. Four calls in `gsa-csa-2026` resolved; nothing else moved.
+
+  - Rules committed before any address was fetched (`scripts/gsa_links.py`): only files whose
+    service level or breach notice is undecided; only an address printed in the file whose path
+    names the document; no search, no guessed or repaired address; a call changes only from
+    'unclear'.
+  - 65 files are undecided on one or both. Seven print such an address (nine addresses). Four
+    documents came back for three manufacturers; two pages are script-rendered shells, one is an
+    index page, one site refused the request and one address is broken across a line in the PDF.
+  - Read with the linked document beside the file by two blind readers of different models, who
+    agree on every field. Resolved: a quantified SLA in two files (63 of 252, was 61 of 250) and
+    breach notification in two (86 of 264, was 84 of 262). Each position says how many of its calls
+    rest on a page as the manufacturer publishes it today, which is not the version GSA approved.
+  - What this shows: the undecided calls cannot be closed from the files. 58 of the 65 refer to an
+    'attached' or 'applicable' document and print no address for it.
+
 - **v0.40.0** (2026-12-24) — GSA agreements: kinds of paper, where termination comes from, and the
   values. 397 -> 403 positions, 27 corpora. Nothing was read again; only `gsa-csa-2026` moved, and
   none of its eighteen 'all' figures changed.

@@ -552,10 +552,11 @@ installed, skip its note and say plainly that the neighbouring job is outside th
 
 ## Version
 
-Canonical version for this skill: **v0.40.0**. `CHANGELOG.md` is the record of every
+Canonical version for this skill: **v0.41.0**. `CHANGELOG.md` is the record of every
 release (what changed, and the figures that moved) and must not contradict this line; read it
 there when the history matters, not here.
 
+- **v0.41.0** — 403 positions, unchanged. Linked SLA and DPA pages of `gsa-csa-2026`: of the 65 files that leave the service level or breach notice undecided, seven print an address for the document and four documents (three manufacturers) could be fetched and read. Four calls resolved, both readers agreeing: quantified SLA 61 -> 63 of 252, breach notification 84 -> 86 of 264. The other undecided files name no address.
 - **v0.40.0** — 397 -> 403 positions across 27 corpora; nothing read again. In `gsa-csa-2026` every rate now has a stratum per kind of paper (`paper-rider` 47 files, `paper-federalized` 230, `paper-commercial-form` 23, a pattern match on the text); termination for convenience is split by where the right comes from (own text 47, by citation to the regulation 67, not granted 163); and the value fields the readers already gave are indexed (cap basis, cap lookback, uptime, SLA plan scope, training on customer data). Breach-notice hours, renewal-notice days and largest SLA credit are withheld: too few values.
 - **v0.39.0** — 394 -> 397 positions across 27 corpora. Corpus `gsa-csa-2026` is now the whole frame: all 300 readable GSA-approved supplier agreements, 80 read twice. Its fifteen figures moved by under six points; unilateral amendment and two SLA detail fields now pass the two-reader check and are indexed. No other corpus moved.
 - **v0.38.0** — 379 -> 394 positions across 27 corpora; no existing count moved. Corpus `gsa-csa-2026`: a seeded sample of 120 of the 300 readable GSA-approved supplier agreements on Carahsoft's schedule, read under the vendor rubric; 40 read twice by a reader of a different model. No expert labels exist: fifteen fields passed the two-reader check fixed beforehand. Federal paper: reached by `gsa ...` or `federal ...`, or by `--context federal`. The business associate and acceptable use frames are closed: a mechanical screen finds 23 and 7 exhibits carrying the document, under the floor of 30.

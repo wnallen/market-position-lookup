@@ -1256,12 +1256,35 @@ class NdaCorpus(unittest.TestCase):
         readings, and the corpus holds exactly the fields that pass, counted from the first reader."""
         sys.path.insert(0, SCRIPTS)
         import build_index_gsa as g
+        import gsa_links as gl
         with open(g.READINGS) as f:
-            first = yaml.safe_load(f)
+            on_file = yaml.safe_load(f)
+        first = g.counted()             # the file readings with the calls a linked page resolved put in
         with open(g.SECOND) as f:
             second = yaml.safe_load(f)
         with open(g.AUDIT) as f:
             a = json.load(f)
+        # linked pages: a call changes only from 'unclear', only for a document that was fetched, and
+        # only to what the first reader found; both readers of the linked documents agree on each
+        before = {r["sha256"]: r for r in on_file["readings"]}
+        with open(gl.LINKS) as f:
+            listed = {r["sha256"]: r for r in yaml.safe_load(f)["rows"]}
+        with open(gl.READ) as f:
+            linked = {r["sha256"]: r for r in yaml.safe_load(f)["readings"]}
+        changed = 0
+        for r in first["readings"]:
+            for k, v in r["fields"].items():
+                if v != before[r["sha256"]]["fields"].get(k):
+                    changed += 1
+                    need = "sla_commitment" if k.startswith("sla_") else "breach_notification"
+                    self.assertEqual(before[r["sha256"]]["fields"][need]["status"], "unclear", (r["manufacturer"], k))
+                    self.assertIn(need, [x["for"] for x in listed[r["sha256"]]["links"] if x["result"] == "document"])
+                    lr = linked[r["sha256"]]
+                    one_, two_ = (lr[w]["fields"][k] for w in ("first", "second"))
+                    call = lambda x: x.get("status") if isinstance(x, dict) else x  # noqa: E731
+                    self.assertEqual(call(one_), call(two_), (r["manufacturer"], k))
+        self.assertTrue(changed)
+        self.assertFalse(set(linked) - set(listed))
         drawn = g.drawn()
         self.assertEqual(drawn[:g.SAMPLE], g.sample())
         self.assertEqual(len(drawn), len(g.frame()))

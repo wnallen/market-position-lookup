@@ -1,0 +1,134 @@
+what: the service level and breach notice fields of the GSA-approved supplier agreements that link to the document
+  stating them, read again with that document beside the file; two blind readers of different models
+rubric: references/vendor-second-reading-rubric.md
+read: '2026-12-24'
+reader_models:
+  first: claude-opus (Agent model "opus")
+  second: claude-sonnet (Agent model "sonnet")
+readings:
+- manufacturer: Boomi, LP
+  sha256: d8e03d64a844280976070f1c68ce664ad16374013663abb71bff2c86848ea1eb
+  undecided_before:
+  - sla_commitment
+  linked:
+  - sla_commitment
+  first:
+    fields:
+      sla_commitment:
+        status: present
+        quote: if in any month the Service Availability is less than 99.99%, Boomi shall provide, as the sole and
+          exclusive remedy, a credit to Customer
+      sla_credits_sole_remedy:
+        status: present
+        quote: Credits are exclusive of any applicable taxes charged to Customer or collected by Boomi and are Customer’s
+          sole and exclusive remedy with respect to any failure or deficiency in the Availability.
+      sla_termination_right:
+        status: absent
+      breach_notification:
+        status: present
+        quote: Boomi will notify Customer without undue delay after becoming aware of any disclosure of or access
+          to the Personal Data by a third party in breach of this section
+      sla_uptime_pct: 99.99
+      sla_max_credit_pct: 100
+      sla_plan_scope: all-paid
+    quotes_not_found: []
+  second:
+    fields:
+      sla_commitment:
+        status: present
+        quote: Boomi’s goal is to achieve 99.99% Service Availability. Subject to 1c and 1d, if in any month the
+          Service Availability is less than 99.99%, Boomi shall provide, as the sole and exclusive remedy, a credit
+          to Customer
+      sla_credits_sole_remedy:
+        status: present
+        quote: Credits are exclusive of any applicable taxes charged to Customer or collected by Boomi and are Customer’s
+          sole and exclusive remedy with respect to any failure or deficiency in the Availability.
+      sla_termination_right:
+        status: absent
+      breach_notification:
+        status: present
+        quote: Boomi will notify Customer without undue delay after becoming aware of any disclosure of or access
+          to the Personal Data by a third party in breach of this section
+      sla_uptime_pct: 99.99
+      sla_max_credit_pct: 100
+      sla_plan_scope: all-paid
+    quotes_not_found: []
+- manufacturer: LinkedIn Corporation
+  sha256: a916d0e99273225430324651f6dda49a4d35cec1a1054a62418fa3d6d64c3825
+  undecided_before:
+  - sla_commitment
+  - breach_notification
+  linked:
+  - breach_notification
+  first:
+    fields:
+      sla_commitment:
+        status: unclear
+      sla_credits_sole_remedy:
+        status: unclear
+      breach_notification:
+        status: present
+        quote: Notify Customer of any Personal Data Breach by LinkedIn, its Subprocessors, or any other third parties
+          acting on LinkedIn’s behalf without undue delay and in any event within 48 hours of becoming aware of
+          a Personal Data Breach.
+      breach_notification_hours: 48
+    quotes_not_found: []
+  second:
+    fields:
+      sla_commitment:
+        status: absent
+      sla_credits_sole_remedy:
+        status: not-applicable
+      breach_notification:
+        status: present
+        quote: Notify Customer of any Personal Data Breach by LinkedIn, its Subprocessors, or any other third parties
+          acting on LinkedIn’s behalf without undue delay and in any event within 48 hours of becoming aware of
+          a Personal Data Breach.
+      breach_notification_hours: 48
+    quotes_not_found: []
+- manufacturer: Rapid7
+  sha256: dd528854cdbc721b9f2172403806b919877c29697ee357f5ce1882091d45cd9e
+  undecided_before:
+  - sla_commitment
+  - breach_notification
+  linked:
+  - sla_commitment
+  - breach_notification
+  first:
+    fields:
+      sla_commitment:
+        status: present
+        quote: Rapid7 will provide 99.95% System Availability for the Service during each calendar month
+      sla_credits_sole_remedy:
+        status: present
+        quote: Customer may be eligible for a credit as detailed below (“Service Credit”), which is the sole and
+          exclusive remedy for any failure to meet the SLA.
+      sla_termination_right:
+        status: absent
+      breach_notification:
+        status: present
+        quote: Upon becoming aware of a Security Incident, Rapid7 shall inform Customer without undue delay
+      sla_uptime_pct: 99.95
+      sla_max_credit_pct: 100
+      sla_plan_scope: all-paid
+    quotes_not_found: []
+  second:
+    fields:
+      sla_commitment:
+        status: present
+        quote: Rapid7 will provide 99.95% System Availability for the Service during each calendar month ("Service
+          Level").
+      sla_credits_sole_remedy:
+        status: present
+        quote: If the System Availability during a given month is less than 99.95%, Customer may be eligible for
+          a credit as detailed below (“Service Credit”), which is the sole and exclusive remedy for any failure
+          to meet the SLA.
+      sla_termination_right:
+        status: absent
+      breach_notification:
+        status: present
+        quote: Upon becoming aware of a Security Incident, Rapid7 shall inform Customer without undue delay
+      sla_uptime_pct: 99.95
+      sla_max_credit_pct: 100
+      sla_plan_scope: all-paid
+    quotes_not_found: []

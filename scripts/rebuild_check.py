@@ -74,6 +74,7 @@ SPLICED = [
     ("edgar-private-deals-2022", ["build_index_private_edgar.py", "build"]),
     ("edgar-licdist-2022", ["build_index_licdist_edgar.py", "build"]),
     ("edgar-rega-2022", ["build_index_rega_edgar.py", "build"]),
+    ("edgar-rega-licence-2022", ["build_index_rega_edgar.py", "build", "--set", "licence"]),
 ]
 EXPERT = ("contractnli-v1", "cuad-v1", "cuad-v1-caps", "maud-v1")
 # written by a builder as a sampled manual-audit aid, not an input or an output of the index

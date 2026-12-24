@@ -120,13 +120,16 @@ COUNTED = ex10.SERVICE_TYPES            # the reader's type calls that are count
 CALL_KEY = "same_services_or_technology_call"
 LICENCE_CALIBRATION = 41
 LICENCE_TYPES = ("licence", "licence-and-distribution")
+_SERVICES = {k: globals()[k] for k in ("READINGS", "CALIBRATION", "AUDIT", "SECOND", "SECOND_CALIBRATION",
+                                       "CORPUS_ID", "RUBRIC", "FAMILIES", "COUNTED", "CALL_KEY")}
 
 
 def use(name):
     """Switch the module to the licence set: its families, rubric, files and corpus id."""
+    g = globals()
+    g.update(_SERVICES)
     if name == "services":
         return
-    g = globals()
     for k in ("READINGS", "CALIBRATION", "AUDIT", "SECOND", "SECOND_CALIBRATION"):
         g[k] = g[k].replace("rega-", "rega-licence-")
     g.update(CORPUS_ID="edgar-rega-licence-2022", RUBRIC=licdist.RUBRIC,
@@ -352,8 +355,8 @@ def audit():
                       f"{ex10.MIN_EXPERT_YES} contracts in which CUAD's experts marked the term; both set "
                       "before any exhibit was read")
     a["read"] = summary()
-    a["read"]["note"] = ("counts of what the readings hold, for the record. They are not index positions: "
-                         "this lens has none")
+    a["read"]["note"] = ("counts of what the readings hold, for the record. Index positions are written by "
+                         "`build`, only for fields that pass both checks")
     if os.path.exists(SECOND):
         a["second_reading"] = second_check(a["passed"])
     with open(AUDIT, "w", encoding="utf-8") as fh:
@@ -371,12 +374,14 @@ def build(into):
         print("no field passed both the CUAD check and the second reading: no corpus is written")
         return {}
     readings = _load(READINGS)["readings"]
-    units = ex10.relationships(readings)
+    units = units_of(readings)
+    lic = COUNTED != ex10.SERVICE_TYPES
+    prefix = CORPUS_ID[:-len("-2022")]
     if len(units) < ex10.MIN_STRATUM:
         print(f"{len(units)} relationships, under {ex10.MIN_STRATUM}: no corpus is written")
         return {}
-    strata = {"all": units, "technology": [u for u in units if u["type"] == "technology"],
-              "other-services": [u for u in units if u["type"] == "other-services"]}
+    strata = {"all": units} | {t: [u for u in units if u["type"] == t]
+                               for t in (("licence",) if lic else ("technology", "other-services"))}
     strata = {k: v for k, v in strata.items() if k == "all" or len(v) >= ex10.MIN_STRATUM}
     with open(into or INDEX) as fh:
         known = yaml.safe_load(fh)["positions"]
@@ -393,7 +398,8 @@ def build(into):
                       "prevalence": round(yes / (yes + no), 4) if yes + no else None,
                       "wilson95": [round(lo, 4), round(hi, 4)]}
         pos = {"corpus": CORPUS_ID, "kind": "presence",
-               "short_description": f"{short} (agreements of Regulation A issuers, filed 2022 onward)",
+               "short_description": f"{short} ({'licence and distribution ' if lic else ''}agreements of "
+                                    "Regulation A issuers, filed 2022 onward)",
                "hypothesis": hyp, "strata": per,
                "caveat": (f"MODEL-READ. On {f['compared']} CUAD contracts read blind under the same rubric the "
                           f"reader agreed with CUAD's experts on {f['agreement']:.0%} (95% interval "
@@ -405,52 +411,60 @@ def build(into):
                           f"{s2['second_yes']}, both in {s2['both_yes']}); the figure is the first reader's "
                           "and disagreements were not adjudicated. The interval on the figure is sampling "
                           "error only. Material contracts that small companies filed with a Regulation A "
-                          "offering statement, found by the name of a services agreement: a small sample of "
-                          "small issuers, not all negotiated paper."),
+                          "offering statement, found by the name of a "
+                          + ("licence, distribution or supply" if lic else "services")
+                          + " agreement: a small sample of small issuers, not all negotiated paper."),
                "reader_check": {"agreement": f["agreement"], "compared": f["compared"],
                                 "false_yes": f["reader_yes_expert_no"], "false_no": f["reader_no_expert_yes"],
                                 "second_reader": {"exhibits": s2["compared"],
                                                   "pair_agreement": s2["pair_agreement"],
                                                   "positive_agreement": s2["positive_agreement"],
                                                   "agreement_with_cuad": s2["second_reader_agreement_with_cuad"]}}}
-        for near in (f"edgar-ex10-{key.replace('_', '-')}", twin):
+        slug = key.replace("_", "-")
+        for near in ((f"edgar-ld-{slug}",) if lic else ()) + (f"edgar-ex10-{slug}", twin):
             if near in known:
                 pos["see_also"] = near
                 break
         exs, seen = [], set()
         for u in sorted(units, key=lambda u: u["filed"], reverse=True):
             q = u["quotes"].get(key)
-            if q and len(exs) < 3 and not ex10.names_a_person(q["text"]):
+            # a party who is an individual may be the contract's defined term: no such quote is shown
+            withheld = "name withheld" in f"{u['supplier']} {u['customer']}"
+            if q and len(exs) < 3 and not withheld and not ex10.names_a_person(q["text"]):
                 seen.add(u["type"])
                 exs.append({"doc_id": q["doc_id"], "stratum": u["type"] if u["type"] in strata else "all",
                             "filer": u["filer"], "text": q["text"]})
         if exs:
             pos["exemplars"] = exs
-        positions[f"edgar-rega-{key.replace('_', '-')}"] = pos
+        positions[f"{prefix}-{slug}"] = pos
     n = len(units)
     withheld = sorted(set(FIELDS) - set(second["indexable"]))
     corpus = {
-        "name": "EDGAR services and technology agreements of Regulation A issuers, filed 2022 onward",
+        "name": ("EDGAR licence, distribution and supply agreements" if lic else
+                 "EDGAR services and technology agreements") + " of Regulation A issuers, filed 2022 onward",
         "measurement": "model-extracted",
         "citation": ("EX1A-6 material contracts filed with Form 1-A offering statements on SEC EDGAR since "
                      "2022-01-01, found by full-text search for the name of a services, licence, distribution "
                      "or supply agreement and screened by title (data/edgar-rega-manifest.yaml); read under "
-                     "references/ex10-reading-rubric.md; reader checked against CUAD (Hendrycks et al. 2021) "
+                     f"{RUBRIC}; reader checked against CUAD (Hendrycks et al. 2021) "
                      "and against a second reader of a different model"),
         "license": "facts extracted from public SEC filings; quotes are brief excerpts for audit",
         "n_documents": n,
-        "contract_type": "services and technology agreements filed as material contracts by Regulation A issuers",
+        "contract_type": ("licence, distribution and supply" if lic else "services and technology")
+        + " agreements filed as material contracts by Regulation A issuers",
         "exhibits_read": len(readings),
         "fields_passed": len(positions), "fields_failed": withheld,
         "strata_definitions": {
             "all": f"All {n} commercial relationships with governing terms on file",
+            **({"licence": "The reader called it a licence, alone or with distribution, "
+                           f"n={len(strata['licence'])}"} if "licence" in strata else {}),
             **({"technology": "Software, cloud, data, compute, platform or outsourced technology services, "
                               f"n={len(strata['technology'])}"} if "technology" in strata else {}),
             **({"other-services": "Other services (administration, management, marketing, broker-dealer and "
                                   f"transfer-agent services), n={len(strata['other-services'])}"}
                if "other-services" in strata else {})},
         "calibration_notes": [
-            "MODEL-READ: a model read each agreement in full under the EX-10 lens's rubric, CUAD's own category "
+            "MODEL-READ: a model read each agreement in full under " + ("the licence and distribution" if lic else "the EX-10") + " lens's rubric, CUAD's own category "
             "definitions. Every 'present' rests on a quote found verbatim in the filed text; a 'present' whose "
             "quote was not found is not counted. 'Absent' has no quote behind it and is the weaker call.",
             f"Two checks, both fixed beforehand. The reader read {a['contracts']} CUAD contracts blind: a field "
@@ -461,14 +475,19 @@ def build(into):
             f"and the second reader at {SECOND_FLOOR:.0%} against CUAD. Withheld: {', '.join(withheld)}.",
             f"SMALL: {n} relationships. An interval near the middle of the range is about 12 points either way.",
             "Population: contracts a company making a Regulation A offering (at most $75 million a year, no "
-            "reporting-company status needed) filed as material, found by the name of a services agreement. "
-            "The issuers are small, and some of the agreements are with an affiliate, a manager or an "
-            "offering platform. It is not the EX-10 population and not all "
-            "negotiated paper.",
+            "reporting-company status needed) filed as material, found by the name of a "
+            + ("licence, distribution or supply agreement. The issuers are small. It is not the population of "
+               "the licence and distribution lens (reporting companies' EX-10 exhibits) and not all negotiated "
+               "paper. The calibration contracts were read before by that lens; these readers read them afresh."
+               if lic else
+               "services agreement. The issuers are small, and some of the agreements are with an affiliate, a "
+               "manager or an offering platform. It is not the EX-10 population and not all negotiated paper."),
             "The unit is a relationship between two parties: several exhibits between them count once. Order "
-            "forms and statements of work filed without their governing terms are left out. Technology and "
-            "other services are the reader's own call; a stratum under 30 relationships is not published.",
-            "Compare with the edgar-ex10-* twin only loosely: those are reporting companies' EX-10 exhibits."],
+            "forms and statements of work filed without their governing terms are left out. "
+            + ("Licence, distribution and other commercial" if lic else "Technology and other services")
+            + " are the reader's own call; a stratum under 30 relationships is not published.",
+            "Compare with the " + ("edgar-ld-*" if lic else "edgar-ex10-*")
+            + " twin only loosely: those are reporting companies' EX-10 exhibits."],
     }
     if into:
         with open(into) as fh:

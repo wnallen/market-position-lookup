@@ -5,6 +5,34 @@ figures that moved. The canonical current version is the one named in `SKILL.md`
 name two working files, `references/corpus-roadmap.md` and `references/corpus-candidates.md`,
 that were not published; the candidates table in `README.md` carries their conclusions.
 
+- **v0.37.0** (2026-12-24) — Regulation A issuers' licence, distribution and supply agreements. 371 ->
+  379 positions, 25 -> 26 corpora. No existing count, percentage, gate or call moved.
+
+  - Rules committed before any reader opened an exhibit (`build_index_rega_edgar.py --set licence`): the
+    42 draftings titled as licence, collaboration or supply agreements, under
+    `references/licdist-reading-rubric.md`; two readers of different models, each blind to the other;
+    the first counted; the same pass rule and second-reading rules as v0.36.0; a corpus only with 30
+    relationships and a surviving field.
+  - Read: 41 exhibits (one is over the word limit) and 41 CUAD licence and distribution contracts.
+    Every CUAD contract with such a title had been read by the licence and distribution lens, so the
+    41 are a seeded draw read afresh; no earlier answer is used. All 302 'present' answers of the
+    first reader on the calibration contracts carry a quote found verbatim.
+  - First reader's type calls: 31 licence, 4 distribution, 1 both, 4 other commercial, 1 not
+    commercial. 38 relationships with governing terms (30 licences).
+  - Eight fields pass 90% against CUAD: anti-assignment 98%, insurance 98%, warranty duration 98%,
+    no-solicit of employees 100%, audit rights 95%, termination for convenience 95%, renewal term 93%,
+    uncapped liability 90%. The second reading withheld none (98% to 100% between the readers; the
+    second reader 90% to 100% against CUAD). The readers gave the same answer on 763 of 779 exhibit
+    answers and the same agreement type on 40 of 41.
+  - Corpus `edgar-rega-licence-2022`, counted from the first reader: anti-assignment 30 of 38 (79%), termination for convenience 19 (50%),
+    renewal term 16 (42%), audit rights 14 (37%), insurance 9 (24%),
+    uncapped liability 7 (18%), warranty duration 2 (5%), no-solicit of employees 1 (3%). Strata: all, and licence (30).
+  - Not indexed: cap on liability (88% against CUAD, and the readers agree on only 85%), exclusivity
+    83%, change of control and minimum commitment 85%, and seven more.
+  - The positions answer to `reg a licence ...`, sit in the `licence` context, and name their twin
+    in the licence and distribution lens by `see_also`. No exemplar is shown from an agreement whose
+    party is an individual.
+
 - **v0.36.0** (2026-12-24) — Regulation A issuers' services and technology agreements. 365 -> 371
   positions, 24 -> 25 corpora. No existing count, percentage, gate or call moved.
 

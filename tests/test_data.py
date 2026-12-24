@@ -613,78 +613,82 @@ class EdgarCorpora(unittest.TestCase):
         passed the CUAD check and the second reading, counted from the first reader's answers."""
         import build_index_ex10_edgar as ex10
         import build_index_rega_edgar as b
-        with open(b.MANIFEST) as f:
-            rows = {r["id"]: r for r in yaml.safe_load(f)["exhibits"]}
-        with open(b.READINGS) as f:
-            doc = yaml.safe_load(f)
-        readings = doc["readings"]
-        self.assertEqual(doc["agreements"], len(readings))
-        self.assertEqual(len({r["id"] for r in readings}), len(readings))
-        for r in readings:
-            row = rows[r["id"]]
-            self.assertNotIn("duplicate_of", row)
-            self.assertNotIn("same_form_as", row)
-            self.assertIn(row["family"], ("services-and-software", "other", "untitled"), r["id"])
-            self.assertEqual(set(r["answers"]), set(b.FIELDS), r["id"])
-            for key, v in r["answers"].items():
-                if v is True:
-                    self.assertTrue(r["quotes"].get(key), (r["id"], key))
-        with open(b.AUDIT) as f:
-            committed = json.load(f)
-        with open(b.CALIBRATION) as f:
-            calib = yaml.safe_load(f)["readings"]
-        fresh = ex10.audit_of(calib)
-        self.assertEqual(committed["fields"], json.loads(json.dumps(fresh["fields"])))
-        self.assertEqual(committed["read"]["fields"], json.loads(json.dumps(b.summary()["fields"])))
-        self.assertEqual(committed["contracts"], len(calib))
-        for key, a in committed["fields"].items():
-            self.assertEqual(a["passed"], a["agreement"] >= ex10.PASS_AGREEMENT
-                             and a["expert_yes_total"] >= ex10.MIN_EXPERT_YES, key)
-        self.assertEqual(committed["quotes"]["present_answers_quote_not_found"], 0)
-        # the second reading: every exhibit and calibration contract again, by another model
-        with open(b.SECOND) as f:
-            second = yaml.safe_load(f)["readings"]
-        with open(b.SECOND_CALIBRATION) as f:
-            calib2 = yaml.safe_load(f)["readings"]
-        self.assertEqual({r["id"] for r in second}, {r["id"] for r in readings})
-        self.assertEqual({r["title"] for r in calib2}, {r["title"] for r in calib})
-        self.assertFalse({r["reader_model"] for r in second} & {r["reader_model"] for r in readings})
-        for r in second:
-            for key, v in r["answers"].items():
-                if v is True:
-                    self.assertTrue(r["quotes"].get(key), (r["id"], key))
-        sr = committed["second_reading"]
-        self.assertEqual(sr, json.loads(json.dumps(b.second_check(committed["passed"]))))
-        cuad2 = ex10.audit_of(calib2)["fields"]
-        by2 = {r["id"]: r for r in second}
-        for key, f2 in sr["fields"].items():
-            pairs = [(r["answers"][key], by2[r["id"]]["answers"][key]) for r in readings]
-            pairs = [(x, y) for x, y in pairs if x in (True, False) and y in (True, False)]
-            self.assertEqual(f2["compared"], len(pairs), key)
-            self.assertEqual(f2["pair_agreement"], round(sum(x == y for x, y in pairs) / len(pairs), 4), key)
-            self.assertEqual(f2["second_reader_agreement_with_cuad"], cuad2[key]["agreement"], key)
-            ok = (f2["pair_agreement"] >= b.PAIR_AGREEMENT
-                  and (max(f2["first_yes"], f2["second_yes"]) < b.MIN_FOUND
-                       or f2["positive_agreement"] >= b.POSITIVE_AGREEMENT)
-                  and cuad2[key]["agreement"] >= b.SECOND_FLOOR)
-            self.assertEqual(f2["indexable"], ok and committed["fields"][key]["passed"], key)
-        indexable = sorted(k for k, f2 in sr["fields"].items() if f2["indexable"])
-        self.assertEqual(sorted(sr["indexable"]), indexable)
-        # the corpus is exactly those fields, counted from the first reader over the relationships
-        mine = {k: p for k, p in IX["positions"].items() if p["corpus"] == b.CORPUS_ID}
-        self.assertEqual(sorted(mine), sorted(f"edgar-rega-{k.replace('_', '-')}" for k in indexable))
-        units = ex10.relationships(readings)
-        self.assertEqual(C[b.CORPUS_ID]["n_documents"], len(units))
-        self.assertGreaterEqual(len(units), ex10.MIN_STRATUM)
-        for key in indexable:
-            p = mine[f"edgar-rega-{key.replace('_', '-')}"]
-            self.assertEqual(p["strata"]["all"]["present"], sum(1 for u in units if u["answers"][key] is True))
-            self.assertEqual(p["strata"]["all"]["absent"], sum(1 for u in units if u["answers"][key] is False))
-            self.assertIn("MODEL-READ", p["caveat"])
-            for s, v in p["strata"].items():
-                self.assertTrue(s == "all" or v["n"] + v["unclear_excluded"] >= ex10.MIN_STRATUM, (key, s))
-            for e in p.get("exemplars", []):
-                self.assertIn(e["doc_id"], rows)
+        self.addCleanup(b.use, "services")
+        for which in ("services", "licence"):
+            b.use(which)
+            prefix = b.CORPUS_ID[:-len("-2022")]
+            with open(b.MANIFEST) as f:
+                rows = {r["id"]: r for r in yaml.safe_load(f)["exhibits"]}
+            with open(b.READINGS) as f:
+                doc = yaml.safe_load(f)
+            readings = doc["readings"]
+            self.assertEqual(doc["agreements"], len(readings))
+            self.assertEqual(len({r["id"] for r in readings}), len(readings))
+            for r in readings:
+                row = rows[r["id"]]
+                self.assertNotIn("duplicate_of", row)
+                self.assertNotIn("same_form_as", row)
+                self.assertIn(row["family"], b.FAMILIES, r["id"])
+                self.assertEqual(set(r["answers"]), set(b.FIELDS), r["id"])
+                for key, v in r["answers"].items():
+                    if v is True:
+                        self.assertTrue(r["quotes"].get(key), (r["id"], key))
+            with open(b.AUDIT) as f:
+                committed = json.load(f)
+            with open(b.CALIBRATION) as f:
+                calib = yaml.safe_load(f)["readings"]
+            fresh = ex10.audit_of(calib)
+            self.assertEqual(committed["fields"], json.loads(json.dumps(fresh["fields"])))
+            self.assertEqual(committed["read"]["fields"], json.loads(json.dumps(b.summary()["fields"])))
+            self.assertEqual(committed["contracts"], len(calib))
+            for key, a in committed["fields"].items():
+                self.assertEqual(a["passed"], a["agreement"] >= ex10.PASS_AGREEMENT
+                                 and a["expert_yes_total"] >= ex10.MIN_EXPERT_YES, key)
+            self.assertEqual(committed["quotes"]["present_answers_quote_not_found"], 0)
+            # the second reading: every exhibit and calibration contract again, by another model
+            with open(b.SECOND) as f:
+                second = yaml.safe_load(f)["readings"]
+            with open(b.SECOND_CALIBRATION) as f:
+                calib2 = yaml.safe_load(f)["readings"]
+            self.assertEqual({r["id"] for r in second}, {r["id"] for r in readings})
+            self.assertEqual({r["title"] for r in calib2}, {r["title"] for r in calib})
+            self.assertFalse({r["reader_model"] for r in second} & {r["reader_model"] for r in readings})
+            for r in second:
+                for key, v in r["answers"].items():
+                    if v is True:
+                        self.assertTrue(r["quotes"].get(key), (r["id"], key))
+            sr = committed["second_reading"]
+            self.assertEqual(sr, json.loads(json.dumps(b.second_check(committed["passed"]))))
+            cuad2 = ex10.audit_of(calib2)["fields"]
+            by2 = {r["id"]: r for r in second}
+            for key, f2 in sr["fields"].items():
+                pairs = [(r["answers"][key], by2[r["id"]]["answers"][key]) for r in readings]
+                pairs = [(x, y) for x, y in pairs if x in (True, False) and y in (True, False)]
+                self.assertEqual(f2["compared"], len(pairs), key)
+                self.assertEqual(f2["pair_agreement"], round(sum(x == y for x, y in pairs) / len(pairs), 4), key)
+                self.assertEqual(f2["second_reader_agreement_with_cuad"], cuad2[key]["agreement"], key)
+                ok = (f2["pair_agreement"] >= b.PAIR_AGREEMENT
+                      and (max(f2["first_yes"], f2["second_yes"]) < b.MIN_FOUND
+                           or f2["positive_agreement"] >= b.POSITIVE_AGREEMENT)
+                      and cuad2[key]["agreement"] >= b.SECOND_FLOOR)
+                self.assertEqual(f2["indexable"], ok and committed["fields"][key]["passed"], key)
+            indexable = sorted(k for k, f2 in sr["fields"].items() if f2["indexable"])
+            self.assertEqual(sorted(sr["indexable"]), indexable)
+            # the corpus is exactly those fields, counted from the first reader over the relationships
+            mine = {k: p for k, p in IX["positions"].items() if p["corpus"] == b.CORPUS_ID}
+            self.assertEqual(sorted(mine), sorted(f"{prefix}-{k.replace('_', '-')}" for k in indexable))
+            units = b.units_of(readings)
+            self.assertEqual(C[b.CORPUS_ID]["n_documents"], len(units))
+            self.assertGreaterEqual(len(units), ex10.MIN_STRATUM)
+            for key in indexable:
+                p = mine[f"{prefix}-{key.replace('_', '-')}"]
+                self.assertEqual(p["strata"]["all"]["present"], sum(1 for u in units if u["answers"][key] is True))
+                self.assertEqual(p["strata"]["all"]["absent"], sum(1 for u in units if u["answers"][key] is False))
+                self.assertIn("MODEL-READ", p["caveat"])
+                for s, v in p["strata"].items():
+                    self.assertTrue(s == "all" or v["n"] + v["unclear_excluded"] >= ex10.MIN_STRATUM, (key, s))
+                for e in p.get("exemplars", []):
+                    self.assertIn(e["doc_id"], rows)
 
     def test_only_questions_that_passed_the_expert_check_are_indexed(self):
         import build_index_merger_edgar as b

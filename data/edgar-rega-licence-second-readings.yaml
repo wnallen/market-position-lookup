@@ -1,0 +1,2235 @@
+rubric: references/licdist-reading-rubric.md
+reader: a general-purpose model, one batch of documents per run, calibration contracts mixed in under neutral file
+  names; the SECOND reading of the same documents, by a reader of a different model
+answer_values: true = present, with a quote found verbatim in the document; false = absent; null = marked present
+  but the quote was not found, so not counted
+not_read: []
+frame: data/edgar-rega-manifest.yaml
+agreements: 41
+readings:
+- id: 0001193125-22-186332:d238852dex1a6matctrct1.htm
+  frame: rega
+  read: '2026-12-24'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  filer: Birgo Reiturn Fund Manager LLC
+  cik: 1904054
+  filed: '2022-06-30'
+  form: 1-A/A
+  exhibit: EX1A-6 MAT CTRCT
+  url: https://www.sec.gov/Archives/edgar/data/1904054/000119312522186332/d238852dex1a6matctrct1.htm
+  title: EX1A-6 MAT CTRCT 7 d238852dex1a6matctrct1.htm EXHIBIT 6B - LICENSE AGREEMENT WITH BIRGO
+  title_family: licence-collaboration-supply
+  words: 2945
+  agreement_type: licence
+  scope: full-agreement
+  supplier: Birgo Realty, LLC
+  customer: Birgo Reiturn Fund, LLC
+  agreement_year: 2022
+  governing_law: Delaware
+  answers:
+    cap_on_liability: false
+    uncapped_liability: false
+    audit_rights: true
+    anti_assignment: true
+    change_of_control: true
+    termination_for_convenience: true
+    renewal_term: false
+    insurance: false
+    exclusivity: false
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: true
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  quotes:
+    audit_rights: Licensee shall permit Licensor or its duly authorized representative, upon reasonable notice,
+      to inspect and review all business locations and materials of Licensee
+    anti_assignment: no Party to this Agreement may convey, assign or otherwise transfer any of its rights or obligations
+      under this Agreement, in whole or in part, without the prior written consent of the other Parties.
+    change_of_control: This Agreement may be terminated by Licensor upon ninety (90) days’ prior written notice
+      to Licensee at any time after a Change in Control of a Licensee.
+    termination_for_convenience: This Agreement may be terminated at anytime by Licensor or Licensee upon one hundred
+      twenty (120) days’ prior written notice to the other Party.
+    ip_ownership_assignment: in the event that a Licensee or any of their Permitted SubLicensee is deemed to own
+      any rights in the Licensed Trademarks, such Licensee hereby assigns, and shall cause its Permitted SubLicensee
+      to assign, such rights to the Licensor.
+    post_termination_services: Upon the termination of this Agreement for any reason, Licensee shall have sixty
+      (60) days (the “Wind-Down Period”) to wind-down, and to cause its Permitted SubLicensee to wind-down, all
+      use of the Licensed Trademarks
+  quotes_not_found: []
+- id: 0001933804-22-000006:rsepex6x6.htm
+  frame: rega
+  read: '2026-12-24'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  filer: RSE Portfolio, LLC
+  cik: 1933804
+  filed: '2022-11-17'
+  form: 1-A
+  exhibit: EX1A-6 MAT CTRCT
+  url: https://www.sec.gov/Archives/edgar/data/1933804/000193380422000006/rsepex6x6.htm
+  title: EX1A-6 MAT CTRCT 14 rsepex6x6.htm EXECUTING BROKER TOOLS LICENSE AGREEMENT
+  title_family: licence-collaboration-supply
+  words: 5554
+  agreement_type: licence
+  scope: full-agreement
+  supplier: Rally Holdings LLC
+  customer: Dalmore Group, LLC
+  agreement_year: 2022
+  governing_law: New York
+  answers:
+    cap_on_liability: true
+    uncapped_liability: false
+    audit_rights: true
+    anti_assignment: true
+    change_of_control: false
+    termination_for_convenience: true
+    renewal_term: false
+    insurance: false
+    exclusivity: false
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: true
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  quotes:
+    cap_on_liability: UNDER NO CIRCUMSTANCES WILL RALLY’S TOTAL LIABILITY OF ALL KINDS ARISING OUT OF OR RELATED
+      TO THIS AGREEMENT (INCLUDING BUT NOT LIMITED TO WARRANTY CLAIMS)
+    audit_rights: Dalmore will provide documentation regarding the security measures it has implemented and maintains
+      pursuant to this Section 2 and Annex 1 and will allow Rally to audit and test such measures.
+    anti_assignment: Neither party may assign its right, duties, and obligations under this Agreement without the
+      other party’s prior written consent, which consent will not be unreasonably withheld or delayed
+    termination_for_convenience: Rally may suspend access of any or all Authorized Users to the Tools without notice
+      to Dalmore at any time, and may terminate this Agreement for any reason upon written notice to Dalmore.
+    ip_ownership_assignment: Dalmore hereby assigns to Rally all right, title, and interest in and to the feedback,
+      and Rally is free to use the feedback without payment or restriction.
+    post_termination_services: Upon termination of this Agreement for any reason, at Rally’s request, Dalmore will
+      provide reasonable transition services to assist Rally in moving the Services to another provider
+  quotes_not_found: []
+- id: 0001683168-23-006484:autonomix_ex0608.htm
+  frame: rega
+  read: '2026-12-24'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  filer: Autonomix Medical, Inc.  (AMIX)
+  cik: 1617867
+  filed: '2023-09-15'
+  form: 1-A/A
+  exhibit: EX1A-6 MAT CTRCT
+  url: https://www.sec.gov/Archives/edgar/data/1617867/000168316823006484/autonomix_ex0608.htm
+  title: EX1A-6 MAT CTRCT 6 autonomix_ex0608.htm EXCLUSIVE LICENSE AGREEMENT DATED DECEMBER 21, 2021 BETWEEN AUTONOMIX
+    MEDICAL, INC. AND IMPULSE MEDICAL, INC
+  title_family: licence-collaboration-supply
+  words: 7964
+  agreement_type: licence
+  scope: full-agreement
+  supplier: AUTONOMIX MEDICAL, INC.
+  customer: IMPULSE MEDICAL, INC.
+  agreement_year: 2021
+  governing_law: Texas
+  answers:
+    cap_on_liability: true
+    uncapped_liability: false
+    audit_rights: false
+    anti_assignment: true
+    change_of_control: true
+    termination_for_convenience: true
+    renewal_term: false
+    insurance: false
+    exclusivity: true
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: true
+    minimum_commitment: false
+    ip_ownership_assignment: false
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  quotes:
+    cap_on_liability: (excluding incidental or consequential Damages suffered or incurred by Licensee directly (as
+      opposed to incidental or consequential Damages suffered or incurred by Third Parties who are, in turn, seeking
+      the same from Licensee
+    anti_assignment: neither this Agreement nor any rights or obligations hereunder may be assigned or otherwise
+      transferred by either Party without the prior written consent of the other Party
+    change_of_control: or (ii) enter into an agreement to complete or completes a Fundamental Transaction (each
+      a “ROFR Event”), then Licensor shall have the right to terminate this Agreement upon payment of the ROFR Event
+      Fee.
+    termination_for_convenience: Licensee may terminate this Agreement at any time by giving ninety (90) days written
+      notice to Licensor of its intention to terminate.
+    exclusivity: Licensor hereby grants to Licensee an exclusive (even with respect to Licensor), worldwide license
+      under the Licensed Patents, the Licensed Processes and the Licensed Technology
+    liquidated_damages: Licensor may terminate this Agreement any time prior to the two (2) year anniversary of
+      the Effective Date, upon payment of $14,000,000 (the “Early Termination Fee”) by Licensor to Licensee
+    post_termination_services: 'Upon any termination of this Agreement pursuant to this Article 6, and except as
+      provided herein to the contrary, all rights and obligations of the Parties hereunder shall cease, except that
+      the following rights and obligations shall survive:'
+  quotes_not_found: []
+- id: 0001683168-22-008560:genesis_ex0601.htm
+  frame: rega
+  read: '2026-12-24'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  filer: Genesis Electronics Group, Inc.
+  cik: 1302913
+  filed: '2022-12-21'
+  form: 1-A
+  exhibit: EX1A-6 MAT CTRCT
+  url: https://www.sec.gov/Archives/edgar/data/1302913/000168316822008560/genesis_ex0601.htm
+  title: EX1A-6 MAT CTRCT 15 genesis_ex0601.htm LICENSE AGREEMENT
+  title_family: licence-collaboration-supply
+  words: 2223
+  agreement_type: licence
+  scope: full-agreement
+  supplier: AVBJ, LLC
+  customer: GLID, LLC
+  agreement_year: 2022
+  governing_law: Utah
+  answers:
+    cap_on_liability: true
+    uncapped_liability: false
+    audit_rights: true
+    anti_assignment: true
+    change_of_control: true
+    termination_for_convenience: false
+    renewal_term: true
+    insurance: false
+    exclusivity: true
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: true
+    ip_ownership_assignment: false
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  quotes:
+    cap_on_liability: will be responsible for any injury to or death of persons or other living things or damage
+      to or destruction of property or any other loss, damage, or injury of any kind whatsoever (including special,
+      indirect, or consequential damages) resulting from Licensee’s use of the Proprietary Rights
+    audit_rights: Licensor shall have the right to order an independent audit of Licensee’s records not more than
+      twice per calendar year during the Term of this Agreement
+    anti_assignment: Licensee shall not assign or transfer its obligations under this Agreement without the prior
+      written consent of Licensor.
+    change_of_control: In the event of the sale of all or substantially all of Licensee’s assets, the transfer of
+      ownership of Licensee, or the consolidation or merger of Licensee with or into a third party and the third
+      party acquirer fails to pay the Royalty in full within two calendar quarters
+    renewal_term: shall be automatically renewed for successive one-year terms following the Initial Term (the “Additional
+      Term”).
+    exclusivity: Licensor grants Licensee and its Affiliates an exclusive license to make, use, sell, market, and
+      distribute products and services under the Proprietary Rights within the Territory.
+    minimum_commitment: If the Royalty paid to Licensor under this Agreement does not aggregate a minimum of $25,000
+      by the end of the Initial Term, Licensor may at its option terminate this Agreement
+    post_termination_services: Licensee hereby grants and agrees to grant Licensor a non-exclusive, irrevocable,
+      royalty-free, fully paid- up license to use, make, have made, import and/or sell Licensee Improvements outside
+      of the United States
+  quotes_not_found: []
+- id: 0001104659-22-037616:tm2210194d1_ex6-6.htm
+  frame: rega
+  read: '2026-12-24'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  filer: WING ZONE LABS, INC.
+  cik: 1918740
+  filed: '2022-03-25'
+  form: 1-A
+  exhibit: EX1A-6 MAT CTRCT
+  url: https://www.sec.gov/Archives/edgar/data/1918740/000110465922037616/tm2210194d1_ex6-6.htm
+  title: INTELLECTUAL PROPERTY LICENSE AGREEMENT
+  title_family: licence-collaboration-supply
+  words: 1357
+  agreement_type: licence
+  scope: full-agreement
+  supplier: WZ Franchise, LLC
+  customer: Future Labs IX, Inc.
+  agreement_year: null
+  governing_law: Nevada
+  answers:
+    cap_on_liability: false
+    uncapped_liability: false
+    audit_rights: false
+    anti_assignment: true
+    change_of_control: true
+    termination_for_convenience: false
+    renewal_term: false
+    insurance: false
+    exclusivity: false
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: false
+    post_termination_services: false
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  quotes:
+    anti_assignment: Licensee may not assign or transfer any of its rights or obligations under this Agreement other
+      than to one of its affiliates without Licensor's prior written consent.
+    change_of_control: Licensor may terminate this Agreement immediately upon written notice to Licensee if (a)
+      Licensee materially breaches this Agreement and fails to cure such breach within thirty (30) days after receiving
+      written notice thereof; or (b) Licensee ceases to be an affiliate of Licensor.
+  quotes_not_found: []
+- id: 0001683168-25-002717:stellar_ex0603.htm
+  frame: rega
+  read: '2026-12-24'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  filer: Stellar Spirits & Wines, Inc.
+  cik: 2064965
+  filed: '2025-04-22'
+  form: 1-A
+  exhibit: EX1A-6 MAT CTRCT
+  url: https://www.sec.gov/Archives/edgar/data/2064965/000168316825002717/stellar_ex0603.htm
+  title: EX1A-6 MAT CTRCT 9 stellar_ex0603.htm FIRST STEP BEVERAGE DISTRIBUTION AGREEMENT, BY AND BETWEEN THE COMPANY
+    AND FIRST STEP BEVERAGE DATED JULY 1, 2024
+  title_family: licence-collaboration-supply
+  words: 1060
+  agreement_type: distribution
+  scope: full-agreement
+  supplier: Stellar Spirits and Wines, Inc.
+  customer: First Step Beverage
+  agreement_year: 2024
+  governing_law: California
+  answers:
+    cap_on_liability: false
+    uncapped_liability: false
+    audit_rights: false
+    anti_assignment: false
+    change_of_control: false
+    termination_for_convenience: true
+    renewal_term: false
+    insurance: true
+    exclusivity: true
+    non_compete: false
+    no_solicit_of_employees: true
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: false
+    post_termination_services: false
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  quotes:
+    termination_for_convenience: Either party may terminate this agreement with a 30-day notice to the other party.
+    insurance: Supplier certifies that they will maintain general liability insurance (including product liability
+      insurance) providing coverage of at least $2,000,000 on an occurrence basis and in the aggregate.
+    exclusivity: Supplier hereby appoints Agent the exclusive right to act as representative for the Product(s)
+      in the territory.
+    no_solicit_of_employees: During the term of this agreement and each subsequent year period thereafter, Supplier
+      and Agent will not hire personnel from each other
+  quotes_not_found: []
+- id: 0001104659-22-087052:tm227970d2_ex6-3.htm
+  frame: rega
+  read: '2026-12-24'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  filer: Lift Aircraft Inc.
+  cik: 1889418
+  filed: '2022-08-08'
+  form: 1-A/A
+  exhibit: EX1A-6 MAT CTRCT
+  url: https://www.sec.gov/Archives/edgar/data/1889418/000110465922087052/tm227970d2_ex6-3.htm
+  title: PRODUCT SUPPLY AGREEMENT
+  title_family: licence-collaboration-supply
+  words: 4714
+  agreement_type: other-commercial
+  scope: full-agreement
+  supplier: Parazero Technologies Ltd.
+  customer: LIFT Aircraft Inc.
+  agreement_year: 2022
+  governing_law: Israel
+  answers:
+    cap_on_liability: true
+    uncapped_liability: false
+    audit_rights: false
+    anti_assignment: true
+    change_of_control: false
+    termination_for_convenience: true
+    renewal_term: false
+    insurance: false
+    exclusivity: false
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: true
+    minimum_commitment: true
+    ip_ownership_assignment: true
+    post_termination_services: true
+    warranty_duration: true
+    source_code_escrow: false
+    price_restrictions: true
+  quotes:
+    cap_on_liability: UNDER NO EVENT SHALL PARAZERO’S MAXIMUM CUMULATIVE LIABILITY IN CONNECTION WITH THIS AGREEMENT
+      AND/OR THE PRODUCTS EXCEED THE AGGREGATE AMOUNT ACTUALLY PAID BY CUSTOMER TO PARAZERO HEREUNDER IN THE 12
+      MONTH PERIOD
+    anti_assignment: Neither Party shall transfer, assign or pledge in any manner whatsoever any of its rights or
+      obligations under this Agreement without the other Party’s prior written consent
+    termination_for_convenience: Customer shall be entitled to terminate this Agreement for any reason (or for no
+      reason) by providing a prior written notice of 30 days to the other Party.
+    liquidated_damages: as its sole and exclusive remedy with respect to such delay, Customer shall be entitled
+      to receive a discount (or refund) of 5% of the Order total per additional full week of delay beyond the 30
+      days.
+    minimum_commitment: Customer agrees to order a minimum of such amount of Products per calendar year as shall
+      be set forth in binding 6-month forecasts
+    ip_ownership_assignment: regardless of whether Customer, its employees, contractors or others on its behalf
+      may have contributed to the conception, creation or development thereof, shall at all times remain with Parazero
+    post_termination_services: Upon termination or expiration of this Agreement for any reason, each Party shall
+      return to the other Party all Confidential Information provided by the other Party, including all copies or
+      embodiments thereof.
+    warranty_duration: each of the Products delivered hereunder shall be free from defects in material and workmanship,
+      for a period of twelve (12) months after delivery of such Product to Customer
+    price_restrictions: Parazero may change its prices of Products, at any time and at its sole discretion, and
+      in such event will provide an updated price list to Customer, however price increases are capped at a maximum
+      of 5% per year.
+  quotes_not_found: []
+- id: 0001654954-23-013057:versity_ex6f.htm
+  frame: rega
+  read: '2026-12-24'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  filer: Versity Invest, LLC
+  cik: 1968611
+  filed: '2023-10-18'
+  form: 1-A/A
+  exhibit: EX1A-6 MAT CTRCT.F
+  url: https://www.sec.gov/Archives/edgar/data/1968611/000165495423013057/versity_ex6f.htm
+  title: EX1A-6 MAT CTRCT.F 17 versity_ex6f.htm INTELLECTUAL PROPERTY LICENSE
+  title_family: licence-collaboration-supply
+  words: 1576
+  agreement_type: licence
+  scope: full-agreement
+  supplier: Versity Investments, LLC
+  customer: Versity Invest, LLC
+  agreement_year: 2022
+  governing_law: Delaware
+  answers:
+    cap_on_liability: false
+    uncapped_liability: false
+    audit_rights: false
+    anti_assignment: true
+    change_of_control: false
+    termination_for_convenience: false
+    renewal_term: false
+    insurance: false
+    exclusivity: false
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: true
+    post_termination_services: false
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  quotes:
+    anti_assignment: This Agreement may not be assigned by either Party without the prior written consent of the
+      other Party; provided that, without such consent, Licensee may transfer or assign this Agreement
+    ip_ownership_assignment: including the goodwill arising from such use, shall inure to the benefit of Licensor
+      or its affiliate(s) (as applicable).
+  quotes_not_found: []
+- id: 0001213900-24-091806:ea0218868ex6-1_jabez.htm
+  frame: rega
+  read: '2026-12-24'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  filer: Jabez Biosciences, Inc.
+  cik: 2038185
+  filed: '2024-10-29'
+  form: 1-A/A
+  exhibit: EX1A-6 MAT CTRCT
+  url: https://www.sec.gov/Archives/edgar/data/2038185/000121390024091806/ea0218868ex6-1_jabez.htm
+  title: EX1A-6 MAT CTRCT 4 ea0218868ex6-1_jabez.htm OHIO STATE INNOVATION FOUNDATION LICENSE AGREEMENT (REDACTED)
+  title_family: licence-collaboration-supply
+  words: 10482
+  agreement_type: licence
+  scope: full-agreement
+  supplier: Ohio State Innovation Foundation
+  customer: Jabez Biosciences, Inc.
+  agreement_year: 2024
+  governing_law: Ohio
+  answers:
+    cap_on_liability: true
+    uncapped_liability: true
+    audit_rights: true
+    anti_assignment: true
+    change_of_control: true
+    termination_for_convenience: true
+    renewal_term: false
+    insurance: true
+    exclusivity: true
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: true
+    ip_ownership_assignment: false
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  quotes:
+    cap_on_liability: IN NO EVENT SHALL OSIF, OSU, HENDRIX, OR THEIR RESPECTIVE AFFILIATES, OR THEIR RESPECTIVE
+      OFFICERS, DIRECTORS, EMPLOYEES, STUDENTS, TRUSTEES, AGENTS OR INDEPENDENT CONTRACTORS
+    uncapped_liability: OTHER THAN FOR LIABILITIES AGAINST LICENSEE FOR WHICH IT PROVIDES INDEMNIFICATION (SECTION
+      13) OR FOR MISUSE, MISAPPROPRIATION OR INFRINGEMENT OF OSIF’S OR HENDRIX’S INTELLECTUAL PROPERTY RIGHTS, LICENSEE
+    audit_rights: OSIF or its representatives, shall be permitted, at OSIF’s expense, to periodically examine and/or
+      audit the records required by Section 5.4 (“Examination”) during regular business hours, at Licensee’s and/or
+      its Sublicensee’s place of business,
+    anti_assignment: This Agreement is not assignable or otherwise transferable, including by operation of law,
+      merger or other business combination, by Licensee without the prior written consent of OSIF
+    change_of_control: This Agreement is not assignable or otherwise transferable, including by operation of law,
+      merger or other business combination, by Licensee without the prior written consent of OSIF
+    termination_for_convenience: Licensee, at its option, may terminate this Agreement by providing OSIF written
+      notice stating its reason for termination, and such termination shall become effective ninety (90) days after
+      receipt of such notice by OSIF.
+    insurance: Licensee shall, at its sole cost and expense, procure and maintain commercial general liability insurance
+      in commercially reasonable and appropriate amounts
+    exclusivity: exclusive license under Patent Rights in the Field of Use in the Territory to make, have made,
+      use, sell, offer for sale and import Licensed Product in the
+    minimum_commitment: Thirty (30) days prior to the first Contract Year following the First Commercial Sale each
+      Contract Year thereafter during the Term, Licensee shall pay OSIF a non-refundable minimum annual royalty
+      as follows
+    post_termination_services: Is terminated, then within forty-five days thereof, Licensee shall provide OSIF with
+      a copy of all data, including clinical data, owned or controlled by Licensee and/or Sublicensee(s) relating
+      to each Licensed Product
+  quotes_not_found: []
+- id: 0001096906-23-002279:sbt_ex6z3.htm
+  frame: rega
+  read: '2026-12-24'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  filer: SMART BIOMETRIC TECHNOLOGY, INC.
+  cik: 1998818
+  filed: '2023-11-28'
+  form: 1-A
+  exhibit: EX1A-6 MAT CTRCT
+  url: https://www.sec.gov/Archives/edgar/data/1998818/000109690623002279/sbt_ex6z3.htm
+  title: EX1A-6 MAT CTRCT 12 sbt_ex6z3.htm ISSUED PATENT LICENSE AGREEMENT BETWEEN THE COMPANY AND CHAYA HENDRICK
+  title_family: licence-collaboration-supply
+  words: 2628
+  agreement_type: licence
+  scope: full-agreement
+  supplier: an individual (name withheld)
+  customer: Smart Biometric Technology, Inc.
+  agreement_year: 2023
+  governing_law: Nevada
+  answers:
+    cap_on_liability: true
+    uncapped_liability: false
+    audit_rights: true
+    anti_assignment: true
+    change_of_control: false
+    termination_for_convenience: true
+    renewal_term: false
+    insurance: false
+    exclusivity: true
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: true
+    ip_ownership_assignment: false
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  quotes:
+    cap_on_liability: NEITHER PARTY SHALL BE LIABLE TO THE OTHER, ITS CUSTOMERS, THE USERS OF ANY LICENSED PRODUCTS
+      AND RELATED SERVICES, OR ANY THIRD PARTIES FOR ANY DIRECT, CONSEQUENTIAL, INCIDENTAL, INDIRECT, PUNITIVE OR
+      SPECIAL DAMAGES WHATSOEVER,
+    audit_rights: These records shall be available for examination during normal business hours by accountants representing
+      HENDRICK, who shall be entitled to perform an audit and to make copies and extracts
+    anti_assignment: Assignment – LICENSEE may not assign this Agreement.
+    termination_for_convenience: LICENSEE may terminate this Agreement by giving HENDRICK notice in writing at least
+      thirty (30) days in advance of the Effective Date of termination selected by LICENSEE.
+    exclusivity: HENDRICK hereby grants to LICENSEE exclusive rights to the Licensed Issued Patents, in the Licensed
+      Field of Use, to make, have made, use, offer for sale, sell, lease, rent and export Licensed Products and
+      Related Services
+    minimum_commitment: The grant of exclusive rights to the Licensed Issued Patents is subject to an “Annual Minimum
+      Patent Royalty Payment” of $50,000 for the initial one (1) year period
+    post_termination_services: LICENSEE agrees to provide HENDRICK, within thirty (30) days after the end of each
+      calendar quarter and within ten (10) days after the expiration or termination of this Agreement, a report
+      of the gross revenues
+  quotes_not_found: []
+- id: 0001104659-22-122722:tm2229852d1_ex6-1.htm
+  frame: rega
+  read: '2026-12-24'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  filer: Flower Turbines, Inc.
+  cik: 1739997
+  filed: '2022-11-29'
+  form: 1-A
+  exhibit: EX1A-6 MAT CTRCT
+  url: https://www.sec.gov/Archives/edgar/data/1739997/000110465922122722/tm2229852d1_ex6-1.htm
+  title: LICENSE AGREEMENT
+  title_family: licence-collaboration-supply
+  words: 2128
+  agreement_type: licence
+  scope: full-agreement
+  supplier: an individual (name withheld)
+  customer: Flower Turbines, Inc.
+  agreement_year: 2020
+  governing_law: Delaware
+  answers:
+    cap_on_liability: false
+    uncapped_liability: false
+    audit_rights: false
+    anti_assignment: false
+    change_of_control: false
+    termination_for_convenience: false
+    renewal_term: false
+    insurance: false
+    exclusivity: true
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: true
+    post_termination_services: false
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  quotes:
+    exclusivity: Licensor hereby grants to Licensee and Licensee hereby accepts from Licensor, an exclusive, worldwide,
+      royalty free license to use and commercialize the Licensed Intellectual Property during the Term
+    ip_ownership_assignment: To the extent any derivative works are created by Licensee, such derivative works shall
+      be deemed automatically assigned to Licensor.
+  quotes_not_found: []
+- id: 0001213900-25-100303:ea025809301ex6-2_wahed1.htm
+  frame: rega
+  read: '2026-12-24'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  filer: Wahed Real Estate Fund I LLC
+  cik: 2092195
+  filed: '2025-10-20'
+  form: 1-A
+  exhibit: EX1A-6 MAT CTRCT
+  url: https://www.sec.gov/Archives/edgar/data/2092195/000121390025100303/ea025809301ex6-2_wahed1.htm
+  title: EX1A-6 MAT CTRCT 7 ea025809301ex6-2_wahed1.htm FORM OF LICENSE AGREEMENT
+  title_family: licence-collaboration-supply
+  words: 6581
+  agreement_type: licence
+  scope: full-agreement
+  supplier: Wahed Inc.
+  customer: Wahed Real Estate Fund I LLC
+  agreement_year: 2025
+  governing_law: New York
+  answers:
+    cap_on_liability: true
+    uncapped_liability: true
+    audit_rights: false
+    anti_assignment: true
+    change_of_control: true
+    termination_for_convenience: true
+    renewal_term: false
+    insurance: true
+    exclusivity: false
+    non_compete: true
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: false
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  quotes:
+    cap_on_liability: To the fullest extent permitted by law, the Licensor shall not be liable to the Licensee for
+      any costs, expenses, loss or damage (whether direct, indirect or consequential, and whether economic or other)
+      arising from the Licensee’s exercise of the rights granted to it under this agreement.
+    uncapped_liability: Nothing in this agreement shall have the effect of excluding or limiting any liability for
+      death or personal injury caused by negligence.
+    anti_assignment: The Licensee shall not assign, transfer, mortgage, charge, delegate, declare a trust over or
+      deal in any other manner with any or all of its rights and obligations under this agreement without the prior
+      written consent of the Licensor.
+    change_of_control: (m) there is a change of Control of the Licensee.
+    termination_for_convenience: The Licensor shall have the right to terminate this agreement on giving the Licensee
+      not less than three months’ written notice of termination.
+    insurance: The Licensee shall, at its expense, carry product liability and comprehensive general liability insurance
+      coverage of an amount adequate to support its liabilities under this agreement.
+    non_compete: (b) actively seek orders for Licensed Products from outside the Territory; or (c) establish any
+      branch dealing in, or maintain any distribution depot for, Licensed Products outside the Territory.
+    post_termination_services: 'On termination of this agreement, the Licensee shall: (a) destroy or return to the
+      Licensor all documents and materials (and any copies) containing, reflecting, incorporating or based on the
+      Licensor’s Confidential Information;'
+  quotes_not_found: []
+- id: 0001671132-22-000005:pmrformlicense.htm
+  frame: rega
+  read: '2026-12-24'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  filer: Nuvus Gro Corp  (SONG)
+  cik: 1671132
+  filed: '2022-11-01'
+  form: 1-A
+  exhibit: EX1A-6 MAT CTRCT
+  url: https://www.sec.gov/Archives/edgar/data/1671132/000167113222000005/pmrformlicense.htm
+  title: 'EX1A-6 MAT CTRCT 6 pmrformlicense.htm EXHIBIT 6: FORM OF SONGWRITER, COMPOSER, PUBLISHER LICENSE AGREEMENT'
+  title_family: licence-collaboration-supply
+  words: 3310
+  agreement_type: licence
+  scope: full-agreement
+  supplier: null
+  customer: Pro Music Rights, LLC
+  agreement_year: null
+  governing_law: Florida
+  answers:
+    cap_on_liability: false
+    uncapped_liability: false
+    audit_rights: false
+    anti_assignment: true
+    change_of_control: false
+    termination_for_convenience: false
+    renewal_term: true
+    insurance: false
+    exclusivity: false
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: true
+    post_termination_services: false
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  quotes:
+    anti_assignment: No monies due or to become due to Owner shall be assignable, whether by way of assignment,
+      sale or power granted to an attorney-in-fact, without our prior written consent.
+    renewal_term: for a period commencing on the date hereof for two (2) years and continuing thereafter for additional
+      terms of two (2) years each unless terminated by either party
+    ip_ownership_assignment: Owner acknowledges that the rights obtained by Owner pursuant to this agreement constitute
+      rights to payment of money and that during the Period Society shall hold title to the performing rights granted
+      to us hereunder.
+  quotes_not_found: []
+- id: 0001683168-25-002717:stellar_ex0602.htm
+  frame: rega
+  read: '2026-12-24'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  filer: Stellar Spirits & Wines, Inc.
+  cik: 2064965
+  filed: '2025-04-22'
+  form: 1-A
+  exhibit: EX1A-6 MAT CTRCT
+  url: https://www.sec.gov/Archives/edgar/data/2064965/000168316825002717/stellar_ex0602.htm
+  title: EX1A-6 MAT CTRCT 8 stellar_ex0602.htm EXCLUSIVE DISTRIBUTION AGREEMENT BY AND BETWEEN THE COMPANY AND ARAGOPHENE,
+    INC., DATED FEBRUARY 25, 2025
+  title_family: licence-collaboration-supply
+  words: 3525
+  agreement_type: distribution
+  scope: full-agreement
+  supplier: Aragophene, Inc.
+  customer: Stellar Spirit & Wines, Inc.
+  agreement_year: 2025
+  governing_law: California
+  answers:
+    cap_on_liability: true
+    uncapped_liability: false
+    audit_rights: false
+    anti_assignment: true
+    change_of_control: true
+    termination_for_convenience: false
+    renewal_term: true
+    insurance: false
+    exclusivity: true
+    non_compete: true
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: true
+    ip_ownership_assignment: false
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: true
+  quotes:
+    cap_on_liability: Any liability of Company under this Agreement is expressly limited to the price paid by Distributor
+      for the Products involved.
+    anti_assignment: (iii) if Distributor assigns this Agreement without Company's prior written consent;
+    change_of_control: Company's prior written consent; (iv) upon substantial change in Distributor 's ownership;
+    renewal_term: and continue for 12 months, and shall be renewed for an unlimited number of one year terms thereafter,
+      provided both parties agree in writing and terms are met.
+    exclusivity: Company hereby appoints Distributor as Company's exclusive distributor of Products in the Territory,
+      and Distributor accepts that position.
+    non_compete: Distributor agrees that it will not distribute or represent any Products in the Territory which
+      compete directly or indirectly with the Products (e.g. Japan whiskey and or sake) during the term of this
+      Agreement
+    minimum_commitment: a minimum of 50,000 bottles of YAMAZAKURA blended whiskey, 300 bottles of Asaka single malt
+      whiskey, 12,000 bottles of Sasanokawa sake.
+    post_termination_services: If this Agreement is terminated due to no fault of the Company and there remains
+      any inventory in Company’s possession, Distributor shall be obligated to purchase such inventory at the market
+      rate.
+    price_restrictions: Company shall give written notice to Distributor of any price change at least 90 days prior
+      to the effective date thereof.
+  quotes_not_found: []
+- id: 0002077788-25-000006:materialcontractslicense.htm
+  frame: rega
+  read: '2026-12-24'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  filer: Buffalo Chip Global Inc.
+  cik: 2077788
+  filed: '2025-09-08'
+  form: 1-A/A
+  exhibit: EX1A-6 MAT CTRCT
+  url: https://www.sec.gov/Archives/edgar/data/2077788/000207778825000006/materialcontractslicense.htm
+  title: 'MATERIAL CONTRACTS: LICENSE'
+  title_family: licence-collaboration-supply
+  words: 12732
+  agreement_type: licence
+  scope: full-agreement
+  supplier: BUFFALO CHIP CAMPGROUND, LLC
+  customer: DOUBLE RAINBOW, LLC
+  agreement_year: 2025
+  governing_law: Delaware
+  answers:
+    cap_on_liability: true
+    uncapped_liability: false
+    audit_rights: true
+    anti_assignment: true
+    change_of_control: false
+    termination_for_convenience: false
+    renewal_term: true
+    insurance: true
+    exclusivity: true
+    non_compete: true
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: true
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  quotes:
+    cap_on_liability: All representations and warranties of either Party in this Agreement, as well av all indemnities,
+      shall survive the execution and delivery of this Agreement and be consummation of the transactions contemplated
+      hereby and remain effective for a period of three (3) years following termieation hereof.
+    audit_rights: Liconsor and its designated agents shall have the right, at Licensor's expense, to have an annual
+      independent audit made of the books of Licensee tolely to verify the amount of Gross Revenues
+    anti_assignment: to non-Affiliate third parties with Licensor's prior written consent, which consent shall not
+      be unreasonably withheld, delayed or conditioned.
+    renewal_term: The License shall be for a term of ninety-nine years (99 years) and shall be automatically renewed
+      for similar sukcessive terms upon the last day of the then expiring Term period
+    insurance: Licensee shall procure and maintain in full force and effect (A) for the entire Term, if any such
+      policy is occurrence-based; and/oh (B) for the Term plus thirty-six (36) months, if any such policy is claims-based,
+      reasonable and customary insurance for the types of activities contemplated hereunder
+    exclusivity: neither Licensor nor its Affiliates shall at any time during the Term, exercise or license, assign,
+      sell or allow to any other person or entity the right to use qhe Licensed Properties in a similar manner or
+      project to the Licensee's Project inside the Territory,
+    non_compete: Licensor agrees to honor a protective zonk of non-competition and never open or sublicense its
+      Business License properties for any project similar to the Licensee's Project
+    ip_ownership_assignment: Each Party shall cooperate with the other Party to effectuate the registration of any
+      New Marks in Licensor’s name with thi USPTO or any trademark office
+    post_termination_services: Within one (I) year of any termination of this Agreement. each Party shall phase
+      out all use by that Party of the respective Licensed Mvrks, and during the phase-out, each Party shall have
+      the right to exhaust any materials then in its possession and/or on order bearing a Licensed Mark.
+  quotes_not_found: []
+- id: 0001213900-23-069069:ea183854ex6-3_arrived.htm
+  frame: rega
+  read: '2026-12-24'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  filer: Arrived SFR Genesis Fund, LLC
+  cik: 1982615
+  filed: '2023-08-21'
+  form: 1-A
+  exhibit: EX1A-6 MAT CTRCT
+  url: https://www.sec.gov/Archives/edgar/data/1982615/000121390023069069/ea183854ex6-3_arrived.htm
+  title: EX1A-6 MAT CTRCT 8 ea183854ex6-3_arrived.htm FORM OF LICENSE AGREEMENT
+  title_family: licence-collaboration-supply
+  words: 2049
+  agreement_type: licence
+  scope: full-agreement
+  supplier: Arrived Holdings, Inc.
+  customer: Arrived SFR Genesis Fund, LLC
+  agreement_year: 2023
+  governing_law: Delaware
+  answers:
+    cap_on_liability: false
+    uncapped_liability: false
+    audit_rights: false
+    anti_assignment: true
+    change_of_control: false
+    termination_for_convenience: true
+    renewal_term: false
+    insurance: false
+    exclusivity: false
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: true
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  quotes:
+    anti_assignment: Neither party may assign, delegate or otherwise transfer this Agreement or any of its rights
+      or obligations hereunder without the prior written consent of the other party.
+    termination_for_convenience: This Agreement may be terminated by Licensor for any reason upon 30 days’ written
+      notice to the Company.
+    ip_ownership_assignment: ownership of such goodwill shall rest in Licensor, and is otherwise hereby assigned
+      by the Company, without need for any other action by any party.
+    post_termination_services: Upon termination of this Agreement and after a period of thirty (30) days to ramp
+      down the Company’s use of the Licensed Mark (the “Ramp Down Period”), the Company shall promptly discontinue
+      all use
+  quotes_not_found: []
+- id: 0001575872-22-000042:lqrh001_ex6-3.htm
+  frame: rega
+  read: '2026-12-24'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  filer: LQR House Inc.  (LQR)
+  cik: 1843165
+  filed: '2022-01-25'
+  form: 1-A
+  exhibit: EX1A-6 MAT CTRCT
+  url: https://www.sec.gov/Archives/edgar/data/1843165/000157587222000042/lqrh001_ex6-3.htm
+  title: EXCLUSIVE LICENSE AGREEMENT
+  title_family: licence-collaboration-supply
+  words: 1208
+  agreement_type: licence
+  scope: full-agreement
+  supplier: DOLLINGER INNOVATIONS INC
+  customer: DOLLINGER HOLDINGS LLC
+  agreement_year: 2020
+  governing_law: Florida
+  answers:
+    cap_on_liability: false
+    uncapped_liability: false
+    audit_rights: false
+    anti_assignment: false
+    change_of_control: false
+    termination_for_convenience: true
+    renewal_term: false
+    insurance: false
+    exclusivity: true
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: false
+    post_termination_services: false
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  quotes:
+    termination_for_convenience: Licensor may terminate this Agreement, without cause and for any reason, upon 30
+      days' notice to the other party to this Agreement, in writing
+    exclusivity: Licensor grants and agrees to grant to Licensee an exclusive license to Licensee to enable Licensee
+      to use the Intellectual Property Rights
+  quotes_not_found: []
+- id: 0001213900-22-010145:ea154005ex6-3_landaapp3.htm
+  frame: rega
+  read: '2026-12-24'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  filer: Landa App 3 LLC
+  cik: 1886606
+  filed: '2022-03-02'
+  form: 1-A
+  exhibit: EX1A-6 MAT CTRCT
+  url: https://www.sec.gov/Archives/edgar/data/1886606/000121390022010145/ea154005ex6-3_landaapp3.htm
+  title: EX1A-6 MAT CTRCT 11 ea154005ex6-3_landaapp3.htm LANDA MOBILE APP LICENSE AGREEMENT
+  title_family: licence-collaboration-supply
+  words: 1695
+  agreement_type: licence
+  scope: full-agreement
+  supplier: Landa Holdings, Inc.
+  customer: Landa App 3 LLC and its registered series
+  agreement_year: 2022
+  governing_law: Delaware
+  answers:
+    cap_on_liability: false
+    uncapped_liability: false
+    audit_rights: false
+    anti_assignment: true
+    change_of_control: true
+    termination_for_convenience: true
+    renewal_term: false
+    insurance: false
+    exclusivity: false
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: false
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  quotes:
+    anti_assignment: no Licensee may assign, delegate, sublicense, or otherwise encumber its rights or obligations
+      under this Agreement in any manner, whether by operation of law or otherwise, absent the prior written consent
+      of Licensor
+    change_of_control: no Licensee may assign, delegate, sublicense, or otherwise encumber its rights or obligations
+      under this Agreement in any manner, whether by operation of law or otherwise, absent the prior written consent
+      of Licensor
+    termination_for_convenience: (iv) ninety (90) days after Licensor provides such Licensee with written notice
+      of termination for any or no reason in Licensor’s sole discretion.
+    post_termination_services: During and after the term of this License, no Licensee shall adopt, use or attempt
+      to register any name, brand, logo, mark or other identifier, or perform any act, that Licensee reasonably
+      believes is likely to disparage such the Landa Mobile App.
+  quotes_not_found: []
+- id: 0001213900-22-050572:ea164676ex6-1_mavericklife.htm
+  frame: rega
+  read: '2026-12-24'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  filer: Maverick Lifestyle Inc.
+  cik: 1934836
+  filed: '2022-08-23'
+  form: 1-A
+  exhibit: EX1A-6 MAT CTRCT
+  url: https://www.sec.gov/Archives/edgar/data/1934836/000121390022050572/ea164676ex6-1_mavericklife.htm
+  title: EX1A-6 MAT CTRCT 8 ea164676ex6-1_mavericklife.htm MVRK FARMS - NORTH CAROLINA TOBACCO MANUFACTURING - MANUFACTURING
+    AND DISTRIBUTION MEMORANDUM
+  title_family: licence-collaboration-supply
+  words: 63
+  agreement_type: distribution
+  scope: full-agreement
+  supplier: MVRK Farms LLC
+  customer: North Carolina Tobacco Manufacturing LLC
+  agreement_year: 2020
+  governing_law: null
+  answers:
+    cap_on_liability: false
+    uncapped_liability: false
+    audit_rights: false
+    anti_assignment: false
+    change_of_control: false
+    termination_for_convenience: false
+    renewal_term: false
+    insurance: false
+    exclusivity: false
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: false
+    post_termination_services: false
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  quotes: {}
+  quotes_not_found: []
+- id: 0001829126-22-008698:aerisbiotechno_ex6-2.htm
+  frame: rega
+  read: '2026-12-24'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  filer: Aeris Biotechnologies, Inc.
+  cik: 1907923
+  filed: '2022-04-25'
+  form: 1-A
+  exhibit: EX1A-6 MAT CTRCT
+  url: https://www.sec.gov/Archives/edgar/data/1907923/000182912622008698/aerisbiotechno_ex6-2.htm
+  title: WORLDWIDE EXCLUSIVE LICENSE AGREEMENT
+  title_family: licence-collaboration-supply
+  words: 3089
+  agreement_type: licence
+  scope: full-agreement
+  supplier: EVOLUTION BIOTECHNOLOGIES LIMITED
+  customer: AERIS BIOTECHNOLOGIES INC.
+  agreement_year: 2021
+  governing_law: Delaware
+  answers:
+    cap_on_liability: true
+    uncapped_liability: false
+    audit_rights: false
+    anti_assignment: true
+    change_of_control: false
+    termination_for_convenience: false
+    renewal_term: false
+    insurance: false
+    exclusivity: true
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: true
+    post_termination_services: false
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  quotes:
+    cap_on_liability: IN NO EVENT SHALL A PARTY BE LIABLE FOR SPECIAL, INCIDENTAL OR CONSEQUENTIAL DAMAGES ARISING
+      OUT OF THIS AGREEMENT OR THE EXERCISE OF ITS RIGHTS HEREUNDER.
+    anti_assignment: Neither this Agreement nor any right or obligation hereunder may be assigned or delegated,
+      in whole or in part, by either party without the expressed written consent of the other
+    exclusivity: the Licensor hereby grants an exclusive, unlimited license to the Licensee on the License Effective
+      Date hereof
+    ip_ownership_assignment: to the intent that the grant of any patents or similar protection shall be in the name
+      of and vest in the Licensee;
+  quotes_not_found: []
+- id: 0001477932-22-007007:careerlink_ex61.htm
+  frame: rega
+  read: '2026-12-24'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  filer: Careerlink Holdings, Inc
+  cik: 1919238
+  filed: '2022-09-19'
+  form: 1-A
+  exhibit: EX1A-6 MAT CTRCT.1
+  url: https://www.sec.gov/Archives/edgar/data/1919238/000147793222007007/careerlink_ex61.htm
+  title: EX1A-6 MAT CTRCT.1 7 careerlink_ex61.htm LICENSE AGREEMENT
+  title_family: licence-collaboration-supply
+  words: 1583
+  agreement_type: licence
+  scope: full-agreement
+  supplier: HAPPY Holdings, LLC
+  customer: Careerlink, LLC
+  agreement_year: 2020
+  governing_law: Washington
+  answers:
+    cap_on_liability: true
+    uncapped_liability: false
+    audit_rights: false
+    anti_assignment: true
+    change_of_control: true
+    termination_for_convenience: true
+    renewal_term: true
+    insurance: false
+    exclusivity: true
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: false
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  quotes:
+    cap_on_liability: NEITHER HAPPY NOR ANY OF ITS OWNERS SHALL BE LIABLE TO CAREERLINK OR ITS CUSTOMERS (WHETHER
+      UNDER CONTRACT, NEGLIGENCE, STRICT LIABILITY OR ANY OTHER LEGAL OR EQUITABLE THEORY) FOR ANY SPECIAL, INCIDENTAL
+      OR CONSEQUENTIAL DAMAGES OR LOST PROFITS
+    anti_assignment: Neither this Agreement nor any other rights hereunder shall be assigned or otherwise transferred
+      in any manner by either party without the prior written consent of the other party.
+    change_of_control: but only if such successor agrees in writing to be bound by all the terms and conditions
+      of this Agreement, which writing is provided to the other party hereto.
+    termination_for_convenience: This Agreement will remain in effect until either party gives ninety (90) days’
+      written notice to the other party.
+    renewal_term: The Agreement shall automatically renew for annual extensions thereafter unless terminated as
+      provided herein.
+    exclusivity: HAPPY hereby grants to Careerlink a limited, non-transferable, exclusive, sub-licensable, right
+      and license to use the Software to be used worldwide.
+    post_termination_services: In the event of termination of this Agreement Careerlink shall return to HAPPY all
+      the Software and other materials (including all copies) in its possession or control relating to the Software.
+  quotes_not_found: []
+- id: 0001829126-22-003016:magfast_ex1a-6a.htm
+  frame: rega
+  read: '2026-12-24'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  filer: MAGFAST LLC
+  cik: 1719420
+  filed: '2022-02-04'
+  form: 1-A
+  exhibit: EX1A-6 MAT CTRCT
+  url: https://www.sec.gov/Archives/edgar/data/1719420/000182912622003016/magfast_ex1a-6a.htm
+  title: INTELLECTUAL PROPERTY LICENSE AGREEMENT
+  title_family: licence-collaboration-supply
+  words: 3344
+  agreement_type: licence
+  scope: full-agreement
+  supplier: MISCHIEVOUS LLC and an individual (name withheld)
+  customer: MAGFAST LLC
+  agreement_year: 2020
+  governing_law: Delaware
+  answers:
+    cap_on_liability: false
+    uncapped_liability: false
+    audit_rights: true
+    anti_assignment: false
+    change_of_control: false
+    termination_for_convenience: false
+    renewal_term: false
+    insurance: false
+    exclusivity: true
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: true
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  quotes:
+    audit_rights: allow Licensor (or its representatives) the right to inspect the premises of Licensee and its
+      affiliates for the purpose of observing and inspecting the use of the Licensed Material.
+    exclusivity: Licensor hereby grants to Licensee, and Licensee hereby accepts, the exclusive right, license and
+      privilege to the Licensed Material
+    ip_ownership_assignment: any derivative uses of the Licensed Material related to Licensed Products including
+      products which are derived from or substantially based upon Licensor’s Licensed Material shall be deemed to
+      be Licensed Material
+    post_termination_services: Upon termination of this Agreement, Licensee shall promptly discontinue any and all
+      use of the Licensed Material set forth on Exhibit A
+  quotes_not_found: []
+- id: 0001683168-23-006484:autonomix_ex0609.htm
+  frame: rega
+  read: '2026-12-24'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  filer: Autonomix Medical, Inc.  (AMIX)
+  cik: 1617867
+  filed: '2023-09-15'
+  form: 1-A/A
+  exhibit: EX1A-6 MAT CTRCT
+  url: https://www.sec.gov/Archives/edgar/data/1617867/000168316823006484/autonomix_ex0609.htm
+  title: EX1A-6 MAT CTRCT 7 autonomix_ex0609.htm EXCLUSIVE LICENSE TERMINATION AGREEMENT DATED JULY 7, 2023 BETWEEN
+    AUTONOMIX MEDICAL, INC. AND IMPULSE MEDICAL, INC
+  title_family: licence-collaboration-supply
+  words: 15441
+  agreement_type: not-commercial
+  scope: full-agreement
+  supplier: null
+  customer: null
+  agreement_year: 2023
+  governing_law: New York
+  answers:
+    cap_on_liability: true
+    uncapped_liability: false
+    audit_rights: false
+    anti_assignment: true
+    change_of_control: true
+    termination_for_convenience: false
+    renewal_term: false
+    insurance: false
+    exclusivity: false
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: true
+    minimum_commitment: false
+    ip_ownership_assignment: false
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  quotes:
+    cap_on_liability: a Holder’s aggregate liability pursuant to this subsection (e) and subsection (g) shall be
+      limited to the net amount received by the Holder from the sale of the Registrable Securities.
+    anti_assignment: (ii) such Holder gives prior written notice to Autonomix at least ten days prior to the Filing
+      Date; and (iii) such transferee agrees to comply with the terms and provisions of this Agreement
+    change_of_control: The Company shall cause any successor entity in a Fundamental Transaction in which the Company
+      is not the survivor (the “Successor Entity”) to assume in writing all of the obligations of the Company under
+      this Warrant
+    liquidated_damages: the Company shall pay to the Holder, in cash, as liquidated damages and not as a penalty,
+      for each $1,000 of Warrant Shares subject to such exercise
+    post_termination_services: provided that the provisions of Section 7.1 (Confidential Information) and Article
+      5 (Indemnity) shall survive termination of the License Agreement.
+  quotes_not_found: []
+- id: 0001671132-22-000005:businesslicenseag.htm
+  frame: rega
+  read: '2026-12-24'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  filer: Nuvus Gro Corp  (SONG)
+  cik: 1671132
+  filed: '2022-11-01'
+  form: 1-A
+  exhibit: EX1A-6 MAT CTRCT
+  url: https://www.sec.gov/Archives/edgar/data/1671132/000167113222000005/businesslicenseag.htm
+  title: 'EX1A-6 MAT CTRCT 7 businesslicenseag.htm EXHIBIT 6B: FORM OF BUSINESS LICENSE AGREEMENT'
+  title_family: licence-collaboration-supply
+  words: 2836
+  agreement_type: licence
+  scope: full-agreement
+  supplier: PRO MUSIC RIGHTS, LLC
+  customer: null
+  agreement_year: 2021
+  governing_law: null
+  answers:
+    cap_on_liability: false
+    uncapped_liability: false
+    audit_rights: false
+    anti_assignment: true
+    change_of_control: false
+    termination_for_convenience: false
+    renewal_term: true
+    insurance: false
+    exclusivity: false
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: true
+    minimum_commitment: true
+    ip_ownership_assignment: false
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  quotes:
+    anti_assignment: This license is not assignable or transferable by operation of law or otherwise, and is limited
+      to the Licensee and to the business location.
+    renewal_term: and shall automatically renew thereafter for additional terms of one (1) year each unless terminated
+      by either party by giving notice of termination to the other party no later than ninety (90) days prior to
+      the end of the initial or any renewal term.
+    liquidated_damages: PRO will charge Licensee a daily fee equal to 10% of the Base Licensing Fee until Licensee
+      comes into compliance and submits the Musical Work Usage Report.
+    minimum_commitment: Each business location must be reported as detailed below and a minimum base licensing fee
+      shall apply.
+    post_termination_services: In this event of such termination, PRO shall refund to Licensee any unearned license
+      fees paid in advance.
+  quotes_not_found: []
+- id: 0001213900-25-084445:ea025575701ex6-4_central.htm
+  frame: rega
+  read: '2026-12-24'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  filer: Central RoRo, LLC
+  cik: 1991899
+  filed: '2025-09-04'
+  form: 1-A
+  exhibit: EX1A-6 MAT CTRCT
+  url: https://www.sec.gov/Archives/edgar/data/1991899/000121390025084445/ea025575701ex6-4_central.htm
+  title: EX1A-6 MAT CTRCT 9 ea025575701ex6-4_central.htm OPTION AGREEMENT AND LICENSE AGREEMENT BETWEEN BREAKOUT
+    1976, LLC AND ATARI INTERACTIVE, INC. DATED DECEMBER 27, 2019
+  title_family: licence-collaboration-supply
+  words: 8518
+  agreement_type: licence
+  scope: full-agreement
+  supplier: Atari Interactive, Inc.
+  customer: Breakout 1976, LLC
+  agreement_year: 2020
+  governing_law: Arizona
+  answers:
+    cap_on_liability: true
+    uncapped_liability: true
+    audit_rights: true
+    anti_assignment: false
+    change_of_control: false
+    termination_for_convenience: false
+    renewal_term: true
+    insurance: false
+    exclusivity: true
+    non_compete: true
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: true
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  quotes:
+    cap_on_liability: SHAREHOLDERS, EMPLOYEES, AGENTS, INDEPENDENT CONTRACTORS, REPRESENTATIVES OR AFFil .. IATES
+      FOR ANY CONSEQUENTIAL OR INCIDENTAL DAMAGES, LOST PROFITS, ANTICIPATED INCOME OR PROFITS, SPECIAL, EXEMPLARY,
+      OR PUNITIVE DAMAGES
+    uncapped_liability: PROVIDED, HOWEVER, THAT THERE SHALL BE NO LIMITATION OF ACTUAL DAMAGES . TIIB FOREGOING
+      SHALL NOT APPLY, AND NOTiilNG CONTAJNED HEREIN SHALL BB DEEMED TO LIMIT, ANY INDEMNTIY OBLIGATION FOR TIIlRD
+      PARTY CLAIMS
+    audit_rights: Atari shall be entitled to inspect any Atari Hotel operated or sublicensed by Licensee periodically
+      to determine whether the Licensee or sublicensee is operating and maintaining each Hotel in compliance with
+      this Agreement
+    renewal_term: Licensee shall have the option to extend the Initial Term for any or all of the eight ( 8 ) Areas
+      .
+    exclusivity: Atari agrees that throughout the term of this Agreement, Licensee shall have the exclusive right
+      to build an Atari Hotel in the Areas for three ( 3 ) y � as ftom the date of the Agreement (the"Initial
+    non_compete: During the Exclusivity Period, Atari will not (i) grant a right or license to use the licensed
+      Atari Trademark in connection with hotel or lodging services in theAreas to anyotherparty ; {ii) operat �
+      licenseor manage any hotels in the Areasusing theLicensed Atari Trademark
+    ip_ownership_assignment: will vest exclusively in, and are hereby irrevocably transferred and assigned to Licensee
+      in perpetuity
+    post_termination_services: Licensee shall havea reasonable amount of time, and in no event lessthan one - hundred
+      twenty ( 120 ) days but nomore than twelve (12) months, to cease all use of the Atari Intellectual
+  quotes_not_found: []
+- id: 0001575872-22-000042:lqrh001_ex6-4.htm
+  frame: rega
+  read: '2026-12-24'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  filer: LQR House Inc.  (LQR)
+  cik: 1843165
+  filed: '2022-01-25'
+  form: 1-A
+  exhibit: EX1A-6 MAT CTRCT
+  url: https://www.sec.gov/Archives/edgar/data/1843165/000157587222000042/lqrh001_ex6-4.htm
+  title: PRODUCT DISTRIBUTION AGREEMENT
+  title_family: licence-collaboration-supply
+  words: 2501
+  agreement_type: distribution
+  scope: full-agreement
+  supplier: Dollinger Holdings LLC
+  customer: Country Wine & Spirits, LLC
+  agreement_year: 2020
+  governing_law: Florida
+  answers:
+    cap_on_liability: false
+    uncapped_liability: false
+    audit_rights: true
+    anti_assignment: true
+    change_of_control: false
+    termination_for_convenience: true
+    renewal_term: true
+    insurance: false
+    exclusivity: false
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: false
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  quotes:
+    audit_rights: Client may inspect Agency's books and records to the extent reasonably required to confirm that
+      Agency has paid to Agency the compensation due under Paragraph 2.
+    anti_assignment: (b) Agency may not delegate his obligations hereunder except with the prior written consent
+      of Client.
+    termination_for_convenience: (3) WITHOUT CAUSE. Without cause or breach by Agency, by delivering to Agency a
+      written notice of termination that specifies the termination date (not sooner than thirty (30) days following
+      delivery of such notice).
+    renewal_term: The Agreement will automatically renew for successive (1) year periods thereafter
+    post_termination_services: Agency shall continue to be obligated to pay Client for all compensation accrued
+      under Paragraph 2, above, with respect to all periods for which Products were sold.
+  quotes_not_found: []
+- id: 0001213900-25-048870:ea024318701ex6-19_promicell.htm
+  frame: rega
+  read: '2026-12-24'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  filer: Promicell, Inc.
+  cik: 2055281
+  filed: '2025-05-29'
+  form: 1-A
+  exhibit: EX1A-6 MAT CTRCT
+  url: https://www.sec.gov/Archives/edgar/data/2055281/000121390025048870/ea024318701ex6-19_promicell.htm
+  title: EX1A-6 MAT CTRCT 27 ea024318701ex6-19_promicell.htm LICENSE AGREEMENT, DATED JANUARY 19, 2023, BETWEEN
+    FRED HUTCHINSON CANCER CENTER, AND PROMICELL, INC
+  title_family: licence-collaboration-supply
+  words: 15057
+  agreement_type: licence
+  scope: full-agreement
+  supplier: Fred Hutchinson Cancer Center
+  customer: PromiCell, Inc.
+  agreement_year: 2023
+  governing_law: Washington
+  answers:
+    cap_on_liability: true
+    uncapped_liability: false
+    audit_rights: true
+    anti_assignment: true
+    change_of_control: false
+    termination_for_convenience: true
+    renewal_term: false
+    insurance: true
+    exclusivity: true
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: false
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  quotes:
+    cap_on_liability: IN NO EVENT WILL FRED HUTCH’S AND ITS AFFILIATES’ TOTAL AND CUMULATIVE LIABILITY TOGETHER
+      OF ANY KIND, EVEN FOR DIRECT DAMAGES, ARISING OUT OF OR IN CONNECTION WITH THIS AGREEMENT
+    audit_rights: Fred Hutch shall have the right to audit, or have an agent, accountant or other representative,
+      audit such books, records and all other material documentation of Company and its Affiliates and Sublicensees
+    anti_assignment: Neither this Agreement nor any of the rights or obligations hereunder may be assigned or otherwise
+      transferred in whole or in part by Company, without the prior written consent of Fred Hutch
+    termination_for_convenience: Company may terminate this Agreement at any time by providing at least sixty (60)
+      days’ written notice to Fred Hutch.
+    insurance: Such policy will name Fred Hutch as an additional insured and require at least fifteen (15) days’
+      notice to Fred Hutch prior to any cancellation or material change.
+    exclusivity: solely within the Territory and solely in the Field of Use, (a) an exclusive license under the
+      Licensed Patents and (b) a non-exclusive license under the Licensed Know-How
+    post_termination_services: Company and any Sublicensees may sell or otherwise dispose of existing inventory
+      of Licensed Products for a period of one hundred eighty (180) days after the effective date of termination
+      of this Agreement
+  quotes_not_found: []
+- id: 0001062993-22-024554:exhibit1a6-1.htm
+  frame: rega
+  read: '2026-12-24'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  filer: Algernon Neuroscience Inc.
+  cik: 1959708
+  filed: '2022-12-30'
+  form: 1-A
+  exhibit: EX1A-6 MAT CTRCT
+  url: https://www.sec.gov/Archives/edgar/data/1959708/000106299322024554/exhibit1a6-1.htm
+  title: ASSET TRANSFER AND TRADEMARK LICENSE AGREEMENT
+  title_family: licence-collaboration-supply
+  words: 3112
+  agreement_type: not-commercial
+  scope: full-agreement
+  supplier: ALGERNON PHARMACEUTICALS INC.
+  customer: ALGERNON NEUROSCIENCE INC.
+  agreement_year: 2022
+  governing_law: British Columbia
+  answers:
+    cap_on_liability: false
+    uncapped_liability: false
+    audit_rights: false
+    anti_assignment: true
+    change_of_control: false
+    termination_for_convenience: true
+    renewal_term: true
+    insurance: false
+    exclusivity: false
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: true
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  quotes:
+    anti_assignment: Purchaser shall not assign this Trademark License or any rights or obligations arising under
+      this Trademark License, without the prior written consent of
+    termination_for_convenience: (c) A material breach of the quality standard prescribed in Section 4.4; (d) Upon
+      ninety days written notice.
+    renewal_term: The term of this Trademark License shall be two (2) years commencing on the date of execution
+      of this Agreement and shall be automatically renewed for further periods of two (2) years
+    ip_ownership_assignment: All goodwill arising from Purchaser's use of this Trademark License enures to the benefit
+      of Vendor.
+    post_termination_services: Upon termination, Purchaser shall immediately cease all use, display, advertisement
+      of any kind of the Algernon Trademark, or any confusingly similar names or marks
+  quotes_not_found: []
+- id: 0001104659-23-111124:tm2328659d1_ex6-2.htm
+  frame: rega
+  read: '2026-12-24'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  filer: Max International Inc
+  cik: 1969853
+  filed: '2023-10-24'
+  form: 1-A
+  exhibit: EX1A-6 MAT CTRCT
+  url: https://www.sec.gov/Archives/edgar/data/1969853/000110465923111124/tm2328659d1_ex6-2.htm
+  title: SUPPLY AGREEMENT
+  title_family: licence-collaboration-supply
+  words: 3992
+  agreement_type: other-commercial
+  scope: full-agreement
+  supplier: Elevate Nutraceuticals, LLC
+  customer: Max International
+  agreement_year: 2019
+  governing_law: Utah
+  answers:
+    cap_on_liability: true
+    uncapped_liability: false
+    audit_rights: true
+    anti_assignment: true
+    change_of_control: false
+    termination_for_convenience: false
+    renewal_term: true
+    insurance: true
+    exclusivity: true
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: false
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: true
+  quotes:
+    cap_on_liability: THE ARBITRATOR SHALL NOT AWARD ANY PARTY PUNITIVE, EXEMPLARY, MULTIPLIED OR CONSEQUENTIAL
+      DAMAGES, AND EACH PARTY HEREBY IRREVOCABLY WAIVES ANY RIGHT TO SEEK SUCH DAMAGES.
+    audit_rights: Company and its representatives shall have the right, upon giving reasonable notice, during regular
+      business hours, to enter upon and examine the plants and other facilities where the Products are manufactured
+    anti_assignment: Neither Party may sell, assign, transfer or hypothecate any rights or interests created under
+      this Agreement or delegate any of their duties without the prior written consent of the other Party
+    renewal_term: The Term shall automatically renew for additional terms (“Additional Term”) of three (3) years
+      each unless either party provides written notice to the other ninety (90) days prior to the end of the Term
+    insurance: Supplier will maintain insurance coverage with a carrier rated A or better by the Best Key Rating
+      Guide and listing Company as an additional insured on the policy.
+    exclusivity: Company, or its contract product manufacturer, shall exclusively order the Products from Supplier.
+    post_termination_services: Any indebtedness of either Party to the other not already due shall become immediately
+      due and payable as of the effective date of termination of this Agreement for any reason.
+    price_restrictions: Prices listed shall be firm for the Term of this Agreement.
+  quotes_not_found: []
+- id: 0001213900-22-022024:ea158776ex6-1_radarusa.htm
+  frame: rega
+  read: '2026-12-24'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  filer: Radar USA Inc.
+  cik: 1879323
+  filed: '2022-04-28'
+  form: 1-A
+  exhibit: EX1A-6 MAT CTRCT
+  url: https://www.sec.gov/Archives/edgar/data/1879323/000121390022022024/ea158776ex6-1_radarusa.htm
+  title: EX1A-6 MAT CTRCT 8 ea158776ex6-1_radarusa.htm LICENSE AGREEMENT, DATED JUNE 21, 2021, BETWEEN VSBLTY, INC.
+    AND THE COMPANY
+  title_family: licence-collaboration-supply
+  words: 6077
+  agreement_type: licence
+  scope: full-agreement
+  supplier: VSBLTY INC
+  customer: RADAR USA, INC.
+  agreement_year: 2021
+  governing_law: New York
+  answers:
+    cap_on_liability: true
+    uncapped_liability: true
+    audit_rights: false
+    anti_assignment: true
+    change_of_control: true
+    termination_for_convenience: false
+    renewal_term: true
+    insurance: false
+    exclusivity: true
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: true
+    minimum_commitment: true
+    ip_ownership_assignment: false
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  quotes:
+    cap_on_liability: NEITHER PARTY SHALL FOR ITSELF OR ITS OR THEIR AFFILIATES, LICENSORS OR SERVICE PROVIDERS,
+      BE LIABILE TO THE OTHER PARTY OR ANY THIRD PARTY FOR ANY CONSEQUENTIAL, INCIDENTAL, INDIRECT, DIRECT, EXEMPLARY,
+      SPECIAL, OR PUNITIVE DAMAGES
+    uncapped_liability: ITS LIABILITY UNDER THIS AGREEMENT FOR ANY DAMAGES WHATSOEVER RELATED IN ANY WAY TO THE
+      VIOLATION OR INFRINGEMENT OF ANY THIRD PARTY INTELLECTUAL PROPERTY RIGHTS SHALL NOT BE LIMITED IN ANY WAY
+    anti_assignment: Neither party shall assign or otherwise transfer any of its rights, or delegate or otherwise
+      transfer any of its obligations or performance, under this Agreement, in each case whether voluntarily, involuntarily,
+      by operation of law, or otherwise, without the other party’s prior written consent
+    change_of_control: Neither party shall assign or otherwise transfer any of its rights, or delegate or otherwise
+      transfer any of its obligations or performance, under this Agreement, in each case whether voluntarily, involuntarily,
+      by operation of law, or otherwise, without the other party’s prior written consent
+    renewal_term: thereafter shall automatically renew for successive twelve (12) month periods unless Licensee
+      notifies Licensor in writing at least thirty (30) days prior to the end of the then-current term or renewal
+      term.
+    exclusivity: The parties acknowledge and agree that the Software license grant contemplated in this Agreement
+      is exclusive within the USA and Canada solely within the market vertical of private homeowners
+    liquidated_damages: The parties intend that the Service Credits constitute compensation to Licensee, and not
+      a penalty.
+    minimum_commitment: to pay to the Licensor the Deferred Payment, or (y) net thirty (30) days once Licensee has
+      issued an invoice for to at least 16,666 end-user cameras in one month
+    post_termination_services: For so long as LICENSEE continues to provide Authorized Users with access to LICENSOR
+      Products, LICENSEE shall continue to pay to LICENSOR the License Fee that would be due hereunder as if such
+      termination had not occurred.
+  quotes_not_found: []
+- id: 0001062993-25-016398:exhibit6-1.htm
+  frame: rega
+  read: '2026-12-24'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  filer: Frontieras North America
+  cik: 2035321
+  filed: '2025-10-31'
+  form: 1-A
+  exhibit: EX1A-6 MAT CTRCT
+  url: https://www.sec.gov/Archives/edgar/data/2035321/000106299325016398/exhibit6-1.htm
+  title: LICENSE AGREEMENT
+  title_family: licence-collaboration-supply
+  words: 3266
+  agreement_type: licence
+  scope: full-agreement
+  supplier: Frontier Applied Sciences, Inc.
+  customer: Frontieras North America, Inc.
+  agreement_year: 2022
+  governing_law: Arizona
+  answers:
+    cap_on_liability: false
+    uncapped_liability: false
+    audit_rights: false
+    anti_assignment: true
+    change_of_control: false
+    termination_for_convenience: false
+    renewal_term: false
+    insurance: false
+    exclusivity: true
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: true
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: true
+  quotes:
+    anti_assignment: Neither FAS nor FNA may assign, transfer or otherwise dispose of this Agreement or their rights
+      and obligations under this Agreement, m whole or in part, without the prior written consent of the other
+    exclusivity: The licenses of this paragraph 5.1 are exclusive to the location identified in paragraph 5.2 including
+      as to FAS.
+    ip_ownership_assignment: Any rights that may accrue through the use of either party's name, trade name, service
+      marks or trademarks by the other party or a subsidiary or associated company of the other party (other than
+      general goodwill) shall accrue to the benefit of the party who owns the name
+    post_termination_services: FNA shall return to FAS all documents, whether originals or copies, relating to the
+      Licensed Technology of paragraph 3.4 and shall cease to use such Licensed Technology.
+    price_restrictions: FAS shall provide the requested Services at costs and rates, which in no event shall exceed
+      standard, competitive rates and costs of other service providers for such Services.
+  quotes_not_found: []
+- id: 0001104659-26-075802:tm2617498d1_ex6-1.htm
+  frame: rega
+  read: '2026-12-24'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  filer: Greenfield Robotics Corp
+  cik: 1760404
+  filed: '2026-06-18'
+  form: 1-A
+  exhibit: EX1A-6 MAT CTRCT
+  url: https://www.sec.gov/Archives/edgar/data/1760404/000110465926075802/tm2617498d1_ex6-1.htm
+  title: MANUFACTURE AND SUPPLY AGREEMENT
+  title_family: licence-collaboration-supply
+  words: 3475
+  agreement_type: other-commercial
+  scope: full-agreement
+  supplier: Amity Technology, LLC
+  customer: Greenfield Robotics Corporation
+  agreement_year: 2025
+  governing_law: Delaware
+  answers:
+    cap_on_liability: true
+    uncapped_liability: true
+    audit_rights: false
+    anti_assignment: true
+    change_of_control: false
+    termination_for_convenience: true
+    renewal_term: true
+    insurance: true
+    exclusivity: false
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: true
+    post_termination_services: true
+    warranty_duration: true
+    source_code_escrow: false
+    price_restrictions: false
+  quotes:
+    cap_on_liability: The collective liability of either party to the other party under this Agreement shall be
+      limited on an aggregate basis (not per claim or
+    uncapped_liability: neither party shall be liable to the other party (except with respect to either party’s
+      breach of its confidentiality, misuse or misappropriation of intellectual property, or indemnification obligations)
+      for any indirect, special,
+    anti_assignment: This Agreement may not be assigned by Supplier without Greenfield’s prior written consent.
+    termination_for_convenience: Greenfield may terminate this Agreement for convenience upon ninety (90) days’
+      written notice.
+    renewal_term: This Agreement shall commence on the Effective Date and continue for two (2) years, automatically
+      renewing for successive one-year terms unless
+    insurance: During the term of this Agreement and for a three year period thereafter, Supplier shall maintain,
+      at its sole cost and expense, (a) commercial
+    ip_ownership_assignment: Supplier hereby irrevocably assigns to Greenfield, automatically and without further
+      action or documentation required, all right, title and interest in and to all such Greenfield IP.
+    post_termination_services: Upon termination, non-renewal or expiration, Supplier shall (a) return all Tooling,
+      Greenfield IP, and Specifications, (b) deliver to Greenfield
+    warranty_duration: The foregoing warranty shall extend for a period of twelve (12) months from the date such
+      Robot is delivered to the applicable end-customer of
+  quotes_not_found: []
+- id: 0001140361-24-039006:ny20025631x5_ex6-1.htm
+  frame: rega
+  read: '2026-12-24'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  filer: Tesseract Collective, Inc.
+  cik: 1934924
+  filed: '2024-08-29'
+  form: 1-A
+  exhibit: EX1A-6 MAT CTRCT
+  url: https://www.sec.gov/Archives/edgar/data/1934924/000114036124039006/ny20025631x5_ex6-1.htm
+  title: Master License Agreement
+  title_family: licence-collaboration-supply
+  words: 7326
+  agreement_type: licence
+  scope: full-agreement
+  supplier: SOCIETE CIVILE POUR L’OEUVRE ET LA MEMOIRE D’ANTOINE DE SAINT-EXUPERY - SUCCESSION SAINT-EXUPERY - D’AGAY
+    (POMASE)
+  customer: Tesseract Collective, Inc.
+  agreement_year: 2023
+  governing_law: France
+  answers:
+    cap_on_liability: false
+    uncapped_liability: false
+    audit_rights: true
+    anti_assignment: true
+    change_of_control: true
+    termination_for_convenience: false
+    renewal_term: true
+    insurance: true
+    exclusivity: true
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: true
+    minimum_commitment: true
+    ip_ownership_assignment: true
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  quotes:
+    audit_rights: to permit the Agent and/or Licensor or its duly authorised representatives once per calendar year
+      at all reasonable times at any time during normal business
+    anti_assignment: The Licensee may not assign or transfer to another subsidiary of the same company group or
+      dispose of any of the rights granted hereunder to any other party without the Licensor’s prior written consent
+    change_of_control: shall be amalgamated with or become a subsidiary of any other company or be purchased by
+      a person, firm, company, corporation or other organisation without the prior written approval of the Licensor
+    renewal_term: 'Licensee shall have the option to renew this Agreement for an additional renewal term of three
+      (3) years provided that: (1) Licensee provides written notice of'
+    insurance: The Licensee shall obtain and maintain, at its own expense, adequate commercial insurance in an amount
+      of not less than the sum specified in the Schedule
+    exclusivity: Licensor hereby grants to the Licensee the exclusive license for the period specified in the Schedule
+      attached hereto subject to earlier termination by the
+    liquidated_damages: the Licensee agrees that any and all Guarantees due hereunder shall become immediately due
+      and payable as the Licensor’s liquidated damages
+    minimum_commitment: 'Contract Year 1: $ 300,000 USD, payable subject to the following schedule:'
+    ip_ownership_assignment: pattern corresponding to any part of the Property and all rights other than those granted
+      herein shall be owned equally among Licensor and the third-party collaborator in equal shares.
+    post_termination_services: Upon expiry or termination for whatever reason any unsatisfied Guarantees pursuant
+      to Clause 5.2 hereof shall immediately become payable to the Agent on
+  quotes_not_found: []
+- id: 0001477932-22-004868:adpi_ex62.htm
+  frame: rega
+  read: '2026-12-24'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  filer: ADPI Fund I, LLC
+  cik: 1921843
+  filed: '2022-07-07'
+  form: 1-A/A
+  exhibit: EX1A-6 MAT CTRCT.2
+  url: https://www.sec.gov/Archives/edgar/data/1921843/000147793222004868/adpi_ex62.htm
+  title: EX1A-6 MAT CTRCT.2 6 adpi_ex62.htm LICENSE AGREEMENT BETWEEN ADPI AND THE COMPANY
+  title_family: licence-collaboration-supply
+  words: 2751
+  agreement_type: licence
+  scope: full-agreement
+  supplier: Active Duty Passive Income LLC
+  customer: ADPI Fund I, LLC
+  agreement_year: 2022
+  governing_law: Ohio
+  answers:
+    cap_on_liability: true
+    uncapped_liability: false
+    audit_rights: false
+    anti_assignment: true
+    change_of_control: true
+    termination_for_convenience: true
+    renewal_term: true
+    insurance: false
+    exclusivity: false
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: true
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  quotes:
+    cap_on_liability: IN NO EVENT WILL THE AGGREGATE LIABILITY OF LICENSOR UNDER OR IN CONNECTION WITH THIS AGREEMENT
+      OR ITS SUBJECT MATTER, UNDER ANY
+    anti_assignment: neither party shall have the right to assign its interests in this Agreement to any other party,
+      unless the prior written consent of the other party is obtained.
+    change_of_control: such license as may be granted in this Agreement may not be assigned, pledged, encumbered,
+      or otherwise transferred by Licensee, voluntarily or involuntarily, by operation of law or otherwise, without
+      Licensor’s prior written consent
+    termination_for_convenience: Either party may terminate this Agreement for any reason, or no reason at all,
+      upon ninety (90) days prior written notice.
+    renewal_term: this Agreement shall continue to automatically renew for successive twelve (12) month periods
+      unless terminated pursuant to this Agreement.
+    ip_ownership_assignment: To the extent Licensee shall create any derivative works of the IP rights, Licensor
+      shall own all such derivative works
+    post_termination_services: Upon the effective date of termination of this Agreement for any reason, the licenses
+      contemplated under this Agreement shall cease, and Licensee shall cease all use of the IP Rights.
+  quotes_not_found: []
+- id: 0001104659-23-111124:tm2328659d1_ex6-1.htm
+  frame: rega
+  read: '2026-12-24'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  filer: Max International Inc
+  cik: 1969853
+  filed: '2023-10-24'
+  form: 1-A
+  exhibit: EX1A-6 MAT CTRCT
+  url: https://www.sec.gov/Archives/edgar/data/1969853/000110465923111124/tm2328659d1_ex6-1.htm
+  title: MANUFACTURING AND SUPPLY AGREEMENT
+  title_family: licence-collaboration-supply
+  words: 4304
+  agreement_type: other-commercial
+  scope: full-agreement
+  supplier: Capstone Nutrition (Cornerstone Research & Development, Inc.)
+  customer: Max International, LLC
+  agreement_year: 2015
+  governing_law: null
+  answers:
+    cap_on_liability: true
+    uncapped_liability: true
+    audit_rights: false
+    anti_assignment: true
+    change_of_control: false
+    termination_for_convenience: false
+    renewal_term: true
+    insurance: true
+    exclusivity: false
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: true
+    ip_ownership_assignment: false
+    post_termination_services: true
+    warranty_duration: true
+    source_code_escrow: false
+    price_restrictions: true
+  quotes:
+    cap_on_liability: SUBJECT ONLY TO THE INDEMNIFICATION OBLIGATIONS HEREIN, IN NO EVENT SHALL EITHER PARTY OR
+      THEIR REPRESENTATIVES BE LIABLE FOR CONSEQUENTIAL, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, PUNITIVE OR ENHANCED
+      DAMAGES, LOST PROFITS OR REVENUES
+    uncapped_liability: SUBJECT ONLY TO THE INDEMNIFICATION OBLIGATIONS HEREIN, IN NO EVENT SHALL EITHER PARTY OR
+      THEIR REPRESENTATIVES BE LIABLE FOR CONSEQUENTIAL, INDIRECT, INCIDENTAL, SPECIAL
+    anti_assignment: Neither this Agreement, nor any right or interest herein may be assigned by either Party without
+      the express written consent of the other Party.
+    renewal_term: Thereafter, the term shall automatically continue year by year (each an “Extension Term”), unless
+      notice is given as hereinafter provided.
+    insurance: Each Party will maintain (and provide proof to the other of the existence of) comprehensive commercial
+      general liability and product liability insurance (including product recall coverage) of not less than $3,000,000
+      per occurrence
+    minimum_commitment: Schedule 1 lists the Products and the minimum order quantities which must be ordered on
+      Purchase Orders.
+    post_termination_services: In the event of termination of this Agreement, Customer shall promptly pay Capstone
+      for (i) Products produced in accordance with this Agreement but not paid for; and (ii) the actual cost of
+      work-in-progress,
+    warranty_duration: However, Products not rejected within 30 days after shipping date shall be deemed to have
+      been accepted by Customer.
+    price_restrictions: 'pricing for the Products, shown on Schedule 1, shall remain firm for the initial 6 months
+      of this Agreement:'
+  quotes_not_found: []
+- id: 0001104659-22-003655:tm222159d1_ex6-4.htm
+  frame: rega
+  read: '2026-12-24'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  filer: Nommi, Inc.
+  cik: 1733874
+  filed: '2022-01-12'
+  form: 1-A/A
+  exhibit: EX1A-6 MAT CTRCT
+  url: https://www.sec.gov/Archives/edgar/data/1733874/000110465922003655/tm222159d1_ex6-4.htm
+  title: Trademark License Agreement
+  title_family: licence-collaboration-supply
+  words: 5650
+  agreement_type: licence
+  scope: full-agreement
+  supplier: Creating Culinary Communities LLC
+  customer: Nommi, Inc.
+  agreement_year: null
+  governing_law: California
+  answers:
+    cap_on_liability: true
+    uncapped_liability: true
+    audit_rights: true
+    anti_assignment: true
+    change_of_control: true
+    termination_for_convenience: false
+    renewal_term: true
+    insurance: false
+    exclusivity: true
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: true
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  quotes:
+    cap_on_liability: To the fullest extent permitted by applicable Law, neither party shall be liable to the other
+      party for any consequential, incidental, indirect, exemplary, special, punitive, or enhanced damages, or for
+      any loss of actual or anticipated profits
+    uncapped_liability: The foregoing limitations shall not apply to (a) a party's indemnification obligations under
+      Section 9, (b) Losses arising out of or relating to a party's failure to comply with its confidentiality obligations
+      under Section 7,
+    audit_rights: Licensor or its authorized representative, at Licensor's expense, shall have the right, during
+      the Term and for one (1) year thereafter, upon reasonable but not less than thirty (30) business days' prior
+      written notice to Licensee
+    anti_assignment: Neither party may assign or otherwise transfer this Agreement without the other party's prior
+      written consent.
+    change_of_control: either party shall have the right to assign or otherwise transfer this Agreement, or any
+      right or obligation hereunder, upon thirty (30) days' prior written notice to the other party in connection
+      with a Change of Control of such party
+    renewal_term: The parties may agree in writing to extend this Agreement for up to two (2) additional successive
+      five (5) year periods
+    exclusivity: During the Term, Licensor shall not grant to any other Person any right or license to use any Licensed
+      Mark to the extent such right or license relates to the use of robots and automation in the preparation of
+      meals delivered to consumers.
+    ip_ownership_assignment: If for any reason Licensee acquires any rights in the Licensed Marks, by operation
+      of law or otherwise, Licensee hereby irrevocably assigns such rights to Licensor without further action by
+      any of the parties.
+    post_termination_services: Upon expiration or termination of this Agreement, Licensee shall have the right to
+      dispose of all stocks of Licensed Products and Collateral bearing the Licensed Marks in its possession
+  quotes_not_found: []
+- id: 0001213900-23-063746:ea182887ex6-7_miviuminc.htm
+  frame: rega
+  read: '2026-12-24'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  filer: Mivium, Inc.
+  cik: 1952082
+  filed: '2023-08-04'
+  form: 1-A
+  exhibit: EX1A-6 MAT CTRCT
+  url: https://www.sec.gov/Archives/edgar/data/1952082/000121390023063746/ea182887ex6-7_miviuminc.htm
+  title: EX1A-6 MAT CTRCT 13 ea182887ex6-7_miviuminc.htm EXCLUSIVE PATENT LICENSE AGREEMENT, DATED MAY 1, 2023,
+    BETWEEN THE COMPANY AND PROTO MATERIALS, LLC
+  title_family: licence-collaboration-supply
+  words: 4276
+  agreement_type: licence
+  scope: full-agreement
+  supplier: Proto Materials, LLC
+  customer: Mivium, Inc.
+  agreement_year: 2023
+  governing_law: California
+  answers:
+    cap_on_liability: true
+    uncapped_liability: true
+    audit_rights: false
+    anti_assignment: true
+    change_of_control: true
+    termination_for_convenience: false
+    renewal_term: false
+    insurance: false
+    exclusivity: true
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: true
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  quotes:
+    cap_on_liability: IN NO EVENT SHALL EITHER PARTY BE LIABLE TO THE OTHER PARTY FOR LOST PROFITS, COST OF PROCUREMENT
+      OF SUBSTITUTE GOODS, OR FOR ANY INDIRECT, SPECIAL, RELIANCE, INCIDENTAL OR CONSEQUENTIAL DAMAGES
+    uncapped_liability: PROVIDED, HOWEVER, THAT THE FOREGOING LIMITATIONS SHALL NOT LIMIT DAMAGES AVAILABLE TO EITHER
+      PARTY FOR INFRINGEMENT OR MISAPPROPRIATION OF ITS INTELLECTUAL PROPERTY RIGHTS BY THE OTHER PARTY.
+    anti_assignment: This Agreement shall not be assignable by either party to this Agreement, provided that subject
+      to Section 7.2, Mivium may assign this Agreement without such consent to an entity that succeeds to all or
+      substantially all of its business
+    change_of_control: then, by issuing written notice to Mivium within ten (10) days following the closing of such
+      transaction, Licensor shall have the right to terminate this Agreement effective upon one hundred eighty (180)
+      days’ written notice to Mivium.
+    exclusivity: Licensor agrees not to grant or transfer any rights or licenses with respect to the Licensed IP,
+      or to disclose any information, technique, method, or process included within the Licensed Knowhow) to any
+      third party for any purpose
+    ip_ownership_assignment: then Mivium agrees to transfer and assign, and does hereby transfer and assign, all
+      its right title and interest in and to any such Mivium Improvement to Licensor
+    post_termination_services: Mivium and its Subsidiaries shall have the right (directly or through channel partners)
+      to sell or otherwise dispose of the stock of any Licensed Products then on hand;
+  quotes_not_found: []
+- id: 0001213900-26-099378:ea030277101ex6-11.htm
+  frame: rega
+  read: '2026-12-24'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  filer: Naoris Quantum Protocol Inc.
+  cik: 2145466
+  filed: '2026-09-14'
+  form: 1-A/A
+  exhibit: EX1A-6 MAT CTRCT
+  url: https://www.sec.gov/Archives/edgar/data/2145466/000121390026099378/ea030277101ex6-11.htm
+  title: EX1A-6 MAT CTRCT 6 ea030277101ex6-11.htm EXCLUSIVE DISTRIBUTION AND INTELLECTUAL PROPERTY LICENSE AGREEMENT
+    BETWEEN THE COMPANY AND XCURE CO., LTD. DATED MARCH 26, 2026
+  title_family: licence-collaboration-supply
+  words: 3521
+  agreement_type: licence-and-distribution
+  scope: full-agreement
+  supplier: Naoris Quantum Protocol Inc.
+  customer: XCURE Co., Ltd.
+  agreement_year: 2026
+  governing_law: Republic of Korea
+  answers:
+    cap_on_liability: false
+    uncapped_liability: false
+    audit_rights: false
+    anti_assignment: false
+    change_of_control: false
+    termination_for_convenience: false
+    renewal_term: true
+    insurance: false
+    exclusivity: true
+    non_compete: true
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: true
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  quotes:
+    renewal_term: XCURE may extend exclusivity by one (1) year upon written notice no later than thirty (30) days
+      before expiration and payment of USD $500,000.
+    exclusivity: Naoris shall not appoint any new third-party distributor, reseller, VAR, OEM partner, or other
+      commercialization partner for the Products within the Territory.
+    non_compete: 'Naoris shall not directly sell or commercialize the Products within the Territory, except:'
+    ip_ownership_assignment: The Foreground IP and all localizations, implementation materials, customizations,
+      integration modules, connectors, and related documentation developed by the JV or XCURE for the Korean market
+      shall be vested in the JV.
+    post_termination_services: Upon termination or expiration, the JV shall cease use of the Background IP following
+      a reasonable wind-down period not exceeding ninety (90) days.
+  quotes_not_found: []
+- id: 0001104659-22-007531:tm224400d1_ex6-2.htm
+  frame: rega
+  read: '2026-12-24'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  filer: Wavemaker Labs Asia Inc.
+  cik: 1887953
+  filed: '2022-01-26'
+  form: 1-A
+  exhibit: EX1A-6 MAT CTRCT
+  url: https://www.sec.gov/Archives/edgar/data/1887953/000110465922007531/tm224400d1_ex6-2.htm
+  title: TECHNOLOGY LICENSE AGREEMENT
+  title_family: licence-collaboration-supply
+  words: 2207
+  agreement_type: licence
+  scope: full-agreement
+  supplier: Wavemaker Labs, Inc.
+  customer: Wavemaker Labs Asia, Inc.
+  agreement_year: 2021
+  governing_law: California
+  answers:
+    cap_on_liability: true
+    uncapped_liability: false
+    audit_rights: true
+    anti_assignment: true
+    change_of_control: false
+    termination_for_convenience: true
+    renewal_term: false
+    insurance: false
+    exclusivity: true
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: false
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  quotes:
+    cap_on_liability: LICENSOR SHALL NOT BE LIABLE FOR ANY DAMAGES ARISING OUT OF THE USE OF ANY TECHNOLOGY BY LICENSEE.
+    audit_rights: make such records available to Licensor or its representatives for audit during normal business
+      hours to verify any royalties report and associated payment made.
+    anti_assignment: Neither Party may assign any right or obligation under this Agreement without the prior written
+      consent of the other Party
+    termination_for_convenience: except that Licensee may terminate this Agreement (which shall also cause the concurrent
+      termination of the license granted under Section 2 above) by providing written notice to Licensor at least
+      ninety (90) days prior to the effective date of termination.
+    exclusivity: Licensor hereby grants to Licensee exclusively within the Territory, a non-transferable (with no
+      right to sublicense except as set forth herein), license under Licensed Intellectual Property
+    post_termination_services: upon any expiration or termination of this Agreement (which shall also cause the
+      concurrent termination of the license granted under Section 2 above), Licensee may no longer sell Licensed
+      Products or any work-in-progress thereof.
+  quotes_not_found: []
+- id: 0002077788-25-000006:materialcontractsassignment.htm
+  frame: rega
+  read: '2026-12-24'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  filer: Buffalo Chip Global Inc.
+  cik: 2077788
+  filed: '2025-09-08'
+  form: 1-A/A
+  exhibit: EX1A-6 MAT CTRCT
+  url: https://www.sec.gov/Archives/edgar/data/2077788/000207778825000006/materialcontractsassignment.htm
+  title: ASSIGNMENT OF INTERESTS IN BUFFALO CHIP LICENSE AGREEMENT
+  title_family: licence-collaboration-supply
+  words: 373
+  agreement_type: licence
+  scope: order-or-sow-only
+  supplier: Buffalo Chip Campground, LLC
+  customer: ADVENT LICENSING, LLC
+  agreement_year: 2025
+  governing_law: null
+  answers:
+    cap_on_liability: false
+    uncapped_liability: false
+    audit_rights: false
+    anti_assignment: false
+    change_of_control: false
+    termination_for_convenience: false
+    renewal_term: false
+    insurance: false
+    exclusivity: false
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: false
+    post_termination_services: false
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  quotes: {}
+  quotes_not_found: []
+- id: 0001214659-22-012070:ex1a6_7.htm
+  frame: rega
+  read: '2026-12-24'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  filer: Hygienic Dress League Corp
+  cik: 1897359
+  filed: '2022-10-05'
+  form: 1-A/A
+  exhibit: EX1A-6 MAT CTRCT
+  url: https://www.sec.gov/Archives/edgar/data/1897359/000121465922012070/ex1a6_7.htm
+  title: NFT PURCHASE AND LICENSE AGREEMENT
+  title_family: licence-collaboration-supply
+  words: 5780
+  agreement_type: licence
+  scope: full-agreement
+  supplier: Hygienic Dress League Corp.
+  customer: null
+  agreement_year: null
+  governing_law: Delaware
+  answers:
+    cap_on_liability: true
+    uncapped_liability: false
+    audit_rights: false
+    anti_assignment: true
+    change_of_control: false
+    termination_for_convenience: false
+    renewal_term: false
+    insurance: false
+    exclusivity: false
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: false
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  quotes:
+    cap_on_liability: IN NO EVENT WILL HDL’S TOTAL LIABILITY ARISING OUT OF OR IN CONNECTION WITH THESE TERMS OR
+      THE USE OF OR INABILITY TO USE OR INTERACT WITH THE HDL ARTWORKS OR ACCESS THE HDL ART EXCEED THE PRIMARY
+      TRANSACTION PURCHASE PRICE.
+    anti_assignment: The license in the prior sentence is non-transferrable, except that it will automatically transfer
+      in connection with the transfer of the HDL Artwork.
+    post_termination_services: HDL may disable Your access to the HDL Art and You must delete, remove, or otherwise
+      destroy any back up or single digital or physical copy of the HDL Art.
+  quotes_not_found: []

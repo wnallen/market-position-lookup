@@ -207,6 +207,16 @@ def _slug(name, seen):
     return slug
 
 
+def award_date(raw, ix):
+    """An award date as the notice publishes it. One later than the index was built cannot be
+    right (the register's own error): it is kept, marked as published, and gives no year."""
+    d = str(raw or "")
+    m = re.match(r"(19|20)\d\d", d)
+    if m and int(m.group(0)) > int(str(ix.get("built"))[:4]):
+        return d + " (as published; cannot be right)", None
+    return d, int(m.group(0)) if m else None
+
+
 UK_KIND = {"framework": "framework-paper", "vendor": "vendor-negotiated", "buyer": "buyer-paper"}
 
 
@@ -225,13 +235,13 @@ def build_public_agreements(ix, layout, seen):
                    "kind": "gsa-approved" if gsa else UK_KIND.get(r.get("paper"), "framework-paper"),
                    "buyer": buyer, "vendor": str(r.get("supplier") or r["vendor"]),
                    "vendor_key": party_key(r.get("corpus_record") or r["vendor"]),
-                   "date": "" if gsa else str(r.get("awarded") or ""), "source": src,
+                   "date": "" if gsa else award_date(r.get("awarded"), ix)[0], "source": src,
                    "page": r["url"], "form": r.get("form"), "ai": bool(r.get("ai_product")),
                    "title": str(r.get("title") or ""), "caveat": str(doc.get("caution") or ""),
                    "notes": " ".join(str(x) for x in (r.get("note"), r.get("outside_corpus") and
                                      "No opening paper to set it beside: " + str(r["outside_corpus"]) + ".") if x) or None}
-            if not gsa and re.match(r"(19|20)\d\d", rec["date"]):
-                rec["year"] = int(rec["date"][:4])
+            if not gsa and award_date(r.get("awarded"), ix)[1]:
+                rec["year"] = award_date(r.get("awarded"), ix)[1]
             if r.get("notice"):
                 rec["notice"] = r["notice"]
             if r.get("text") == "ocr":
@@ -275,7 +285,7 @@ def build_public(labels, ix, aid, fp):
     for r in load_yaml(PUBLIC["uk-readings"]).get("readings") or []:
         if r.get("corpus_record"):
             out.setdefault(r["corpus_record"], {})["uk"] = {
-                "buyer": r.get("buyer"), "date": str(r.get("awarded") or ""), "paper": r.get("paper"),
+                "buyer": r.get("buyer"), "date": award_date(r.get("awarded"), ix)[0], "paper": r.get("paper"),
                 "form": r.get("form"), "url": r.get("url"), "notice": r.get("notice"),
                 "note": r.get("note"), "aid": aid.get(("uk", r["vendor"])),
                 "moved": _moved(r, labels, ix, favours, fp)}
@@ -283,7 +293,7 @@ def build_public(labels, ix, aid, fp):
     for e in of.get("entries") or []:
         lb = e["limbs"]
         out.setdefault(e["vendor"], {}).setdefault("of", []).append({k: x for k, x in {
-            "buyer": e["buyer"], "date": str(e["awarded"]), "fw": e["framework"], "url": e["url"],
+            "buyer": e["buyer"], "date": award_date(e["awarded"], ix)[0], "fw": e["framework"], "url": e["url"],
             "o": _figs(lb["other"]), "d": _figs(lb["buyer_data"]), "p": _figs(lb["property"]),
             "def": e["default_other"], "red": e["redacted"], "row": e["row"]}.items() if x not in ("", False)})
     notes = {"default": of.get("framework_default"), "of": of.get("caution"),
@@ -430,6 +440,7 @@ def shared_texts():
 
 def build_data(ix, index_bytes):
     aliases = qm.load_aliases()
+    favours, higher = qm.load_party_direction()
     layout = load_yaml(LAYOUT)
     corpora = {}
     for cid, c in ix["corpora"].items():
@@ -466,8 +477,17 @@ def build_data(ix, index_bytes):
         al = aliases.get(pid)
         if isinstance(al, list):
             rec["aliases"] = [str(a) for a in al]
+        # whose side the term is on in a supplier-to-customer deal (curated, never a figure):
+        # the intake's "Your seat" starts a row as proposing or resisting from it
+        if pid in favours:
+            rec["side"] = favours[pid]
+        if pid in higher and p["kind"] == "distribution":
+            rec["higher"] = higher[pid]
         related = [o for o, op in ix["positions"].items()
                    if op["kind"] == "distribution" and op.get("source_presence_position") == pid]
+        related += [o for o, par in (layout.get("magnitude_parents") or {}).items()
+                    if par == pid and o in ix["positions"] and o not in related
+                    and ix["positions"][o]["kind"] == "distribution"]
         if related:
             rec["related"] = related
         own_m = qm.measurement_of(ix, p)

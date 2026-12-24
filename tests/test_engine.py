@@ -136,7 +136,7 @@ INTERACT_DRIVER = """
 
   /* the issues list: a named provision is ticked, a loose match is offered and left off, and a line the
      index cannot answer goes on the sheet in the user's words with no figure */
-  go("intake"); type($("#intake-list"), "Limitation of liability\\nPayment terms net 30\\nzzzz no such clause\\nGoverning law: New York\\nRenewal notice period / 45 days\\nPerformance warranty");
+  go("intake"); type($("#intake-list"), "Limitation of liability\\nAssignment\\nzzzz no such clause\\nGoverning law: New York\\nRenewal notice period / 45 days\\nPerformance warranty");
   var hits = $$("#pane .hit");
   ok("one row per line", hits.length === 6);
   ok("a named provision is ticked", hits[0] && hits[0].querySelector("input").checked);
@@ -155,6 +155,28 @@ INTERACT_DRIVER = """
   var clear = Array.prototype.filter.call($$("#pane .actions .btn"), function (x) { return x.textContent === "Clear sheet"; })[0];
   clear.click(); ok("the sheet clears", $$("#pane .item").length === 0);
   $(".toast button").click(); ok("and comes back with Undo", $$("#pane .item").length === 5);
+
+  /* the issues list reads sentences, takes a figure to the magnitude it belongs to, splits a line that holds several
+     points, and starts each row on the side the user's seat ordinarily takes */
+  var seat = function (t) { Array.prototype.filter.call($$("#pane .controls button"), function (x) { return x.textContent === t; })[0].click(); };
+  var pressed = function (row, label) { var g = Array.prototype.filter.call(row.querySelectorAll(".rowpick"), function (x) { return x.getAttribute("aria-label") === label; })[0];
+    return g && g.querySelector("[aria-pressed=true]") ? g.querySelector("[aria-pressed=true]").textContent : ""; };
+  go("intake"); seat("I'm the customer");
+  type($("#intake-list"), "Vendor can suspend service without notice\\nNo termination for convenience for customer\\nAuto-renewal / 90 days notice\\nVendor caps liability at fees paid in prior 6 months\\nSLA 99.5% uptime, credits sole remedy\\nBreach notification 72 hours - we want 48 hours");
+  hits = $$("#pane .hit");
+  ok("a line holding two points is two rows", hits.length === 7);
+  ok("a sentence names its provision", hits[0] && hits[0].querySelector("input").checked && /suspend/i.test(hits[0].querySelector("a").textContent));
+  ok("a vendor-side term starts as resisted from the customer's seat", hits[0] && pressed(hits[0], "Your side") === "Resisting");
+  ok("a customer-side term starts as proposed from the customer's seat", hits[1] && hits[1].querySelector("input").checked && pressed(hits[1], "Your side") === "Proposing");
+  ok("a figure takes the line to the magnitude", hits[2] && /notice/i.test(hits[2].querySelector("a").textContent) && /Ours, 90 days/.test(hits[2].textContent));
+  ok("a line that opens with the other side gives their figure", hits[3] && /lookback|fee period/i.test(hits[3].querySelector("a").textContent) && /Theirs, 6 months/.test(hits[3].textContent) && pressed(hits[3], "The number is") === "Theirs");
+  ok("a percentage is read", hits[4] && /Ours, 99\\.5/.test(hits[4].textContent));
+  ok("our ask and their figure are told apart", hits[6] && /Ours, 48 hours; Theirs, 72 hours/.test(hits[6].textContent));
+  seat("I'm the supplier"); hits = $$("#pane .hit");
+  ok("the supplier's seat turns the sides round", hits[0] && pressed(hits[0], "Your side") === "Proposing" && pressed(hits[1], "Your side") === "Resisting");
+  Array.prototype.filter.call(hits[0].querySelectorAll(".rowpick button"), function (x) { return x.textContent === "Resisting"; })[0].click(); hits = $$("#pane .hit");
+  ok("a row's side can be set by hand", pressed(hits[0], "Your side") === "Resisting");
+  Array.prototype.filter.call($$("#pane .controls .ctl"), function (c) { return /seat/.test(c.textContent); })[0].querySelector("button").click();   /* seat: not set */
 
   /* a formulation is matched by whole words: "NY" is New York, not the end of Germany */
   if (data.positions.some(function (p) { return p.id === "vendor-governing-law"; })) {
@@ -1292,6 +1314,73 @@ class PartyDirection(unittest.TestCase):
         rc, out = run("check", "edgar-tech-cap-protects", "supplier only")
         self.assertEqual(rc, 0)
         self.assertIn("'supplier-only'", out)
+
+
+class IssuesListInWords(unittest.TestCase):
+    """The seat, the magnitude links and the one-provision answer (v0.35.0). None of them is a
+    figure: each only decides what a search finds or which side a row starts on."""
+
+    def test_party_direction_names_real_positions_and_two_sides_only(self):
+        with open(os.path.join(ROOT, "data", "party-direction.yaml"), encoding="utf-8") as f:
+            doc = qm.yaml.safe_load(f)
+        for key in ("favours", "higher_favours"):
+            self.assertTrue(doc[key])
+            for pid, side in doc[key].items():
+                self.assertIn(pid, IX["positions"], f"{key}: {pid} is not in the index")
+                self.assertIn(side, ("supplier", "customer"), f"{key}: {pid}")
+        for pid in doc["higher_favours"]:
+            self.assertEqual(IX["positions"][pid]["kind"], "distribution", pid)
+        for pid in doc["favours"]:
+            self.assertNotEqual(IX["positions"][pid]["kind"], "distribution", pid)
+
+    def test_the_seat_reads_the_vendor_view_as_the_supplier(self):
+        favours, higher = qm.load_party_direction()
+        self.assertEqual(favours["vendor-liability-cap"], "supplier")
+        self.assertEqual(favours["vendor-customer-tfc"], "customer")
+        self.assertEqual(favours["edgar-tech-supercap"], "customer")
+        self.assertEqual(higher["vendor-sla-uptime-magnitude"], "customer")
+        self.assertEqual(set(favours.values()) | set(higher.values()), {"supplier", "customer"})
+
+    def test_the_page_carries_the_side_and_never_a_figure_from_it(self):
+        with open(bw.DEFAULT_OUT, encoding="utf-8") as f:
+            data = json.loads(f.read().split('id="mpl-data">', 1)[1].split("</script>", 1)[0])
+        by_id = {p["id"]: p for p in data["positions"]}
+        self.assertEqual(by_id["vendor-suspension-right"]["side"], "supplier")
+        self.assertEqual(by_id["edgar-ex10-early-termination-for-convenience-customer"]["side"], "customer")
+        self.assertEqual(by_id["edgar-ex10-renewal-notice-magnitude"]["higher"], "supplier")
+        self.assertNotIn("side", by_id["cuad-anti-assignment"])
+        # a curated link takes a provision to the magnitude that puts a number on it
+        self.assertIn("vendor-cap-lookback-magnitude", by_id["vendor-liability-cap"]["related"])
+        self.assertIn("vendor-renewal-notice-magnitude", by_id["vendor-auto-renewal"]["related"])
+
+    def test_a_term_that_names_one_provision_lists_it_first_and_stays_a_question(self):
+        for extra in ([], ["--context", "services"]):
+            rc, out = run("query", "liability cap", "--json", *extra)
+            d = json.loads(out)
+            self.assertEqual((rc, d["gate"]), (3, "AMBIGUOUS"))
+            self.assertEqual(set(d["named_outright"]),
+                             {"cuad-cap-on-liability", "vendor-liability-cap", "edgar-ex10-cap-on-liability"})
+            self.assertIn("vendor-cap-lookback-magnitude", {m["position"] for m in d["matches"]})
+        rc, out = run("query", "liability cap", "--context", "services")
+        self.assertEqual(rc, 3)
+        self.assertLess(out.index("THE PROVISION ITSELF"), out.index("vendor-liability-cap:"))
+        self.assertLess(out.index("ITS DETAILS AND NEIGHBOURS"), out.index("vendor-cap-basis:"))
+        # nothing is grouped where no candidate is named outright
+        rc, out = run("query", "sla", "--json")
+        self.assertEqual((rc, json.loads(out)["gate"]), (3, "AMBIGUOUS"))
+        self.assertNotIn("named_outright", json.loads(out))
+
+    def test_plain_words_reach_a_position(self):
+        self.assertIn("cuad-cap-on-liability", qm.resolve(IX, "lost profits"))
+        self.assertEqual(qm.resolve(IX, "price lock"), ["vendor-renewal-price-increase-cap"])
+
+    def test_an_award_date_after_the_build_is_marked_and_gives_no_year(self):
+        ix = {"built": "2026-12-24"}
+        self.assertEqual(bw.award_date("2025-03-01", ix), ("2025-03-01", 2025))
+        text, year = bw.award_date("2028-08-10", ix)
+        self.assertIsNone(year)
+        self.assertIn("as published", text)
+        self.assertEqual(bw.award_date(None, ix), ("", None))
 
 
 if __name__ == "__main__":

@@ -47,6 +47,12 @@ rows:
   links:
   - for: sla_commitment
     address: www.boomi.com/sla
+    fetched: '2026-12-24'
+    final_address: https://boomi.com/sla/
+    sha256: e42ae011f505035c035d23a0f4653abda142493a4c746c6a4f5077126aba2772
+    words: 1890
+    result: document
+    file: d0f190b6ada105e0.txt
 - manufacturer: CA Technologies
   sha256: a038476817c1a6002f17e3460eb42ddd4af8b3a013318f9735964d3c4d86018b
   undecided:
@@ -59,6 +65,11 @@ rows:
   links:
   - for: breach_notification
     address: https://www.celonis.com/terms-and-conditions/#privacy-data-protection
+    fetched: '2026-12-24'
+    final_address: https://www.celonis.com/legal/terms-and-conditions
+    sha256: c50ed6a8ca1159c81fa3d89df7b8bc37aa9785289e1bb5917656c6cf25b6aec8
+    words: 1867
+    result: page does not hold the document
 - manufacturer: Chainalysis Government Solutions, LLC.
   sha256: 23e71e1f333d7dfd9915707cb610cb98c22f4b6f028943b90337190bf73f0603
   undecided:
@@ -74,6 +85,8 @@ rows:
   links:
   - for: sla_commitment
     address: https://terms.tibco.com/#service-level-guide
+    fetched: '2026-12-24'
+    result: 'not fetched: HTTPError 403'
 - manufacturer: Cloudera Government Solutions Inc.
   sha256: 8b570f55bf404a8fda0603c0109a42dfde54c946fdf4126b2c55d7b717c2d385
   undecided:
@@ -86,8 +99,18 @@ rows:
   links:
   - for: sla_commitment
     address: https://www.collibra.com/service-level-agreement
+    fetched: '2026-12-24'
+    final_address: https://www.collibra.com/legal/documents/collibra-service-level-agreement
+    sha256: 02f869766e539abb2a53a46322644c5f4b82ade332b70060ee8f4bdfbfe0165e
+    words: 54
+    result: page does not hold the document
   - for: breach_notification
     address: https://www.collibra.com/data-processing-addendum
+    fetched: '2026-12-24'
+    final_address: https://www.collibra.com/legal/documents/collibra-data-processing-addendum
+    sha256: 2639c82a7ba7c507b99323a6edf672b1d47c46546264a653776579c91b281a67
+    words: 59
+    result: page does not hold the document
 - manufacturer: CostControl USA LLC
   sha256: e32d278b588970fad1e50f41cbb46e4f889e6d43b10d7ec1ca7f24dd522acc2b
   undecided:
@@ -188,6 +211,12 @@ rows:
   links:
   - for: breach_notification
     address: https://www.linkedin.com/legal/l/dpa
+    fetched: '2026-12-24'
+    final_address: https://www.linkedin.com/legal/l/dpa
+    sha256: 5afecde6ccc046d378a867ce8d369d74e03657a6376cfc91be3e6d8597231cb8
+    words: 7010
+    result: document
+    file: fcce5d62a3acef52.txt
 - manufacturer: Lookout Inc.
   sha256: bea74e8b1cf35bc178ea509c6b467b6491c4589740f83467bb99d942dba1f87e
   undecided:
@@ -227,8 +256,20 @@ rows:
   links:
   - for: sla_commitment
     address: https://www.rapid7.com/legal/sla/
+    fetched: '2026-12-24'
+    final_address: https://www.rapid7.com/legal/sla/
+    sha256: d1b4ff4810dff7f8c56c33a99dd76a1ddc77ee778ef231fd17e909a68ffbef67
+    words: 793
+    result: document
+    file: 9ad6dd097f422c99.txt
   - for: breach_notification
     address: www.rapid7.com/legal/dpa
+    fetched: '2026-12-24'
+    final_address: https://www.rapid7.com/legal/dpa/
+    sha256: 4a6929a29e0b852ad21a45c8d210bd7266f62f448998779894d9d642eefe1225
+    words: 5339
+    result: document
+    file: f026d1d2ff0de8a4.txt
 - manufacturer: Rocket.Chat
   sha256: dff8c0da8879a650993da87353ab08513c132cf1f48ab23ed08aa29f8156234b
   undecided:
@@ -270,6 +311,8 @@ rows:
   links:
   - for: sla_commitment
     address: https://www.tines.com/service-level-agreement-
+    fetched: '2026-12-24'
+    result: 'not fetched: HTTPError 404'
 - manufacturer: Trellix
   sha256: 0faedd0020a86b17833103757f07680b7e42ea5650f17d8ae7762808ea25f227
   undecided:
@@ -322,3 +365,4 @@ rows:
   sha256: c531d2db590484ffe619549011a20b2322e1085c15aa5d93fb62f4800aabfeee
   undecided:
   - sla_commitment
+fetched_documents: 4

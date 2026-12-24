@@ -23,12 +23,25 @@ Rules fixed on 2026-12-25, before any address was fetched:
     commercial terms today, not the version GSA approved. Every position it touches says how
     many of its calls rest on such a page.
 
+  * A page 'holds the document' when the fetch answers, the text has at least MIN_WORDS words and
+    the address is not an index page reached by an anchor. (Added before any reading, after the
+    fetch showed pages that are an index or a script-rendered shell.)
+
     python3 scripts/gsa_links.py list --store DIR     # needs the PDFs and pdftotext
+    python3 scripts/gsa_links.py fetch --out DIR      # network: the listed addresses, once each
+    python3 scripts/gsa_links.py prepare --store DIR --fetched DIR --run DIR --keys FILE
+    python3 scripts/gsa_links.py collect --run DIR --second-run DIR --keys FILE --model M --second-model M
 """
 import argparse
+import datetime
+import hashlib
+import html
+import json
 import os
 import re
 import sys
+import time
+import urllib.request
 
 import yaml
 
@@ -69,12 +82,155 @@ def listing(store):
     print(LINKS, out["files"], "files;", out["with_an_address"], "print an address;", out["hosts"])
 
 
+MIN_WORDS = 300          # a fetched page with fewer words does not hold the document
+AGENT = "Mozilla/5.0 (compatible; research-fetch)"
+REREAD = ("sla_commitment", "sla_credits_sole_remedy", "sla_termination_right", "breach_notification")
+REREAD_VALUES = ("sla_uptime_pct", "sla_max_credit_pct", "sla_plan_scope", "breach_notification_hours")
+READ = os.path.join(g.DATA, "gsa-csa-linked-readings.yaml")
+
+
+def page_text(raw):
+    t = raw.decode("utf-8", "replace")
+    t = re.sub(r"(?is)<(script|style|noscript|svg|nav|header|footer)\b.*?</\1>", " ", t)
+    t = re.sub(r"(?i)<(br|/p|/div|/li|/h\d|/tr)\s*/?>", "\n", t)
+    t = html.unescape(re.sub(r"<[^>]+>", " ", t))
+    return re.sub(r"\n\s*\n+", "\n", re.sub(r"[ \t\r\f]+", " ", t)).strip()
+
+
+def fetch(out):
+    """Each listed address once. What came back is written beside the address in the list."""
+    doc = g._load(LINKS)
+    os.makedirs(out, exist_ok=True)
+    for row in doc["rows"]:
+        for x in row.get("links", []):
+            url = x["address"] if x["address"].startswith("http") else "https://" + x["address"]
+            name = hashlib.sha256(x["address"].encode()).hexdigest()[:16]
+            x["fetched"] = datetime.date.today().isoformat()
+            try:
+                req = urllib.request.Request(url.split("#")[0], headers={"User-Agent": AGENT})
+                with urllib.request.urlopen(req, timeout=40) as resp:
+                    raw, x["final_address"] = resp.read(), resp.geturl()
+            except Exception as e:                                     # refused, missing or unreachable
+                x["result"] = f"not fetched: {type(e).__name__} {getattr(e, 'code', '')}".strip()
+                continue
+            text = page_text(raw)
+            x["sha256"], x["words"] = hashlib.sha256(raw).hexdigest(), len(text.split())
+            x["result"] = "document" if x["words"] >= MIN_WORDS and NEEDS[x["for"]].search(
+                x["final_address"] + " " + text[:4000]) else "page does not hold the document"
+            if "#" in url and not NEEDS[x["for"]].search(url.split("#")[0]):
+                x["result"] = "page does not hold the document"       # an index page, reached by its anchor
+            if x["result"] == "document":
+                x["file"] = name + ".txt"
+                with open(os.path.join(out, x["file"]), "w", encoding="utf-8") as fh:
+                    fh.write(text)
+            time.sleep(2)
+    doc["fetched_documents"] = sum(x.get("result") == "document" for r in doc["rows"] for x in r.get("links", []))
+    with open(LINKS, "w", encoding="utf-8") as fh:
+        yaml.safe_dump(doc, fh, sort_keys=False, width=110, allow_unicode=True)
+    for r in doc["rows"]:
+        for x in r.get("links", []):
+            print(r["manufacturer"], "|", x["for"], "|", x["address"], "|", x["result"], x.get("words", ""))
+
+
+def prepare(store, fetched, run, keys):
+    by = {m["sha256"]: m for m in g.drawn()}
+    keymap = {}
+    rows = [r for r in g._load(LINKS)["rows"] if any(x.get("result") == "document" for x in r.get("links", []))]
+    for i, r in enumerate(rows):
+        name = f"vendor_{i + 1:03d}"
+        for d in ("docs", "out"):
+            os.makedirs(os.path.join(run, "b001", d), exist_ok=True)
+        parts = [f"===== DOCUMENT: main — terms =====\n{g.vsr._wrap(g._text(store, by[r['sha256']]))}\n"]
+        for x in r["links"]:
+            if x.get("result") == "document":
+                with open(os.path.join(fetched, x["file"]), encoding="utf-8") as fh:
+                    kind = "service level agreement" if x["for"] == "sla_commitment" else "data processing addendum"
+                    parts.append(f"===== DOCUMENT: linked — {kind} =====\n{g.vsr._wrap(fh.read())}\n")
+        with open(os.path.join(run, "b001", "docs", name + ".txt"), "w", encoding="utf-8") as fh:
+            fh.write("\n".join(parts))
+        keymap[name] = {"manufacturer": r["manufacturer"], "sha256": r["sha256"]}
+    with open(keys, "w") as fh:
+        json.dump(keymap, fh, indent=1)
+    print(len(keymap), "files with a linked document")
+
+
+def collect(run1, run2, keys, model1, model2):
+    with open(keys) as fh:
+        km = json.load(fh)
+    links = {r["sha256"]: r for r in g._load(LINKS)["rows"]}
+    rows = []
+    for name, meta in sorted(km.items()):
+        got = {}
+        for which, run in (("first", run1), ("second", run2)):
+            with open(os.path.join(run, "b001", "out", name + ".json"), encoding="utf-8") as fh:
+                raw = json.load(fh)
+            with open(os.path.join(run, "b001", "docs", name + ".txt"), encoding="utf-8") as fh:
+                fields, bad = g.vsr._clean_reading(raw, g.ota_sync.norm(fh.read()))
+            got[which] = {"fields": {k: fields[k] for k in REREAD + REREAD_VALUES if k in fields},
+                          "quotes_not_found": [b for b in bad if b in REREAD]}
+        rows.append({"manufacturer": meta["manufacturer"], "sha256": meta["sha256"],
+                     "undecided_before": links[meta["sha256"]]["undecided"],
+                     "linked": [x["for"] for x in links[meta["sha256"]]["links"] if x.get("result") == "document"],
+                     **got})
+    out = {"what": ("the service level and breach notice fields of the GSA-approved supplier agreements that "
+                    "link to the document stating them, read again with that document beside the file; two "
+                    "blind readers of different models"),
+           "rubric": g.RUBRIC, "read": datetime.date.today().isoformat(),
+           "reader_models": {"first": model1, "second": model2}, "readings": rows}
+    with open(READ, "w", encoding="utf-8") as fh:
+        yaml.safe_dump(out, fh, sort_keys=False, width=110, allow_unicode=True)
+    print(READ, len(rows), "files")
+
+
+def resolutions():
+    """sha256 -> {field: the first reader's call with the linked document}, for calls that were
+    undecided and whose document was fetched. Nothing else changes."""
+    if not os.path.exists(READ):
+        return {}
+    out = {}
+    for r in g._load(READ)["readings"]:
+        f = r["first"]["fields"]
+        take = {}
+        for need in r["linked"]:
+            if need not in r["undecided_before"] or (f.get(need) or {}).get("status") not in ("present", "absent"):
+                continue
+            keys = [need] + ([k for k in REREAD + REREAD_VALUES if k.startswith("sla_") and k != need]
+                             if need == "sla_commitment" else ["breach_notification_hours"])
+            take.update({k: f[k] for k in keys if k in f})
+        if take:
+            out[r["sha256"]] = take
+    return out
+
+
+def apply(readings):
+    """The counted readings with the resolved calls put in, each marked with where it came from."""
+    res = resolutions()
+    for r in readings:
+        for k, v in res.get(r["sha256"], {}).items():
+            r["fields"][k] = {**v, "resolved_from": "linked page"} if isinstance(v, dict) else v
+    return readings
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("list").add_argument("--store", required=True)
+    sub.add_parser("fetch").add_argument("--out", required=True)
+    p = sub.add_parser("prepare")
+    for x in ("--store", "--fetched", "--run", "--keys"):
+        p.add_argument(x, required=True)
+    p = sub.add_parser("collect")
+    for x in ("--run", "--second-run", "--keys", "--model", "--second-model"):
+        p.add_argument(x, required=True)
     a = ap.parse_args()
-    listing(a.store)
+    if a.cmd == "list":
+        listing(a.store)
+    elif a.cmd == "fetch":
+        fetch(a.out)
+    elif a.cmd == "prepare":
+        prepare(a.store, a.fetched, a.run, a.keys)
+    else:
+        collect(a.run, a.second_run, a.keys, a.model, a.second_model)
 
 
 if __name__ == "__main__":

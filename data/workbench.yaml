@@ -15,6 +15,11 @@
 #   the same provision through different lenses are in concepts.yaml, which the engine uses.)
 #   Ids absent from the loaded index are ignored.
 #
+# magnitude_parents: a magnitude and the provision it puts a number on, where the index does not
+#   already link the two (source_presence_position). Navigation only: the provision's page
+#   links to the magnitude, and an issues-list line that states a figure ("liability cap, 6
+#   months") is taken from the provision to the magnitude. Ids absent from the index are ignored.
+#
 # field_groups: how the signed-agreement fields are grouped in the agreement pages and the
 #   comparison grid.
 vintage:
@@ -42,6 +47,11 @@ vintage:
   edgar-ex10-tech-gaps-2-2022: {label: "agreements filed 2022 to November 2026", end: 2026}
   edgar-ex10-whole-read-2022: {label: "agreements filed 2022 to November 2026", end: 2026}
 
+magnitude_parents:
+  vendor-renewal-notice-magnitude: vendor-auto-renewal
+  vendor-cap-lookback-magnitude: vendor-liability-cap
+  cuad-cap-lookback-magnitude: cuad-cap-on-liability
+  edgar-tech-cap-lookback-magnitude: edgar-ex10-cap-on-liability
 corpus_short:
   contractnli-v1: ContractNLI
   cuad-v1: CUAD

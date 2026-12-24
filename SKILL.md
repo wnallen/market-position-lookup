@@ -552,10 +552,11 @@ installed, skip its note and say plainly that the neighbouring job is outside th
 
 ## Version
 
-Canonical version for this skill: **v0.34.0**. `CHANGELOG.md` is the record of every
+Canonical version for this skill: **v0.35.0**. `CHANGELOG.md` is the record of every
 release (what changed, and the figures that moved) and must not contradict this line; read it
 there when the history matters, not here.
 
+- **v0.35.0** — 365 positions across 24 corpora; no count or call moved. The workbench's issues list reads sentences, takes a figure in a line to the magnitude that measures it (as ours or theirs) and starts each row on the side the user's seat ordinarily takes (`data/party-direction.yaml`, a curated reading); an AMBIGUOUS `query` lists the provision the term names before its details and neighbours.
 - **v0.34.0** — 363 -> 365 positions across 24 corpora; no existing count moved. `brief --context`, with a deferring figure read from its one closer-fit lens and a withheld lens never a choice; `edgar-tech-cap-protects` and `edgar-tech-indemnity-direction` (which way a cap and the indemnities run); `review_contract.py` reads a seventeenth rubric against vendors' published terms and prints WHOSE SIDE.
 - **v0.33.0** — 355 -> 363 positions across 24 corpora; no existing count moved. Every exhibit of the 275 signed services and technology relationships read whole: force majeure and its details and concrete security obligations are indexed; four keyword-screened readings have a measured recall of 80% or more and are no longer floors (step-in, at 37%, and benchmarking stay floors); change control stays withheld. `review_contract.py` reads sixteen services rubrics.
 - **v0.32.0** — 279 -> 355 positions across 23 corpora; no older figure restated. Eleven later readings of the signed agreements and the licence and distribution lens; confidence graded by validation and screened readings read as floors; filed-agreement strata by year signed, filer side, omitted terms, filer industry and filer size; `query --context` and the LENSES gate; `review_contract.py` reads all fifteen services rubrics; per-lens routing, the workbench guide and the rebuild recipe moved to `references/`.

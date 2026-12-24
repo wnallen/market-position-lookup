@@ -543,15 +543,20 @@ table.grid th[aria-sort="ascending"] button::after { content: " ↑"; }
 
 /* ---------- issues list intake ---------- */
 .intake textarea { width: 100%; min-height: 150px; font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; resize: vertical; }
-.hit { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 4px 10px; align-items: start; padding: 10px 0; border-top: 1px solid var(--rule); }
+.hit { display: grid; grid-template-columns: 22px minmax(0, 1fr) fit-content(11em); gap: 4px 10px; align-items: start; padding: 10px 0; border-top: 1px solid var(--rule); }
 .hit .ln { font-size: .8125rem; color: var(--muted); }
 .hit a { color: var(--ink); font-weight: 600; text-decoration: none; } @media (hover: hover) { .hit a:hover { color: var(--pencil); } }
 .hit .alt { font-size: .8125rem; color: var(--muted); }
 .hit .ln span { opacity: .8; }
+.hit .rowpick { margin-top: 6px; align-items: center; gap: 4px; }
+.hit .rowpick > .alt { margin-right: 4px; }
+.tester .whose { margin-top: 8px; align-items: center; gap: 4px; }
+.tester .whose > span { color: var(--muted); font-size: .875rem; margin-right: 4px; }
 .hit .holepick { display: flex; gap: 6px; align-items: center; margin-top: 4px; }
 .pal-fix { padding: 8px 10px; font-size: .8125rem; color: var(--muted); border-bottom: 1px solid var(--rule); }
 .hit .alt button { border: 0; background: none; color: var(--pencil); padding: 0; font-size: .8125rem; text-align: left; }
-.hit .r { text-align: right; font-size: .8125rem; color: var(--muted); white-space: nowrap; }
+.hit .r { text-align: right; font-size: .8125rem; color: var(--muted); }
+.hit .r b { white-space: nowrap; }
 .hit .r b { color: var(--ink); font-size: .9375rem; }
 
 /* ---------- shortcuts sheet ---------- */
@@ -666,10 +671,11 @@ var st = { lens: "All", kind: "all", q: "", group: "issue", open: {}, pid: null,
   aid: null, tid: null, vid: null, cmp: [], vs: [], sel: [], vsel: [], grp: 0, af: "all", aq: "", diff: false, dir: "higher",
   vq: "", vseg: "all", vsort: "push", mdir: "all", intake: "", pick: {}, allDiv: false, listY: 0 };
 /* one viewer's conveniences, kept in this browser only: theme, map grouping, recently opened pages */
-var LS_PREFS = "mpl-prefs-v1", prefs = { theme: null, group: "issue", recent: [] };
+var LS_PREFS = "mpl-prefs-v1", prefs = { theme: null, group: "issue", recent: [], role: "" };
 try { var sp = JSON.parse(localStorage.getItem(LS_PREFS)); if (sp && typeof sp === "object") {
   if (sp.theme === "light" || sp.theme === "dark") prefs.theme = sp.theme;
   if (sp.group === "source") prefs.group = "source";
+  if (sp.role === "customer" || sp.role === "supplier") prefs.role = sp.role;
   if (Array.isArray(sp.recent)) prefs.recent = sp.recent.filter(function (x) { return typeof x === "string"; }).slice(0, 8); } } catch (e) {}
 st.group = prefs.group;
 function savePrefs() { try { localStorage.setItem(LS_PREFS, JSON.stringify(prefs)); } catch (e) {} }
@@ -708,7 +714,9 @@ function onSheet(pid) { return sheet.some(function (it) { return it.id === pid; 
 function toggleSheet(p, o) {
   var was = onSheet(p.id);
   sheet = sheet.filter(function (it) { return it.id !== p.id; });
-  if (!was) sheet.push({ id: p.id, stratum: (o && o.stratum) || "all", posture: (o && o.posture) || st.posture, value: (o && o.value) || "" });
+  if (!was) { var ni = { id: p.id, stratum: (o && o.stratum) || "all", posture: (o && o.posture) || st.posture, value: (o && o.value) || "" };
+    if (o && o.theirs) ni.theirs = o.theirs;
+    sheet.push(ni); }
   saveSheet(); renderSheetCount(true);
   Array.prototype.forEach.call(document.querySelectorAll(".qa"), function (b) { if (b.getAttribute("data-pid") === p.id) markQa(b, !was); });
   toast(was ? "Removed from deal sheet" : "Added to “" + store.cur + "”");
@@ -834,18 +842,21 @@ function evalItem(it) {
     var pv = it.value ? parseValue(it.value, x.unit) : null;
     if (pv) { var pl = placeValue(x, pv.v); r.lev = pl.inBand ? "in-band" : "off-band"; r.fig += ". Your " + num(pv.v) + " " + x.unit + " sits " + pl.where; r.note = pl.read; }
     var tv = it.theirs ? parseValue(it.theirs, x.unit) : null;
-    if (tv) r.their = "Their " + num(tv.v) + " " + x.unit + " sits " + placeValue(x, tv.v).where + ".";
+    if (tv) { var tl = placeValue(x, tv.v); r.their = "Their " + num(tv.v) + " " + x.unit + " sits " + tl.where + ".";
+      if (!pv) { r.lev = tl.inBand ? "theirs-ordinary" : "theirs-unusual"; r.note = tl.read; } }
   } else {
     r.fig = "Modal: " + s.modal.value + " (" + s.modal.count + " of " + s.stats.n + ", " + pct(s.modal.share) + ")";
     var mc = it.value ? matchCategory(s.stats, it.value) : null;
     if (mc && !mc.err) { r.lev = mc.rank === 1 ? "modal" : "minority-formulation"; r.fig += ". " + mc.key + ": " + pct(mc.share) + ", rank " + mc.rank + " of " + mc.of; }
     var tc = it.theirs ? matchCategory(s.stats, it.theirs) : null;
-    if (tc && !tc.err) r.their = "Theirs, " + tc.key + ": " + pct(tc.share) + ", rank " + tc.rank + " of " + tc.of + ".";
+    if (tc && !tc.err) { r.their = "Theirs, " + tc.key + ": " + pct(tc.share) + ", rank " + tc.rank + " of " + tc.of + ".";
+      if (!(mc && !mc.err)) r.lev = tc.rank === 1 ? "theirs-ordinary" : "theirs-unusual"; }
   }
   return r;
 }
 var LEV = { strong: ["▲", "Strong ground"], contested: ["◆", "Contested"], weak: ["▼", "Uphill"], "in-band": ["▲", "In band"],
-  "off-band": ["▼", "Off band"], modal: ["▲", "Modal"], "minority-formulation": ["▼", "Minority formulation"], none: ["○", "No call"] };
+  "off-band": ["▼", "Off band"], modal: ["▲", "Modal"], "minority-formulation": ["▼", "Minority formulation"], none: ["○", "No call"],
+  "theirs-ordinary": ["▼", "Theirs is ordinary"], "theirs-unusual": ["▲", "Theirs is unusual"] };
 function levChip(k) { var L = LEV[k] || LEV.none; return h("span", { class: "lev " + k }, h("i", { "aria-hidden": "true" }, L[0]), L[1]); }
 
 /* ---------- search ---------- */
@@ -853,6 +864,50 @@ var STOP = { a: 1, an: 1, the: 1, of: 1, "for": 1, to: 1, "in": 1, on: 1, is: 1,
 D.positions.forEach(function (p) {
   p._hay = (p.id.replace(/-/g, " ") + " " + p.desc + " " + p.hyp + " " + (p.aliases || []).join(" ")).toLowerCase();
 });
+/* A line written as a sentence ("Vendor can suspend service without notice") names a provision without being its name.
+   Words are reduced to stems, and a provision is found when every word of one of its names (its description or an alias)
+   is in the line. Affects only what a search finds: no figure, gate or stratum. */
+var STOP2 = {}; ("a an the of for to in on is it be by at as or and with without may can shall will must should would we our us their they them its this that these any all " +
+  "no not want wants need needs refuse refuses require requires provision clause market typical what whats how s from if than per only also which each other either " +
+  "up has have there prior advance written within least most more less after before during under upon into are was were been being do does").split(" ").forEach(function (w) { STOP2[w] = 1; });
+var SYN = { supplier: "vendor", provider: "vendor", licensor: "vendor", client: "customer", suspension: "suspend", indemnification: "indemn", indemnify: "indemn", indemnity: "indemn",
+  indemnities: "indemn", indemnifies: "indemn", notification: "notif", notifications: "notif", notify: "notif", notice: "notif", notices: "notif", notified: "notif", uncapped: "unlimit", unlimited: "unlimit",
+  deletion: "delet", maximum: "max", minimum: "min", ai: "ai", sla: "sla", slas: "sla", ip: "ip", data: "data", fees: "fee", fee: "fee", paid: "pay", cap: "cap", caps: "cap", capped: "cap", law: "law", loss: "lost", losses: "lost" };
+var SUFFIX = ["isation", "ization", "ations", "ation", "ments", "ment", "ities", "ally", "ates", "ated", "ings", "ity", "ate", "ing", "ies", "ied", "ion", "ed", "es", "ly", "al", "s", "e", "y"];
+function stem(w) {
+  if (has(SYN, w)) return SYN[w];
+  for (var i = 0; i < SUFFIX.length; i++) {
+    var sf = SUFFIX[i];
+    if (w.length - sf.length >= 3 && w.slice(-sf.length) === sf) { w = w.slice(0, -sf.length); break; }
+  }
+  if (w.length > 3 && w.charAt(w.length - 1) === w.charAt(w.length - 2) && !/[aeiouls]/.test(w.charAt(w.length - 1))) w = w.slice(0, -1);
+  return w;
+}
+function stems(text) {
+  return String(text).toLowerCase().replace(/[’']s\b/g, "").split(/[^a-z0-9]+/).filter(function (w) { return w && !/^\d/.test(w) && !STOP2[w]; }).map(stem);
+}
+D.positions.forEach(function (p) {
+  var names = [p.desc.replace(/\([^)]*\)/g, " ").replace(/[—–-]\s*magnitude.*$/i, " ").replace(/^DPA:/i, " ")].concat(p.aliases || []), seen = {};
+  p._ph = names.map(stems).filter(function (t) { var k = t.join(" "); if (!t.length || seen[k]) return false; seen[k] = 1; return true; });
+  p._ds = {}; p._ph[0] && p._ph[0].forEach(function (t) { p._ds[t] = 1; });
+});
+/* 55 and over is a provision named outright (the issues list ticks it): a name of two or more words found in the line in
+   order, or one of three or more words found in any order. Anything less is a looser match, offered and not taken. */
+function phraseScore(p, lt, set) {
+  var best = 0;
+  p._ph.forEach(function (t) {
+    var n = t.length, i, j, run = false;
+    for (i = 0; i < n; i++) if (!set[t[i]]) return;
+    for (i = 0; !run && i + n <= lt.length; i++) {   /* the name's words side by side, in either order ("caps liability") */
+      var need = {}, left = n; t.forEach(function (w) { need[w] = (need[w] || 0) + 1; });
+      for (j = 0; j < n; j++) { var w = lt[i + j]; if (need[w]) { need[w]--; left--; } }
+      run = left === 0;
+    }
+    var sc = n === 1 ? (lt.length === 1 ? 0 : 33) : run ? 55.5 + Math.min(n, 6) : n >= 3 ? 55 + Math.min(n, 6) : 34 + n;
+    if (sc > best) best = sc;
+  });
+  return best;
+}
 function score(p, q, toks) {
   var d = p.desc.toLowerCase(), sc = 0;
   if (p.id === q) return 100;
@@ -897,12 +952,16 @@ function kindOk(p, kind) {
 function visible(raw, lens, kind) {
   var q = String(raw || "").toLowerCase().trim();
   var toks = q.split(/[^a-z0-9]+/).filter(function (t) { return t.length > 1 && !STOP[t]; });
+  var words = toks.filter(function (t) { return !/^\d+$/.test(t); });
+  if (words.length) toks = words;   /* "uptime 99.9": the number is a value to test, not a word to find */
+  var lt = q ? stems(q) : [], set = {}; lt.forEach(function (t) { set[t] = 1; });
   var out = [];
   D.positions.forEach(function (p) {
     var c = corpus(p);
     if (!q && lens !== "All" && c.lens !== lens) return;   /* a search spans every lens */
     if (!kindOk(p, kind)) return;
     var sc = q ? score(p, q, toks) : 1;
+    if (q && sc < 60 && lt.length) sc = Math.max(sc, phraseScore(p, lt, set));
     if (sc) out.push({ p: p, sc: sc });
   });
   if (q) {   /* a strong hit brings the other lenses on the same concept: the phrasing that finds one must not hide the rest */
@@ -1264,7 +1323,8 @@ function postureCtl() {
 function addBtn(p) {
   var on = onSheet(p.id);
   return h("button", { class: "btn primary", type: "button", onclick: function () {
-    toggleSheet(p, { stratum: st.stratum, posture: st.posture, value: st.value }); renderPane();
+    var mine = st.whose !== "theirs" || isPresence(p);
+    toggleSheet(p, { stratum: st.stratum, posture: st.posture, value: mine ? st.value : "", theirs: mine ? "" : st.value }); renderPane();
   } }, on ? "On the deal sheet ✓" : "Add to deal sheet");
 }
 function noteFor(p, c, s) {
@@ -1371,8 +1431,13 @@ function tester(p, s, isCat) {
       pl.focal ? h("p", { style: "color:var(--muted)" }, pl.focal) : null, pv.note ? h("p", { style: "color:var(--muted)" }, pv.note) : null]);
   }
   inp.addEventListener("input", run);
+  var whose = h("div", { class: "seg whose", role: "group", "aria-label": "Whose it is" }, h("span", null, "On the deal sheet it goes as"), [["ours", "Ours"], ["theirs", "Theirs"]].map(function (o) {
+    return h("button", { type: "button", "aria-pressed": String((st.whose === "theirs" ? "theirs" : "ours") === o[0]), onclick: function () {
+      st.whose = o[0]; var on = sheet.filter(function (it) { return it.id === p.id; })[0];
+      if (on && st.value) { on.value = o[0] === "ours" ? st.value : ""; if (o[0] === "theirs") on.theirs = st.value; else delete on.theirs; saveSheet(); }
+      renderPane(); } }, o[1]); }));
   var box = h("div", { class: "tester" }, h("label", { "for": "test-" + p.id }, isCat ? "Test a formulation" : "Test a number"), h("div", { class: "in" }, inp,
-    h("span", { style: "color:var(--muted);font-size:.875rem" }, isCat ? "theirs or yours" : "theirs or yours, in " + x.unit)), out);
+    h("span", { style: "color:var(--muted);font-size:.875rem" }, isCat ? "theirs or ours" : "theirs or ours, in " + x.unit)), whose, out);
   setTimeout(run, 0);
   return box;
 }
@@ -1390,15 +1455,18 @@ function distTrack(x, bookVals) {
 function bandText(x) { return x.p25 === x.p75 ? num(x.p25) : num(x.p25) + " to " + num(x.p75); }
 /* The numbers drafters write, ordered from the user's best to worst. Zones are placeValue's,
    the same placement the tester and the engine's `check` use; only the direction is the user's. */
-function ladder(x) {
-  var up = st.dir !== "lower", top = Math.max.apply(null, x.top_values.map(function (t) { return t[1]; }));
+function ladder(x, p) {
+  /* which way is better: what the user pressed for this provision, else the seat's ordinary direction (a curated reading), else higher */
+  var dirs = st.dirs || (st.dirs = {}), seat = prefs.role && p.higher ? (p.higher === prefs.role ? "higher" : "lower") : "";
+  var up = (dirs[p.id] || seat || "higher") !== "lower", top = Math.max.apply(null, x.top_values.map(function (t) { return t[1]; }));
   var vals = x.top_values.map(function (t) { return { v: Number(t[0]), n: t[1] }; }).sort(function (a, b) { return up ? b.v - a.v : a.v - b.v; });
   var READ = { reach: ["Reach", "outside the ordinary band, in your favour; needs a deal-specific reason"],
     ordinary: ["Ordinary", "inside the ordinary band; cheap to justify and cheap to grant"],
     concession: ["Concession", "outside the ordinary band, against you"] };
   return h("section", { class: "blk", "data-nav": "Ladder" }, h("h2", null, "Ladder", h("small", null, "the numbers drafters write, from your best to your worst; press one to test it")),
     h("div", { class: "seg" }, [["higher", "Higher is better for me"], ["lower", "Lower is better for me"]].map(function (o) {
-      return h("button", { type: "button", "aria-pressed": String((up ? "higher" : "lower") === o[0]), onclick: function () { st.dir = o[0]; renderPane(); } }, o[1]); })),
+      return h("button", { type: "button", "aria-pressed": String((up ? "higher" : "lower") === o[0]), onclick: function () { dirs[p.id] = o[0]; renderPane(); } }, o[1]); })),
+    seat && !dirs[p.id] ? h("p", { class: "sub" }, "Set from your seat (" + ROLE[prefs.role].toLowerCase() + "): a curated reading of which way this number ordinarily runs, not a measurement.") : null,
     h("div", { class: "rungs" }, vals.map(function (r) {
       var k = placeValue(x, r.v).inBand ? "ordinary" : ((r.v > x.p75) === up ? "reach" : "concession");
       return h("button", { class: "rung", type: "button", onclick: function () { st.value = String(r.v); renderPane(); } },
@@ -1426,7 +1494,7 @@ function distributionBody(p, c, s) {
     var rest = x.n_parsed - items.reduce(function (a, i) { return a + i.n; }, 0);
     if (rest > 0) items.push({ label: "other values", n: rest, rest: true });
     out.push(h("section", { class: "blk" }, h("h2", null, "Focal values", h("small", null, "the numbers drafters actually write; negotiators anchor on these")), barList(items, x.n_parsed)));
-    if (x.top_values.length > 1) out.push(ladder(x));
+    if (x.top_values.length > 1) out.push(ladder(x, p));
   }
   var names = Object.keys(p.strata);
   if (names.length > 1) out.push(h("section", { class: "blk" }, h("h2", null, "By slice"), names.map(function (n) {
@@ -1768,9 +1836,9 @@ function sheetCols(r) {
 var SHEET_HEAD = ["Issue", "You", "Market figure", "Ours and theirs", "Notes", "Source"];
 var SHEET_WARN = "Internal calibration only. Never quote figures, intervals, or corpus names to a counterparty.";
 var SHEET_GROUPS = [
-  ["Strong ground", "The data is with you. Hold these, or trade them at full price.", function (r) { return r.ok && (r.lev === "strong" || r.lev === "in-band" || r.lev === "modal"); }, "strong"],
+  ["Strong ground", "The data is with you. Hold these, or trade them at full price.", function (r) { return r.ok && (r.lev === "strong" || r.lev === "in-band" || r.lev === "modal" || r.lev === "theirs-unusual"); }, "strong"],
   ["Contested", "Neither side owns the word market. These turn on deal-specific reasons; prepare them.", function (r) { return r.ok && r.lev === "contested"; }, "contested"],
-  ["Uphill", "The data is with them. Narrow, trade, or concede early for credit elsewhere.", function (r) { return r.ok && (r.lev === "weak" || r.lev === "off-band" || r.lev === "minority-formulation"); }, "weak"],
+  ["Uphill", "The data is with them. Narrow, trade, or concede early for credit elsewhere.", function (r) { return r.ok && (r.lev === "weak" || r.lev === "off-band" || r.lev === "minority-formulation" || r.lev === "theirs-ordinary"); }, "weak"],
   ["Reference", "Magnitudes and formulations without a number of yours to test. Open one to test a value.", function (r) { return r.ok && r.lev === "none"; }, "none"],
   ["No empirical support", "The index cannot state a position here. Anything said on these is judgement, labelled as such.", function (r) { return !r.ok; }, "none"]];
 /* What must be read before a figure is used. A caveat that several issues share is given once, with the issues it covers. */
@@ -1871,7 +1939,7 @@ function renderSheet() {
   }
   var rows = sheet.map(evalItem);
   var n = { strong: 0, contested: 0, weak: 0, hole: 0 };
-  var TILE = { strong: "strong", "in-band": "strong", modal: "strong", contested: "contested", weak: "weak", "off-band": "weak", "minority-formulation": "weak" };
+  var TILE = { strong: "strong", "in-band": "strong", modal: "strong", contested: "contested", weak: "weak", "off-band": "weak", "minority-formulation": "weak", "theirs-unusual": "strong", "theirs-ordinary": "weak" };
   rows.forEach(function (r) { if (!r.ok) n.hole++; else if (TILE[r.lev]) n[TILE[r.lev]]++; });
   if (sheet.some(function (it) { return it.example; })) pane.appendChild(h("div", { class: "banner" }, "Example issues, not your deal. Clear the sheet to start your own."));
   pane.appendChild(h("div", { class: "tiles num" },
@@ -2197,32 +2265,131 @@ function renderMoves() {
 function intakeLines() { return st.intake.split(/\n/).map(function (l) { return l.replace(/^\s*(?:[-*•·]|\d+[.)])\s*/, "").trim(); }).filter(Boolean).slice(0, 60); }
 var ISSUE_NUM = /(?:\b(?:one|two|three|four|five|six|seven|eight|nine|ten|twelve|thirty|sixty|ninety)\b|\d[\d,]*(?:\.\d+)?)\s*(?:\(\d+\)\s*)?(?:business\s+|working\s+|calendar\s+)?(?:days?|weeks?|wks?|months?|mos?|years?|yrs?|hours?|hrs?)\b/i;
 var ISSUE_FILL = /\b(?:within|at least|at most|no more than|no less than|not less than|not more than|up to|prior|written|advance|minimum|maximum|max|min|of|for|after|before|notice period)\s*$/i;
+/* Every figure a line states, in the order written: a period ("90 days", "net 30"), a percentage ("99.5%", "1.5% per month"),
+   an amount of money ("$5m") or a multiple of annual fees ("2x fees"). `mine` marks one the line calls the user's own ask. */
+var VALUE_RES = [
+  ["time", new RegExp(ISSUE_NUM.source, "gi"), function (m) { return { text: m[0].replace(/\s+/g, " ").replace(/\s*\(\d+\)/, "").replace(/calendar /i, "") }; }],
+  ["time", /\bnet\s*(\d{1,3})\b(?!\s*(?:%|percent|days?))/gi, function (m) { return { text: m[1] + " days" }; }],
+  ["percent", /(\d+(?:\.\d+)?)\s*(?:%|percent\b|per cent\b)(?:\s*(?:per|a|each|\/)\s*(month|annum|year)\b)?/gi, function (m) { return { n: parseFloat(m[1]), per: m[2] ? (m[2].toLowerCase() === "month" ? "month" : "year") : "" }; }],
+  ["money", /(?:US\$|\$|£|€|USD\s*)(\d[\d,]*(?:\.\d+)?)\s*(k|thousand|mm|m|million|bn|billion)?\b/gi, function (m) {
+    var mult = { k: 1e3, thousand: 1e3, m: 1e6, mm: 1e6, million: 1e6, bn: 1e9, billion: 1e9 }[(m[2] || "").toLowerCase()] || 1;
+    return { n: parseFloat(m[1].replace(/,/g, "")) * mult }; }],
+  ["multiple", /(\d+(?:\.\d+)?)\s*(?:x|×|times)(?![a-z])/gi, function (m) { return { n: parseFloat(m[1]) }; }]];
+var MINE = /\b(?:we|i)\s+(?:want|need|ask|asked|propose|proposed|require|would accept|can accept|countered?)\b|\bour\s+(?:ask|position|counter|proposal|number)\b|\bours\b|\bcounter(?:ed)?\s+(?:at|with)\b/i;
+function issueValues(line) {
+  var out = [], taken = [];
+  VALUE_RES.forEach(function (d) {
+    var re = d[1], m; re.lastIndex = 0;
+    while ((m = re.exec(line))) {
+      var at = m.index, end = at + m[0].length;
+      if (taken.some(function (t) { return at < t[1] && end > t[0]; })) continue;
+      taken.push([at, end]);
+      var v = d[2](m); v.cls = d[0]; v.at = at; v.raw = m[0].trim();
+      v.mine = MINE.test(line.slice(Math.max(0, at - 28), at));
+      out.push(v);
+    }
+  });
+  return out.sort(function (x, y) { return x.at - y.at; });
+}
+/* A figure as the value a magnitude takes, or "" where the figure is not that provision's kind of number. */
+function valueFor(p, v) {
+  var s = p.strata.all, u = s && s.stats ? String(s.stats.unit || "") : "";
+  if (!p || p.kind !== "distribution" || !u) return "";
+  if (v.cls === "time") return UNIT_DAYS[u] ? v.text : "";
+  if (v.cls === "percent") {
+    if (u.indexOf("percent") !== 0) return "";
+    if (v.per && u === "percent per year") return num(Math.round(v.n * (v.per === "month" ? 12 : 1) * 100) / 100);
+    return v.per && u.indexOf("per ") < 0 ? "" : num(v.n);
+  }
+  if (v.cls === "money") return u === "usd" ? num(v.n) : "";
+  if (v.cls === "multiple") return u === "months" && p.id.indexOf("cap-lookback") >= 0 ? num(v.n * 12) + " months" : "";
+  return "";
+}
 /* An issues-list line as a lawyer writes it ("Auto-renewal / 60 days notice", "Governing law: New York") holds more
-   than a provision's name. This gives the ways to read it, most literal first, with the number and the words after a colon. */
+   than a provision's name. This gives the ways to read it, most literal first, with its figures and the words after a colon. */
 function parseIssue(line) {
-  var m = ISSUE_NUM.exec(line), colon = /^([^:]{3,}?):\s*(\S.*)$/.exec(line);
-  var bare = line.replace(/\([^)]*\)/g, " ").replace(new RegExp(ISSUE_NUM.source, "gi"), " ").replace(/\s+/g, " ").trim();
+  var vals = issueValues(line), colon = /^([^:]{3,}?):\s*(\S.*)$/.exec(line);
+  var bare = line.replace(/\([^)]*\)/g, " ");
+  vals.forEach(function (v) { bare = bare.replace(v.raw, " "); });
+  bare = bare.replace(/\s+/g, " ").trim();
   while (ISSUE_FILL.test(bare)) bare = bare.replace(ISSUE_FILL, "").trim();
   var headOf = function (t) { return t.split(/\s*(?::|;|\(|,|\s[-–—]\s|\s*\/\s*)\s*/)[0].trim(); };
   var seen = {}, cands = [line, bare, headOf(line), headOf(bare)].filter(function (c) { c = c.toLowerCase(); if (c.length < 3 || seen[c]) return false; seen[c] = 1; return true; });
-  return { cands: cands, value: m ? m[0].replace(/\s+/g, " ").replace(/\s*\(\d+\)/, "").replace(/calendar /i, "") : "", tail: colon ? colon[2].trim() : "" };
+  return { cands: cands, vals: vals, tail: colon ? colon[2].trim() : "" };
 }
-/* The best reading of a line: the first way of reading it that names a provision outright, else the one with the best match. */
+/* The magnitudes that put a number on a provision: the provision itself, the magnitudes read from it, and those of the
+   other sources on the same point. */
+function magnitudesOf(p) {
+  var out = [], put = function (o) { if (o && o.kind === "distribution" && out.indexOf(o) < 0) out.push(o); };
+  put(p); (p.related || []).forEach(function (id) { put(P[id]); });
+  (p.cross || []).forEach(function (x) { var o = P[x.position]; if (!o) return; put(o); (o.related || []).forEach(function (id) { put(P[id]); }); });
+  return out;
+}
+/* The best reading of a line: the first way of reading it that names a provision outright, else the one with the best match.
+   A line that states a figure is taken to the magnitude that figure belongs to, where the index has one. */
 function matchIssue(line) {
-  var pi = parseIssue(line), best = null;
+  var pi = parseIssue(line), best = null, all = {};
   pi.cands.forEach(function (c) {
     var f = findProvisions(c); if (!f.vis.length) return;
+    f.vis.forEach(function (x) { if (!all[x.p.id] || all[x.p.id].sc < x.sc) all[x.p.id] = x; });
     if (!best || f.vis[0].sc > best.vis[0].sc) best = { vis: f.vis, read: c, fixed: f.fixed };
   });
   var gap = null; pi.cands.forEach(function (c) { gap = gap || gapOf(c); });
-  return { vis: best ? best.vis : [], read: best ? best.read : line, fixed: best && best.fixed, gap: gap, value: pi.value, tail: pi.tail };
+  var vis = best ? best.vis : [], num = null;
+  if (vis.length && st.lens !== "All") {   /* among equally good matches, the one in the user's kind of deal */
+    var inLens = vis.filter(function (x) { return x.sc === vis[0].sc && corpus(x.p).lens === st.lens; })[0];
+    if (inLens && inLens !== vis[0]) vis = [inLens].concat(vis.filter(function (x) { return x !== inLens; }));
+  }
+  if (vis.length && pi.vals.length) {
+    /* where the figure belongs: a magnitude of the best match (or of one as good), else a magnitude the line names itself,
+       else one whose unit the line spells out ("10% of monthly fees") */
+    var lower = line.toLowerCase(), cands = [];
+    var named = Object.keys(all).map(function (id) { return all[id]; }).filter(function (x) { return x.p.kind === "distribution" && x.sc >= 33; }).sort(byScore);
+    named.forEach(function (x) { if (x.sc >= STRONG) cands.push({ p: x.p, from: vis[0].p === x.p ? null : vis[0].p, sc: x.sc }); });
+    vis.forEach(function (x) { if (x.sc >= vis[0].sc - 1) magnitudesOf(x.p).forEach(function (o) { cands.push({ p: o, from: x.p === o ? null : x.p, sc: x.sc }); }); });
+    named.forEach(function (x) { if (x.sc < STRONG) cands.push({ p: x.p, from: vis[0].p, sc: x.sc }); });
+    D.positions.forEach(function (o) { var u = o.kind === "distribution" && o.strata.all.stats ? String(o.strata.all.stats.unit || "") : "";
+      if (u.indexOf(" ") > 0 && lower.indexOf(u.replace(/^percent /, "")) >= 0) cands.push({ p: o, from: vis[0].p, sc: Math.max(40, vis[0].sc - 20) }); });
+    cands.some(function (cd) {
+      var fits = pi.vals.filter(function (v) { return valueFor(cd.p, v); });
+      if (!fits.length || cd.p.strata.all.gate !== "OK") return false;
+      num = cd; return true;
+    });
+  }
+  return { vis: vis, read: best ? best.read : line, fixed: best && best.fixed, gap: gap, vals: pi.vals, tail: pi.tail, num: num };
+}
+/* One pasted line may hold several points ("SLA 99.5% uptime, credits sole remedy; no exit help"). It is split at semicolons and
+   commas only where the pieces are different provisions; a piece that names nothing alone is read with the line's first word. */
+function splitIssue(line) {
+  var parts = line.split(/\s*(?:;|,(?!\d))\s*/).map(function (x) { return x.trim(); }).filter(function (x) { return x.length > 2; });
+  if (parts.length < 2) return [line];
+  var lead = (/^[A-Za-z][A-Za-z&-]*/.exec(parts[0]) || [""])[0], ids = {}, n = 0;
+  var out = parts.map(function (x, i) {
+    var m = matchIssue(x);
+    if (i && lead && (!m.vis.length || (m.num ? m.num.sc : m.vis[0].sc) < STRONG)) { var y = lead + " " + x, my = matchIssue(y);
+      if (my.vis.length && (!m.vis.length || (my.num ? my.num.sc : my.vis[0].sc) > (m.num ? m.num.sc : m.vis[0].sc))) { x = y; m = my; } }
+    if (m.vis.length) { n++; ids[(m.num ? m.num.p : m.vis[0].p).id] = 1; }
+    return x;
+  });
+  return n >= 2 && Object.keys(ids).length >= 2 ? out : [line];
+}
+/* which side a row starts on: the seat settles it where the provision has a side (a curated reading), else the list's own setting */
+function sideFor(p, role, fallback) { return p && p.side && role ? (p.side === role ? "ask" : "resist") : fallback; }
+/* whose number a line's figure is: the line says ("we want"), or it opens with the other party ("Vendor caps..."), else ours */
+function theirsByLine(line, role) {
+  var other = role === "customer" ? /^(?:the\s+)?(?:vendor|supplier|provider|licensor|they|their)\b/i : role === "supplier" ? /^(?:the\s+)?(?:customer|client|buyer|licensee|they|their)\b/i : /^(?:they|their)\b/i;
+  return other.test(line);
 }
 /* what a matched line puts on the sheet: its number where the provision is a magnitude, the words after a colon where it is a formulation */
-function issueItem(k, posture) {
-  if (k.asHole) return { hole: k.line, posture: posture, note: "" };
-  var p = P[k.id], it = { id: k.id, stratum: "all", posture: posture, value: "" }, s = p.strata.all;
-  if (s && s.gate === "OK" && p.kind === "distribution" && k.value && parseValue(k.value, s.stats.unit)) it.value = k.value;
-  else if (s && s.gate === "OK" && p.kind === "categorical" && k.tail) { var mc = matchCategory(s.stats, k.tail); if (mc && !mc.err) it.value = mc.key; }
+function issueItem(k) {
+  if (k.asHole) return { hole: k.line, posture: k.posture || st.posture, note: "" };
+  var p = P[k.id], it = { id: k.id, stratum: "all", posture: k.posture || st.posture, value: "" }, s = p.strata.all;
+  if (s && s.gate === "OK" && p.kind === "distribution") {
+    var fits = (k.vals || []).filter(function (v) { var t = valueFor(p, v); return t && parseValue(t, s.stats.unit); });
+    var mine = fits.filter(function (v) { return v.mine; })[0], rest = fits.filter(function (v) { return !v.mine; })[0];
+    if (mine) { it.value = valueFor(p, mine); if (rest) it.theirs = valueFor(p, rest); }
+    else if (rest) it[k.whose === "theirs" ? "theirs" : "value"] = valueFor(p, rest);
+  } else if (s && s.gate === "OK" && p.kind === "categorical" && k.tail) { var mc = matchCategory(s.stats, k.tail); if (mc && !mc.err) it[k.whose === "theirs" ? "theirs" : "value"] = mc.key; }
   return it;
 }
 var STRONG = 55;   /* the line is a provision's own name or one of its aliases; anything looser is offered, not taken */
@@ -2231,40 +2398,56 @@ function sourcesOf(p) {
   var out = [p]; (p.cross || []).forEach(function (x) { if (P[x.position] && out.indexOf(P[x.position]) < 0) out.push(P[x.position]); });
   return out;
 }
+var ROLE = { customer: "Customer", supplier: "Supplier" };
+function intakeRows() {   /* each pasted line, or each of its points where it holds several */
+  var out = []; intakeLines().forEach(function (l, i) { splitIssue(l).forEach(function (x, j, all) { out.push({ key: i + "." + j + "|" + x, text: x, of: all.length > 1 ? l : "" }); }); });
+  return out.slice(0, 90);
+}
 function renderIntake() {
-  var out = h("div", { "aria-live": "polite" });
-  var ta = h("textarea", { id: "intake-list", placeholder: "Limitation of liability\nIndemnification for IP infringement\nAuto-renewal and notice\nGoverning law\nAudit rights", "aria-label": "Issues, one per line" });
+  var out = h("div", { "aria-live": "polite" }), role = prefs.role || "";
+  var ta = h("textarea", { id: "intake-list", placeholder: "Vendor caps liability at fees paid in the prior 6 months\nAuto-renewal / 90 days notice\nNo termination for convenience for customer\nBreach notification: we want 48 hours\nGoverning law: New York", "aria-label": "Issues, one per line" });
   ta.value = st.intake;
-  function chosen() { var out = [], got = {}; intakeLines().forEach(function (l, i) { var k = st.pick[i + "|" + l]; if (!k) return;
+  function chosen() { var out = [], got = {}; intakeRows().forEach(function (r) { var k = st.pick[r.key]; if (!k) return;
     if (k.on && k.id && P[k.id]) { if (!got[k.id]) { got[k.id] = 1; out.push(k); } }
-    else if (k.hole) { var hk = "hole:" + l.toLowerCase(); if (!got[hk]) { got[hk] = 1; out.push({ asHole: true, line: l }); } } }); return out; }
+    else if (k.hole) { var hk = "hole:" + r.text.toLowerCase(); if (!got[hk]) { got[hk] = 1; out.push({ asHole: true, line: r.text, posture: st.posture }); } } }); return out; }
   function fresh(k) { return k.asHole ? !sheet.some(function (it) { return it.hole && it.hole.toLowerCase() === k.line.toLowerCase(); }) : !onSheet(k.id); }
   function results() {
     out.textContent = "";
-    var lines = intakeLines(); if (!lines.length) return;
-    lines.forEach(function (l, i) {
-      var key = i + "|" + l, mi = matchIssue(l), vis = mi.vis, gap = mi.gap;
-      if (!has(st.pick, key) || st.pick[key].lens !== st.lens) {
-        var first = vis.length ? vis[0].p : null;
-        if (first && st.lens !== "All") first = sourcesOf(first).filter(function (o) { return corpus(o).lens === st.lens; })[0] || first;
-        var strong = !!first && !gap && vis[0].sc >= STRONG;
+    var rows = intakeRows(); if (!rows.length) return;
+    rows.forEach(function (row) {
+      var l = row.text, key = row.key, mi = matchIssue(l), vis = mi.vis, gap = mi.gap;
+      if (!has(st.pick, key) || st.pick[key].lens !== st.lens || st.pick[key].role !== role || st.pick[key].side0 !== st.posture) {
+        var first = vis.length ? vis[0].p : null, sc = vis.length ? vis[0].sc : 0, from = null;
+        if (mi.num) { first = mi.num.p; sc = mi.num.sc; from = mi.num.from; }
+        if (first && st.lens !== "All") first = sourcesOf(first).filter(function (o) { return corpus(o).lens === st.lens && (!mi.num || o.strata.all.gate === "OK"); })[0] || first;
+        var strong = !!first && !gap && sc >= STRONG;
         /* a line the index cannot answer (nothing matches, or it names a known gap) stays on the sheet as a point with no figure */
-        st.pick[key] = { id: first && first.id, on: strong, hole: !first || !!gap, lens: st.lens, value: mi.value, tail: mi.tail, line: l };
+        st.pick[key] = { id: first && first.id, on: strong, hole: !first || !!gap, lens: st.lens, role: role, side0: st.posture, vals: mi.vals, tail: mi.tail, line: l, sc: sc,
+          from: from && from.id, whose: theirsByLine(row.of || l, role) ? "theirs" : "ours" };
       }
       var k = st.pick[key], p = k.id && P[k.id], f = p ? figShort(p) : null, c = p ? corpus(p) : null;
+      if (p && !k.sideSet) k.posture = sideFor(p, role, st.posture);
       var cb = h("input", { type: "checkbox", checked: p ? !!k.on : !!k.hole, "aria-label": (p ? "Include " : "Keep on the sheet with no figure: ") + l });
       cb.addEventListener("change", function () { if (p) k.on = cb.checked; else k.hole = cb.checked; results(); });
       var srcs = p ? sourcesOf(p) : [], sib = {}; srcs.forEach(function (o) { sib[o.id] = 1; });
       var alts = vis.filter(function (x) { return !sib[x.p.id]; }).slice(0, 3);
-      var carried = p && k.on ? issueItem(k, st.posture).value : "";
+      if (k.from && P[k.from] && !sib[k.from] && !alts.some(function (x) { return x.p.id === k.from; })) alts.unshift({ p: P[k.from] });
+      var item = p ? issueItem(k) : null, carried = item && (item.value || item.theirs);
       var holeCb = null;
       if (p && !k.on) { holeCb = h("input", { type: "checkbox", checked: !!k.hole, "aria-label": "Keep on the sheet with no figure: " + l });
         holeCb.addEventListener("change", function () { k.hole = holeCb.checked; results(); }); }
+      var seg = function (label, opts, cur, pick) { return h("div", { class: "seg rowpick", role: "group", "aria-label": label }, h("span", { class: "alt" }, label), opts.map(function (o) {
+        return h("button", { type: "button", "aria-pressed": String(cur === o[0]), onclick: function () { pick(o[0]); results(); } }, o[1]); })); };
+      var sideNote = p && isPresence(p) ? (k.sideSet ? "" : p.side && role ? (p.side === role ? "A " + p.side + "-side term: yours to propose." : "A " + p.side + "-side term: theirs to propose.") + " A curated reading, not a measurement."
+        : role ? "No side on record for this term: it follows the list's setting." : "") : "";
       out.appendChild(h("div", { class: "hit" }, cb,
-        h("div", null, h("div", { class: "ln" }, l, mi.read.toLowerCase() !== l.toLowerCase() && p ? h("span", null, "  ·  read as “" + mi.read + "”") : null),
+        h("div", null, h("div", { class: "ln" }, l, row.of ? h("span", null, "  ·  one point of “" + row.of + "”") : mi.read.toLowerCase() !== l.toLowerCase() && p ? h("span", null, "  ·  read as “" + mi.read + "”") : null),
           p ? [h("a", { href: "#" + p.id }, p.desc),
-              carried ? h("div", { class: "alt" }, "Your figure, " + carried + ", goes on the sheet with it.") : null,
-              !k.on ? h("div", { class: "alt" }, gap ? "A neighbour of a known gap: left off unless you tick it." : vis[0].sc >= STRONG ? "Left off the sheet." : "A loose match on wording: left off unless you tick it.") : null,
+              carried ? h("div", { class: "alt" }, (item.value ? "Ours, " + item.value : "") + (item.value && item.theirs ? "; " : "") + (item.theirs ? "Theirs, " + item.theirs : "") + ": placed against the market on the sheet.") : null,
+              carried && !(item.value && item.theirs) ? seg("The number is", [["ours", "Ours"], ["theirs", "Theirs"]], item.theirs ? "theirs" : "ours", function (v) { k.whose = v; }) : null,
+              isPresence(p) ? seg("Your side", [["ask", "Proposing"], ["resist", "Resisting"]], k.posture, function (v) { k.posture = v; k.sideSet = true; }) : null,
+              sideNote ? h("div", { class: "alt" }, sideNote) : null,
+              !k.on ? h("div", { class: "alt" }, gap ? "A neighbour of a known gap: left off unless you tick it." : k.sc >= STRONG ? "Left off the sheet." : "A loose match on wording: left off unless you tick it.") : null,
               h("div", { class: "seg", style: "margin-top:6px", role: "group", "aria-label": "Which documents" }, srcs.map(function (o) { var oc = corpus(o), of = figShort(o);
                 return h("button", { type: "button", "aria-pressed": String(o.id === p.id), title: oc.name + " · " + oc.measurement,
                   onclick: function () { k.id = o.id; results(); } }, (oc.short || oc.name) + (oc.vintage ? ", to " + oc.vintage.end : "") + (of[0] ? " · " + of[0] : "")); })),
@@ -2273,17 +2456,17 @@ function renderIntake() {
           gap ? h("div", { class: "alt" }, h("b", null, "Known gap: " + gap.title + ". "), "The index does not measure this." + (vis.length ? " The match is a neighbour, not an answer." : "")) : null,
           !p ? h("div", { class: "alt" }, k.hole ? "Goes on the sheet in your words, under “No empirical support”, so the point is not lost." : "Left off the sheet.") : null,
           holeCb ? h("label", { class: "alt holepick" }, holeCb, " Keep it on the sheet in my words, with no figure") : null,
-          alts.length ? h("div", { class: "alt" }, "Or a different provision: ", alts.map(function (x, j) { return [j ? " · " : "", h("button", { type: "button", onclick: function () { k.id = x.p.id; k.on = true; results(); } },
+          alts.length ? h("div", { class: "alt" }, "Or a different provision: ", alts.map(function (x, j) { return [j ? " · " : "", h("button", { type: "button", onclick: function () { k.id = x.p.id; k.on = true; k.from = null; results(); } },
             x.p.desc + " (" + (corpus(x.p).short || corpus(x.p).name) + ")")]; })) : null),
         p ? h("div", { class: "r num" }, f[0] ? h("b", null, f[0]) : null, h("div", null, f[1]), h("div", null, c.short || c.name)) : h("span")));
     });
     var picked = chosen(), n = picked.length, holes = picked.filter(function (k) { return k.asHole; }).length;
     var label = "Add " + n + (holes ? " (" + holes + " with no figure)" : "");
     out.appendChild(h("div", { class: "actions", style: "border-top:1px solid var(--rule);padding-top:14px" },
-      h("button", { class: "btn primary", type: "button", onclick: function () { var k = 0; chosen().forEach(function (c) { if (fresh(c)) { sheet.push(issueItem(c, st.posture)); k++; } });
+      h("button", { class: "btn primary", type: "button", onclick: function () { var k = 0; chosen().forEach(function (c) { if (fresh(c)) { sheet.push(issueItem(c)); k++; } });
         saveSheet(); renderSheetCount(true); toast(k + " added to “" + store.cur + "”"); location.hash = "deal-sheet"; } }, label + " to “" + store.cur + "”"),
       h("button", { class: "btn", type: "button", onclick: function () { var i = Object.keys(store.deals).length + 1; while (has(store.deals, "Deal " + i)) i++;
-        store.deals["Deal " + i] = chosen().map(function (c) { return issueItem(c, st.posture); });
+        store.deals["Deal " + i] = chosen().map(function (c) { return issueItem(c); });
         store.cur = "Deal " + i; sheet = store.deals[store.cur]; saveSheet(); renderSheetCount(true); location.hash = "deal-sheet"; } }, "Put them on a new deal sheet")));
   }
   ta.addEventListener("input", function () { st.intake = ta.value; results(); });
@@ -2291,10 +2474,12 @@ function renderIntake() {
   return h("div", { class: "pane-in intake" },
     h("div", { class: "head" }, h("a", { class: "back", href: "#browse" }, "← Provisions"), h("span", { class: "eyebrow" }, "From a redline or an issues memo"),
       h("h1", { class: "title" }, "Paste an issues list"),
-      h("p", { class: "hyp" }, "One issue per line, as you would write it: “Auto-renewal / 60 days notice”, “Governing law: New York”. A line that names a provision is matched and ticked, and its number or formulation goes with it; a looser match is shown and left for you to tick. A point the index cannot answer stays on the sheet in your words, with no figure. Where several sets of documents measure the point, pick the set closest to your deal. Nothing you type leaves this page.")),
+      h("p", { class: "hyp" }, "One issue per line, as you would write it: a provision's name, or a sentence from your notes (“Vendor may suspend service without notice”). A line that names a provision is ticked; a looser match is shown and left for you to tick. A figure in the line (“90 days”, “99.5%”, “net 30”) goes to the provision that measures it, as ours or theirs. Say which seat you are in and each term starts on the side that seat ordinarily takes; change any row. A point the index cannot answer stays on the sheet in your words, with no figure. Nothing you type leaves this page.")),
     h("div", { class: "controls" }, h("div", { class: "ctl" }, h("span", { class: "eyebrow" }, "Your deal, to choose the documents"), h("div", { class: "seg" }, Object.keys(lensCounts()).filter(function (l) { return l !== "Your book"; }).map(function (l) {
       return h("button", { type: "button", "aria-pressed": String(st.lens === l), onclick: function () { st.lens = l; renderList(); renderPane(); } }, l === "All" ? "Not set" : l); }))),
-    h("div", { class: "ctl" }, h("span", { class: "eyebrow" }, "Your side on these, to start with"), h("div", { class: "seg" }, [["ask", "I'm proposing them"], ["resist", "I'm resisting them"]].map(function (o) {
+    h("div", { class: "ctl" }, h("span", { class: "eyebrow" }, "Your seat, to set each row's side"), h("div", { class: "seg" }, [["", "Not set"], ["customer", "I'm the customer"], ["supplier", "I'm the supplier"]].map(function (o) {
+      return h("button", { type: "button", "aria-pressed": String(role === o[0]), onclick: function () { prefs.role = o[0]; savePrefs(); renderPane(); } }, o[1]); }))),
+    h("div", { class: "ctl" }, h("span", { class: "eyebrow" }, role ? "Your side where the seat does not settle it" : "Your side on these, to start with"), h("div", { class: "seg" }, [["ask", "I'm proposing them"], ["resist", "I'm resisting them"]].map(function (o) {
       return h("button", { type: "button", "aria-pressed": String(st.posture === o[0]), onclick: function () { st.posture = o[0]; renderPane(); } }, o[1]); })))),
     ta, out);
 }
@@ -2490,7 +2675,8 @@ function route() {
     if (!st.q && st.lens !== "All" && corpus(P[hsh]).lens !== st.lens) st.lens = corpus(P[hsh]).lens;
     if (prev !== hsh) {
       var on = sheet.filter(function (it) { return it.id === hsh; })[0];
-      st.stratum = on ? on.stratum : "all"; st.posture = on ? on.posture : st.posture; st.value = on ? on.value || "" : "";
+      st.stratum = on ? on.stratum : "all"; st.posture = on ? on.posture : st.posture; st.value = on ? on.value || on.theirs || "" : "";
+      st.whose = on && !on.value && on.theirs ? "theirs" : "ours";
     }
   } else { st.view = "home"; if (hsh) lost = hsh; }
   closePal(); if (document.activeElement === qEl) qEl.blur();

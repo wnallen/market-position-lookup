@@ -10,10 +10,12 @@ aliases:
   # --- liability ---
   cuad-cap-on-liability: [limitation of liability, limitations of liability, liability cap,
     lol, limit of liability, liability limitation, damages cap, consequential damages,
-    indirect damages, exclusion of damages, damages waiver]
+    indirect damages, exclusion of damages, damages waiver,
+    lost profits, loss of profits]
   cuad-uncapped-liability: [unlimited liability, no cap, carve-outs from cap, cap exclusions]
   cuad-cap-structure: [cap basis, cap formula, fees-based cap, cap carve-outs,
-    consequential damages, indirect damages, exclusion of damages, damages waiver]
+    consequential damages, indirect damages, exclusion of damages, damages waiver,
+    lost profits, loss of profits]
   vendor-liability-cap: [limitation of liability, liability limitation]
   cuad-cap-lookback-magnitude: [twelve month cap, trailing fees cap, lookback period]
   # --- restrictive covenants ---
@@ -40,6 +42,7 @@ aliases:
     contract duration]
   vendor-auto-renewal: [evergreen, automatic renewal]
   vendor-renewal-notice-magnitude: [cancellation notice, opt-out notice]
+  vendor-cap-lookback-magnitude: [cap lookback, fee lookback]
   # --- termination ---
   cuad-termination-for-convenience: [tfc, termination without cause, convenience termination,
     termination at will, right to terminate for convenience]
@@ -198,7 +201,8 @@ aliases:
   maud-negative-covenant-pandemic-carveout: [interim covenant pandemic carve-out]
   # --- vendor terms ---
   vendor-unilateral-amendment: [change of terms, modify terms, unilateral modification,
-    right to change terms, unilateral changes, changes to terms]
+    right to change terms, unilateral changes, changes to terms,
+    unilateral amendment, change terms unilaterally]
   vendor-warranty-disclaimer: [as-is, disclaimer of warranties, implied warranties]
   vendor-dpa-available: [data processing agreement, data processing addendum, gdpr addendum]
   vendor-publicity-rights: [logo rights, name and logo, customer reference, publicity,
@@ -216,7 +220,8 @@ aliases:
   vendor-output-ownership: [output ownership, ownership of outputs, who owns the output,
     ai output, generative ai, genai]
   vendor-output-ip-indemnity: [output indemnity, ai indemnity, copyright indemnity for outputs,
-    copyright shield, generative ai, genai]
+    copyright shield, generative ai, genai,
+    ai output indemnity, ip indemnity ai output, indemnity for ai output]
   vendor-model-deprecation-notice: [model deprecation, deprecation notice, model retirement,
     api deprecation]
   vendor-liability-supercap: [super cap, supercap, super-cap, enhanced cap, data breach cap,
@@ -227,7 +232,8 @@ aliases:
   vendor-sla-uptime-magnitude: [uptime percentage, sla uptime, uptime sla, availability percentage,
     how much uptime, sla percentage]
   vendor-sla-max-credit-magnitude: [maximum service credit, service credit cap, sla credit cap,
-    max sla credit, service credit percentage]
+    max sla credit, service credit percentage,
+    sla max, max credit, maximum credit, max service credit]
   vendor-sla-termination-right: [sla termination right, terminate for sla failure, chronic sla failure,
     termination for repeated downtime, chronic failure termination]
   vendor-sla-plan-scope: [sla plan coverage, sla enterprise only, which plans have an sla, sla scope]
@@ -253,9 +259,11 @@ aliases:
     security audit, security audit right, security audit rights, on-site audit, inspection right]
   vendor-audit-reports: [soc 2 report, soc 2, soc2, iso 27001, audit reports, third-party audit report,
     security certifications]
-  vendor-suspension-right: [suspension, suspend service, right to suspend]
+  vendor-suspension-right: [suspension, suspend service, right to suspend,
+    suspend without notice, suspension without notice]
   vendor-renewal-price-increase-cap: [price increase cap, renewal price cap, price escalator,
-    uplift cap, renewal uplift]
+    uplift cap, renewal uplift,
+    renewal price increases, price increases uncapped, price lock, price protection, price freeze]
   vendor-beta-carveout: [beta features, preview features, beta services, experimental features]
   # --- LEDGAR (declared prevalence — floors). Aliases ONLY for provisions with no expert
   # lens: where CUAD measures the concept, the LEDGAR twin is withheld, and a shared alias
@@ -451,7 +459,8 @@ aliases:
   edgar-ex10-payment-period: [payment terms, payment term, payment period, invoicing,
     invoice payment]
   edgar-ex10-payment-period-magnitude: [payment terms, payment term, payment period, net 30,
-    net 45, net 60, net 90, days to pay]
+    net 45, net 60, net 90, days to pay,
+    payment net, net payment, net days]
   edgar-ex10-late-payment-interest: [late payment, late payment interest,
     interest on late payments, late fee, late charge]
   edgar-ex10-late-payment-interest-magnitude: [late payment interest rate, late fee rate,

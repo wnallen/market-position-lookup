@@ -5,6 +5,61 @@ figures that moved. The canonical current version is the one named in `SKILL.md`
 name two working files, `references/corpus-roadmap.md` and `references/corpus-candidates.md`,
 that were not published; the candidates table in `README.md` carries their conclusions.
 
+- **v0.35.0** (2026-12-24) — an issues list written the way a negotiator writes it: sentences
+  are matched, a figure goes to the provision that measures it, and the user's seat sets each
+  row's side. 365 positions, 24 corpora. No count, percentage, gate or leverage call moved.
+
+  *Why:* five trial negotiations run against v0.34.0 through the workbench. Eighteen issues
+  typed as sentences ("Vendor may use customer data to train AI models", "Payment net 15") left
+  ten rows with "nothing in the index matches", though the index measures most of them. Of ten
+  lines that stated a figure, one kept it: "Auto-renewal / 90 days notice", the page's own
+  example, matched the presence figure and dropped the 90. And one switch set the side for the
+  whole list, so a customer's sheet called a cap on renewal price increases strong ground to
+  resist.
+  *What changed (workbench):*
+  - The search finds a provision named inside a longer line. Words are reduced to stems and a
+    provision matches when every word of one of its names (its description or an alias) is in
+    the line; two or more words side by side, or three in any order, count as the provision
+    named outright (ticked in the issues list), anything less as a loose match (offered, not
+    taken). A number in a query is a value, not a word to find ("uptime 99.9"). Affects only
+    what a search finds.
+  - A figure in an issues-list line goes to the magnitude it belongs to: a period ("90 days",
+    "net 30"), a percentage ("99.5%"; "1.5% per month" is read as 18 percent per year), an
+    amount of money, or a multiple of annual fees on a cap. The magnitude is the one the line
+    names, else one linked to the matched provision (`source_presence_position`, and four
+    links curated in `data/workbench.yaml`, `magnitude_parents`), else one whose unit the line
+    spells out ("10% of monthly fees"). "We want 48 hours" is ours; a line that opens with the
+    other side ("Vendor caps liability at ...") gives theirs; each row has an ours/theirs
+    switch. A line holding several points is split at semicolons and commas where the pieces
+    are different provisions.
+  - "Your seat" (customer or supplier) starts each presence row as proposing or resisting,
+    from `data/party-direction.yaml` (new) and `data/vendor-view.yaml`; every row has its own
+    side switch, and a term with no side on record follows the list's setting. The side is a
+    curated reading of who ordinarily asks for a term, not a measurement, and the row says so.
+    For a magnitude the seat also sets the ladder's starting direction (`higher_favours`).
+  - On the deal sheet a number or formulation that is only THEIRS now gets a call ("Theirs is
+    unusual" or "Theirs is ordinary") in place of no call; "Test a number" says whether the
+    value goes on the sheet as ours or theirs, where it used to be labelled "Your".
+  - On a narrow screen an issues-list row with a long source name no longer squeezes its text
+    into a one-letter column.
+  *What changed (elsewhere):*
+  - `query TERM`: where the term is word for word the name of candidates that are lenses on one
+    provision, an AMBIGUOUS list prints those first under THE PROVISION ITSELF and the
+    positions that only carry the words inside a longer name under ITS DETAILS AND NEIGHBOURS
+    (`named_outright` in `--json`). `query "liability cap"` printed fifteen candidates in index
+    order. The gate and exit code are unchanged: different questions under one phrase stay a
+    question (`tests/fixtures/retrieval-cases.yaml`).
+  - Aliases for plain-words phrasings ("lost profits", "price lock", "suspend without notice",
+    "unilateral amendment", "payment net", "sla max", "ai output indemnity").
+  - An award date later than the index was built (one UK notice gives 2028) is shown as
+    published and marked as one that cannot be right, and no longer supplies the year beside
+    the agreement's name.
+  *What it does not do:* the matcher is word overlap against curated names, not a reading of
+  the user's clause (that is `review_contract.py`), and a match is still a pointer to a
+  provision to read. The supplier's seat sets sides in the issues list only: the counterparty
+  pages are still written from the customer's seat. `brief` on the command line does not take
+  a seat, and `check` still wants the index's own units and formulation labels.
+
 - **v0.34.0** (2026-12-24) — a deal sheet that follows the lens, which way a cap and the
   indemnities run, and one contract set beside vendors' published terms. 363 -> 365 positions,
   24 corpora. No existing count or percentage moved.

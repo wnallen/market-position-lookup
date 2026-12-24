@@ -40,6 +40,7 @@ DEFAULT_INDEX = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "
 DEFAULT_ALIASES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "aliases.yaml")
 DEFAULT_GAPS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "coverage-gaps.yaml")
 DEFAULT_VENDOR_VIEW = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "vendor-view.yaml")
+DEFAULT_PARTY_DIRECTION = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "party-direction.yaml")
 DEFAULT_SIGNED = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "signed-agreements.yaml")
 DEFAULT_VENDOR_CORPUS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "vendor-corpus.yaml")
 DEFAULT_CONCEPTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "concepts.yaml")
@@ -1629,8 +1630,32 @@ def narrow_to_context(ix, hits, term, context):
                   f"({CONTEXTS[context][0]}) — what matched elsewhere is shown")
 
 
+def named_outright(ix, hits, term):
+    """(the provision itself, the rest): where the term is, word for word, the name of some
+    candidates (an alias, or the description without its parenthesis) and those are lenses on
+    one provision, they are listed first and the candidates that only carry the words inside a
+    longer name ('liability cap' against 'liability cap basis') after them. An ordering of an
+    AMBIGUOUS list, never an answer: different questions under one phrase stay a question, and
+    the gate and exit code do not change. ([], hits) where nothing is named outright."""
+    if len(hits) < 2 or shared_concept(ix, hits):
+        return [], hits
+    tn, al = _norm(term), load_aliases()
+    def names(pid):
+        desc = re.sub(r"\([^)]*\)", " ", str(ix["positions"][pid].get("short_description", "")))
+        return {_norm(desc)} | {_norm(a) for a in (al.get(pid) or []) if isinstance(al.get(pid), list)}
+    named = [h for h in hits if tn in names(h)]
+    if not named or len(named) == len(hits):
+        return [], hits
+    if len(named) > 1 and not shared_concept(ix, named):
+        return [], hits
+    members = set(named) | set(concept_siblings(ix, named[0]))
+    kept = [h for h in hits if h in members]
+    return kept, [h for h in hits if h not in members]
+
+
 def cmd_query(ix, term, stratum, as_json=False, posture="ask", context=None):
     hits, context_note = narrow_to_context(ix, resolve(ix, term), term, context)
+    itself, rest = named_outright(ix, hits, term)
     if not hits:
         types = sorted({c.get("contract_type", "") for c in ix["corpora"].values()})
         gap = known_gap(ix, term)
@@ -1681,6 +1706,8 @@ def cmd_query(ix, term, stratum, as_json=False, posture="ask", context=None):
                 out["context"] = context
             if context_note:
                 out["context_note"] = context_note
+            if itself:
+                out["named_outright"] = itself
             emit_json(out)
             return 0 if concept else 3
         if context_note:
@@ -1689,10 +1716,21 @@ def cmd_query(ix, term, stratum, as_json=False, posture="ask", context=None):
             print(f"LENSES: '{term}' is one provision ({concept}) measured in {len(hits)} corpora:")
         else:
             print(f"AMBIGUOUS: '{term}' matches {len(hits)} positions — disambiguate:")
-        for pid in hits:
+        def line(pid):
             p = ix["positions"][pid]
             print(f"  {pid}: {p.get('short_description', '(no description)')} "
                   f"[{ix['corpora'][p['corpus']]['name']}, {p['kind']}] — {_amb_summary(ix, pid)}")
+        if itself:
+            # the candidates the term names word for word come first; still a question, not an answer
+            print(f" THE PROVISION ITSELF  ({len(itself)}: the term is its name)")
+            for pid in itself:
+                line(pid)
+            print(f" ITS DETAILS AND NEIGHBOURS  ({len(rest)}: the same words inside a longer name)")
+            for pid in rest:
+                line(pid)
+        else:
+            for pid in hits:
+                line(pid)
         if concept:
             print(f"NOTE  {LENSES_NOTE}")
         elif narrow:
@@ -2753,12 +2791,25 @@ def _load_sidecar(path, key):
                 val = (_yaml_load(f) or {}).get(key)
         except (OSError, yaml.YAMLError):
             val = None
-        _SIDECARS[(path, key)] = val or ([] if key != "favours" else {})
+        _SIDECARS[(path, key)] = val or ([] if key not in ("favours", "higher_favours") else {})
     return _SIDECARS[(path, key)]
 
 
 def load_favours():
     return _load_sidecar(DEFAULT_VENDOR_VIEW, "favours")
+
+
+def load_party_direction():
+    """(favours, higher_favours) by position id, each 'supplier' or 'customer': the party a
+    provision is on the side of when present, and the party a higher number favours. A curated
+    reading (data/party-direction.yaml, with the vendor view's sides, where 'vendor' reads
+    'supplier'), used only to start a deal-sheet row as proposing or resisting. Never a figure."""
+    sides = {"vendor": "supplier", "supplier": "supplier", "customer": "customer"}
+    favours = {pid: sides[v] for pid, v in load_favours().items() if v in sides}
+    own = _load_sidecar(DEFAULT_PARTY_DIRECTION, "favours")
+    favours.update({pid: sides[v] for pid, v in (own if isinstance(own, dict) else {}).items() if v in sides})
+    higher = _load_sidecar(DEFAULT_PARTY_DIRECTION, "higher_favours")
+    return favours, {pid: sides[v] for pid, v in (higher if isinstance(higher, dict) else {}).items() if v in sides}
 
 
 def load_signed():

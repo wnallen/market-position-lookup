@@ -44,8 +44,14 @@ same gated payload (`data/workbench.yaml` lays them out; none adds a figure):
   they say which direction favours them, each labelled reach, ordinary or concession. The
   zones are the same placement `check` makes; only the direction is the user's. The focal
   values are also ticks on the distribution's axis.
-- **Issues list** — paste a list, one issue per line; each line goes through the ask-bar's
-  search and known-gap check. A line that names a provision or an alias is ticked; a looser
+- **Issues list** — paste a list, one issue per line, as a provision's name or as a sentence
+  ("Vendor may suspend service without notice"); each line goes through the ask-bar's
+  search and known-gap check. A figure in the line ("90 days", "99.5%", "net 30") takes it to the
+  magnitude that measures the point, as ours or theirs ("we want" marks ours; a line opening
+  with the other side marks theirs; each row can be switched). "Your seat" (customer or
+  supplier) starts each row as proposing or resisting from `data/party-direction.yaml` and
+  `data/vendor-view.yaml`: a curated reading of who ordinarily asks for the term, never a
+  measurement, and each row has its own switch. A line holding several points is split. A line that names a provision or an alias is ticked; a looser
   match is shown unticked; each source that measures the point is offered as a choice, the
   user's deal type first. The ticked ones go to a deal sheet. A match points at a provision to read; it is not a
   reading of the user's clause (that is `review_contract.py`).

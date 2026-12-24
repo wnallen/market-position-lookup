@@ -1,0 +1,120 @@
+# Party direction for services and technology positions (the workbench's "Your seat" control).
+# Nothing here is a figure, and nothing here changes a statistic, gate, stratum or leverage call.
+#
+# The issues-list intake asks whether the user sits as the CUSTOMER or the SUPPLIER. With a seat
+# chosen, a matched provision starts as "proposing" when it is on the user's side and as
+# "resisting" when it is on the other side; each row can still be switched by hand. This file
+# says which side that is. It is a curated reading, not a measurement, and the page says so:
+# many of these terms are drafted mutually, and the side given is the party that ordinarily
+# asks for the term in a supplier-to-customer services, software or cloud deal.
+#
+# favours: whose side the provision is on WHEN IT IS PRESENT. Vendor-corpus positions are not
+#   repeated here: data/vendor-view.yaml already gives them ('vendor' there is 'supplier' here),
+#   and an entry here wins over it.
+# higher_favours: for a magnitude, whose side a HIGHER number is on.
+#
+# A position listed in neither map takes the side the user set for the whole list. Left out on
+# purpose where the direction turns on the deal: confidentiality and IP carve-outs from the cap,
+# assignment, cure periods, the limitation period, non-solicits, exclusivity, licence scope,
+# termination for breach or insolvency, force majeure, and data-deletion deadlines.
+# Ids absent from the loaded index are ignored.
+favours:
+  # --- liability ---
+  cuad-cap-on-liability: supplier
+  edgar-ex10-cap-on-liability: supplier
+  cuad-uncapped-liability: customer
+  edgar-tech-cap-carveouts: customer
+  edgar-tech-cap-carveout-indemnification: customer
+  edgar-tech-cap-carveout-data-protection-security: customer
+  edgar-tech-cap-carveout-gross-negligence-wilful-misconduct: customer
+  edgar-tech-cap-carveout-payment-obligations: supplier
+  edgar-tech-supercap: customer
+  # --- indemnities, warranties, insurance ---
+  edgar-tech-supplier-ip-indemnity: customer
+  edgar-tech-supplier-data-indemnity: customer
+  edgar-tech-supplier-general-indemnity: customer
+  edgar-tech-customer-indemnity: supplier
+  edgar-ex10-ip-noninfringement-warranty: customer
+  edgar-ex10-ip-noninfringement-warranty-knowledge: supplier
+  cuad-warranty-duration: customer
+  edgar-ex10-warranty-duration: customer
+  cuad-insurance: customer
+  edgar-ex10-insurance: customer
+  edgar-ex10-insurance-cgl: customer
+  edgar-ex10-insurance-eo: customer
+  edgar-ex10-insurance-cyber: customer
+  # --- service levels ---
+  edgar-tech-sla-commitment: customer
+  edgar-tech-sla-availability: customer
+  edgar-tech-sla-credits: customer
+  edgar-tech-sla-credits-sole-remedy: supplier
+  edgar-tech-sla-termination-right: customer
+  # --- data and security ---
+  edgar-tech-breach-notification: customer
+  edgar-tech-subprocessor-control: customer
+  edgar-tech-data-return-deletion: customer
+  edgar-tech-security-audit-right: customer
+  edgar-tech-audit-reports: customer
+  edgar-ex10-data-residency: customer
+  edgar-ex10-data-residency-fixed-location: customer
+  edgar-ex10-security-standard: customer
+  edgar-ex10-security-standard-soc2: customer
+  edgar-ex10-security-standard-iso27001: customer
+  edgar-ex10-security-obligations: customer
+  edgar-ex10-business-continuity: customer
+  cuad-audit-rights: customer
+  edgar-ex10-audit-rights: customer
+  # --- term, exit and renewal ---
+  edgar-ex10-early-termination-for-convenience-customer: customer
+  edgar-ex10-early-termination-for-convenience-supplier: supplier
+  edgar-ex10-early-termination-for-convenience-fee: supplier
+  edgar-ex10-renewal-notice-auto-renews: supplier
+  edgar-ex10-transition-assistance: customer
+  edgar-ex10-transition-assistance-paid: supplier
+  cuad-post-termination-services: customer
+  cuad-source-code-escrow: customer
+  edgar-ex10-source-code-escrow: customer
+  edgar-ex10-step-in: customer
+  edgar-ex10-key-personnel: customer
+  # --- price and payment ---
+  cuad-minimum-commitment: supplier
+  edgar-ex10-minimum-commitment: supplier
+  cuad-most-favored-nation: customer
+  cuad-price-restrictions: customer
+  edgar-ex10-price-benchmarking: customer
+  edgar-ex10-price-benchmarking-adjusts: customer
+  edgar-ex10-benchmark-publication: supplier
+  edgar-ex10-fee-increase: supplier
+  edgar-ex10-late-payment-interest: supplier
+  edgar-ex10-suspension-for-non-payment: supplier
+  edgar-ex10-withhold-disputed-amounts: customer
+  edgar-ex10-taxes-on-customer: supplier
+  edgar-ex10-withholding-gross-up: supplier
+  edgar-ex10-force-majeure-payment-excluded: supplier
+  # --- acceptance ---
+  edgar-ex10-acceptance-procedure: customer
+  edgar-ex10-acceptance-failure-exit: customer
+  edgar-ex10-deemed-acceptance: supplier
+higher_favours:
+  # a longer fee period behind the cap is a higher cap
+  cuad-cap-lookback-magnitude: customer
+  vendor-cap-lookback-magnitude: customer
+  edgar-tech-cap-lookback-magnitude: customer
+  # a longer notice to stop a renewal is an earlier deadline for the customer
+  cuad-renewal-notice-magnitude: supplier
+  vendor-renewal-notice-magnitude: supplier
+  edgar-ex10-renewal-notice-magnitude: supplier
+  vendor-breach-notification-magnitude: supplier
+  edgar-tech-breach-notification-magnitude: supplier
+  vendor-subprocessor-notice-magnitude: customer
+  vendor-sla-uptime-magnitude: customer
+  edgar-tech-sla-uptime-magnitude: customer
+  vendor-sla-max-credit-magnitude: customer
+  cuad-warranty-duration-magnitude: customer
+  edgar-ex10-insurance-cgl-limit-magnitude: customer
+  edgar-ex10-insurance-eo-limit-magnitude: customer
+  edgar-ex10-insurance-cyber-limit-magnitude: customer
+  edgar-ex10-payment-period-magnitude: customer
+  edgar-ex10-late-payment-interest-magnitude: supplier
+  edgar-ex10-deemed-acceptance-magnitude: customer
+  edgar-ex10-business-continuity-rto-magnitude: supplier

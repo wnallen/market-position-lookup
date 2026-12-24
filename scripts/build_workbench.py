@@ -353,6 +353,11 @@ def master_suppliers(ix, a):
                 if r.get("wording") == "not found in this copy"]
         if miss:
             s["miss"] = miss
+        if g.get("copy_header"):
+            s["hdr"] = g["copy_header"]
+        reads = [{"l": r["label"], "q": r["this_copy_reads"]} for r in g["terms"] if r.get("this_copy_reads")]
+        if reads:
+            s["reads"] = reads
         if g.get("variations"):
             s["vars"] = [{k: str(r[k]) for k in ("topic", "what", "quote") if r.get(k)} for r in g["variations"]]
         pr = g.get("proposals")

@@ -331,7 +331,7 @@ VITA, Sourcewell and Washington DES contracts) and from SEC-filed
 exhibits (tagged "SEC-filed exhibit" with the filing year; figures the filer omitted show as `[***]`
 and must be reported as omitted, never estimated; several are a decade old, so give the year): these
 are negotiated OUTCOMES for named parties — quote them as "the State of Texas's contract with AWS
-provides …" or "N of 55 suppliers signed this wording", never as a rate and never blended with the
+provides …" or "N of 56 suppliers signed this wording", never as a rate and never blended with the
 percentage; where the line shows the same vendor's opening position, the pair is an
 opening-versus-signed comparison for that vendor only. Where a NASPO line carries "State addenda
 under this master", it means individual States added a liability cap in their own addendum although

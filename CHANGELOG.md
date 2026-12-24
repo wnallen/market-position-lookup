@@ -5,6 +5,35 @@ figures that moved. The canonical current version is the one named in `SKILL.md`
 name two working files, `references/corpus-roadmap.md` and `references/corpus-candidates.md`,
 that were not published; the candidates table in `README.md` carries their conclusions.
 
+- **after v0.35.0** (2026-12-24) — the NASPO copies compared one by one. 45 cases as before;
+  no prevalence figure or gate changed. Eight "adopted in N of M copies" citations in the
+  index move with the recount (55 to 56 copies; two wordings found in more copies once page
+  headers and renumbering are ignored).
+
+  - *All 80 published NASPO master agreements downloaded again* (11,225 pages with one
+    amendment-only file; 380 image-only pages read by OCR) and compared sentence by sentence
+    with an unnegotiated copy, ignoring page headers and section renumbering. The recorded
+    adoption counts reproduced from the fresh copies before anything was changed.
+  - *2026-2036 master*: 56 suppliers (RADcube is new). 30 copies carry the template unchanged;
+    26 differ. Each recorded wording now names the copies that lack it and, where a sentence
+    was paired, quotes what that copy says instead (`reads_in`): breach notice at 48 or 72
+    hours in place of 24, uptime "as described in the applicable Transaction Document".
+    `copy_headers` holds the State's own list of each copy's negotiated sections.
+  - *2016 master*: 24 copies; 4 carry "No exceptions". The State used more than one edition
+    of these terms, so a missing wording can be an edition difference: the record says so.
+  - *408 quoted supplier variations* across the two masters (204 each), at most 14 a copy.
+    The record's earlier statement that the master has no limitation of liability holds for
+    the template only: negotiated copies add a cap, commonly the greater of twice the order
+    or a dollar floor, or the greater of $5 million and 24 months' fees.
+  - *`supplier NAME`* prints the copy's own header, what the copy reads in place of a
+    recorded wording, and the variations; the workbench shows the same.
+
+  The variations were picked by eight model readers from the comparison, one pass per copy.
+  Every quote was matched mechanically against its copy and against the unnegotiated
+  copies, and every figure in a summary was checked against the copy near its quote. They
+  are not a complete list of a copy's changes, and PaaS and IaaS exhibit changes under the
+  2016 master were not compared.
+
 - **after v0.35.0** (2026-12-24) — a per-supplier view of the signed agreements, and the
   Sourcewell proposals read. 45 cases as before; no figure, gate or position changed.
 

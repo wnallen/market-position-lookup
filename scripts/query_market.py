@@ -3410,6 +3410,9 @@ def _supplier_master(ix, a, name, basis, contract):
                 w = _wording(v, name, copies)
                 if w:
                     row["wording"] = w
+                reads = (v.get("reads_in") or {}).get(name) if copies else None
+                if reads:
+                    row["this_copy_reads"] = str(reads)
             g["terms"].append(row)
     for t in a.get("notable_terms") or []:
         row = {k: str(t[k]) for k in ("topic", "what", "quote") if t.get(k)}
@@ -3417,12 +3420,22 @@ def _supplier_master(ix, a, name, basis, contract):
         if w:
             row["wording"] = w
         g.setdefault("notable_terms", []).append(row)
+    if copies and (a.get("copy_headers") or {}).get(name):
+        g["copy_header"] = str(a["copy_headers"][name])
     key = supplier_key(name)
     for src in ("supplier_variations", "supplier_proposals"):
         rows = [{k: v for k, v in r.items() if k not in ("supplier", "suppliers")} for r in a.get(src) or []
                 if key in {supplier_key(n) for n in [r.get("supplier")] + list(r.get("suppliers") or [])}]
         if rows:
             g[src.split("_")[1]] = rows if src == "supplier_variations" else rows[0]
+    # the master's template can lack a term that this supplier's own copy adds: say so, not "not in the master"
+    capped = [r for r in g.get("variations") or [] if r.get("area") == "liability cap"]
+    cap_label = ix["positions"].get(_field_pid(ix, "liability_cap") or "", {}).get("short_description")
+    if capped and cap_label in g["silent"]:
+        g["silent"].remove(cap_label)
+        g["terms"].append({"field": "liability_cap", "position": _field_pid(ix, "liability_cap"), "label": cap_label,
+                           "status": "not in the template; this supplier's copy has its own wording",
+                           "quote": str(capped[0].get("quote") or ""), "wording": "in this copy"})
     return g
 
 
@@ -3488,10 +3501,14 @@ def cmd_supplier(ix, term, as_json=False):
         print(f"\nON  {g['agreement']}  [{g['basis']}{yr}{cid}; buyer: {g.get('buyer')}]")
         if g.get("master_agreement"):
             print(f"    sits under: {g['master_agreement']}")
+        if g.get("copy_header"):
+            print(f"    THIS COPY'S OWN HEADER  \"{_clip(g['copy_header'], 500)}\"")
         for r in g["terms"]:
             w = f"  [{r['wording']}]" if r.get("wording") else ""
             q = f" — \"{_clip(r['quote'])}\"" if r.get("quote") else ""
             print(f"    {r['label']}: {r['status']}{w}{q}")
+            if r.get("this_copy_reads"):
+                print(f"        this copy reads: \"{_clip(r['this_copy_reads'], 400)}\"")
         if g["silent"]:
             print(f"    NOT IN THE MASTER  {'; '.join(g['silent'])}")
         if g["unread"]:

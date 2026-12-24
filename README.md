@@ -348,6 +348,9 @@ page still matches the index.
   agreements on its own paper. Where the signed copies were compared it says whether each quoted
   wording is in that supplier's own copy, and quotes what its copy changes and what its proposal
   commits to. A contractor on the OGS list gets the buyer's wording only: its copy was not read.
+  For the two NASPO masters every published copy was compared with the template: the view
+  quotes what a copy says in place of the recorded wording, the State's own list of that copy's
+  negotiated sections, and that supplier's changes (for many, an added liability cap).
   Fourteen corpus vendors are on that list and `vendor NAME` points to it. Named cases, never a
   rate; `supplier` alone lists the parties named in more than one agreement.
 - **Cross-corpus lenses:** `data/concepts.yaml` groups positions measuring the same concept
@@ -452,7 +455,7 @@ page still matches the index.
   never in a denominator.
 - **Signed agreements:** `data/signed-agreements.yaml` holds executed agreements from two
   sources: public procurement records (Texas DIR with AWS, Oracle and Cisco; the NASPO ValuePoint
-  master agreements signed by 24 and 55 suppliers; the New York OGS manufacturer umbrella
+  master agreements signed by 24 and 56 suppliers; the New York OGS manufacturer umbrella
   contract, read as the form OGS publishes; Virginia VITA with Microsoft and Everlaw; the
   Sourcewell software contract and the Washington DES cloud addendum, 13 signed copies each) and thirty-five exhibits filed on SEC EDGAR
   (Google Cloud with Block.one, Snap, Planet Labs and Workiva; Google Maps with Uber; an AWS

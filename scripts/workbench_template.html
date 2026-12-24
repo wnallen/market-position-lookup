@@ -2505,13 +2505,15 @@ function supNames(a) { return (a.suppliers || []).map(function (s) { return s.n;
 function suppliersBlock(a) {
   var ss = a.suppliers || []; if (!ss.length) return null;
   var listed = ss[0].b === "listed", rich = [], plain = [];
-  ss.forEach(function (s) { (s.miss || s.vars || s.prop ? rich : plain).push(s); });
+  ss.forEach(function (s) { (s.miss || s.vars || s.prop || s.hdr ? rich : plain).push(s); });
   var sec = h("section", { class: "blk", "data-nav": "Suppliers" }, h("h2", null, "Suppliers on this agreement",
     h("small", null, listed ? "the buyer's own list of contract holders; the published form was read, not each holder's copy"
       : "each signed its own copy; what differs in a copy is shown under its name. Named cases, never a rate")));
   rich.forEach(function (s) {
     var d = h("details", { class: "cal" }, h("summary", null, s.n));
+    if (s.hdr) d.appendChild(h("p", { class: "one-cal", style: "margin-top:8px" }, "This copy's own header: " + s.hdr));
     if (s.miss) d.appendChild(h("p", { class: "one-cal", style: "margin-top:8px" }, "Quoted wording not found in this copy (different wording, or a different text layer): " + s.miss.join("; ")));
+    (s.reads || []).forEach(function (r) { d.appendChild(h("div", { class: "term", style: "margin-top:8px" }, h("b", null, "This copy reads: " + r.l), quoteBlock(r.q))); });
     (s.vars || []).forEach(function (r) { d.appendChild(h("div", { class: "term", style: "margin-top:8px" }, h("b", null, "This supplier's wording: " + r.topic), h("span", null, r.what), quoteBlock(r.quote))); });
     if (s.prop) {
       if (s.prop.awarded) d.appendChild(h("p", { class: "one-cal", style: "margin-top:8px" }, "Awarded: " + s.prop.awarded));

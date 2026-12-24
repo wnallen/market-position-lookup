@@ -1081,6 +1081,12 @@ class SupplierView(unittest.TestCase):
                     self.assertTrue(set(it["not_found_in"]) <= set(roster), a["agreement"])
                     self.assertEqual(len(it["not_found_in"]), int(a["signed_copies"]) - int(it["adopted_in"]),
                                      (a["agreement"], it.get("quote")))
+            for name in a.get("copy_headers") or {}:
+                self.assertIn(name, roster, a["agreement"])
+            for v in (a.get("fields") or {}).values():
+                if isinstance(v, dict) and v.get("reads_in"):
+                    # a copy's own reading is only given where the quoted wording was not found in it
+                    self.assertLessEqual(set(v["reads_in"]), set(v.get("not_found_in") or []), a["agreement"])
             for r in list(a.get("supplier_variations") or []) + list(a.get("supplier_proposals") or []):
                 named = list(r.get("suppliers") or []) or [r["supplier"]]
                 self.assertTrue(set(named) <= set(roster), (a["agreement"], named))
@@ -1132,6 +1138,34 @@ class SupplierView(unittest.TestCase):
             self.assertFalse({"share", "rate", "count", "n"} & set(r))
             self.assertGreater(len(r["agreements"]), 1)
         self.assertNotIn("%", run("supplier")[1])
+
+
+class SupplierOwnCap(unittest.TestCase):
+    """A buyer's template with no liability cap is not the last word on a supplier whose own
+    signed copy adds one."""
+
+    def test_a_copy_with_its_own_cap_is_not_reported_as_silent(self):
+        ix = qm.load_index(qm.DEFAULT_INDEX)
+        d, keys = qm.resolve_supplier("Kyndryl")
+        self.assertEqual(len(keys), 1)
+        p = qm.build_supplier_payload(ix, keys[0], d[keys[0]])
+        naspo = [g for g in p["masters"] if g["agreement"].startswith("NASPO")]
+        self.assertTrue(naspo)
+        for g in naspo:
+            self.assertFalse([x for x in g["silent"] if x.startswith("Liability cap")], g["agreement"])
+            row = [r for r in g["terms"] if r["field"] == "liability_cap"]
+            self.assertEqual(len(row), 1)
+            self.assertTrue(row[0]["quote"])
+
+    def test_an_unnegotiated_copy_still_reports_the_template(self):
+        ix = qm.load_index(qm.DEFAULT_INDEX)
+        d, keys = qm.resolve_supplier("Armedia")
+        p = qm.build_supplier_payload(ix, keys[0], d[keys[0]])
+        naspo = [g for g in p["masters"] if g["agreement"].startswith("NASPO")]
+        self.assertTrue(naspo)
+        for g in naspo:
+            self.assertTrue([x for x in g["silent"] if x.startswith("Liability cap")], g["agreement"])
+            self.assertFalse(g.get("variations"))
 
 
 class EvidenceGrade(unittest.TestCase):

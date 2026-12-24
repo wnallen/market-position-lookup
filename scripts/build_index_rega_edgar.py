@@ -1,0 +1,243 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Warren Allen. Part of market-position-lookup; see LICENSE and NOTICE.
+"""Services and technology agreements of Regulation A issuers, model-read and checked against CUAD.
+
+The frame is data/edgar-rega-manifest.yaml: material contracts (exhibit type EX1A-6) filed with
+Form 1-A offering statements since 2022. The filers are small companies that are not reporting
+companies, a population the EX-10 lenses never reach.
+
+The reading is the EX-10 lens's own, unchanged: the same rubric
+(references/ex10-reading-rubric.md), the same nineteen CUAD categories, the same quote check
+and the same batch layout (scripts/build_index_ex10_edgar.py, whose functions this imports).
+
+  prepare   lays the exhibits to read and the calibration contracts out in batches under
+            neutral file names.
+  collect   takes the readers' JSON files, checks every quote against the text that was read,
+            and writes data/edgar-rega-readings.yaml and data/rega-calibration-readings.yaml.
+  audit     from the committed files only: scores the calibration readings against CUAD's
+            labels (data/rega-reader-audit.json) and prints what was read.
+
+    python3 scripts/build_index_rega_edgar.py prepare --run <dir> --cuad-json CUADv1.json
+    python3 scripts/build_index_rega_edgar.py collect --run <dir> --cuad-json CUADv1.json
+    python3 scripts/build_index_rega_edgar.py audit
+
+Rules fixed on 2026-12-24, before any of these exhibits was read:
+  * what is read: every exhibit of the manifest that is not a duplicate, not a second copy of
+    a form already listed and not over the word limit, whose title the screen calls services
+    and software or could not place (families `services-and-software`, `other`, `untitled`):
+    the EX-10 lens's own rule. Titles that name a licence, collaboration or supply agreement
+    are NOT read here; they belong under the licence and distribution rubric and are left
+    for a later run;
+  * calibration: every CUAD contract with a services, outsourcing, maintenance, support,
+    hosting, software or development title that the EX-10 lens has not already used as
+    calibration (41 remain of 141), read blind in the same batches. No draw: all of them;
+  * a "present" whose quote is not found verbatim in the document is not counted either way;
+  * a field passes only if the reader agreed with CUAD's experts on at least 90% of the
+    calibration contracts and the experts marked the term in at least five of them;
+  * the unit is a commercial relationship, and only services and technology agreements count,
+    by the reader's own type call (as in the EX-10 lens);
+  * THIS SCRIPT WRITES NO INDEX POSITION. The readings and the audit are committed; whether
+    they become a corpus is decided afterwards, and if they do, only fields that passed above
+    and only where at least 30 relationships were read (the EX-10 lens's stratum floor).
+"""
+import argparse
+import collections
+import datetime
+import json
+import os
+import random
+import re
+import sys
+import textwrap
+
+import yaml
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import build_index_ex10_edgar as ex10  # noqa: E402
+
+DATA = os.path.join(HERE, "..", "data")
+MANIFEST = os.path.join(DATA, "edgar-rega-manifest.yaml")
+READINGS = os.path.join(DATA, "edgar-rega-readings.yaml")
+CALIBRATION = os.path.join(DATA, "rega-calibration-readings.yaml")
+AUDIT = os.path.join(DATA, "rega-reader-audit.json")
+SHUFFLE_SEED = 20261224
+FIELDS = ex10.FIELDS
+
+
+def _load(path):
+    with open(path, encoding="utf-8") as fh:
+        return yaml.safe_load(fh)
+
+
+def to_read(manifest):
+    return [r for r in manifest
+            if not any(k in r for k in ("duplicate_of", "same_form_as", "in_manifest"))
+            and r["family"] in ex10.READ_FAMILIES]
+
+
+def prepare(run, cuad_json, cache):
+    import edgar_client
+    import harvest_edgar
+    used = {r["title"] for r in _load(os.path.join(DATA, "ex10-calibration-readings.yaml"))["readings"]}
+    items, too_long = [], []
+    for row in to_read(_load(MANIFEST)["exhibits"]):
+        text = harvest_edgar.to_text(edgar_client.get(row["url"], cache))
+        if len(text.split()) > ex10.MAX_WORDS:
+            too_long.append(row["id"])
+            continue
+        items.append({"src": "edgar", "key": row["id"], "words": len(text.split()), "text": text})
+    with open(cuad_json) as fh:
+        cuad = sorted((d for d in json.load(fh)["data"]
+                       if re.search(ex10.CUAD_TITLES, d["title"], re.I) and d["title"] not in used),
+                      key=lambda d: d["title"])
+    for d in cuad:
+        text = d["paragraphs"][0]["context"]
+        items.append({"src": "cuad", "key": d["title"], "words": len(text.split()), "text": text})
+    random.Random(SHUFFLE_SEED).shuffle(items)
+    keymap, batch, load = {}, 1, [0, 0]
+    for i, it in enumerate(items):
+        if load[0] and (load[0] >= ex10.BATCH_DOCS or load[1] + it["words"] > ex10.BATCH_WORDS):
+            batch, load = batch + 1, [0, 0]
+        load = [load[0] + 1, load[1] + it["words"]]
+        b, name = f"b{batch:03d}", f"doc_{i + 1:03d}"
+        os.makedirs(os.path.join(run, b, "docs"), exist_ok=True)
+        os.makedirs(os.path.join(run, b, "out"), exist_ok=True)
+        with open(os.path.join(run, b, "docs", name + ".txt"), "w", encoding="utf-8") as fh:
+            fh.write("\n".join(textwrap.fill(ln, 160, break_long_words=False, break_on_hyphens=False)
+                               for ln in it["text"].split("\n")))
+        keymap[name] = {"src": it["src"], "key": it["key"], "words": it["words"], "batch": b}
+    with open(os.path.join(run, "keymap.json"), "w") as fh:
+        json.dump(keymap, fh, indent=1)
+    with open(os.path.join(run, "too_long.json"), "w") as fh:
+        json.dump(too_long, fh, indent=1)
+    n = collections.Counter(v["src"] for v in keymap.values())
+    print(f"{run}: {dict(n)} in {batch} batches, {sum(v['words'] for v in keymap.values())} words; "
+          f"{len(too_long)} over {ex10.MAX_WORDS} words left unread")
+
+
+def collect(run, cuad_json):
+    with open(os.path.join(run, "keymap.json")) as fh:
+        keymap = json.load(fh)
+    with open(cuad_json) as fh:
+        cuad = {d["title"]: d for d in json.load(fh)["data"]}
+    manifest = {r["id"]: r for r in _load(MANIFEST)["exhibits"]}
+    models = {}
+    if os.path.exists(os.path.join(run, "models.json")):
+        with open(os.path.join(run, "models.json")) as fh:
+            models = json.load(fh)
+    today = datetime.date.today().isoformat()
+    edgar, calib, missing = [], [], []
+    for name, meta in sorted(keymap.items()):
+        sub = os.path.join(run, meta["batch"])
+        try:
+            with open(os.path.join(sub, "out", name + ".json")) as fh:
+                raw = json.load(fh)
+        except (OSError, ValueError):
+            missing.append(name)
+            continue
+        if not isinstance(raw, dict):
+            missing.append(name)
+            continue
+        with open(os.path.join(sub, "docs", name + ".txt"), encoding="utf-8") as fh:
+            text = fh.read()
+        answers, quotes, bad = ex10._answers(raw, text)
+        gl = raw.get("governing_law")
+        if gl and gl != "multiple" and ex10._norm(raw.get("governing_law_quote") or "\0") not in ex10._norm(text):
+            gl = None
+        if meta["src"] == "cuad":
+            qas = {qa["id"].split("__")[-1]: qa["answers"] for qa in cuad[meta["key"]]["paragraphs"][0]["qas"]}
+            calib.append({"title": meta["key"], "draw": 1, "reader_model": models.get(meta["batch"]),
+                          "answers": answers, "quotes_not_found": bad,
+                          "expert": {k: bool(qas[v[0]]) for k, v in FIELDS.items()},
+                          "governing_law": gl,
+                          "expert_governing_law": [a["text"] for a in qas["Governing Law"]]})
+        else:
+            m = manifest[meta["key"]]
+            edgar.append({"id": m["id"], "frame": "rega", "read": today,
+                          "reader_model": models.get(meta["batch"]),
+                          "filer": m["filer"], "cik": m["cik"], "filed": m["filed"], "form": m["form"],
+                          "exhibit": m["exhibit"], "url": m["url"], "title": m["title"],
+                          "title_family": m["family"], "words": meta["words"],
+                          "agreement_type": raw.get("agreement_type"), "scope": raw.get("scope"),
+                          "supplier": raw.get("supplier"), "customer": raw.get("customer"),
+                          "agreement_year": raw.get("agreement_year"), "governing_law": gl,
+                          "answers": answers, "quotes": quotes, "quotes_not_found": bad})
+    head = {"rubric": "references/ex10-reading-rubric.md",
+            "reader": "a general-purpose model, one batch of documents per run, calibration contracts "
+                      "mixed in under neutral file names",
+            "answer_values": "true = present, with a quote found verbatim in the document; false = absent; "
+                             "null = marked present but the quote was not found, so not counted",
+            "not_read": missing}
+    with open(READINGS, "w", encoding="utf-8") as fh:
+        yaml.safe_dump(head | {"frame": "data/edgar-rega-manifest.yaml", "agreements": len(edgar),
+                               "readings": edgar}, fh, sort_keys=False, width=110, allow_unicode=True)
+    with open(CALIBRATION, "w", encoding="utf-8") as fh:
+        yaml.safe_dump(head | {"source": "CUAD v1 (CC BY 4.0): every contract with a services, outsourcing, "
+                                         "maintenance, support, hosting, software or development title that "
+                                         "the EX-10 lens had not used as calibration",
+                               "contracts": len(calib), "readings": calib}, fh, sort_keys=False,
+                       width=110, allow_unicode=True)
+    print(f"{len(edgar)} EDGAR and {len(calib)} calibration readings collected; missing: {missing}")
+
+
+def summary():
+    """What was read, from the committed readings: counts only, by the reader's own type call."""
+    readings = _load(READINGS)["readings"]
+    units = ex10.relationships(readings)
+    out = {"exhibits_read": len(readings),
+           "by_agreement_type": dict(collections.Counter(r["agreement_type"] for r in readings).most_common()),
+           "by_scope": dict(collections.Counter(r["scope"] for r in readings).most_common()),
+           "relationships_with_governing_terms": len(units),
+           "relationships_by_type": dict(collections.Counter(u["type"] for u in units).most_common()),
+           "fields": {}}
+    for key in FIELDS:
+        vals = [u["answers"][key] for u in units]
+        k, n = sum(1 for v in vals if v is True), sum(1 for v in vals if v is not None)
+        lo, hi = ex10.wilson_ci(k, n)
+        out["fields"][key] = {"present": k, "of": n, "wilson95": [round(lo, 4), round(hi, 4)]}
+    return out
+
+
+def audit():
+    a = ex10.audit_of(_load(CALIBRATION)["readings"])
+    a["limits"][2] = ("The calibration contracts are the services, software and support titles the EX-10 lens "
+                      "left unused: the nearest CUAD has, and filed by reporting companies, not Regulation A "
+                      "issuers.")
+    a["pass_rule"] = (f"agreement of at least {ex10.PASS_AGREEMENT} over the calibration contracts and at least "
+                      f"{ex10.MIN_EXPERT_YES} contracts in which CUAD's experts marked the term; both set "
+                      "before any exhibit was read")
+    a["read"] = summary()
+    a["read"]["note"] = ("counts of what the readings hold, for the record. They are not index positions: "
+                         "this lens has none")
+    with open(AUDIT, "w", encoding="utf-8") as fh:
+        json.dump(a, fh, indent=1, sort_keys=True)
+        fh.write("\n")
+    return a
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    p = sub.add_parser("prepare")
+    p.add_argument("--run", required=True)
+    p.add_argument("--cuad-json", required=True)
+    p.add_argument("--cache", default=".edgar-cache")
+    c = sub.add_parser("collect")
+    c.add_argument("--run", required=True)
+    c.add_argument("--cuad-json", required=True)
+    sub.add_parser("audit")
+    a = ap.parse_args()
+    if a.cmd == "prepare":
+        prepare(a.run, a.cuad_json, a.cache)
+    elif a.cmd == "collect":
+        collect(a.run, a.cuad_json)
+    else:
+        r = audit()
+        print(f"{AUDIT}: {r['contracts']} calibration contracts; passed {r['passed']}; "
+              f"{r['read']['relationships_with_governing_terms']} relationships read")
+
+
+if __name__ == "__main__":
+    main()

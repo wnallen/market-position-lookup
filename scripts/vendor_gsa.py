@@ -18,6 +18,13 @@ for one buyer, beside its general public terms. They enter no denominator and mo
     python3 scripts/vendor_gsa.py prepare --store <dir> --run <dir> [--new]   # needs pdftotext; tesseract for a scan
     python3 scripts/vendor_gsa.py collect --run <dir>
     python3 scripts/vendor_gsa.py show [VENDOR]
+    python3 scripts/vendor_gsa.py survey  --store <dir>     # the listed manufacturers not yet read
+
+`survey` (added 2026-12-24) reads nothing. It lists every manufacturer on Carahsoft's page
+whose agreement is not in the manifest, downloads each PDF once, and writes
+data/vendor-gsa-candidates.yaml: name, URL, SHA-256, size, pages, words and whether the file
+has a text layer. It is the frame a later reading would draw from, fixed before any of those
+documents is read; it carries no call on any term and moves no figure.
 
 Rules fixed on 2026-12-20, before any of these documents was read:
   * a vendor is matched to a manufacturer on Carahsoft's list by name and by the manufacturer
@@ -113,6 +120,84 @@ def fetch(store):
         if got != e["sha256"]:
             sys.exit(f"{e['vendor']}: the PDF has changed since it was read ({got[:12]} for {e['sha256'][:12]})")
         print(f"{e['vendor']}: ok")
+
+
+LIST = "https://www.carahsoft.com/buy/gsa-schedule-contracts/approved-csas"
+CANDIDATES = os.path.join(DATA, "vendor-gsa-candidates.yaml")
+MIN_WORDS = 300                # under this a PDF is taken to have no usable text layer
+
+
+def listed(page):
+    """(manufacturer, url) for every approved-agreement link in Carahsoft's list page."""
+    import html as _html
+    import re
+    out, seen = [], set()
+    for url, name in re.findall(r'<a href="(%s[0-9]+/[0-9a-f-]{36})"[^>]*>([^<]+)' % re.escape(HOST), page):
+        if url not in seen:
+            seen.add(url)
+            out.append((re.sub(r"\s+", " ", _html.unescape(name)).strip(), url))
+    return out
+
+
+def survey(store, pause=1.0):
+    import time
+    os.makedirs(store, exist_ok=True)
+    page_path = os.path.join(store, "approved-csas.html")
+    if not os.path.exists(page_path):
+        subprocess.run(["curl", "-sS", "--proto", "=https", "-m", "120", "-A", "Mozilla/5.0",
+                        "-o", page_path, LIST], check=True)
+    with open(page_path, encoding="utf-8", errors="replace") as fh:
+        rows = listed(fh.read())
+    held = {e["url"] for e in load(MANIFEST)["vendors"]}
+    out, failed = [], []
+    for name, url in rows:
+        if url in held:
+            continue
+        path = os.path.join(store, url.rsplit("/", 1)[1] + ".pdf")
+        if not os.path.exists(path):
+            r = subprocess.run(["curl", "-sS", "--proto", "=https", "--max-redirs", "0", "--max-filesize",
+                                str(MAX_BYTES), "-m", "120", "-A", "Mozilla/5.0", "-o", path, url])
+            time.sleep(pause)
+            if r.returncode:
+                if os.path.exists(path):
+                    os.remove(path)
+                failed.append({"manufacturer": name, "url": url, "curl_exit": r.returncode})
+                continue
+        with open(path, "rb") as fh:
+            raw = fh.read()
+        row = {"manufacturer": name, "url": url, "sha256": hashlib.sha256(raw).hexdigest(), "bytes": len(raw)}
+        if raw[:5] != b"%PDF-":
+            row["not_a_pdf"] = True
+        else:
+            info = subprocess.run(["pdfinfo", path], capture_output=True).stdout.decode("utf-8", "replace")
+            pages = [ln.split()[-1] for ln in info.splitlines() if ln.startswith("Pages:")]
+            text = subprocess.run(["pdftotext", "-layout", path, "-"],
+                                  capture_output=True).stdout.decode("utf-8", "replace")
+            row["pages"] = int(pages[0]) if pages else None
+            row["words"] = len(text.split())
+            row["text_layer"] = row["words"] >= MIN_WORDS
+        out.append(row)
+    readable = [r for r in out if r.get("text_layer")]
+    words = sorted(r["words"] for r in readable)
+    doc = {
+        "what": "the manufacturers on Carahsoft's list of GSA-approved Commercial Supplier Agreements whose "
+                "agreement has not been read: a frame for a later reading, listed and measured mechanically. "
+                "No term is called here and no figure moves",
+        "source": LIST,
+        "surveyed": datetime.date.today().isoformat(),
+        "listed": len(rows), "in_manifest": sum(1 for _, u in rows if u in held),
+        "candidates": len(out), "with_text_layer": len(readable),
+        "without_text_layer": sum(1 for r in out if r.get("text_layer") is False),
+        "not_a_pdf": sum(1 for r in out if r.get("not_a_pdf")),
+        "not_downloaded": failed,
+        "words_median": words[len(words) // 2] if words else None,
+        "words_total": sum(words),
+        "text_layer_rule": f"pdftotext -layout yields at least {MIN_WORDS} words",
+        "manufacturers": out,
+    }
+    with open(CANDIDATES, "w") as fh:
+        yaml.safe_dump(doc, fh, sort_keys=False, width=118, allow_unicode=True)
+    print(f"{CANDIDATES}: {len(out)} candidates, {len(readable)} with a text layer, {len(failed)} not downloaded")
 
 
 def _ocr(pdf):
@@ -292,6 +377,7 @@ def main():
     p.add_argument("--new", action="store_true", help="only the manifest entries with no reading yet")
     sub.add_parser("collect").add_argument("--run", required=True)
     sub.add_parser("show").add_argument("vendor", nargs="?")
+    sub.add_parser("survey").add_argument("--store", required=True)
     a = ap.parse_args()
     if a.cmd == "fetch":
         fetch(a.store)
@@ -299,6 +385,8 @@ def main():
         prepare(a.store, a.run, a.new)
     elif a.cmd == "collect":
         collect(a.run)
+    elif a.cmd == "survey":
+        survey(a.store)
     else:
         show(a.vendor)
 

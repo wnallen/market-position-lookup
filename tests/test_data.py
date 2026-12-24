@@ -723,6 +723,9 @@ class EdgarCorpora(unittest.TestCase):
                            ("MASTER CUSTODY SERVICE AGREEMENT", "custody-payments"),
                            ("CREDIT AGREEMENT", "out-of-scope")):
             self.assertEqual(h.dpa_family(title), fam, title)
+        self.assertEqual(h.baa_family("BUSINESS ASSOCIATE AGREEMENT"), "business-associate-agreement")
+        self.assertEqual(h.baa_family("FIRST AMENDMENT TO BUSINESS ASSOCIATE AGREEMENT"), "amendment-only")
+        self.assertEqual(h.baa_family("MASTER SERVICES AGREEMENT"), "services-and-software")
         a = h.sketch("the quick brown fox jumps over the lazy dog " * 40 + "and then some more words follow here")
         self.assertEqual(h.overlap(a, a), 1.0)
         self.assertEqual(h.overlap(a, h.sketch("entirely different words in another order altogether " * 40)), 0.0)
@@ -1071,6 +1074,27 @@ class NdaCorpus(unittest.TestCase):
                 self.assertTrue(n["notice"].startswith("https://www.contractsfinder.service.gov.uk/Notice/"))
                 for a in n["attachments"]:
                     self.assertTrue(a["url"].startswith("https://www.contractsfinder.service.gov.uk/Notice/Attachment/"))
+
+    def test_gsa_candidates_list_is_consistent(self):
+        sys.path.insert(0, SCRIPTS)
+        import vendor_gsa as g
+        d = g.load(g.CANDIDATES)
+        rows = d["manufacturers"]
+        held = {e["url"] for e in g.load(g.MANIFEST)["vendors"]}
+        self.assertEqual(d["candidates"], len(rows))
+        self.assertEqual(d["listed"], d["in_manifest"] + len(rows) + len(d["not_downloaded"]))
+        self.assertEqual(d["with_text_layer"], sum(1 for r in rows if r.get("text_layer")))
+        self.assertEqual(d["without_text_layer"], sum(1 for r in rows if r.get("text_layer") is False))
+        self.assertEqual(len({r["url"] for r in rows}), len(rows))
+        for r in rows:
+            self.assertTrue(r["url"].startswith(g.HOST), r["manufacturer"])
+            self.assertNotIn(r["url"], held)                 # a frame of what has not been read
+            self.assertRegex(r["sha256"], r"^[0-9a-f]{64}$")
+            self.assertFalse(set(r) - {"manufacturer", "url", "sha256", "bytes", "pages", "words",
+                                       "text_layer", "not_a_pdf"})      # measured, never read
+        page = ('<a href="%s286450/c2f1c14f-4e0c-4ef0-bfa5-c0df96009662">Acme &amp; Co</a> '
+                '<a href="%s286450/c2f1c14f-4e0c-4ef0-bfa5-c0df96009662">again</a>') % (g.HOST, g.HOST)
+        self.assertEqual(g.listed(page), [("Acme & Co", g.HOST + "286450/c2f1c14f-4e0c-4ef0-bfa5-c0df96009662")])
 
     def test_uk_order_form_rows_follow_from_their_rules(self):
         """Every limb figure can be re-derived from the verbatim row; counts add up."""

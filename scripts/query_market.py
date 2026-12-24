@@ -1020,11 +1020,22 @@ def print_gap(ix, term, gap):
           "you add is professional judgement, labelled as such.")
 
 
-def resolve(ix, term):
+# Corpora answered only when asked for by name: a plain 'liability cap' is a commercial question,
+# and federal paper (terms GSA's own clause rewrites for every supplier) must not sit among its
+# candidates. The corpus answers to one of its words in the term, or to its own context.
+OWN_WORDS = {"gsa-csa-2026": ("gsa", "federal")}
+
+
+def resolve(ix, term, context=None):
     positions = ix["positions"]
     if term in positions:
         return [term]
     t = term.lower().strip()
+    said = set(re.findall(r"[a-z0-9]+", t))
+    held = {c for c, words in OWN_WORDS.items()
+            if not said & set(words) and not (context and c in CONTEXTS[context][1])}
+    if held:
+        positions = {pid: p for pid, p in positions.items() if p.get("corpus") not in held}
     tn = _norm(term)
     # a term that IS a position's description, word for word, names that position — it
     # should not go ambiguous merely because longer descriptions contain it
@@ -1657,7 +1668,7 @@ def named_outright(ix, hits, term):
 
 
 def cmd_query(ix, term, stratum, as_json=False, posture="ask", context=None):
-    hits, context_note = narrow_to_context(ix, resolve(ix, term), term, context)
+    hits, context_note = narrow_to_context(ix, resolve(ix, term, context), term, context)
     itself, rest = named_outright(ix, hits, term)
     if not hits:
         types = sorted({c.get("contract_type", "") for c in ix["corpora"].values()})
@@ -2378,7 +2389,7 @@ def resolve_issue(ix, term, stratum="all", prefer_kinds=None, context=None):
     Lenses that can each state a figure stay AMBIGUOUS: which one fits the deal is the user's
     call, and the error names the contexts that would settle it."""
     notes = {}
-    hits = [h for h in resolve(ix, term) if not is_census(ix, ix["positions"][h])]
+    hits = [h for h in resolve(ix, term, context) if not is_census(ix, ix["positions"][h])]
     hits, note = narrow_to_context(ix, hits, term, context)
     if note:
         notes["context_note"] = note

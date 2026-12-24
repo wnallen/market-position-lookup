@@ -1292,6 +1292,17 @@ class NdaCorpus(unittest.TestCase):
             self.assertEqual((st["present"], st["absent"]), (a["fields"][key]["present"], a["fields"][key]["absent"]))
         self.assertEqual(IX["corpora"][g.CORPUS_ID]["n_documents"], g.SAMPLE)
 
+    def test_federal_positions_answer_only_when_asked_for_by_name(self):
+        """A plain term never lists a GSA position among its candidates; the corpus's own word
+        or its context reaches it."""
+        import query_market as qm
+        gsa = lambda hits: [h for h in hits if IX["positions"][h]["corpus"] == "gsa-csa-2026"]  # noqa: E731
+        for term in ("liability cap", "arbitration", "price increase cap", "auto-renewal", "suspension"):
+            self.assertEqual(gsa(qm.resolve(IX, term)), [], term)
+        self.assertEqual(qm.resolve(IX, "gsa liability cap"), ["gsa-csa-liability-cap"])
+        self.assertEqual(qm.resolve(IX, "federal arbitration"), ["gsa-csa-arbitration"])
+        self.assertIn("gsa-csa-arbitration", qm.resolve(IX, "arbitration", "federal"))
+
     def test_closed_frames_are_screened_and_nothing_is_built_on_them(self):
         """The business associate and acceptable use frames: the screen's counts follow from its
         rows, both fall under the floor, and no reading, rubric or corpus exists for either."""

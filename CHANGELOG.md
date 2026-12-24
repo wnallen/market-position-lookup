@@ -25,8 +25,10 @@ that were not published; the candidates table in `README.md` carries their concl
     overrides them for every supplier; the caveats say so. Termination for convenience, service
     levels and breach notice are often sent to a document outside the file: those files are left out
     of the rate, and each position prints how many.
-  - Reach: `gsa ...`, `federal ...`, or `--context federal`. Each position names its twin in the
-    vendor corpus. The 41 agreements of corpus vendors stay named cases and are not in the sample.
+  - Reach: `gsa ...`, `federal ...`, or `--context federal`, and no other way: the engine holds
+    this corpus out of the candidates of a plain term (`OWN_WORDS` in `query_market.py`), so a
+    commercial question is never answered or made ambiguous by federal paper. The workbench shows
+    it under its own lens. Each position names its twin in the vendor corpus. The 41 agreements of corpus vendors stay named cases and are not in the sample.
   - `baa` and `aup` frames (`scripts/screen_edgar_frames.py`, `data/edgar-frame-screen.yaml`): of 159
     distinct exhibits naming a business associate agreement, 31 show its heading and 23 also speak of
     it five times or more; of 87 naming an acceptable use policy, 21 and 7. Under the floor of 30,

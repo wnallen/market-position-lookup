@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-only
 # Copyright (C) 2026 Warren Allen. Part of market-position-lookup; see LICENSE and NOTICE.
-"""GSA-approved supplier agreements, counted: a seeded sample of the surveyed frame.
+"""GSA-approved supplier agreements, counted: a seeded sample first, then the rest of the frame.
 
 `vendor_gsa.py` read forty-one of the Commercial Supplier Agreements Carahsoft publishes for
 its GSA schedule as named cases beside the vendor corpus, and surveyed the other 333
@@ -250,7 +250,7 @@ def audit():
                        "read_twice": len(pairs), "compared": len(both), "same": same, "pair_agreement": pair,
                        "first_yes": y1, "second_yes": y2, "both_yes": yy, "positive_agreement": posit,
                        "passed": ok, "indexable": ok and yes + no >= MIN_DECIDED}
-    out = {"what": "the two blind readings of the GSA sample compared; no expert labels exist for these terms",
+    out = {"what": "the two blind readings of the GSA agreements compared; no expert labels exist for these terms",
            "rule": {"pair_agreement": PAIR_AGREEMENT, "min_compared": MIN_COMPARED,
                     "positive_agreement": POSITIVE_AGREEMENT, "min_found": MIN_FOUND,
                     "min_decided": MIN_DECIDED},
@@ -293,7 +293,7 @@ def build(into):
                           f"{f['both_yes']}). Two readers who agree in error are not detected, the figure is the "
                           f"first reader's and disagreements were not adjudicated. {n - yes - no} of {n} files "
                           "do not decide the term (it sits in a document not in the file, or does not arise) "
-                          "and are left out. A random sample of the supplier agreements one reseller publishes "
+                          "and are left out. Every readable supplier agreement one reseller publishes "
                           "for its GSA schedule: federal paper, as GSA approved it, not a commercial contract "
                           "and not what an agency signed."
                           + (" GSA's clause for supplier agreements (GSAR 552.212-4(w)) overrides this term for "
@@ -314,9 +314,9 @@ def build(into):
             pos["exemplars"] = exs
         positions[f"gsa-csa-{key.replace('_', '-')}"] = pos
     corpus = {
-        "name": "GSA-approved Commercial Supplier Agreements (Carahsoft schedule), sampled 2026",
+        "name": "GSA-approved Commercial Supplier Agreements (Carahsoft schedule), 2026",
         "measurement": "model-extracted",
-        "citation": (f"A seeded sample of {n} of the {a['frame']} readable supplier agreements Carahsoft "
+        "citation": (f"The {n} readable supplier agreements (text layer, at most {MAX_WORDS} words) Carahsoft "
                      "Technology Corp. publishes as approved by GSA for its Multiple Award Schedule contract "
                      f"(data/vendor-gsa-candidates.yaml), read under {RUBRIC}; two readers compared in "
                      "data/gsa-csa-reader-audit.json"),
@@ -325,14 +325,19 @@ def build(into):
         "contract_type": "software and cloud manufacturers' supplier agreements as approved for federal buyers",
         "fields_passed": len(positions),
         "fields_failed": [k for k in FIELDS if k not in a["indexable"]],
-        "strata_definitions": {"all": f"All {n} sampled agreements; each rate is over the files that decide the term"},
+        "strata_definitions": {"all": f"All {n} agreements; each rate is over the files that decide the term"},
         "calibration_notes": [
             "MODEL-READ with no expert labels. The check is a second, blind reader of a different model on "
             f"{a['read_twice']} of the {n}: a field is indexed at {PAIR_AGREEMENT:.0%} agreement on at least "
             f"{MIN_COMPARED} calls both readers decided. It is an upper bound on accuracy.",
-            f"SAMPLE: {n} drawn at random (seed {SEED}) from {a['frame']} files with a text layer and at most "
-            f"{MAX_WORDS} words. The intervals treat the sample as drawn from a large population, which "
-            "overstates their width a little for a list of this size.",
+            f"WHOLE FRAME: all {n} files with a text layer and at most {MAX_WORDS} words. A seeded sample of "
+            f"{SAMPLE} was read and indexed first; the rest were read under rules fixed before they were opened. "
+            "The intervals are computed as for a sample and so overstate sampling error for this list; reader "
+            "error, which they do not measure, is what remains.",
+            "RIDERS: many files put a reseller's government rider over the manufacturer's terms. The rubric has "
+            "no rule for this; readers scored the position after the rider applies, so a clause the rider "
+            "deletes (automatic renewal, termination, suspension) is absent or unclear though the "
+            "manufacturer's own text has it.",
             "Population: manufacturers on one reseller's GSA schedule that are not in the vendor corpus. The "
             "forty-one that are were read as named cases (vendor_gsa.py) and are not counted here.",
             "Federal paper. GSAR 552.212-4(w) overrides automatic renewal, unilateral change and binding "

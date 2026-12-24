@@ -5,6 +5,27 @@ figures that moved. The canonical current version is the one named in `SKILL.md`
 name two working files, `references/corpus-roadmap.md` and `references/corpus-candidates.md`,
 that were not published; the candidates table in `README.md` carries their conclusions.
 
+- **v0.39.0** (2026-12-24) — GSA-approved supplier agreements, read whole. 394 -> 397 positions, 27
+  corpora. Only `gsa-csa-2026` moved.
+
+  - Rules committed before any of the other files was opened (`scripts/build_index_gsa.py`): every
+    file of the frame outside the sample is read by the same first reader; the first 40 of them in
+    the seeded order are read twice; count and check are unchanged and recomputed over everything
+    read; a field may gain or lose its place.
+  - Read: 180 agreements, 40 of them twice. The corpus is all 300 readable agreements, 80 read twice.
+    Every quote behind a 'present' was found in the text, in both readings.
+  - Eighteen of 21 fields pass: warranty disclaimer 285 of 291 (98%), liability cap 272 of 288 (94%), vendor ip indemnity to customer 205 of 285 (72%), service credits as sole remedy for sla failure 34 of 61 (56%), vendor may suspend without prior notice 124 of 287 (43%), security-incident / data-breach notification commitment 84 of 262 (32%), vendor publicity/logo rights 83 of 291 (29%), vendor unilateral amendment right 82 of 291 (28%), beta/preview features carved out 79 of 285 (28%), dpa linked/incorporated 79 of 288 (27%), customer termination for convenience 59 of 222 (27%), quantified service-level commitment 61 of 250 (24%), customer may terminate for repeated sla failure 9 of 60 (15%), elevated liability cap 18 of 288 (6%), auto-renewal of subscription term 16 of 277 (6%), cap on renewal price increases 11 of 286 (4%), class action waiver 6 of 290 (2%), binding arbitration 4 of 292 (1%).
+  - Newly indexed: unilateral amendment (the readers agree on 72 of 79, 91%; on the first 40 it was
+    88% and failed), service credits as sole remedy and termination for repeated SLA failure (21
+    calls compared each, where there were too few). The three AI-only fields stay out: eleven AI
+    products.
+  - The fifteen sample figures moved by under six points (quantified SLA 19% to 24%, beta
+    carve-out 23% to 28%, breach notification 28% to 32%); none lost its place.
+  - Riders: many files put a reseller's government rider over the manufacturer's terms. The rubric
+    has no rule for it; readers scored the position after the rider applies. A calibration note says
+    so. The intervals are still computed as for a sample and overstate sampling error for a list
+    read whole.
+
 - **v0.38.0** (2026-12-24) — GSA-approved supplier agreements, counted; the business associate and
   acceptable use frames closed. 379 -> 394 positions, 26 -> 27 corpora. No existing count,
   percentage, gate or call moved.

@@ -527,7 +527,7 @@ engine prints this caveat automatically — do not strip it when summarizing.
 Read `references/rebuild-recipe.md` and run it in order: the six fragment builders, the merge,
 the twenty-one `build --into` splices (the merge writes only the fragments it is given, so they
 are part of every re-merge), then `validate`, the workbench build, `rebuild_check.py` and the
-tests. Expect 394 positions across 27 corpora. Bump the Version section below (mirrored in
+tests. Expect 397 positions across 27 corpora. Bump the Version section below (mirrored in
 `CHANGELOG.md`) on any release that changes shipped data, positions or engine behaviour.
 
 ## Integration notes
@@ -552,10 +552,11 @@ installed, skip its note and say plainly that the neighbouring job is outside th
 
 ## Version
 
-Canonical version for this skill: **v0.38.0**. `CHANGELOG.md` is the record of every
+Canonical version for this skill: **v0.39.0**. `CHANGELOG.md` is the record of every
 release (what changed, and the figures that moved) and must not contradict this line; read it
 there when the history matters, not here.
 
+- **v0.39.0** — 394 -> 397 positions across 27 corpora. Corpus `gsa-csa-2026` is now the whole frame: all 300 readable GSA-approved supplier agreements, 80 read twice. Its fifteen figures moved by under six points; unilateral amendment and two SLA detail fields now pass the two-reader check and are indexed. No other corpus moved.
 - **v0.38.0** — 379 -> 394 positions across 27 corpora; no existing count moved. Corpus `gsa-csa-2026`: a seeded sample of 120 of the 300 readable GSA-approved supplier agreements on Carahsoft's schedule, read under the vendor rubric; 40 read twice by a reader of a different model. No expert labels exist: fifteen fields passed the two-reader check fixed beforehand. Federal paper: reached by `gsa ...` or `federal ...`, or by `--context federal`. The business associate and acceptable use frames are closed: a mechanical screen finds 23 and 7 exhibits carrying the document, under the floor of 30.
 - **v0.37.0** — 371 -> 379 positions across 26 corpora; no existing count moved. Corpus `edgar-rega-licence-2022`: 41 licence, distribution and supply agreements of Regulation A issuers, read twice under the licence and distribution rubric by readers of different models; 38 relationships. Eight fields passed both checks fixed beforehand: anti-assignment 30 of 38 (79%), termination for convenience 19 (50%), renewal term 16 (42%), audit rights 14 (37%), insurance 9 (24%), uncapped liability 7 (18%), warranty duration 2 (5%), no-solicit of employees 1 (3%). Reached by `reg a licence ...` or by `see_also`, and in the `licence` context only.
 - **v0.36.0** — 365 -> 371 positions across 25 corpora; no existing count moved. Corpus `edgar-rega-2022`: 89 services and technology agreements that Regulation A issuers filed as material contracts (`EX1A-6`), read twice under the EX-10 rubric by readers of different models; 62 relationships. Six fields passed both checks fixed beforehand (90% against CUAD, then 90% between the readers): anti-assignment 52 of 62 (84%), renewal term 27 (44%), insurance 21 (34%), exclusivity 15 (24%), no-solicit of employees 10 (16%), warranty duration 5 (8%). A small sample of small issuers, reached by naming the population (`reg a ...`) or by `see_also` from the larger lens, and in the `services` context only.

@@ -1250,10 +1250,10 @@ class NdaCorpus(unittest.TestCase):
                 self.assertNotIn("against_corpus_record", r)
                 self.assertTrue(r["outside_corpus"])
 
-    def test_gsa_sample_is_the_seeded_draw_and_its_positions_follow_from_the_readings(self):
-        """The counted GSA sample: the readings are the seeded draw from the surveyed frame, the
-        audit follows from the two readings, and the corpus holds exactly the fields that pass,
-        counted from the first reader."""
+    def test_gsa_frame_is_read_whole_and_its_positions_follow_from_the_readings(self):
+        """The counted GSA agreements: the readings are the whole surveyed frame (the seeded sample
+        and then the rest), the second reading is the head of each, the audit follows from the two
+        readings, and the corpus holds exactly the fields that pass, counted from the first reader."""
         sys.path.insert(0, SCRIPTS)
         import build_index_gsa as g
         with open(g.READINGS) as f:
@@ -1262,11 +1262,13 @@ class NdaCorpus(unittest.TestCase):
             second = yaml.safe_load(f)
         with open(g.AUDIT) as f:
             a = json.load(f)
-        drawn = g.sample()
-        self.assertEqual(len(drawn), g.SAMPLE)
+        drawn = g.drawn()
+        self.assertEqual(drawn[:g.SAMPLE], g.sample())
+        self.assertEqual(len(drawn), len(g.frame()))
         self.assertEqual(sorted(r["sha256"] for r in first["readings"]), sorted(m["sha256"] for m in drawn))
+        self.assertEqual(len(g.twice()), g.SECOND_SAMPLE + g.SECOND_REST)
         self.assertEqual(sorted(r["sha256"] for r in second["readings"]),
-                         sorted(m["sha256"] for m in drawn[:g.SECOND_SAMPLE]))
+                         sorted(m["sha256"] for m in g.twice()))
         self.assertFalse(set(first["reader_models"]) & set(second["reader_models"]))
         for r in first["readings"] + second["readings"]:
             self.assertEqual(r["quotes_not_found"], [], r["manufacturer"])
@@ -1291,7 +1293,7 @@ class NdaCorpus(unittest.TestCase):
         for key in a["indexable"]:
             st = mine[f"gsa-csa-{key.replace('_', '-')}"]["strata"]["all"]
             self.assertEqual((st["present"], st["absent"]), (a["fields"][key]["present"], a["fields"][key]["absent"]))
-        self.assertEqual(IX["corpora"][g.CORPUS_ID]["n_documents"], g.SAMPLE)
+        self.assertEqual(IX["corpora"][g.CORPUS_ID]["n_documents"], len(drawn))
 
     def test_federal_positions_answer_only_when_asked_for_by_name(self):
         """A plain term never lists a GSA position among its candidates; the corpus's own word
@@ -1355,7 +1357,7 @@ class NdaCorpus(unittest.TestCase):
             self.assertEqual(r.get("different_agreement"), e.get("different_agreement"))
             if e["form"] == "overlay":          # an overlay's silence is never a move away from the record
                 self.assertFalse([v for v in against.values() if v.endswith("-> absent")])
-        # named cases: in no corpus. The counted GSA sample (gsa-csa-2026) holds none of these vendors
+        # named cases: in no corpus. The counted GSA frame (gsa-csa-2026) holds none of these vendors
         with open(os.path.join(ROOT, "data", "gsa-csa-readings.yaml")) as f:
             counted = {r["sha256"] for r in yaml.safe_load(f)["readings"]}
         self.assertFalse(counted & {r["sha256"] for r in doc["readings"]})

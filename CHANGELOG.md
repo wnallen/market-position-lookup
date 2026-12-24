@@ -5,6 +5,36 @@ figures that moved. The canonical current version is the one named in `SKILL.md`
 name two working files, `references/corpus-roadmap.md` and `references/corpus-candidates.md`,
 that were not published; the candidates table in `README.md` carries their conclusions.
 
+- **after v0.35.0** (2026-12-24) — a per-supplier view of the signed agreements, and the
+  Sourcewell proposals read. 45 cases as before; no figure, gate or position changed.
+
+  - *`supplier NAME`* (new command; also a Suppliers section on each master's workbench page,
+    and supplier names in its search). One party across buyers: the masters it is on, whether
+    each quoted wording was found in its own copy, its own wording, its proposal. One party
+    under several spellings is joined only through its vendor-corpus link.
+  - *New York OGS*: the 182 listed contractors are now in the record; 14 are corpus vendors
+    (Adobe, AWS, Cisco, CrowdStrike, DocuSign, Google, Microsoft, Okta, Oracle, RingCentral,
+    Splunk, Workday, Zoom, Zscaler) and `vendor NAME` points to the contract. Their copies were
+    not read: the view shows the buyer's wording and says so.
+  - *Sourcewell, all 13 contracts compared sentence by sentence* with one copy (the two scanned
+    copies by close match). Eight match, two of them stating a 2% fee; five carry changes:
+    Hyland, Konica Minolta, Precision Task Group, Tyler and GTY (Euna). 26 variations are now
+    quoted, up from 7: four of the five replace the contract's defect and fitness warranties
+    with their own, Tyler and GTY bring in their own agreement, GTY adds an exit for
+    convenience at half the remaining fees, Konica Minolta adds a consequential-damages
+    exclusion.
+  - *Sourcewell proposals*: 191 quoted commitments from the 13 proposals (warranty, service
+    levels, support, data protection, generative AI, payment, own agreement, discount, price
+    changes, administrative fee). Six suppliers uploaded a redline; its content is not
+    published, so only what reached the contract text is known.
+  - *Washington DES*: each partial match now names the copies that lack the wording; one new
+    variation (Unisys: recovery objectives open to change by purchase order).
+
+  The proposal answers were extracted by three model readers working from OCR text, one pass
+  each, then reviewed; every quote was matched mechanically against the OCR text. They are
+  the suppliers' own statements, rank below the contract, and several describe a reseller's
+  third-party product. Proposal sections outside line items 53-80 were not read.
+
 - **after v0.35.0** (2026-12-24) — signed agreements: four new public buyers, 40 to 45 cases.
   No figure, gate or position changed; 21 `vendor-*` positions gained cases under SIGNED
   AGREEMENTS and `vendor Microsoft` now has WHAT THEY SIGNED. Named cases, never a rate.

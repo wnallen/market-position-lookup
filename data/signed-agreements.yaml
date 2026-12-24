@@ -48,6 +48,16 @@
 # `quote_source`. `master_agreement` names the cooperative master a participating addendum
 # sits under. Scanned copies (the VITA contracts, two Sourcewell copies) were read by OCR and
 # say so in `notes`; their quotes match the OCR text.
+# Per-supplier keys on a buyer-master record (read by `query_market.py supplier NAME`):
+# `not_found_in` beside an `adopted_in` names the signed copies that lack the quoted wording;
+# `contractors` is a buyer's own list of holders of a contract form (name, contract number),
+# none of whose copies was read; `supplier_corpus_vendors` links a supplier, as the buyer
+# spells it, to its vendor-corpus name; a variation may name several `suppliers`.
+# `supplier_proposals` (Sourcewell) holds, per supplier, the categories awarded, whether a
+# redline of requested exceptions was uploaded (its content is not published) and quoted
+# `commitments` from the proposal's answers with their Sourcewell `line_item`. These are the
+# supplier's statements, rank below the contract, were read by OCR, and may describe a
+# reseller's third-party product.
 agreements:
 - agreement: Texas DIR × Amazon Web Services (DIR-CPO-5172)
   kind: vendor-negotiated
@@ -988,6 +998,8 @@ agreements:
   - World Wide Technology, LLC
   - vTech Solution, Inc.
   - xFact, LLC
+  supplier_corpus_vendors:
+    Oracle America, Inc.: Oracle
   extracted_from:
     supplier: AskReply, Inc. dba B2Gnow
     contract_id: LS4981
@@ -1274,6 +1286,8 @@ agreements:
   - Strategic Communications, LLC
   - Trace3 Government, LLC
   - Unisys Corp.
+  supplier_corpus_vendors:
+    Oracle America, Inc.: Oracle
   extracted_from:
     supplier: AskReply, Inc. d/b/a B2Gnow
     contract_id: AR3088
@@ -6271,6 +6285,386 @@ agreements:
   published_as: contract form
   contractors_listed: 182
   contractors_on_2025_amendment: 182
+  supplier_corpus_vendors:
+    Adobe Inc: Adobe
+    Amazon Web Services, Inc.: Amazon Web Services
+    Cisco Systems Inc: Cisco
+    Crowdstrike Inc: CrowdStrike
+    DocuSign Inc: DocuSign
+    Google LLC: Google Cloud Platform
+    Microsoft Corporation: Microsoft
+    Okta Inc: Okta
+    Oracle America Inc: Oracle
+    RingCentral Inc: RingCentral
+    Splunk LLC (formerly known as Splunk Inc): Splunk
+    Workday, Inc.: Workday
+    Zoom Communications Inc. (formerly known as Zoom Video Communications, Inc. ): Zoom
+    Zscaler, Inc.: Zscaler
+  contractors:
+  - contract: PM69686
+    name: 1Spatial Inc.
+  - contract: PM69687
+    name: 3Di, Inc.
+  - contract: PM68467
+    name: 8x8 Inc
+  - contract: PM69688
+    name: A+ Mobile Solutions, Inc.
+  - contract: PM67316
+    name: Accenture LLP
+  - contract: PM68115
+    name: Acquia Inc
+  - contract: PM69825
+    name: Activu Corporation
+  - contract: PM69867
+    name: Add-On Computer Peripherals LLC
+  - contract: PM69691
+    name: Adobe Inc
+  - contract: PM67992
+    name: AgileAssets Inc
+  - contract: PM69692
+    name: Alchemer LLC
+  - contract: PM20770
+    name: ALE USA Inc
+  - contract: PM69693
+    name: Amazon Web Services, Inc.
+  - contract: PM21040
+    name: Arista Networks, Inc.
+  - contract: PM69695
+    name: Armedia, LLC
+  - contract: PM69696
+    name: Armis Inc
+  - contract: PM67997
+    name: AskReply Inc d/b/a B2Gnow
+  - contract: PM20780
+    name: Assetworks Inc (formerly known as Assetworks LLC)
+  - contract: PM67299
+    name: AT&T Enterprises LLC (formerly known as AT&T Corp)
+  - contract: PM69697
+    name: Audio Enhancement, Inc.
+  - contract: PM20790
+    name: Avaya LLC (formerly known as Avaya Inc)
+  - contract: PM68126
+    name: Aviat US Inc
+  - contract: PM69698
+    name: Axon Enterprise, Inc.
+  - contract: PM69700
+    name: Blackboard LLC (formerly known as Blackboard Inc)
+  - contract: PM70108
+    name: Bluum USA Inc (formerly known as Troxell Communications Inc)
+  - contract: PM67382
+    name: Buffalo Computer Graphics Inc
+  - contract: PM68151
+    name: Canon USA Inc
+  - contract: PM69702
+    name: Career America, LLC. d/b/a Ocelot
+  - contract: PM70791
+    name: Catalis Courts & Land Records LLC (formerly known as Automon LLC)
+  - contract: PM68093
+    name: Center for Internet Security Inc
+  - contract: PM68119
+    name: Centripetal Networks LLC (formerly known as Centripetal Networks Inc)
+  - contract: PM67343
+    name: CenturyLink Communications LLC d/b/a Lumen Technologies Group
+  - contract: PM68023
+    name: CGI Technologies and Solutions Inc.
+  - contract: PM21070
+    name: Check Point Software Technologies Inc
+  - contract: PM69706
+    name: CherryRoad Technologies Inc
+  - contract: PM69707
+    name: Ciara Technologies USA Inc
+  - contract: PM20800
+    name: Cisco Systems Inc
+  - contract: PM20810
+    name: Citrix Systems Inc
+  - contract: PM69708
+    name: CobbleStone Systems Corp d/b/a CobbleStone Software
+  - contract: PM67301
+    name: Compulink Management Center Inc d/b/a Laserfiche
+  - contract: PM69711
+    name: Crestron Electronics, Inc.
+  - contract: PM68183
+    name: Crowdstrike Inc
+  - contract: PM69712
+    name: Crown Castle Fiber LLC
+  - contract: PM67302
+    name: Currier McCabe and Associates Inc d/b/a CMA Consulting Services
+  - contract: PM67977
+    name: Dataminr Inc
+  - contract: PM20820
+    name: Dell Marketing LP
+  - contract: PM67303
+    name: DiRAD Technologies Inc
+  - contract: PM69713
+    name: DMT Solutions Global Corporation d/b/a BlueCrest
+  - contract: PM68140
+    name: DocuSign Inc
+  - contract: PM69714
+    name: E J Ward Inc
+  - contract: PM69715
+    name: Eaglehawk One, Inc.
+  - contract: PM70575
+    name: Eaton Corporation (formerly known as Trippe Manufacturing Company)
+  - contract: PM68136
+    name: Eccentex Corporation
+  - contract: PM69716
+    name: EcoInteractive LLC
+  - contract: PM69718
+    name: EJ2 Communications Inc. d/b/a Flashpoint
+  - contract: PM70082
+    name: EMSystems LLC
+  - contract: PM69719
+    name: Enterprise Training Solutions Inc. d/b/a Enterprise Training Solutions
+  - contract: PM67345
+    name: Environmental Systems Research Institute Inc d/b/a ESRI
+  - contract: PM69720
+    name: Envisage Technologies LLC
+  - contract: PM69871
+    name: Epson America, Inc.
+  - contract: PM69710
+    name: Ericsson Enterprise Wireless Solutions Inc (formerly known as Cradlepoint, Inc.)
+  - contract: PM68020
+    name: Extreme Networks Inc
+  - contract: PM68258
+    name: F5, Inc.
+  - contract: PM70059
+    name: Formax LLC
+  - contract: PM68095
+    name: Fortinet Inc
+  - contract: PM69869
+    name: Gainwell Technologies LLC
+  - contract: PM69721
+    name: Geotab USA Inc d/b/a Geotab
+  - contract: PM68148
+    name: Getac Incorporated
+  - contract: PM67982
+    name: Google LLC
+  - contract: PM69842
+    name: Governmentjobs.com, Inc. d/b/a NEOGOV
+  - contract: PM67305
+    name: Granicus LLC d/b/a Granicus
+  - contract: PM20850
+    name: Hewlett-Packard Enterprise Company
+  - contract: PM69224
+    name: Hitachi Vantara LLC (fka Hitachi Data Systems Corporation)
+  - contract: PM20860
+    name: HP Inc
+  - contract: PM69866
+    name: ID.me Inc
+  - contract: PM68127
+    name: ImageWork Technologies Corporation
+  - contract: PM69722
+    name: Infinidat Inc.
+  - contract: PM67995
+    name: Info Tech Operating LLC d/b/a Infotech (formerly known as Info Tech Inc)
+  - contract: PM70065
+    name: Infoblox Inc
+  - contract: PM69870
+    name: Intermedia.net, Inc. d/b/a Intermedia
+  - contract: PM20890
+    name: International Business Machines Corporation d/b/a IBM
+  - contract: PM69841
+    name: Iron Mountain Information Management Services Inc
+  - contract: PM69797
+    name: Ivy.ai Inc
+  - contract: PM68161
+    name: Juniper Networks (US) Inc
+  - contract: PM68108
+    name: Kinney Management Services LLC
+  - contract: PM69828
+    name: Kodak Alaris LLC (formerly known as Kodak Alaris Inc)
+  - contract: PM68149
+    name: Konica Minolta Business Solutions USA Inc
+  - contract: PM68128
+    name: Kova Corp
+  - contract: PM69798
+    name: Kyndryl Inc
+  - contract: PM68141
+    name: Kyocera Document Solutions America Inc
+  - contract: PM68255
+    name: LCPtracker Inc
+  - contract: PM21120
+    name: Lenovo (United States) Inc
+  - contract: PM68203
+    name: Lenovo Global Technology (United States) Inc
+  - contract: PM68133
+    name: Lexmark International Inc
+  - contract: PM68253
+    name: LoadSpring Solutions Inc
+  - contract: PM68152
+    name: Lumen Inc
+  - contract: PM69723
+    name: Microsoft Corporation
+  - contract: PM21140
+    name: Mitel Cloud Services Inc
+  - contract: PM69799
+    name: Motorola Solutions Inc
+  - contract: PM67324
+    name: Mutualink Inc
+  - contract: PM70138
+    name: NetApp U.S. Public Sector, Inc. (formerly known as NetApp Inc.)
+  - contract: PM69800
+    name: Newline Interactive Inc
+  - contract: PM68145
+    name: NICE Systems Inc
+  - contract: PM67350
+    name: Niche Technology Inc
+  - contract: PM67989
+    name: Nokia of America Corporation (fka Alcatel Lucent USA Inc)
+  - contract: PM69726
+    name: Northwoods Consulting Partners, Inc.
+  - contract: PM67385
+    name: NTT Data Americas, Inc. (formerly known as NTT Data Inc.)
+  - contract: PM69801
+    name: Nutanix Inc
+  - contract: PM70063
+    name: NWN Corporation
+  - contract: PM68157
+    name: Okta Inc
+  - contract: PM69728
+    name: OneStream Software LLC
+  - contract: PM67987
+    name: Open Text Inc
+  - contract: PM70885
+    name: Opengov Inc (formerly known as Cartegraph Systems LLC)
+  - contract: PM20940
+    name: Oracle America Inc
+  - contract: PM69694
+    name: Orijin PBC (formerly known as American Prison Data Systems PBC)
+  - contract: PM21270
+    name: Palo Alto Networks Inc
+  - contract: PM68162
+    name: Panasonic Corporation of North America d/b/a Panasonic Connect North America
+  - contract: PM69729
+    name: Panopto Inc
+  - contract: PM69730
+    name: Pantheon Systems Inc
+  - contract: PM69831
+    name: PayIt, LLC
+  - contract: PM70051
+    name: Periscope Holdings Inc
+  - contract: PM69875
+    name: Pitney Bowes Inc
+  - contract: PM69811
+    name: Promethean Inc
+  - contract: PM68107
+    name: Pure Storage Inc
+  - contract: PM69832
+    name: Quadient, Inc.
+  - contract: PM21150
+    name: RGB Systems Inc
+  - contract: PM68134
+    name: Ricoh USA Inc d/b/a Ricoh
+  - contract: PM68236
+    name: RingCentral Inc
+  - contract: PM69732
+    name: Rubrik, Inc.
+  - contract: PM21280
+    name: Ruckus Wireless LLC (formerly known as Ruckus Wireless Inc)
+  - contract: PM69833
+    name: Runbeck Election Services LLC (formerly known as Runbeck Election Services Inc)
+  - contract: PM68198
+    name: SailPoint Technologies Inc
+  - contract: PM69845
+    name: Samsara Inc
+  - contract: PM21160
+    name: Samsung Electronics America Inc
+  - contract: PM69813
+    name: SAP National Security Services, Inc. D/B/A SAP NS2
+  - contract: PM67387
+    name: SAS Institute Inc
+  - contract: PM69844
+    name: Schneider Electric IT Corporation
+  - contract: PM67388
+    name: SecureAuth Corporation
+  - contract: PM70106
+    name: Securly Inc
+  - contract: PM68199
+    name: Sedara LLC
+  - contract: PM69881
+    name: SentinelOne Inc
+  - contract: PM68232
+    name: Sharp Electronics Corporation
+  - contract: PM69803
+    name: Sirius Computer Solutions LLC (formerly known as Sirius Computer Solutions Inc)
+  - contract: PM68468
+    name: Siteimprove Inc
+  - contract: PM70084
+    name: Skedulo Inc
+  - contract: PM70127
+    name: Skydio Inc
+  - contract: PM67996
+    name: Skyline Technology Solutions, LLC
+  - contract: PM69804
+    name: SMART Technologies Corporation
+  - contract: PM69805
+    name: Snowflake, Inc
+  - contract: PM69882
+    name: Spatialitics, LLC
+  - contract: PM69834
+    name: Spectrum Northeast LLC (fka Time Warner Cable Northeast LLC d/b/a Spectrum)
+  - contract: PM69806
+    name: Speridian Technologies LLC d/b/a Speridian
+  - contract: PM67326
+    name: Splunk LLC (formerly known as Splunk Inc)
+  - contract: PM20970
+    name: Storage Engine Inc
+  - contract: PM69734
+    name: Sumo Logic, Inc.
+  - contract: PM69807
+    name: Symplicity Corporation d/b/a Symplicity
+  - contract: PM68239
+    name: TeamDynamix Solutions LLC
+  - contract: PM68116
+    name: Technolutions Inc
+  - contract: PM67354
+    name: Tequipment Inc
+  - contract: PM68201
+    name: Teradata Operations Inc d/b/a Teradata Government Systems
+  - contract: PM69738
+    name: Tophatmonocle (US) Corp.
+  - contract: PM68135
+    name: Toshiba America Business Solutions Inc
+  - contract: PM69808
+    name: Trend Micro Inc.
+  - contract: PM69835
+    name: Trimble Inc
+  - contract: PM69684
+    name: Tyler Technologies Inc
+  - contract: PM69741
+    name: UiPath Inc
+  - contract: PM68156
+    name: UKG Kronos Systems LLC (formerly known as Kronos Incorporated)
+  - contract: PM21000
+    name: Unisys Corporation
+  - contract: PM69747
+    name: Uniti Services LLC (formerly known as Windstream Services LLC)
+  - contract: PM68143
+    name: Universal Management Technology Solutions Inc d/b/a Universal Management Solutions
+  - contract: PM67394
+    name: Varonis Systems Inc
+  - contract: PM69743
+    name: Veracode Inc
+  - contract: PM67317
+    name: Verizon Business Network Services LLC
+  - contract: PM68117
+    name: Webair Internet Development Company Inc
+  - contract: PM69745
+    name: Westelcom Network Inc
+  - contract: PM68217
+    name: Widepoint Integrated Solutions Corporation
+  - contract: PM69809
+    name: Windsor Solutions, Inc.
+  - contract: PM69748
+    name: Workday, Inc.
+  - contract: PM67534
+    name: Xerox Corporation d/b/a Xerox
+  - contract: PM68155
+    name: Zebra Technologies International LLC
+  - contract: PM69750
+    name: Zoom Communications Inc. (formerly known as Zoom Video Communications, Inc. )
+  - contract: PM69836
+    name: Zscaler, Inc.
   contractor_list:
     title: Contractor Matrix (tab 'Contract Version by Contractor', updated 09/11/2026)
     url: https://online.ogs.ny.gov/purchase/snt/awardnotes/7360022802ContractorMatrix.xlsx
@@ -6836,6 +7230,10 @@ agreements:
       Entities, arising out of any act or omission in the performance of this Contract by the Supplier or its agents or employees
     quote_source: master
     adopted_in: 10
+    not_found_in:
+    - GTY Technology Holdings Inc. (Euna Solutions)
+    - Hyland Software, Inc.
+    - Precision Task Group, Inc.
   - topic: Negotiated order terms can only improve on the contract
     what: A Participating Entity and the supplier may add terms to an order, but never terms less favourable to the entity.
     quote: Any negotiated additional terms and conditions must never be less favorable to the Participating Entity than what
@@ -6847,6 +7245,8 @@ agreements:
     quote: the terms of Articles 1-22 will govern
     quote_source: master
     adopted_in: 12
+    not_found_in:
+    - Tyler Technologies, Inc.
   - topic: Orders end for non-appropriation or change of law only
     what: A Participating Entity's stated right to terminate an order is limited to loss of funding and legal prohibition;
       there is no order-level termination for convenience.
@@ -6867,8 +7267,20 @@ agreements:
       Participating Entity making the purchase.
     quote_source: master
     adopted_in: 13
-  notes: 'Fields read as ''what the supplier agreed to'' in a buyer-drafted cooperative contract, and scored on Articles 1-22
-    only; the suppliers'' proposals in the same files were not read. Most software terms are absent because the contract leaves
+  - topic: Defect and fitness warranties
+    what: The supplier warrants that everything furnished is free from liens and from defects in design, materials and workmanship,
+      and fit for its ordinary use. Five copies replace or qualify this (see supplier_variations).
+    quote: Supplier warrants that all Equipment, Products, and Services furnished are free from liens and encumbrances, and
+      are free from defects in design, materials, and workmanship.
+    quote_source: master
+    adopted_in: 8
+    not_found_in:
+    - GTY Technology Holdings Inc. (Euna Solutions)
+    - Hyland Software, Inc.
+    - Konica Minolta Business Solutions U.S.A., Inc.
+    - Precision Task Group, Inc.
+    - Tyler Technologies, Inc.
+  notes: 'Fields read as ''what the supplier agreed to'' in a buyer-drafted cooperative contract, and scored on Articles 1-22 only. All 13 copies of Articles 1-22 were then compared sentence by sentence with the Adroit copy (the two OCR copies by close match): eight match it (two of them stating a 2% administrative fee) and five carry changes, quoted under supplier_variations. The suppliers'' proposals were read for their warranty, service-level, data, payment, pricing and fee answers only (line items 53-80), by OCR, and are quoted under supplier_proposals: they are the supplier''s own statements, incorporated but ranking below Articles 1-22, and several describe a third party''s product. A requested redline is listed by its file name; its content is not published, so what was asked and refused is unknown. Two short Konica Minolta answers (payment ''Net 30 days'', discount ''Up to 5% off MSRP'') are too short to quote and are not recorded as items. Most software terms are absent because the contract leaves
     them to the supplier''s agreement with each Participating Entity, not because the suppliers gave them up. customer_tfc:
     the right is Sourcewell''s (and the supplier''s) to cancel the framework on 60 days'' notice; a Participating Entity may
     stop buying at any time but may terminate a placed order only for non-appropriation or a change in law. vendor_ip_indemnity:
@@ -6927,6 +7339,1026 @@ agreements:
     quote: Sourcewell and Supplier acknowledge that compliance with the Minnesota Government Data Practices Act extends only
       to that data to which the Act applies.
     also_in_other_copies: 0
+  - supplier: Hyland Software, Inc.
+    topic: Defect remedy is repair, replace or refund
+    what: 'The buyer''s inspection and replacement clause gives way to Hyland''s remedy: repair or replace non-conforming on-premise
+      software or refund the licence fees; for hosted software, repair or end the SaaS agreement and refund prepaid fees.'
+    quote: If unable to repair or replace such non-conforming software, Supplier will refund any applicable software license
+      fees.
+    also_in_other_copies: 0
+  - supplier: Hyland Software, Inc.
+    topic: Delivery as operational removed
+    what: The duty to deliver products as operational is replaced by specifications the supplier and each buyer negotiate.
+    quote: Supplier and Participating Entities will negotiate applicable product usage, support, and installation specifications.
+    also_in_other_copies: 0
+  - supplier: Hyland Software, Inc.
+    topic: Legal compliance duty placed on the supplier, not the products
+    what: The clause requiring all products and services to comply with federal and state law becomes a duty on the supplier
+      to comply.
+    quote: Supplier must comply fully with applicable federal laws and regulations, and with the laws in the states and provinces
+      in which the Equipment, Products, or Services are sold.
+    also_in_other_copies: 0
+  - supplier: Konica Minolta Business Solutions U.S.A., Inc.
+    topic: Defect warranty qualified by knowledge
+    what: The warranty that products are free from defects is given only to the best of the supplier's knowledge, and fitness
+      is tied to the uses specified in the RFP.
+    quote: to the best of Supplier’s knowledge are free from defects in design, materials, and workmanship
+    also_in_other_copies: 0
+  - supplier: Konica Minolta Business Solutions U.S.A., Inc.
+    topic: Third-party products excluded
+    what: The supplier is not responsible for problems caused by third-party software, hardware or personnel.
+    quote: SHALL NOT BE RESPONSIBLE FOR PROBLEMS THAT OCCUR AS A RESULT OF THE USE OF ANY THIRD-PARTY SOFTWARE OR HARDWARE OR
+      THIRD-PARTY PERSONNEL
+    also_in_other_copies: 0
+  - supplier: Precision Task Group, Inc.
+    topic: Warranties replaced by the end user agreements
+    what: The contract's warranties are replaced by the warranties, disclaimers and remedies of the end user subscription and
+      services agreements.
+    quote: include warranties, disclaimers and remedies as described in the applicable end user agreements
+    also_in_other_copies: 0
+  - supplier: Precision Task Group, Inc.
+    topic: Non-appropriation exit needs a good-faith funding request
+    what: For subscription purchases the buyer may end an order for lack of funding only after seeking the funding in good faith.
+    quote: after seeking such funding for any subscription-related purchases in good faith
+    also_in_other_copies: 0
+  - supplier: Precision Task Group, Inc.
+    topic: Default on services does not end the subscription
+    what: Ending an order for default in services does not permit ending the product subscription.
+    quote: termination of an order for default relating to the Services shall not permit the termination of the Product subscription
+    also_in_other_copies: 0
+  - supplier: Tyler Technologies, Inc.
+    topic: Contract warranties replaced by the supplier's own
+    what: 'The contract''s defect and fitness warranties are replaced by Tyler''s: software substantially conforms to its functional
+      descriptions, services are workmanlike with re-performance as the remedy, and third-party products carry only passed-through
+      warranties.'
+    quote: Supplier’s software will substantially conform to the functional descriptions of the Supplier software contained
+      in Supplier’s Proposal, or their functional equivalent.
+    also_in_other_copies: 0
+  - supplier: Tyler Technologies, Inc.
+    topic: Supplier may require its own agreement
+    what: Tyler may require each buyer to sign its software and services agreement and third-party terms.
+    quote: Supplier may (i) require execution of a software and services agreement in a form substantially similar to the one
+      included with Supplier’s Proposal
+    also_in_other_copies: 0
+  - supplier: Tyler Technologies, Inc.
+    topic: Buyer's default remedy subject to the supplier's agreement
+    what: A buyer's right to end an order for material breach is made subject to the executed software and services agreement.
+    quote: subject to the terms of an executed software and services agreement between the Supplier and the Participating Entity
+    also_in_other_copies: 0
+  - supplier: Tyler Technologies, Inc.
+    topic: Extension beyond seven years needs the supplier's consent
+    what: Sourcewell's right to extend the contract is conditioned on Tyler's written agreement.
+    quote: any additional extension will be upon written agreement by Supplier
+    also_in_other_copies: 0
+  - supplier: Tyler Technologies, Inc.
+    topic: Subrogation waiver narrowed
+    what: The waiver of subrogation is limited to claims between Tyler and Sourcewell and excludes damage Sourcewell causes.
+    quote: Except to the extent the damage or injury is caused by Sourcewell, Supplier waives subrogation rights against Sourcewell
+    also_in_other_copies: 0
+  - supplier: GTY Technology Holdings Inc. (Euna Solutions)
+    topic: Supplier's EULA governs the licence
+    what: The SaaS offering is licensed under the contract and Euna's own end user licence agreement.
+    quote: Supplier shall license the SAAS Offering to the Participating Entity in accordance with this Contract and the End
+      User License Agreement
+    also_in_other_copies: 0
+  - supplier: GTY Technology Holdings Inc. (Euna Solutions)
+    topic: No uptime promise outside the SLA; SLA remedies exclusive
+    what: 'The contract''s warranties are replaced: the SaaS conforms to its documentation, no uptime is promised unless a service
+      level agreement says so, and the SLA remedies are the buyer''s exclusive remedy.'
+    quote: Supplier does not make any representations or guarantees regarding uptime or availability of the SAAS Offering unless
+      specifically identified in the applicable Service Level Agreement.
+    also_in_other_copies: 0
+  - supplier: GTY Technology Holdings Inc. (Euna Solutions)
+    topic: Third-party products disclaimed
+    what: All warranties for third-party products are disclaimed.
+    quote: SUPPLIER STRICTLY DISCLAIMS ALL WARRANTIES, WITH RESPECT TO ANY THIRD-PARTY PRODUCTS
+    also_in_other_copies: 0
+  - supplier: GTY Technology Holdings Inc. (Euna Solutions)
+    topic: Order exit for convenience at half the remaining fees
+    what: A buyer may end an order without cause on 60 days' notice, paying half of the subscription fees for the rest of the
+      initial term.
+    quote: Participating Entity agrees to pay a “SaaS Recovery Amount” equivalent to 50% of the subscription fees for the remainder
+      of the initial term of the Order Form.
+    also_in_other_copies: 0
+  - supplier: Collective Data, Inc.
+    topic: Administrative fee fixed in the contract
+    what: The contract states the fee the supplier pays Sourcewell on sales.
+    quote: the parties agree the Supplier will pay a fixed 2% administrative fee to Sourcewell
+    also_in_other_copies: 0
+  - supplier: MGT Consulting of America, LLC (MGT Impact Solutions, LLC)
+    topic: Administrative fee fixed in the contract
+    what: The contract states the fee the supplier pays Sourcewell on sales.
+    quote: the parties agree the Supplier will pay a 2% administrative fee to Sourcewell
+    also_in_other_copies: 0
+  supplier_proposals:
+  - supplier: Adroit Staffing, LLC
+    awarded: Categories 1, 2, 3, 4, and 5
+    requested_exceptions: none uploaded; its copy of Articles 1-22 matches the other unchanged copies sentence for sentence
+    commitments:
+    - topic: warranty
+      what: Warranty duration varies by product and manufacturer terms, typically one to three years for hardware components
+        and software updates.
+      quote: 'Duration: The duration of the warranty varies depending on the product and the manufacturer''s terms, typically
+        ranging from one to three years for hardware components and software updates.'
+      line_item: 54
+    - topic: returns and exchange
+      what: Offers a 30-day return policy for software licenses and hardware products.
+      quote: We offer a 30-day return policy for software licenses and hardware products, allowing clients to return or
+      line_item: 58
+    - topic: service levels
+      what: Guarantees system uptime of 99.9%.
+      quote: We guarantee system uptime of 99.9%, ensuring that our solutions are reliable and available when needed.
+      line_item: 61
+    - topic: support response
+      what: 'Premium and Elite plans: initial response within 4 hours for critical and 12 hours for non-critical issues; standard
+        support responds within 24 hours.'
+      quote: 'Response Time: Under our Premium and Elite Support Plans, we guarantee initial response times within 4 hours for
+        critical issues and within 12 hours for non-critical issues. For standard support, the response time is within 24 hours.'
+      line_item: 61
+    - topic: support response
+      what: Commits to resolving critical issues within 24 hours and non-critical within 48 hours on Premium and Elite plans;
+        standard support issues within 72 hours.
+      quote: 'Resolution Time: We commit to resolving critical issues within 24 hours and non-critical issues within 48 hours
+        for Premium and Elite plans. Standard support issues are resolved within 72 hours.'
+      line_item: 61
+    - topic: data protection
+      what: Uses encryption protocols such as AES-256 for data at rest.
+      quote: 'Data at Rest: We use advanced encryption protocols such as AES-256 to protect data stored on servers and storage'
+      line_item: 62
+    - topic: data protection
+      what: Performs automated, scheduled backups of all critical data, typically daily.
+      quote: We perform automated, scheduled backups of all critical data, typically on a daily basis.
+      line_item: 62
+    - topic: data protection
+      what: States it adheres to GDPR, HIPAA and ISO 27001.
+      quote: We adhere to industry standards and regulations such as GDPR, HIPAA, and ISO 27001, ensuring that our data
+      line_item: 62
+    - topic: generative AI
+      what: Personal data used in training AI models is anonymized.
+      quote: Personal data used in training Al models is anonymized to prevent identification of individuals.
+      line_item: 63
+    - topic: payment terms
+      what: Standard payment terms are net 30 days from the date of invoice.
+      quote: Standard payment terms include net 30 days from the date of invoice
+      line_item: 65
+    - topic: own agreement required
+      what: Its own terms and conditions document establishes the legal framework with the client, covering liability limitations,
+        dispute resolution and termination conditions.
+      quote: This document covers key aspects such as payment terms, delivery timelines, warranty information, liability limitations,
+        confidentiality clauses, dispute resolution procedures, and termination conditions.
+      line_item: 67
+    - topic: discount
+      what: Overall discount from MSRP or standard list prices is around 10%.
+      quote: overall discount percentage from the MSRP or standard list prices for our products and services is consistently
+        around 10%.
+      line_item: 70
+    - topic: administrative fee
+      what: Proposes an administrative fee of 1.5% of total sales to Sourcewell participating entities.
+      quote: We propose an administrative fee of 1.5% of total sales to Sourcewell participating entities.
+      line_item: 80
+    - topic: other
+      what: If services fail to meet agreed standards, commits to rectify the issues at no additional cost.
+      quote: If our services fail to meet the agreed-upon standards, we commit to rectifying the issues promptly at no additional
+        cost.
+      line_item: 61
+  - supplier: Collective Data, Inc.
+    awarded: Categories 1, 2, 3, 4, and 5
+    requested_exceptions: a redline was uploaded (Requested Exceptions - Sourcewell & Collective Data.pdf); the redline itself
+      is not published; its copy differs from the others only in stating the administrative fee
+    commitments:
+    - topic: warranty
+      what: Warranty covers all software and labor for 30 days.
+      quote: Yes, all software and labor for 30 days.
+      line_item: 53
+    - topic: returns and exchange
+      what: Customer has 30 days to return or exchange if unhappy with the service provided.
+      quote: If unhappy with the service provided, the customer would have 30 days to retum or exchange.
+      line_item: 58
+    - topic: service levels
+      what: Guarantees a minimum of 99.9% uptime for cloud-hosted solutions.
+      quote: 'Uptime Guarantee: We guarantee a minimum of 99.9% uptime for our cloud-hosted solutions'
+      line_item: 60
+    - topic: support response
+      what: Commits to responding to all support inquiries within 24 hours.
+      quote: 'Response Time: We commit to responding to all support inquiries within 24 hours'
+      line_item: 60
+    - topic: support response
+      what: Customer support team is available 24/7.
+      quote: 'Customer Support: Our customer support team is available 24/7 to address any issues or concerns.'
+      line_item: 61
+    - topic: data protection
+      what: All data is encrypted in transit and at rest.
+      quote: 'Data Encryption: All data is encrypted both in transit and at rest using industry-standard encryption protocols.'
+      line_item: 62
+    - topic: data protection
+      what: Data is stored in data centers that comply with SOC 1 and SOC 2.
+      quote: Data is stored in secure data centers that comply with strict security standards, including SOC 1 and SOC 2 compliance
+      line_item: 62
+    - topic: payment terms
+      what: Standard payment terms are Net 30 days from the date of invoice.
+      quote: Our standard payment terms are Net 30 days from the date of invoice.
+      line_item: 65
+    - topic: price changes
+      what: Can lock in the SaaS renewal rate for 1 to 5 years.
+      quote: We can lock in the SaaS renewal rate for 1,2. 3,4 or 5 years.
+      line_item: 59
+    - topic: discount
+      what: Pricing discount represented by the proposal is 10%.
+      quote: The pricing discount represented by our proposal is 10%.
+      line_item: 70
+    - topic: administrative fee
+      what: Administrative fee could be 2% but is negotiable.
+      quote: This could be 2% but is negotiable.
+      line_item: 80
+  - supplier: GTY Technology Holdings Inc. (Euna Solutions)
+    awarded: Category 1
+    requested_exceptions: a redline was uploaded (Sourcewell contract redline - Euna Solutions.docx); the redline itself is
+      not published; its copy of the contract differs from the others; the changes are quoted as this supplier's wording
+    commitments:
+    - topic: warranty
+      what: Under the service agreement, hardware (Euna Payments only) that needs fixing or replacing is fixed or replaced at
+        no extra cost.
+      quote: if anything happens to the hardware that requires fixing or replacing, we fix or replace it for no extra cost.
+      line_item: 53
+    - topic: warranty
+      what: Software and professional services warranties are those in Euna's standard terms and conditions.
+      quote: Euna Solutions provides standard software and professional services warranties, as detailed in our standard terms
+        and conditions attached as a separate document to this response.
+      line_item: 53
+    - topic: service levels
+      what: Will provide standard SLA terms as an example and in some cases will agree to alternative SLAs; no uptime figure
+        is stated.
+      quote: Euna Solutions will provide standard SLA terms as an example. In some cases, Euna Solutions will agree to
+      line_item: 59
+    - topic: data protection
+      what: Undergoes annual audits to maintain SOC 2 Type II certifications for Procurement, Budget and Payment solutions.
+      quote: SOC 2 Type Il certifications for our Procurement, Budget, and Payment solutions
+      line_item: 62
+    - topic: data protection
+      what: Maintains TX-RAMP Level 2 certifications for Procurement and Payment solutions and PCI DSS certification for the
+        Payment solution.
+      quote: TX-RAMP Level 2 certifications for our Procurement and Payment solutions + PCIDSS certification for our Payment
+        solution
+      line_item: 62
+    - topic: data protection
+      what: Encrypts customer data at rest and in transit and performs nightly backups of its systems.
+      quote: Provides encryption for customer data at rest and in transit + Performs nightly backups of our systems.
+      line_item: 62
+    - topic: generative AI
+      what: Currently approved product use cases use public data for large language model training and prohibit use of sensitive
+        or protected data.
+      quote: Currently approved product use cases leverage public data for large language model training and prohibit the use
+        of sensitive or protected data.
+      line_item: 63
+    - topic: payment terms
+      what: Payment terms are net 30.
+      quote: Euna Solutions payments terms are net 30.
+      line_item: 65
+    - topic: payment terms
+      what: Does not accept P-card procurement and payment.
+      quote: No. Euna Solutions does not participate in the P-card procurement and payment process.
+      line_item: 68
+    - topic: own agreement required
+      what: All solutions are governed under Euna's common set of Terms and Conditions, with separate order forms and SLAs per
+        solution.
+      quote: permits, and payments, all governed under a common set of Terms and Conditions.
+      line_item: 67
+    - topic: discount
+      what: Offers Sourcewell participating entities a 5% discount.
+      quote: Euna Solutions is offering Sourcewell participating entities a 5% discount off
+      line_item: 70
+    - topic: discount
+      what: No discount applies to service fees or hardware costs.
+      quote: No discount, however, is applicable for service fees and/or hardware costs.
+      line_item: 70
+    - topic: administrative fee
+      what: Agrees to pay Sourcewell a 2% administrative fee.
+      quote: Should Euna Solutions be awarded a Contract as a result of this RFP, we agree to pay Sourcewell a 2%
+      line_item: 80
+  - supplier: Hyland Software, Inc.
+    awarded: Categories 1, 2, and 4
+    requested_exceptions: a redline was uploaded (HYLAND REDLINED EXCEPTIONS - RFP_060624_Software_Solutions Public_Sector_Ed_Admin_Contract_Template.docx);
+      the redline itself is not published; its copy of the contract differs from the others; the changes are quoted as this supplier's wording
+    commitments:
+    - topic: warranty
+      what: During the term of the Master Agreement, the software will function in all material respects in accordance with
+        the applicable documentation.
+      quote: during the term of the Master Agreement, the software will function in all material respects in accordance with
+        the applicable documentation
+      line_item: 53
+    - topic: warranty
+      what: If Hyland determines correcting a non-conformity is not practicable, the remedy is a refund of the unused portion
+        of pre-paid SaaS fees attributable to the non-conforming component.
+      quote: the event Hyland determines that correcting the non-conformity is not practicable, then Hyland will provide a refund
+        of the unused portion of pre-paid SaaS fees attributable to the non-conforming component.
+      line_item: 53
+    - topic: returns and exchange
+      what: Requests for credits due to product return are considered case by case (the answer also says Hyland's general policy
+        is not to allow software returns).
+      quote: a request for credits due to product return are considered on a case-by-case basis
+      line_item: 58
+    - topic: data protection
+      what: Hyland Cloud policies and procedures align with IEC/ISO 27001:2013, including Annex A controls.
+      quote: the Hyland Cloud policies and procedures align with IEC/ISO 27001:2013, including Annex A controls
+      line_item: 62
+    - topic: data protection
+      what: The Hyland Cloud is SOC 2 audited annually.
+      quote: the Hyland Cloud is SOC 2 audited on an annual basis
+      line_item: 62
+    - topic: data protection
+      what: Every Hyland Cloud solution is replicated to a secondary data center.
+      quote: Every Hyland Cloud solution is replicated to a secondary data center.
+      line_item: 62
+    - topic: data protection
+      what: Customer data received by Hyland is deleted when no longer needed, within 180 days unless an approved exception
+        applies.
+      quote: for it, which must be within 180 days, unless an exception for a legitimate business reason has been approved.
+      line_item: 62
+    - topic: payment terms
+      what: Standard payment terms are net 30.
+      quote: Hyland's standard payment terms are net 30.
+      line_item: 65
+    - topic: own agreement required
+      what: Requires customers to execute a master software license, services and support agreement with Hyland.
+      quote: Hyland requires customers to execute a master software license, services and support agreement with Hyland when
+      line_item: 67
+    - topic: discount
+      what: Discount is generally 0-19.20% off software, 9.10% off training and 4.05% off services from Hyland Commercial List
+        Price.
+      quote: 0-19.20% off software, 9.10% off training, and 4.05% off services from the Hyland Commercial List Price.
+      line_item: 70
+    - topic: administrative fee
+      what: Proposes an administrative fee of 1.0%.
+      quote: Hyland proposes an administrative fee of 1.0%
+      line_item: 80
+    - topic: other
+      what: Hyland's standard licensing and service warranties include exclusions, disclaimers and limitations of liability.
+      quote: Please note that Hyland's standard licensing and service warranties include industry-standard exclusions, disclaimers,
+        and limitations of liability.
+      line_item: 54
+    - topic: other
+      what: Gives Sourcewell the same base pricing and overall discount structure as on its GSA contract.
+      quote: Hyland provides Sourcewell the same base pricing and overall discount structure as it does on its GSA contract
+      line_item: 77
+  - supplier: Konica Minolta Business Solutions U.S.A., Inc.
+    awarded: Categories 1 and 2
+    requested_exceptions: a redline was uploaded (Table 21 Exceptions to Terms, Conditions or Specifications_RFP 060624_Konica
+      Minolta.docx); the redline itself is not published; its copy of the contract differs from the others; the changes are quoted as this supplier's wording
+    commitments:
+    - topic: warranty
+      what: For a service warranty claim, deficient services are re-performed or, if not remedied within thirty days, the invoice
+        for those services is voided.
+      quote: shall re-perform any deficient services, or, if Consultant is unable to remedy such deficiency within thirty (30)
+        days, to void the invoice for the deficient services.
+      line_item: 53
+    - topic: warranty
+      what: Third-party hardware and software are subject exclusively to the manufacturer's warranty, which is passed through
+        to Sourcewell members.
+      quote: All third party hardware and software furnished by Konica Minolta hereunder are subject exclusively to the respective
+        manufacturer's warranty. Konica Minolta shall pass through to Sourcewell members all such applicable warranties.
+      line_item: 53
+    - topic: support response
+      what: Responds to Severity 1 issues within 1 working hour, Severity 2 within 4 working hours, and Severity 3 within 1
+        working day.
+      quote: 'Severity 1 Issues: Respond within 1 working hour. + Severity 2 Issues: Respond within 4 working hours and use
+        best efforts to restore. + Severity 3 Issues: Respond within 1 working day'
+      line_item: 61
+    - topic: support response
+      what: Main phone support line operates 8:00 AM to 8:00 PM Eastern; after-hours support is by appointment or for critical
+        production-down situations.
+      quote: 'Main Phone Support Line: 1-800-362-8772 (Option #1), 8:00 AM ~ 8:00 PM East + Email Support Address: iim.support@kmbs.konicaminolta.us
+        + After Hours Support: By appointment or for critical production down situations.'
+      line_item: 61
+    - topic: data protection
+      what: Storage solutions include encryption in transit and at rest and multifactor authentication.
+      quote: We provide secure data storage solutions that include advanced encryption both in transit and at rest, multifactor
+      line_item: 62
+    - topic: payment terms
+      what: P-card payments incur a 3% surcharge to the member.
+      quote: P-card transactions will incur a 3% surcharge to the member when payment is processed via p-card.
+      line_item: 68
+    - topic: own agreement required
+      what: For open market items, the customer may have to sign Konica Minolta's standard terms and conditions, depending on
+        the product or service.
+      quote: the customer may have to sign our Konica Minolta standard terms and conditions for the
+      line_item: 72
+    - topic: own agreement required
+      what: For financed purchases, the separate Financing Agreement terms control over the Sourcewell Contract in case of conflict.
+      quote: regarding the financing of any Equipment, Product or Services (as defined in RFP 101223 Section II.B.), the Financing
+        Agreement terms shall control.
+      line_item: 66
+    - topic: discount
+      what: Delivery and installation services carry 0% off MSRP.
+      quote: 0% off MSRP - Delivery and Installation Services
+      line_item: 70
+    - topic: price changes
+      what: In Canada, prices are converted using the preceding ninety-day average exchange rate; converted pricing is valid
+        for sixty days from the quote.
+      quote: Such converted pricing will be valid for sixty (60) days from the issuance of the quote and will be readjusted,
+        if necessary, if any order is not executed within such sixty (60) day validity period.
+      line_item: 69
+    - topic: administrative fee
+      what: Proposes an administrative fee of 1% on all categories.
+      quote: 'Konica Minolta proposes a standard administrative fee payable to Sourcewell as follows: 1% on all categories.'
+      line_item: 80
+    - topic: other
+      what: No warranty obligation if the claim is notified more than thirty days after the services were first performed.
+      quote: Consultant shall have no obligation with respect to a warranty claim (i) if notified of such claim more than thirty
+        (30) days after the services in question were first performed
+      line_item: 53
+    - topic: other
+      what: Disclaims all other warranties, express or implied, including merchantability, fitness for a particular purpose
+        and noninfringement.
+      quote: CONSULTANT HEREBY DISCLAIMS ALL OTHER WARRANTIES, EXPRESS OR IMPLIED, STATUTORY OR OTHERWISE, INCLUDING BUT NOT
+        LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE OR NONINFRINGEMENT.
+      line_item: 53
+    - topic: other
+      what: Shipping charges are included for the 48 contiguous states.
+      quote: Shipping charges are included in the 48-contigious states.
+      line_item: 74
+  - supplier: MGT Consulting of America, LLC (MGT Impact Solutions, LLC)
+    awarded: Categories 1, 2, 3, and 4
+    requested_exceptions: none uploaded; its copy differs from the others only in stating the administrative fee
+    commitments:
+    - topic: warranty
+      what: LearningMate warrants the programs on the Order Form during the Agreement Term, including that they perform materially
+        in accordance with the Documentation.
+      quote: Our warranties cover the programs included on the Order Form during the Agreement Term.
+      line_item: 53
+    - topic: other
+      what: LearningMate disclaims all other warranties, including implied warranties of merchantability, fitness for a particular
+        purpose and non-infringement.
+      quote: we do not offer any additional warranties, whether express, implied, statutory, or otherwise, including any implied
+        warranty of merchantability
+      line_item: 53
+    - topic: service levels
+      what: LearningMate (Frost) commits to 99.45% uptime measured 24/7/365, excluding excused downtime such as scheduled maintenance.
+      quote: 99.45% uptime, measured 24/7/365, excluding excused downtime (e.g., scheduled
+      line_item: 61
+    - topic: service levels
+      what: B.I.G. states its PHAZE SaaS platform offers 99.9% uptime availability.
+      quote: Our SaaS platform offers uptime availability 24/7 at 99.9% rate
+      line_item: 60
+    - topic: service levels
+      what: For Bento, MGT commits only to commercially reasonable efforts to keep material features available during subscribers'
+        business hours.
+      quote: MGT shall use commercially reasonable efforts to make the material features of Bento available to Subscribers during
+      line_item: 60
+    - topic: support response
+      what: 'LearningMate: first response within 30 minutes for all incident severities; Blocker incidents resolved in 4 business
+        hours.'
+      quote: 'Time to First Response: 30 minutes for all severities Resolution Time: -Blocker: 4 business hours'
+      line_item: 61
+    - topic: support response
+      what: Bento licence includes 1 hour per month of troubleshooting support with response within 1 business day.
+      quote: 1 hour per month of Bento team support for troubleshooting (response win 1 business day) after initial training
+      line_item: 77
+    - topic: other
+      what: LearningMate gives clients two months' advance notice of planned downtime.
+      quote: '-Planned Downtime Notifications: Provided to the client two months in advance'
+      line_item: 61
+    - topic: data protection
+      what: LearningMate hosts on AWS Managed Services with a multi-region disaster recovery strategy.
+      quote: LearningMate utilizes AWS Managed Services along with a Multisite (region) DR strategy to ensure data integrity
+        and
+      line_item: 62
+    - topic: data protection
+      what: B.I.G. states it passes SOC 2 Type 2.
+      quote: We successfully pass our SOC 2 Type 2 which is a key performance indicator (KPI)
+      line_item: 61
+    - topic: generative AI
+      what: LearningMate says it has rolled out a responsible AI policy organization-wide and trained employees; no statement
+        on customer data and model training.
+      quote: We have rolled out a responsible Al policy across the organization. Our employees are trained, and our
+      line_item: 63
+    - topic: payment terms
+      what: MGT accepts Net 30 terms, paid by ACH or check.
+      quote: We accept Net30 terms, payment methods are ACH or check within 30 days.
+      line_item: 65
+    - topic: payment terms
+      what: LearningMate requires payment in 15 days by wire transfer in US dollars.
+      quote: 'LearningMate: 15 Days payment terms, Payment Mode: Wire Transfer in US Dollars (USD)'
+      line_item: 65
+    - topic: payment terms
+      what: B.I.G. accepts P-cards but charges a processing fee on transactions over $10K; MGT and LearningMate do not accept
+        P-cards.
+      quote: Transactions over $10K will be charged a P-card processing fee.
+      line_item: 68
+    - topic: own agreement required
+      what: A standard Master Service Level Agreement governs the Frost services; LearningMate also has a standard MSA.
+      quote: We have a standard Master Service Level Agreement (MSLA) which govems the Frost services.
+      line_item: 59
+    - topic: discount
+      what: Discounts of up to 60%, depending on product and volume.
+      quote: we have arranged for discounts up to 60% depending on product and
+      line_item: 70
+    - topic: price changes
+      what: Bento annual licence is $1500/year; renewal of existing annual licences is $1000/year.
+      quote: Renewal of existing annual licenses is available for $1000/year
+      line_item: 77
+    - topic: other
+      what: PHAZE enterprise accounts must give 60 days' notice before the renewal date of the tier they will resubscribe to.
+      quote: require 60 days (about two months) notice prior to renewal date
+      line_item: 77
+    - topic: administrative fee
+      what: MGT agrees to an administrative fee of 1% to 2%.
+      quote: MGT agrees to the administrative fee of 1% to 2%
+      line_item: 80
+  - supplier: Off Duty Management, Inc.
+    awarded: Categories 1, 2, 3, and 4
+    requested_exceptions: none uploaded; its copy of Articles 1-22 matches the other unchanged copies sentence for sentence
+    commitments:
+    - topic: warranty
+      what: ODM says its agreement is covered by a 100% satisfaction guarantee.
+      quote: our agreement is covered by our 100% satisfaction guarantee.
+      line_item: 53
+    - topic: other
+      what: Any agency partner can terminate ODM's services on 30 days' notice at no cost.
+      quote: any agency partner can terminate our services with a 30-day notice at no cost and
+      line_item: 60
+    - topic: other
+      what: ODM guarantees payment to agencies or their employees the week following work, regardless of whether the off-duty
+        employer has paid.
+      quote: ODM guarantees payment to agencies or their employees the week following work or as prescribed by the
+      line_item: 61
+    - topic: service levels
+      what: ODM states its software and app have a 99.999% reliability rating (stated as a rating, not as a credit-backed guarantee).
+      quote: Our software and app boast a 99.999% reliability rating.
+      line_item: 61
+    - topic: support response
+      what: ODM provides 24/7/365 live bilingual customer service by phone; no response or resolution times are stated.
+      quote: live, bilingual customer service by phone. This ensures that our partners
+      line_item: 60
+    - topic: data protection
+      what: Data at rest in ODM's database is encrypted; data in transit uses SSL/TLS; hosting is in Azure.
+      quote: All data stored within our RDBMS is encrypted using advanced encryption algorithms
+      line_item: 62
+    - topic: data protection
+      what: Backup data is stored in multiple geographically dispersed locations.
+      quote: Backup data is stored in multiple geographically dispersed locations to ensure data availability even in the event
+        of
+      line_item: 62
+    - topic: generative AI
+      what: OfficerTRAK does not currently use generative AI or large language models; ODM says it will implement policies before
+        future use.
+      quote: software is not utilizing generative Al or large language models.
+      line_item: 63
+    - topic: payment terms
+      what: ODM extends net 30-day terms to off-duty employers/vendors for most recurring requests; agencies pay nothing under
+        the full-service model.
+      quote: ODM extends net 30-day payment terms to off-duty employers/vendors for most recurring
+      line_item: 65
+    - topic: own agreement required
+      what: Governmental partners agree to ODM's standard MSA and OfficerTRAK terms and conditions.
+      quote: transaction documents other than our standard MSA and OfficerTRAK
+      line_item: 67
+    - topic: discount
+      what: A 2% discount on software cost if an agency chooses the software-only option.
+      quote: at which time we would provide a 2% discount for the cost of our software.
+      line_item: 70
+    - topic: discount
+      what: A 1% reduction of the administrative fee charged to off-duty employers for any agency using the Sourcewell agreement.
+      quote: ODM will provide a 1% reduction of our administrative fee charged to off-duty employers for any governmental agency
+      line_item: 70
+    - topic: price changes
+      what: Contract durations guarantee the administrative fee structure for off-duty employers is unchanged for a minimum
+        of two years.
+      quote: guarantee that the administrative fee structure for off-duty employers remains unchanged for a minimum of two years
+        or
+      line_item: 59
+    - topic: other
+      what: ODM's administrative fee percentage charged to off-duty employers typically will not exceed 20% of the hourly rate.
+      quote: Typically, this percentage will never exceed 20% of the hourly rate.
+      line_item: 69
+    - topic: administrative fee
+      what: ODM proposes paying Sourcewell $0.20 per officer hour worked, with no cap, paid quarterly.
+      quote: contract at a rate of $.20/per officer hour worked with no cap or maximum
+      line_item: 80
+  - supplier: Precision Task Group, Inc.
+    awarded: Categories 1 and 2
+    requested_exceptions: a redline was uploaded (RFP_060624_Software_Solutions_ Public_Sector_Ed_Admin_Contract_Template+PTG
+      Redline.docx); the redline itself is not published; its copy of the contract differs from the others; the changes are quoted as this supplier's wording
+    commitments:
+    - topic: warranty
+      what: During the subscription Order Term, Workday warrants the Service will not be materially decreased and will perform
+        materially in accordance with the Documentation.
+      quote: Service (1) will not be materially decreased; and (2) will perform materially in accordance with the feature descriptions
+      line_item: 53
+    - topic: returns and exchange
+      what: For professional services, PTG re-performs deficient work and, if re-performance is unsuccessful, refunds the amounts
+        paid for the deficient service.
+      quote: If re-performance is ultimately unsuccessful, then PTG will refund the amounts paid for the applicable deficient
+        service.
+      line_item: 58
+    - topic: other
+      what: If a customer requests on-site performance for a warranty claim, PTG bills travel expenses to the customer.
+      quote: PTG would bill the travel related expenses to the customer.
+      line_item: 55
+    - topic: other
+      what: PTG can resell the proposed cloud offerings only to customers in the United States; it has no reseller rights in
+        Canada.
+      quote: PTG is only eligible to provide the proposed cloud offerings to customers in the United States.
+      line_item: 56
+    - topic: service levels
+      what: Service levels are those in Workday's SLA policy, which Workday updates from time to time; no uptime percentage
+        is stated in the answer.
+      quote: As Workday continues to innovate its Service, the SLA is updated from time to time.
+      line_item: 60
+    - topic: support response
+      what: Workday provides support 24x7x365 in accordance with its SLA.
+      quote: Workday will provide Customer with support 24x7x365 (24 hours a day, 7 days a week, 365 days a year)
+      line_item: 60
+    - topic: data protection
+      what: Workday encrypts customer data at rest with AES-256.
+      quote: Advanced Encryption Standard (AES) algorithm with a key size of 256 bits for encryption at rest.
+      line_item: 62
+    - topic: data protection
+      what: Workday's SLA disaster recovery plan has a Recovery Time Objective of 12 hours and a Recovery Point Objective of
+        one hour.
+      quote: plan for the Workday Production Service with a Recovery Time Objective (RTO) of 12 hours and a Recovery Point Objective
+        (RPO) of one hour.
+      line_item: 62
+    - topic: data protection
+      what: Workday Government Cloud is FedRAMP Authorized at the Moderate impact level.
+      quote: Workday is FedRAMP Authorized status at the Moderate security impact level for Workday Government Cloud.
+      line_item: 62
+    - topic: data protection
+      what: Workday has a SOC 2 Type II report from an independent third party.
+      quote: The SOC 2 Type II report is an independent assessment of our control environment performed by a third party.
+      line_item: 62
+    - topic: generative AI
+      what: Workday gives customers control over whether their data is used in its AI solutions.
+      quote: Workday respects user agency and gives customers control over whether their data is used in our Al solutions.
+      line_item: 63
+    - topic: generative AI
+      what: Workday's practices keep people as final decision-makers; no decision is fully automated by its AI.
+      quote: practices ensure that people are the final decision-makers.
+      line_item: 63
+    - topic: other
+      what: Workday does not warrant compliance with WCAG 2.1 A/AA, Section 508, EN 301 549 or other accessibility standards.
+      quote: not warrant compliance with WCAG 2.1 A /AA standards, Section 508, and EN 301 549 or any other jurisdictional
+      line_item: 64
+    - topic: payment terms
+      what: Payment terms are Net 30 from invoice date; PTG says it will accommodate statutory payment terms in its Master Agreement.
+      quote: payment terms are NET 30 from the date of invoice
+      line_item: 65
+    - topic: payment terms
+      what: PTG does not accept P-cards.
+      quote: PTG does not offer P-card procurement and payment processes.
+      line_item: 68
+    - topic: other
+      what: Workday subscriptions are sold for a period of at least three years.
+      quote: the applicable worker or student count for a period of at least three years.
+      line_item: 66
+    - topic: own agreement required
+      what: Purchases use PTG's Master Agreement, the Workday End User Subscription Agreement and Workday order forms.
+      quote: 'necessary transaction documents: the Master Agreement, the Workday End User Subscription Agreement, the Workday'
+      line_item: 67
+    - topic: discount
+      what: Subscriptions are 20% off Workday list price, with greater discounts at higher worker counts; some SKUs are excluded.
+      quote: discount is 20% off of the list price and as indicated previously the customer enjoys a greater discount based
+        on the
+      line_item: 70
+    - topic: discount
+      what: Implementation services are 5% off Workday list price; Workday training is at list price.
+      quote: For implementation services PTG is proposing 5% off of Workday
+      line_item: 69
+    - topic: other
+      what: PTG says the discounted Sourcewell pricing is the maximum a customer would be charged.
+      quote: is the maximum amount that a customer would be charged
+      line_item: 69
+    - topic: administrative fee
+      what: PTG proposes a 1% fee on subscription and implementation services, excluding certain SKUs and training.
+      quote: PTG proposes paying a 1% fee to Sourcewell on all subscription and implementation services under the Sourcewell
+      line_item: 80
+  - supplier: PSD Citywide (US), Inc.
+    awarded: Category 4
+    requested_exceptions: none uploaded; its copy of Articles 1-22 matches the other unchanged copies sentence for sentence
+    commitments:
+    - topic: warranty
+      what: PSD Citywide warrants the Services will conform in all material respects to the service levels in Schedule B.
+      quote: PSD Citywide warrants that the Services will conform in all material respects to the service levels set forth
+      line_item: 53
+    - topic: other
+      what: Schedule B remedies are the customer's sole remedies and PSD Citywide's sole liability under the limited warranty.
+      quote: sole remedies and PSD Citywide
+      line_item: 53
+    - topic: other
+      what: Apart from the limited warranty, the software is provided as is and all other warranties are disclaimed.
+      quote: PSD CITYWIDE HEREBY DISCLAIMS ALL WARRANTIES, WHETHER EXPRESS, IMPLIED,
+      line_item: 53
+    - topic: service levels
+      what: PSD Citywide makes no uptime or availability guarantee unless specifically identified in Exhibit B.
+      quote: representations or guarantees regarding uptime or availability of the Services unless specifically identified in
+        Exhibit B.
+      line_item: 53
+    - topic: service levels
+      what: PSD Citywide commits to commercially reasonable efforts to keep online services operational continuously, subject
+        to maintenance.
+      quote: PSD Citywide will use commercially reasonable efforts to keep online Services operational on a continuous basis,
+      line_item: 61
+    - topic: support response
+      what: Telephone and email support are available 8:30am to 5:00pm EST, Monday through Friday.
+      quote: Telephone support is available from 8:30am to 5:00pm EST, Monday through Friday.
+      line_item: 59
+    - topic: data protection
+      what: Client-server communications are encrypted with TLS 1.2/1.3.
+      quote: Communications between the client and servers are encrypted with TLS 1.2/1.3.
+      line_item: 62
+    - topic: data protection
+      what: Nightly backups give a recovery time objective of four hours and a recovery point objective of up to 24 hours.
+      quote: (RTO) of four hours as these backups typically take half a business day.
+      line_item: 62
+    - topic: data protection
+      what: Servers are housed at PSD Citywide's headquarters in London, Ontario.
+      quote: Servers are securely stored in the PSD Citywide headquarters in the London Ontario office.
+      line_item: 62
+    - topic: data protection
+      what: If SOC 2 certification is required, customers can be provisioned on a SOC 2 certified host's cloud platform in Canada
+        or the United States.
+      quote: be provisioned on this cloud server platform, either within Canada or the United States.
+      line_item: 62
+    - topic: generative AI
+      what: PSD Citywide says it will never sell customer data and that personal data used in AI training is anonymized.
+      quote: We will never sell your data. All personal data used in Al training is anonymized to protect privacy.
+      line_item: 63
+    - topic: payment terms
+      what: Payment is due within 30 days of invoice date, by check, EFT or wire.
+      quote: Payment is due within 30 days of the invoice date. Acceptable payment methods include check, EFT and wire
+      line_item: 65
+    - topic: payment terms
+      what: P-cards accepted for charges of five thousand dollars or less; transaction fees apply above that.
+      quote: PSD Citywide does accept P-Card procurement for charges under five thousand dollars or less.
+      line_item: 68
+    - topic: own agreement required
+      what: PSD Citywide issues a project charter containing payment terms and general terms and conditions, which serves as
+        the formal agreement.
+      quote: includes a comprehensive summary of the implementation scope, terms of payment, time frame, general terms and
+      line_item: 67
+    - topic: discount
+      what: Annual maintenance and support is discounted 20% off list price for the first year.
+      quote: 'Annual Maintenance and Support: 20% discount off list price for the first year'
+      line_item: 70
+    - topic: discount
+      what: Professional services are discounted 5% off list price; no additional volume discounts.
+      quote: 'Professional Services: 5% discount off list price'
+      line_item: 70
+    - topic: price changes
+      what: PSD Citywide periodically updates its catalog price books, which may include price adjustments.
+      quote: PSD Citywide periodically reviews and updates catalog price books in response to market and internal conditions.
+      line_item: 69
+    - topic: administrative fee
+      what: PSD Citywide proposes an administrative fee of 3% of sales under the contract, on paid transactions each calendar
+        quarter.
+      quote: PSD Citywide proposes and administrative fee of 3% vendor
+      line_item: 80
+  - supplier: Quicket Solutions, Inc.
+    awarded: Categories 1, 2, 3, 4, and 5
+    requested_exceptions: none uploaded; its copy of Articles 1-22 matches the other unchanged copies sentence for sentence
+    commitments:
+    - topic: warranty
+      what: Quicket warrants for one year after delivery that the software will perform in material conformity with its end
+        user documentation.
+      quote: Quicket warrants that for a period of one year following the delivery
+      line_item: 60
+    - topic: returns and exchange
+      what: On a warranty breach Quicket cannot repair, it terminates the licence and credits or refunds unused prepaid subscription
+        fees pro rata.
+      quote: Customer the unused, prepaid Quicket Solutions Software and Services subscription fees paid hereunder on a pro-
+      line_item: 58
+    - topic: service levels
+      what: Quicket warrants the software will generally be available 99.99% of the time, subject to listed exclusions.
+      quote: generally be available 99.99% of the time, except as provided below (infrastructure has a guaranteed uptime
+      line_item: 61
+    - topic: service levels
+      what: For an SLA breach Quicket provides a refund for the period exceeding the acceptable downtime.
+      quote: of a breach of the SLA, Quicket shall provide a refund for the period exceeding the acceptable downtime.
+      line_item: 61
+    - topic: support response
+      what: Quicket guarantees 24/7/365 telephone, email and in-app support for public sector customers.
+      quote: Quicket also guarantees 24/7/365 telephone, email, and in-app support for all public sector customers.
+      line_item: 60
+    - topic: data protection
+      what: Quicket guarantees 99.999999% infrastructure uptime with automated backups in geographically separate datacenters.
+      quote: Quicket guarantees 99.999999% infrastructure uptime with automated backups in geographically separate and secure
+      line_item: 62
+    - topic: generative AI
+      what: Quicket uses generative AI in its offerings and states it will inform users about AI use and offer opt-out options.
+      quote: 'User Empowerment: Inform users about Al use and offer opt-out options.'
+      line_item: 63
+    - topic: payment terms
+      what: Quicket generally offers net 30 as its standard payment terms.
+      quote: Quicket generally offers net 30 as its standard payment terms.
+      line_item: 65
+    - topic: own agreement required
+      what: Quicket's own standard contract document would be used in connection with an awarded contract.
+      quote: Quicket has provided with its response a copy of its standard contract document that would be utilized in connection
+      line_item: 67
+    - topic: discount
+      what: Quicket offers a 9% discount off MSRP for all SKUs.
+      quote: Quicket has included a 9% discount off of its MSRP for all SKUs.
+      line_item: 70
+    - topic: administrative fee
+      what: Quicket proposes a 2% administrative fee to Sourcewell.
+      quote: Quicket would like to propose a 2% administrative fee that the
+      line_item: 80
+  - supplier: TMA Systems, LLC
+    awarded: Category 3
+    requested_exceptions: none uploaded; its copy of Articles 1-22 matches the other unchanged copies sentence for sentence
+    commitments:
+    - topic: warranty
+      what: TMA's terms provide its product as is and disclaim all warranties except as set out in its agreement.
+      quote: HEREBY DISCLAIMS ALL WARRANTIES, WHETHER EXPRESS, IMPLIED, STATUTORY, OR OTHERWISE.
+      line_item: 53
+    - topic: service levels
+      what: TMA states it guarantees 99.9% system uptime for its cloud-based solutions.
+      quote: We guarantee 99.9% system uptime for our cloud-based solutions
+      line_item: 60
+    - topic: service levels
+      what: TMA's quoted SLA commits only to commercially reasonable efforts to make the services available at least 99.5% of
+        each calendar month.
+      quote: efforts to make the Services Available at least ninety-nine and one half percent (99.5%) of the time as measured
+        over
+      line_item: 61
+    - topic: support response
+      what: For a Severity 1 (system down) issue, TMA gives an initial response within 1 hour of the case being submitted.
+      quote: Initial response within 1 hour of the case
+      line_item: 61
+    - topic: support response
+      what: TMA provides unlimited support from 8 a.m. to 6 p.m. EST on business days.
+      quote: (b) provide unlimited support during the hours of 8 a.m. to 6 p.m. EST on Business Days;
+      line_item: 61
+    - topic: data protection
+      what: WebTMA 7 enforces TLS 1.2 encryption in transit and its SQL databases enforce encryption at rest.
+      quote: The WebTMA 7 application enforces TLSv1.2 encyrption in-transit, MS SQL DBs enforce encryption at rest, it
+      line_item: 62
+    - topic: generative AI
+      what: TMA does not currently use large language models or generative AI and has no plans to do so at this time.
+      quote: We are not currently leveraging this and have no plans to do so at this time.
+      line_item: 63
+    - topic: payment terms
+      what: TMA's payment terms are Net-30.
+      quote: Our payment terms are Net-30. We accept credit card payments, wire transfers, and checks.
+      line_item: 65
+    - topic: own agreement required
+      what: TMA proposes its own order form with terms and conditions as the transaction document.
+      quote: Included in the documents is a copy of an order form with the terms and conditions
+      line_item: 67
+    - topic: discount
+      what: TMA proposes a 20% discount on software subscriptions and a 10% discount on professional services and other one-time
+        fees.
+      quote: We are proposing a 20% discount on all software subscriptions, and a 10% discount on Professional Services and
+      line_item: 70
+    - topic: administrative fee
+      what: TMA commits to a 2% administrative fee per sale under the contract.
+      quote: TMA Systems commits to a 2% administrative fee per sale made under the contract.
+      line_item: 80
+    - topic: other
+      what: If TMA halts operations for a denial of service attack or security breach, it will notify the affected client within
+        two hours.
+      quote: Provider will notify affected client within two (2) hours.
+      line_item: 61
+  - supplier: Tyler Technologies, Inc.
+    awarded: Categories 1, 2, 3, 4, and 5
+    requested_exceptions: a redline was uploaded (RFP_060624_Software_Solutions_ Public_Sector_Ed_Admin_Contract_Template Tyler
+      Redline Exceptions 053124.pdf); the redline itself is not published; its copy of the contract differs from the others;
+      the changes are quoted as this supplier's wording
+    commitments:
+    - topic: warranty
+      what: Tyler's software warranty applies only while the client has an active Maintenance or SaaS agreement.
+      quote: Our software warranty requires clients have an active Maintenance or SaaS agreement.
+      line_item: 54
+    - topic: warranty
+      what: With very few exceptions, Tyler does not warrant third party software, hardware or services.
+      quote: With very few exceptions, we do not offer warranties for third party software, hardware, or services.
+      line_item: 57
+    - topic: returns and exchange
+      what: Instead of returns, Tyler will cure software defects while the client has an active maintenance or SaaS agreement.
+      quote: So long as the client has an active software maintenance or SaaS agreement, Tyler will cure Defects
+      line_item: 58
+    - topic: service levels
+      what: Tyler states that response times or performance levels for all functions cannot be strictly guaranteed.
+      quote: response times or performance levels for all functions cannot be strictly guaranteed.
+      line_item: 60
+    - topic: data protection
+      what: Tyler backs up client production data nightly.
+      quote: Backup of client production data occurs nightly
+      line_item: 62
+    - topic: data protection
+      what: Tyler has attained and will maintain SOC 1 and SOC 2 compliance or its equivalent.
+      quote: In addition, Tyler has attained, and will maintain, SOC 1 and SOC 2 compliance, or its equivalent.
+      line_item: 62
+    - topic: data protection
+      what: Canadian client data is typically stored in an AWS Canada Region.
+      quote: Canadian client data is typically stored in an AWS Canada Region.
+      line_item: 62
+    - topic: payment terms
+      what: Tyler's payment terms are 45 days following invoice date.
+      quote: 45 days following invoice date. Tyler accepts payment through ACH/EFT as well as credit cards and checks.
+      line_item: 65
+    - topic: payment terms
+      what: Tyler accepts Visa/Mastercard for charges of five thousand dollars or less.
+      quote: Yes, Tyler accepts Visa/Mastercard. Changes can be five thousand dollars or less.
+      line_item: 68
+    - topic: own agreement required
+      what: Tyler expects to use its own standard contract for each procurement, in substantially the form submitted with its
+        proposal.
+      quote: Tyler expects to use the standard Tyler contract applicable to each individual procurement in substantially the
+        same
+      line_item: 67
+    - topic: discount
+      what: Tyler will discount then-current pricing by 10% for software licences and SaaS fees for the initial term.
+      quote: Tyler will discount then-current pricing by 10% for software licenses and SaaS fees for the initial term.
+      line_item: 70
+    - topic: price changes
+      what: Tyler's discount does not extend to software maintenance, renewals or hardware.
+      quote: service subscriptions), software maintenance, renewals, or hardware.
+      line_item: 70
+    - topic: administrative fee
+      what: Tyler proposes a 2% administrative fee on the first-year contracted value of on-premise licence costs and software-related
+        SaaS fees.
+      quote: Tyler is proposing a 2% admin fee on the contracted value of the first year of on- premise software licenses costs
+      line_item: 80
+    - topic: other
+      what: Tyler states that any system security requirements must be mutually agreed between Tyler and the client.
+      quote: Any system security requirements must be mutually agreed to by Tyler and the Client.
+      line_item: 62
+  - supplier: Vertosoft, LLC
+    awarded: Categories 1, 2, and 4
+    requested_exceptions: none uploaded; its copy of Articles 1-22 matches the other unchanged copies sentence for sentence
+    commitments:
+    - topic: warranty
+      what: Supplier OpenGov warrants for 90 days after the subscription start date that its software services perform materially
+        in accordance with the documentation.
+      quote: OpenGov further represents and warrants that for a period of 90 days after the
+      line_item: 53
+    - topic: warranty
+      what: Under supplier UKG's warranty the customer must report nonconformance of the subscription services within 30 days
+        of discovery.
+      quote: Customer agrees to report any nonconformance of the Subscription Services within thirty (30) days of its discovery
+      line_item: 53
+    - topic: returns and exchange
+      what: Supplier BlackLine issues a prorated refund for the period after termination when the customer terminates under
+        the specified terms.
+      quote: BlackLine will issue a prorated refund for any payment corresponding to the
+      line_item: 58
+    - topic: service levels
+      what: Supplier Visual Lease commits to 99.0% monthly uptime for production environments.
+      quote: They commit to a monthly uptime of 99.0% for their production environments,
+      line_item: 61
+    - topic: support response
+      what: Supplier UKG responds to high priority issues within 30 minutes or immediately via rapid response.
+      quote: High priority issues receive a response within 30 minutes or immediately via rapid response,
+      line_item: 61
+    - topic: support response
+      what: Supplier Visual Lease targets a response to Severity 1 issues within one hour during support hours.
+      quote: critical issues (Severity 1) should receive a response within one hour during support hours, and
+      line_item: 61
+    - topic: data protection
+      what: Supplier OpenGov uses AES 256 encryption for data at rest and TLS 1.2 for data in transit.
+      quote: security infrastructure includes AES 256 encryption for data at rest and TLS 1.2 encryption for data in transit.
+      line_item: 62
+    - topic: data protection
+      what: Supplier OpenGov's replication is stated to limit data loss to one minute in the event of a fault.
+      quote: minimizing data loss to one minute in the event of a fault.
+      line_item: 62
+    - topic: data protection
+      what: Supplier Cornerstone holds SOC 1, SOC 2, ISAE 3402 Type II, ISO/IEC 27001:2013 and ISO/IEC 27701:2019 certifications.
+      quote: SSAE18 SOC 1 & SOC 2, ISAE 3402 Type II, ISO/IEC 27001:2013, ISOMEC 27018:2014, and ISO/IEC 27701:2019.
+      line_item: 62
+    - topic: payment terms
+      what: Vertosoft accepts Net 30 payment terms.
+      quote: accepts Net 30 payment terms as is what is commonly seen/offered among State and Local Government
+      line_item: 65
+    - topic: payment terms
+      what: Vertosoft accepts P-card only for orders under $50,000 and charges a 3% processing fee.
+      quote: P-card procurement and payment process for any orders less than $50,000. There is a 3% processing fee associated
+        with these transactions.
+      line_item: 68
+    - topic: own agreement required
+      what: Vertosoft attaches each software supplier's EULA or terms and conditions as the transaction documents.
+      quote: We have attached the End User License Agreements (EULAs) or applicable terms & conditions document for the
+      line_item: 67
+    - topic: discount
+      what: Vertosoft's discount varies by supplier, from 1% to 50% off MSRP.
+      quote: The discount range is anywhere from 1-50% off MSRP.
+      line_item: 70
+    - topic: administrative fee
+      what: Vertosoft proposes a 1.25% administrative fee.
+      quote: Vertosoft LLC proposes a 1.25% administrative fee.
+      line_item: 80
+    - topic: other
+      what: Under supplier OpenGov's terms either party may terminate for a material breach not cured within thirty days of
+        written notice.
+      quote: If either party materially breaches the agreement and fails to cure the breach within thirty days of written notice,
+        the non-breaching party may terminate the agreement.
+      line_item: 58
+    - topic: other
+      what: Under supplier BlackLine's terms, if BlackLine terminates, the customer must pay unpaid fees for the remainder of
+        the current term.
+      quote: Conversely, if BlackLine terminates the agreement, the customer must pay any unpaid fees covering the remainder
+        of the current term.
+      line_item: 58
 - agreement: Washington DES participating addendum to the NASPO ValuePoint Cloud & Software Solutions master agreement (Contract
     12425)
   kind: buyer-master
@@ -6976,6 +8408,16 @@ agreements:
       quote: written notice of termination for convenience by Enterprise Services, whichever first occurs
       quote_source: addendum
       adopted_in: 4
+      not_found_in:
+      - Accenture LLP
+      - Armedia, LLC
+      - CDW-G, LLC
+      - CherryRoad Technologies, Inc.
+      - Grant Street Group, LLC
+      - Insight Public Sector, Inc.
+      - NaphCare EHR, LLC
+      - SHI International Corp.
+      - Unisys Corp.
     unilateral_amendment:
       status: absent
       contra_quote: This Participating Addendum may not be modified except in writing signed by the Parties.
@@ -6995,6 +8437,8 @@ agreements:
         data in transit.
       quote_source: addendum
       adopted_in: 12
+      not_found_in:
+      - CDW-G, LLC
     publicity_rights:
       status: unclear
     customer_data_training:
@@ -7077,6 +8521,8 @@ agreements:
       Recovery Time Objective (RTO).
     quote_source: addendum
     adopted_in: 12
+    not_found_in:
+    - Unisys Corp.
   - topic: Terms must flow down to the software providers
     what: A reseller or integrator must carry the addendum and master agreement terms into its agreements with the underlying
       providers.
@@ -7084,6 +8530,8 @@ agreements:
       individual software provider
     quote_source: addendum
     adopted_in: 12
+    not_found_in:
+    - CDW-G, LLC
   notes: 'Fields read as ''what the supplier agreed to'' and scored on the addendum''s own text. The addendum incorporates
     the NASPO ValuePoint master agreement, which is a separate record in this file: where the addendum is silent (liability
     cap, IP indemnity, service levels, suspension, publicity) the answer for a Washington purchase is the master agreement''s,
@@ -7109,6 +8557,16 @@ agreements:
       to cure; the first four copies let Enterprise Services end the addendum by written notice with no period stated.
     quote: (c) upon sixty (60) days prior written notice, in the event of termination for convenience
     in_copies: 9
+    suppliers:
+    - Accenture LLP
+    - Armedia, LLC
+    - CDW-G, LLC
+    - CherryRoad Technologies, Inc.
+    - Grant Street Group, LLC
+    - Insight Public Sector, Inc.
+    - NaphCare EHR, LLC
+    - SHI International Corp.
+    - Unisys Corp.
   - supplier: CDW-G, LLC
     topic: 'Reseller scope: product obligations passed through'
     what: A clause is added making the design, security, hosting, backup, recovery and AI obligations those of the third-party
@@ -7129,4 +8587,10 @@ agreements:
     what: The system functionality warranty becomes a product functionality warranty measured against the applicable purchase
       order, and the malware remedy is as the parties agree in the order.
     quote: as mutually agreed by the Parties in the applicable Purchase Order
+    also_in_other_copies: 0
+  - supplier: Unisys Corp.
+    topic: Recovery objectives open to change by order
+    what: The 24-hour recovery point and 72-hour recovery time objectives apply unless the purchase order agrees others.
+    quote: 72 hours Recovery Time Objective (RTO) or such other recovery objectives as mutually agreed under the applicable
+      Purchase Order
     also_in_other_copies: 0

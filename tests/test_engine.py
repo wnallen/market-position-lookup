@@ -1048,6 +1048,92 @@ class VendorView(unittest.TestCase):
                     self.assertIn("INSUFFICIENT", r["f"])
 
 
+class SupplierView(unittest.TestCase):
+    """`supplier NAME`: what one supplier signed across buyers' master agreements. Everything
+    is a named case read from signed-agreements.yaml; nothing is counted or offered as a share."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.signed = qm.load_signed()
+        cls.masters = [a for a in cls.signed if a["kind"] == "buyer-master"]
+        cls.dir = qm.supplier_directory()
+
+    def test_rosters_and_per_copy_checks_are_consistent(self):
+        corpus = set(qm.vendor_names(IX))
+        seen_partial = 0
+        for a in self.masters:
+            roster = [n for n, _, _ in qm._roster(a)]
+            self.assertTrue(roster, a["agreement"])
+            self.assertEqual(len(roster), len(set(roster)), a["agreement"])
+            if a.get("suppliers"):
+                self.assertEqual(len(a["suppliers"]), int(a["signed_copies"]), a["agreement"])
+            else:
+                # a published form: no copy was read, so nothing may be counted across copies
+                self.assertEqual(len(a["contractors"]), a["contractors_listed"])
+                self.assertNotIn("signed_copies", a)
+            for name, cv in (a.get("supplier_corpus_vendors") or {}).items():
+                self.assertIn(name, roster, a["agreement"])
+                self.assertIn(cv, corpus, a["agreement"])
+            items = [v for v in a["fields"].values() if isinstance(v, dict)] + list(a.get("notable_terms") or [])
+            for it in items:
+                if "not_found_in" in it:
+                    seen_partial += 1
+                    self.assertTrue(set(it["not_found_in"]) <= set(roster), a["agreement"])
+                    self.assertEqual(len(it["not_found_in"]), int(a["signed_copies"]) - int(it["adopted_in"]),
+                                     (a["agreement"], it.get("quote")))
+            for r in list(a.get("supplier_variations") or []) + list(a.get("supplier_proposals") or []):
+                named = list(r.get("suppliers") or []) or [r["supplier"]]
+                self.assertTrue(set(named) <= set(roster), (a["agreement"], named))
+        self.assertGreater(seen_partial, 5)
+
+    def test_every_roster_name_resolves_to_one_party(self):
+        for a in self.masters:
+            for name, _, _ in qm._roster(a):
+                _, keys = qm.resolve_supplier(name)
+                self.assertEqual(len(keys), 1, name)
+
+    def test_a_supplier_view_reports_its_own_copy(self):
+        d, keys = qm.resolve_supplier("CDW-G")
+        v = qm.build_supplier_payload(IX, keys[0], d[keys[0]])
+        wa = next(g for g in v["masters"] if g["agreement"].startswith("Washington DES"))
+        self.assertEqual(wa["basis"], "signed copy read")
+        wording = {r["field"]: r.get("wording") for r in wa["terms"]}
+        self.assertEqual(wording["customer_tfc"], "not found in this copy")
+        self.assertEqual(wording["breach_notification"], "in this copy")
+        self.assertTrue(any("pass" in r["topic"].lower() for r in wa["variations"]))
+        # a contractor on a published form: the buyer's wording, with no claim about its copy
+        d, keys = qm.resolve_supplier("Adobe")
+        v = qm.build_supplier_payload(IX, keys[0], d[keys[0]])
+        self.assertEqual(v["corpus_vendor"], "Adobe")
+        ogs = v["masters"][0]
+        self.assertTrue(ogs["basis"].startswith("listed contractor"))
+        self.assertFalse(any("wording" in r for r in ogs["terms"]))
+        self.assertTrue(any(g["agreement"] == ogs["agreement"]
+                            for g in qm.build_vendor_payload(IX, "Adobe")["as_supplier"]))
+
+    def test_cli(self):
+        rc, out = run("supplier", "tyler")
+        self.assertEqual(rc, 0)
+        for mark in ("SUPPLIER  Tyler Technologies", "Named cases, never a rate", "THIS SUPPLIER'S WORDING"):
+            self.assertIn(mark, out)
+        # one party under several spellings is joined through its vendor-corpus link
+        rc, out = run("supplier", "oracle")
+        self.assertEqual(rc, 0)
+        for mark in ("OPENING PAPER", "SIGNED  Texas DIR", "ON  NASPO ValuePoint", "ON  New York OGS"):
+            self.assertIn(mark, out)
+        self.assertEqual(run("supplier", "solutions")[0], 3)
+        self.assertEqual(run("supplier", "no such supplier")[0], 2)
+        rc, out = run("supplier", "--json")
+        d = json.loads(out)
+        self.assertEqual(rc, 0)
+        self.assertGreater(len(d["suppliers"]), 20)
+        for r in d["suppliers"]:
+            self.assertFalse(FIGURE_KEYS & set(r))
+            self.assertFalse({"share", "rate", "count", "n"} & set(r))
+            self.assertGreater(len(r["agreements"]), 1)
+        self.assertNotIn("%", run("supplier")[1])
+
+
 class EvidenceGrade(unittest.TestCase):
     """A large sample narrows the interval; it does not make the reading right. Confidence is
     held to MODERATE without an expert anchor, a screened reading with untested recall is a

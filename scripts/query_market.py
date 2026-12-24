@@ -3045,6 +3045,11 @@ def build_vendor_payload(ix, name):
     as_vendor, as_buyer = _signed_for(name, party_key(name))
     payload["signed"] = [signed_against_opening(ix, a, name, favours) for a in as_vendor]
     payload["as_buyer"] = [_agreement_head(a) for a in as_buyer]
+    # buyer-drafted masters this vendor is a supplier on: named cases, shown by `supplier NAME`
+    payload["as_supplier"] = [
+        {"agreement": a["agreement"], "buyer": a.get("buyer"), "listed_as": n, "basis": b}
+        for e in supplier_directory().values() if e["corpus_vendor"] == name
+        for a, n, b, _ in e["masters"]]
     if payload["signed"]:
         payload["signed_note"] = OPENING_CAVEAT
     return payload
@@ -3220,6 +3225,10 @@ def cmd_vendor(ix, term, as_json=False):
         _print_signed(payload)
     else:
         print("\nWHAT THEY SIGNED  no executed agreement with this vendor is in the repository.")
+    if payload.get("as_supplier"):
+        print("\nON BUYERS' MASTER AGREEMENTS  the buyer's wording, not this vendor's "
+              f"(`supplier \"{payload['as_supplier'][0]['listed_as']}\"` prints the terms): "
+              + "; ".join(f"{g['agreement']} [{g['basis']}]" for g in payload["as_supplier"]))
     if payload["as_buyer"]:
         print("\nAS A BUYER  agreements this company signed as the customer: "
               + "; ".join(g["agreement"] for g in payload["as_buyer"]))
@@ -3270,6 +3279,243 @@ def cmd_moves(ix, as_json=False):
     return 0
 
 
+SUPPLIER_NOTE = ("Named cases, never a rate. Under a buyer-drafted master the terms shown are the "
+                 "buyer's wording: `in this copy` means the quoted words were found in this "
+                 "supplier's signed copy (a text match; `not found` means different wording OR a "
+                 "different text layer). A listed contractor's own copy was not read.")
+_ALIAS_TAIL = re.compile(r"\s*(\(|\bd/b/a\b|\bdba\b|\bformerly known as\b|\bfka\b).*$", re.I)
+
+
+def supplier_key(name):
+    """party_key for a supplier as buyers list it: without a trailing alias ("d/b/a ...",
+    "(formerly ...)") and with spelled-out initials joined ("U.S.A." and "USA" agree)."""
+    k = party_key(_ALIAS_TAIL.sub("", str(name or "")))
+    return re.sub(r"\b(\w) (?=\w\b)", r"\1", k)
+
+
+def _roster(a):
+    """The suppliers on a buyer-drafted master: (name, basis, contract id). `suppliers` are
+    signed copies that were read; `contractors` is the buyer's own list beside a contract
+    form, where no contractor's copy was read."""
+    for s in a.get("suppliers") or []:
+        yield str(s), "signed copy read", None
+    for c in a.get("contractors") or []:
+        if isinstance(c, dict):
+            yield str(c.get("name")), "listed contractor; the published form was read, not this contractor's copy", c.get("contract")
+        else:
+            yield str(c), "listed contractor; the published form was read, not this contractor's copy", None
+
+
+def supplier_directory():
+    """supplier key -> {"names": the spellings buyers use, "masters": agreements it is on,
+    "own": agreements in which it is the vendor, "corpus_vendor": its vendor-corpus name}."""
+    out = {}
+
+    def slot(name):
+        return out.setdefault(supplier_key(name), {"names": [], "masters": [], "own": [], "corpus_vendor": None})
+
+    by_key = {party_key(r["vendor"]): r["vendor"] for r in _load_sidecar(DEFAULT_VENDOR_CORPUS, "vendors")
+              if isinstance(r, dict) and r.get("vendor")}
+    for a in load_signed():
+        if a.get("kind") == "buyer-master":
+            linked = a.get("supplier_corpus_vendors") or {}
+            for name, basis, contract in _roster(a):
+                e = slot(name)
+                if name not in e["names"]:
+                    e["names"].append(name)
+                e["masters"].append((a, name, basis, contract))
+                e["corpus_vendor"] = e["corpus_vendor"] or linked.get(name)
+        elif a.get("vendor"):
+            e = slot(a["vendor"])
+            if str(a["vendor"]) not in e["names"]:
+                e["names"].append(str(a["vendor"]))
+            e["own"].append(a)
+            e["corpus_vendor"] = (e["corpus_vendor"] or a.get("corpus_vendor")
+                                  or by_key.get(party_key(a["vendor"])))
+    out.pop("", None)
+    # one party under several spellings ("Oracle", "Oracle America, Inc."): the vendor-corpus
+    # link is the only evidence used to join them
+    first = {}
+    for k in list(out):
+        cv = out[k]["corpus_vendor"]
+        if cv and cv in first:
+            keep = out[first[cv]]
+            gone = out.pop(k)
+            keep["names"] += [n for n in gone["names"] if n not in keep["names"]]
+            keep["masters"] += gone["masters"]
+            keep["own"] += gone["own"]
+            keep.setdefault("keys", []).append(k)
+        elif cv:
+            first[cv] = k
+    return out
+
+
+def resolve_supplier(term):
+    """Keys of the directory a term names: the whole name, else a corpus vendor's linked
+    supplier, else every name containing the term as whole words."""
+    d, t = supplier_directory(), supplier_key(term)
+    if not t:
+        return d, []
+    if t in d:
+        return d, [t]
+    merged = [k for k, e in d.items() if t in e.get("keys", ())]
+    if merged:
+        return d, merged
+    linked = [k for k, e in d.items() if e["corpus_vendor"] and party_key(e["corpus_vendor"]) == party_key(term)]
+    if linked:
+        return d, linked
+    words = re.compile(r"(^| )" + re.escape(t) + r"( |$)")
+    # the alias a buyer prints after the name ("d/b/a ...", "(Euna Solutions)") is searched last
+    return d, (sorted(k for k in d if words.search(k))
+               or sorted(k for k, e in d.items() if any(words.search(party_key(n)) for n in e["names"])))
+
+
+def _wording(item, name, copies):
+    """Whether the quoted wording was found in this supplier's copy, from the mechanical match
+    recorded on the item."""
+    if not item.get("quote") or not copies:
+        return None
+    if name in (item.get("not_found_in") or []):
+        return "not found in this copy"
+    n = item.get("adopted_in")
+    if n is not None and (str(n) == str(copies) or item.get("not_found_in") is not None):
+        return "in this copy"
+    if n is not None:
+        return f"not checked for this copy (in {n} of the {copies} signed copies)"
+    return None
+
+
+def _supplier_master(ix, a, name, basis, contract):
+    copies = a.get("signed_copies") if basis == "signed copy read" else None
+    g = _agreement_head(a) | {"basis": basis, "listed_as": name, "terms": [], "silent": [], "unread": []}
+    g.pop("vendor", None)
+    if contract:
+        g["contract"] = str(contract)
+    if a.get("master_agreement"):
+        g["master_agreement"] = str(a["master_agreement"])
+    for field, v in (a.get("fields") or {}).items():
+        pid = _field_pid(ix, field)
+        if not pid:
+            continue
+        label = ix["positions"][pid]["short_description"]
+        status, quote = _signed_status(v)
+        if status in VENDOR_UNREAD:
+            g["unread"].append(label)
+        elif status in ("absent", "not-addressed"):
+            g["silent"].append(label)
+        else:
+            row = {"field": field, "position": pid, "label": label, "status": status}
+            if quote:
+                row["quote"] = quote
+                w = _wording(v, name, copies)
+                if w:
+                    row["wording"] = w
+            g["terms"].append(row)
+    for t in a.get("notable_terms") or []:
+        row = {k: str(t[k]) for k in ("topic", "what", "quote") if t.get(k)}
+        w = _wording(t, name, copies)
+        if w:
+            row["wording"] = w
+        g.setdefault("notable_terms", []).append(row)
+    key = supplier_key(name)
+    for src in ("supplier_variations", "supplier_proposals"):
+        rows = [{k: v for k, v in r.items() if k not in ("supplier", "suppliers")} for r in a.get(src) or []
+                if key in {supplier_key(n) for n in [r.get("supplier")] + list(r.get("suppliers") or [])}]
+        if rows:
+            g[src.split("_")[1]] = rows if src == "supplier_variations" else rows[0]
+    return g
+
+
+def build_supplier_payload(ix, key, entry):
+    """Everything the signed agreements hold on one supplier: the buyer-drafted masters it is
+    on, what was found in its own copy, and agreements on its own or one buyer's paper.
+    Named cases only: nothing here is counted or offered as a share."""
+    return {"command": "supplier", "supplier": entry["names"][0], "listed_as": entry["names"],
+            "corpus_vendor": entry["corpus_vendor"], "built": str(ix.get("built")), "note": SUPPLIER_NOTE,
+            "masters": [_supplier_master(ix, a, n, b, c) for a, n, b, c in entry["masters"]],
+            "own_agreements": [_agreement_head(a) for a in entry["own"]]}
+
+
+def _clip(text, n=230):
+    text = " ".join(str(text).split())
+    return text if len(text) <= n else text[:n - 1].rstrip() + "…"
+
+
+def cmd_supplier(ix, term, as_json=False):
+    d, keys = resolve_supplier(term or "")
+    if not term:
+        rows = sorted(({"supplier": e["names"][0], "corpus_vendor": e["corpus_vendor"],
+                        "agreements": [a["agreement"] for a, *_ in e["masters"]] + [a["agreement"] for a in e["own"]]}
+                       for e in d.values() if len(e["masters"]) + len(e["own"]) > 1),
+                      key=lambda r: r["supplier"].lower())
+        if as_json:
+            emit_json({"command": "supplier", "note": SUPPLIER_NOTE, "suppliers": rows})
+            return 0
+        print("SUPPLIERS  parties named in more than one signed agreement — `supplier NAME` for each")
+        print(f"NOTE  {SUPPLIER_NOTE}")
+        for r in rows:
+            cv = f"  [vendor corpus: {r['corpus_vendor']}]" if r["corpus_vendor"] else ""
+            print(f"  {r['supplier']}{cv}: {'; '.join(r['agreements'])}")
+        return 0
+    if len(keys) != 1:
+        names = [d[k]["names"][0] for k in keys]
+        if as_json:
+            emit_json({"command": "supplier", "term": term, "gate": "AMBIGUOUS" if keys else "NO_MATCH",
+                       "matches": names})
+        elif keys:
+            print(f"AMBIGUOUS: '{term}' matches {len(keys)} suppliers — name one: {'; '.join(names)}")
+        else:
+            print(f"NO MATCH: no supplier named '{term}' in the signed agreements. No claim can be made "
+                  "about what this party has signed.")
+        return 3 if keys else 2
+    payload = build_supplier_payload(ix, keys[0], d[keys[0]])
+    if as_json:
+        emit_json(payload)
+        return 0
+    also = [n for n in payload["listed_as"][1:]]
+    print(f"SUPPLIER  {payload['supplier']}" + (f"  (also listed as: {'; '.join(also)})" if also else ""))
+    print(f"NOTE  {payload['note']}")
+    if payload["corpus_vendor"]:
+        print(f"OPENING PAPER  in the vendor corpus as {payload['corpus_vendor']} — "
+              f"`vendor \"{payload['corpus_vendor']}\"` for its public terms")
+    for g in payload["own_agreements"]:
+        yr = f", {g['year']}" if g.get("year") else ""
+        tag = "its own agreement as negotiated" if g["kind"] == "vendor-negotiated" else "on the buyer's own terms"
+        print(f"\nSIGNED  {g['agreement']}  [{tag}{yr}; buyer: {g.get('buyer')}] — fields under `vendor` and `query`")
+    for g in payload["masters"]:
+        yr = f", {g['year']}" if g.get("year") else ""
+        cid = f"; contract {g['contract']}" if g.get("contract") else ""
+        print(f"\nON  {g['agreement']}  [{g['basis']}{yr}{cid}; buyer: {g.get('buyer')}]")
+        if g.get("master_agreement"):
+            print(f"    sits under: {g['master_agreement']}")
+        for r in g["terms"]:
+            w = f"  [{r['wording']}]" if r.get("wording") else ""
+            q = f" — \"{_clip(r['quote'])}\"" if r.get("quote") else ""
+            print(f"    {r['label']}: {r['status']}{w}{q}")
+        if g["silent"]:
+            print(f"    NOT IN THE MASTER  {'; '.join(g['silent'])}")
+        if g["unread"]:
+            print(f"    UNCLEAR OR NOT APPLICABLE  {'; '.join(g['unread'])}")
+        for r in g.get("notable_terms") or []:
+            w = f"  [{r['wording']}]" if r.get("wording") else ""
+            print(f"    NOTABLE  {r.get('topic')}{w}")
+        for r in g.get("variations") or []:
+            print(f"    THIS SUPPLIER'S WORDING  {r.get('topic')}: {_clip(r.get('what'), 300)}")
+            if r.get("quote"):
+                print(f"        \"{_clip(r['quote'], 300)}\"")
+        pr = g.get("proposals")
+        if pr:
+            if pr.get("awarded"):
+                print(f"    AWARDED  {pr['awarded']}")
+            if pr.get("requested_exceptions"):
+                print(f"    EXCEPTIONS REQUESTED  {_clip(pr['requested_exceptions'], 400)}")
+            for r in pr.get("commitments") or []:
+                print(f"    PROPOSAL  {r.get('topic')}: {_clip(r.get('what'), 300)}")
+                if r.get("quote"):
+                    print(f"        \"{_clip(r['quote'], 300)}\"")
+    return 0
+
+
 DISCLAIMER = ("NOT LEGAL ADVICE  Statistical summary of public corpora, for information only; it may be "
               "incomplete or out of date. Have a qualified attorney review it before relying on it "
               "or putting it to a counterparty. Prevalence is not a legal standard.")
@@ -3287,6 +3533,7 @@ COMMANDS_HELP = """commands:
   brief --ask/--resist  deal sheet: several issues at once, ranked by leverage
   vendor NAME           a vendor's public opening paper, and what they have signed
   moves                 signed deals beside the same vendor's opening paper
+  supplier [NAME]       what one supplier signed across buyers' master agreements
   compare TERM          your estate beside the market (needs an estate-joined --index)
   list                  every indexed position
   gaps                  provisions the index knows it does not measure
@@ -3303,7 +3550,7 @@ def main():
         description="Empirical market read for contract provisions, from the bundled index.",
         formatter_class=argparse.RawDescriptionHelpFormatter, epilog=COMMANDS_HELP)
     ap.add_argument("command", choices=["list", "gaps", "stats", "validate", "query", "compare",
-                                        "check", "brief", "vendor", "moves"])
+                                        "check", "brief", "vendor", "moves", "supplier"])
     ap.add_argument("term", nargs="?",
                     help="query/check/compare: a position id or keyword; vendor: the vendor's name")
     ap.add_argument("value", nargs="?", help="check: the number or formulation to test")
@@ -3376,6 +3623,8 @@ def _dispatch(ix, args):
         return cmd_vendor(ix, args.term, as_json=args.json)
     if args.command == "moves":
         return cmd_moves(ix, as_json=args.json)
+    if args.command == "supplier":
+        return cmd_supplier(ix, args.term, as_json=args.json)
     if args.command == "stats":
         return cmd_stats(ix)
     if args.command == "brief":

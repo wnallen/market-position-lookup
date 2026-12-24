@@ -301,6 +301,7 @@ still governs anything counterparty-facing.
 ```bash
 python3 "$Q" vendor "Salesforce"     # their public terms against the market, then what they signed
 python3 "$Q" moves                   # every field where a signed deal differs from the vendor's opening paper
+python3 "$Q" supplier "Tyler"        # what one supplier signed across buyers' master agreements (no name: the list)
 ```
 
 `vendor NAME` reads one vendor's published terms from the CUSTOMER's seat: PUSH (a

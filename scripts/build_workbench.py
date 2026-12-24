@@ -339,6 +339,34 @@ def build_vendors(ix, agreements, public=None):
     return out
 
 
+def master_suppliers(ix, a):
+    """The suppliers on a buyer-drafted master, as `supplier NAME` reads them: whose copy was
+    read, which quoted wording was not found in it, its own wording and its proposal. Named
+    cases; the page shows no tally of them."""
+    out = []
+    for name, basis, contract in qm._roster(a):
+        g = qm._supplier_master(ix, a, name, basis, contract)
+        s = {"n": name, "b": "copy" if basis == "signed copy read" else "listed"}
+        if contract:
+            s["c"] = str(contract)
+        miss = [r.get("label") or r.get("topic") for r in g["terms"] + (g.get("notable_terms") or [])
+                if r.get("wording") == "not found in this copy"]
+        if miss:
+            s["miss"] = miss
+        if g.get("variations"):
+            s["vars"] = [{k: str(r[k]) for k in ("topic", "what", "quote") if r.get(k)} for r in g["variations"]]
+        pr = g.get("proposals")
+        if pr:
+            s["prop"] = {"exceptions": pr.get("requested_exceptions"), "awarded": pr.get("awarded"),
+                         "items": [{k: str(r[k]) for k in ("topic", "what", "quote") if r.get(k)}
+                                   for r in pr.get("commitments") or []]}
+        cv = (a.get("supplier_corpus_vendors") or {}).get(name)
+        if cv:
+            s["v"] = cv
+        out.append(s)
+    return out
+
+
 def build_agreements(ix, layout):
     """One record per executed agreement the index cites, for the agreement pages and the
     comparison grid. These are individual cases: nothing here is counted, and the page shows
@@ -395,6 +423,8 @@ def build_agreements(ix, layout):
                     for r in a.get(src) or []]
             if rows:
                 rec[dst] = rows
+        if a["kind"] == "buyer-master":
+            rec["suppliers"] = master_suppliers(ix, a) or None
         out.append({k: v for k, v in rec.items() if v is not None})
     out += build_public_agreements(ix, layout, seen)
     groups = [{"title": g["title"], "fields": [f for f in g["fields"]

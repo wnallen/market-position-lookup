@@ -51,6 +51,7 @@ python3 $Q query "change control"                    # KNOWN GAP: not measured, 
 python3 $Q gaps                                      # everything the index knows it does not measure
 python3 $Q vendor "Salesforce"                       # the paper across the table: where to push, what they signed
 python3 $Q moves                                     # signed deals beside the same vendor's opening paper
+python3 $Q supplier "Tyler"                          # what one supplier signed across buyers' master agreements
 python3 $Q brief --ask edgar-ex10-audit-rights --resist cuad-most-favored-nation \
                  --ask "cuad-renewal-notice-magnitude=45"    # the whole issues list, ranked by leverage
 python3 $Q brief --context signed --ask "audit rights" --ask "renewal notice=90 days" \
@@ -342,6 +343,13 @@ page still matches the index.
   the signed text. A counterparty with no public terms in the corpus (Palantir, CoreWeave)
   prints its signed cases only. The workbench has a page per vendor, reached from the home
   page or by typing the name.
+- **Per-supplier view:** `supplier NAME` lists every buyer-drafted master a supplier is on (the two
+  NASPO masters, the Washington addendum, Sourcewell, the New York OGS contractor list) beside
+  agreements on its own paper. Where the signed copies were compared it says whether each quoted
+  wording is in that supplier's own copy, and quotes what its copy changes and what its proposal
+  commits to. A contractor on the OGS list gets the buyer's wording only: its copy was not read.
+  Fourteen corpus vendors are on that list and `vendor NAME` points to it. Named cases, never a
+  rate; `supplier` alone lists the parties named in more than one agreement.
 - **Cross-corpus lenses:** `data/concepts.yaml` groups positions measuring the same concept
   in different corpora; queries print the sibling lenses' gated one-line figures (never
   blended — the lenses answer different questions), so an INSUFFICIENT lens still points at

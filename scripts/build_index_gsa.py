@@ -227,8 +227,16 @@ def _status(r, key):
     return (r["fields"].get(key) or {}).get("status")
 
 
+def counted():
+    """The first reading as counted: with the calls a linked page resolved (gsa_links.py) put in."""
+    import gsa_links
+    doc = _load(READINGS)
+    doc["readings"] = gsa_links.apply(doc["readings"])
+    return doc
+
+
 def audit():
-    first = _load(READINGS)
+    first = counted()
     second = _load(SECOND)
     one = {r["manufacturer"]: r for r in first["readings"]}
     fields = {}
@@ -250,6 +258,8 @@ def audit():
                        "not_given_or_quote_not_found": calls.count(None),
                        "read_twice": len(pairs), "compared": len(both), "same": same, "pair_agreement": pair,
                        "first_yes": y1, "second_yes": y2, "both_yes": yy, "positive_agreement": posit,
+                       "resolved_from_linked_page": sum(
+                           (r["fields"].get(key) or {}).get("resolved_from") is not None for r in first["readings"]),
                        "passed": ok, "indexable": ok and yes + no >= MIN_DECIDED}
     out = {"what": "the two blind readings of the GSA agreements compared; no expert labels exist for these terms",
            "rule": {"pair_agreement": PAIR_AGREEMENT, "min_compared": MIN_COMPARED,
@@ -273,7 +283,7 @@ def build(into):
         a = json.load(fh)
     if not a["indexable"]:
         sys.exit("no field passed the check: no corpus")
-    readings = _load(READINGS)["readings"]
+    readings = counted()["readings"]
     with open(into or INDEX) as fh:
         known = yaml.safe_load(fh)["positions"]
     n, positions = len(readings), {}
@@ -299,6 +309,9 @@ def build(into):
                           "and are left out. Every readable supplier agreement one reseller publishes "
                           "for its GSA schedule: federal paper, as GSA approved it, not a commercial contract "
                           "and not what an agency signed."
+                          + (f" {f['resolved_from_linked_page']} of the calls were undecided on the file and rest "
+                             "on the page the file links to, as the manufacturer publishes it today: not the "
+                             "version GSA approved." if f.get("resolved_from_linked_page") else "")
                           + (" GSA's clause for supplier agreements (GSAR 552.212-4(w)) overrides this term for "
                              "every supplier: the low rate is the regulation's doing, not a concession."
                              if key in FEDERAL_RULE else "")),

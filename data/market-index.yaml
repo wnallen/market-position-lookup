@@ -45230,6 +45230,137 @@ positions:
         ARISING UNDER ITS INDEMNIFICATION OBLIGATIONS, SHALL NOT EXCEED AN AMOUNT EQUAL TO THE MONTHLY RECURRING
         CHARGES PAID OR PAYABLE UNDER THIS AGREEMENT DURING THE TWELVE (12) MONTH PERIOD IMMEDIATELY PRECEDING THE
         EVENT GIVING RISE TO THE CLAIM.
+  edgar-tech-cap-protects:
+    corpus: edgar-ex10-tech-terms-2022
+    kind: categorical
+    short_description: 'Whose liability the cap limits: mutual or one party''s (signed technology agreements, filed
+      2022 onward)'
+    hypothesis: 'Of agreements with a general monetary ceiling: whether the same ceiling limits each party''s liability
+      (''mutual'') or only the supplier''s (''supplier-only'') or only the customer''s (''customer-only'').'
+    strata:
+      all:
+        n: 123
+        counts:
+          mutual: 79
+          supplier-only: 40
+          customer-only: 4
+        not_applicable: 32
+      found-by-dpa:
+        n: 30
+        counts:
+          mutual: 26
+          supplier-only: 4
+        not_applicable: 3
+      found-by-title:
+        n: 93
+        counts:
+          mutual: 53
+          supplier-only: 36
+          customer-only: 4
+        not_applicable: 29
+      signed-2022-plus:
+        n: 91
+        counts:
+          mutual: 60
+          supplier-only: 29
+          customer-only: 2
+        not_applicable: 20
+      signed-pre-2022:
+        n: 22
+        counts:
+          mutual: 13
+          supplier-only: 7
+          customer-only: 2
+        not_applicable: 9
+      filer-is-customer:
+        n: 54
+        counts:
+          mutual: 31
+          supplier-only: 22
+          customer-only: 1
+        not_applicable: 6
+      filer-is-supplier:
+        n: 38
+        counts:
+          mutual: 32
+          supplier-only: 4
+          customer-only: 2
+        not_applicable: 11
+      terms-omitted:
+        n: 73
+        counts:
+          mutual: 50
+          supplier-only: 19
+          customer-only: 4
+        not_applicable: 13
+      filed-in-full:
+        n: 50
+        counts:
+          mutual: 29
+          supplier-only: 21
+        not_applicable: 18
+      filer-industry-technology:
+        n: 50
+        counts:
+          mutual: 37
+          supplier-only: 11
+          customer-only: 2
+        not_applicable: 11
+      filer-industry-life-sciences:
+        n: 5
+        counts:
+          mutual: 3
+          supplier-only: 2
+        not_applicable: 1
+      filer-industry-other:
+        n: 66
+        counts:
+          mutual: 37
+          supplier-only: 27
+          customer-only: 2
+        not_applicable: 20
+      filer-size-large:
+        n: 13
+        counts:
+          mutual: 10
+          supplier-only: 3
+        not_applicable: 6
+      filer-size-smaller:
+        n: 91
+        counts:
+          mutual: 61
+          supplier-only: 26
+          customer-only: 4
+        not_applicable: 23
+    caveat: 'MODEL-READ. Checked against the CUAD cap layer: on 50 CUAD contracts read blind, the reader''s ''monetary
+      ceiling: yes or no'' agreed with it on 98%; two independent readers agreed on 100% of the 30 exhibits read
+      twice where both calls count. Whose liability the ceiling limits: the two readers agreed in 22 of 22 exhibits
+      where both found a general ceiling. Every ''present'' rests on a quote found verbatim in the filed text, and
+      every number on its appearing in that quote; ''absent'' has no quote behind it and is the weaker call. Figures
+      omitted under Item 601(b)(10)(iv) cannot be read. Technology agreements a public company filed as material
+      since 2022, found by a data-processing-addendum search or by the name of a technology agreement: not a sample
+      of all negotiated paper.'
+    reader_check:
+      kind: cuad-cap-layer
+      agreement: 0.98
+      compared: 50
+    exemplars:
+    - doc_id: 0001493152-26-049569:ex10-1.htm
+      stratum: found-by-title
+      filer: XMax Inc.  (XMAX)
+      text: For DSH’s own direct breach, DSH’s aggregate damages liability shall not exceed the Service Charges
+        actually discharged by XMAX through both payment legs during the six months preceding the event.
+    - doc_id: 0001091818-26-000148:ex103.htm
+      stratum: found-by-title
+      filer: Bravo Multinational Inc.  (BRVO)
+      text: LICENSOR’S AGGREGATE LIABILITY UNDER THIS AGREEMENT, REGARDLESS OF THE CLAIM OR CAUSE, SHALL NOT EXCEED
+        ONE HUNDRED UNITED STATES DOLLARS ($100).
+    - doc_id: 0001213900-26-102445:ea030636601ex10-1.htm
+      stratum: found-by-title
+      filer: Cuentas Inc.  (CUEN, CUENW)
+      text: In addition, PWRU’s aggregate liability under this Agreement shall not exceed the total Recurring Charges
+        actually paid or payable by Customer under the applicable Service Order during the twelve (12) months preceding
+        the event giving rise to the claim.
   edgar-tech-cap-multiple:
     corpus: edgar-ex10-tech-terms-2022
     kind: categorical
@@ -47888,6 +48019,121 @@ positions:
       filer: Bally's Chicago, Inc.
       text: Lessor agrees to indemnify, hold Lessee harmless from and against any and all Damages arising directly
         or indirectly from Lessor's material breach of any provision of this Agreement
+  edgar-tech-indemnity-direction:
+    corpus: edgar-ex10-tech-terms-2022
+    kind: categorical
+    short_description: 'Which way the indemnities run: mutual or one party''s (signed technology agreements, filed
+      2022 onward)'
+    hypothesis: 'Whether the supplier and the customer each give an indemnity (''mutual'': the supplier gives at
+      least one of the IP, data or general indemnities and the customer gives one), only the supplier does (''supplier-only''),
+      only the customer does (''customer-only''), or neither (''none''). Derived from the four indemnity calls;
+      it says nothing of how wide each indemnity is.'
+    strata:
+      all:
+        n: 155
+        counts:
+          mutual: 109
+          customer-only: 25
+          supplier-only: 13
+          none: 8
+      found-by-dpa:
+        n: 33
+        counts:
+          mutual: 24
+          customer-only: 3
+          supplier-only: 3
+          none: 3
+      found-by-title:
+        n: 122
+        counts:
+          mutual: 85
+          customer-only: 22
+          supplier-only: 10
+          none: 5
+      signed-2022-plus:
+        n: 111
+        counts:
+          mutual: 86
+          customer-only: 15
+          none: 5
+          supplier-only: 5
+      signed-pre-2022:
+        n: 31
+        counts:
+          mutual: 18
+          customer-only: 5
+          supplier-only: 5
+          none: 3
+      filer-is-customer:
+        n: 60
+        counts:
+          mutual: 45
+          customer-only: 10
+          none: 3
+          supplier-only: 2
+      filer-is-supplier:
+        n: 49
+        counts:
+          mutual: 37
+          supplier-only: 5
+          customer-only: 4
+          none: 3
+      terms-omitted:
+        n: 86
+        counts:
+          mutual: 64
+          customer-only: 15
+          supplier-only: 6
+          none: 1
+      filed-in-full:
+        n: 68
+        counts:
+          mutual: 45
+          customer-only: 10
+          supplier-only: 7
+          none: 6
+      filer-industry-technology:
+        n: 61
+        counts:
+          mutual: 46
+          customer-only: 8
+          supplier-only: 4
+          none: 3
+      filer-industry-life-sciences:
+        n: 6
+        counts:
+          mutual: 5
+          none: 1
+      filer-industry-other:
+        n: 86
+        counts:
+          mutual: 58
+          customer-only: 17
+          supplier-only: 9
+          none: 2
+      filer-size-large:
+        n: 19
+        counts:
+          mutual: 15
+          customer-only: 3
+          none: 1
+      filer-size-smaller:
+        n: 114
+        counts:
+          mutual: 79
+          customer-only: 19
+          supplier-only: 12
+          none: 4
+    caveat: 'MODEL-READ, AND NO EXPERT LABEL EXISTS FOR THIS TERM. The only check is consistency: two independent
+      readers agreed on 100% of the 30 exhibits read twice where both calls count. That is not a measure of accuracy.
+      Every ''present'' rests on a quote found verbatim in the filed text, and every number on its appearing in
+      that quote; ''absent'' has no quote behind it and is the weaker call. Figures omitted under Item 601(b)(10)(iv)
+      cannot be read. Technology agreements a public company filed as material since 2022, found by a data-processing-addendum
+      search or by the name of a technology agreement: not a sample of all negotiated paper.'
+    reader_check:
+      kind: second-reader
+      agreement: 1.0
+      compared: 30
   edgar-tech-breach-notification:
     corpus: edgar-ex10-tech-terms-2022
     kind: presence

@@ -104,6 +104,16 @@
     ],
     "passed": true
    },
+   "cap_protects": {
+    "compared": 22,
+    "agree": 22,
+    "agreement": 1.0,
+    "wilson95": [
+     0.8513,
+     1.0
+    ],
+    "passed": true
+   },
    "cap_period_months": {
     "compared": 16,
     "agree": 16,
@@ -245,6 +255,16 @@
     "passed": true
    },
    "customer_indemnity": {
+    "compared": 30,
+    "agree": 30,
+    "agreement": 1.0,
+    "wilson95": [
+     0.8865,
+     1.0
+    ],
+    "passed": true
+   },
+   "indemnity_direction": {
     "compared": 30,
     "agree": 30,
     "agreement": 1.0,
@@ -469,10 +489,12 @@
   "edgar-tech-cap-carveouts",
   "edgar-tech-cap-lookback-magnitude",
   "edgar-tech-cap-multiple",
+  "edgar-tech-cap-protects",
   "edgar-tech-cap-structure",
   "edgar-tech-customer-indemnity",
   "edgar-tech-data-deletion-magnitude",
   "edgar-tech-data-return-deletion",
+  "edgar-tech-indemnity-direction",
   "edgar-tech-security-audit-right",
   "edgar-tech-sla-availability",
   "edgar-tech-sla-commitment",

@@ -63,6 +63,20 @@ Added 2026-12-08, still before any contract was reviewed:
     reading older than the text is reported as stale; a run folder that holds readings of
     another text is refused.
 
+Added 2026-12-24 (v0.34.0), before any contract was reviewed under them:
+
+  * A SECOND LENS, NAMED EVERY TIME. The last services rubric (references/review-vendor-paper-rubric.md)
+    reads the contract for the vendor corpus's fields, with that corpus's checks: a quote found
+    verbatim behind every 'present', a number inside its parent's quote, a governing law in a
+    line that speaks of governing law. Those findings are set beside vendors' PUBLISHED terms,
+    in the document's segment where that slice clears the gate. They carry the lens's name in
+    their label and a note, and are never merged with a signed-agreement figure.
+  * WHOSE SIDE IS A READING. A finding is marked as favouring the supplier or the customer only
+    from what was read: whose liability a general ceiling limits, which party alone gives an
+    indemnity, which party alone may end the agreement early, and data/vendor-view.yaml for
+    the vendor corpus's terms. It is curated, not measured, and the output says so. It changes
+    no finding's status: a term is off-market by the interval rule alone.
+
 Exit status: 0 reviewed; 1 bad input; 2 nothing read yet, or the type rubric not read yet;
 3 the document is outside the lenses.
 """
@@ -96,6 +110,7 @@ import build_index_ex10_tech_gaps_2 as tech_gaps_2  # noqa: E402
 import build_index_ex10_whole_read as whole_read  # noqa: E402
 import build_index_nda_edgar as nda  # noqa: E402
 import build_index_nda_residuals as residuals  # noqa: E402
+import build_index_vendor as vendor  # noqa: E402
 
 DATA = first.DATA
 RARE_LINE, STANDARD_LINE = qm.BAND_LINES
@@ -103,6 +118,27 @@ RARE_FORM = 0.15
 MIN_WORDS = 200                 # fewer words than this from a PDF: probably a scan
 MAX_UNZIPPED = 60 * 1024 * 1024
 MAX_WORDS = first.MAX_WORDS     # the corpus reader never read a longer exhibit in one pass
+
+VENDOR_RUBRIC = "references/review-vendor-paper-rubric.md"
+VENDOR_LENS = ("vendors' PUBLISHED terms (opening paper, not signed deals): what vendors first offer, "
+               "which says nothing of what is agreed after negotiation")
+# the vendor corpus's status fields a single contract can be read for (the DPA fields need the DPA)
+VENDOR_STATUS = ("liability_cap", "liability_supercap", "auto_renewal", "customer_tfc",
+                 "vendor_termination_for_convenience", "customer_termination_for_cause", "cure_period",
+                 "refund_on_termination_for_cause", "unilateral_amendment", "suspension_right", "arbitration",
+                 "class_action_waiver", "vendor_ip_indemnity", "warranty_disclaimer", "beta_carveout",
+                 "publicity_rights", "dpa_available", "breach_notification", "sla_commitment",
+                 "sla_credits_sole_remedy", "renewal_price_increase_cap", "output_ownership",
+                 "output_ip_indemnity", "model_deprecation_notice")
+# number -> (position, the status field whose verified quote must hold it)
+VENDOR_NUMBERS = {"cap_lookback_months": ("vendor-cap-lookback-magnitude", "liability_cap"),
+                  "renewal_notice_days": ("vendor-renewal-notice-magnitude", "auto_renewal"),
+                  "cure_period_days": ("vendor-cure-period-magnitude", "cure_period"),
+                  "breach_notification_hours": ("vendor-breach-notification-magnitude", "breach_notification")}
+SIDES = {"supplier": "favours the supplier", "customer": "favours the customer"}
+SIDE_NOTE = ("which party a term favours is a curated reading of the term as worded (data/vendor-view.yaml, "
+             "and the direction a cap, an indemnity or a termination right runs), not a measurement; how "
+             "much it matters in this deal is not read")
 
 # type -> ((key, rubric, what it covers), ...): one out/<key>.json per rubric
 RUBRICS = {
@@ -136,6 +172,11 @@ RUBRICS = {
          "step-in, benchmarking, publication of benchmark tests, change control, IP non-infringement warranty"),
         ("force-majeure", whole_read.FM_RUBRIC,
          "force majeure: who is excused, payment, epidemics, notice, the right to terminate and its period"),
+        # not a reading of the signed agreements: the vendor corpus's fields, so the contract can be set
+        # beside what vendors PUBLISH (opening paper). Its findings carry that lens's name.
+        ("vendor-paper", VENDOR_RUBRIC,
+         "against vendors' published terms: amendment, suspension, arbitration, publicity, training on "
+         "customer data, renewal price cap, AI output terms"),
     ),
     "nda": (
         ("nda", "references/nda-reading-rubric.md",
@@ -489,8 +530,7 @@ Read `{os.path.abspath(tpath)}` (one contract, {words} words) under the rubric
 This rubric covers: {w}.
 
 - Read the rubric first, then EVERY line of the contract, before answering.
-- Apply the rubric unchanged. It was written for SEC exhibits and names an output file
-  `out/doc_NNN.json`: write the file above instead, and leave out its `doc` key.
+{"- Apply the rubric unchanged." if r == VENDOR_RUBRIC else "- Apply the rubric unchanged. It was written for SEC exhibits and names an output file" + chr(10) + "  `out/doc_NNN.json`: write the file above instead, and leave out its `doc` key."}
 - Every quote must be copied character for character from the contract file. Each one is
   checked against the file and an answer whose quote is not found is discarded.
 - Answer only from this text, never from what such agreements usually say. Where the text does
@@ -805,6 +845,11 @@ class Review:
         return f
 
     @staticmethod
+    def side(f, party, why):
+        """Mark a finding as running one way. party: 'supplier' | 'customer' (the party favoured)."""
+        f["favours"] = {"party": party, "why": why}
+
+    @staticmethod
     def _call_word(kind, call, value):
         if kind == "distribution":
             return f"stated ({qm.fmt_val(value)})"
@@ -890,6 +935,12 @@ def review_services(rv, raws, meta):
         na = None if structure is None else "n/a"
         t("cap.basis", terms.VENDOR_BASIS[cap["basis"]] if general else na, "edgar-tech-cap-basis")
         t("cap.multiple", terms.annual_multiple(r) if general else na, "edgar-tech-cap-multiple")
+        whose = terms.cap_protects(r) if general else na
+        f = t("cap.protects", "n/a" if general and whose is None else whose, "edgar-tech-cap-protects",
+              quote=cap.get("quote") if general and whose else None)
+        if f and whose in ("supplier-only", "customer-only"):
+            rv.side(f, "supplier" if whose == "supplier-only" else "customer",
+                    "the ceiling limits only that party's liability")
         if general and cap.get("period_months") is not None:
             t("cap.period_months", True, "edgar-tech-cap-lookback-magnitude", value=cap["period_months"])
         co = r["carveouts"]
@@ -901,6 +952,12 @@ def review_services(rv, raws, meta):
           quote=r["supercap"].get("quote"))
         for key in terms.PRESENCE[:4]:
             t(key, r[key]["present"], f"edgar-tech-{key.replace('_', '-')}", quote=r[key].get("quote"))
+        way = terms.indemnity_direction(r)
+        f = t("indemnity_direction", way, "edgar-tech-indemnity-direction")
+        if f and way in ("supplier-only", "customer-only"):
+            # an indemnity given by one party only favours the party that receives it
+            rv.side(f, "customer" if way == "supplier-only" else "supplier",
+                    "only the other party gives an indemnity")
         bn = r["breach_notification"]
         t("breach_notification", bn["present"], "edgar-tech-breach-notification", quote=bn.get("quote"))
         if bn["present"] is True and terms._hours(bn) is not None:
@@ -958,6 +1015,102 @@ def review_services(rv, raws, meta):
 
 
     review_later_readings(rv, raws, prefer)
+    if "vendor-paper" in raws:
+        review_vendor_paper(rv, raws["vendor-paper"], meta)
+
+
+def review_vendor_paper(rv, raw, meta):
+    """The contract beside vendors' published opening paper. Each field goes through the checks
+    the vendor corpus uses: a 'present' needs a quote found verbatim in the text, a number
+    must stand in its parent's quote, and 'unclear' counts for nothing. Read against the
+    document's own segment where that slice clears the gate, else the whole corpus."""
+    group, have = "vendor-paper", rv.ix["positions"]
+    ntext = terms._norm(rv.text)
+    favours = qm.load_favours()
+    seg = raw.get("segment") if raw.get("segment") in vendor.ENUM_ALLOWED["segment"] else None
+    prefer = (f"segment-{seg}",) if seg else ()
+    meta["vendor_paper_segment"] = seg
+    fields = raw.get("fields") if isinstance(raw.get("fields"), dict) else {}
+
+    def ok(q):
+        return isinstance(q, str) and len(q) >= 20 and terms._norm(q) in ntext
+
+    def add(field, call, pid, **kw):
+        if pid not in have:
+            return None
+        f = rv.add(f"{group}.{field}", call, rv.market(pid, prefer), group=group, **kw)
+        if f:
+            f["lens"] = "vendor-paper"
+            f["label"] += " [vendors' published terms]"
+            f["notes"].append("read against " + VENDOR_LENS)
+        return f
+
+    quotes = {}
+    for name in VENDOR_STATUS:
+        d = fields.get(name) if isinstance(fields.get(name), dict) else {}
+        st = d.get("status")
+        pid = vendor.pid_of(name)
+        if st == "present":
+            if ok(d.get("quote")):
+                quotes[name] = re.sub(r"\s+", " ", d["quote"]).strip()
+                call = True
+            else:
+                rv.unverified.append(f"{group}.{name}")
+                call = None
+        else:
+            call = {"absent": False, "not-applicable": "n/a", "unclear": "elsewhere"}.get(st)
+            if st not in ("absent", "not-applicable", "unclear"):
+                rv.unverified.append(f"{group}.{name}")
+        f = add(name, call, pid, quote=quotes.get(name))
+        side = favours.get(pid)
+        if f and side and call in (True, False):
+            # vendor-view.yaml says whose side the term is on WHEN PRESENT; a customer-side term
+            # the contract lacks leaves the supplier where a vendor-side term it has puts it
+            whom = side if call else ("customer" if side == "vendor" else "vendor")
+            rv.side(f, "supplier" if whom == "vendor" else "customer",
+                    ("a supplier-side term" if side == "vendor" else "a customer-side term")
+                    + (", present" if call else ", absent"))
+    for key, (pid, parent) in VENDOR_NUMBERS.items():
+        v = terms._num(raw.get(key))
+        if v is None:
+            continue
+        if parent in quotes and terms.plain_in(v, quotes[parent]):
+            add(key, True, pid, value=terms._tidy(v))
+        else:
+            rv.dropped.append(f"{group}.{key}")
+    basis = raw.get("cap_basis")
+    if "liability_cap" in quotes and basis in vendor.ENUM_ALLOWED["cap_basis"]:
+        add("cap_basis", basis, "vendor-cap-basis")
+    tr = raw.get("customer_data_training") if isinstance(raw.get("customer_data_training"), dict) else {}
+    val = tr.get("value")
+    if val in vendor.ENUM_ALLOWED["customer_data_training"]:
+        if val == "not-addressed":
+            add("customer_data_training", val, "vendor-customer-data-training")
+        elif ok(tr.get("quote")):
+            f = add("customer_data_training", val, "vendor-customer-data-training",
+                    quote=re.sub(r"\s+", " ", tr["quote"]).strip())
+            if f and val in ("permitted", "opt-out"):
+                rv.side(f, "supplier", "the supplier may train on the customer's content"
+                        + (" unless the customer opts out" if val == "opt-out" else ""))
+            elif f and val in ("no-training", "opt-in"):
+                rv.side(f, "customer", "no training on the customer's content"
+                        + (" without its consent" if val == "opt-in" else ""))
+        else:
+            rv.unverified.append(f"{group}.customer_data_training")
+    elif val == "unclear":
+        add("customer_data_training", "elsewhere", "vendor-customer-data-training")
+    law = raw.get("governing_law")
+    if isinstance(law, str) and law.strip():
+        # the jurisdiction must stand in a line that speaks of governing law: 'a Delaware
+        # corporation' elsewhere in the text is not a choice of Delaware law
+        said = any(terms._norm(law) in terms._norm(ln) and re.search(r"govern|construed", ln, re.I)
+                   for ln in rv.lines)
+        if not said:
+            rv.dropped.append(f"{group}.governing_law")
+        elif have.get("vendor-governing-law"):
+            m = rv.market("vendor-governing-law", prefer)
+            keys = qm.match_formulation(list(m.get("counts") or {}), law) if m.get("gate") == "OK" else []
+            add("governing_law", keys[0] if len(keys) == 1 else _plain(law, 60), "vendor-governing-law")
 
 
 def _present(d):
@@ -975,7 +1128,8 @@ def review_later_readings(rv, raws, prefer):
         # the field carries its reading's name: the first rubric reads some of the same terms
         # (change of control, licence grant) under CUAD's wider definitions
         if pid in have:
-            rv.add(f"{group}.{field}", call, rv.market(pid, prefer), group=group, **kw)
+            return rv.add(f"{group}.{field}", call, rv.market(pid, prefer), group=group, **kw)
+        return None
 
     def tabled(group, mod, r, sub=None):
         """A builder with PRESENCE (field -> position), an optional PARENT and DISTRIBUTIONS."""
@@ -1037,7 +1191,10 @@ def review_later_readings(rv, raws, prefer):
         rv.unverified += [f"{group}.{b}" for b in r["quotes_not_found"]]
         rv.dropped += [f"{group}.{d}" for d in r.get("dropped", [])]
         for f in mod.FIELDS:
-            add(group, f, r[f]["present"], mod.SHORT[f][0], quote=r[f].get("quote"))
+            got = add(group, f, r[f]["present"], mod.SHORT[f][0], quote=r[f].get("quote"))
+            holder = r[f].get("party") if mod is coc and f == coc.TFC else None
+            if got and r[f]["present"] is True and holder in ("supplier", "customer"):
+                rv.side(got, holder, "only that party may end the agreement early without cause")
         for pid, (f, _short, _hyp, value, applies, detail) in mod.CONDITIONAL.items():
             if mod.SHORT[f][0] not in have:
                 continue
@@ -1196,6 +1353,13 @@ def build_review(run, index=qm.DEFAULT_INDEX, stratum=None, nda_lens=None, force
     for f in rv.findings:
         f["section"] = section(f)
     rv.findings.sort(key=lambda f: (FLAGS.index(f["status"]) if f["status"] in FLAGS else len(FLAGS)))
+    sided = [f for f in rv.findings if f.get("favours") and f["section"] != "not_assessed"]
+    if sided:
+        payload["one_sided"] = {"supplier": sum(1 for f in sided if f["favours"]["party"] == "supplier"),
+                                "customer": sum(1 for f in sided if f["favours"]["party"] == "customer"),
+                                "note": SIDE_NOTE}
+    if any(f.get("lens") == "vendor-paper" for f in rv.findings):
+        payload["second_lens"] = VENDOR_LENS
     payload.update({"gate": "OK", "warnings": warnings, "findings": rv.findings,
                     "quotes_not_found": sorted(set(rv.unverified)), "numbers_dropped": sorted(set(rv.dropped)),
                     "summary": {s: sum(1 for f in rv.findings if f["section"] == s)
@@ -1323,6 +1487,37 @@ def _caveats(f):
     return out + [("NOTE", n) for n in f["notes"]]
 
 
+def _share_same(f):
+    """How much of the market stands where the contract stands on this term (1.0 if not told)."""
+    m, c = f["market"], f["contract"]
+    if m.get("prevalence") is not None and c.get("call") in ("present", "absent"):
+        return m["prevalence"] if c["call"] == "present" else 1 - m["prevalence"]
+    return (c.get("share") or {}).get("share", 1.0)
+
+
+def _sided(p, brief=False):
+    """The WHOSE SIDE lines, the same in every format: (party, [line, ...], left out) for each
+    party a term was read as favouring. Every line names the lens its figure comes from.
+    --brief lists the terms on which the contract stands with under half the market and
+    counts the rest."""
+    out = []
+    for party in ("supplier", "customer"):
+        fs = [f for f in p["findings"] if (f.get("favours") or {}).get("party") == party
+              and f["section"] != "not_assessed"]
+        fs.sort(key=_share_same)       # the rarest position first: where the contract stands most alone
+        shown = [f for f in fs if _share_same(f) < 0.5] if brief else fs
+        lines = []
+        for f in shown:
+            flag = f" [{STATUS_WORDS[f['status']].lower()}]" if f["status"] in FLAGS and f["section"] == "off_market" else ""
+            lens = "vendors' published terms" if f.get("lens") == "vendor-paper" else "signed agreements"
+            name = f["label"].removesuffix(" [vendors' published terms]")
+            lines.append(f"{name}: {_contract_line(f).split('  ')[0]} — {f['favours']['why']} | "
+                         f"{lens}: {_market_short(f)}{flag}")
+        if fs:
+            out.append((party, lines, len(fs) - len(shown)))
+    return out
+
+
 def _not_assessed(p):
     """The lines of the NOT ASSESSED section, the same in every format."""
     na = [f for f in p["findings"] if f["section"] == "not_assessed"]
@@ -1381,6 +1576,8 @@ def print_text(p, brief=False):
         return
     print("READ AS  " + _read_as(p))
     print("LENS  " + _lens_line(p))
+    if p.get("second_lens"):
+        print("SECOND LENS  " + p["second_lens"])
     for w in p["warnings"]:
         print("WARNING  " + w)
     s = p["summary"]
@@ -1395,6 +1592,13 @@ def print_text(p, brief=False):
         print("  MARKET    " + _market_line(f))
         for tag, line in _caveats(f):
             print(f"  {tag:<8}  {line}")
+    if p.get("one_sided"):
+        print("\nWHOSE SIDE  (" + SIDE_NOTE + ")")
+        for party, lines, rest in _sided(p, brief):
+            print(f"  {SIDES[party].upper()}  {len(lines) + rest} terms"
+                  + (f"; {rest} of them stand with half the market or more and are not listed" if rest else ""))
+            for line in lines:
+                print("    " + line)
     if brief:
         print()
     for name, head, _md, why in QUIET:
@@ -1436,8 +1640,9 @@ def print_md(p, brief=False):
     print("*Internal calibration only: never quote figures, intervals or corpus names to a counterparty.*\n")
     print(f"**{s['off_market']} off-market** · {s['in_line']} in line · {s['low_confidence']} low-confidence · "
           f"{s['context']} context only · {s['not_assessed']} not assessed\n")
-    print(f"- Read as: {_read_as(p)}\n- Lens: {_lens_line(p)}\n- {p['type']}, {p['words']} words; index built "
-          f"{p['index_built']}\n")
+    print(f"- Read as: {_read_as(p)}\n- Lens: {_lens_line(p)}"
+          + (f"\n- Second lens: {p['second_lens']}" if p.get("second_lens") else "")
+          + f"\n- {p['type']}, {p['words']} words; index built {p['index_built']}\n")
     for w in p["warnings"]:
         print(f"> **Warning:** {w}\n")
     by = lambda name: [f for f in p["findings"] if f["section"] == name]    # noqa: E731
@@ -1450,6 +1655,15 @@ def print_md(p, brief=False):
         for tag, line in _caveats(f):
             print(f"- {tag.capitalize()}: {line}")
         print()
+    if p.get("one_sided"):
+        print(f"### Whose side\n\n*{SIDE_NOTE[0].upper() + SIDE_NOTE[1:]}.*\n")
+        for party, lines, rest in _sided(p, brief):
+            print(f"**{SIDES[party].capitalize()}** ({len(lines) + rest})"
+                  + (f" — {rest} stand with half the market or more and are not listed" if rest else "") + "\n")
+            for line in lines:
+                print(f"- {line}")
+            if lines:
+                print()
     for name, _head, head, why in QUIET:
         fs = by(name)
         if not fs:

@@ -53,6 +53,9 @@ python3 $Q vendor "Salesforce"                       # the paper across the tabl
 python3 $Q moves                                     # signed deals beside the same vendor's opening paper
 python3 $Q brief --ask edgar-ex10-audit-rights --resist cuad-most-favored-nation \
                  --ask "cuad-renewal-notice-magnitude=45"    # the whole issues list, ranked by leverage
+python3 $Q brief --context signed --ask "audit rights" --ask "renewal notice=90 days" \
+                 --resist "non-compete"              # plain words, read for one kind of agreement
+python3 $Q query "mutual cap"                        # whose liability a cap limits; "mutual indemnity" likewise
 python3 -m unittest discover tests                   # the gates, pinned
 ```
 
@@ -74,15 +77,18 @@ absent and at or above 60%; a number outside p25 to p75). Terms on which the rea
 calibration are shown but never flagged, and every "unusual to lack" is screened by keyword
 because an absence has no quote behind it. The first rubric says what the document is: read it
 first, since nothing is compared without it and a document outside the lenses is refused on it
-alone. A services or technology agreement has sixteen rubrics: the first five are the core
-review, the other eleven the later readings (payment, indemnity and acceptance, licence grants,
-renewal notice, force majeure and the rest), reported under their reading's name; a keyword-screened floor is
+alone. A services or technology agreement has seventeen rubrics: the first five are the core
+review, the next eleven the later readings (payment, indemnity and acceptance, licence grants,
+renewal notice, force majeure and the rest), reported under their reading's name, and the last
+sets the contract beside vendors' published terms (opening paper, named as such on every finding); a keyword-screened floor is
 printed as "at least X%" and never makes a term unusual to have. An NDA is read against deal NDAs where the reading finds a standstill, otherwise against
 NDAs at large, unless `--nda-lens` says which. Text and markdown carry the same caveats. Each quote names the clause it sits in (and the page
 of a PDF); a .docx's automatic clause numbers, which Word keeps out of the text, are rebuilt
 from its numbering. The report is in plain words, with the index's ids under `--ids`. A run
 folder is for one text: a reading older than the text is reported as stale. It is a report, not a redline: it says what is
-unusual, never which side a term favours. The contract and its reading stay in the run folder.
+unusual, and under WHOSE SIDE lists the terms that run one way (a cap that limits one party, indemnities
+one party alone gives, the vendor corpus's vendor-side and customer-side terms) by the party favoured, which is a
+curated reading and not a measurement. The contract and its reading stay in the run folder.
 
 Or open **`workbench/market-workbench.html`** in a browser: the whole index as one offline
 page. One search box finds provisions, issues, vendors and signed agreements. The overview
@@ -713,6 +719,7 @@ has the current figures.
 | SEC-filed signed agreements | v0.18.0 | Ten EDGAR exhibits read as signed-agreement cases; EDGAR survey and client |
 | Evidence grade, screened floors and signing-year strata | v0.32.0 (2026-12-22) | No count or percentage moved. `CONFIDENCE` is HIGH only with an expert anchor: the 155 positions checked by a second model reader alone, or not checked, never print HIGH (36 did), and every read prints a `VALIDATION` line (`validation` in `--json`). Seven keyword-screened positions whose recall was tested on 0 to 4 agreements are read as floors, like LEDGAR's. "2022 onward" is the filing window, so the fourteen `EX-10` corpora carry the strata `signed-2022-plus` and `signed-pre-2022` (63 of 275 services and technology relationships were signed before 2022) and say "filed 2022 onward" in their names |
 | Signed agreements read whole: force majeure, security obligations, and the recall of the screens | v0.33.0 (2026-12-24) | All 295 exhibits of the 275 relationships read whole under three rubrics, 60 of them twice by a different model: 8 positions (corpus `edgar-ex10-whole-read-2022`). A force majeure clause is in 83% (227 of 275); of those, 90% excuse either party, 39% say payment is not excused, 56% name an epidemic or pandemic, 58% require notice, 44% give a right to terminate after a median 40 days (30 the commonest). Concrete security obligations are in 39% (51% of technology agreements). The keyword-screened readings keep their counts; against the whole reading they had found 81% (data residency), 85% (security standards), 91% (business continuity) and 93% (IP warranty) of the exhibits with the term, so those four are no longer floors. Step-in (37%) and benchmarking (too rare) stay floors; change control stays withheld (two whole readers agreed on 87%). No expert label exists for any of these. Known gaps 17 to 15 |
+| A lens-aware deal sheet, party direction, and the review against vendors' published terms | v0.34.0 (2026-12-24) | 363 -> 365 positions; no existing figure moved. `brief --context` narrows each row; a figure that defers to one closer-fit lens is read from it, a lens the gate withholds is never a choice, and an unstated row names another lens that has a figure. `edgar-tech-cap-protects` (of 123 general ceilings: mutual 64%, supplier-only 33%, customer-only 3%) and `edgar-tech-indemnity-direction` (of 155: mutual 70%, customer-only 16%, supplier-only 8%, none 5%), from fields already read. `review_contract.py` reads a seventeenth rubric against vendors' published terms and prints WHOSE SIDE. Not measured still: who may assign freely, whose a termination-for-breach right is, an express bar on withholding disputed fees. |
 | Deal context, one-provision answers and the review's later readings | v0.32.0 (2026-12-23) | No count or percentage moved. `query --context` narrows a term to one kind of agreement; candidates that are all lenses on one concept answer as `LENSES` (exit 0) instead of `AMBIGUOUS`; a short alias inside a longer term no longer answers for it; `tests/fixtures/retrieval-cases.yaml` holds what a phrasing must resolve to. Force majeure in commercial agreements is a known gap (17). Every position of the fourteen filed-agreement corpora gains three filer-industry and two filer-size strata (660 position-strata) and a former name or co-registrant places 20 more exhibits (`data/edgar-filer-profile.yaml`). `review_contract.py` reads the ten later lens groups: fifteen rubrics for a services agreement |
 | Filer-side and omitted-terms strata | v0.32.0 (2026-12-23) | No count or percentage moved. Every position of the fourteen filed-agreement corpora gains the strata `filer-is-customer`, `filer-is-supplier`, `terms-omitted` and `filed-in-full` (528 position-strata) and two calibration notes; `scripts/edgar_covariates.py` works the side out from names and counts omission marks in the filed text of all 646 exhibits |
 | Licence and distribution agreements, 2022 on | v0.32.0 (2026-12-21) | 269 `EX-10` licence, distribution, reseller and franchise exhibits model-read, every screened one within the word limit (242 relationships): 11 CUAD categories as `edgar-ld-*` positions (corpus `edgar-licdist-2022`), strata `licensing` and `distribution-reseller` by CUAD's title rule; reader checked blind on 94 CUAD contracts of the same families in two draws; eight categories withheld; four flagged as leaning high or low, and every yes of liquidated damages and IP ownership reread |

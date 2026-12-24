@@ -965,6 +965,16 @@ class Ex10TermsCorpus(unittest.TestCase):
             self.assertEqual(a["n"] + a["unclear_excluded"], general, pid)
             self.assertEqual(a["not_applicable"], len(recs) - general, pid)
         self.assertEqual(self.pos["edgar-tech-cap-basis"]["strata"]["all"]["n"], general)
+        # whose liability the ceiling limits is told of every general ceiling, in three words only
+        who = self.pos["edgar-tech-cap-protects"]["strata"]["all"]
+        self.assertEqual(who["n"], general)
+        self.assertLessEqual(set(who["counts"]), {"mutual", "supplier-only", "customer-only"})
+        # the direction of the indemnities follows from the four indemnity calls and nothing else
+        way = self.pos["edgar-tech-indemnity-direction"]["strata"]["all"]
+        self.assertLessEqual(set(way["counts"]), {"mutual", "supplier-only", "customer-only", "none"})
+        cus = self.pos["edgar-tech-customer-indemnity"]["strata"]["all"]
+        self.assertLessEqual(way["counts"]["mutual"] + way["counts"]["customer-only"], cus["present"])
+        self.assertLessEqual(way["n"], cus["n"])
 
     def test_every_call_rests_on_text_in_the_filing(self):
         b = self.b

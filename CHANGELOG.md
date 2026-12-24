@@ -5,6 +5,52 @@ figures that moved. The canonical current version is the one named in `SKILL.md`
 name two working files, `references/corpus-roadmap.md` and `references/corpus-candidates.md`,
 that were not published; the candidates table in `README.md` carries their conclusions.
 
+- **v0.34.0** (2026-12-24) — a deal sheet that follows the lens, which way a cap and the
+  indemnities run, and one contract set beside vendors' published terms. 363 -> 365 positions,
+  24 corpora. No existing count or percentage moved.
+
+  *Why:* five trial negotiations run against v0.33.0. A thirteen-issue deal sheet typed in
+  plain words left eight rows without a call: `brief` ignored `--context`, a CUAD figure that
+  defers to a closer lens gave no call while that lens had one, and a term measured in several
+  corpora was a hole even where only one of them could state a figure. A one-sided vendor draft
+  reviewed as "in line" on a supplier-only cap and on customer-only indemnities, because the
+  index did not say which way either runs. And the review compared a contract with signed
+  agreements only, so training on customer data, unilateral amendment, publicity, arbitration
+  and a class-action waiver, all in the vendor corpus, were never raised.
+  *What changed:*
+  - `brief --context nda|vendor|signed|services|licence|ma` narrows each row as `query
+    --context` does (one shared function, `narrow_to_context`); the row says so. A figure that
+    defers to exactly one closer-fit lens (`read_defers_to`) is read from that lens, with the
+    figure it was first matched to named in a flag; with several closer lenses and no context
+    nothing is chosen. Lenses on one provision of which only one can state a figure resolve to
+    that one and name the lens left out; lenses that each state a figure stay AMBIGUOUS, now
+    with the contexts that settle it. A row a lens cannot state (INSUFFICIENT) names any other
+    lens on the provision that can, as a pointer and never as its own figure; the exit is
+    still 5. A bare term that matches a position and its own details reads the position.
+  - Two positions from fields the signed technology agreements were already read for
+    (`references/ex10-terms-rubric.md`; no exhibit was read again). `edgar-tech-cap-protects`:
+    of 123 general ceilings, mutual 79 (64%), supplier-only 40 (33%), customer-only 4 (3%); the
+    two readers agreed on 22 of 22 exhibits where both found a general ceiling.
+    `edgar-tech-indemnity-direction`, derived from the four indemnity calls: of 155
+    relationships, mutual 109 (70%), customer-only 25 (16%), supplier-only 13 (8%), none 8 (5%);
+    30 of 30. Neither says how wide a cap or an indemnity is.
+  - `review_contract.py` reads a seventeenth, optional services rubric,
+    `references/review-vendor-paper-rubric.md` (rules fixed before any contract was read under
+    it): the vendor corpus's own fields, checked as that corpus checks them (a quote found
+    verbatim behind every 'present', a number inside its parent's quote, a governing law in a
+    line that speaks of governing law). Its findings are set beside vendors' PUBLISHED terms,
+    in the document's own segment where that slice clears the gate, and every one names that
+    lens: opening paper says nothing of what is signed.
+  - The review prints WHOSE SIDE: the terms it could read as running one way, by party
+    favoured, the rarest position first, each with the lens its figure comes from. The side
+    is a curated reading (`data/vendor-view.yaml`, and the direction of a cap, of the
+    indemnities and of an early termination right), not a measurement, and the output says so.
+    `--brief` lists the terms on which the contract stands with under half the market.
+  - `check` reads 'supplier only' as 'supplier-only'.
+  *What it does not do:* which party may assign freely, which party a termination-for-breach
+  right belongs to, and an express bar on withholding disputed fees are not in any reading, so
+  they are still not measured; they need the exhibits read again.
+
 - **v0.33.0** (2026-12-24) — the signed services and technology agreements read whole. 355 ->
   363 positions, 23 -> 24 corpora. No existing count or percentage moved.
 

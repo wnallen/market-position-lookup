@@ -151,7 +151,7 @@ CALIBRATION lines are never a substitute for it, nor it for them.
 | Governing law | `cuad-governing-law`, `vendor-governing-law` | Governing law |
 | What parties SIGN for services and technology; the signed-year, filer-side, omitted-terms, filer-industry and filer-size strata | `edgar-ex10-*` | Signed services and technology agreements |
 | A licence, distribution, reseller or franchise agreement | `edgar-ld-*` (quote `licensing` or `distribution-reseller`, never `all`) | Licence and distribution agreements |
-| Cap multiple, carve-outs, super-cap, indemnities, breach notice, service levels in signed technology deals | `edgar-tech-*` | Signed technology terms |
+| Cap multiple, carve-outs, super-cap, whether a cap is mutual or one party's, indemnities and which way they run, breach notice, service levels in signed technology deals | `edgar-tech-*` (`edgar-tech-cap-protects`, `edgar-tech-indemnity-direction` for direction) | Signed technology terms |
 | Termination, cure, assignment, mediation, insurance, key personnel, residuals in signed deals | `edgar-ex10-clauses-2022` | Termination, assignment, disputes, insurance, personnel |
 | Payment terms, late interest, disputed fees, taxes, fee increases | `edgar-ex10-payment-2022` | Payment |
 | Indemnity limits and procedure; acceptance | `edgar-ex10-indemnity-acceptance-2022` | Indemnity terms and acceptance |
@@ -279,7 +279,16 @@ python3 "$Q" brief --ask edgar-ex10-audit-rights --ask "cuad-anti-assignment@lic
 ```
 
 Each issue is `TERM[@stratum][=VALUE]`; `--ask` is what the user proposes, `--resist` what the
-other side proposes. Output is ranked by leverage (STRONG / CONTESTED / WEAK, conservative band
+other side proposes. Add `--context nda|vendor|signed|services|licence|ma` when the user has said
+what kind of agreement it is: each row is narrowed as `query --context` narrows it (`signed` for
+what parties sign, `vendor` for opening paper), and plain-word issues then resolve without ids. A
+context never changes a figure. Three things `brief` does on its own, each printed as a FLAG to
+relay: a figure that defers to exactly one closer-fit lens is read from that lens ("read from
+the closer-fit lens": name both); where a provision is measured in several lenses and only one
+can state a figure, that one answers ("the only lens ... that can state a figure": say which
+kind of document it describes); and an INSUFFICIENT row names another lens that has a figure,
+which is a pointer for a second row, never that row's figure. Lenses that each state a figure
+stay AMBIGUOUS: the row lists the contexts that settle it, and the user chooses. Output is ranked by leverage (STRONG / CONTESTED / WEAK, conservative band
 at a band edge), with the gated figure, flags, and SAY / AVOID per row. `--md` gives a table,
 `--json` a payload. A row that cannot be stated (no match, ambiguous, insufficient) stays in
 the brief as an explicit hole and the command exits 5 — never drop it from what you report:
@@ -405,8 +414,8 @@ playbook with evidence.
 When the user uploads ONE services or technology agreement, or ONE confidentiality agreement,
 and asks whether it is market, what is unusual in it, or to review it against market: read it
 under the rubrics the index itself was read under, then let the script compare. The output is
-a report of where the contract departs from what the corpora sign. It is not a redline and
-says nothing about which side a term favours; a redline stays with the redliner skills.
+a report of where the contract departs from what the corpora sign. It is not a redline; a
+redline stays with the redliner skills.
 Other contract types are outside this step: say so, and answer single provisions with `query`.
 
 ```bash
@@ -423,11 +432,14 @@ python3 "$R" review --run "$RUN" [--nda-lens general|m-and-a] [--stratum S] [--b
 2. **Read.** Follow `READ.md` and each rubric to the letter: every line of the text, quotes
    copied character for character, the rubric's own JSON shape. Do not adapt a rubric, answer
    from what such agreements usually say, or fill a field you did not read for. Where you can
-   start subagents, give each rubric to its own reader. A services agreement has sixteen rubrics,
+   start subagents, give each rubric to its own reader. A services agreement has seventeen rubrics,
    an NDA two. The first five of a services agreement are the core review; the other eleven widen
    it to the later readings (payment, indemnity and acceptance, non-disparagement, early
    termination and change of control, transition assistance, the rare clauses, licence grants,
-   renewal notice, the two security and operations readings, force majeure). Read all sixteen unless the user
+   renewal notice, the two security and operations readings, force majeure), and the last sets the
+   contract beside vendors' PUBLISHED terms (`vendor-paper`: unilateral amendment, suspension,
+   arbitration, publicity, training on customer data and the rest of the vendor corpus's fields).
+   Read all seventeen unless the user
    asks for a quick pass; a rubric left unread is reported as not read, never guessed. **Read the first
    rubric `READ.md` lists first and run `review` once before the rest:** it says what the
    document is, so exit 3 stops an out-of-lens document before the other readings are spent,
@@ -468,6 +480,19 @@ Reporting rules, on top of the hard rules above:
 - **LOW-CONFIDENCE READINGS flag nothing.** The reader failed its 90% check on those terms
   (nine of the seventeen NDA statements; seven CUAD categories). Show the call and the
   expert-annotated figure, and say the call needs a person.
+- **Two lenses, never merged.** A finding marked "[vendors' published terms]" is set beside
+  what vendors publish as opening paper, in the document's own segment where that slice reports.
+  It says nothing of what is signed after negotiation: say "against vendors' published terms"
+  every time, and never put such a figure beside a signed-agreement figure as if they measured
+  one thing. A vendor-side term the draft lacks is "unusual to lack" on that lens and is
+  usually good news for a customer: read WHOSE SIDE before calling it a problem.
+- **WHOSE SIDE is a reading, not a measurement.** The section lists terms that run one way, by
+  the party favoured (supplier or customer), rarest position first: a cap that limits one
+  party only, indemnities one party alone gives, an early exit one party alone holds, and the
+  vendor corpus's terms as `data/vendor-view.yaml` sorts them. Relay its note. It does not say
+  how much a term matters in this deal, and it covers only what the rubrics record: who may
+  assign freely, and an express bar on withholding disputed fees, are not read. Ask which
+  party the user is, if not said, before calling a line good or bad for them.
 - **Name the lens.** Services and technology agreements are read against signed agreements
   public companies filed since 2022; under `--nda-lens general` an NDA is read against
   ContractNLI's 607 NDAs (collected c. 2021), and the deal-NDA figures (standstill, term,
@@ -502,7 +527,7 @@ engine prints this caveat automatically — do not strip it when summarizing.
 Read `references/rebuild-recipe.md` and run it in order: the six fragment builders, the merge,
 the eighteen `build --into` splices (the merge writes only the fragments it is given, so they
 are part of every re-merge), then `validate`, the workbench build, `rebuild_check.py` and the
-tests. Expect 363 positions across 24 corpora. Bump the Version section below (mirrored in
+tests. Expect 365 positions across 24 corpora. Bump the Version section below (mirrored in
 `CHANGELOG.md`) on any release that changes shipped data, positions or engine behaviour.
 
 ## Integration notes
@@ -527,10 +552,11 @@ installed, skip its note and say plainly that the neighbouring job is outside th
 
 ## Version
 
-Canonical version for this skill: **v0.33.0**. `CHANGELOG.md` is the record of every
+Canonical version for this skill: **v0.34.0**. `CHANGELOG.md` is the record of every
 release (what changed, and the figures that moved) and must not contradict this line; read it
 there when the history matters, not here.
 
+- **v0.34.0** — 363 -> 365 positions across 24 corpora; no existing count moved. `brief --context`, with a deferring figure read from its one closer-fit lens and a withheld lens never a choice; `edgar-tech-cap-protects` and `edgar-tech-indemnity-direction` (which way a cap and the indemnities run); `review_contract.py` reads a seventeenth rubric against vendors' published terms and prints WHOSE SIDE.
 - **v0.33.0** — 355 -> 363 positions across 24 corpora; no existing count moved. Every exhibit of the 275 signed services and technology relationships read whole: force majeure and its details and concrete security obligations are indexed; four keyword-screened readings have a measured recall of 80% or more and are no longer floors (step-in, at 37%, and benchmarking stay floors); change control stays withheld. `review_contract.py` reads sixteen services rubrics.
 - **v0.32.0** — 279 -> 355 positions across 23 corpora; no older figure restated. Eleven later readings of the signed agreements and the licence and distribution lens; confidence graded by validation and screened readings read as floors; filed-agreement strata by year signed, filer side, omitted terms, filer industry and filer size; `query --context` and the LENSES gate; `review_contract.py` reads all fifteen services rubrics; per-lens routing, the workbench guide and the rebuild recipe moved to `references/`.
 - **v0.31.0** — first tagged public release; 234 -> 279 positions across 12 corpora: single-contract review, private-target deal terms, signed-agreement clauses, residuals and data terms; licence `AGPL-3.0-only`.

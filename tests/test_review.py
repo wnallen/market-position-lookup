@@ -61,7 +61,7 @@ class ReviewCase(unittest.TestCase):
 
 class TestPrepare(ReviewCase):
     def test_type_is_guessed_and_rubrics_named(self):
-        for name, kind, n in (("msa", "services", 16), ("nda", "nda", 2)):
+        for name, kind, n in (("msa", "services", 17), ("nda", "nda", 2)):
             run = self.run_dir(name, readings=False)
             with open(os.path.join(run, "manifest.json")) as fh:
                 m = json.load(fh)
@@ -271,7 +271,7 @@ class TestServices(ReviewCase):
         self.assertNotIn("excl-uncap-transition.uncapped_liability", f)
         # every position compared belongs to the reading's own corpus family
         for x in payload["findings"]:
-            if x["group"] in groups - {"categories", "terms", "clauses", "data"}:
+            if x["group"] in groups - {"categories", "terms", "clauses", "data", "vendor-paper"}:
                 self.assertTrue(x["position"].startswith("edgar-ex10-"), x["field"])
                 self.assertIn(x["position"], IX["positions"])
 
@@ -468,6 +468,72 @@ class TestServices(ReviewCase):
             self.assertIn("no quote behind it", short)
             self.assertIn("NOT LEGAL ADVICE", short)
             self.assertNotIn("Audit rights", short)       # an in-line term: counted, not listed
+
+    def test_the_contract_is_set_beside_vendors_published_terms(self):
+        payload, code = rc.build_review(self.run_dir("msa"))
+        self.assertEqual(code, 0)
+        f = self.by_field(payload)
+        mine = [x for x in payload["findings"] if x["group"] == "vendor-paper"]
+        self.assertTrue(mine)
+        for x in mine:
+            # every figure is the vendor corpus's, and every finding says which lens it is
+            self.assertEqual(IX["positions"][x["position"]]["corpus"], "vendor-terms-v1", x["field"])
+            self.assertEqual(x["lens"], "vendor-paper")
+            self.assertTrue(any("opening paper" in n for n in x["notes"]), x["field"])
+        self.assertIn("opening paper", payload["second_lens"])
+        # read against the document's own segment where that slice clears the gate
+        self.assertEqual(f["vendor-paper.unilateral_amendment"]["market"]["stratum"], "segment-enterprise")
+        self.assertEqual(f["vendor-paper.renewal_notice_days"]["contract"]["value"], 60)
+        self.assertEqual(f["vendor-paper.governing_law"]["contract"]["call"], "New York")
+        self.assertEqual(f["vendor-paper.output_ownership"]["status"], "not-applicable")
+        _, out, _ = cli("review", "--run", self.run_dir("msa"), "--md", "--brief")
+        self.assertIn("Second lens", out)
+
+    def test_a_vendor_paper_quote_or_number_not_in_the_text_is_not_counted(self):
+        run = self.run_dir("msa")
+
+        def spoil(r):
+            r["fields"]["arbitration"] = {"status": "present", "quote": "Any dispute shall be finally settled by binding arbitration."}
+            r["renewal_notice_days"] = 45
+            r["governing_law"] = "Delaware"
+        self.edit(run, "vendor-paper", spoil)
+        payload, _ = rc.build_review(run)
+        f = self.by_field(payload)
+        self.assertEqual(f["vendor-paper.arbitration"]["status"], "unverified")
+        self.assertNotIn("favours", f["vendor-paper.arbitration"])
+        self.assertIn("vendor-paper.arbitration", payload["quotes_not_found"])
+        self.assertIn("vendor-paper.renewal_notice_days", payload["numbers_dropped"])
+        self.assertNotIn("vendor-paper.renewal_notice_days", f)
+        self.assertNotIn("vendor-paper.governing_law", f)
+
+    def test_whose_side_a_term_is_on_is_read_from_its_direction(self):
+        run = self.run_dir("msa")
+        payload, _ = rc.build_review(run)
+        f = self.by_field(payload)
+        # the fixture's cap and indemnities run both ways: no side is taken
+        self.assertEqual(f["cap.protects"]["contract"]["call"], "mutual")
+        self.assertNotIn("favours", f["cap.protects"])
+        self.assertNotIn("favours", f["indemnity_direction"])
+        # a customer-side term present, and a customer-side term absent
+        self.assertEqual(f["vendor-paper.customer_tfc"]["favours"]["party"], "customer")
+        self.assertEqual(f["vendor-paper.dpa_available"]["favours"]["party"], "supplier")
+        self.edit(run, "terms", lambda r: (r["cap"].update(protects="supplier"),
+                                           r.update(supplier_ip_indemnity={"present": False})))
+        payload, _ = rc.build_review(run)
+        f = self.by_field(payload)
+        self.assertEqual(f["cap.protects"]["contract"]["call"], "supplier-only")
+        self.assertEqual(f["cap.protects"]["favours"]["party"], "supplier")
+        self.assertEqual(f["cap.protects"]["position"], "edgar-tech-cap-protects")
+        self.assertEqual(f["indemnity_direction"]["contract"]["call"], "customer-only")
+        self.assertEqual(f["indemnity_direction"]["favours"]["party"], "supplier")
+        self.assertEqual(payload["one_sided"]["supplier"],
+                         sum(1 for x in payload["findings"] if (x.get("favours") or {}).get("party") == "supplier"
+                             and x["section"] != "not_assessed"))
+        for flag in ((), ("--md",), ("--brief",)):
+            out = cli("review", "--run", run, *flag)[1]
+            self.assertIn("not a measurement", out)
+            self.assertRegex(out, "(?i)favours the supplier")
+            self.assertIn("Whose liability the cap limits", out)
 
     def test_text_and_markdown_carry_the_disclaimer(self):
         run = self.run_dir("msa")

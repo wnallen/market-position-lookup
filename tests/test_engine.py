@@ -336,7 +336,11 @@ class Cli(unittest.TestCase):
         # the same band on both lenses is not a divergence
         self.assertNotIn("LENS DIVERGENCE", run("query", "non-compete")[1])
         self.assertIn("another lens makes a different call",
-                      run("brief", "--ask", "audit rights")[1])
+                      run("brief", "--ask", "termination for convenience")[1])
+        # a figure that defers to one closer-fit lens is read from that lens, and the row says so
+        brief = run("brief", "--ask", "audit rights")[1]
+        self.assertIn("(edgar-ex10-audit-rights,", brief)
+        self.assertIn("read from the closer-fit lens", brief)
         floor = {pid for pid, p in IX["positions"].items() if qm.is_floor(IX, p)}
         fired = 0
         for pid, p in IX["positions"].items():
@@ -1212,6 +1216,82 @@ class Retrieval(unittest.TestCase):
         # a detail is reached by its own words
         self.assertEqual(qm.resolve(IX, "force majeure notice"), ["edgar-ex10-force-majeure-notice-required"])
         self.assertEqual(run("query", "force majeure", "--context", "signed")[0], 0)
+
+
+class LensAwareBrief(unittest.TestCase):
+    """`brief --context`, the closer-fit lens, and a lens the gate withholds (v0.34.0)."""
+
+    def rows(self, *args):
+        rc, out = run("brief", *args, "--json")
+        d = json.loads(out)
+        return rc, d, {r["input"]: r for r in d["rows"]}
+
+    def test_a_context_narrows_a_row_as_it_narrows_a_query_and_changes_no_figure(self):
+        rc, d, r = self.rows("--ask", "audit rights", "--ask", "termination for convenience",
+                             "--ask", "renewal notice=90 days", "--context", "signed")
+        self.assertEqual((rc, d["context"]), (0, "signed"))
+        self.assertEqual(r["audit rights"]["position"], "edgar-ex10-audit-rights")
+        self.assertEqual(r["termination for convenience"]["position"],
+                         "edgar-ex10-early-termination-for-convenience")
+        self.assertIn("in context 'signed'", r["termination for convenience"]["context_note"])
+        self.assertEqual(r["renewal notice=90 days"]["position"], "edgar-ex10-renewal-notice-magnitude")
+        # the figure is the one the position gives by its id, with no context
+        _, _, plain = self.rows("--ask", "edgar-ex10-audit-rights")
+        for k in ("prevalence", "wilson95", "n", "leverage"):
+            self.assertEqual(r["audit rights"][k], plain["edgar-ex10-audit-rights"][k])
+        self.assertIn("CONTEXT  signed", run("brief", "--ask", "audit rights", "--context", "signed")[1])
+
+    def test_lenses_that_each_state_a_figure_stay_the_users_choice(self):
+        rc, _d, r = self.rows("--ask", "renewal notice=90 days")
+        row = r["renewal notice=90 days"]
+        self.assertEqual((rc, row["gate"], row["concept"]), (5, "AMBIGUOUS", "renewal-notice-period"))
+        self.assertIn("signed", row["narrow_with_context"])
+        self.assertIn("--context", run("brief", "--ask", "renewal notice=90 days")[1])
+
+    def test_one_closer_fit_lens_is_followed_and_named(self):
+        _, _, r = self.rows("--ask", "audit rights")
+        row = r["audit rights"]
+        self.assertEqual(row["position"], "edgar-ex10-audit-rights")
+        self.assertEqual(row["followed_from"]["position"], "cuad-audit-rights")
+        # several closer lenses and no context: nothing is chosen, the row keeps its no-call
+        _, _, r = self.rows("--ask", "cuad-cap-on-liability")
+        self.assertEqual(r["cuad-cap-on-liability"]["position"], "cuad-cap-on-liability")
+        self.assertNotIn("followed_from", r["cuad-cap-on-liability"])
+        _, _, r = self.rows("--ask", "cuad-cap-on-liability", "--context", "vendor")
+        self.assertEqual(r["cuad-cap-on-liability"]["position"], "vendor-liability-cap")
+
+    def test_a_withheld_lens_is_never_a_choice_and_never_a_silent_swap(self):
+        gated = "edgar-tech-breach-notification-magnitude"
+        self.assertFalse(qm._states_a_figure(IX, gated, "all"), "fixture: this lens now clears the gate")
+        # by name: the one lens that can state a figure answers, and the row names the other
+        _, _, r = self.rows("--ask", "data breach notification=72 hours")
+        row = r["data breach notification=72 hours"]
+        self.assertEqual(row["position"], "vendor-breach-notification-magnitude")
+        self.assertEqual(row["lens_fallback"]["no_figure"], [gated])
+        self.assertIn("the only lens on this provision that can state a figure",
+                      run("brief", "--ask", "data breach notification=72 hours")[1])
+        # asked of the withheld lens itself: no figure, exit 5, and a pointer that is not a figure of its own
+        rc, _d, r = self.rows("--ask", gated + "=72 hours")
+        self.assertEqual((rc, r[gated + "=72 hours"]["gate"]), (5, "INSUFFICIENT"))
+        self.assertNotIn("p50", r[gated + "=72 hours"])
+        self.assertEqual(r[gated + "=72 hours"]["other_lenses"][0]["position"],
+                         "vendor-breach-notification-magnitude")
+
+    def test_a_bare_term_reads_the_provision_not_its_details(self):
+        _, _, r = self.rows("--ask", "SLA credits", "--context", "signed")
+        self.assertEqual(r["SLA credits"]["position"], "edgar-tech-sla-credits")
+        self.assertEqual(r["SLA credits"]["details_not_shown"], ["edgar-tech-sla-credits-sole-remedy"])
+
+
+class PartyDirection(unittest.TestCase):
+    def test_direction_positions_resolve_and_check(self):
+        self.assertEqual(qm.resolve(IX, "mutual cap"), ["edgar-tech-cap-protects"])
+        self.assertEqual(qm.resolve(IX, "one-way indemnity"), ["edgar-tech-indemnity-direction"])
+        # the plain question about a cap is not rerouted to its direction
+        self.assertNotIn("edgar-tech-cap-protects", qm.resolve(IX, "limitation of liability"))
+        rc, out = run("check", "edgar-tech-cap-protects", "supplier only")
+        self.assertEqual(rc, 0)
+        self.assertIn("'supplier-only'", out)
 
 
 if __name__ == "__main__":

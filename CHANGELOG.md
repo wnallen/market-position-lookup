@@ -5,6 +5,34 @@ figures that moved. The canonical current version is the one named in `SKILL.md`
 name two working files, `references/corpus-roadmap.md` and `references/corpus-candidates.md`,
 that were not published; the candidates table in `README.md` carries their conclusions.
 
+- **after v0.35.0** (2026-12-24) — signed agreements: four new public buyers, 40 to 45 cases.
+  No figure, gate or position changed; 21 `vendor-*` positions gained cases under SIGNED
+  AGREEMENTS and `vendor Microsoft` now has WHAT THEY SIGNED. Named cases, never a rate.
+
+  - *New York OGS*, the manufacturer umbrella contract (Award 22802): a buyer-drafted master.
+    OGS publishes the form with the contractor's name blank and lists 182 contractors on it;
+    no executed copy was read, so nothing is counted across copies. Scored for the cloud lot,
+    where the cap rises with the data's risk class.
+  - *Virginia VITA × Microsoft* (Enterprise Agreement, VA-230825-MCS): the vendor's own
+    agreement with a two-item amendment. Two departures quoted: public records carved out of
+    confidentiality, and licence audits under the State's IT policies.
+  - *Virginia VITA × Everlaw* (SaaS contract, VA-221206-EI): the State's own paper. Cap of
+    twice the contract value per incident, 48-hour incident notice, exit on 30 days.
+  - *Sourcewell* software contract (RFP 060624): 13 signed copies compared. The contract leaves
+    software terms to the supplier's agreement with each buyer, so most fields are absent;
+    seven variations are quoted from five suppliers' copies (Konica Minolta, Hyland, Precision
+    Task Group, GTY, Tyler).
+  - *Washington DES* addendum to the NASPO cloud master (contract 12425): 13 signed copies
+    compared. It adds a generative AI section, 72-hour incident notice and a bar on training
+    without written authorization; fields the master agreement governs are scored unclear.
+
+  Read once, by one reader; every quote was matched mechanically against the text of its
+  source and `adopted_in` counts are floors. The VITA contracts and two Sourcewell copies are
+  scans read through OCR. New keys (`supplier_variations`, `published_as`, `contra_source`,
+  `master_agreement`, `adopted_in` on a notable term) are described in the file's header.
+  *Not done:* VITA's portal was listed only in part (112 contract pages); Sourcewell's other
+  solicitations and OGS's other awards were not listed.
+
 - **v0.35.0** (2026-12-24) — an issues list written the way a negotiator writes it: sentences
   are matched, a figure goes to the provision that measures it, and the user's seat sets each
   row's side. 365 positions, 24 corpora. No count, percentage, gate or leverage call moved.

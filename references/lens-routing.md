@@ -326,7 +326,8 @@ report on most positions, `segment-prosumer` on none).
 A REFERENCE FORMS block lists what the Common Paper and Bonterms standard forms do on the same
 point: mention it as a committee default, never as a vendor, never as part of the percentage. A
 SIGNED AGREEMENTS block lists executed contracts from public procurement records (Texas DIR with
-AWS, Oracle and Cisco; NASPO master agreements signed by dozens of suppliers) and from SEC-filed
+AWS, Oracle and Cisco; NASPO master agreements signed by dozens of suppliers; New York OGS, Virginia
+VITA, Sourcewell and Washington DES contracts) and from SEC-filed
 exhibits (tagged "SEC-filed exhibit" with the filing year; figures the filer omitted show as `[***]`
 and must be reported as omitted, never estimated; several are a decade old, so give the year): these
 are negotiated OUTCOMES for named parties — quote them as "the State of Texas's contract with AWS

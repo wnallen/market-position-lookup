@@ -1,5 +1,6 @@
 # Executed agreements: NEGOTIATED OUTCOMES for named parties. Two sources: public procurement
-# records (Texas DIR, NASPO) and exhibits filed on SEC EDGAR (records carrying `filing`).
+# records (Texas DIR, NASPO, New York OGS, Virginia VITA, Sourcewell, Washington DES) and
+# exhibits filed on SEC EDGAR (records carrying `filing`).
 # Every other vendor record in this repository is OPENING paper (a vendor's published standard
 # terms). These are what a large public buyer and a vendor actually signed, published as
 # procurement records. They are individual cases: never vendor-corpus records, never in a
@@ -36,6 +37,17 @@
 # `state_addenda` on a buyer-master record summarises the participating addenda States signed
 # under it: how many were readable, how many add a liability cap for the supplier, and the
 # distinct cap wordings found (a mechanical screen; floors, never a rate across States).
+# `supplier_variations` on a buyer-master record quotes wording found in a named supplier's
+# copy that departs from the master text (each quote is in that copy; the list is what was
+# noticed in one reading, not a full comparison). A `notable_terms` item on a buyer-master
+# record may carry its own `adopted_in`, counted as for a field.
+# `published_as: contract form` marks a buyer-master the buyer publishes only as the form every
+# contractor signs (New York OGS): no executed copy was read, so it has no `signed_copies` or
+# `adopted_in`; `contractors_listed` is the buyer's own list of holders, not a count of copies
+# read. `contra_source` names the document a `contra_quote` comes from when it is not the
+# `quote_source`. `master_agreement` names the cooperative master a participating addendum
+# sits under. Scanned copies (the VITA contracts, two Sourcewell copies) were read by OCR and
+# say so in `notes`; their quotes match the OCR text.
 agreements:
 - agreement: Texas DIR × Amazon Web Services (DIR-CPO-5172)
   kind: vendor-negotiated
@@ -6251,3 +6263,870 @@ agreements:
     would bar training, but training is not mentioned. SOW 1 lists phone support in Normal Business Hours while clause 7.5
     gives 24/7 Tier 1 support; the agreement governs unless a SOW invokes Section 2. SOW 1 also shows a 6-month "Minimum Duration"
     for the system without explaining its effect on the 30-day termination right.'
+- agreement: New York OGS Information Technology Umbrella Contract, Manufacturer Based (Award 22802)
+  kind: buyer-master
+  buyer: New York State Office of General Services (centralized contract for State agencies and other Authorized Users)
+  contract_id: Group 73600, Award 22802
+  contract_page: https://ogs.ny.gov/award-22802
+  published_as: contract form
+  contractors_listed: 182
+  contractors_on_2025_amendment: 182
+  contractor_list:
+    title: Contractor Matrix (tab 'Contract Version by Contractor', updated 09/11/2026)
+    url: https://online.ogs.ny.gov/purchase/snt/awardnotes/7360022802ContractorMatrix.xlsx
+  retrieved: '2026-12-24'
+  documents:
+  - name: contract
+    title: Base Contract (Second Periodic Recruitment Terms and Conditions)
+    url: https://online.ogs.ny.gov/purchase/snt/awardnotes/7360022802TC_PRB02.pdf
+  - name: appendix-b
+    title: Appendix B - General Specifications (September 2021)
+    url: https://online.ogs.ny.gov/purchase/snt/awardnotes/7360022802AppendixB_PRB02.pdf
+  - name: appendix-a
+    title: Appendix A - Standard Clauses For NYS Contracts (June 2023)
+    url: https://online.ogs.ny.gov/purchase/snt/awardnotes/7360022802AppendixA_0623.pdf
+  - name: amendment-2025
+    title: 2025 Amendment
+    url: https://online.ogs.ny.gov/purchase/snt/awardnotes/7360022802Amendment2025.pdf
+  license: public procurement record (State of New York); brief excerpts for audit
+  document_date: Second Periodic Recruitment terms (solicitation advertised June 17, 2021; Appendix B dated September 2021);
+    2025 Amendment extends the term through November 29, 2030
+  governing_law: New York
+  structure: 'One centralized contract in the same words for every manufacturer, with four lots (1 Software, 2 Hardware, 3
+    Cloud, 4 Implementation). OGS publishes it as a form with the contractor''s name left blank ("PMXXXXX / CONTRACTOR NAME")
+    and does not publish the executed copies, so no wording was counted across copies: the Contractor Matrix lists 182 contractors
+    and marks all 182 as on the 2025 Amendment set of terms. Supplier-specific material is confined to Appendix D (contractor
+    and reseller information), Appendix E (pricing) and Appendix J.1 (insurance), none of which carries a scored term. An
+    Authorized User buys by RFQ, and a contractor may propose additional or alternative terms only in its RFQ response.'
+  order_of_precedence:
+    statement: Appendix A (the State's standard clauses) controls, then the amendments, then the base contract, then Appendix
+      B (general specifications). A contractor's additional terms in an Authorized User Agreement are void so far as they
+      are less favourable than Appendix A or the termination, security, indemnification and limitation of liability clauses
+      of Appendix B.
+    quote: no additional or alternative term and condition shall be valid or binding on the Authorized User to the extent
+      that such additional or alternative term and condition is less favorable to the Authorized User than, or conflicts with,
+      any of the following provisions
+    quote_source: appendix-b
+  fields:
+    liability_cap:
+      status: present
+      quote: shall be limited to direct damages, as finally assessed, in an amount as set forth in the chart below
+      quote_source: appendix-b
+    cap_basis: greater-of
+    auto_renewal:
+      status: present
+      quote: For Lot 3 – Cloud, Contractor may offer automatic renewal of Maintenance/support.
+      quote_source: contract
+    renewal_notice_days: 30
+    customer_tfc:
+      status: present
+      quote: an Authorized User may terminate an Authorized User Agreement at any time for convenience upon sixty (60) calendar
+        days written notice or other specified time period of at least sixty calendar days without penalty or other early
+        termination charges due
+      quote_source: appendix-b
+    unilateral_amendment:
+      status: absent
+      contra_quote: The Contract may be modified or amended only upon mutual written agreement of the Commissioner and Contractor.
+      contra_source: appendix-b
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: The Contractor will also defend, indemnify and hold the Authorized Users harmless from and against any and all
+        damages, expenses (including reasonable attorneys' fees), claims, judgments, liabilities and costs in any action for
+        infringement of a patent, copyright, trademark, trade secret or other proprietary right
+      quote_source: appendix-b
+    warranty_disclaimer:
+      status: unclear
+    dpa_available:
+      status: present
+      quote: Contractor is responsible for providing physical and logical security for all Data, infrastructure (e.g. hardware,
+        networking components, physical devices), and software related to the services the Contractor is providing under the
+        Authorized User Agreement.
+      quote_source: contract
+    publicity_rights:
+      status: absent
+      contra_quote: referring to an awarded Contract must be reviewed and approved by the Commissioner prior to issuance
+      contra_source: appendix-b
+    customer_data_training:
+      value: opt-in
+      quote: Contractor is prohibited from Data Mining, cross tabulating, monitoring Authorized User’s Data usage and/or access,
+        or performing any other Data analytics other than those agreed to within the Authorized User Agreement.
+      quote_source: contract
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: unclear
+    sla_credits_sole_remedy:
+      status: unclear
+    breach_notification:
+      status: present
+      quote: by telephone as soon as possible from the time the Contractor confirms Data Breach
+      quote_source: contract
+    suspension_right:
+      status: absent
+    renewal_price_increase_cap:
+      status: absent
+    model_deprecation_notice:
+      status: not-applicable
+    beta_carveout:
+      status: absent
+  notable_terms:
+  - topic: Cloud liability cap rises with the risk class of the data
+    what: 'For Lot 3 the cap is the greater of a multiple of twelve months'' charges and a dollar floor, in three steps by
+      the classification of the data in the purchase order: 2 times or $2,000,000 (low risk), 3 times or $5,000,000 (moderate),
+      5 times or $10,000,000 (high).'
+    quote: 5 times the Charges or $10,000,000
+    quote_source: appendix-b
+  - topic: Software and hardware cap
+    what: For Lots 1 and 2 the cap is the greater of twice the amount paid in the prior twelve months for the products in
+      the claim and $1,000,000; Lot 4 (implementation) has the same multiple with a $2,000,000 floor.
+    quote: an amount equal to two (2) times the amount paid or required to be paid for the Products and services, or parts
+      thereof forming the basis of the Authorized User’s claim during the prior 12-month period or (ii) one million dollars
+      ($1,000,000), whichever is greater
+    quote_source: appendix-b
+  - topic: Infringement and injury indemnities sit outside the cap
+    what: The caps apply 'except as otherwise set forth' in the two indemnity clauses; the indemnity for death, injury and
+      property damage is expressly 'without limitation'.
+    quote: shall fully defend, indemnify and hold harmless the Authorized Users from such suits, actions, damages and costs
+      of every name and description without limitation
+    quote_source: appendix-b
+  - topic: No binding arbitration
+    what: The State's standard clauses bar binding arbitration of disputes and send them to New York courts.
+    quote: may not be submitted to binding arbitration (except where statutorily authorized)
+    quote_source: appendix-a
+  - topic: No pass-through terms for cloud
+    what: Only the contractor's own terms may be put to the Authorized User for a cloud solution.
+    quote: no passthrough terms and conditions are allowed from Subcontractors or other entities
+    quote_source: contract
+  - topic: Authorized User owns the data
+    what: Ownership of data is stated without qualification, with access for 60 days after the agreement ends.
+    quote: The Authorized User shall own all right, title and interest in Data.
+    quote_source: contract
+  - topic: Software and hardware warranties exclude implied warranties
+    what: The buyer's own warranty clause, which is headed for Lots 1, 2 and 4, makes its express warranties exclusive.
+    quote: To the extent permitted by law, these warranties are exclusive and there are no other express or implied warranties
+      or conditions, including warranties or conditions of merchantability and fitness for a particular purpose.
+    quote_source: appendix-b
+  notes: 'Read as ''what the manufacturer agreed to'' in a buyer-drafted government contract, from the form OGS publishes
+    and not from a signed copy; an individual contractor''s executed copy was not seen and could differ. Where the lots differ,
+    fields are scored for Lot 3 - Cloud. auto_renewal: the contract does not make anything renew; it permits a cloud contractor
+    to offer automatic renewal of maintenance/support, which the Authorized User can stop by written notice 30 days before
+    the anniversary, and it forbids automatic renewal of maintenance for software and hardware. Scored present because the
+    buyer accepts the mechanism for cloud. warranty_disclaimer: Appendix B s.59(i) excludes implied warranties, but s.59 is
+    headed for Lots 1, 2 and 4; a cloud solution takes the manufacturer''s own warranties and service levels, which were not
+    read, so the cloud position is unclear. liability_supercap: the cloud cap is one general cap that rises with the data''s
+    risk class, not a separate higher cap for a class of claim, so absent. customer_data_training: borderline between opt-in
+    and no-training; the contractor may not access data except to provide the service, and data mining (defined to include
+    machine learning) is barred unless agreed in the Authorized User Agreement. No clause is addressed to AI, so the AI-only
+    fields are not applicable. sla_commitment and sla_credits_sole_remedy: a cloud solution must conform to the manufacturer''s
+    service level agreements and credits, which are per-product documents and were not read. breach_notification: no hours
+    are fixed; an Authorized User may set a maximum time in its RFQ. suspension_right: only the State may suspend activity
+    under the contract; during any suspension of service the Authorized User keeps access to its data. renewal_price_increase_cap:
+    prices are not-to-exceed prices on an OGS-approved price list and Appendix C lets a contractor raise a price where the
+    manufacturer''s list price rises, with no stated limit. dpa_available: there is no separate DPA; the Lot 3 data terms
+    and Appendix F (security and privacy mandates, not read) do that work, scored present as the functional equivalent. Appendix
+    A was read in its June 2023 edition, which the 2025 Amendment puts first in the order of precedence. Read once by one
+    reader, with every quote checked mechanically against the text of the PDFs; no second reading.'
+- agreement: Virginia VITA × Microsoft (Enterprise Agreement, VA-230825-MCS)
+  kind: vendor-negotiated
+  buyer: Virginia Information Technologies Agency, on behalf of the Commonwealth of Virginia
+  vendor: Microsoft
+  corpus_vendor: Microsoft
+  contract_id: VA-230825-MCS
+  contract_page: https://vita.cobblestonesystems.com/public/ContractDetails.aspx?cid=2121
+  retrieved: '2026-12-24'
+  documents:
+  - name: agreement
+    title: VA-230825-MCS.pdf (program signature form, Enterprise Agreement State and Local, amendment CTM)
+    url: https://vita.cobblestonesystems.com/public/ViewFile.aspx?fid=20931&cid=2121
+  license: public procurement record (Commonwealth of Virginia); brief excerpts for audit
+  document_date: signed 8/22/23 by VITA; countersigned by Microsoft and effective Aug-25-2023
+  governing_law: Virginia (the agreement says the laws of Customer's state)
+  order_of_precedence:
+    statement: 'Microsoft''s own order: the Enterprise Agreement, then any Enrollment, the Product Terms, the Online Services
+      Terms and orders; an amendment controls over the document it amends.'
+    quote: (1) this Enterprise Agreement, (2) any Enrollment, (3) the Product Terms, (4) the Online Services Terms, (5) orders
+      submitted under this Agreement
+    quote_source: agreement
+  fields:
+    liability_cap:
+      status: present
+      quote: limited to direct damages finally awarded in an amount not to exceed the amounts Enrolled Affiliate paid for
+        the applicable Products during the term of this Agreement
+      quote_source: agreement
+    cap_basis: fees-paid
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: present
+      quote: Either party may terminate this Agreement, without cause, upon 60 days’ written notice.
+      quote_source: agreement
+    unilateral_amendment:
+      status: present
+      quote: except that Microsoft may change the Product Terms and the Use Rights from time to time in accordance with the
+        terms of this Agreement
+      quote_source: agreement
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: misappropriates a trade secret or directly infringes a patent, copyright, trademark
+      quote_source: agreement
+    warranty_disclaimer:
+      status: present
+      quote: Microsoft provides no other warranties or conditions and disclaims any other express, implied, or statutory warranties,
+        including warranties of quality, title, non-infringement, merchantability, and fitness for a particular purpose.
+      quote_source: agreement
+    dpa_available:
+      status: present
+      quote: The Use Rights include the Product-Specific License Terms, the License Model terms, the Universal License Terms,
+        the Data Protection Terms, and the Other Legal Terms.
+      quote_source: agreement
+    publicity_rights:
+      status: absent
+    customer_data_training:
+      value: unclear
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: present
+      quote: Microsoft warrants that each Online Service will perform in accordance with the applicable SLA during the Enterprise’s
+        use.
+      quote_source: agreement
+    sla_credits_sole_remedy:
+      status: present
+      quote: The remedies above are the Enterprise’s sole remedies for breach of the warranties in this section.
+      quote_source: agreement
+    breach_notification:
+      status: unclear
+    suspension_right:
+      status: unclear
+    renewal_price_increase_cap:
+      status: unclear
+    model_deprecation_notice:
+      status: not-applicable
+    beta_carveout:
+      status: present
+      quote: free, trial, pre-release, or beta products
+      quote_source: agreement
+  departures:
+  - topic: Public records carved out of confidentiality
+    what: 'The amendment adds a fifth exclusion to Microsoft''s definition of Confidential Information: a public record under
+      Virginia''s Freedom of Information Act that is not within the procurement exemption.'
+    quote: Section 2.2-3701 of the Code of Virginia
+    quote_source: agreement
+  - topic: Licence audits follow the State's IT policies
+    what: Microsoft's right to verify licence compliance is made subject to VITA's published policies and standards as well
+      as to applicable law.
+    quote: to the extent permitted by applicable law and in accordance with applicable policies
+    quote_source: agreement
+  notable_terms:
+  - topic: The customer's own state law governs
+    what: Microsoft's state and local government form takes the customer's law and its dispute resolution statutes; nothing
+      sends disputes to Washington State or to arbitration.
+    quote: The terms of this Agreement will be governed by the laws of Customer’s state, without giving effect to its conflict
+      of laws.
+    quote_source: agreement
+  - topic: Exit for non-appropriation
+    what: An Enrolled Affiliate may end the agreement or an enrollment without penalty if funds are not appropriated.
+    quote: without liability, penalty or further obligation to make payments if funds to make payments under the Agreement
+      or Enrollment are not appropriated or allocated
+    quote_source: agreement
+  - topic: Online services capped at twelve months' fees per incident
+    what: Within the general cap, liability for an online service is limited per incident to what was paid for that service
+      in the preceding twelve months.
+    quote: will not exceed the amount Enrolled Affiliate paid for the Online Service during the 12 months before the incident
+    quote_source: agreement
+  - topic: Customer Data stays inside the cap
+    what: Confidentiality, defence obligations and IP violations are uncapped, but liability related to Customer Data is expressly
+      kept within the cap and the exclusion of indirect damages.
+    quote: except for all liability related to Customer Data, which will remain subject to the limitations and exclusions
+      above
+    quote_source: agreement
+  - topic: Later changes to use rights do not bite mid-term
+    what: For subscription products, a materially adverse change to the use rights published after the subscription starts
+      does not apply during the enrollment term.
+    quote: after the start of the subscription term will not apply to any licenses for that Product acquired during the applicable
+      Enrollment term
+    quote_source: agreement
+  - topic: Licence audit true-up at 125% of list
+    what: If an audit finds unlicensed use of 5% or more, the customer pays the audit cost and buys the missing licences at
+      a premium.
+    quote: Such licenses will be obtained at 125% of the price, based on the then-current price list.
+    quote_source: agreement
+  notes: 'Signed bundle read = Microsoft''s Enterprise Agreement for state and local government (form EA2020 Agr Gov (US)
+    SLG, Oct 2019; 11 pages) with a two-item amendment (CTM) and the signature form, in one scanned PDF. The scan was read
+    through OCR and each quote was checked mechanically against the OCR text; quotes were chosen where the OCR is clean. The
+    Product Terms, Online Services Terms, SLA and data protection terms are incorporated by reference from Microsoft''s site
+    and were not read, and the enrollments under this agreement (for example VA-260201-MEA on the same portal) were not scored.
+    auto_renewal: the agreement runs until terminated and each enrollment has its own term, so nothing read renews automatically.
+    customer_tfc: termination without cause stops new enrollments; existing enrollments run to term. cap_basis: fees paid
+    for the product in the claim over the whole term, with a twelve-month per-incident limit for online services. liability_supercap:
+    absent; the exceptions leave some classes uncapped, which is not a higher cap. sla_commitment: scored present because
+    Microsoft warrants performance to the incorporated SLA; the percentage is in the unread SLA. customer_data_training, breach_notification
+    and suspension_right depend on the unread online terms and data protection terms; renewal_price_increase_cap depends on
+    the enrollment. departures: the amendment''s two changes are the only negotiated movement found; everything else is Microsoft''s
+    government form as published, and the notable terms are quoted from that form.'
+- agreement: Virginia VITA × Everlaw (Software-as-a-Service Contract, eDiscovery, VA-221206-EI)
+  kind: buyer-paper
+  buyer: Virginia Information Technologies Agency, on behalf of the Commonwealth of Virginia
+  vendor: Everlaw
+  contract_id: VA-221206-EI
+  contract_page: https://vita.cobblestonesystems.com/public/ContractDetails.aspx?cid=2095
+  retrieved: '2026-12-24'
+  documents:
+  - name: contract
+    title: VA-221206-EI Everlaw Master Contract eDiscovery.pdf
+    url: https://vita.cobblestonesystems.com/public/ViewFile.aspx?fid=20081&cid=2095
+  - name: sla-exhibit
+    title: VA-221206-EI Everlaw Exhibit I Supplier Performance Measures.docx
+    url: https://vita.cobblestonesystems.com/public/ViewFile.aspx?fid=20054&cid=2095
+  - name: dpa-exhibit
+    title: VA-221206-EI Everlaw Exhibit K Data Processing Addendum.docx
+    url: https://vita.cobblestonesystems.com/public/ViewFile.aspx?fid=20055&cid=2095
+  license: public procurement record (Commonwealth of Virginia); brief excerpts for audit
+  document_date: effective December 6, 2022
+  governing_law: Virginia
+  order_of_precedence:
+    statement: The contract document controls, then Exhibit A (requirements), then the remaining exhibits (Everlaw's SLA,
+      acceptable use policy and data processing addendum among them), then any order or statement of work.
+    quote: 'the following order of precedence shall apply: this Contract document, Exhibit A, the remaining exhibits, and
+      then any individual order or SOW'
+    quote_source: contract
+  fields:
+    liability_cap:
+      status: present
+      quote: shall not exceed, in aggregate, twice the value of the Contract
+      quote_source: contract
+    cap_basis: other
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: present
+      quote: VITA may terminate this Contract, in whole or in part, at any time and for any reason upon not less than 30 calendar
+        days prior written notice to Supplier.
+      quote_source: contract
+    unilateral_amendment:
+      status: absent
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: any actual or alleged infringement or misappropriation of any third party's intellectual property rights by any
+        of the Supplier-provided products or services
+      quote_source: contract
+    warranty_disclaimer:
+      status: absent
+    dpa_available:
+      status: present
+      quote: Supplier may appoint Sub-processors to process Authorized User Data in accordance with Exhibit K (Data Processing
+        Addendum).
+      quote_source: contract
+    publicity_rights:
+      status: absent
+      contra_quote: No Party may use the name of the other Party or refer to the other Party, directly or indirectly, in any
+        press release or formal advertisement without receiving prior written consent of the other Party.
+      contra_source: contract
+    customer_data_training:
+      value: not-addressed
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: present
+      quote: the Application will have a Monthly Availability of at least 99.5% of the time in any calendar month
+      quote_source: sla-exhibit
+    sla_credits_sole_remedy:
+      status: absent
+      contra_quote: the Authorized User may obtain the non-exclusive remedies set forth in Exhibit I of this Contract
+      contra_source: contract
+    breach_notification:
+      status: present
+      quote: Supplier agrees to provide written notice within 48 hours to VITA of all incidents that threaten the security
+        of the Commonwealth's Content
+      quote_source: contract
+    breach_notification_hours: 48
+    suspension_right:
+      status: present
+      quote: Supplier reserves the right to suspend Authorized User’s access to the Application for any of the reasons stated
+        in (A) or (B) above.
+      quote_source: contract
+    renewal_price_increase_cap:
+      status: present
+      quote: Supplier agrees that it will not request an increase in the fees during the first twelve (12) month period following
+        the Effective Date and will not request an increase in the fees more than once in any subsequent twelve (12) month
+        period thereafter.
+      quote_source: contract
+    model_deprecation_notice:
+      status: not-applicable
+    beta_carveout:
+      status: absent
+  notable_terms:
+  - topic: Cap is per incident and has two carve-outs
+    what: Twice the contract value applies per incident; wilful misconduct, fraud and recklessness, and negligent injury or
+      property damage, sit outside it. Indemnity obligations are inside the cap.
+    quote: This limitation will apply on a per-incident basis; it being understood that multiple losses stemming from the
+      same root cause constitute a single incident.
+    quote_source: contract
+  - topic: The supplier cannot terminate
+    what: The State may terminate for convenience on 30 days' notice; the supplier has no termination right at all, and its
+      remedy for non-payment is the State's prompt payment statute.
+    quote: In no instance will termination by Supplier be considered.
+    quote_source: contract
+  - topic: SLA exhibit says sole remedy; the contract says otherwise
+    what: Everlaw's SLA exhibit keeps its standard sole-remedy sentence, but the contract body, which ranks above the exhibits,
+      calls the credits non-exclusive, lets the Authorized User terminate without penalty in any month a credit is due and
+      adds repair, replace or refund.
+    quote: This SLA is the sole and exclusive remedy for any failure by Supplier to meet the SLO.
+    quote_source: sla-exhibit
+  - topic: Termination right on any credit month
+    what: Eligibility for a single service credit lets the Authorized User terminate the order.
+    quote: Authorized User may terminate the order or SOW without penalty upon written notice to Supplier
+    quote_source: contract
+  - topic: Vendor's acceptable use policy accepted, with an exit if it changes
+    what: The State agrees to Everlaw's AUP as an exhibit; the contract controls on conflict, and if Everlaw materially revises
+      the AUP and will not rescind or waive the revision within 30 days, VITA may terminate without liability.
+    quote: In the event of a conflict between this Contract and the AUP, the Contract shall control;
+    quote_source: contract
+  - topic: Price changes by request and agreement only
+    what: After the first year Everlaw may ask for a price adjustment once in twelve months; the parties must agree it, and
+      a change reaches an order only 60 days after written notice.
+    quote: Supplier and VITA will work in good faith to agree on an appropriate change in pricing.
+    quote_source: contract
+  - topic: Customer owns its content
+    what: Content and paid-for customizations belong to the Authorized User.
+    quote: are and shall remain the sole and exclusive property of Authorized User
+    quote_source: contract
+  - topic: Fitness for purpose warranted
+    what: Because the application was bought through an RFP, the supplier warrants fitness for the purposes stated there;
+      there is no disclaimer of implied warranties.
+    quote: Application shall be fit for the particular purposes specified by VITA in the RFP and in this Contract
+    quote_source: contract
+  notes: 'The State''s SaaS contract template ("Master Contract Template for RFPs"), negotiated with and signed by Everlaw;
+    fields are read as what the supplier agreed to. Everlaw is not in the vendor corpus, so there is no opening position beside
+    it. Three documents were read: the 47-page contract (a scan, read through OCR, each quote checked mechanically against
+    the OCR text), Exhibit I (Everlaw''s SLA and support terms) and Exhibit K (the data processing addendum); Exhibit F (acceptable
+    use policy) was read for suspension and amendment wording only, and Modification 1 and the pricing, requirements and statement-of-work
+    exhibits were not scored. customer_tfc: the quoted sentence is VITA''s right over the contract; the next sentence gives
+    each Authorized User the same right over an order or statement of work on the same 30 days'' notice. auto_renewal: only
+    VITA may renew, by written notice, for up to two one-year periods. unilateral_amendment: absent for the contract; the
+    supplier can revise its AUP, subject to the exit described under notable terms. warranty_disclaimer: none; the contract
+    adds express warranties including fitness for purpose. customer_data_training: neither the contract nor Exhibit K speaks
+    of training models; Exhibit K lets the supplier de-identify or aggregate Authorized User Data and lists improving the
+    application among the processing purposes. liability_supercap: absent; the carve-outs are uncapped, not a higher cap.
+    sla_credits_sole_remedy: absent because the contract body outranks the exhibit that says sole remedy. breach_notification:
+    48 hours in the contract for incidents and for breaches of personal information; Exhibit K says without undue delay. suspension_right:
+    the supplier may suspend an Authorized User''s access for a security risk or unlawful use, with no notice period stated.
+    renewal_price_increase_cap: borderline; there is no percentage, but fees are fixed for the first year and can rise afterwards
+    only by agreement with VITA, at most once a year, which is scored as a price lock. Read once by one reader; no second
+    reading.'
+- agreement: 'Sourcewell Software Solutions and Related Services contract (RFP #060624)'
+  kind: buyer-master
+  buyer: Sourcewell (a Minnesota local government unit and service cooperative), for the public entities that buy through
+    its cooperative contracts
+  signed_copies: 13
+  suppliers:
+  - Adroit Staffing, LLC
+  - Collective Data, Inc.
+  - GTY Technology Holdings Inc. (Euna Solutions)
+  - Hyland Software, Inc.
+  - Konica Minolta Business Solutions U.S.A., Inc.
+  - MGT Consulting of America, LLC (MGT Impact Solutions, LLC)
+  - Off Duty Management, Inc.
+  - Precision Task Group, Inc.
+  - PSD Citywide (US), Inc.
+  - Quicket Solutions, Inc.
+  - TMA Systems, LLC
+  - Tyler Technologies, Inc.
+  - Vertosoft, LLC
+  extracted_from:
+    supplier: Adroit Staffing, LLC
+    contract_id: 060624-ASL
+    url: https://files.sourcewell.org/public/Shared%20Documents/Solicitations/10919/00006571/Contract%20Documents/Adroit%20Staffing%20Contract%20060624.pdf
+  portfolio_page: https://www.sourcewell-mn.gov/solicitations/10919
+  retrieved: '2026-12-24'
+  license: public procurement record (Sourcewell, Minnesota); brief excerpts for audit
+  document_date: contract form Rev. 3/2022; awards ratified by the Sourcewell board 11/19/2024; each contract expires October
+    25, 2028
+  governing_law: Minnesota (a Participating Entity's order is governed by the law that entity chooses)
+  structure: 'A Sourcewell-drafted contract of 22 articles signed by each awarded supplier, followed in the same file by that
+    supplier''s proposal, which is incorporated but ranks below Articles 1-22. It is a framework for cooperative purchasing:
+    it sets the term, pricing ceiling, reporting and administrative fee, insurance and a general indemnity, and leaves software
+    terms (licence, liability, data, service levels) to the supplier''s own agreement with each Participating Entity, provided
+    those terms are never less favourable than the contract. Two of the 13 files have no usable text layer (GTY Technology
+    is a scan; the Vertosoft file''s text layer is scrambled) and were read through OCR of the contract pages only.'
+  fields:
+    liability_cap:
+      status: absent
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: present
+      quote: Sourcewell or Supplier may cancel this Contract at any time, with or without cause, upon 60 days’ written notice
+        to the other party.
+      quote_source: master
+      adopted_in: 13
+    unilateral_amendment:
+      status: absent
+      contra_quote: Any amendment to this Contract must be in writing and will not be effective until it has been duly executed
+        by the parties.
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: absent
+    warranty_disclaimer:
+      status: absent
+      contra_quote: are free from defects in design, materials, and workmanship
+    dpa_available:
+      status: absent
+    publicity_rights:
+      status: present
+      quote: Sourcewell grants to Supplier a royalty-free, worldwide, non-exclusive right and license to use the trademark(s)
+        provided to Supplier by Sourcewell in advertising and promotional materials for the purpose of marketing Sourcewell’s
+        relationship with Supplier.
+      quote_source: master
+      adopted_in: 13
+    customer_data_training:
+      value: not-addressed
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: absent
+    sla_credits_sole_remedy:
+      status: not-applicable
+    breach_notification:
+      status: absent
+    suspension_right:
+      status: absent
+    renewal_price_increase_cap:
+      status: absent
+    model_deprecation_notice:
+      status: not-applicable
+    beta_carveout:
+      status: absent
+  notable_terms:
+  - topic: General indemnity with no cap
+    what: The supplier indemnifies Sourcewell and its Participating Entities for claims arising from any act or omission in
+      performance; the contract has no limitation of liability article.
+    quote: harmless from any claims or causes of action, including attorneys’ fees incurred by Sourcewell or its Participating
+      Entities, arising out of any act or omission in the performance of this Contract by the Supplier or its agents or employees
+    quote_source: master
+    adopted_in: 10
+  - topic: Negotiated order terms can only improve on the contract
+    what: A Participating Entity and the supplier may add terms to an order, but never terms less favourable to the entity.
+    quote: Any negotiated additional terms and conditions must never be less favorable to the Participating Entity than what
+      is contained in this Contract.
+    quote_source: master
+    adopted_in: 13
+  - topic: Contract outranks the supplier's proposal
+    what: The supplier's proposal (with any licence terms in it) is attached but yields to the 22 articles.
+    quote: the terms of Articles 1-22 will govern
+    quote_source: master
+    adopted_in: 12
+  - topic: Orders end for non-appropriation or change of law only
+    what: A Participating Entity's stated right to terminate an order is limited to loss of funding and legal prohibition;
+      there is no order-level termination for convenience.
+    quote: 'Participating Entities may terminate an order, in whole or in part, immediately upon notice to Supplier in the
+      event of any of the following events:'
+    quote_source: master
+    adopted_in: 13
+  - topic: Publicity needs approval
+    what: Beside the mutual trademark licence, publicity about the contract needs prior written approval and direct marketing
+      to Participating Entities needs Sourcewell's approval.
+    quote: Any publicity regarding the subject matter of this Contract must not be released without prior written approval
+      from the Authorized Representatives.
+    quote_source: master
+    adopted_in: 13
+  - topic: Order law and venue chosen by the buyer
+    what: The contract is under Minnesota law, but each order follows the purchasing entity's choice.
+    quote: The governing law and venue for any action related to a Participating Entity’s order will be determined by the
+      Participating Entity making the purchase.
+    quote_source: master
+    adopted_in: 13
+  notes: 'Fields read as ''what the supplier agreed to'' in a buyer-drafted cooperative contract, and scored on Articles 1-22
+    only; the suppliers'' proposals in the same files were not read. Most software terms are absent because the contract leaves
+    them to the supplier''s agreement with each Participating Entity, not because the suppliers gave them up. customer_tfc:
+    the right is Sourcewell''s (and the supplier''s) to cancel the framework on 60 days'' notice; a Participating Entity may
+    stop buying at any time but may terminate a placed order only for non-appropriation or a change in law. vendor_ip_indemnity:
+    no clause names intellectual property; the general indemnity covers any act or omission in performance. warranty_disclaimer:
+    none; Article 2 carries affirmative warranties. publicity_rights: borderline; scored present because the contract itself
+    licenses Sourcewell''s marks to the supplier for marketing the relationship, but the licence covers Sourcewell''s marks
+    only, not a Participating Entity''s, and other publicity needs approval. renewal_price_increase_cap: prices must be at
+    or below the proposal''s prices and changes need Sourcewell''s approval, but nothing limits the size of an approved increase,
+    so absent. dpa_available: the only data clause requires compliance with the Minnesota Government Data Practices Act. adopted_in
+    counts are mechanical text matches across the 13 files and are floors: OCR of the two scanned copies can miss a sentence
+    that is there. supplier_variations lists the departures found when the copies were compared with the extracted copy; it
+    is not a complete redline of every copy. Read once by one reader; no second reading.'
+  supplier_variations:
+  - supplier: Konica Minolta Business Solutions U.S.A., Inc.
+    topic: Added limitation of liability article
+    what: A new Article 12 excludes indirect and consequential damages for both parties and each Participating Entity; it
+      sets no aggregate cap, and keeps liability for death or injury and fraud unlimited.
+    quote: NEITHER PARTY (AND IN THE CASE OF SOURCEWELL, EACH PARTICIPATING ENTITY) SHALL BE LIABLE TO THE OTHER FOR ANY INDIRECT,
+      INCIDENTAL, SPECIAL, PUNITIVE, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+    also_in_other_copies: 0
+  - supplier: Hyland Software, Inc.
+    topic: Indemnity narrowed to Sourcewell
+    what: Participating Entities are taken out of the contract's indemnity and referred to Hyland's own master agreement with
+      each of them.
+    quote: Supplier’s indemnification obligations of Participating Entities will be as set forth in the applicable Supplier
+      Master Agreement executed between Supplier and the Participating Entity.
+    also_in_other_copies: 0
+  - supplier: Hyland Software, Inc.
+    topic: Warranties moved to the supplier's master agreement
+    what: The contract's warranty gives way to the warranties of Hyland's master agreement, which may not be less favourable
+      than those in its proposal.
+    quote: will include warranties under the terms of the Supplier Master Agreement, which shall be mutually agreed upon between
+      Supplier and the Participating Entity
+    also_in_other_copies: 0
+  - supplier: Precision Task Group, Inc.
+    topic: Indemnity exception for the buyer's own fault
+    what: The indemnity excludes losses arising from the Participating Entity's negligence, wilful misconduct or direction.
+    quote: except to the extent the Losses arise out of the negligence, willful misconduct, or direction of the Participating
+      Entity
+    also_in_other_copies: 0
+  - supplier: Precision Task Group, Inc.
+    topic: Software maker kept outside the data clause
+    what: The reseller's copy states that the Minnesota data practices duty does not reach Workday, whose software it resells.
+    quote: this requirement shall not apply to the software manufacturer, Workday, which is not a party to this Contract
+    also_in_other_copies: 0
+  - supplier: GTY Technology Holdings Inc. (Euna Solutions)
+    topic: Indemnity rewritten as fault-based
+    what: The any-act-or-omission indemnity is replaced by one for third-party claims based on the supplier's negligence,
+      wilful misconduct or breach of law, beside the IP indemnity in the supplier's own EULA. Quoted from OCR of a scanned
+      copy.
+    quote: based on Supplier’s negligence, gross negligence, willful misconduct or violation of applicable law
+    also_in_other_copies: 0
+  - supplier: Tyler Technologies, Inc.
+    topic: Data practices duty limited to data the Act covers
+    what: A sentence is added confining the data practices clause to data within the Act.
+    quote: Sourcewell and Supplier acknowledge that compliance with the Minnesota Government Data Practices Act extends only
+      to that data to which the Act applies.
+    also_in_other_copies: 0
+- agreement: Washington DES participating addendum to the NASPO ValuePoint Cloud & Software Solutions master agreement (Contract
+    12425)
+  kind: buyer-master
+  buyer: State of Washington, Department of Enterprise Services (for Washington agencies, higher education and entities with
+    a Contract Usage Agreement)
+  signed_copies: 13
+  suppliers:
+  - A&T Systems, Inc.
+  - Accenture LLP
+  - Armedia, LLC
+  - CDW-G, LLC
+  - CherryRoad Technologies, Inc.
+  - DLT Solutions, LLC
+  - Grant Street Group, LLC
+  - Insight Public Sector, Inc.
+  - NaphCare EHR, LLC
+  - Presidio Networked Solutions, LLC
+  - SHI International Corp.
+  - Unisys Corp.
+  - World Wide Technology, LLC
+  extracted_from:
+    supplier: DLT Solutions, LLC
+    contract_id: 12425 (NASPO master agreement LS4992)
+    url: https://apps.des.wa.gov/contracting/12425_DLT_Solutions_LLC_Final_Signed.pdf
+  contract_id: '12425'
+  contract_page: https://apps.des.wa.gov/DESContracts/Home/ContractSummary/12425
+  master_agreement: NASPO ValuePoint Cloud & Software Solutions master agreement (2026-2036)
+  retrieved: '2026-12-24'
+  license: public procurement record (State of Washington); brief excerpts for audit
+  document_date: addendum form Rev. 2025-08-15; the 13 copies are dated and effective between September 16, 2026 and December
+    18, 2026
+  governing_law: not stated in the addendum (under the NASPO master agreement a Participating Addendum is governed by the
+    participating State's law)
+  structure: 'Washington''s own 13-section addendum, signed supplier by supplier, which joins the State to the NASPO ValuePoint
+    Cloud & Software Solutions master agreement (recorded separately in this file) and adds Washington terms on top of it:
+    security attestation and incident reporting, a generative AI section, data ownership, encryption, backup and recovery,
+    and State compliance warranties. The contract page lists 13 signed addenda of the 58 suppliers awarded a master agreement.
+    The first four copies (effective September 16, 2026) share one wording; the nine signed from October 2026 carry a rewritten
+    term and termination clause, and several carry supplier-specific changes.'
+  fields:
+    liability_cap:
+      status: unclear
+    auto_renewal:
+      status: absent
+    customer_tfc:
+      status: present
+      quote: written notice of termination for convenience by Enterprise Services, whichever first occurs
+      quote_source: addendum
+      adopted_in: 4
+    unilateral_amendment:
+      status: absent
+      contra_quote: This Participating Addendum may not be modified except in writing signed by the Parties.
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: unclear
+    warranty_disclaimer:
+      status: unclear
+      contra_quote: will operate without any defects introduced or caused by the Contractor after a software upgrade or bug
+        fix
+    dpa_available:
+      status: present
+      quote: Contractor shall use NIST FIPS approved encryption for the confidentiality and integrity of data at rest and
+        data in transit.
+      quote_source: addendum
+      adopted_in: 12
+    publicity_rights:
+      status: unclear
+    customer_data_training:
+      value: opt-in
+      quote: shall not use Purchaser data to train, tune, maintain, improve, or develop GenAI, except with the express written
+        authorization from the Purchaser
+      quote_source: addendum
+      adopted_in: 13
+    output_ownership:
+      status: present
+      quote: Data is and shall remain the sole and exclusive property of Purchasing Entity.
+      quote_source: addendum
+      adopted_in: 13
+    output_ip_indemnity:
+      status: absent
+    liability_supercap:
+      status: unclear
+    sla_commitment:
+      status: unclear
+    sla_credits_sole_remedy:
+      status: not-applicable
+    breach_notification:
+      status: present
+      quote: shall notify both the Purchasing Entity and appropriate federal and Washington state agencies of any security
+        breach involving data provided by a Purchasing entity within the shorter of 72 hours or the time required by federal
+        or Washington state law
+      quote_source: addendum
+      adopted_in: 13
+    breach_notification_hours: 72
+    suspension_right:
+      status: unclear
+    renewal_price_increase_cap:
+      status: absent
+    model_deprecation_notice:
+      status: absent
+    beta_carveout:
+      status: absent
+  notable_terms:
+  - topic: Generative AI must be disclosed
+    what: The supplier must tell the purchaser if a product includes or uses generative AI, with the model name, owner, use
+      case and intended use of information; the purchaser may terminate a contract that presents unacceptable risk.
+    quote: Purchaser reserves the right to terminate any Contract that presents an unacceptable level of risk.
+    quote_source: addendum
+    adopted_in: 13
+  - topic: Notice of changes to a generative AI system
+    what: Notice within 30 days of any modification to the system or its data collection, including new training data. The
+      bracketed figure is in the signed text.
+    quote: shall notify Purchaser within [30] days of any modification made to the Generative AI system itself or to the data
+      collection process (including new training data)
+    quote_source: addendum
+    adopted_in: 13
+  - topic: Undisclosed AI use must stop
+    what: New or previously undisclosed generative AI that materially affects function, risk or performance may not be used
+      until the purchaser approves it.
+    quote: until use of such GenAI technology has been approved by Purchaser
+    quote_source: addendum
+    adopted_in: 13
+  - topic: SOC 2 Type II required
+    what: The State names one attestation as the required security evidence for cloud products.
+    quote: A SOC 2 Type II attestation is the required method approved by the State for IaaS, SaaS, PaaS Products.
+    quote_source: addendum
+    adopted_in: 13
+  - topic: Hosting and access in the United States
+    what: The application and the purchaser's data must be hosted in the United States, with no offshore access unless the
+      purchaser permits it in writing.
+    quote: No offshoring or offshore access of the system application solution or Purchasing Entity Data is allowed unless
+      expressly permitted in writing by the Purchasing Entity.
+    quote_source: addendum
+    adopted_in: 13
+  - topic: Data extract in one business day, unconditionally
+    what: The supplier must hand over an extract of the data on request without charge and without conditions, unpaid fees
+      included.
+    quote: without charge and without any conditions or contingencies whatsoever (including but not limited to the payment
+      of any fees due to Contractor)
+    quote_source: addendum
+    adopted_in: 13
+  - topic: Recovery objectives fixed
+    what: A 24-hour recovery point and 72-hour recovery time objective, an approved disaster recovery plan and annual testing.
+    quote: Contractor shall restore continuity of Services to meet the 24 hours Recovery Point Objective (RPO) and 72 hours
+      Recovery Time Objective (RTO).
+    quote_source: addendum
+    adopted_in: 12
+  - topic: Terms must flow down to the software providers
+    what: A reseller or integrator must carry the addendum and master agreement terms into its agreements with the underlying
+      providers.
+    quote: so that all Purchasers receive Products under substantially similar terms without having to renegotiate with each
+      individual software provider
+    quote_source: addendum
+    adopted_in: 12
+  notes: 'Fields read as ''what the supplier agreed to'' and scored on the addendum''s own text. The addendum incorporates
+    the NASPO ValuePoint master agreement, which is a separate record in this file: where the addendum is silent (liability
+    cap, IP indemnity, service levels, suspension, publicity) the answer for a Washington purchase is the master agreement''s,
+    so those fields are scored unclear here: the addendum adds nothing and the master agreement was not re-read for this record. Nothing in any of the 13 copies limits
+    the supplier''s liability. customer_tfc: Enterprise Services may end the addendum for convenience; the quoted wording
+    is in the first four copies and the nine later copies say ''upon sixty (60) days prior written notice, in the event of
+    termination for convenience'' (see supplier_variations). customer_data_training: opt-in, because training is barred without
+    the purchaser''s express written authorization specifying the data and the scope. output_ownership: section 7.5 is headed
+    ''Ownership of AI output'' and defines the purchaser''s data to include data generated as a result of use of the services.
+    output_ip_indemnity: section 7.10 is a warranty that the supplier holds the IP rights for any generative AI used, not
+    an indemnity. model_deprecation_notice: the 30-day notice in section 7.3 is notice of a modification, counted from the
+    change and not given in advance of a retirement, so absent. sla_commitment: recovery objectives and a two-hour backup
+    recovery are stated, but no uptime percentage. dpa_available: no separate DPA; the data ownership, encryption, backup,
+    extraction and recovery clauses are scored as the functional equivalent. class_action_waiver: section 9.5(f) concerns
+    the supplier''s own employees (it warrants it does not require them to accept arbitration or class waivers) and is not
+    a term between the parties. adopted_in counts are mechanical text matches across the 13 signed PDFs and are floors. supplier_variations
+    lists the departures found by comparing copies with the extracted copy; it is not a complete redline of every copy. Read
+    once by one reader; no second reading.'
+  supplier_variations:
+  - supplier: 9 of the 13 copies (those dated from October 2026)
+    topic: Term and termination clause rewritten
+    what: Termination for convenience needs 60 days' notice, and termination for breach needs 30 days' notice and a failure
+      to cure; the first four copies let Enterprise Services end the addendum by written notice with no period stated.
+    quote: (c) upon sixty (60) days prior written notice, in the event of termination for convenience
+    in_copies: 9
+  - supplier: CDW-G, LLC
+    topic: 'Reseller scope: product obligations passed through'
+    what: A clause is added making the design, security, hosting, backup, recovery and AI obligations those of the third-party
+      provider, with CDW-G bound to pass through the provider's rights and remedies and use commercially reasonable efforts
+      to help enforce them.
+    quote: Contractor's obligation is limited to passing through to Purchasing Entity the rights, warranties, service levels,
+      and remedies that the applicable Third Party Provider makes available to Contractor for resale
+    also_in_other_copies: 0
+  - supplier: SHI International Corp.
+    topic: Generative AI rights clause narrowed
+    what: The warranty that the supplier holds the IP rights for any generative AI is replaced by a duty on each party to
+      hold the consents applicable to its own use or provision.
+    quote: shall ensure that such party has obtained all necessary consents, permissions, and licenses applicable to such
+      party’s use or provision of GenAI for this Contract
+    also_in_other_copies: 0
+  - supplier: Accenture LLP
+    topic: Functionality warranty tied to the purchase order
+    what: The system functionality warranty becomes a product functionality warranty measured against the applicable purchase
+      order, and the malware remedy is as the parties agree in the order.
+    quote: as mutually agreed by the Parties in the applicable Purchase Order
+    also_in_other_copies: 0

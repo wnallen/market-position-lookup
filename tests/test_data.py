@@ -601,7 +601,46 @@ class EdgarCorpora(unittest.TestCase):
                 if forms:
                     self.assertTrue(r["form"].startswith(forms), r["id"])
             self.assertFalse([c for c in IX["corpora"] if frame in c.split("-")])
-            self.assertFalse(os.path.exists(os.path.join(ROOT, "data", f"edgar-{frame}-readings.yaml")))
+            # rega was read on 2026-12-24 (services and technology titles only); the others are not read
+            self.assertEqual(os.path.exists(os.path.join(ROOT, "data", f"edgar-{frame}-readings.yaml")),
+                             frame == "rega")
+
+    def test_rega_readings_are_a_record_with_no_position(self):
+        """The Regulation A reading: every exhibit read is a counted manifest row of a family the script
+        reads, every 'present' carries a quote, the committed audit is what the script computes from the
+        committed readings, the pass rule is the EX-10 lens's own, and nothing is indexed."""
+        import build_index_ex10_edgar as ex10
+        import build_index_rega_edgar as b
+        with open(b.MANIFEST) as f:
+            rows = {r["id"]: r for r in yaml.safe_load(f)["exhibits"]}
+        with open(b.READINGS) as f:
+            doc = yaml.safe_load(f)
+        readings = doc["readings"]
+        self.assertEqual(doc["agreements"], len(readings))
+        self.assertEqual(len({r["id"] for r in readings}), len(readings))
+        for r in readings:
+            row = rows[r["id"]]
+            self.assertNotIn("duplicate_of", row)
+            self.assertNotIn("same_form_as", row)
+            self.assertIn(row["family"], ("services-and-software", "other", "untitled"), r["id"])
+            self.assertEqual(set(r["answers"]), set(b.FIELDS), r["id"])
+            for key, v in r["answers"].items():
+                if v is True:
+                    self.assertTrue(r["quotes"].get(key), (r["id"], key))
+        with open(b.AUDIT) as f:
+            committed = json.load(f)
+        with open(b.CALIBRATION) as f:
+            calib = yaml.safe_load(f)["readings"]
+        fresh = ex10.audit_of(calib)
+        self.assertEqual(committed["fields"], json.loads(json.dumps(fresh["fields"])))
+        self.assertEqual(committed["read"]["fields"], json.loads(json.dumps(b.summary()["fields"])))
+        self.assertEqual(committed["contracts"], len(calib))
+        for key, a in committed["fields"].items():
+            self.assertEqual(a["passed"], a["agreement"] >= ex10.PASS_AGREEMENT
+                             and a["expert_yes_total"] >= ex10.MIN_EXPERT_YES, key)
+        self.assertEqual(committed["quotes"]["present_answers_quote_not_found"], 0)
+        self.assertFalse([c for c in IX["corpora"] if "rega" in c.split("-")])
+        self.assertFalse([k for k, p in IX["positions"].items() if "rega" in json.dumps(p.get("corpus", ""))])
 
     def test_only_questions_that_passed_the_expert_check_are_indexed(self):
         import build_index_merger_edgar as b

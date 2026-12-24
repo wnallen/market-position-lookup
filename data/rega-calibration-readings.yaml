@@ -1,0 +1,1998 @@
+rubric: references/ex10-reading-rubric.md
+reader: a general-purpose model, one batch of documents per run, calibration contracts mixed in under neutral file
+  names
+answer_values: true = present, with a quote found verbatim in the document; false = absent; null = marked present
+  but the quote was not found, so not counted
+not_read: []
+source: 'CUAD v1 (CC BY 4.0): every contract with a services, outsourcing, maintenance, support, hosting, software
+  or development title that the EX-10 lens had not used as calibration'
+contracts: 41
+readings:
+- title: HarpoonTherapeuticsInc_20200312_10-K_EX-10.18_12051356_EX-10.18_Development Agreement
+  draw: 1
+  reader_model: claude-opus (Agent model "opus")
+  answers:
+    cap_on_liability: true
+    uncapped_liability: true
+    audit_rights: true
+    anti_assignment: true
+    change_of_control: true
+    termination_for_convenience: true
+    renewal_term: false
+    insurance: true
+    exclusivity: true
+    non_compete: true
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: true
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  quotes_not_found: []
+  expert:
+    cap_on_liability: true
+    uncapped_liability: true
+    audit_rights: true
+    anti_assignment: true
+    change_of_control: true
+    termination_for_convenience: true
+    renewal_term: false
+    insurance: true
+    exclusivity: true
+    non_compete: true
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: false
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  governing_law: Delaware
+  expert_governing_law:
+  - This Agreement or the performance, enforcement, breach or termination hereof shall be interpreted, governed
+    by and construed in accordance with the laws of the State of Delaware, United States, excluding any conflicts
+    or choice of law rule or principle that might otherwise refer construction or interpretation of this Agreement
+    to the substantive law of another jurisdiction; provided that all questions concerning (a) inventorship of Patents
+    under this Agreement shall be determined in accordance with Section 7.1.3 and (b) the construction or effect
+    of Patents shall be determined in accordance with the laws of the country or other jurisdiction in which the
+    particular Patent has been filed or granted, as the case may be.
+- title: AtnInternationalInc_20191108_10-Q_EX-10.1_11878541_EX-10.1_Maintenance Agreement
+  draw: 1
+  reader_model: claude-opus (Agent model "opus")
+  answers:
+    cap_on_liability: true
+    uncapped_liability: true
+    audit_rights: true
+    anti_assignment: true
+    change_of_control: true
+    termination_for_convenience: false
+    renewal_term: false
+    insurance: true
+    exclusivity: false
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: true
+    post_termination_services: true
+    warranty_duration: true
+    source_code_escrow: false
+    price_restrictions: false
+  quotes_not_found: []
+  expert:
+    cap_on_liability: true
+    uncapped_liability: true
+    audit_rights: true
+    anti_assignment: true
+    change_of_control: true
+    termination_for_convenience: false
+    renewal_term: false
+    insurance: true
+    exclusivity: false
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: true
+    post_termination_services: true
+    warranty_duration: true
+    source_code_escrow: false
+    price_restrictions: false
+  governing_law: New York
+  expert_governing_law:
+  - The laws of the State of New York (excluding any laws that direct the application of another jurisdiction's
+    law) govern all matters arising out of or relating to this Agreement and all of the transactions it contemplates,
+    including its validity, interpretation, construction, performance, and enforcement.
+- title: BOLIVARMININGCORP_05_23_2003-EX-2.1-VISP WEB SITE BUILDING AND HOSTING AGREEMENT
+  draw: 1
+  reader_model: claude-opus (Agent model "opus")
+  answers:
+    cap_on_liability: false
+    uncapped_liability: false
+    audit_rights: false
+    anti_assignment: true
+    change_of_control: false
+    termination_for_convenience: false
+    renewal_term: true
+    insurance: false
+    exclusivity: false
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: true
+    minimum_commitment: true
+    ip_ownership_assignment: false
+    post_termination_services: false
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  quotes_not_found: []
+  expert:
+    cap_on_liability: false
+    uncapped_liability: false
+    audit_rights: false
+    anti_assignment: true
+    change_of_control: false
+    termination_for_convenience: false
+    renewal_term: true
+    insurance: false
+    exclusivity: false
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: true
+    minimum_commitment: false
+    ip_ownership_assignment: false
+    post_termination_services: false
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  governing_law: New York
+  expert_governing_law:
+  - All questions regarding the validity, interpretation, performance and enforcement of the provisions of this
+    Agreement shall be governed by the laws of the state of New York.
+- title: EtonPharmaceuticalsInc_20191114_10-Q_EX-10.1_11893941_EX-10.1_Development Agreement
+  draw: 1
+  reader_model: claude-opus (Agent model "opus")
+  answers:
+    cap_on_liability: true
+    uncapped_liability: false
+    audit_rights: true
+    anti_assignment: true
+    change_of_control: false
+    termination_for_convenience: true
+    renewal_term: false
+    insurance: true
+    exclusivity: true
+    non_compete: true
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: true
+    ip_ownership_assignment: false
+    post_termination_services: true
+    warranty_duration: true
+    source_code_escrow: false
+    price_restrictions: false
+  quotes_not_found: []
+  expert:
+    cap_on_liability: true
+    uncapped_liability: false
+    audit_rights: true
+    anti_assignment: true
+    change_of_control: true
+    termination_for_convenience: true
+    renewal_term: false
+    insurance: true
+    exclusivity: true
+    non_compete: true
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: true
+    ip_ownership_assignment: false
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  governing_law: Delaware
+  expert_governing_law:
+  - This Agreement shall be governed, interpreted and construed in accordance with the substantive laws of the Delaware,
+    in the country of the United State of America, without regard to its conflict of laws principles.
+- title: SLOVAKWIRELESSFINANCECOBV_03_28_2001-EX-4.(B)(II).3-Maintenance and support contract for SICAP(R) modules
+  draw: 1
+  reader_model: claude-opus (Agent model "opus")
+  answers:
+    cap_on_liability: true
+    uncapped_liability: false
+    audit_rights: false
+    anti_assignment: true
+    change_of_control: false
+    termination_for_convenience: false
+    renewal_term: true
+    insurance: false
+    exclusivity: false
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: false
+    post_termination_services: false
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: true
+  quotes_not_found: []
+  expert:
+    cap_on_liability: true
+    uncapped_liability: false
+    audit_rights: false
+    anti_assignment: true
+    change_of_control: false
+    termination_for_convenience: false
+    renewal_term: true
+    insurance: false
+    exclusivity: false
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: false
+    post_termination_services: false
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  governing_law: null
+  expert_governing_law: []
+- title: KUBIENT,INC_07_02_2020-EX-10.14-MASTER SERVICES AGREEMENT_Part1
+  draw: 1
+  reader_model: claude-opus (Agent model "opus")
+  answers:
+    cap_on_liability: true
+    uncapped_liability: true
+    audit_rights: false
+    anti_assignment: true
+    change_of_control: false
+    termination_for_convenience: true
+    renewal_term: true
+    insurance: false
+    exclusivity: false
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: false
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  quotes_not_found: []
+  expert:
+    cap_on_liability: true
+    uncapped_liability: true
+    audit_rights: false
+    anti_assignment: true
+    change_of_control: false
+    termination_for_convenience: true
+    renewal_term: true
+    insurance: false
+    exclusivity: false
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: false
+    post_termination_services: false
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  governing_law: Delaware
+  expert_governing_law:
+  - This Agreement is governed in all respects by the laws of the State of Delaware without giving effect to its
+    conflict of laws principles.
+- title: ArcaUsTreasuryFund_20200207_N-2_EX-99.K5_11971930_EX-99.K5_Development Agreement
+  draw: 1
+  reader_model: claude-opus (Agent model "opus")
+  answers:
+    cap_on_liability: true
+    uncapped_liability: true
+    audit_rights: true
+    anti_assignment: true
+    change_of_control: false
+    termination_for_convenience: true
+    renewal_term: true
+    insurance: false
+    exclusivity: false
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: false
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  quotes_not_found: []
+  expert:
+    cap_on_liability: false
+    uncapped_liability: false
+    audit_rights: false
+    anti_assignment: true
+    change_of_control: false
+    termination_for_convenience: false
+    renewal_term: true
+    insurance: false
+    exclusivity: false
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: false
+    post_termination_services: false
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  governing_law: New York
+  expert_governing_law:
+  - This Agreement shall be construed in accordance with the laws of the State of New York applicable to contracts
+    formed and to be performed entirely within the State of New York, without regard to conflict of laws principles,
+    and in accordance with the applicable provisions of the Investment Fund Act.
+- title: SCOUTCAMINC_05_12_2020-EX-10.22-SERVICES AGREEMENT
+  draw: 1
+  reader_model: claude-opus (Agent model "opus")
+  answers:
+    cap_on_liability: false
+    uncapped_liability: false
+    audit_rights: false
+    anti_assignment: true
+    change_of_control: false
+    termination_for_convenience: true
+    renewal_term: false
+    insurance: false
+    exclusivity: false
+    non_compete: true
+    no_solicit_of_employees: true
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: false
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  quotes_not_found: []
+  expert:
+    cap_on_liability: false
+    uncapped_liability: false
+    audit_rights: false
+    anti_assignment: true
+    change_of_control: false
+    termination_for_convenience: true
+    renewal_term: false
+    insurance: false
+    exclusivity: false
+    non_compete: true
+    no_solicit_of_employees: true
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: false
+    post_termination_services: false
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  governing_law: New York
+  expert_governing_law:
+  - This Agreement shall be governed by and construed in accordance with the law of the State of New York without
+    giving effect to the principles of conflicts of law thereof.
+- title: ConformisInc_20191101_10-Q_EX-10.6_11861402_EX-10.6_Development Agreement
+  draw: 1
+  reader_model: claude-opus (Agent model "opus")
+  answers:
+    cap_on_liability: true
+    uncapped_liability: true
+    audit_rights: false
+    anti_assignment: true
+    change_of_control: true
+    termination_for_convenience: false
+    renewal_term: false
+    insurance: false
+    exclusivity: true
+    non_compete: true
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: true
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  quotes_not_found: []
+  expert:
+    cap_on_liability: true
+    uncapped_liability: true
+    audit_rights: false
+    anti_assignment: true
+    change_of_control: true
+    termination_for_convenience: false
+    renewal_term: false
+    insurance: false
+    exclusivity: true
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: true
+    post_termination_services: false
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  governing_law: New York
+  expert_governing_law:
+  - This Agreement shall be governed and construed in accordance with the laws of New York State   (without regard
+    to the conflict of laws provisions thereof).
+- title: OAKTREECAPITALGROUP,LLC_03_02_2020-EX-10.8-Services Agreement
+  draw: 1
+  reader_model: claude-opus (Agent model "opus")
+  answers:
+    cap_on_liability: false
+    uncapped_liability: false
+    audit_rights: false
+    anti_assignment: true
+    change_of_control: false
+    termination_for_convenience: true
+    renewal_term: false
+    insurance: false
+    exclusivity: false
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: false
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  quotes_not_found: []
+  expert:
+    cap_on_liability: false
+    uncapped_liability: false
+    audit_rights: true
+    anti_assignment: true
+    change_of_control: false
+    termination_for_convenience: true
+    renewal_term: false
+    insurance: false
+    exclusivity: false
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: false
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  governing_law: England and Wales
+  expert_governing_law:
+  - This Agreement is governed by the laws of England and Wales.
+- title: FuelcellEnergyInc_20191106_8-K_EX-10.1_11868007_EX-10.1_Development Agreement
+  draw: 1
+  reader_model: claude-opus (Agent model "opus")
+  answers:
+    cap_on_liability: true
+    uncapped_liability: true
+    audit_rights: true
+    anti_assignment: true
+    change_of_control: true
+    termination_for_convenience: true
+    renewal_term: false
+    insurance: false
+    exclusivity: true
+    non_compete: true
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: true
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: true
+  quotes_not_found: []
+  expert:
+    cap_on_liability: true
+    uncapped_liability: true
+    audit_rights: true
+    anti_assignment: true
+    change_of_control: true
+    termination_for_convenience: true
+    renewal_term: false
+    insurance: false
+    exclusivity: false
+    non_compete: true
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: true
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  governing_law: New York
+  expert_governing_law:
+  - The validity and interpretation of this Agreement and the legal relations of the Parties to it will be governed
+    by the laws of the State of New York without recourse to its conflicts of law rules.
+- title: NYLIACVARIABLEANNUITYSEPARATEACCOUNTIII_04_10_2020-EX-99.8.KK-SERVICE AGREEMENT
+  draw: 1
+  reader_model: claude-opus (Agent model "opus")
+  answers:
+    cap_on_liability: false
+    uncapped_liability: false
+    audit_rights: false
+    anti_assignment: true
+    change_of_control: false
+    termination_for_convenience: true
+    renewal_term: false
+    insurance: false
+    exclusivity: false
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: false
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  quotes_not_found: []
+  expert:
+    cap_on_liability: false
+    uncapped_liability: false
+    audit_rights: false
+    anti_assignment: true
+    change_of_control: false
+    termination_for_convenience: true
+    renewal_term: false
+    insurance: false
+    exclusivity: false
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: false
+    post_termination_services: false
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  governing_law: Massachusetts
+  expert_governing_law:
+  - This Agreement shall be construed and the provisions hereof interpreted under and in accordance with the laws
+    of the Commonwealth of Massachusetts.
+- title: QuantumGroupIncFl_20090120_8-K_EX-99.2_3672910_EX-99.2_Hosting Agreement
+  draw: 1
+  reader_model: claude-opus (Agent model "opus")
+  answers:
+    cap_on_liability: true
+    uncapped_liability: true
+    audit_rights: false
+    anti_assignment: true
+    change_of_control: false
+    termination_for_convenience: true
+    renewal_term: false
+    insurance: true
+    exclusivity: false
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: true
+    minimum_commitment: false
+    ip_ownership_assignment: false
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  quotes_not_found: []
+  expert:
+    cap_on_liability: true
+    uncapped_liability: true
+    audit_rights: false
+    anti_assignment: true
+    change_of_control: false
+    termination_for_convenience: true
+    renewal_term: false
+    insurance: true
+    exclusivity: false
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: false
+    post_termination_services: false
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  governing_law: New York
+  expert_governing_law:
+  - This Agreement will be governed by the substantive laws of the State of New York, without regard for its conflict
+    of laws provisions.
+- title: IntegrityFunds_20200121_485BPOS_EX-99.E UNDR CONTR_11948727_EX-99.E UNDR CONTR_Service Agreement
+  draw: 1
+  reader_model: claude-opus (Agent model "opus")
+  answers:
+    cap_on_liability: false
+    uncapped_liability: false
+    audit_rights: false
+    anti_assignment: true
+    change_of_control: false
+    termination_for_convenience: true
+    renewal_term: true
+    insurance: false
+    exclusivity: false
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: false
+    post_termination_services: false
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  quotes_not_found: []
+  expert:
+    cap_on_liability: false
+    uncapped_liability: false
+    audit_rights: true
+    anti_assignment: true
+    change_of_control: false
+    termination_for_convenience: false
+    renewal_term: true
+    insurance: false
+    exclusivity: false
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: false
+    post_termination_services: false
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  governing_law: Kansas
+  expert_governing_law:
+  - This Agreement shall be construed in accordance with the laws of the State of Kansas.
+- title: Microgenics Corporation - Collaborative Development and Commercialization Agreement
+  draw: 1
+  reader_model: claude-opus (Agent model "opus")
+  answers:
+    cap_on_liability: true
+    uncapped_liability: true
+    audit_rights: true
+    anti_assignment: true
+    change_of_control: true
+    termination_for_convenience: true
+    renewal_term: false
+    insurance: true
+    exclusivity: true
+    non_compete: true
+    no_solicit_of_employees: false
+    most_favored_nation: true
+    liquidated_damages: true
+    minimum_commitment: true
+    ip_ownership_assignment: true
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: true
+  quotes_not_found: []
+  expert:
+    cap_on_liability: true
+    uncapped_liability: true
+    audit_rights: true
+    anti_assignment: true
+    change_of_control: false
+    termination_for_convenience: true
+    renewal_term: false
+    insurance: true
+    exclusivity: true
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: true
+    ip_ownership_assignment: true
+    post_termination_services: false
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  governing_law: Delaware
+  expert_governing_law:
+  - This Agreement is subject to and governed by the laws of the State of Delaware, U.S.A. (without regard to conflict
+    of law principles).
+- title: HALITRON,INC_03_01_2005-EX-10.15-SPONSORSHIP AND DEVELOPMENT AGREEMENT
+  draw: 1
+  reader_model: claude-opus (Agent model "opus")
+  answers:
+    cap_on_liability: true
+    uncapped_liability: false
+    audit_rights: true
+    anti_assignment: true
+    change_of_control: true
+    termination_for_convenience: false
+    renewal_term: false
+    insurance: false
+    exclusivity: true
+    non_compete: true
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: true
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  quotes_not_found: []
+  expert:
+    cap_on_liability: true
+    uncapped_liability: false
+    audit_rights: true
+    anti_assignment: true
+    change_of_control: true
+    termination_for_convenience: false
+    renewal_term: false
+    insurance: false
+    exclusivity: true
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: false
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  governing_law: Arizona
+  expert_governing_law:
+  - This Agreement shall be governed by the laws of the State of Arizona applicable to agreements fully executed
+    and performed therein.
+  - This Agreement will be deemed entered into in Arizona and will be governed by and interpreted in accordance
+    with the internal substantive laws of the State of Arizona without reference to conflicts of law provisions.
+- title: VerizonAbsLlc_20200123_8-K_EX-10.4_11952335_EX-10.4_Service Agreement
+  draw: 1
+  reader_model: claude-opus (Agent model "opus")
+  answers:
+    cap_on_liability: true
+    uncapped_liability: false
+    audit_rights: true
+    anti_assignment: true
+    change_of_control: true
+    termination_for_convenience: false
+    renewal_term: false
+    insurance: false
+    exclusivity: false
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: false
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  quotes_not_found: []
+  expert:
+    cap_on_liability: true
+    uncapped_liability: false
+    audit_rights: true
+    anti_assignment: true
+    change_of_control: true
+    termination_for_convenience: false
+    renewal_term: false
+    insurance: false
+    exclusivity: false
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: false
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  governing_law: New York
+  expert_governing_law:
+  - THIS AGREEMENT, INCLUDING THE RIGHTS AND DUTIES OF THE PARTIES HERETO, SHALL BE GOVERNED BY, AND CONSTRUED IN
+    ACCORDANCE WITH, THE INTERNAL LAWS OF THE STATE OF NEW YORK (INCLUDING SECTIONS 5-1401 AND 5-1402 OF THE GENERAL
+    OBLIGATIONS LAW OF THE STATE OF NEW YORK, BUT WITHOUT REGARD TO ANY OTHERWISE APPLICABLE CONFLICTS OF LAW PRINCIPLES).
+- title: MANUFACTURERSSERVICESLTD_06_05_2000-EX-10.14-OUTSOURCING AGREEMENT
+  draw: 1
+  reader_model: claude-opus (Agent model "opus")
+  answers:
+    cap_on_liability: true
+    uncapped_liability: true
+    audit_rights: true
+    anti_assignment: true
+    change_of_control: true
+    termination_for_convenience: true
+    renewal_term: true
+    insurance: true
+    exclusivity: false
+    non_compete: false
+    no_solicit_of_employees: true
+    most_favored_nation: true
+    liquidated_damages: true
+    minimum_commitment: false
+    ip_ownership_assignment: true
+    post_termination_services: true
+    warranty_duration: true
+    source_code_escrow: false
+    price_restrictions: true
+  quotes_not_found: []
+  expert:
+    cap_on_liability: true
+    uncapped_liability: false
+    audit_rights: true
+    anti_assignment: true
+    change_of_control: true
+    termination_for_convenience: true
+    renewal_term: true
+    insurance: true
+    exclusivity: false
+    non_compete: false
+    no_solicit_of_employees: true
+    most_favored_nation: false
+    liquidated_damages: true
+    minimum_commitment: true
+    ip_ownership_assignment: true
+    post_termination_services: true
+    warranty_duration: true
+    source_code_escrow: false
+    price_restrictions: false
+  governing_law: New York
+  expert_governing_law:
+  - This Agreement and the rights and obligations of the parties hereto shall       be construed in accordance with
+    the substantive laws of the State of New       York.
+  - This Agreement and the performance of transactions under this Agreement       shall be governed by the substantive
+    laws of the state of New York.
+- title: PhasebioPharmaceuticalsInc_20200330_10-K_EX-10.21_12086810_EX-10.21_Development Agreement
+  draw: 1
+  reader_model: claude-opus (Agent model "opus")
+  answers:
+    cap_on_liability: true
+    uncapped_liability: true
+    audit_rights: false
+    anti_assignment: true
+    change_of_control: true
+    termination_for_convenience: true
+    renewal_term: false
+    insurance: true
+    exclusivity: true
+    non_compete: true
+    no_solicit_of_employees: true
+    most_favored_nation: false
+    liquidated_damages: true
+    minimum_commitment: false
+    ip_ownership_assignment: true
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  quotes_not_found: []
+  expert:
+    cap_on_liability: true
+    uncapped_liability: false
+    audit_rights: true
+    anti_assignment: true
+    change_of_control: true
+    termination_for_convenience: false
+    renewal_term: false
+    insurance: true
+    exclusivity: true
+    non_compete: true
+    no_solicit_of_employees: true
+    most_favored_nation: false
+    liquidated_damages: true
+    minimum_commitment: true
+    ip_ownership_assignment: true
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  governing_law: Delaware
+  expert_governing_law:
+  - The construction and validity of this Agreement and the provisions hereof, and the rights and obligations of
+    the Parties hereunder, will be governed by the internal laws of the State of Delaware, USA, and, to the extent
+    applicable to Patents and Trademarks, the applicable federal laws of the USA, in each instance without regard
+    to conflict of laws principles.
+- title: GALACTICOMMTECHNOLOGIESINC_11_07_1997-EX-10.46-WEB HOSTING AGREEMENT
+  draw: 1
+  reader_model: claude-opus (Agent model "opus")
+  answers:
+    cap_on_liability: false
+    uncapped_liability: false
+    audit_rights: false
+    anti_assignment: false
+    change_of_control: false
+    termination_for_convenience: false
+    renewal_term: false
+    insurance: false
+    exclusivity: false
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: false
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  quotes_not_found: []
+  expert:
+    cap_on_liability: false
+    uncapped_liability: false
+    audit_rights: false
+    anti_assignment: false
+    change_of_control: false
+    termination_for_convenience: false
+    renewal_term: false
+    insurance: false
+    exclusivity: false
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: false
+    post_termination_services: false
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  governing_law: null
+  expert_governing_law: []
+- title: CardlyticsInc_20180112_S-1_EX-10.16_11002987_EX-10.16_Maintenance Agreement2
+  draw: 1
+  reader_model: claude-opus (Agent model "opus")
+  answers:
+    cap_on_liability: false
+    uncapped_liability: false
+    audit_rights: false
+    anti_assignment: false
+    change_of_control: false
+    termination_for_convenience: false
+    renewal_term: false
+    insurance: false
+    exclusivity: false
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: false
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: true
+  quotes_not_found: []
+  expert:
+    cap_on_liability: false
+    uncapped_liability: false
+    audit_rights: false
+    anti_assignment: false
+    change_of_control: false
+    termination_for_convenience: false
+    renewal_term: false
+    insurance: false
+    exclusivity: false
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: false
+    post_termination_services: false
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  governing_law: null
+  expert_governing_law: []
+- title: FEDERATEDGOVERNMENTINCOMESECURITIESINC_04_28_2020-EX-99.SERV AGREE-SERVICES AGREEMENT_SECONDAMENDMENT
+  draw: 1
+  reader_model: claude-opus (Agent model "opus")
+  answers:
+    cap_on_liability: false
+    uncapped_liability: false
+    audit_rights: false
+    anti_assignment: false
+    change_of_control: false
+    termination_for_convenience: false
+    renewal_term: false
+    insurance: false
+    exclusivity: false
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: false
+    post_termination_services: false
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  quotes_not_found: []
+  expert:
+    cap_on_liability: false
+    uncapped_liability: false
+    audit_rights: false
+    anti_assignment: false
+    change_of_control: false
+    termination_for_convenience: false
+    renewal_term: false
+    insurance: false
+    exclusivity: false
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: false
+    post_termination_services: false
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  governing_law: Pennsylvania
+  expert_governing_law:
+  - This Second Amendment shall be governed by and construed in accordance with the laws of the Commonwealth of
+    Pennsylvania.
+- title: RitterPharmaceuticalsInc_20200313_S-4A_EX-10.54_12055220_EX-10.54_Development Agreement
+  draw: 1
+  reader_model: claude-opus (Agent model "opus")
+  answers:
+    cap_on_liability: false
+    uncapped_liability: false
+    audit_rights: true
+    anti_assignment: true
+    change_of_control: true
+    termination_for_convenience: true
+    renewal_term: true
+    insurance: true
+    exclusivity: true
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: true
+    minimum_commitment: true
+    ip_ownership_assignment: true
+    post_termination_services: true
+    warranty_duration: true
+    source_code_escrow: false
+    price_restrictions: true
+  quotes_not_found: []
+  expert:
+    cap_on_liability: false
+    uncapped_liability: false
+    audit_rights: true
+    anti_assignment: true
+    change_of_control: false
+    termination_for_convenience: true
+    renewal_term: true
+    insurance: true
+    exclusivity: true
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: true
+    minimum_commitment: true
+    ip_ownership_assignment: true
+    post_termination_services: true
+    warranty_duration: true
+    source_code_escrow: false
+    price_restrictions: false
+  governing_law: Delaware
+  expert_governing_law:
+  - This Agreement shall be governed by, and construed and interpreted in accordance with, the laws of the State
+    of Delaware, without reference to its conflicts of laws principles.
+- title: DYNAMEXINC_06_06_1996-EX-10.4-TRANSPORTATION SERVICES AGREEMENT
+  draw: 1
+  reader_model: claude-opus (Agent model "opus")
+  answers:
+    cap_on_liability: true
+    uncapped_liability: false
+    audit_rights: true
+    anti_assignment: true
+    change_of_control: true
+    termination_for_convenience: true
+    renewal_term: false
+    insurance: true
+    exclusivity: true
+    non_compete: true
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: true
+    minimum_commitment: false
+    ip_ownership_assignment: false
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  quotes_not_found: []
+  expert:
+    cap_on_liability: true
+    uncapped_liability: false
+    audit_rights: true
+    anti_assignment: true
+    change_of_control: true
+    termination_for_convenience: true
+    renewal_term: false
+    insurance: true
+    exclusivity: true
+    non_compete: true
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: true
+    minimum_commitment: false
+    ip_ownership_assignment: false
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  governing_law: Ontario
+  expert_governing_law:
+  - This Agreement shall be governed and construed in accordance with the         laws of the Province of Ontario.
+- title: THERAVANCEBIOPHARMA,INC_05_08_2020-EX-10.2-SERVICE AGREEMENT
+  draw: 1
+  reader_model: claude-opus (Agent model "opus")
+  answers:
+    cap_on_liability: false
+    uncapped_liability: false
+    audit_rights: false
+    anti_assignment: false
+    change_of_control: false
+    termination_for_convenience: true
+    renewal_term: false
+    insurance: false
+    exclusivity: true
+    non_compete: true
+    no_solicit_of_employees: true
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: true
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  quotes_not_found: []
+  expert:
+    cap_on_liability: false
+    uncapped_liability: false
+    audit_rights: false
+    anti_assignment: false
+    change_of_control: false
+    termination_for_convenience: true
+    renewal_term: false
+    insurance: false
+    exclusivity: false
+    non_compete: false
+    no_solicit_of_employees: true
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: true
+    post_termination_services: false
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  governing_law: England
+  expert_governing_law:
+  - This Agreement and any dispute or claim arising out of or in connection with it or its subject matter or formation
+    (including non-contractual disputes or claims) shall be governed by and construed in accordance with the law
+    of England.
+- title: ON2TECHNOLOGIES,INC_11_17_2006-EX-10.3-SUPPORT AND MAINTENANCE AGREEMENT
+  draw: 1
+  reader_model: claude-opus (Agent model "opus")
+  answers:
+    cap_on_liability: false
+    uncapped_liability: false
+    audit_rights: false
+    anti_assignment: true
+    change_of_control: false
+    termination_for_convenience: false
+    renewal_term: false
+    insurance: false
+    exclusivity: false
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: true
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  quotes_not_found: []
+  expert:
+    cap_on_liability: false
+    uncapped_liability: false
+    audit_rights: false
+    anti_assignment: true
+    change_of_control: false
+    termination_for_convenience: false
+    renewal_term: false
+    insurance: false
+    exclusivity: false
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: true
+    post_termination_services: false
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  governing_law: New York
+  expert_governing_law:
+  - This Agreement shall be governed by and construed in accordance with the laws of the State of New York, without
+    giving effect to any choice of law or conflict of law provision or rule whether such provision or rule is that
+    of the State of New York or any other jurisdiction.
+- title: ElPolloLocoHoldingsInc_20200306_10-K_EX-10.16_12041700_EX-10.16_Development Agreement
+  draw: 1
+  reader_model: claude-opus (Agent model "opus")
+  answers:
+    cap_on_liability: false
+    uncapped_liability: false
+    audit_rights: false
+    anti_assignment: true
+    change_of_control: true
+    termination_for_convenience: true
+    renewal_term: false
+    insurance: true
+    exclusivity: true
+    non_compete: true
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: true
+    ip_ownership_assignment: false
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  quotes_not_found: []
+  expert:
+    cap_on_liability: false
+    uncapped_liability: false
+    audit_rights: false
+    anti_assignment: true
+    change_of_control: true
+    termination_for_convenience: true
+    renewal_term: false
+    insurance: true
+    exclusivity: true
+    non_compete: true
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: false
+    post_termination_services: false
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  governing_law: California
+  expert_governing_law:
+  - This Agreement, after review by Developer and El Pollo Loco, was accepted in the state in which Franchisor's
+    then-current headquarters (currently the State of California) is located and shall be governed by and construed
+    in accordance with the laws of such state, except that the provisions in Section 20.1 covering competition following
+    the expiration, termination or assignment of this Agreement shall be governed by the laws of the state in which
+    the breach occurs.
+- title: PareteumCorp_20081001_8-K_EX-99.1_2654808_EX-99.1_Hosting Agreement
+  draw: 1
+  reader_model: claude-opus (Agent model "opus")
+  answers:
+    cap_on_liability: true
+    uncapped_liability: true
+    audit_rights: false
+    anti_assignment: true
+    change_of_control: false
+    termination_for_convenience: false
+    renewal_term: true
+    insurance: false
+    exclusivity: true
+    non_compete: true
+    no_solicit_of_employees: true
+    most_favored_nation: false
+    liquidated_damages: true
+    minimum_commitment: false
+    ip_ownership_assignment: false
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  quotes_not_found: []
+  expert:
+    cap_on_liability: true
+    uncapped_liability: true
+    audit_rights: false
+    anti_assignment: true
+    change_of_control: false
+    termination_for_convenience: true
+    renewal_term: true
+    insurance: false
+    exclusivity: false
+    non_compete: false
+    no_solicit_of_employees: true
+    most_favored_nation: false
+    liquidated_damages: true
+    minimum_commitment: false
+    ip_ownership_assignment: false
+    post_termination_services: false
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  governing_law: Netherlands
+  expert_governing_law:
+  - This Agreement shall be governed by and construed in all respects exclusively in accordance with the laws of
+    the Netherlands.
+- title: NEXSTARFINANCEHOLDINGSINC_03_27_2002-EX-10.26-OUTSOURCING AGREEMENT
+  draw: 1
+  reader_model: claude-opus (Agent model "opus")
+  answers:
+    cap_on_liability: false
+    uncapped_liability: false
+    audit_rights: true
+    anti_assignment: true
+    change_of_control: true
+    termination_for_convenience: true
+    renewal_term: false
+    insurance: true
+    exclusivity: false
+    non_compete: false
+    no_solicit_of_employees: true
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: false
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  quotes_not_found: []
+  expert:
+    cap_on_liability: true
+    uncapped_liability: false
+    audit_rights: true
+    anti_assignment: true
+    change_of_control: false
+    termination_for_convenience: true
+    renewal_term: false
+    insurance: true
+    exclusivity: false
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: true
+    liquidated_damages: false
+    minimum_commitment: true
+    ip_ownership_assignment: false
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  governing_law: Maryland
+  expert_governing_law:
+  - This Agreement shall be governed and construed in accordance with the laws of Maryland, without regard to its
+    choice of law rules.
+- title: FerroglobePlc_20150624_F-4A_EX-10.20_9154746_EX-10.20_Outsourcing Agreement
+  draw: 1
+  reader_model: claude-opus (Agent model "opus")
+  answers:
+    cap_on_liability: true
+    uncapped_liability: false
+    audit_rights: false
+    anti_assignment: false
+    change_of_control: true
+    termination_for_convenience: true
+    renewal_term: true
+    insurance: false
+    exclusivity: false
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: true
+    minimum_commitment: false
+    ip_ownership_assignment: false
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: true
+  quotes_not_found: []
+  expert:
+    cap_on_liability: true
+    uncapped_liability: false
+    audit_rights: false
+    anti_assignment: false
+    change_of_control: false
+    termination_for_convenience: true
+    renewal_term: true
+    insurance: false
+    exclusivity: false
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: false
+    post_termination_services: false
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  governing_law: Spain
+  expert_governing_law:
+  - This Agreement shall be governed by, and construed in accordance with the laws of Spain.
+- title: MARTINMIDSTREAMPARTNERSLP_01_23_2004-EX-10.3-TRANSPORTATION SERVICES AGREEMENT
+  draw: 1
+  reader_model: claude-opus (Agent model "opus")
+  answers:
+    cap_on_liability: false
+    uncapped_liability: false
+    audit_rights: true
+    anti_assignment: true
+    change_of_control: false
+    termination_for_convenience: false
+    renewal_term: true
+    insurance: true
+    exclusivity: true
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: false
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: true
+  quotes_not_found: []
+  expert:
+    cap_on_liability: true
+    uncapped_liability: false
+    audit_rights: false
+    anti_assignment: true
+    change_of_control: false
+    termination_for_convenience: false
+    renewal_term: true
+    insurance: true
+    exclusivity: true
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: false
+    post_termination_services: false
+    warranty_duration: true
+    source_code_escrow: false
+    price_restrictions: false
+  governing_law: Texas
+  expert_governing_law:
+  - This Agreement shall be governed by and construed in accordance with the laws of the State of Texas.
+- title: ATMOSENERGYCORP_11_22_2002-EX-10.17-TRANSPORTATION SERVICE AGREEMENT
+  draw: 1
+  reader_model: claude-opus (Agent model "opus")
+  answers:
+    cap_on_liability: false
+    uncapped_liability: false
+    audit_rights: false
+    anti_assignment: false
+    change_of_control: false
+    termination_for_convenience: true
+    renewal_term: true
+    insurance: false
+    exclusivity: false
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: false
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  quotes_not_found: []
+  expert:
+    cap_on_liability: false
+    uncapped_liability: false
+    audit_rights: false
+    anti_assignment: false
+    change_of_control: false
+    termination_for_convenience: false
+    renewal_term: true
+    insurance: false
+    exclusivity: false
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: true
+    ip_ownership_assignment: false
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  governing_law: Arkansas
+  expert_governing_law:
+  - This Agreement and the rights and duties of                   Transporter and Shipper hereunder shall be governed
+    by and                   interpreted in accordance with the laws of the State of                   Arkansas,
+    without recourse to the law governing conflict of                   laws.
+- title: BIOAMBERINC_04_10_2013-EX-10.34-DEVELOPMENT AGREEMENT (1)
+  draw: 1
+  reader_model: claude-opus (Agent model "opus")
+  answers:
+    cap_on_liability: true
+    uncapped_liability: true
+    audit_rights: true
+    anti_assignment: true
+    change_of_control: false
+    termination_for_convenience: false
+    renewal_term: false
+    insurance: false
+    exclusivity: true
+    non_compete: true
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: true
+    minimum_commitment: false
+    ip_ownership_assignment: true
+    post_termination_services: false
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  quotes_not_found: []
+  expert:
+    cap_on_liability: true
+    uncapped_liability: false
+    audit_rights: true
+    anti_assignment: true
+    change_of_control: false
+    termination_for_convenience: false
+    renewal_term: false
+    insurance: false
+    exclusivity: true
+    non_compete: true
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: false
+    post_termination_services: false
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  governing_law: Minnesota
+  expert_governing_law:
+  - This Development Agreement shall be governed by and construed in accordance with the laws of the State of Minnesota,  United
+    States of America, disregarding its conflicts of law rules.
+- title: WARNERCHILCOTTPLC_12_31_2003-EX-4.36-DEVELOPMENT AGREEMENT
+  draw: 1
+  reader_model: claude-opus (Agent model "opus")
+  answers:
+    cap_on_liability: false
+    uncapped_liability: false
+    audit_rights: false
+    anti_assignment: true
+    change_of_control: false
+    termination_for_convenience: false
+    renewal_term: false
+    insurance: false
+    exclusivity: false
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: true
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  quotes_not_found: []
+  expert:
+    cap_on_liability: true
+    uncapped_liability: false
+    audit_rights: false
+    anti_assignment: true
+    change_of_control: false
+    termination_for_convenience: false
+    renewal_term: false
+    insurance: false
+    exclusivity: false
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: false
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  governing_law: New York
+  expert_governing_law:
+  - 'THIS AGREEMENT SHALL BE GOVERNED BY AND CONSTRUED IN ACCORDANCE WITH THE INTERNAL LAWS OF THE STATE OF NEW
+    YORK APPLICABLE TO AGREEMENTS MADE AND TO BE PERFORMED ENTIRELY WITHIN SUCH STATE, WITHOUT REGARD TO THE CONFLICTS
+    OF LAW PRINCIPLES OF SUCH STATE OTHER THAN SECTIONS 5-1401 OF THE NEW YORK GENERAL
+
+
+
+
+
+
+    OBLIGATIONS LAW.'
+- title: NlsPharmaceuticsLtd_20200228_F-1_EX-10.14_12029046_EX-10.14_Development Agreement
+  draw: 1
+  reader_model: claude-opus (Agent model "opus")
+  answers:
+    cap_on_liability: false
+    uncapped_liability: false
+    audit_rights: true
+    anti_assignment: true
+    change_of_control: true
+    termination_for_convenience: false
+    renewal_term: true
+    insurance: false
+    exclusivity: true
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: true
+    minimum_commitment: false
+    ip_ownership_assignment: true
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  quotes_not_found: []
+  expert:
+    cap_on_liability: true
+    uncapped_liability: false
+    audit_rights: true
+    anti_assignment: true
+    change_of_control: true
+    termination_for_convenience: false
+    renewal_term: false
+    insurance: false
+    exclusivity: true
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: false
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  governing_law: Netherlands
+  expert_governing_law:
+  - This Agreement shall be governed by and construed in accordance with the substantive laws of the Netherlands,
+    excluding its rules of conflicts of law and the United Nations Convention on Contracts for the International
+    Sale of Goods dated 11 April 1980 (CISG), as amended from time to time.
+- title: LiquidmetalTechnologiesInc_20200205_8-K_EX-10.1_11968198_EX-10.1_Development Agreement
+  draw: 1
+  reader_model: claude-opus (Agent model "opus")
+  answers:
+    cap_on_liability: true
+    uncapped_liability: false
+    audit_rights: true
+    anti_assignment: true
+    change_of_control: false
+    termination_for_convenience: true
+    renewal_term: true
+    insurance: true
+    exclusivity: false
+    non_compete: true
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: true
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: true
+  quotes_not_found: []
+  expert:
+    cap_on_liability: true
+    uncapped_liability: false
+    audit_rights: true
+    anti_assignment: true
+    change_of_control: false
+    termination_for_convenience: true
+    renewal_term: true
+    insurance: true
+    exclusivity: false
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: true
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: true
+    post_termination_services: true
+    warranty_duration: true
+    source_code_escrow: false
+    price_restrictions: false
+  governing_law: Arizona
+  expert_governing_law:
+  - This Agreement, the legal relations between the parties, and any action, whether contractual or non-contractual,
+    instituted by any party with respect to matters arising under or growing out of or in connection with or in
+    respect of this Agreement shall be governed by and construed in accordance with the internal laws of the State
+    of Arizona (U.S.A.), excluding any choice of law rules that may direct the application of the laws of another
+    jurisdiction, and except that questions affecting the construction and effect of any Patent shall be determined
+    by the law of the country in which the Patent has been granted.
+- title: SPIENERGYCO,LTD_03_09_2011-EX-99.5-OPERATIONS AND MAINTENANCE AGREEMENT
+  draw: 1
+  reader_model: claude-opus (Agent model "opus")
+  answers:
+    cap_on_liability: false
+    uncapped_liability: false
+    audit_rights: false
+    anti_assignment: true
+    change_of_control: true
+    termination_for_convenience: true
+    renewal_term: true
+    insurance: true
+    exclusivity: false
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: false
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  quotes_not_found: []
+  expert:
+    cap_on_liability: false
+    uncapped_liability: false
+    audit_rights: false
+    anti_assignment: true
+    change_of_control: false
+    termination_for_convenience: false
+    renewal_term: true
+    insurance: true
+    exclusivity: false
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: false
+    post_termination_services: false
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  governing_law: California
+  expert_governing_law:
+  - This Agreement will be governed by the laws of the State of California, without
+  - giving effect to the conflicts of laws principles thereof.
+- title: CENTRACKINTERNATIONALINC_10_29_1999-EX-10.3-WEB SITE HOSTING AGREEMENT
+  draw: 1
+  reader_model: claude-opus (Agent model "opus")
+  answers:
+    cap_on_liability: true
+    uncapped_liability: false
+    audit_rights: false
+    anti_assignment: false
+    change_of_control: false
+    termination_for_convenience: true
+    renewal_term: true
+    insurance: false
+    exclusivity: false
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: false
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  quotes_not_found: []
+  expert:
+    cap_on_liability: true
+    uncapped_liability: false
+    audit_rights: false
+    anti_assignment: false
+    change_of_control: false
+    termination_for_convenience: true
+    renewal_term: true
+    insurance: false
+    exclusivity: false
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: false
+    post_termination_services: false
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  governing_law: Florida
+  expert_governing_law:
+  - This Agreement was entered into in the State of Florida, and its validity, construction, interpretation, and
+    legal effect shall be governed by the laws and judicial decisions of the State of Florida applicable to contracts
+    entered into and performed entirely within the State of Florida.
+- title: KUBIENT,INC_07_02_2020-EX-10.14-MASTER SERVICES AGREEMENT_Part2
+  draw: 1
+  reader_model: claude-opus (Agent model "opus")
+  answers:
+    cap_on_liability: false
+    uncapped_liability: false
+    audit_rights: false
+    anti_assignment: false
+    change_of_control: false
+    termination_for_convenience: false
+    renewal_term: false
+    insurance: false
+    exclusivity: true
+    non_compete: false
+    no_solicit_of_employees: true
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: false
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  quotes_not_found: []
+  expert:
+    cap_on_liability: false
+    uncapped_liability: false
+    audit_rights: false
+    anti_assignment: false
+    change_of_control: false
+    termination_for_convenience: false
+    renewal_term: false
+    insurance: false
+    exclusivity: false
+    non_compete: false
+    no_solicit_of_employees: true
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: false
+    post_termination_services: false
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  governing_law: null
+  expert_governing_law: []
+- title: STARTECGLOBALCOMMUNICATIONSCORP_11_16_1998-EX-10.30-CONSTRUCTION AND MAINTENANCE AGREEMENT
+  draw: 1
+  reader_model: claude-opus (Agent model "opus")
+  answers:
+    cap_on_liability: true
+    uncapped_liability: true
+    audit_rights: true
+    anti_assignment: true
+    change_of_control: false
+    termination_for_convenience: true
+    renewal_term: false
+    insurance: false
+    exclusivity: false
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: true
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: false
+    post_termination_services: true
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  quotes_not_found: []
+  expert:
+    cap_on_liability: true
+    uncapped_liability: false
+    audit_rights: true
+    anti_assignment: true
+    change_of_control: true
+    termination_for_convenience: true
+    renewal_term: false
+    insurance: true
+    exclusivity: false
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: false
+    post_termination_services: false
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  governing_law: Switzerland
+  expert_governing_law:
+  - The  construction,  interpretation  and  performance  of this Agreement          shall be governed by the laws
+    of Switzerland,  except for its conflicts          of law principles.
+- title: FEDERATEDGOVERNMENTINCOMESECURITIESINC_04_28_2020-EX-99.SERV AGREE-SERVICES AGREEMENT
+  draw: 1
+  reader_model: claude-opus (Agent model "opus")
+  answers:
+    cap_on_liability: true
+    uncapped_liability: true
+    audit_rights: true
+    anti_assignment: true
+    change_of_control: false
+    termination_for_convenience: true
+    renewal_term: true
+    insurance: false
+    exclusivity: false
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: false
+    post_termination_services: false
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  quotes_not_found: []
+  expert:
+    cap_on_liability: true
+    uncapped_liability: false
+    audit_rights: true
+    anti_assignment: true
+    change_of_control: false
+    termination_for_convenience: false
+    renewal_term: false
+    insurance: false
+    exclusivity: false
+    non_compete: false
+    no_solicit_of_employees: false
+    most_favored_nation: false
+    liquidated_damages: false
+    minimum_commitment: false
+    ip_ownership_assignment: false
+    post_termination_services: false
+    warranty_duration: false
+    source_code_escrow: false
+    price_restrictions: false
+  governing_law: Pennsylvania
+  expert_governing_law:
+  - This Agreement shall be governed by and construed in accordance with the laws of the Commonwealth of Pennsylvania.

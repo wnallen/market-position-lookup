@@ -5,8 +5,23 @@ figures that moved. The canonical current version is the one named in `SKILL.md`
 name two working files, `references/corpus-roadmap.md` and `references/corpus-candidates.md`,
 that were not published; the candidates table in `README.md` carries their conclusions.
 
-- **After v0.35.0** (2026-12-24) — frames for later readings; nothing read. 365 positions, 24 corpora. No
-  count, percentage, gate or call moved.
+- **After v0.35.0** (2026-12-24) — frames for later readings; one frame partly read, no position. 365
+  positions, 24 corpora. No count, percentage, gate or call moved.
+
+  - `scripts/build_index_rega_edgar.py` (rules committed before any reading) reads the `rega` frame's
+    services-and-software, other and untitled draftings under `references/ex10-reading-rubric.md`: 89
+    exhibits, one model reader, 41 CUAD services contracts the EX-10 lens had not used mixed in blind.
+    Reader's type calls: 44 other services, 21 technology, 13 goods, licence or other commercial, 11
+    not commercial (three are exhibit stubs with no text). 62 services and technology relationships
+    carry governing terms. All 277 'present' answers on the calibration contracts carry a quote found
+    verbatim. 6 of 19 fields pass the rule fixed beforehand (agreement of at least 90% with CUAD and
+    at least 5 expert-yes contracts): anti-assignment 100%, insurance 98%, no-solicit of employees
+    98%, renewal term 95%, warranty duration 93%, exclusivity 90%. 13 fail, among them cap on
+    liability 88%, termination for convenience 83% and post-termination services 54%; price
+    restrictions and source-code escrow had no expert yes. The readings
+    (`data/edgar-rega-readings.yaml`, `data/rega-calibration-readings.yaml`) and the audit
+    (`data/rega-reader-audit.json`) are a record: one reading, no second reader, no index position.
+    The 42 licence, collaboration and supply titles are not read.
 
   - `scripts/harvest_edgar.py` gains four profiles, each set from hit counts before any exhibit was
     opened: `rega` (`EX1A-6` material contracts of Form 1-A), `fpi` (`EX-4` material contracts of Form

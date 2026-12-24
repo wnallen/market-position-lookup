@@ -40,6 +40,27 @@ Rules fixed on 2026-12-24, before any of these exhibits was read:
   * THIS SCRIPT WRITES NO INDEX POSITION. The readings and the audit are committed; whether
     they become a corpus is decided afterwards, and if they do, only fields that passed above
     and only where at least 30 relationships were read (the EX-10 lens's stratum floor).
+
+Rules for a second reading, fixed on 2026-12-24 AFTER the first reading was scored (6 of 19
+fields passed; data/rega-reader-audit.json) and BEFORE any second reading was made:
+  * every one of the 89 exhibits and the 41 calibration contracts is read again, blind, by a
+    reader of a different model, in the same batches under the same rubric and the same quote
+    check (`collect --second`: data/edgar-rega-second-readings.yaml,
+    data/rega-second-calibration-readings.yaml);
+  * the second reading can only WITHHOLD. A field the first reading failed stays failed
+    whatever the second reader scores. A field the first reading passed is indexed only if
+      (a) the two readers gave the same answer on at least 90% of the exhibits both answered
+          (an answer whose quote was not found is not compared), and
+      (b) where either reader found the term in at least five exhibits, at least 80% positive
+          agreement (2 x both-yes / (first-yes + second-yes)): the whole-read lens's rule, and
+      (c) the second reader agreed with CUAD's experts on at least 85% of the calibration
+          contracts (the EX-10 lens's floor for a later draw);
+  * the counted answer is the FIRST reader's. The second reader's answers are published beside
+    it and never replace it, and disagreements are not adjudicated;
+  * the unit, the type call and the party names are the first reader's;
+  * if at least one field survives, `build` writes the corpus edgar-rega-2022 with those
+    fields only, each over the services and technology relationships (at least 30, or nothing
+    is written). If none survives, no corpus is written and the audit says so.
 """
 import argparse
 import collections
@@ -62,6 +83,12 @@ MANIFEST = os.path.join(DATA, "edgar-rega-manifest.yaml")
 READINGS = os.path.join(DATA, "edgar-rega-readings.yaml")
 CALIBRATION = os.path.join(DATA, "rega-calibration-readings.yaml")
 AUDIT = os.path.join(DATA, "rega-reader-audit.json")
+SECOND = os.path.join(DATA, "edgar-rega-second-readings.yaml")
+SECOND_CALIBRATION = os.path.join(DATA, "rega-second-calibration-readings.yaml")
+PAIR_AGREEMENT = 0.90       # the two readers, exhibit by exhibit
+POSITIVE_AGREEMENT = 0.80   # where either found the term in MIN_FOUND exhibits or more
+MIN_FOUND = 5
+SECOND_FLOOR = ex10.DRAW_FLOOR   # the second reader against CUAD
 SHUFFLE_SEED = 20261224
 FIELDS = ex10.FIELDS
 
@@ -117,7 +144,7 @@ def prepare(run, cuad_json, cache):
           f"{len(too_long)} over {ex10.MAX_WORDS} words left unread")
 
 
-def collect(run, cuad_json):
+def collect(run, cuad_json, second=False):
     with open(os.path.join(run, "keymap.json")) as fh:
         keymap = json.load(fh)
     with open(cuad_json) as fh:
@@ -170,10 +197,12 @@ def collect(run, cuad_json):
             "answer_values": "true = present, with a quote found verbatim in the document; false = absent; "
                              "null = marked present but the quote was not found, so not counted",
             "not_read": missing}
-    with open(READINGS, "w", encoding="utf-8") as fh:
+    if second:
+        head["reader"] += "; the SECOND reading of the same documents, by a reader of a different model"
+    with open(SECOND if second else READINGS, "w", encoding="utf-8") as fh:
         yaml.safe_dump(head | {"frame": "data/edgar-rega-manifest.yaml", "agreements": len(edgar),
                                "readings": edgar}, fh, sort_keys=False, width=110, allow_unicode=True)
-    with open(CALIBRATION, "w", encoding="utf-8") as fh:
+    with open(SECOND_CALIBRATION if second else CALIBRATION, "w", encoding="utf-8") as fh:
         yaml.safe_dump(head | {"source": "CUAD v1 (CC BY 4.0): every contract with a services, outsourcing, "
                                          "maintenance, support, hosting, software or development title that "
                                          "the EX-10 lens had not used as calibration",
@@ -200,6 +229,51 @@ def summary():
     return out
 
 
+def second_check(first_passed):
+    """The second reading against the first (exhibit by exhibit) and against CUAD. Only withholds."""
+    first = {r["id"]: r for r in _load(READINGS)["readings"]}
+    second = {r["id"]: r for r in _load(SECOND)["readings"]}
+    cal = ex10.audit_of(_load(SECOND_CALIBRATION)["readings"])
+    ids = sorted(set(first) & set(second))
+    out = {"what": "every exhibit and calibration contract read a second time, blind, by a reader of a "
+                   "different model; the counted answer stays the first reader's",
+           "reader_models": sorted({r["reader_model"] for r in second.values() if r.get("reader_model")}),
+           "exhibits_read_twice": len(ids), "exhibits_not_read_twice": sorted(set(first) - set(second)),
+           "same_agreement_type": sum(1 for i in ids
+                                      if first[i]["agreement_type"] == second[i]["agreement_type"]),
+           "same_services_or_technology_call": sum(
+               1 for i in ids if (first[i]["agreement_type"] in ex10.SERVICE_TYPES)
+               == (second[i]["agreement_type"] in ex10.SERVICE_TYPES)),
+           "rule": (f"a field the first reading passed is indexed only with pair agreement of at least "
+                    f"{PAIR_AGREEMENT}, positive agreement of at least {POSITIVE_AGREEMENT} where either "
+                    f"reader found the term in {MIN_FOUND} exhibits or more, and the second reader at "
+                    f"{SECOND_FLOOR} or more against CUAD; set before the second reading was made"),
+           "fields": {}}
+    for key in FIELDS:
+        pairs = [(first[i]["answers"][key], second[i]["answers"][key]) for i in ids]
+        pairs = [(a, b) for a, b in pairs if a is not None and b is not None]
+        yy = sum(1 for a, b in pairs if a and b)
+        nn = sum(1 for a, b in pairs if not a and not b)
+        y1, y2 = sum(1 for a, _ in pairs if a), sum(1 for _, b in pairs if b)
+        agree = (yy + nn) / len(pairs) if pairs else None
+        pos = 2 * yy / (y1 + y2) if y1 + y2 else None
+        tested = max(y1, y2) >= MIN_FOUND
+        cuad = cal["fields"][key]["agreement"]
+        ok = bool(agree is not None and agree >= PAIR_AGREEMENT
+                  and (not tested or pos >= POSITIVE_AGREEMENT) and cuad >= SECOND_FLOOR)
+        out["fields"][key] = {"compared": len(pairs), "both_yes": yy, "both_no": nn,
+                              "first_yes": y1, "second_yes": y2,
+                              "pair_agreement": None if agree is None else round(agree, 4),
+                              "positive_agreement": None if pos is None else round(pos, 4),
+                              "positive_agreement_tested": tested,
+                              "second_reader_agreement_with_cuad": cuad,
+                              "passed_second_reading": ok,
+                              "indexable": bool(ok and key in first_passed)}
+    out["indexable"] = sorted(k for k, f in out["fields"].items() if f["indexable"])
+    out["withheld_by_second_reading"] = sorted(k for k in first_passed if not out["fields"][k]["indexable"])
+    return out
+
+
 def audit():
     a = ex10.audit_of(_load(CALIBRATION)["readings"])
     a["limits"][2] = ("The calibration contracts are the services, software and support titles the EX-10 lens "
@@ -211,6 +285,8 @@ def audit():
     a["read"] = summary()
     a["read"]["note"] = ("counts of what the readings hold, for the record. They are not index positions: "
                          "this lens has none")
+    if os.path.exists(SECOND):
+        a["second_reading"] = second_check(a["passed"])
     with open(AUDIT, "w", encoding="utf-8") as fh:
         json.dump(a, fh, indent=1, sort_keys=True)
         fh.write("\n")
@@ -227,12 +303,13 @@ def main():
     c = sub.add_parser("collect")
     c.add_argument("--run", required=True)
     c.add_argument("--cuad-json", required=True)
+    c.add_argument("--second", action="store_true", help="the run is the second reading")
     sub.add_parser("audit")
     a = ap.parse_args()
     if a.cmd == "prepare":
         prepare(a.run, a.cuad_json, a.cache)
     elif a.cmd == "collect":
-        collect(a.run, a.cuad_json)
+        collect(a.run, a.cuad_json, a.second)
     else:
         r = audit()
         print(f"{AUDIT}: {r['contracts']} calibration contracts; passed {r['passed']}; "

@@ -5,6 +5,21 @@ figures that moved. The canonical current version is the one named in `SKILL.md`
 name two working files, `references/corpus-roadmap.md` and `references/corpus-candidates.md`,
 that were not published; the candidates table in `README.md` carries their conclusions.
 
+- **after v0.35.0** (2026-12-24) — the PaaS and IaaS exhibit calls read a second time.
+  45 cases as before; no prevalence figure or gate changed.
+
+  - A second reader re-read all 215 clauses the first had classed as already recorded (168)
+    or minor (47), reading each clause before the first reader's note. 178 calls stand; 37
+    were overturned, mostly clauses holding more than one change where the recorded item
+    stated only one. Almost all were in four copies: IBM 11, HPE 8, AT&T 8, CDW-G 2 with
+    Kyndryl 3, ESRI 3 and Oracle 2.
+  - 21 quoted variations added (574 under this master; 1,116 across both); seven further
+    changes are deletions with nothing to quote and are stated in prose under
+    `changed_not_quotable`. The counts in `paas_iaas_exhibits` are after this reading, and
+    each supplier carries `second_reading` (checked, overturned).
+  - Every "minor or extraction noise" call for Accenture, SHI, DLT, Insight, CSRA and
+    CherryRoad was confirmed.
+
 - **after v0.35.0** (2026-12-24) — PaaS and IaaS exhibits compared under the 2016 NASPO
   master. 45 cases as before; no prevalence figure or gate changed.
 

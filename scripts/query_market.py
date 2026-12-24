@@ -3547,7 +3547,9 @@ def cmd_supplier(ix, term, as_json=False):
         px = g.get("paas_iaas_exhibits")
         if px:
             print(f"    PAAS AND IAAS EXHIBITS  {px['differing_clauses']} clauses differ from the unnegotiated copies: "
-                  f"{px['already_recorded']} already recorded, {px['new']} new, {px['minor_or_extraction_noise']} minor or noise")
+                  f"{px['already_recorded']} already recorded, {px['new']} new, {px['minor_or_extraction_noise']} minor or noise"
+                  + (f" (second reading overturned {px['second_reading']['overturned']} of "
+                     f"{px['second_reading']['checked']} calls)" if px.get("second_reading") else ""))
             for note in px.get("changed_not_quotable") or []:
                 print(f"    CHANGED, NO QUOTE  {_clip(note, 400)}")
         for line in _coverage_lines(g.get("section_coverage")):

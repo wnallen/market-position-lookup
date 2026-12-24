@@ -5,6 +5,33 @@ figures that moved. The canonical current version is the one named in `SKILL.md`
 name two working files, `references/corpus-roadmap.md` and `references/corpus-candidates.md`,
 that were not published; the candidates table in `README.md` carries their conclusions.
 
+- **v0.38.0** (2026-12-24) — GSA-approved supplier agreements, counted; the business associate and
+  acceptable use frames closed. 379 -> 394 positions, 26 -> 27 corpora. No existing count,
+  percentage, gate or call moved.
+
+  - Rules committed before any reader opened a file (`scripts/build_index_gsa.py`): the frame is the
+    300 surveyed agreements with a text layer and at most 45,000 words; 120 drawn with seed 20261224;
+    the first 40 of the drawn order read twice; readers of different models, blind; the rate is
+    present over decided in the first reading; a field is indexed at 90% agreement on at least 15
+    calls both readers decided, with at least 30 decided calls. No expert labels exist for these
+    terms, and the caveats say the check is an upper bound.
+  - Read under `references/vendor-second-reading-rubric.md`: 120 agreements, 40 twice. Every quote
+    behind a 'present' was found in the text, in both readings.
+  - Fifteen of 21 fields pass: warranty disclaimer 116 of 119 (97%), liability cap 109 of 117 (93%), vendor ip indemnity to customer 85 of 117 (73%), vendor may suspend without prior notice 55 of 119 (46%), vendor publicity/logo rights 36 of 120 (30%), security-incident / data-breach notification commitment 30 of 109 (28%), customer termination for convenience 26 of 97 (27%), dpa linked/incorporated 30 of 117 (26%), beta/preview features carved out 27 of 116 (23%), quantified service-level commitment 20 of 106 (19%), elevated liability cap 9 of 118 (8%), auto-renewal of subscription term 5 of 112 (4%), cap on renewal price increases 4 of 119 (3%), class action waiver 4 of 120 (3%), binding arbitration 3 of 120 (2%).
+  - Not indexed: unilateral amendment (the readers agree on 88%: they differ on whether a right to
+    change an incorporated policy counts), the three AI-only fields (four AI products in the sample),
+    and the two SLA detail fields (too few decided).
+  - Automatic renewal, arbitration and class action waivers are rare because GSAR 552.212-4(w)
+    overrides them for every supplier; the caveats say so. Termination for convenience, service
+    levels and breach notice are often sent to a document outside the file: those files are left out
+    of the rate, and each position prints how many.
+  - Reach: `gsa ...`, `federal ...`, or `--context federal`. Each position names its twin in the
+    vendor corpus. The 41 agreements of corpus vendors stay named cases and are not in the sample.
+  - `baa` and `aup` frames (`scripts/screen_edgar_frames.py`, `data/edgar-frame-screen.yaml`): of 159
+    distinct exhibits naming a business associate agreement, 31 show its heading and 23 also speak of
+    it five times or more; of 87 naming an acceptable use policy, 21 and 7. Under the floor of 30,
+    both are closed with no rubric and no reading. The disposition was decided with the counts in view.
+
 - **v0.37.0** (2026-12-24) — Regulation A issuers' licence, distribution and supply agreements. 371 ->
   379 positions, 25 -> 26 corpora. No existing count, percentage, gate or call moved.
 

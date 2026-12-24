@@ -213,7 +213,7 @@ def audit():
               and (max(y1, y2) < MIN_FOUND or posit >= POSITIVE_AGREEMENT))
         fields[key] = {"label": label(key), "present": yes, "absent": no,
                        "unclear": calls.count("unclear"), "not_applicable": calls.count("not-applicable"),
-                       "quote_not_found": calls.count(None),
+                       "not_given_or_quote_not_found": calls.count(None),
                        "read_twice": len(pairs), "compared": len(both), "same": same, "pair_agreement": pair,
                        "first_yes": y1, "second_yes": y2, "both_yes": yy, "positive_agreement": posit,
                        "passed": ok, "indexable": ok and yes + no >= MIN_DECIDED}

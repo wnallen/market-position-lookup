@@ -16,7 +16,7 @@ python3 scripts/build_index_ledgar.py --jsonl sec_corpus_2016-2019.jsonl --out /
     --audit data/ledgar-audit.json --cuad-json CUADv1.json     # 1.4 GB raw file, ~2 min
 python3 scripts/merge_indexes.py /tmp/cnli.yaml /tmp/cuad.yaml /tmp/vendor.yaml /tmp/caps.yaml \
     /tmp/maud.yaml /tmp/ledgar.yaml --out data/market-index.yaml
-# the twenty EDGAR corpora are not fragments: splice them into the merged index, or it ships 196 short
+# the twenty EDGAR corpora and the GSA sample are not fragments: splice them into the merged index, or it ships 211 short
 python3 scripts/build_index_merger_edgar.py build --from-readings --into data/market-index.yaml
 python3 scripts/build_index_ex10_edgar.py build --into data/market-index.yaml
 python3 scripts/build_index_ex10_terms.py build --into data/market-index.yaml   # after the line above: it reads that lens's relationships
@@ -37,15 +37,16 @@ python3 scripts/build_index_private_edgar.py build --into data/market-index.yaml
 python3 scripts/build_index_licdist_edgar.py build --into data/market-index.yaml
 python3 scripts/build_index_rega_edgar.py build --into data/market-index.yaml      # after the lenses above: its see_also names their positions
 python3 scripts/build_index_rega_edgar.py build --set licence --into data/market-index.yaml
-python3 scripts/query_market.py validate    # expect 379 positions across 26 corpora (124 vendors; 275 EX-10 relationships)
+python3 scripts/build_index_gsa.py build --into data/market-index.yaml             # not EDGAR: the GSA sample; its see_also names vendor positions
+python3 scripts/query_market.py validate    # expect 394 positions across 27 corpora (124 vendors; 275 EX-10 relationships)
 python3 scripts/build_exemplars_acord.py --acord-dir "ACORD Dataset & ReadMe (external)"
 python3 scripts/build_workbench.py          # the shipped workbench must follow the index
 python3 scripts/rebuild_check.py            # the whole recipe in a scratch copy, compared with what is shipped
 python3 -m unittest discover tests          # gates still hold; workbench matches the index
 ```
 
-`merge_indexes.py` writes only the fragments it is given, so the twenty `build --into` lines are
-part of every re-merge. All twenty run from committed files with no network: `--from-readings` takes
+`merge_indexes.py` writes only the fragments it is given, so the twenty-one `build --into` lines are
+part of every re-merge. All twenty-one run from committed files with no network: `--from-readings` takes
 the merger answers from `data/edgar-merger-readings.yaml`; without it the merger build
 re-reads all 612 exhibits (EDGAR cache or network, declared contact required).
 

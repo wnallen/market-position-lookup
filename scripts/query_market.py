@@ -1164,6 +1164,8 @@ CONTEXTS = {
                   "ledgar-2016-2019")),
     "licence": ("licence, distribution and reseller agreements, with CUAD and LEDGAR", ("edgar-licdist-2022", "edgar-rega-licence-2022", "cuad-v1", "cuad-v1-caps",
                                                                    "ledgar-2016-2019")),
+    "federal": ("software and cloud manufacturers' supplier agreements as GSA approved them for federal buyers",
+                ("gsa-csa-2026",)),
     "ma": ("merger and purchase agreements", ("maud-v1", "edgar-mergers-2022", "edgar-private-deals-2022")),
 }
 

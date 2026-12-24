@@ -1959,6 +1959,36 @@ corpora:
       statements of work filed without their governing terms are left out. Licence, distribution and other commercial
       are the reader''s own call; a stratum under 30 relationships is not published.'
     - 'Compare with the edgar-ld-* twin only loosely: those are reporting companies'' EX-10 exhibits.'
+  gsa-csa-2026:
+    name: GSA-approved Commercial Supplier Agreements (Carahsoft schedule), sampled 2026
+    measurement: model-extracted
+    citation: A seeded sample of 120 of the 300 readable supplier agreements Carahsoft Technology Corp. publishes
+      as approved by GSA for its Multiple Award Schedule contract (data/vendor-gsa-candidates.yaml), read under
+      references/vendor-second-reading-rubric.md; two readers compared in data/gsa-csa-reader-audit.json
+    license: facts extracted from publicly posted agreements; quotes are brief excerpts for audit
+    n_documents: 120
+    contract_type: software and cloud manufacturers' supplier agreements as approved for federal buyers
+    fields_passed: 15
+    fields_failed:
+    - unilateral_amendment
+    - output_ownership
+    - output_ip_indemnity
+    - model_deprecation_notice
+    - sla_credits_sole_remedy
+    - sla_termination_right
+    strata_definitions:
+      all: All 120 sampled agreements; each rate is over the files that decide the term
+    calibration_notes:
+    - 'MODEL-READ with no expert labels. The check is a second, blind reader of a different model on 40 of the 120:
+      a field is indexed at 90% agreement on at least 15 calls both readers decided. It is an upper bound on accuracy.'
+    - 'SAMPLE: 120 drawn at random (seed 20261224) from 300 files with a text layer and at most 45000 words. The
+      intervals treat the sample as drawn from a large population, which overstates their width a little for a list
+      of this size.'
+    - 'Population: manufacturers on one reseller''s GSA schedule that are not in the vendor corpus. The forty-one
+      that are were read as named cases (vendor_gsa.py) and are not counted here.'
+    - Federal paper. GSAR 552.212-4(w) overrides automatic renewal, unilateral change and binding arbitration for
+      every supplier. Do not read these rates as what a commercial customer obtains.
+    - 'Compare with the vendor-* twin only loosely: those are the vendors'' public commercial terms.'
 built: '2026-12-24'
 positions:
   nda-1:
@@ -67581,3 +67611,677 @@ positions:
       filer: Lift Aircraft Inc.
       text: shall be free from defects in material and workmanship, for a period of twelve (12) months after delivery
         of such Product to Customer
+  gsa-csa-liability-cap:
+    corpus: gsa-csa-2026
+    kind: presence
+    short_description: Liability cap (vendor aggregate liability capped) (GSA-approved supplier agreements, Carahsoft
+      schedule)
+    hypothesis: 'The manufacturer''s GSA-approved supplier agreement contains: Liability cap (vendor aggregate liability
+      capped).'
+    strata:
+      all:
+        n: 117
+        present: 109
+        absent: 8
+        unclear_excluded: 3
+        prevalence: 0.9316
+        wilson95:
+        - 0.8709
+        - 0.9649
+    caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
+      read 40 of the 120 agreements again, blind; on the 40 where both decided this term they agreed on 100% (first
+      reader found it in 38, second in 38, both in 38). Two readers who agree in error are not detected, the figure
+      is the first reader''s and disagreements were not adjudicated. 3 of 120 files do not decide the term (it sits
+      in a document not in the file, or does not arise) and are left out. A random sample of the supplier agreements
+      one reseller publishes for its GSA schedule: federal paper, as GSA approved it, not a commercial contract
+      and not what an agency signed.'
+    reader_check:
+      kind: second-reader
+      compared: 40
+      agreement: 1.0
+      positive_agreement: 1.0
+      read_twice: 40
+    see_also: vendor-liability-cap
+    exemplars:
+    - doc_id: c3adaa4700bd3e39
+      stratum: all
+      filer: Adaptive Security
+      text: WILL EITHER PARTY’S TOTAL LIABILITY ARISING OUT OF OR RELATED TO THIS AGREEMENT EXCEED THE FEES THAT
+        CUSTOMER HAS PAID TO Adaptive DURING THE TERM
+    - doc_id: eb71378cac23e1bc
+      stratum: all
+      filer: Alclear Healthcare, LLC
+      text: the aggregate liability of either Party and its respective Affiliates for any reason under this Agreement
+        (including breach of contract, negligence, strict liability, misrepresentations, and any other theory) will
+        be limited tothe amount paid for the amount paid for the CLEAR Development Tools
+    - doc_id: 73009e4e8b8ed9d1
+      stratum: all
+      filer: Allocore
+      text: Licensor’s total liability under this Agreement shall not exceed the fees paid by You during the preceding
+        period unless otherwise specified.
+  gsa-csa-auto-renewal:
+    corpus: gsa-csa-2026
+    kind: presence
+    short_description: Auto-renewal of subscription term (GSA-approved supplier agreements, Carahsoft schedule)
+    hypothesis: 'The manufacturer''s GSA-approved supplier agreement contains: Auto-renewal of subscription term.'
+    strata:
+      all:
+        n: 112
+        present: 5
+        absent: 107
+        unclear_excluded: 8
+        prevalence: 0.0446
+        wilson95:
+        - 0.0192
+        - 0.1003
+    caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
+      read 40 of the 120 agreements again, blind; on the 37 where both decided this term they agreed on 100% (first
+      reader found it in 1, second in 1, both in 1). Two readers who agree in error are not detected, the figure
+      is the first reader''s and disagreements were not adjudicated. 8 of 120 files do not decide the term (it sits
+      in a document not in the file, or does not arise) and are left out. A random sample of the supplier agreements
+      one reseller publishes for its GSA schedule: federal paper, as GSA approved it, not a commercial contract
+      and not what an agency signed. GSA''s clause for supplier agreements (GSAR 552.212-4(w)) overrides this term
+      for every supplier: the low rate is the regulation''s doing, not a concession.'
+    reader_check:
+      kind: second-reader
+      compared: 37
+      agreement: 1.0
+      positive_agreement: 1.0
+      read_twice: 40
+    see_also: vendor-auto-renewal
+    exemplars:
+    - doc_id: 680ce1bc6f9a1742
+      stratum: all
+      filer: BeyondTrust Corporation
+      text: If the Initial Software Term is not perpetual, it will renew for successive periods
+    - doc_id: 22c51d199983b3ea
+      stratum: all
+      filer: eCivis, Inc
+      text: All user subscriptions shall automatically renew for additional one-year at the end of the then current
+        term, unless either party gives the other notice of non-renewal at least 30 days before the end
+    - doc_id: 830a3beec4f869e1
+      stratum: all
+      filer: H2O.ai
+      text: will automatically renew for successive renewal subscription terms of equal length to its initial subscription
+        term, unless either party provides the other party with written notice of non-renewal at least sixty (60)
+        days prior
+  gsa-csa-customer-tfc:
+    corpus: gsa-csa-2026
+    kind: presence
+    short_description: Customer termination for convenience (GSA-approved supplier agreements, Carahsoft schedule)
+    hypothesis: 'The manufacturer''s GSA-approved supplier agreement contains: Customer termination for convenience.'
+    strata:
+      all:
+        n: 97
+        present: 26
+        absent: 71
+        unclear_excluded: 23
+        prevalence: 0.268
+        wilson95:
+        - 0.19
+        - 0.3638
+    caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
+      read 40 of the 120 agreements again, blind; on the 29 where both decided this term they agreed on 100% (first
+      reader found it in 4, second in 4, both in 4). Two readers who agree in error are not detected, the figure
+      is the first reader''s and disagreements were not adjudicated. 23 of 120 files do not decide the term (it
+      sits in a document not in the file, or does not arise) and are left out. A random sample of the supplier agreements
+      one reseller publishes for its GSA schedule: federal paper, as GSA approved it, not a commercial contract
+      and not what an agency signed.'
+    reader_check:
+      kind: second-reader
+      compared: 29
+      agreement: 1.0
+      positive_agreement: 1.0
+      read_twice: 40
+    see_also: vendor-customer-tfc
+    exemplars:
+    - doc_id: fd76bf540524957d
+      stratum: all
+      filer: Allyant
+      text: you may terminate this Agreement by ceasing to use and destroying all copies of the Software and Documentation
+    - doc_id: 6691d9e04e01fd69
+      stratum: all
+      filer: Blackberry
+      text: such end user may terminate this Agreement to the extent permitted by, and consistent with the requirements
+        and limitations of, the provisions at GSAR 552.212-4(l) (Termination for the Ordering activity’s convenience)
+    - doc_id: a038476817c1a600
+      stratum: all
+      filer: CA Technologies
+      text: without cause and without further charge or expense at any time, Customer’s termination shall be effective
+        immediately upon written notice to Broadcom
+  gsa-csa-arbitration:
+    corpus: gsa-csa-2026
+    kind: presence
+    short_description: Binding arbitration (GSA-approved supplier agreements, Carahsoft schedule)
+    hypothesis: 'The manufacturer''s GSA-approved supplier agreement contains: Binding arbitration.'
+    strata:
+      all:
+        n: 120
+        present: 3
+        absent: 117
+        unclear_excluded: 0
+        prevalence: 0.025
+        wilson95:
+        - 0.0085
+        - 0.0709
+    caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
+      read 40 of the 120 agreements again, blind; on the 40 where both decided this term they agreed on 100% (first
+      reader found it in 1, second in 1, both in 1). Two readers who agree in error are not detected, the figure
+      is the first reader''s and disagreements were not adjudicated. 0 of 120 files do not decide the term (it sits
+      in a document not in the file, or does not arise) and are left out. A random sample of the supplier agreements
+      one reseller publishes for its GSA schedule: federal paper, as GSA approved it, not a commercial contract
+      and not what an agency signed. GSA''s clause for supplier agreements (GSAR 552.212-4(w)) overrides this term
+      for every supplier: the low rate is the regulation''s doing, not a concession.'
+    reader_check:
+      kind: second-reader
+      compared: 40
+      agreement: 1.0
+      positive_agreement: 1.0
+      read_twice: 40
+    see_also: vendor-arbitration
+    exemplars:
+    - doc_id: 6691d9e04e01fd69
+      stratum: all
+      filer: Blackberry
+      text: OF OR RELATING TO THIS LIMITED WARRANTY SHALL BE SETTLED BY FINAL AND BINDING ARBITRATION
+    - doc_id: 22c51d199983b3ea
+      stratum: all
+      filer: eCivis, Inc
+      text: scope or applicability of this agreement to arbitrate, shall be determined by arbitration in Delaware
+        before one arbitrator
+    - doc_id: 830a3beec4f869e1
+      stratum: all
+      filer: H2O.ai
+      text: to resolve a dispute by binding arbitration in the English language in San Francisco, California
+  gsa-csa-class-action-waiver:
+    corpus: gsa-csa-2026
+    kind: presence
+    short_description: Class action waiver (GSA-approved supplier agreements, Carahsoft schedule)
+    hypothesis: 'The manufacturer''s GSA-approved supplier agreement contains: Class action waiver.'
+    strata:
+      all:
+        n: 120
+        present: 4
+        absent: 116
+        unclear_excluded: 0
+        prevalence: 0.0333
+        wilson95:
+        - 0.013
+        - 0.0826
+    caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
+      read 40 of the 120 agreements again, blind; on the 40 where both decided this term they agreed on 100% (first
+      reader found it in 0, second in 0, both in 0). Two readers who agree in error are not detected, the figure
+      is the first reader''s and disagreements were not adjudicated. 0 of 120 files do not decide the term (it sits
+      in a document not in the file, or does not arise) and are left out. A random sample of the supplier agreements
+      one reseller publishes for its GSA schedule: federal paper, as GSA approved it, not a commercial contract
+      and not what an agency signed.'
+    reader_check:
+      kind: second-reader
+      compared: 40
+      agreement: 1.0
+      positive_agreement: null
+      read_twice: 40
+    see_also: vendor-class-action-waiver
+    exemplars:
+    - doc_id: 6691d9e04e01fd69
+      stratum: all
+      filer: Blackberry
+      text: NO DISPUTE BETWEEN THE PARTIES, OR INVOLVING ANY PERSON BUT YOU, MAY BE JOINED OR COMBINED TOGETHER,
+        WITHOUT THE PRIOR WRITTEN CONSENT OF BLACKBERRY.
+    - doc_id: be5833869a519e81
+      stratum: all
+      filer: Compulink Management Center, Inc. dba Laserfiche
+      text: Licensee further waives the right to bring a class action against Laserfiche, or to serve as a representative
+        of a class in a class action against Laserfiche.
+    - doc_id: 0fa53d0296ec37d1
+      stratum: all
+      filer: Laserfiche
+      text: Licensee further waives the right to bring a class action against Laserfiche, or to serve as a representative
+        of a class in a class action against Laserfiche.
+  gsa-csa-vendor-ip-indemnity:
+    corpus: gsa-csa-2026
+    kind: presence
+    short_description: Vendor IP indemnity to customer (GSA-approved supplier agreements, Carahsoft schedule)
+    hypothesis: 'The manufacturer''s GSA-approved supplier agreement contains: Vendor IP indemnity to customer.'
+    strata:
+      all:
+        n: 117
+        present: 85
+        absent: 32
+        unclear_excluded: 3
+        prevalence: 0.7265
+        wilson95:
+        - 0.6395
+        - 0.7991
+    caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
+      read 40 of the 120 agreements again, blind; on the 40 where both decided this term they agreed on 98% (first
+      reader found it in 33, second in 32, both in 32). Two readers who agree in error are not detected, the figure
+      is the first reader''s and disagreements were not adjudicated. 3 of 120 files do not decide the term (it sits
+      in a document not in the file, or does not arise) and are left out. A random sample of the supplier agreements
+      one reseller publishes for its GSA schedule: federal paper, as GSA approved it, not a commercial contract
+      and not what an agency signed.'
+    reader_check:
+      kind: second-reader
+      compared: 40
+      agreement: 0.975
+      positive_agreement: 0.9846
+      read_twice: 40
+    see_also: vendor-vendor-ip-indemnity
+    exemplars:
+    - doc_id: c3adaa4700bd3e39
+      stratum: all
+      filer: Adaptive Security
+      text: such third party’s patent rights, then Adaptive will indemnify and has the right to intervene to defend
+        the Customer Released Party from the Third-Party Claim
+    - doc_id: eb71378cac23e1bc
+      stratum: all
+      filer: Alclear Healthcare, LLC
+      text: (other than an Affiliate of Company) that the CLEAR Technology infringes a U.S. Intellectual Property
+        Right
+    - doc_id: 6e3749ab36fe2605
+      stratum: all
+      filer: Alteryx, Inc.
+      text: Claim”) and Alteryx will indemnify and hold harmless the Licensee
+  gsa-csa-warranty-disclaimer:
+    corpus: gsa-csa-2026
+    kind: presence
+    short_description: Warranty disclaimer (AS-IS) (GSA-approved supplier agreements, Carahsoft schedule)
+    hypothesis: 'The manufacturer''s GSA-approved supplier agreement contains: Warranty disclaimer (AS-IS).'
+    strata:
+      all:
+        n: 119
+        present: 116
+        absent: 3
+        unclear_excluded: 1
+        prevalence: 0.9748
+        wilson95:
+        - 0.9285
+        - 0.9914
+    caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
+      read 40 of the 120 agreements again, blind; on the 40 where both decided this term they agreed on 100% (first
+      reader found it in 39, second in 39, both in 39). Two readers who agree in error are not detected, the figure
+      is the first reader''s and disagreements were not adjudicated. 1 of 120 files do not decide the term (it sits
+      in a document not in the file, or does not arise) and are left out. A random sample of the supplier agreements
+      one reseller publishes for its GSA schedule: federal paper, as GSA approved it, not a commercial contract
+      and not what an agency signed.'
+    reader_check:
+      kind: second-reader
+      compared: 40
+      agreement: 1.0
+      positive_agreement: 1.0
+      read_twice: 40
+    see_also: vendor-warranty-disclaimer
+    exemplars:
+    - doc_id: c3adaa4700bd3e39
+      stratum: all
+      filer: Adaptive Security
+      text: STATUTORY, OR OTHERWISE AND Adaptive HEREBY DISCLAIMS ALL IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION,
+        THE WARRANTIES OF MERCHANTABILITY
+    - doc_id: eb71378cac23e1bc
+      stratum: all
+      filer: Alclear Healthcare, LLC
+      text: Except as expressly set forth in this Agreement the CLEAR Technology, including any data made available
+        as part of the CLEAR Technology, is provided “as is” and “as available”
+    - doc_id: 73009e4e8b8ed9d1
+      stratum: all
+      filer: Allocore
+      text: The SaaS solution is provided “AS IS” without warranties of any kind.
+  gsa-csa-dpa-available:
+    corpus: gsa-csa-2026
+    kind: presence
+    short_description: DPA linked/incorporated (GSA-approved supplier agreements, Carahsoft schedule)
+    hypothesis: 'The manufacturer''s GSA-approved supplier agreement contains: DPA linked/incorporated.'
+    strata:
+      all:
+        n: 117
+        present: 30
+        absent: 87
+        unclear_excluded: 3
+        prevalence: 0.2564
+        wilson95:
+        - 0.1859
+        - 0.3424
+    caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
+      read 40 of the 120 agreements again, blind; on the 38 where both decided this term they agreed on 100% (first
+      reader found it in 11, second in 11, both in 11). Two readers who agree in error are not detected, the figure
+      is the first reader''s and disagreements were not adjudicated. 3 of 120 files do not decide the term (it sits
+      in a document not in the file, or does not arise) and are left out. A random sample of the supplier agreements
+      one reseller publishes for its GSA schedule: federal paper, as GSA approved it, not a commercial contract
+      and not what an agency signed.'
+    reader_check:
+      kind: second-reader
+      compared: 38
+      agreement: 1.0
+      positive_agreement: 1.0
+      read_twice: 40
+    see_also: vendor-dpa-available
+    exemplars:
+    - doc_id: 7dc2e676f46e474c
+      stratum: all
+      filer: Armis, Inc.
+      text: the terms and conditions of Armis’ Data Processing Addendum (“DPA”) attached hereto(or successor website),
+        apply to the processing of any Personal Data
+    - doc_id: 43bdedfafea9c113
+      stratum: all
+      filer: AspireHR
+      text: Licensee agrees to stay compliant with SAP’s most current Data Processing Agreement attached hereto.
+    - doc_id: 8eabb8378b0e6211
+      stratum: all
+      filer: AvePoint Public Sector, Inc.
+      text: Data Processing Addendum (“DPA”) for the purpose of ensuring that such Processing is conducted in
+  gsa-csa-publicity-rights:
+    corpus: gsa-csa-2026
+    kind: presence
+    short_description: Vendor publicity/logo rights (GSA-approved supplier agreements, Carahsoft schedule)
+    hypothesis: 'The manufacturer''s GSA-approved supplier agreement contains: Vendor publicity/logo rights.'
+    strata:
+      all:
+        n: 120
+        present: 36
+        absent: 84
+        unclear_excluded: 0
+        prevalence: 0.3
+        wilson95:
+        - 0.2253
+        - 0.3872
+    caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
+      read 40 of the 120 agreements again, blind; on the 40 where both decided this term they agreed on 100% (first
+      reader found it in 9, second in 9, both in 9). Two readers who agree in error are not detected, the figure
+      is the first reader''s and disagreements were not adjudicated. 0 of 120 files do not decide the term (it sits
+      in a document not in the file, or does not arise) and are left out. A random sample of the supplier agreements
+      one reseller publishes for its GSA schedule: federal paper, as GSA approved it, not a commercial contract
+      and not what an agency signed.'
+    reader_check:
+      kind: second-reader
+      compared: 40
+      agreement: 1.0
+      positive_agreement: 1.0
+      read_twice: 40
+    see_also: vendor-publicity-rights
+    exemplars:
+    - doc_id: c3adaa4700bd3e39
+      stratum: all
+      filer: Adaptive Security
+      text: Adaptive may use Customer’s name in both print and electronic media to identify Customer as an Adaptive
+        customer
+    - doc_id: eb71378cac23e1bc
+      stratum: all
+      filer: Alclear Healthcare, LLC
+      text: (iii) that either Party may reference the fact of this Agreement with prospective partners and in general
+        advertising
+    - doc_id: 6e3749ab36fe2605
+      stratum: all
+      filer: Alteryx, Inc.
+      text: '14.5 PUBLICITY: Alteryx may identify You as a customer of'
+  gsa-csa-liability-supercap:
+    corpus: gsa-csa-2026
+    kind: presence
+    short_description: Elevated liability cap (super-cap) for data/security claims (GSA-approved supplier agreements,
+      Carahsoft schedule)
+    hypothesis: 'The manufacturer''s GSA-approved supplier agreement contains: Elevated liability cap (super-cap)
+      for data/security claims.'
+    strata:
+      all:
+        n: 118
+        present: 9
+        absent: 109
+        unclear_excluded: 2
+        prevalence: 0.0763
+        wilson95:
+        - 0.0406
+        - 0.1386
+    caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
+      read 40 of the 120 agreements again, blind; on the 40 where both decided this term they agreed on 100% (first
+      reader found it in 4, second in 4, both in 4). Two readers who agree in error are not detected, the figure
+      is the first reader''s and disagreements were not adjudicated. 2 of 120 files do not decide the term (it sits
+      in a document not in the file, or does not arise) and are left out. A random sample of the supplier agreements
+      one reseller publishes for its GSA schedule: federal paper, as GSA approved it, not a commercial contract
+      and not what an agency signed.'
+    reader_check:
+      kind: second-reader
+      compared: 40
+      agreement: 1.0
+      positive_agreement: 1.0
+      read_twice: 40
+    see_also: vendor-liability-supercap
+    exemplars:
+    - doc_id: adc72ca2086c42cd
+      stratum: all
+      filer: Aqua Security Software Ltd
+      text: LIABILITY UNDER EACH PURCHASE ORDER SHALL BE LIMITED, IN THE AGGREGATE, TO THE GREATER OF (I) TWO TIMES
+        (2X) THE FEES PAID UNDER THE APPLICABLE PURCHASE ORDER TO WHICH THE CLAIMS RELATE, OR (II) ONE MILLION DOLLARS
+    - doc_id: 7dc2e676f46e474c
+      stratum: all
+      filer: Armis, Inc.
+      text: RELATING TO ITS DATA SECURITY OR DATA PRIVACY OBLIGATIONS, WHETHER IN CONTRACT, TORT, OR ANY OTHER THEORY
+        OF LIABILITY, WILL NOT EXCEED TWO (2) TIMES THE TOTAL AMOUNTS PAID
+    - doc_id: 72e681b3a2a7b4a5
+      stratum: all
+      filer: EnterpriseDB Corporation
+      text: CUMULATIVE LIABILITY OF EDB TO CUSTOMER SHALL BE LIMITED TO THE SUM OF 2X THE
+  gsa-csa-sla-commitment:
+    corpus: gsa-csa-2026
+    kind: presence
+    short_description: Quantified service-level commitment (SLA) (GSA-approved supplier agreements, Carahsoft schedule)
+    hypothesis: 'The manufacturer''s GSA-approved supplier agreement contains: Quantified service-level commitment
+      (SLA).'
+    strata:
+      all:
+        n: 106
+        present: 20
+        absent: 86
+        unclear_excluded: 14
+        prevalence: 0.1887
+        wilson95:
+        - 0.1256
+        - 0.2735
+    caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
+      read 40 of the 120 agreements again, blind; on the 34 where both decided this term they agreed on 97% (first
+      reader found it in 11, second in 12, both in 11). Two readers who agree in error are not detected, the figure
+      is the first reader''s and disagreements were not adjudicated. 14 of 120 files do not decide the term (it
+      sits in a document not in the file, or does not arise) and are left out. A random sample of the supplier agreements
+      one reseller publishes for its GSA schedule: federal paper, as GSA approved it, not a commercial contract
+      and not what an agency signed.'
+    reader_check:
+      kind: second-reader
+      compared: 34
+      agreement: 0.9706
+      positive_agreement: 0.9565
+      read_twice: 40
+    see_also: vendor-sla-commitment
+    exemplars:
+    - doc_id: eb71378cac23e1bc
+      stratum: all
+      filer: Alclear Healthcare, LLC
+      text: CLEAR will provide system Availability (as defined below) for services that are within CLEAR’s Immediate
+        Control and necessary to fulfill CLEAR’s obligations under the Agreement (hereinafter the “Services”) of
+        at least 99.5% each month
+    - doc_id: 3b16601852f530e1
+      stratum: all
+      filer: Apex Analytix, LLC
+      text: Availability for the SaaS shall be ninety-nine and one-half percent (99.5%).
+    - doc_id: 226b3641a88816d0
+      stratum: all
+      filer: Archer
+      text: Archer Insight Service Offering, as applicable, each shall have 99.5% or higher availability on a monthly
+        basis (“Production Availability”)
+  gsa-csa-breach-notification:
+    corpus: gsa-csa-2026
+    kind: presence
+    short_description: Security-incident / data-breach notification commitment (GSA-approved supplier agreements,
+      Carahsoft schedule)
+    hypothesis: 'The manufacturer''s GSA-approved supplier agreement contains: Security-incident / data-breach notification
+      commitment.'
+    strata:
+      all:
+        n: 109
+        present: 30
+        absent: 79
+        unclear_excluded: 11
+        prevalence: 0.2752
+        wilson95:
+        - 0.2001
+        - 0.3656
+    caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
+      read 40 of the 120 agreements again, blind; on the 36 where both decided this term they agreed on 100% (first
+      reader found it in 13, second in 13, both in 13). Two readers who agree in error are not detected, the figure
+      is the first reader''s and disagreements were not adjudicated. 11 of 120 files do not decide the term (it
+      sits in a document not in the file, or does not arise) and are left out. A random sample of the supplier agreements
+      one reseller publishes for its GSA schedule: federal paper, as GSA approved it, not a commercial contract
+      and not what an agency signed.'
+    reader_check:
+      kind: second-reader
+      compared: 36
+      agreement: 1.0
+      positive_agreement: 1.0
+      read_twice: 40
+    see_also: vendor-breach-notification
+    exemplars:
+    - doc_id: c3adaa4700bd3e39
+      stratum: all
+      filer: Adaptive Security
+      text: enforcement authority under Data Protection Laws, Adaptive shall notify Customer promptly and without
+        undue delay.
+    - doc_id: 73009e4e8b8ed9d1
+      stratum: all
+      filer: Allocore
+      text: Licensor will notify You of any data breach or security incident within twenty-four (24) hours
+    - doc_id: adc72ca2086c42cd
+      stratum: all
+      filer: Aqua Security Software Ltd
+      text: Recipient will promptly notify Discloser in writing in the event of any actual or suspected unauthorized
+        use or disclosure of the Discloser's Confidential Information.
+  gsa-csa-suspension-right:
+    corpus: gsa-csa-2026
+    kind: presence
+    short_description: Vendor may suspend without prior notice (GSA-approved supplier agreements, Carahsoft schedule)
+    hypothesis: 'The manufacturer''s GSA-approved supplier agreement contains: Vendor may suspend without prior
+      notice.'
+    strata:
+      all:
+        n: 119
+        present: 55
+        absent: 64
+        unclear_excluded: 1
+        prevalence: 0.4622
+        wilson95:
+        - 0.3752
+        - 0.5515
+    caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
+      read 40 of the 120 agreements again, blind; on the 40 where both decided this term they agreed on 98% (first
+      reader found it in 20, second in 21, both in 20). Two readers who agree in error are not detected, the figure
+      is the first reader''s and disagreements were not adjudicated. 1 of 120 files do not decide the term (it sits
+      in a document not in the file, or does not arise) and are left out. A random sample of the supplier agreements
+      one reseller publishes for its GSA schedule: federal paper, as GSA approved it, not a commercial contract
+      and not what an agency signed.'
+    reader_check:
+      kind: second-reader
+      compared: 40
+      agreement: 0.975
+      positive_agreement: 0.9756
+      read_twice: 40
+    see_also: vendor-suspension-right
+    exemplars:
+    - doc_id: 73009e4e8b8ed9d1
+      stratum: all
+      filer: Allocore
+      text: will be subject to immediate action including, but not limited to, suspension or termination of the
+        license to use the Services
+    - doc_id: a1a30b94b589b1d3
+      stratum: all
+      filer: Anomali
+      text: its other rights or remedies, ThreatStream reserves the right to
+    - doc_id: 3b16601852f530e1
+      stratum: all
+      filer: Apex Analytix, LLC
+      text: the Provider may immediately suspend or terminate Client’s access to or use of any or all of the Services.
+  gsa-csa-renewal-price-increase-cap:
+    corpus: gsa-csa-2026
+    kind: presence
+    short_description: Cap on renewal price increases (GSA-approved supplier agreements, Carahsoft schedule)
+    hypothesis: 'The manufacturer''s GSA-approved supplier agreement contains: Cap on renewal price increases.'
+    strata:
+      all:
+        n: 119
+        present: 4
+        absent: 115
+        unclear_excluded: 1
+        prevalence: 0.0336
+        wilson95:
+        - 0.0131
+        - 0.0832
+    caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
+      read 40 of the 120 agreements again, blind; on the 39 where both decided this term they agreed on 97% (first
+      reader found it in 1, second in 2, both in 1). Two readers who agree in error are not detected, the figure
+      is the first reader''s and disagreements were not adjudicated. 1 of 120 files do not decide the term (it sits
+      in a document not in the file, or does not arise) and are left out. A random sample of the supplier agreements
+      one reseller publishes for its GSA schedule: federal paper, as GSA approved it, not a commercial contract
+      and not what an agency signed.'
+    reader_check:
+      kind: second-reader
+      compared: 39
+      agreement: 0.9744
+      positive_agreement: 0.6667
+      read_twice: 40
+    see_also: vendor-renewal-price-increase-cap
+    exemplars:
+    - doc_id: 3b16601852f530e1
+      stratum: all
+      filer: Apex Analytix, LLC
+      text: Upon each SaaS Order Renewal, the SaaS Fees shall be the then-current SaaS Fees increased by five percent
+        (5%).
+    - doc_id: 22c51d199983b3ea
+      stratum: all
+      filer: eCivis, Inc
+      text: Any such pricing increase shall not exceed 7% of the pricing for the relevant Services in the immediately
+        prior subscription term
+    - doc_id: ce10db72d6f00c3c
+      stratum: all
+      filer: nlyte Software
+      text: may increase the Maintenance and Support Fee by no more than the equivalent year-on-year percentage
+        increase of the United Kingdom Retail Prices Index
+  gsa-csa-beta-carveout:
+    corpus: gsa-csa-2026
+    kind: presence
+    short_description: Beta/preview features carved out (as-is) (GSA-approved supplier agreements, Carahsoft schedule)
+    hypothesis: 'The manufacturer''s GSA-approved supplier agreement contains: Beta/preview features carved out
+      (as-is).'
+    strata:
+      all:
+        n: 116
+        present: 27
+        absent: 89
+        unclear_excluded: 4
+        prevalence: 0.2328
+        wilson95:
+        - 0.1652
+        - 0.3175
+    caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
+      read 40 of the 120 agreements again, blind; on the 40 where both decided this term they agreed on 100% (first
+      reader found it in 6, second in 6, both in 6). Two readers who agree in error are not detected, the figure
+      is the first reader''s and disagreements were not adjudicated. 4 of 120 files do not decide the term (it sits
+      in a document not in the file, or does not arise) and are left out. A random sample of the supplier agreements
+      one reseller publishes for its GSA schedule: federal paper, as GSA approved it, not a commercial contract
+      and not what an agency signed.'
+    reader_check:
+      kind: second-reader
+      compared: 40
+      agreement: 1.0
+      positive_agreement: 1.0
+      read_twice: 40
+    see_also: vendor-beta-carveout
+    exemplars:
+    - doc_id: 7dc2e676f46e474c
+      stratum: all
+      filer: Armis, Inc.
+      text: ARE PROVIDED STRICTLY “AS IS,” AND WILL NOT BE SUBJECT TO ANY REPRESENTATIONS, WARRANTIES, INDEMNIFICATION
+        OBLIGATIONS, OR SUPPORT OBLIGATIONS.
+    - doc_id: 8eabb8378b0e6211
+      stratum: all
+      filer: AvePoint Public Sector, Inc.
+      text: Beta Releases or any use of the Solutions provided
+    - doc_id: 680ce1bc6f9a1742
+      stratum: all
+      filer: BeyondTrust Corporation
+      text: THE BETA SOFTWARE AND EVALUATOIN SOFTWARE ARE PROVIDED “AS IS,” WITH NO PROMISE, REPRESENTATION, WARRANTY,
+        OR INDEMNITY WHATSOEVER

@@ -578,6 +578,31 @@ class EdgarCorpora(unittest.TestCase):
             cls.audit = json.load(f)
         cls.pos = {k: v for k, v in P.items() if v["corpus"] == "edgar-mergers-2022"}
 
+    def test_unread_frames_are_lists_and_nothing_more(self):
+        """The three frames harvested on 2026-12-24 are manifests only: every exhibit is of the
+        frame's own exhibit type and form, the counts follow from the rows, and no corpus,
+        reading or position is built on them."""
+        import harvest_edgar as h
+        self.assertFalse(os.path.exists(os.path.join(ROOT, "data", "edgar-fpi-manifest.yaml")))   # stopped at a 429
+        for frame, forms in (("rega", ("1-A",)), ("baa", None), ("aup", None)):
+            with open(os.path.join(ROOT, "data", f"edgar-{frame}-manifest.yaml")) as f:
+                m = yaml.safe_load(f)
+            prof, rows = h.PROFILES[frame], m["exhibits"]
+            self.assertEqual(m["queries"], prof["queries"])
+            self.assertEqual(m["exhibits_listed"], len(rows) + m["exhibits_unreadable"])
+            unique = [r for r in rows if "duplicate_of" not in r and "in_manifest" not in r]
+            self.assertEqual(m["exhibits_unique"], len(unique))
+            self.assertEqual(m["exhibits_counted"], sum(1 for r in unique if "same_form_as" not in r))
+            self.assertEqual(sum(m["families"].values()), m["exhibits_counted"])
+            self.assertEqual(len({r["id"] for r in rows}), len(rows))
+            for r in rows:
+                self.assertTrue(r["exhibit"].startswith(prof["exhibit"]), r["id"])
+                self.assertGreaterEqual(r["filed"], "2022-01-01")
+                if forms:
+                    self.assertTrue(r["form"].startswith(forms), r["id"])
+            self.assertFalse([c for c in IX["corpora"] if frame in c.split("-")])
+            self.assertFalse(os.path.exists(os.path.join(ROOT, "data", f"edgar-{frame}-readings.yaml")))
+
     def test_only_questions_that_passed_the_expert_check_are_indexed(self):
         import build_index_merger_edgar as b
         self.assertEqual(C["edgar-mergers-2022"]["measurement"], "pattern-read")

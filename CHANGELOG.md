@@ -5,6 +5,21 @@ figures that moved. The canonical current version is the one named in `SKILL.md`
 name two working files, `references/corpus-roadmap.md` and `references/corpus-candidates.md`,
 that were not published; the candidates table in `README.md` carries their conclusions.
 
+- **After v0.35.0** (2026-12-24) — frames for later readings; nothing read. 365 positions, 24 corpora. No
+  count, percentage, gate or call moved.
+
+  - `scripts/harvest_edgar.py` gains four profiles, each set from hit counts before any exhibit was
+    opened: `rega` (`EX1A-6` material contracts of Form 1-A), `fpi` (`EX-4` material contracts of Form
+    20-F), `baa` (`EX-10` exhibits naming a business associate agreement) and `aup` (`EX-10` exhibits
+    naming an acceptable use policy). Manifests: `rega` 392 listed and 190 distinct draftings, `baa` 266
+    and 114, `aup` 123 and 53. `fpi` has none: the SEC answered 429 during its downloads and the run
+    stopped.
+  - `scripts/vendor_gsa.py survey` lists and measures the 333 GSA-approved supplier agreements on
+    Carahsoft's list that have not been read (`data/vendor-gsa-candidates.yaml`): 306 have a text layer,
+    20 are scans and 7 are not PDFs. The README had said 329.
+  - GSA eLibrary is ruled out as a source by its `robots.txt`; Florida FACTS is a postback search form
+    and is not harvested. The candidates table in `README.md` says so.
+
 - **v0.35.0** (2026-12-24) — an issues list written the way a negotiator writes it: sentences
   are matched, a figure goes to the provision that measures it, and the user's seat sets each
   row's side. 365 positions, 24 corpora. No count, percentage, gate or leverage call moved.

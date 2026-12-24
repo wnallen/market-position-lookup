@@ -44,6 +44,8 @@ Profiles (all set by the 2026-11-30 survey of EDGAR full-text search):
           annual reports (where exhibit 4 is the material-contract slot), found by the same
           names, filed 2022-01-01 on. EX-4 on other forms is an instrument defining the rights
           of security holders, so only 20-F is searched.
+          NOT HARVESTED: on 2026-12-24 the SEC answered 429 part-way through the downloads
+          and the run stopped, as the client requires. There is no fpi manifest.
   baa     EX-10 exhibits whose text contains "business associate agreement", filed 2022-01-01
           on: agreements that carry or refer to HIPAA business associate terms. An exhibit one
           of the technology manifests already lists is marked `in_manifest`.

@@ -5,6 +5,29 @@ figures that moved. The canonical current version is the one named in `SKILL.md`
 name two working files, `references/corpus-roadmap.md` and `references/corpus-candidates.md`,
 that were not published; the candidates table in `README.md` carries their conclusions.
 
+- **after v0.35.0** (2026-12-24) — every differing NASPO copy read twice. 45 cases as
+  before; no prevalence figure or gate changed.
+
+  - The 13 copies that had one reading pass were read again in full beside the template by
+    a second reader who checked each first-pass item: 43 confirmed, 6 corrected, 3 dropped,
+    24 added. The two masters now carry 1,065 quoted variations (542 and 523).
+  - *Corrections worth knowing*: Accenture's 2016 cap carves out only bodily injury or
+    death and, where a purchase order applies it, data privacy; it does not carve out the
+    indemnity. CSRA's per-record breach-cost quote came from a rationale note, not a clause;
+    it now quotes the operative clause.
+  - *Five more copy headers.* Computer Aid, Grant Street, Nava, Trace3 and World Wide
+    Technology were recorded as having no header; each has a one-line one ("Change made to
+    X.2"). All nine sections they name are recorded, so `section_coverage` now covers 26
+    copies and 854 sections. Grant Street's copy also differs in three places its header
+    does not name. This supersedes the "five differing copies with no header" statement in
+    the entry below.
+  - *Strategic Communications* (2016 master): master terms unchanged, but the signed
+    contract attaches an AWS Access Policy as Attachment E; six items quote it, including
+    AWS's exclusion of all liability to the user.
+  - Deloitte and GuideSoft (2016 master) stay at zero variations after the second reading.
+    The 30 unchanged 2026 copies were not re-read: the sentence comparison found no
+    difference in them.
+
 - **after v0.35.0** (2026-12-24) — the NASPO copies compared one by one. 45 cases as before;
   no prevalence figure or gate changed. Eight "adopted in N of M copies" citations in the
   index move with the recount (55 to 56 copies; two wordings found in more copies once page

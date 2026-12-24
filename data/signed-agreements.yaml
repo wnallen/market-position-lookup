@@ -1228,14 +1228,15 @@ agreements:
     above that the master terms contain no limitation of liability holds for the template and the unnegotiated copies only:
     many negotiated copies add a cap (see supplier_variations, area ''liability cap''). supplier_variations were picked by
     model readers in two passes. The first read a sentence comparison, at most 14 items a copy. The second had no limit and,
-    for the 21 copies whose header lists negotiated sections, read each listed section and exhibit clause beside the template:
+    for the copies whose header lists negotiated sections, read each listed section and exhibit clause beside the template:
     section_coverage gives one outcome per listed section (recorded in a variation that names it; minor, with what changed;
     no change found; changed but not quotable, where the change is a deletion and the remaining words are the template''s;
     not located). Each quote was matched mechanically against that copy and against the unnegotiated copies, checked to sit
     inside a section it names where the section could be located, and every figure in a summary was checked against the copy
-    near the quote. The five differing copies with no header (Computer Aid, Grant Street, Nava, Trace3, World Wide Technology)
-    had the first pass only. ''Minor'' and ''no change found'' are the readers'' judgement and were not re-read. Oracle and
-    Red Hat largely replace the template with their own terms.'
+    near the quote. The five copies whose header is a single line (''Change made to X.2''; Computer Aid, Grant Street, Nava,
+    Trace3, World Wide Technology) were read twice in full against the template: all nine sections those headers name are
+    recorded, and Grant Street''s copy also differs in three places its header does not name. ''Minor'' and ''no change found''
+    are the readers'' judgement and were not re-read. Oracle and Red Hat largely replace the template with their own terms.'
   state_addenda:
     what: 'Executed participating addenda: each State that buys under the master signs its own addendum with each supplier
       and may change the terms. Screened mechanically on 2026-11-29 for a sentence that limits liability to a stated amount
@@ -1393,6 +1394,7 @@ agreements:
       XIV.6, XIV.7, XIV.8.1.3, XIV.8.2, XIV.8.3, XIV.8.3.2, XIV.8.3.3, XIV.8.3.4, XIV.8.3.5, XIV.8.4, XIV.9, XIV.12.2, XIV.15
       Attachment A1 A. 1a, 1e, 1f, 1g, 1i, 2, 3, 3a, 3b, 3c, 3d, 3e, 3f, 4a, 4b, 5, 6a, 6c, 7, 7a, 7b, 8, 8a, 8b, 8c, 9a,
       9b, 10, 12, 13, 14a, 14b, 15, 17, 18, 19, 20, 23, 24, 25, 26, 27, 28a, 28c, 28d
+    Computer Aid, Inc.: Changes made to 1.18, X.2, XII.2.4, and X11.2.5.
     Conduent State Healthcare, LLC: Negotiated 5.4.5, 9.5.3, 11.3, 12.1, 14.8.1.1, 14.8.1.2, 14.8.1.3, 14.8.1.5, 14.8.2 and
       XV.
     CSRA State & Local Solutions, LLC dba GDIT: Negotiated 1.8, III, 4.3, 5.3.5, 5.6, 6.1.1, 7.5.1, 8.1.1, 9.3.2, 9.4, 10.2,
@@ -1407,6 +1409,7 @@ agreements:
     Ernst & Young, LLP: Negotiated 1.2, 1.32, IX.4, IX.5.3, X.2, X.3, X.6, XI.1 and XIV.14. Attachment A.1 A. Software as
       a Service 6c and 9b. Attachment A.1 B. Platform as a Service 6b and 9b. Attachment A.1 C. Infrastructure as a Service
       6c and 9c.
+    Grant Street Group, LLC: Change to XIII.3.
     Hewlett Packard Enterprise Co.: Negotiated 1.3, 1.19, 1.26, II.1, III.1.2, III.1.3, V.4.5, VI.1.4, VI.2, VII.1, VII.5.3,
       VII.5.4, VII.5.6, VII.6.8, VIII.1, VIII.3, VIII.4, IX.3.2, IX.4, IX.5, IX.5.1, IX.5.3, IX.5.5, X.2, X.3, X.4, X.5, XI.1,
       XI.2, XI.3, XII.2, XII.2.1, XII.2.3, XII.2.6, XIII.2, XIII.3, XIII.3.1, XIII.3.2, XIII.4, XIII.5, XIII.6, XIII.7, XIII.8,
@@ -1430,6 +1433,7 @@ agreements:
       XIV.2.2.4, XIV.2.3, XIV.2.4, XIV.2.7, XIV.2.7.1, XIV.3, XIV.3.2, XIV.4, XIV.6, XIV.7, XIV.8.1, XIV.9.1.1, XIV.9.1.3,
       XIV.9.1.4, XIV.9.2, XIV.9.3, XIV.9.3.2, XIV.9.4, XIV.10, XIV.11, XIV.14 Attachment A1, A 1c, 1d, 3, 3a, 3c, 3f, 4b,
       6a, 8c, 9, 9a, 9b, 10, 12, 14a, 15, 17, 18, 23, and 26.
+    Nava, a Public Benefit Corp.: Change made to X.2.
     Oracle America, Inc.: Negotiated 1.1, 1,2, 1.3, 1.4, 1.6, 1.7. 1.8, 1.10, 1.18, 1.19, 1.20, 1.21, 1.22, 1.26, 1.28, 1.29,
       1.30, 1.31, 1.33, 1.34, 1.35, 1.36, 1.37, 1.39, 1.40, 1.41, III, IV.1, IV.2, IV.7, IV.8, IV.9, IV.10, V.2.1, V.3.1,
       V.3.3, V.3.4, V.4.2, V.4.3, V.4.4, V.8, VI.2, VII.1, VII.3, VII.4, VII.5.3, VII.5.4, VII.6.6, VIII, IX, X, XI, XII,
@@ -1445,7 +1449,9 @@ agreements:
     SHI International Corp.: Negotiated 12.1 and 12.3.
     Softchoice Corp.: Negotiated 1.25, V.4.5, III.1.6, V.5.11, VI.2, XI.2, XI.3, XIII.3, XIII.5, XIII.6, XIV.1, XIV.2.1, XIV.2.1.1,
       XIV.2.1.3, XIV.2.2, XIV.2.2.1, XIV.2.2.2, XIV.2.2.4, XIV.2.3, XIV.2.7, XIV.4, XIV.8.1, XIV.9.2, and XIV.9.3.3.
+    Trace3 Government, LLC: Change made to XIII.
     Unisys Corp.: Negotiated 9.5.5, 11.2, 11.3, 12.2.4, 12.2.5, 14.2.3, and 14.8.2.
+    World Wide Technology, LLC: Change made to 13.3
   supplier_variations:
   - supplier: Accenture, LLP
     sections:
@@ -2821,30 +2827,71 @@ agreements:
       (1) access and use the Service for its only business purposes'
     also_in_other_copies: 0
   - supplier: Computer Aid, Inc.
+    sections:
+    - XII.2.5
     area: liability cap
     topic: Mutual liability cap added
     what: 'A limitation of liability is added, which the template lacks: each party''s total liability is limited to direct
-      damages up to the greater of twice the amounts payable under the Order or $5 million, outside data breach, death, injury,
-      property damage and the indemnities.'
-    quote: each Party's total liability to the other Party under this Master Agreement, a Participating Addendum, or an Order
-      will be limited to direct damages up to (i) two (2) times the amounts payable under the applicable Order, or (ii) five
-      million dollars ($5,000,000), whichever is greater
-    also_in_other_copies: 3
+      damages up to the greater of two times the amounts payable under the applicable Order or $5,000,000. Data Breach claims,
+      death, injury or tangible property damage, and each party''s indemnification obligations are outside the cap.'
+    quote: will be limited to direct damages up to (i) two (2) times the amounts payable under the applicable Order, or (ii)
+      five million dollars ($5,000,000), whichever is greater
+    also_in_other_copies: 6
   - supplier: Computer Aid, Inc.
+    sections:
+    - XII.2.4
     area: indemnity
     topic: Cyber attacks excluded from the indemnity
-    what: The supplier's indemnity and defence obligations exclude losses related to a cyber attack on the Purchasing Entity's
-      systems.
-    quote: Excluded from Contractor's indemnification obligations are any indemnification or defense obligations or payment
+    what: A clause absent from the template excludes from the Contractor's indemnification and defence obligations any damages,
+      losses, claims or costs related to a cyber attack, hacking, security breach or intrusion on the Purchasing Entity's
+      systems or networks.
+    quote: Excluded from Contractor’s indemnification obligations are any indemnification or defense obligations or payment
       of any damages, losses, claims, liability, suit, cost or expense related to a cyber-attack
     also_in_other_copies: 0
   - supplier: Computer Aid, Inc.
+    sections:
+    - XII.2.4
+    area: liability cap
+    topic: No liability for cyber attacks absent gross negligence
+    what: The same added clause states the Contractor does not warrant that its cyber security work will prevent cyber attacks
+      and is not liable for any cyber attack on the Purchasing Entity's systems or resulting loss of data or damage, unless
+      the proximate cause is the Contractor's gross negligence or willful misconduct. The template has no such exclusion.
+    quote: Contractor shall not be liable for any form of Cyber Attack of the Purchasing Entity’s computer systems and/or
+      networks and the loss of data, damages, injury or other loss that the Purchasing Entity or any other party may incur
+      therefrom
+    also_in_other_copies: 0
+  - supplier: Computer Aid, Inc.
+    sections:
+    - XII.2.4
+    area: liability cap
+    topic: Liability ends on Purchasing Entity security non-compliance
+    what: The added clause provides that the Contractor's liability ceases if the Purchasing Entity's non-compliance with
+      its own software security standards was the cause of the damage or loss from a cyber attack. The template has no such
+      provision.
+    quote: compliance of its own software security standards was the approximate cause of damage or loss resulting from a
+      Cyber Attack.
+    also_in_other_copies: 0
+  - supplier: Computer Aid, Inc.
+    sections:
+    - X.2
     area: warranty
     topic: Other warranties disclaimed
-    what: The contract's warranties are made exclusive and all others, including merchantability and fitness for a particular
-      purpose, are disclaimed.
+    what: A sentence is added to the warranty clause making the contract's warranties exclusive and disclaiming all other
+      express or implied warranties, including merchantability and fitness for a particular purpose. The template warranty
+      clause has no disclaimer.
     quote: The warranties set forth in this contract are exclusive and in lieu of all other warranties, whether express or
-      implied
+      implied, and contractor expressly disclaims all other warranties
+    also_in_other_copies: 0
+  - supplier: Computer Aid, Inc.
+    sections:
+    - '1.18'
+    area: definitions
+    topic: Definition of Non-Proprietary added
+    what: 'A definition of Non-Proprietary is added, which the template lacks: information not unique or exclusive to the
+      offeror or Purchasing Entity that does not reveal trade secrets or sensitive internal information. The exhibits require
+      the service provider to disclose its non-proprietary security protocols.'
+    quote: Non-Proprietary means information or details that are not unique or exclusive to offeror or Purchasing Entity and
+      do not reveal trade secrets or sensitive internal
     also_in_other_copies: 0
   - supplier: Conduent State Healthcare, LLC
     sections:
@@ -3709,37 +3756,46 @@ agreements:
       its confidentiality obligations hereunder.
     also_in_other_copies: 0
   - supplier: Grant Street Group, LLC
+    sections:
+    - X.3
     area: warranty
     topic: Warranty refund limited to failure period
-    what: If a repaired or replaced Product still fails, the refund covers only payments made during the period the Product
-      was inadequate; the template requires a refund of the full amount of any payments made.
+    what: If a repaired or replaced Product is still inadequate, the Contractor refunds payments made during the period in
+      which the Product was inadequate or failed of its essential purpose. The template requires a refund of the full amount
+      of any payments made.
     quote: the Contractor will refund the full amount of any payments that have been made during the period in which the Product
       was inadequate or failed of its essential purpose
     also_in_other_copies: 0
   - supplier: Grant Street Group, LLC
+    sections:
+    - XIII.3
     area: insurance
     topic: Cloud insurance on claims-made basis
-    what: Coverage must be on an occurrence basis except the Cloud Minimum Insurance Coverage, which is written on a per-claims
-      basis; the template requires occurrence basis for all coverage.
+    what: Coverage must be written on an occurrence basis except the Cloud Minimum Insurance Coverage, which is written on
+      a per-claims basis. The template requires an occurrence basis for all coverage. The copy's own header lists this as
+      the change.
     quote: Coverage must be written on an occurrence basis except for Cloud Minimum Insurance Coverage which shall be written
       on a per-claims basis
     also_in_other_copies: 1
   - supplier: Grant Street Group, LLC
+    sections:
+    - A1 13 (SaaS)
     area: data protection
     topic: Security disclosure only on reasonable request
-    what: In the SaaS exhibit the service provider discloses its non-proprietary security protocols upon reasonable request;
-      the template states the disclosure obligation without a request condition.
+    what: In the SaaS exhibit the service provider discloses its non-proprietary security protocols, processes, tools and
+      technical limitations upon reasonable request. The template states the disclosure obligation without a request condition.
     quote: The service provider shall disclose upon reasonable request its non-proprietary security protocols, processes,
       tools and technical limitations to the public jurisdiction
     also_in_other_copies: 0
   - supplier: Grant Street Group, LLC
-    area: own terms
-    topic: Statement of Work treated as End User Agreement
-    what: The End User Agreement definition adds a Statement of Work to the listed documents, bringing statements of work
-      under the End User Agreement rules and place in the order of precedence.
-    quote: customer agreement, memorandum of understanding, Statement of Work, lease agreement, Contractor's order form, terms
-      of use, or any other named document to the same effect
-    also_in_other_copies: 0
+    sections:
+    - XIV.3.1
+    area: assignment
+    topic: Assignment approval not to be unreasonably withheld
+    what: The Lead State's prior written approval of any assignment, subcontract or delegation by the Contractor shall not
+      be unreasonably withheld. The template requires prior written approval without that qualification.
+    quote: in whole or in part, without the prior written approval of the Lead State, which shall not be unreasonably withheld.
+    also_in_other_copies: 1
   - supplier: Hewlett Packard Enterprise Co.
     sections:
     - XV
@@ -5887,17 +5943,22 @@ agreements:
     quote: to the extent that such goods or services were provide to and paid for solely by the Participating Entity.
     also_in_other_copies: 0
   - supplier: Nava, a Public Benefit Corp.
+    sections:
+    - X.2
     area: warranty
     topic: Defect warranty limited to Contractor's knowledge
-    what: The warranty that the Product is free of defects is given only to the best of Contractor's knowledge; the template
-      warranty is unqualified.
-    quote: and (e) to the best of Contractor's knowledge, the Product is free of defects
+    what: The warranty that the Product is free of defects is given to the best of Contractor's knowledge. The template warranty
+      is unqualified.
+    quote: and (e) to the best of Contractor’s knowledge, the Product is
     also_in_other_copies: 0
   - supplier: Nava, a Public Benefit Corp.
+    sections:
+    - X.2
     area: warranty
     topic: Warranty conditional on proper use; modification voids
-    what: 'Added limb (f): the warranty depends on proper installation and use per vendor documentation or the SOW, and modification
-      of the Product by the customer or a third party (other than configuration) may void it. The template has no such conditions.'
+    what: 'Added limb (f): the warranty is contingent on proper installation and use as described in the vendor''s documentation
+      or agreed SOW, the vendor is not responsible for use outside that, and modification of the Product by the customer or
+      a third party, other than configuration, may void the warranties. The template has no such conditions.'
     quote: Any modification, not including configurations within the Product, to the Product by customer or any third party
       may void the warranties under this section.
     also_in_other_copies: 0
@@ -7280,15 +7341,17 @@ agreements:
       Product includes goods and services, including Hardware, SaaS, PaaS, and IaaS.
     also_in_other_copies: 0
   - supplier: Trace3 Government, LLC
+    sections:
+    - XIII
     area: liability cap
     topic: Mutual liability cap added
     what: 'A limitation of liability is added, which the template lacks: each party''s total liability is limited to direct
-      damages up to the greater of twice the amounts payable under the Order or $5 million, outside data breach, death, injury,
-      property damage and the indemnities.'
-    quote: each Party's total liability to the other Party under this Master Agreement, a Participating Addendum, or an Order
-      will be limited to direct damages up to (i) two (2) times the amounts payable under the applicable Order, or (ii) five
-      million dollars ($5,000,000), whichever is greater
-    also_in_other_copies: 3
+      damages up to the greater of two times the amounts payable under the applicable Order or $5,000,000. Data Breach claims,
+      death, injury or tangible property damage, and each party''s indemnification obligations are outside the cap. It is
+      inserted as a new Section XIII, so insurance becomes Section XIV.'
+    quote: will be limited to direct damages up to (i) two (2) times the amounts payable under the applicable Order, or (ii)
+      five million dollars ($5,000,000), whichever is greater
+    also_in_other_copies: 6
   - supplier: Unisys Corp.
     sections:
     - 12.2.4
@@ -7361,14 +7424,16 @@ agreements:
       Entity that cannot be adequately compensated in monetary damages
     also_in_other_copies: 0
   - supplier: World Wide Technology, LLC
+    sections:
+    - '13.3'
     area: insurance
     topic: Cyber and E&O cover on claims-made basis
-    what: The insurance clause permits Data Breach and Privacy/Cyber Liability including Technology Errors and Omissions cover
-      to be written on a claims-made basis, with claims-made policies maintained for two years after termination. This wording
-      is not in the template compared against.
-    quote: Coverage must be written on an occurrence basis, except Data Breach and Privacy /Cyber Liability including Technology
-      Errors and Omissions coverage which is on a claims-made basis. Contractor will maintain any claims-made policies for
-      a period of two years after termination of this Agreement.
+    what: Coverage is on an occurrence basis except Data Breach and Privacy/Cyber Liability including Technology Errors and
+      Omissions cover, which is on a claims-made basis, with claims-made policies maintained for two years after termination.
+      The template requires an occurrence basis for all coverage. The copy's own header lists 13.3 as the change.
+    quote: except Data Breach and Privacy /Cyber Liability including Technology Errors and Omissions coverage which is on
+      a claims-made basis. Contractor will maintain any claims-made policies for a period of two years after termination of
+      this Agreement.
     also_in_other_copies: 1
   copies_compared: '2026-12-24'
   section_coverage:
@@ -7628,6 +7693,12 @@ agreements:
         A1 28a: Defined-term capitalisation only.
       no_change_found:
         XIV.8.3.4: Identical apart from renumbering from XIV.8.3.5.
+    Computer Aid, Inc.:
+      recorded:
+      - '1.18'
+      - X.2
+      - XII.2.4
+      - XII.2.5
     Conduent State Healthcare, LLC:
       recorded:
       - 5.4.5
@@ -7753,6 +7824,9 @@ agreements:
       - A1 6c
       - A1 9b
       - A1 9c
+    Grant Street Group, LLC:
+      recorded:
+      - XIII.3
     Hewlett Packard Enterprise Co.:
       recorded:
       - '1.3'
@@ -8106,6 +8180,9 @@ agreements:
         X.5: Identical to template X.5.
         XIII.3.3: Identical to template XIII.3.3.
         XIV.2.7.1: Identical to template XIV.2.7.1.
+    Nava, a Public Benefit Corp.:
+      recorded:
+      - X.2
     Oracle America, Inc.:
       recorded:
       - '1.1'
@@ -8278,6 +8355,9 @@ agreements:
       - XIV.8.1
       - XIV.9.2
       - XIV.9.3.3
+    Trace3 Government, LLC:
+      recorded:
+      - XIII
     Unisys Corp.:
       recorded:
       - 9.5.5
@@ -8287,6 +8367,9 @@ agreements:
       - 12.2.5
       - 14.2.3
       - 14.8.2
+    World Wide Technology, LLC:
+      recorded:
+      - '13.3'
 - agreement: NASPO ValuePoint Cloud Solutions master agreement (2016)
   kind: buyer-master
   buyer: State of Utah (Lead State), acting on behalf of NASPO ValuePoint
@@ -8556,11 +8639,13 @@ agreements:
     supplier negotiated it; wording shared by several copies (also_in_other_copies) may be the State''s alternative text.
     The statement above that the master terms contain no limitation of liability holds for the B2Gnow edition only: most copies
     that differ carry a cap (see supplier_variations, area ''liability cap''). supplier_variations were picked by model readers
-    from the comparison; the twelve copies that reached the first pass''s limit of 14 were read again with no limit. Each
-    quote was matched mechanically against that copy and against the unnegotiated copies, and every figure in a summary was
-    checked against the copy near the quote. These copies carry no list of negotiated sections, so completeness cannot be
-    checked section by section as it is for the 2026-2036 master. The baseline holds only the SaaS exhibit, so PaaS and IaaS
-    exhibit changes were not compared.'
+    from the comparison; every differing copy was read twice: the twelve that reached the first pass''s limit of 14 again
+    with no limit, the other eight in full beside the template by a second reader who checked each first-pass item (34 confirmed,
+    5 corrected, 2 dropped) and added what it had left out. Strategic Communications'' items are from the AWS Access Policy
+    its signed contract attaches as Attachment E; its master terms are the template''s. Each quote was matched mechanically
+    against that copy and against the unnegotiated copies, and every figure in a summary was checked against the copy near
+    the quote. These copies carry no list of negotiated sections, so completeness cannot be checked section by section as
+    it is for the 2026-2036 master. The baseline holds only the SaaS exhibit, so PaaS and IaaS exhibit changes were not compared.'
   state_addenda:
     what: 'Executed participating addenda: each State that buys under the master signs its own addendum with each supplier
       and may change the terms. Screened mechanically on 2026-11-29 for a sentence that limits liability to a stated amount
@@ -8816,46 +8901,84 @@ agreements:
     Trace3 Government, LLC: No exceptions to NVP T&Cs
   supplier_variations:
   - supplier: Accenture, LLP
+    sections:
+    - 14.i
     area: liability cap
     topic: Liability capped at 2x charges or $5M
-    what: 'Adds a Limitation of Liability section: Contractor''s liability is limited to direct damages of the greater of
-      two times the charges in the Purchase Order (not above twelve months'' charges) or $5,000,000. The template has no cap.'
+    what: 'Adds a Limitation of Liability section (14) that the template does not have: Contractor''s liability for any claim
+      connected with the Services is limited to direct damages of the greater of (i) two times the charges in the Purchase
+      Order for the Services forming the basis of the claim, not above twelve months'' charges under that Purchase Order,
+      or (ii) $5,000,000.'
     quote: 'shall in no case exceed direct damages in: (i) an amount equal to two (2) times the charges specified in the Purchase
-      Order for the Services, or parts thereof forming the basis of the Purchasing Entity''s claim'
+      Order for the Services, or parts thereof forming the basis of the Purchasing Entity’s claim'
     also_in_other_copies: 6
   - supplier: Accenture, LLP
+    sections:
+    - 14.iii
     area: liability cap
     topic: Mutual exclusion of consequential damages
-    what: Neither Contractor nor the Purchasing Entity is liable for consequential, indirect or special damages, including
-      loss of use or profit. The template has no damages exclusion.
+    what: Neither the Contractor nor the Purchasing Entity is liable for consequential, indirect or special damages, including
+      loss of use or loss of profit. The template has no damages exclusion.
     quote: neither the Contractor nor the Purchasing Entity shall be liable for any consequential, indirect or special damages
       of any kind which may result directly or indirectly from such performance
     also_in_other_copies: 6
   - supplier: Accenture, LLP
+    sections:
+    - '14'
+    - 14.iv
     area: liability cap
-    topic: 'Cap carve-outs: indemnities, injury, data privacy'
-    what: The cap does not apply to the indemnification section, to bodily injury or death claims, or to the Data Privacy
-      section when made applicable under a specific purchase order.
+    topic: 'Cap carve-outs: bodily injury, death, data privacy'
+    what: The limitations in Section 14 (the cap and the damages exclusion) do not apply to claims for bodily injury or death
+      under Section 13, or to Section 31 (Data Privacy) when made applicable under a specific purchase order; the section
+      opens 'Except as otherwise set forth in the Indemnification section above'. Property damage claims under 13.a are not
+      named in the carve-out. The template has no limitation section.
     quote: The limitations of liability in this section will not apply to claims for bodily injury or death as set forth in
       Section 13, and Section 31
     also_in_other_copies: 1
   - supplier: Accenture, LLP
+    sections:
+    - 17.b(4)
     area: insurance
-    topic: Professional liability raised to $10M; deductibles on Contractor
-    what: Professional liability limit is $10,000,000 per occurrence and aggregate (template $1,000,000) and must address
-      network security and privacy; the occurrence-form wording is dropped, and 'no deductible' is replaced by Contractor
-      bearing any deductible.
+    topic: Professional liability set at $10M
+    what: Professional liability limit is $10,000,000 per occurrence and in the aggregate (template $1,000,000) and must address
+      network security and privacy including the cyber categories in subsection 2; the template's requirement that it be written
+      on an occurrence form covering work under each Participating Addendum is removed.
     quote: Professional Liability Insurance Policy in the minimum amount of $10,000,000 per occurrence and $10,000,000 in
       the aggregate and addressing network security and privacy including categories in subsection 2 above
     also_in_other_copies: 0
   - supplier: Accenture, LLP
+    sections:
+    - 17.b
+    area: insurance
+    topic: Occurrence basis removed; deductibles permitted
+    what: The template sentence 'Coverage shall be written on an occurrence basis' is deleted, and the template's 'with no
+      deductible' is replaced by Contractor being responsible for any deductible.
+    quote: The minimum acceptable limits shall be as indicated below, with Contractor responsible for any deductible, for
+      each of the following categories
+    also_in_other_copies: 0
+  - supplier: Accenture, LLP
+    sections:
+    - 17.c
+    - 17.d
+    - 17.f
     area: insurance
     topic: Cancellation notice from Contractor, not insurer
-    what: The requirement that policies cannot be revoked by the insurer until 30 days after notice, and the endorsement requiring
-      notice before alteration or cancellation takes effect, are replaced by Contractor's own promise to give 30 days' written
-      notice. A sentence is also added that coverage shall not expand Contractor's liability.
+    what: The template's policy condition that the insurer may not revoke until 30 days after notice, and the endorsement
+      that no alteration, cancellation, non-renewal or expiration takes effect without 30 days' prior notice to the Participating
+      State, are replaced by Contractor's own agreement to give 30 days' written notice. In 17.f the words 'or expand' are
+      added, so coverage and limits neither limit nor expand Contractor's liability.
     quote: Accenture also agrees to provide thirty (30) days written notice of any material alteration, cancellation, non-renewal
       , or expiration of the coverage contained in this Agreement.
+    also_in_other_copies: 0
+  - supplier: Accenture, LLP
+    sections:
+    - 17.e
+    area: insurance
+    topic: Insurance certificate contents narrowed
+    what: The certificate need only show required limits of liability and required endorsements; the template's requirement
+      that it also state exclusions and include an acknowledgment of the requirement for notice of cancellation is removed.
+    quote: a description of coverage in detailed standard terminology (including policy period, policy number, required limits
+      of liability, and required endorsements)
     also_in_other_copies: 0
   - supplier: AT&T Enterprises, LLC
     area: liability cap
@@ -9245,66 +9368,91 @@ agreements:
       after the end of the reporting period
     also_in_other_copies: 0
   - supplier: Carahsoft Technology Corp.
+    sections:
+    - 13.b.i
+    - 13.b.iv
     area: liability cap
     topic: Liability capped at 2x charges or $2M
-    what: 'Adds a limit of liability: direct damages only, up to the greater of two times the Purchase Order charges (not
-      above twelve months'' charges) or $2,000,000; indemnities, bodily injury/death and the Data Privacy section (when applied
-      by a purchase order) sit outside it. The template has no cap.'
+    what: 'Section 13 is retitled ''Indemnification and Limitation of Liability'' and adds a limit: direct damages only, up
+      to the greater of two times the Purchase Order charges for the Services at issue (not above twelve months'' charges)
+      or $2,000,000. The indemnification paragraphs, bodily injury or death claims, and Section 30 (Data Privacy) when applied
+      by a purchase order sit outside it; the carve-out sentence refers to ''the limitations of liability in Section 43''.
+      The template has no cap.'
     quote: 'shall in no case exceed direct damages in: (i) an amount equal to two (2) times the charges specified in the Purchase
-      Order for the Services, or parts thereof forming the basis of the Purchasing Entity''s claim'
+      Order for the Services, or parts thereof forming the basis of the Purchasing Entity’s claim'
     also_in_other_copies: 6
   - supplier: Carahsoft Technology Corp.
+    sections:
+    - 13.b.iii
     area: liability cap
     topic: Mutual exclusion of consequential damages
-    what: Neither Contractor nor the Purchasing Entity is liable for consequential, indirect or special damages, including
-      loss of use or profit. The template has no damages exclusion.
+    what: Neither the Contractor nor the Purchasing Entity is liable for consequential, indirect or special damages, including
+      loss of use or loss of profit. The template has no damages exclusion.
     quote: neither the Contractor nor the Purchasing Entity shall be liable for any consequential, indirect or special damages
       of any kind which may result directly or indirectly from such performance
     also_in_other_copies: 6
   - supplier: Carahsoft Technology Corp.
+    sections:
+    - 13.a
     area: indemnity
     topic: General indemnity limited to negligent or wrongful acts
-    what: The general indemnity covers death, bodily injury and damage to real or tangible property arising from negligent
-      or wrongful acts; the template covers any injury or property damage from any act, error or omission.
+    what: The general indemnity covers death, bodily injury and damage to real or tangible property arising from the negligent
+      or wrongful acts, errors or omissions of the Contractor; the template covers any death, injury or damage to property
+      from any act, error or omission.
     quote: for any death, bodily injury, or damage to real or tangible property arising directly or indirectly from the negligent
       or wrongful act(s), error(s), or omission(s) of the Contractor
     also_in_other_copies: 0
   - supplier: Carahsoft Technology Corp.
+    sections:
+    - 13.b(1)
     area: indemnity
     topic: IP indemnity exclusions rewritten
-    what: The IP indemnity excludes use not contemplated in the product documentation, combinations with other products not
-      contemplated, and modification; the template's narrower combination carve-out (with exceptions for Contractor-supplied
-      or specified combinations) is replaced.
+    what: The intellectual property indemnity does not extend to use not contemplated in the product documentation, use in
+      combination with other products not contemplated, or modification except as permitted. The template excludes only combination
+      claims and keeps four exceptions (Contractor-supplied, Contractor-specified, reasonably required, reasonably expected
+      combinations), which do not appear here.
     quote: Any use of the Services provided hereunder in combination with other products not contemplated hereunder or in
       the documentation, any use of modification of the Services provided hereunder except as permitted by this Agreement.
     also_in_other_copies: 0
   - supplier: Carahsoft Technology Corp.
+    sections:
+    - Exhibit 1 cl. 5b
+    - Exhibit 1 cl. 5
+    - Exhibit 2 cl. 4c
+    - Exhibit 3 cl. 5b
     area: data breach
     topic: Breach notice 48 hours; cost-bearing clause absent
-    what: 'Personal data breach notice by telephone is due within 48 hours (template 24 hours) in the SaaS exhibit, and PaaS
-      breach reporting is also 48 hours. The exhibits'' breach section ends at the notification and cooperation duties: the
-      template paragraph making Contractor bear investigation, notification, credit-monitoring and call-centre costs does
-      not appear.'
+    what: 'Telephone notice of a confirmed or reasonably believed Data Breach is due within 48 hours in the SaaS exhibit (template
+      24 hours) and in the IaaS exhibit; the PaaS exhibit sets 48 hours in clause 4c while its clause 5b reads 24 hours. Clause
+      5 of each exhibit ends at paragraph b: the template SaaS paragraph 5c, under which the Contractor bears investigation,
+      notification, credit-monitoring and call-centre costs, does not appear.'
     quote: shall promptly notify the appropriate Purchasing Entity identified contact within 48 hours or sooner by telephone,
       unless shorter time is required by applicable law
     also_in_other_copies: 0
   - supplier: Carahsoft Technology Corp.
+    sections:
+    - '30'
     area: data protection
     topic: Data privacy laws apply only when ordered
-    what: Compliance with data privacy and security laws (including IRS Pub 1075) is triggered only when required by a specific
-      purchase order accepted by Contractor; the template obligation is unconditional.
+    what: The duty to comply with data privacy and security laws, including IRS Pub 1075, applies when required by a specific
+      purchase order accepted by the Contractor; the template duty is unconditional.
     quote: When required by a specific purchase order issued under this Agreement or a Participating Addendum and accepted
       by the Contractor, the Contractor must comply with all applicable laws related to data privacy and security, including
       IRS Pub 1075.
     also_in_other_copies: 0
   - supplier: Carahsoft Technology Corp.
-    area: own terms
-    topic: Manufacturer pass-through terms attached
-    what: The signed file carries manufacturer and reseller terms (for example Google 'Product Passthrough Terms' and a Carahsoft
-      data-return clause limited to requests within 45 days after termination) alongside the master terms; the template contains
-      none.
-    quote: Carahsoft shall provide Customer Data in its standard database export format, excluding the any Core Technology,
-      to Customer upon Customer's written request and at no additional cost to Customer
+    sections:
+    - Exhibit 1 cl. 6
+    - Exhibit 2 cl. 6
+    - Exhibit 3 cl. 6
+    area: data protection
+    topic: Legal-request notice only if legally permissible
+    what: The duty to contact the Purchasing Entity on receipt of discovery, litigation holds and similar requests is prefaced
+      'If legally permissible', and the bar on responding to subpoenas without approval applies 'unless prohibited by law'.
+      The template has no opening qualifier and its exception reads 'unless prohibited by law from providing such notice'.
+    quote: If legally permissible, the Contractor shall contact the Purchasing Entity upon receipt of any electronic discovery,
+      litigation holds, discovery searches and expert testimonies related to the Purchasing Entity’s data under the Master
+      Agreement
     also_in_other_copies: 0
   - supplier: CDW-G, LLC
     area: liability cap
@@ -10118,163 +10266,341 @@ agreements:
       and any incidental tangible goods as set forth in a Statement of Work
     also_in_other_copies: 0
   - supplier: CSRA State & Local Solutions, LLC
+    sections:
+    - '43'
     area: liability cap
     topic: Liability limited to re-performance or cap
-    what: 'Adds a limitation of liability: if the Contractor re-performs or replaces, liability is limited to that; otherwise
-      total aggregate liability is capped at the greater of two times the Purchase Order charges for the Services at issue
-      (not more than 12 months'' charges) or $5,000,000. Bodily injury or death and Sections 8, 13 and 30 are excluded from
-      the cap.'
-    quote: 'Contractor''s total aggregate liability for any and all claims under this Master Agreement will be limited to
-      and shall not exceed: (i) an amount equal to two (2) times the charges specified in the Purchase Order for the Services
-      giving rise to the party''s claim'
+    what: 'Adds a Limitation of Liability section absent from the template: if the Contractor re-performs the Services or
+      replaces the Product, its liability is limited to that; otherwise total aggregate liability is limited to the greater
+      of two times the Purchase Order charges for the Services at issue (not above twelve months'' charges) or $5,000,000.
+      Claims for bodily injury or death and Sections 8, 13 and 30 are outside the limit.'
+    quote: 'Contractor’s total aggregate liability for any and all claims under this Master Agreement will be limited to and
+      shall not exceed: (i) an amount equal to two (2) times the charges specified in the Purchase Order for the Services
+      giving rise to the party’s claim'
     also_in_other_copies: 0
   - supplier: CSRA State & Local Solutions, LLC
+    sections:
+    - 10.e
     area: liability cap
     topic: Security incident damages subject to cap
-    what: Adds to the defaults and remedies section that damages attributable to security incidents are subject to the Limitation
-      of Liability section.
+    what: Adds a subsection to Defaults and Remedies stating that damages attributable to security incidents are subject to
+      the Limitation of Liability section; the template has no such subsection.
     quote: Notwithstanding the foregoing, damages attributable to Security incidents shall be subject to the Section of the
-      Master Agreement titled "Limitation of Liability".
+      Master Agreement titled “Limitation of Liability”.
     also_in_other_copies: 0
   - supplier: CSRA State & Local Solutions, LLC
+    sections:
+    - 10.a(4)
+    - 10.b
+    - 10.c
     area: termination
     topic: Default and cure provisions made mutual
-    what: Default notice, 30-day cure and remedies apply to whichever party claims default, and the insolvency event of default
-      applies to either party; suspension from future solicitations is kept as a Lead State remedy for Contractor default
-      only.
+    what: The party claiming default, not only the Lead State, issues the default notice with a 30-day cure period, and the
+      remedies belong to the non-defaulting party; the insolvency event of default covers either party and a Participating
+      State or Participating Entity. As written, the cure opportunity is given to the 'non-defaulting party'. Suspension from
+      future solicitations is kept for Contractor default only and only to the extent permitted by the Participating State's
+      or Entity's law.
     quote: the party claiming default shall issue a written notice of default, identifying the nature of the default, and
       providing a period of 30 calendar days in which the non-defaulting party shall have an opportunity to cure the default.
     also_in_other_copies: 1
   - supplier: CSRA State & Local Solutions, LLC
+    sections:
+    - '7'
     area: termination
     topic: Immediate termination only if default incurable
-    what: Adds that termination of the Master Agreement for Contractor default may be immediate if the defaults cannot reasonably
-      be cured under the Default and Remedies terms.
+    what: The template lets termination for Contractor default be immediate; this copy adds the condition that the defaults
+      cannot reasonably be cured as allowed under the Defaults and Remedies terms.
     quote: Termination of the Master Agreement due to Contractor default may be immediate if defaults cannot be reasonably
       cured as allowed per Default and Remedies terms.
     also_in_other_copies: 1
   - supplier: CSRA State & Local Solutions, LLC
+    sections:
+    - Exhibit 1 cl. 4b
+    - Exhibit 1 cl. 5a
+    - Exhibit 1 cl. 5b
+    - Exhibit 2 cl. 4b, 5a, 5b
+    - Exhibit 3 cl. 4a, 5a, 5b
     area: data breach
     topic: Breach notice timing follows commercial SLA
-    what: Security incident reporting and the 24-hour data breach telephone notice are qualified so that timing may instead
-      follow a commercial service provider's SLA in its licensing agreement.
+    what: Immediate security incident reporting, immediate telephone notice of a suspected incident and the 24-hour data breach
+      notice are each qualified so that timing may instead follow a commercial service provider's SLA in its licensing agreement.
+      The same wording is added in all three exhibits.
     quote: shall promptly notify the appropriate Purchasing Entity identified contact within 24 hours (or in accordance with
       a commercial service providers SLA in the licensing agreement) or sooner by telephone, unless shorter time is required
-      by applicable law
+      by
     also_in_other_copies: 0
   - supplier: CSRA State & Local Solutions, LLC
+    sections:
+    - Exhibit 1 cl. 5c
+    - Exhibit 2 cl. 5c
+    - Exhibit 3 cl. 5c
     area: data breach
     topic: Per-record breach cost ceiling removed
-    what: The Contractor's obligation to bear breach costs (investigation, notifications, credit monitoring, call centre,
-      corrective actions) omits the template's ceiling of the average per-record cost from the Ponemon Institute study; the
-      copy states that cost should be actual and reasonable damages.
-    quote: Further, it is unreasonable to put a predetermined price on data breaches, the cost should be actual and reasonable
-      damages.
+    what: The Contractor still bears breach costs (investigation, notifications, credit monitoring, call centre, corrective
+      actions), but the template's ceiling of the average per-record cost in the Ponemon Institute study (currently $217 per
+      record/person) is deleted in all three exhibits. A 'Rationale' note left in Exhibit 3 says the cost should be actual
+      and reasonable damages.
+    quote: number and call center for affected individuals required by federal and state laws; and (5) complete all corrective
+      actions as reasonably determined by Contractor based on root cause.
     also_in_other_copies: 0
   - supplier: CSRA State & Local Solutions, LLC
+    sections:
+    - 26.a
+    - 26.c
+    - 26.d
     area: audit
     topic: Commercial suppliers excluded from audit
-    what: Record-keeping, government audit and Purchasing Entity conformance audit obligations apply to the Contractor excluding
-      its commercial suppliers of solutions.
+    what: The record-keeping duty, the government right to audit and copy the Contractor's books, the self-audit obligation
+      and the Purchasing Entity's conformance audit each carry an added parenthetical excluding the Contractor's commercial
+      suppliers of solutions.
     quote: The Contractor (excluding their commercial suppliers of solutions) shall allow the Purchasing Entity to audit conformance
       to the Master Agreement and applicable Participating Addendum terms.
     also_in_other_copies: 0
   - supplier: CSRA State & Local Solutions, LLC
+    sections:
+    - Exhibit 1 cl. 7a
     area: data protection
     topic: Return of data replaced by extraction
     what: On termination the Contractor must allow the Purchasing Entity to extract its data and then securely dispose of
-      it; the obligation to implement an orderly return in CSV or another agreed format is removed.
-    quote: the Contractor shall allow the Purchasing Entity to extract it's data and the subsequent secure disposal of purchasing
-      entity's data.
+      it; the template's alternative of an orderly return of the data in CSV or another mutually agreeable format is deleted.
+    quote: the Contractor shall allow the Purchasing Entity to extract it’s data and the subsequent secure disposal of purchasing
+      entity’s data.
     also_in_other_copies: 0
   - supplier: CSRA State & Local Solutions, LLC
+    sections:
+    - Exhibit 1 cl. 2c
+    - Exhibit 1 cl. 2d
+    - Exhibit 2 cl. 2c, 2d
+    - Exhibit 3 cl. 2c, 2d
     area: data protection
     topic: Directory data excluded from protected data
-    what: Adds that personal data and non-public data do not include the limited directory data (names and email addresses
-      of licensed users) used to manage user accounts.
+    what: Adds parentheticals to the encryption clauses stating that Personal Data and Non-Public Data do not include the
+      limited Directory data (names and email addresses of licensed users) used to manage user accounts.
     quote: (Personal data does not include the limited set of data in the Directory which is used to manage user accounts
       and contains the names and email address of licensed users.)
     also_in_other_copies: 0
   - supplier: CSRA State & Local Solutions, LLC
+    sections:
+    - Exhibit 1 cl. 9
+    - Exhibit 2 cl. 9a
+    - Exhibit 3 cl. 9a
     area: own terms
-    topic: Commercial licences govern logs and notifications
-    what: For commercially supplied solutions, access to security logs and reports is restricted to what the solution provider's
-      licence makes available, and certain notifications follow the commercial licence instead of the exhibit.
+    topic: Commercial licence limits security logs access
+    what: Adds that for commercially available solutions, access to security logs and reports is restricted to those available
+      under the solution provider's license; the template requires the listed reports without that restriction.
     quote: For commercial available solutions, Access to Security Logs and Reports will be restricted to those that are available
-      with the solution provider's license.
+      with the solution provider’s license.
     also_in_other_copies: 0
   - supplier: CSRA State & Local Solutions, LLC
+    sections:
+    - Exhibit 1 cl. 12
+    - Exhibit 2 cl. 12
+    - Exhibit 3 cl. 12
+    area: own terms
+    topic: Upgrade notice not applied to commercial solutions
+    what: Adds that the 48-hour advance notice of upgrades does not apply to commercially supplied solutions, for which notifications
+      follow the commercial license. Exhibit 1 also adds that changes will not degrade the terms of services.
+    quote: Such notifications will not apply to commercially supplied solutions, notifications will be in accordance with
+      the commercial license. Changes will not degrade the
+    also_in_other_copies: 0
+  - supplier: CSRA State & Local Solutions, LLC
+    sections:
+    - Exhibit 1 cl. 16
+    - Exhibit 2 cl. 16
+    - Exhibit 3 cl. 16
     area: service levels
-    topic: Availability excludes commercial solutions
-    what: The 24/7/365 availability requirement excludes commercially supplied solutions, and the restore-after-failure and
-      API licence obligations exclude the Contractor's commercial suppliers.
+    topic: Uptime clause carves out commercial solutions
+    what: The 24/7/365 availability sentence adds the words 'excluding commercially supplied solutions' inside the parenthetical
+      about agreed-upon maintenance downtime; the template has no such words.
     quote: The system shall be available 24/7/365 (with agreed-upon maintenance downtime excluding commercially supplied solutions),
-      and provide service to customers as defined in the SLA.
+      and provide service to
     also_in_other_copies: 0
   - supplier: CSRA State & Local Solutions, LLC
+    sections:
+    - '28'
+    - '29'
+    area: service levels
+    topic: Commercial suppliers excluded from restore and API duties
+    what: The duty to use best efforts to restore the system after failure or damage applies to failure caused by the Contractor
+      excluding its commercial suppliers of solutions, and the same exclusion is added to the duty to convey an irrevocable,
+      perpetual API license.
+    quote: In the event of system failure or damage caused by Contractor (excluding their commercial suppliers of solutions)
+      or its Services, the Contractor agrees to use its best efforts to restore
+    also_in_other_copies: 0
+  - supplier: CSRA State & Local Solutions, LLC
+    sections:
+    - 8.b
     area: confidentiality
-    topic: Breach reporting limited to own employees
-    what: The duty to advise of an actual or intended violation of confidentiality applies to the Contractor's employees who
-      had access, where the template refers to any person.
-    quote: if Contractor learns or has reason to believe that any of Contractor's employees who has had access to Confidential
-      Information has violated or intends to violate the terms of this Master Agreement
+    topic: Violation reporting limited to own employees
+    what: The duty to advise the Purchasing Entity, Participating Entity and Lead State immediately of an actual or intended
+      violation applies where one of the Contractor's employees with access is involved; the template refers to any person
+      who has had access.
+    quote: to believe that any of Contractor’s employees who has had access to Confidential
     also_in_other_copies: 2
+  - supplier: CSRA State & Local Solutions, LLC
+    sections:
+    - '22'
+    area: data protection
+    topic: Staff training tied to FBI CJIS policy
+    what: Annual instruction for Contractor Staff before data access is to be in accordance with a named FBI CJIS policy document;
+      the template requires instruction of a nature sufficient to enable compliance with the data protection provisions.
+    quote: have successfully completed annual instruction in accordance with FBI CJIS Policy CJISD-ITS-DOC-08140-5.5 06/01/2016
+      to enable them to effectively comply with all Data protection provisions of this Agreement
+    also_in_other_copies: 0
+  - supplier: CSRA State & Local Solutions, LLC
+    sections:
+    - '33'
+    area: other
+    topic: Non-waiver clause made mutual
+    what: The non-waiver clause refers to 'a party' throughout, so failure to declare a default or enforce rights is not a
+      waiver for the Contractor as well; the template protects only the Lead State, Participating Entity and Purchasing Entity.
+    quote: Failure of a party to declare a default or enforce any rights and remedies shall not operate as a waiver under
+      this Master Agreement or Participating Addendum. Any waiver by a party must be in writing.
+    also_in_other_copies: 2
+  - supplier: CSRA State & Local Solutions, LLC
+    sections:
+    - Exhibit 1 cl. 20
+    area: other
+    topic: State accessibility laws dropped from SaaS exhibit
+    what: The SaaS exhibit requires compliance with the Section 508 accessibility standards only; the template's further words
+      'or any other state laws or administrative regulations identified by the Participating Entity' are deleted (they remain
+      in this copy's PaaS exhibit).
+    quote: The Contractor shall comply with and adhere to Accessibility Standards of Section 508 Amendment to the Rehabilitation
+      Act of 1973.
+    also_in_other_copies: 0
   - supplier: DLT Solutions, LLC
+    sections:
+    - 44.a
     area: liability cap
     topic: 'Cap: 2x order charges or $1M'
-    what: The limitation of liability caps Contractor's liability at direct damages of the greater of two times the Purchase
-      Order charges or $1,000,000.
+    what: The copy adds a Section 44 Limitation of Liability that the template does not have. Contractor's liability for any
+      claim connected with the Services is limited to direct damages of the greater of two times the Purchase Order charges
+      for the Services forming the basis of the claim or $1,000,000.
     quote: an amount equal to two (2) times the charges specified in the Purchase Order for the Services, or parts thereof
-      forming the basis of the Purchasing Entity's claim or (ii) one million dollars ($1,000,000), whichever is greater.
+      forming the basis of the Purchasing Entity’s claim or (ii) one million dollars ($1,000,000), whichever is greater.
     also_in_other_copies: 1
   - supplier: DLT Solutions, LLC
+    sections:
+    - 44.b
     area: liability cap
     topic: One-way exclusion of indirect damages added
-    what: Adds a capitalised exclusion of Contractor liability to the Lead State, Participating States and Participating Entities
-      for indirect, special, incidental, punitive or consequential damages, including lost profits, revenue, data or data
-      use.
+    what: Section 44.b, absent from the template, states that Contractor has no liability to the Lead State, Participating
+      States or Participating Entities for indirect, special, incidental, punitive or consequential damages, including lost
+      profits, revenue, data or data use.
     quote: CONTRACTOR SHALL HAVE NO LIABILITY TO LEAD STATE OR PARTICIPATING STATES OR PARTICIPATING ENTITIES FOR ANY INDIRECT,
       SPECIAL, INCIDENTAL, PUNITIVE OR CONSEQUENTIAL DAMAGES OF ANY KIND (INCLUDING LOST PROFITS, REVENUE, DATA OR DATA USE)
     also_in_other_copies: 0
   - supplier: DLT Solutions, LLC
+    sections:
+    - 44.c
+    area: liability cap
+    topic: Mutual consequential damages exclusion with Purchasing Entity
+    what: Section 44.c, absent from the template, states that neither the Contractor nor the Purchasing Entity is liable for
+      consequential, indirect or special damages, including loss of use or loss of profit.
+    quote: neither the Contractor nor the Purchasing Entity shall be liable for any consequential, indirect or special damages
+      of any kind which may result directly or indirectly from such performance
+    also_in_other_copies: 6
+  - supplier: DLT Solutions, LLC
+    sections:
+    - '44'
     area: liability cap
     topic: Cap carve-outs by section reference
-    what: The limitations do not apply to bodily injury or death claims and to three referenced sections of the Master Agreement.
+    what: The Section 44 limitations open with an exception for the Indemnification paragraphs and do not apply to claims
+      for bodily injury or death, Section 8 (confidentiality), Section 13(b) (intellectual property indemnity) and Section
+      30 (data privacy). The template has no limitation of liability.
     quote: The limitations of liability in Section 44 will not apply to claims for bodily injury or death, Section 8, Section
       13(b), and Section 30.
     also_in_other_copies: 0
   - supplier: DLT Solutions, LLC
+    sections:
+    - 13.a
     area: indemnity
     topic: 'General indemnity: third-party, direct only'
-    what: The general indemnity is limited to third-party claims and direct damages for death, injury or property damage arising
-      directly (not 'directly or indirectly') from Contractor's acts.
-    quote: from and against any and all third party claims, direct damages or causes of action including reasonable attorneys'
+    what: The general indemnity covers 'any and all third party claims, direct damages or causes of action' arising 'directly'
+      from Contractor's acts, where the template covers 'claims, damages or causes of action' arising 'directly or indirectly'.
+    quote: from and against any and all third party claims, direct damages or causes of action including reasonable attorneys’
       fees and related costs for any death, injury, or damage to property arising directly from act(s), error(s), or omission(s)
-      of the Contractor
+      of the
     also_in_other_copies: 0
   - supplier: DLT Solutions, LLC
+    sections:
+    - 13.b(2)
+    area: indemnity
+    topic: Contractor controls IP claim defense unconditionally
+    what: The copy gives Contractor control of the defense and settlement of an Intellectual Property Claim without the template's
+      condition that it promptly and reasonably investigates and defends. It removes the Indemnified Party's written consent
+      to money damages, the assistance sentence, and the Indemnified Party's right to assume the defense at Contractor's cost
+      if Contractor fails to pursue it vigorously.
+    quote: and then only to the extent of the prejudice or expenses. Contractor shall have control over the defense and settlement
+      of it. Unless otherwise agreed in writing, this section is not subject to any limitations of liability
+    also_in_other_copies: 0
+  - supplier: DLT Solutions, LLC
+    sections:
+    - 31.f
     area: warranty
     topic: Products and services provided as is
-    what: The malware-free warranty sentence is replaced by a statement that Products or services are provided 'as is'; apart
-      from an express malware warranty, Contractor disclaims all other warranties including merchantability, fitness for purpose
-      and non-infringement.
+    what: The template's warranty that the Products are free of malware is replaced by a statement that Products or services
+      are provided 'as is'. Apart from an express malware-free warranty and a warranty to use appropriate industry-leading
+      detection technology, Contractor disclaims all other warranties, including merchantability, fitness for a particular
+      purpose and non-infringement.
     quote: Contractor disclaims all warranties, including any implied warranties of merchantability, satisfactory quality,
       fitness for a particular purpose, non- infringement, or quiet enjoyment
     also_in_other_copies: 0
   - supplier: DLT Solutions, LLC
+    sections:
+    - '22'
+    area: data protection
+    topic: Purchasing Entity alone controls data access
+    what: The template's first sentence, under which Contractor gives access to Purchasing Entity Data only to Contractor
+      Staff who need it, is replaced by an acknowledgment that only the Purchasing Entity controls access to its data and
+      that Contractor has no access unless the Purchasing Entity grants it.
+    quote: Purchasing Entity further acknowledges Contractor has no access to Purchasing Entity’s data, unless Purchasing
+      Entity grants Contractor access in order to fulfill an obligation under this Agreement.
+    also_in_other_copies: 0
+  - supplier: DLT Solutions, LLC
+    sections:
+    - 16.b(2)
     area: insurance
     topic: Cyber/E&O cover accepted at $3M
-    what: The Lead State accepts Contractor's technology E&O and cyber limits of $3,000,000 per claim and in aggregate in
-      place of the tiered $2M/$5M/$10M requirement; additional insureds are covered by a blanket endorsement and cancellation
-      notice depends on the carrier notifying Contractor.
+    what: Below the template's table of $2,000,000, $5,000,000 and $10,000,000 minimum cyber cover by data risk level, the
+      Lead State accepts Contractor's limits of $3,000,000 per claim and in aggregate for technology errors and omissions
+      and cyber, with a $50,000 deductible. The template calls for no deductible.
     quote: Lead State acknowledges and accepts Contractor has limits of $3,000,000 each claim / policy aggregate for technology
       errors and Omissions, and Cyber with a $50,000 deductible paid by Contractor.
     also_in_other_copies: 0
   - supplier: DLT Solutions, LLC
+    sections:
+    - 16.b(1)
+    area: insurance
+    topic: General liability met with umbrella limits
+    what: The copy adds that Contractor will meet the $1 million per occurrence / $3 million aggregate general liability requirement
+      with a combination of primary and umbrella limits.
+    quote: aggregate; Contractor will meet these requirements with a combination of primary and umbrella liability limits.
+    also_in_other_copies: 0
+  - supplier: DLT Solutions, LLC
+    sections:
+    - 16.d
+    - 16.e
+    area: insurance
+    topic: Blanket additional insured; notice depends on carrier
+    what: Instead of an endorsement naming the Participating States as additional insureds, Contractor has an endorsement
+      that automatically includes entities required by written contract without naming them. The 30 days' notice of cancellation
+      or alteration, and the certificate's acknowledgment of it, apply only if Contractor's carrier has given Contractor such
+      notice.
+    quote: Participating State has been given at least thirty (30) days prior written notice, provided Contractor has been
+      given such written notice by its insurance carrier
+    also_in_other_copies: 0
+  - supplier: DLT Solutions, LLC
+    sections:
+    - 32.a
+    - 32.b
     area: payment
     topic: Transition services at additional cost
-    what: Transition services and the transition plan are stated to be subject to additional cost.
-    quote: may be subject to an additional cost and a separate transition Statement of Work.
+    what: Transition services involving additional knowledge transfer and support, and the Transition Plan Document, are stated
+      to be subject to additional cost; the template mentions only a separate Statement of Work. Data export assistance stays
+      at no additional cost.
+    quote: by a Purchasing Entity involving additional knowledge transfer and support may be subject to an additional cost
+      and a separate transition Statement of Work.
     also_in_other_copies: 0
   - supplier: Environmental Systems Research Institute (ESRI), Inc.
     area: liability cap
@@ -11360,6 +11686,14 @@ agreements:
       laws) applicable to IT service providers.
     also_in_other_copies: 0
   - supplier: Insight Public Sector, Inc.
+    area: confidentiality
+    topic: Confidential Information redefined
+    what: The Confidential Information definition is replaced; it excludes information independently developed or lawfully
+      known, and comments or suggestions one party volunteers about the other's business, products or services.
+    quote: (c) is independently developed, or (d) is a comment or suggestion one party volunteers about the other's business,
+      products or services.
+    also_in_other_copies: 1
+  - supplier: Insight Public Sector, Inc.
     area: service levels
     topic: SLA defined by the cloud provider's terms
     what: Service Level Agreement is redefined as the service levels, if any, set out in the Service Provider Terms, where
@@ -12205,63 +12539,107 @@ agreements:
     quote: perform or disclose any benchmark or performance tests of the Services, including the Oracle Programs
     also_in_other_copies: 0
   - supplier: Presidio Networked Solutions, LLC
+    sections:
+    - 13.c.i
     area: liability cap
     topic: Liability capped at greater of 2x charges or $5M
-    what: 'Adds a limitation of liability: Contractor''s liability is limited to direct damages of the greater of two times
-      the charges in the Purchase Order for the Services at issue (not more than twelve months'' charges) or $5,000,000. The
-      template has no cap.'
+    what: 'Section 13 is retitled ''Indemnification and Limitation of Liability'' and adds a limit: direct damages only, up
+      to the greater of two times the charges in the Purchase Order for the Services at issue (not above twelve months'' charges)
+      or $5,000,000. The template has no cap.'
     quote: 'shall in no case exceed direct damages in: (i) an amount equal to two (2) times the charges specified in the Purchase
       Order for the Services'
     also_in_other_copies: 8
   - supplier: Presidio Networked Solutions, LLC
+    sections:
+    - 13.c.iii
     area: liability cap
     topic: Mutual exclusion of consequential damages
-    what: Adds a mutual exclusion of consequential, indirect and special damages, including loss of use and loss of profit.
-      The template has no such exclusion.
+    what: Neither the Contractor nor the Purchasing Entity is liable for consequential, indirect or special damages, including
+      loss of use or loss of profit. The template has no such exclusion.
     quote: neither the Contractor nor the Purchasing Entity shall be liable for any consequential, indirect or special damages
       of any kind which may result directly or indirectly from such performance
     also_in_other_copies: 6
   - supplier: Presidio Networked Solutions, LLC
+    sections:
+    - 13.c.iv
+    - 13.b(2)
     area: liability cap
-    topic: Cap carve-outs limited to injury and data privacy
-    what: The limitations do not apply to bodily injury or death claims under the indemnity section, nor to the Data Privacy
-      section when made applicable under a specific purchase order.
+    topic: Carve-outs from the liability limits
+    what: The limits do not apply to bodily injury or death claims under Section 13, nor to 'Section 31 - Data Privacy when
+      made applicable under a specific purchase order'; in this copy Data Privacy is Section 30 and is not conditional on
+      a purchase order, and Section 31 is Warranty. Separately, 13.b(2) keeps the template sentence that the intellectual
+      property indemnity is not subject to any limitation of liability.
     quote: The limitations of liability in this section will not apply to claims for bodily injury or death as set forth in
-      Section 13, and Section 31 - Data Privacy when made applicable under a specific purchase order.
+      Section 13, and Section 31 – Data Privacy when made applicable under a specific purchase order.
     also_in_other_copies: 1
   - supplier: Presidio Networked Solutions, LLC
+    sections:
+    - 13.a
     area: indemnity
     topic: General indemnity narrowed to third-party, direct claims
-    what: The general indemnity covers only third party claims and only to the extent directly resulting from the Contractor's
-      acts, errors or omissions; the template covers claims arising directly or indirectly.
-    quote: from and against third party claims, damages or causes of action including reasonable attorneys' fees and related
+    what: The general indemnity covers third party claims, and only to the extent directly resulting from the Contractor's
+      acts, errors or omissions; the template covers claims arising directly or indirectly from them and is not confined to
+      third party claims.
+    quote: from and against third party claims, damages or causes of action including reasonable attorneys’ fees and related
       costs for any death, injury, or damage to property arising to the extent directly resulting from act(s), error(s), or
       omission(s) of the Contractor
     also_in_other_copies: 0
   - supplier: Presidio Networked Solutions, LLC
+    sections:
+    - 13.b
     area: indemnity
     topic: IP indemnity limited to third-party direct claims
-    what: The intellectual property indemnity is limited to third party claims to the extent directly resulting from an infringement
-      claim, where the template covers claims arising out of an infringement claim.
-    quote: reasonable attorneys' fees and related costs to the extent directly resulting from a claim that the Product or
+    what: The intellectual property indemnity covers third party claims to the extent directly resulting from an infringement
+      claim; the template covers claims, damages or causes of action arising out of an infringement claim.
+    quote: reasonable attorneys’ fees and related costs to the extent directly resulting from a claim that the Product or
       its use, infringes Intellectual Property rights
     also_in_other_copies: 0
   - supplier: Presidio Networked Solutions, LLC
+    sections:
+    - 13.b(1)
+    area: indemnity
+    topic: IP indemnity excludes modification and off-specification use
+    what: The intellectual property indemnity exclusions add alteration or modification of the Product and use not conforming
+      to the Product specifications alongside combination with other products; the template excludes combination claims only.
+      The template's four exceptions (Contractor-provided, Contractor-specified, reasonably required, reasonably expected)
+      are kept.
+    quote: arising from; (a)the combination of the Product with any other product, system or method, (b) the alteration or
+      modification of the Product, or (c) any use of the Product not conforming to the Product specifications for use
+    also_in_other_copies: 0
+  - supplier: Presidio Networked Solutions, LLC
+    sections:
+    - 13.b(3)
     area: indemnity
     topic: Third-party product IP remedy passed through
-    what: For third-party provided Products the Contractor only passes through the third party's remedy for an intellectual
-      property claim; for its own Products it may procure rights, replace or modify, or give a depreciated credit, and the
-      section is stated to be the sole remedy for infringement claims.
-    quote: Should any third-party provided Product become (or in Contractor's or such third party's opinion be likely to become)
+    what: An added paragraph provides that for third-party provided Products the Contractor passes through the third party's
+      remedy for an intellectual property claim; for its own Products it may, at its option, procure the right to continue
+      use, replace or modify, or credit the price paid as depreciated or amortized.
+    quote: Should any third-party provided Product become (or in Contractor’s or such third party’s opinion be likely to become)
       the subject of an Intellectual Property Claim, the Contractor shall pass-through the applicable third-remedy for such
       Intellectual Property Claim.
     also_in_other_copies: 0
   - supplier: Presidio Networked Solutions, LLC
+    sections:
+    - 13.b(3)
+    area: warranty
+    topic: IP section is sole remedy, replaces non-infringement warranty
+    what: An added sentence makes Section 13's intellectual property provisions the Contractor's entire liability and the
+      Indemnified Party's sole and exclusive remedy for infringement claims, given in lieu of all warranties of non-infringement
+      for the Products. The template has no exclusive-remedy wording.
+    quote: This Section states Contractor’s entire liability, and Indemnified Party’s sole and exclusive remedy, with respect
+      to infringement of Intellectual Property Rights claims. The foregoing is given to the Indemnified Party in lieu of all
+      warranties of non- infringement with respect to the Products.
+    also_in_other_copies: 0
+  - supplier: Presidio Networked Solutions, LLC
+    sections:
+    - 16.b
     area: insurance
     topic: Insurance on claims-made basis with deductibles
-    what: Coverage is written on a claims-made basis instead of an occurrence basis, and the 'no deductible' requirement is
-      replaced with deductibles being paid by the Contractor.
-    quote: Coverage shall be written on a claims-made basis.
+    what: Coverage is written on a claims-made basis where the template requires an occurrence basis, and the template's 'with
+      no deductible' becomes 'any deductible paid by Contractor'. The professional liability line in 16.b(4) still reads 'written
+      on an occurrence form'.
+    quote: 'Coverage shall be written on a claims-made basis. The minimum acceptable limits shall be as indicated below, any
+      deductible paid by Contractor for each of the following categories:'
     also_in_other_copies: 0
   - supplier: SHI International Corp.
     area: liability cap
@@ -12723,6 +13101,71 @@ agreements:
       information about devices, systems, related software, services, or peripherals associated with Customer’s use of the
       Services (excluding Customer Content).
     also_in_other_copies: 0
+  - supplier: Strategic Communications, LLC
+    sections:
+    - Cover 6-7
+    - Attachment E
+    area: own terms
+    topic: AWS Public Sector Access Policy attached
+    what: The signed contract page lists an AWS Access Policy as Attachment E to the contract and says conflicts between Attachment
+      A and the other attachments are resolved in favor of Attachment A. The template has no supplier or third-party terms
+      attached; Attachment A itself is unchanged from the State's terms.
+    quote: 'ATTACHMENT E: AWS Access Policy 7. Any conflicts between Attachment A and the other Attachments will be resolved
+      in favor of Attachment A.'
+    also_in_other_copies: 0
+  - supplier: Strategic Communications, LLC
+    sections:
+    - Attachment E 7
+    area: liability cap
+    topic: AWS excludes all liability to the user
+    what: Attachment E says the user must look solely to the Provider for claims related to the AWS services and that AWS
+      and its affiliates are not liable to the user for direct, indirect, incidental, special, consequential or exemplary
+      damages. Attachment A has no limitation of liability.
+    quote: WE AND OUR AFFILIATES OR LICENSORS WILL NOT BE LIABLE TO YOU FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL
+      OR EXEMPLARY DAMAGES (INCLUDING DAMAGES FOR LOSS OF PROFITS, GOODWILL, USE, OR DATA)
+    also_in_other_copies: 1
+  - supplier: Strategic Communications, LLC
+    sections:
+    - Attachment E 6
+    area: warranty
+    topic: AWS services provided as is
+    what: Attachment E states that AWS provides the services 'as is' to the Provider and that AWS and its licensors make no
+      warranties to the user and disclaim all implied warranties. Attachment A's Section 31 warranties by the Contractor are
+      unchanged.
+    quote: WE AND OUR LICENSORS MAKE NO REPRESENTATIONS OR WARRANTIES OF ANY KIND TO YOU, WHETHER EXPRESS, IMPLIED, STATUTORY
+      OR OTHERWISE REGARDING THE SERVICES OR ANY THIRD PARTY MATERIALS
+    also_in_other_copies: 1
+  - supplier: Strategic Communications, LLC
+    sections:
+    - Attachment E 1.1
+    area: service levels
+    topic: AWS SLAs excluded; policy may be updated
+    what: Attachment E says it supplements the agreement between the user and the Provider, may be updated by AWS from time
+      to time, and that AWS Service Level Agreements do not apply to the user's use of the services.
+    quote: This Access Policy supplements the terms of such agreement and may be updated by us from time to time. AWS Service
+      Level Agreements do not apply to your use of the Services.
+    also_in_other_copies: 1
+  - supplier: Strategic Communications, LLC
+    sections:
+    - Attachment E 3.1
+    area: termination
+    topic: AWS may suspend accounts immediately
+    what: Attachment E lets AWS immediately suspend the AWS accounts through which the user accesses the services for a policy
+      violation, a security risk, harm to AWS systems or other customers, or exposure of AWS to liability, with notice given
+      to the Provider as soon as practicable.
+    quote: We may suspend the AWS account(s) through which you access the Services immediately if we determine your or an
+      End User’s use of the Services (i) violates the terms of this Access Policy
+    also_in_other_copies: 1
+  - supplier: Strategic Communications, LLC
+    sections:
+    - Attachment E 2.2
+    area: data protection
+    topic: User or Provider responsible for security and backup
+    what: Attachment E makes the user or the Provider solely responsible for configuring the services and for security, protection
+      and backup of the user's materials, including encryption and archiving.
+    quote: You or Provider are solely responsible for properly configuring and using the Services and taking steps to maintain
+      appropriate security, protection and backup of Your Materials
+    also_in_other_copies: 1
   - supplier: Unisys Corp.
     area: liability cap
     topic: Liability capped at 2x charges or $5M

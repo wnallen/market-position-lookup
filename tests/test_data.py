@@ -1254,6 +1254,7 @@ class NdaCorpus(unittest.TestCase):
         """The counted GSA sample: the readings are the seeded draw from the surveyed frame, the
         audit follows from the two readings, and the corpus holds exactly the fields that pass,
         counted from the first reader."""
+        sys.path.insert(0, SCRIPTS)
         import build_index_gsa as g
         with open(g.READINGS) as f:
             first = yaml.safe_load(f)
@@ -1295,6 +1296,7 @@ class NdaCorpus(unittest.TestCase):
     def test_federal_positions_answer_only_when_asked_for_by_name(self):
         """A plain term never lists a GSA position among its candidates; the corpus's own word
         or its context reaches it."""
+        sys.path.insert(0, SCRIPTS)
         import query_market as qm
         gsa = lambda hits: [h for h in hits if IX["positions"][h]["corpus"] == "gsa-csa-2026"]  # noqa: E731
         for term in ("liability cap", "arbitration", "price increase cap", "auto-renewal", "suspension"):
@@ -1306,6 +1308,7 @@ class NdaCorpus(unittest.TestCase):
     def test_closed_frames_are_screened_and_nothing_is_built_on_them(self):
         """The business associate and acceptable use frames: the screen's counts follow from its
         rows, both fall under the floor, and no reading, rubric or corpus exists for either."""
+        sys.path.insert(0, SCRIPTS)
         import screen_edgar_frames as sc
         with open(sc.OUT) as f:
             d = yaml.safe_load(f)

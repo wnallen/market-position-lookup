@@ -2514,7 +2514,9 @@ function suppliersBlock(a) {
     if (s.hdr) d.appendChild(h("p", { class: "one-cal", style: "margin-top:8px" }, "This copy's own header: " + s.hdr));
     if (s.miss) d.appendChild(h("p", { class: "one-cal", style: "margin-top:8px" }, "Quoted wording not found in this copy (different wording, or a different text layer): " + s.miss.join("; ")));
     (s.reads || []).forEach(function (r) { d.appendChild(h("div", { class: "term", style: "margin-top:8px" }, h("b", null, "This copy reads: " + r.l), quoteBlock(r.q))); });
-    (s.vars || []).forEach(function (r) { d.appendChild(h("div", { class: "term", style: "margin-top:8px" }, h("b", null, "This supplier's wording: " + r.topic), h("span", null, r.what), quoteBlock(r.quote))); });
+    (s.vars || []).forEach(function (r) { d.appendChild(h("div", { class: "term", style: "margin-top:8px" }, h("b", null, "This supplier's wording: " + (r.sec ? "[" + r.sec + "] " : "") + r.topic), h("span", null, r.what), quoteBlock(r.quote))); });
+    if (s.cov && s.cov.length) d.appendChild(h("details", { class: "cal", style: "margin-top:8px" }, h("summary", null, "Sections the header lists that have no quoted change"),
+      h("ul", null, s.cov.map(function (c) { return h("li", { class: "one-cal" }, c); }))));
     if (s.prop) {
       if (s.prop.awarded) d.appendChild(h("p", { class: "one-cal", style: "margin-top:8px" }, "Awarded: " + s.prop.awarded));
       if (s.prop.exceptions) d.appendChild(h("p", { class: "one-cal", style: "margin-top:8px" }, "Exceptions requested: " + s.prop.exceptions));

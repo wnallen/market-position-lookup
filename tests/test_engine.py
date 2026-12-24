@@ -1081,6 +1081,18 @@ class SupplierView(unittest.TestCase):
                     self.assertTrue(set(it["not_found_in"]) <= set(roster), a["agreement"])
                     self.assertEqual(len(it["not_found_in"]), int(a["signed_copies"]) - int(it["adopted_in"]),
                                      (a["agreement"], it.get("quote")))
+            for name, cov in (a.get("section_coverage") or {}).items():
+                # every section a copy's header lists has exactly one outcome, and a section
+                # marked recorded is named by a variation of that supplier
+                self.assertIn(name, roster, a["agreement"])
+                self.assertIn(name, a["copy_headers"], a["agreement"])
+                buckets = [list(cov.get("recorded") or [])] + [list(cov.get(k) or {}) for k in
+                           ("minor", "no_change_found", "changed_not_quotable", "not_located")]
+                flat = [x for bkt in buckets for x in bkt]
+                self.assertEqual(len(flat), len(set(flat)), (a["agreement"], name))
+                named = {str(x) for r in a["supplier_variations"] if r["supplier"] == name
+                         for x in r.get("sections") or []}
+                self.assertTrue(named, (a["agreement"], name))
             for name in a.get("copy_headers") or {}:
                 self.assertIn(name, roster, a["agreement"])
             for v in (a.get("fields") or {}).values():

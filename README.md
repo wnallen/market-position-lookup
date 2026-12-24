@@ -350,7 +350,8 @@ page still matches the index.
   commits to. A contractor on the OGS list gets the buyer's wording only: its copy was not read.
   For the two NASPO masters every published copy was compared with the template: the view
   quotes what a copy says in place of the recorded wording, the State's own list of that copy's
-  negotiated sections, and that supplier's changes (for many, an added liability cap).
+  negotiated sections, that supplier's changes (for many, an added liability cap), and an
+  outcome for every section the header lists, so a copy's unrecorded changes are a stated gap.
   Fourteen corpus vendors are on that list and `vendor NAME` points to it. Named cases, never a
   rate; `supplier` alone lists the parties named in more than one agreement.
 - **Cross-corpus lenses:** `data/concepts.yaml` groups positions measuring the same concept

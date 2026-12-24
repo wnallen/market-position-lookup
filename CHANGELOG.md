@@ -21,18 +21,28 @@ that were not published; the candidates table in `README.md` carries their concl
     `copy_headers` holds the State's own list of each copy's negotiated sections.
   - *2016 master*: 24 copies; 4 carry "No exceptions". The State used more than one edition
     of these terms, so a missing wording can be an edition difference: the record says so.
-  - *408 quoted supplier variations* across the two masters (204 each), at most 14 a copy.
-    The record's earlier statement that the master has no limitation of liability holds for
-    the template only: negotiated copies add a cap, commonly the greater of twice the order
-    or a dollar floor, or the greater of $5 million and 24 months' fees.
+  - *1,041 quoted supplier variations* across the two masters (539 and 502). The first pass
+    kept at most 14 a copy; that limit is lifted. The record's earlier statement that the
+    master has no limitation of liability holds for the template only: negotiated copies add
+    a cap, commonly the greater of twice the order or a dollar floor, or the greater of
+    $5 million and 24 months' fees.
+  - *Coverage section by section* (2026-2036 master). The State's header on 21 copies lists
+    the sections negotiated with that supplier: 845 sections and exhibit clauses in all.
+    Every one now has an outcome in `section_coverage`: 687 recorded in a quoted variation
+    that names them, 124 a small change with what changed, 29 no change found, 5 changed
+    with nothing to quote because the change is a deletion. None is left unlocated.
   - *`supplier NAME`* prints the copy's own header, what the copy reads in place of a
-    recorded wording, and the variations; the workbench shows the same.
+    recorded wording, each variation with its section numbers, and the sections the header
+    lists that have no quoted change; the workbench shows the same.
 
-  The variations were picked by eight model readers from the comparison, one pass per copy.
-  Every quote was matched mechanically against its copy and against the unnegotiated
-  copies, and every figure in a summary was checked against the copy near its quote. They
-  are not a complete list of a copy's changes, and PaaS and IaaS exhibit changes under the
-  2016 master were not compared.
+  The variations were picked by model readers in two passes. Every quote was matched
+  mechanically against its copy and against the unnegotiated copies; where a section could
+  be located, the quote was checked to sit inside a section it names (511 of 513); every
+  figure in a summary was checked against the copy near its quote. The second pass
+  corrected four first-pass statements (Deloitte ×3, Insight ×1). "Small change" and "no
+  change found" are the readers' judgement and were not re-read. The five differing copies
+  with no header, and the 2016 master, have no section list to check against; PaaS and
+  IaaS exhibit changes under the 2016 master were not compared.
 
 - **after v0.35.0** (2026-12-24) — a per-supplier view of the signed agreements, and the
   Sourcewell proposals read. 45 cases as before; no figure, gate or position changed.

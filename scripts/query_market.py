@@ -3422,6 +3422,8 @@ def _supplier_master(ix, a, name, basis, contract):
         g.setdefault("notable_terms", []).append(row)
     if copies and (a.get("copy_headers") or {}).get(name):
         g["copy_header"] = str(a["copy_headers"][name])
+    if copies and (a.get("section_coverage") or {}).get(name):
+        g["section_coverage"] = a["section_coverage"][name]
     key = supplier_key(name)
     for src in ("supplier_variations", "supplier_proposals"):
         rows = [{k: v for k, v in r.items() if k not in ("supplier", "suppliers")} for r in a.get(src) or []
@@ -3447,6 +3449,25 @@ def build_supplier_payload(ix, key, entry):
             "corpus_vendor": entry["corpus_vendor"], "built": str(ix.get("built")), "note": SUPPLIER_NOTE,
             "masters": [_supplier_master(ix, a, n, b, c) for a, n, b, c in entry["masters"]],
             "own_agreements": [_agreement_head(a) for a in entry["own"]]}
+
+
+COVERAGE_LABELS = (("changed_not_quotable", "CHANGED, NO QUOTE  the change removes words; what is left is the template's"),
+                   ("minor", "LISTED AS NEGOTIATED, SMALL CHANGE  the reader judged it not to shift a right; what changed is stated"),
+                   ("no_change_found", "LISTED AS NEGOTIATED, NO CHANGE FOUND"),
+                   ("not_located", "LISTED AS NEGOTIATED, NOT LOCATED"))
+
+
+def _coverage_lines(cov):
+    """How each section the copy's own header lists as negotiated was accounted for. The
+    sections behind a quoted variation are named on that variation; the rest are listed here."""
+    if not cov:
+        return []
+    out = [f"SECTIONS THE HEADER LISTS  each one accounted for; those recorded are named on the wording above "
+           f"({', '.join(map(str, cov.get('recorded') or [])) or 'none'})"]
+    for key, label in COVERAGE_LABELS:
+        for sec, note in (cov.get(key) or {}).items():
+            out.append(f"{label}  {sec}" + (f": {_clip(note, 240)}" if note else ""))
+    return out
 
 
 def _clip(text, n=230):
@@ -3517,9 +3538,12 @@ def cmd_supplier(ix, term, as_json=False):
             w = f"  [{r['wording']}]" if r.get("wording") else ""
             print(f"    NOTABLE  {r.get('topic')}{w}")
         for r in g.get("variations") or []:
-            print(f"    THIS SUPPLIER'S WORDING  {r.get('topic')}: {_clip(r.get('what'), 300)}")
+            sec = f"[{', '.join(map(str, r['sections']))}] " if r.get("sections") else ""
+            print(f"    THIS SUPPLIER'S WORDING  {sec}{r.get('topic')}: {_clip(r.get('what'), 300)}")
             if r.get("quote"):
                 print(f"        \"{_clip(r['quote'], 300)}\"")
+        for line in _coverage_lines(g.get("section_coverage")):
+            print(f"    {line}")
         pr = g.get("proposals")
         if pr:
             if pr.get("awarded"):

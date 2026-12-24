@@ -359,7 +359,12 @@ def master_suppliers(ix, a):
         if reads:
             s["reads"] = reads
         if g.get("variations"):
-            s["vars"] = [{k: str(r[k]) for k in ("topic", "what", "quote") if r.get(k)} for r in g["variations"]]
+            s["vars"] = [{k: str(r[k]) for k in ("topic", "what", "quote") if r.get(k)}
+                         | ({"sec": ", ".join(map(str, r["sections"]))} if r.get("sections") else {})
+                         for r in g["variations"]]
+        cov = qm._coverage_lines(g.get("section_coverage"))
+        if cov:
+            s["cov"] = cov[1:]
         pr = g.get("proposals")
         if pr:
             s["prop"] = {"exceptions": pr.get("requested_exceptions"), "awarded": pr.get("awarded"),

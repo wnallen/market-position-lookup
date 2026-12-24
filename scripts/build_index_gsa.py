@@ -38,6 +38,19 @@ Rules fixed on 2026-12-24, before any of these documents was opened by a reader:
   * A corpus (gsa-csa-2026) is written only if at least one field passes. Otherwise the
     readings are a record with no position, and the audit says so.
 
+The rest of the frame. Rules fixed on 2026-12-25, after the sample was read and indexed and
+before any of the other files was opened by a reader:
+
+  * every file of the frame not in the sample is read (`--rest`), by the same first reader
+    model under the same rubric and brief. The corpus is then the whole frame, not a sample;
+  * the first SECOND_REST of them in the seeded order are read a second time by the second
+    reader model, so SECOND_SAMPLE + SECOND_REST files are read twice;
+  * count and check are unchanged and are recomputed over everything read: a field indexed
+    from the sample is withdrawn if it no longer passes, and one withheld is indexed if it
+    now does. Either is reported;
+  * the intervals stay as they are computed for a sample. For a frame read whole they overstate
+    sampling error, and reader error, which they do not measure, is what remains.
+
 What the figures are. One reseller's schedule; the manufacturer's paper as GSA approved it,
 not a contract an agency signed. GSAR 552.212-4(w) overrides automatic renewal, unilateral
 change and binding arbitration for every supplier whatever the paper says, so a low rate on
@@ -73,6 +86,7 @@ CORPUS_ID = "gsa-csa-2026"
 SEED = 20261224
 SAMPLE = 120
 SECOND_SAMPLE = 40
+SECOND_REST = 40
 MAX_WORDS = ex10.MAX_WORDS
 BATCH_WORDS = 40000
 PAIR_AGREEMENT = 0.90
@@ -116,16 +130,27 @@ def sample():
     return drawn()[:SAMPLE]
 
 
+def rest():
+    return drawn()[SAMPLE:]
+
+
+def twice():
+    return sample()[:SECOND_SAMPLE] + rest()[:SECOND_REST]
+
+
 def _text(store, m):
     pdf = os.path.join(store, m["url"].rsplit("/", 1)[1] + ".pdf")
     return subprocess.run(["pdftotext", "-layout", pdf, "-"], check=True,
                           capture_output=True).stdout.decode("utf-8", "replace")
 
 
-def prepare(store, run, keys, second=False):
-    rows = sample()[:SECOND_SAMPLE] if second else sample()
+def prepare(store, run, keys, second=False, the_rest=False):
+    if the_rest:
+        rows, first = (rest()[:SECOND_REST] if second else rest()), SAMPLE
+    else:
+        rows, first = (sample()[:SECOND_SAMPLE] if second else sample()), 0
     docs = []
-    for i, m in enumerate(rows):
+    for i, m in enumerate(rows, first):
         text = _text(store, m)
         docs.append((len(text.split()), i, m, text))
     keymap, batches = {}, []
@@ -175,16 +200,24 @@ def collect(run, keys, second=False):
                     "fields": {k: v for k, v in fields.items() if k in FIELDS or not isinstance(v, dict)
                                or k == "customer_data_training"},
                     "quotes_not_found": bad})
+    path = SECOND if second else READINGS
+    old = _load(path) if os.path.exists(path) else {}
+    new = {r["sha256"] for r in out}
+    out += [r for r in old.get("readings") or [] if r["sha256"] not in new]
     out.sort(key=lambda r: r["manufacturer"].lower())
-    head = {"what": ("the second, blind reading of the first %d of the sample: a check, never the counted answer"
-                     % SECOND_SAMPLE) if second else
-                    ("a seeded sample of %d of the GSA-approved Commercial Supplier Agreements surveyed in "
-                     "vendor-gsa-candidates.yaml, read under the fixed rubric; the counted reading" % SAMPLE),
+    head = {"what": ("the second, blind reading of the first %d of the sample and the first %d of the rest, in "
+                     "the seeded order: a check, never the counted answer" % (SECOND_SAMPLE, SECOND_REST))
+                    if second else
+                    ("the GSA-approved Commercial Supplier Agreements surveyed in vendor-gsa-candidates.yaml, "
+                     "read under the fixed rubric: a seeded sample of %d first, then the rest of the frame; "
+                     "the counted reading" % SAMPLE),
             "source": _load(CANDIDATES)["source"], "rubric": RUBRIC, "seed": SEED,
-            "read": datetime.date.today().isoformat(),
-            "reader_models": sorted(set(models.values())),
+            "read": sorted(set((old.get("read") if isinstance(old.get("read"), list) else
+                                [old["read"]] if old.get("read") else [])
+                               + [datetime.date.today().isoformat()])),
+            "reader_models": sorted(set(models.values()) | set(old.get("reader_models") or [])),
             "documents": len(out), "readings": out}
-    with open(SECOND if second else READINGS, "w", encoding="utf-8") as fh:
+    with open(path, "w", encoding="utf-8") as fh:
         yaml.safe_dump(head, fh, sort_keys=False, width=110, allow_unicode=True)
     print(f"{len(out)} readings collected; missing: {missing}")
 
@@ -331,6 +364,8 @@ def main():
         p.add_argument("--run", required=True)
         p.add_argument("--keys", required=True)
         p.add_argument("--second", action="store_true")
+        if name == "prepare":
+            p.add_argument("--rest", action="store_true")
     sub.add_parser("audit")
     sub.add_parser("build").add_argument("--into")
     a = ap.parse_args()
@@ -340,7 +375,7 @@ def main():
         for i, m in enumerate(rows):
             print("2" if i < SECOND_SAMPLE else " ", m["manufacturer"])
     elif a.cmd == "prepare":
-        prepare(a.store, a.run, a.keys, a.second)
+        prepare(a.store, a.run, a.keys, a.second, a.rest)
     elif a.cmd == "collect":
         collect(a.run, a.keys, a.second)
     elif a.cmd == "audit":

@@ -5,6 +5,31 @@ figures that moved. The canonical current version is the one named in `SKILL.md`
 name two working files, `references/corpus-roadmap.md` and `references/corpus-candidates.md`,
 that were not published; the candidates table in `README.md` carries their conclusions.
 
+- **v0.36.0** (2026-12-24) — Regulation A issuers' services and technology agreements. 365 -> 371
+  positions, 24 -> 25 corpora. No existing count, percentage, gate or call moved.
+
+  - Rules for a second reading were committed after the first reading was scored and before any second
+    reading was made: a different model reads everything again blind; it can only withhold; a field
+    needs 90% agreement between the readers, 80% positive agreement where either found the term in 5
+    exhibits, and the second reader at 85% against CUAD.
+  - The second reading (`data/edgar-rega-second-readings.yaml`,
+    `data/rega-second-calibration-readings.yaml`): all 89 exhibits and 41 calibration contracts. The
+    readers gave the same answer on 1,661 of 1,691 exhibit answers (98%), the same agreement type on 83
+    of 89 exhibits and the same services-or-technology call on 84. Where both found a term they quoted
+    the same passage in 258 of 499. No second reader opened a file of the first run.
+  - None of the six fields the first reading passed was withheld: anti-assignment, insurance, no-solicit
+    of employees and renewal term at 100% between the readers, exclusivity and warranty duration at 99%;
+    the second reader 90% to 98% against CUAD.
+  - Corpus `edgar-rega-2022` (`build_index_rega_edgar.py build`, in `rebuild_check.py`): 62
+    relationships, counted from the first reader. Anti-assignment 52 of 62 (84%),
+    renewal term 27 (44%), insurance 21 (34%), exclusivity 15 (24%), no-solicit of employees 10 (16%), warranty duration 5 (8%). Strata: all, and other services (41); technology
+    (21) is under 30 and not published.
+  - The other 13 fields stay out. The readers agree with each other on every one (93% to 100%) and
+    neither agrees with CUAD at 90%: agreement between two models is not the test.
+  - The positions answer to `reg a ...`, `regulation a ...` or `small issuer ...`, sit in the `services`
+    context, and each names its larger twin by `see_also`. They are in no concept, so a plain question
+    about the provision answers as before.
+
 - **After v0.35.0** (2026-12-24) — frames for later readings; one frame partly read, no position. 365
   positions, 24 corpora. No count, percentage, gate or call moved.
 

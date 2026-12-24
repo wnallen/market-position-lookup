@@ -525,9 +525,9 @@ engine prints this caveat automatically — do not strip it when summarizing.
 ## Step 3 — Rebuild (only when asked)
 
 Read `references/rebuild-recipe.md` and run it in order: the six fragment builders, the merge,
-the eighteen `build --into` splices (the merge writes only the fragments it is given, so they
+the nineteen `build --into` splices (the merge writes only the fragments it is given, so they
 are part of every re-merge), then `validate`, the workbench build, `rebuild_check.py` and the
-tests. Expect 365 positions across 24 corpora. Bump the Version section below (mirrored in
+tests. Expect 371 positions across 25 corpora. Bump the Version section below (mirrored in
 `CHANGELOG.md`) on any release that changes shipped data, positions or engine behaviour.
 
 ## Integration notes
@@ -552,10 +552,11 @@ installed, skip its note and say plainly that the neighbouring job is outside th
 
 ## Version
 
-Canonical version for this skill: **v0.35.0**. `CHANGELOG.md` is the record of every
+Canonical version for this skill: **v0.36.0**. `CHANGELOG.md` is the record of every
 release (what changed, and the figures that moved) and must not contradict this line; read it
 there when the history matters, not here.
 
+- **v0.36.0** — 365 -> 371 positions across 25 corpora; no existing count moved. Corpus `edgar-rega-2022`: 89 services and technology agreements that Regulation A issuers filed as material contracts (`EX1A-6`), read twice under the EX-10 rubric by readers of different models; 62 relationships. Six fields passed both checks fixed beforehand (90% against CUAD, then 90% between the readers): anti-assignment 52 of 62 (84%), renewal term 27 (44%), insurance 21 (34%), exclusivity 15 (24%), no-solicit of employees 10 (16%), warranty duration 5 (8%). A small sample of small issuers, reached by naming the population (`reg a ...`) or by `see_also` from the larger lens, and in the `services` context only.
 - **v0.35.0** — 365 positions across 24 corpora; no count or call moved. The workbench's issues list reads sentences, takes a figure in a line to the magnitude that measures it (as ours or theirs) and starts each row on the side the user's seat ordinarily takes (`data/party-direction.yaml`, a curated reading); an AMBIGUOUS `query` lists the provision the term names before its details and neighbours.
 - **v0.34.0** — 363 -> 365 positions across 24 corpora; no existing count moved. `brief --context`, with a deferring figure read from its one closer-fit lens and a withheld lens never a choice; `edgar-tech-cap-protects` and `edgar-tech-indemnity-direction` (which way a cap and the indemnities run); `review_contract.py` reads a seventeenth rubric against vendors' published terms and prints WHOSE SIDE.
 - **v0.33.0** — 355 -> 363 positions across 24 corpora; no existing count moved. Every exhibit of the 275 signed services and technology relationships read whole: force majeure and its details and concrete security obligations are indexed; four keyword-screened readings have a measured recall of 80% or more and are no longer floors (step-in, at 37%, and benchmarking stay floors); change control stays withheld. `review_contract.py` reads sixteen services rubrics.

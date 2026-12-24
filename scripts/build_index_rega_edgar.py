@@ -79,6 +79,7 @@ sys.path.insert(0, HERE)
 import build_index_ex10_edgar as ex10  # noqa: E402
 
 DATA = os.path.join(HERE, "..", "data")
+INDEX = os.path.join(DATA, "market-index.yaml")
 MANIFEST = os.path.join(DATA, "edgar-rega-manifest.yaml")
 READINGS = os.path.join(DATA, "edgar-rega-readings.yaml")
 CALIBRATION = os.path.join(DATA, "rega-calibration-readings.yaml")
@@ -293,6 +294,130 @@ def audit():
     return a
 
 
+CORPUS_ID = "edgar-rega-2022"
+
+
+def build(into):
+    """From the committed readings and audit rules only: the corpus, if any field survives both checks."""
+    a = audit()
+    second = a.get("second_reading")
+    if not second or not second["indexable"]:
+        print("no field passed both the CUAD check and the second reading: no corpus is written")
+        return {}
+    readings = _load(READINGS)["readings"]
+    units = ex10.relationships(readings)
+    if len(units) < ex10.MIN_STRATUM:
+        print(f"{len(units)} relationships, under {ex10.MIN_STRATUM}: no corpus is written")
+        return {}
+    strata = {"all": units, "technology": [u for u in units if u["type"] == "technology"],
+              "other-services": [u for u in units if u["type"] == "other-services"]}
+    strata = {k: v for k, v in strata.items() if k == "all" or len(v) >= ex10.MIN_STRATUM}
+    with open(into or INDEX) as fh:
+        known = yaml.safe_load(fh)["positions"]
+    positions = {}
+    for key in second["indexable"]:
+        cat, twin, short, hyp = ex10.FIELDS[key]
+        f, s2 = a["fields"][key], second["fields"][key]
+        per = {}
+        for s, us in strata.items():
+            yes = sum(1 for u in us if u["answers"][key] is True)
+            no = sum(1 for u in us if u["answers"][key] is False)
+            lo, hi = ex10.wilson_ci(yes, yes + no)
+            per[s] = {"n": yes + no, "present": yes, "absent": no, "unclear_excluded": len(us) - yes - no,
+                      "prevalence": round(yes / (yes + no), 4) if yes + no else None,
+                      "wilson95": [round(lo, 4), round(hi, 4)]}
+        pos = {"corpus": CORPUS_ID, "kind": "presence",
+               "short_description": f"{short} (agreements of Regulation A issuers, filed 2022 onward)",
+               "hypothesis": hyp, "strata": per,
+               "caveat": (f"MODEL-READ. On {f['compared']} CUAD contracts read blind under the same rubric the "
+                          f"reader agreed with CUAD's experts on {f['agreement']:.0%} (95% interval "
+                          f"{f['agreement_wilson95'][0]:.0%}-{f['agreement_wilson95'][1]:.0%}): "
+                          f"{f['reader_yes_expert_no']} reader-yes/expert-no, {f['reader_no_expert_yes']} "
+                          f"reader-no/expert-yes. A second reader of a different model read all "
+                          f"{second['exhibits_read_twice']} exhibits again, blind, and gave the same answer on "
+                          f"{s2['pair_agreement']:.0%} (first reader found it in {s2['first_yes']}, second in "
+                          f"{s2['second_yes']}, both in {s2['both_yes']}); the figure is the first reader's "
+                          "and disagreements were not adjudicated. The interval on the figure is sampling "
+                          "error only. Material contracts that small companies filed with a Regulation A "
+                          "offering statement, found by the name of a services agreement: a small sample of "
+                          "small issuers, not all negotiated paper."),
+               "reader_check": {"agreement": f["agreement"], "compared": f["compared"],
+                                "false_yes": f["reader_yes_expert_no"], "false_no": f["reader_no_expert_yes"],
+                                "second_reader": {"exhibits": s2["compared"],
+                                                  "pair_agreement": s2["pair_agreement"],
+                                                  "positive_agreement": s2["positive_agreement"],
+                                                  "agreement_with_cuad": s2["second_reader_agreement_with_cuad"]}}}
+        for near in (f"edgar-ex10-{key.replace('_', '-')}", twin):
+            if near in known:
+                pos["see_also"] = near
+                break
+        exs, seen = [], set()
+        for u in sorted(units, key=lambda u: u["filed"], reverse=True):
+            q = u["quotes"].get(key)
+            if q and len(exs) < 3 and not ex10.names_a_person(q["text"]):
+                seen.add(u["type"])
+                exs.append({"doc_id": q["doc_id"], "stratum": u["type"] if u["type"] in strata else "all",
+                            "filer": u["filer"], "text": q["text"]})
+        if exs:
+            pos["exemplars"] = exs
+        positions[f"edgar-rega-{key.replace('_', '-')}"] = pos
+    n = len(units)
+    withheld = sorted(set(FIELDS) - set(second["indexable"]))
+    corpus = {
+        "name": "EDGAR services and technology agreements of Regulation A issuers, filed 2022 onward",
+        "measurement": "model-extracted",
+        "citation": ("EX1A-6 material contracts filed with Form 1-A offering statements on SEC EDGAR since "
+                     "2022-01-01, found by full-text search for the name of a services, licence, distribution "
+                     "or supply agreement and screened by title (data/edgar-rega-manifest.yaml); read under "
+                     "references/ex10-reading-rubric.md; reader checked against CUAD (Hendrycks et al. 2021) "
+                     "and against a second reader of a different model"),
+        "license": "facts extracted from public SEC filings; quotes are brief excerpts for audit",
+        "n_documents": n,
+        "contract_type": "services and technology agreements filed as material contracts by Regulation A issuers",
+        "exhibits_read": len(readings),
+        "fields_passed": len(positions), "fields_failed": withheld,
+        "strata_definitions": {
+            "all": f"All {n} commercial relationships with governing terms on file",
+            **({"technology": "Software, cloud, data, compute, platform or outsourced technology services, "
+                              f"n={len(strata['technology'])}"} if "technology" in strata else {}),
+            **({"other-services": "Other services (administration, management, marketing, broker-dealer and "
+                                  f"transfer-agent services), n={len(strata['other-services'])}"}
+               if "other-services" in strata else {})},
+        "calibration_notes": [
+            "MODEL-READ: a model read each agreement in full under the EX-10 lens's rubric, CUAD's own category "
+            "definitions. Every 'present' rests on a quote found verbatim in the filed text; a 'present' whose "
+            "quote was not found is not counted. 'Absent' has no quote behind it and is the weaker call.",
+            f"Two checks, both fixed beforehand. The reader read {a['contracts']} CUAD contracts blind: a field "
+            f"needs {ex10.PASS_AGREEMENT:.0%} agreement with CUAD's experts and at least {ex10.MIN_EXPERT_YES} "
+            f"contracts in which they marked the term. A second reader of a different model then read every "
+            f"exhibit again, blind: a field needs {PAIR_AGREEMENT:.0%} agreement between the readers, "
+            f"{POSITIVE_AGREEMENT:.0%} positive agreement where either found the term in {MIN_FOUND} exhibits, "
+            f"and the second reader at {SECOND_FLOOR:.0%} against CUAD. Withheld: {', '.join(withheld)}.",
+            f"SMALL: {n} relationships. An interval near the middle of the range is about 12 points either way.",
+            "Population: contracts a company making a Regulation A offering (at most $75 million a year, no "
+            "reporting-company status needed) filed as material, found by the name of a services agreement. "
+            "The issuers are small, and some of the agreements are with an affiliate, a manager or an "
+            "offering platform. It is not the EX-10 population and not all "
+            "negotiated paper.",
+            "The unit is a relationship between two parties: several exhibits between them count once. Order "
+            "forms and statements of work filed without their governing terms are left out. Technology and "
+            "other services are the reader's own call; a stratum under 30 relationships is not published.",
+            "Compare with the edgar-ex10-* twin only loosely: those are reporting companies' EX-10 exhibits."],
+    }
+    if into:
+        with open(into) as fh:
+            index = yaml.safe_load(fh)
+        kept = {k: (positions[k] if v["corpus"] == CORPUS_ID else v) for k, v in index["positions"].items()
+                if v["corpus"] != CORPUS_ID or k in positions}
+        index["positions"] = kept | {k: v for k, v in positions.items() if k not in kept}
+        index["corpora"][CORPUS_ID] = corpus
+        index["built"] = datetime.date.today().isoformat()
+        with open(into, "w") as fh:
+            yaml.safe_dump(index, fh, sort_keys=False, allow_unicode=True, width=110)
+    print(f"{len(readings)} exhibits read; {n} relationships; {len(positions)} positions: {sorted(positions)}")
+    return positions
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -305,11 +430,15 @@ def main():
     c.add_argument("--cuad-json", required=True)
     c.add_argument("--second", action="store_true", help="the run is the second reading")
     sub.add_parser("audit")
+    b = sub.add_parser("build")
+    b.add_argument("--into")
     a = ap.parse_args()
     if a.cmd == "prepare":
         prepare(a.run, a.cuad_json, a.cache)
     elif a.cmd == "collect":
         collect(a.run, a.cuad_json, a.second)
+    elif a.cmd == "build":
+        build(a.into)
     else:
         r = audit()
         print(f"{AUDIT}: {r['contracts']} calibration contracts; passed {r['passed']}; "

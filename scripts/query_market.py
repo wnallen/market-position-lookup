@@ -1608,25 +1608,29 @@ LENSES_NOTE = ("Figures across lenses are NOT directly comparable: the corpora, 
                "read, caveats and strata.")
 
 
+def narrow_to_context(ix, hits, term, context):
+    """(hits, note): the candidates that sit in the context, else their siblings on the same
+    concept (data/concepts.yaml) that do, else the candidates unchanged. The note says which
+    happened; a context never changes a figure."""
+    if not context or not hits:
+        return hits, None
+    kept = [pid for pid in hits if in_context(ix, pid, context)]
+    if kept:
+        return kept, None
+    # the term reached another corpus's lens on the provision: its siblings on the same
+    # concept that sit in the context are what was asked for
+    for pid in hits:
+        kept += [o for o in concept_siblings(ix, pid)
+                 if in_context(ix, o, context) and o not in kept]
+    if kept:
+        return kept, (f"'{term}' matched {', '.join(hits)}; in context '{context}' the same "
+                      f"provision is measured by {', '.join(kept)}")
+    return hits, (f"no match for '{term}' is in context '{context}' "
+                  f"({CONTEXTS[context][0]}) — what matched elsewhere is shown")
+
+
 def cmd_query(ix, term, stratum, as_json=False, posture="ask", context=None):
-    hits = resolve(ix, term)
-    context_note = None
-    if context and hits:
-        kept = [pid for pid in hits if in_context(ix, pid, context)]
-        if not kept:
-            # the term reached another corpus's lens on the provision: its siblings on the same
-            # concept (data/concepts.yaml) that sit in the context are what was asked for
-            for pid in hits:
-                kept += [o for o in concept_siblings(ix, pid)
-                         if in_context(ix, o, context) and o not in kept]
-            if kept:
-                context_note = (f"'{term}' matched {', '.join(hits)}; in context '{context}' the same "
-                                f"provision is measured by {', '.join(kept)}")
-        if kept:
-            hits = kept
-        else:
-            context_note = (f"no match for '{term}' is in context '{context}' "
-                            f"({CONTEXTS[context][0]}) — what matched elsewhere is shown")
+    hits, context_note = narrow_to_context(ix, resolve(ix, term), term, context)
     if not hits:
         types = sorted({c.get("contract_type", "") for c in ix["corpora"].values()})
         gap = known_gap(ix, term)
@@ -2222,6 +2226,8 @@ def match_formulation(keys, raw):
     if not want:
         return []
     exact = [k for k in keys if k.lower() == want]
+    if not exact:      # 'supplier only' names 'supplier-only': a hyphen is not a difference
+        exact = [k for k in keys if k.lower().replace("-", " ") == want.replace("-", " ")]
     if exact:
         return exact
     whole = re.compile(r"(?<![a-z0-9])" + re.escape(want) + r"(?![a-z0-9])")
@@ -2277,10 +2283,8 @@ def place_value(s, v):
     return out
 
 
-def resolve_one(ix, term, prefer_kinds=None):
-    """(pid, None) on a unique resolution, else (None, {'gate': ..., ...}). prefer_kinds
-    narrows an ambiguous hit list to the kinds a command can use (check wants magnitudes)."""
-    hits = [h for h in resolve(ix, term) if not is_census(ix, ix["positions"][h])]
+def _prefer_kinds(ix, hits, prefer_kinds):
+    """Narrow a hit list to the kinds a command can use (check wants magnitudes)."""
     if len(hits) > 1 and prefer_kinds:
         narrowed = [h for h in hits if ix["positions"][h]["kind"] in prefer_kinds]
         if not narrowed:
@@ -2293,14 +2297,90 @@ def resolve_one(ix, term, prefer_kinds=None):
                  if op["kind"] in prefer_kinds and op.get("source_presence_position") == hits[0]]
         if len(twins) == 1:
             hits = twins
+    return hits
+
+
+def _no_match(ix, term):
+    gap = known_gap(ix, term)
+    if gap:
+        return {"gate": "NO_MATCH", "did_you_mean": [], "known_gap": gap_payload(gap)}
+    return {"gate": "NO_MATCH", "did_you_mean": suggest(ix, term)}
+
+
+def resolve_one(ix, term, prefer_kinds=None):
+    """(pid, None) on a unique resolution, else (None, {'gate': ..., ...}). prefer_kinds
+    narrows an ambiguous hit list to the kinds a command can use (check wants magnitudes)."""
+    hits = [h for h in resolve(ix, term) if not is_census(ix, ix["positions"][h])]
+    hits = _prefer_kinds(ix, hits, prefer_kinds)
     if not hits:
-        gap = known_gap(ix, term)
-        if gap:
-            return None, {"gate": "NO_MATCH", "did_you_mean": [], "known_gap": gap_payload(gap)}
-        return None, {"gate": "NO_MATCH", "did_you_mean": suggest(ix, term)}
+        return None, _no_match(ix, term)
     if len(hits) > 1:
         return None, {"gate": "AMBIGUOUS", "matches": hits}
     return hits[0], None
+
+
+def _states_a_figure(ix, pid, stratum):
+    p = ix["positions"][pid]
+    return stratum in p["strata"] and build_query_payload(ix, pid, p, stratum)[0]["gate"] == "OK"
+
+
+def resolve_issue(ix, term, stratum="all", prefer_kinds=None, context=None):
+    """resolve_one for a deal-sheet row: (pid, error, notes). Two things are added, and each
+    is recorded in the notes so the row can say what was done:
+
+      * a context (`brief --context`) narrows the candidates exactly as `query --context` does;
+      * candidates that are all lenses on ONE provision (data/concepts.yaml), of which only one
+        can state a figure in this stratum, resolve to that one. A lens the gate withholds is
+        not a choice between figures, so nothing is chosen for the user; the lenses left out
+        are named.
+
+    Lenses that can each state a figure stay AMBIGUOUS: which one fits the deal is the user's
+    call, and the error names the contexts that would settle it."""
+    notes = {}
+    hits = [h for h in resolve(ix, term) if not is_census(ix, ix["positions"][h])]
+    hits, note = narrow_to_context(ix, hits, term, context)
+    if note:
+        notes["context_note"] = note
+    hits = _prefer_kinds(ix, hits, prefer_kinds)
+    if not hits:
+        return None, _no_match(ix, term), notes
+    if len(hits) > 1:
+        # a position and its own details ('sla credits' and 'sla credits: sole remedy', one
+        # corpus): the bare term asks about the position; the details are named in the notes
+        base = [h for h in hits if all(o == h or (o.startswith(h + "-") and ix["positions"][o]["corpus"]
+                                                  == ix["positions"][h]["corpus"]) for o in hits)]
+        if len(base) == 1:
+            notes["details_not_shown"] = [h for h in hits if h != base[0]]
+            return base[0], None, notes
+        concept = shared_concept(ix, hits)
+        if concept:
+            usable = [h for h in hits if _states_a_figure(ix, h, stratum)]
+            if len(usable) == 1:
+                notes["lens_fallback"] = {"concept": concept,
+                                          "no_figure": [h for h in hits if h != usable[0]]}
+                return usable[0], None, notes
+        err = {"gate": "AMBIGUOUS", "matches": hits}
+        if concept:
+            err["concept"] = concept
+        narrow = contexts_of(ix, hits)
+        if narrow:
+            err["narrow_with_context"] = narrow
+        return None, err, notes
+    return hits[0], None, notes
+
+
+def other_lenses_with_a_figure(ix, pid):
+    """Gated one-liners for the other lenses on the same provision that can state a figure:
+    shown beside a row this lens cannot state. A pointer for a second look, never a
+    substitute figure."""
+    out = []
+    for o in concept_siblings(ix, pid):
+        d = sibling_summary(ix, o)
+        if d["gate"] == "OK":
+            op = ix["positions"][o]
+            out.append({"position": o, "corpus": ix["corpora"][op["corpus"]]["name"],
+                        "measurement": measurement_of(ix, op), "summary": d["summary"]})
+    return out
 
 
 def build_check_payload(ix, term, raw_value, stratum):
@@ -2423,7 +2503,7 @@ def parse_issue(spec):
     return spec.strip(), stratum.strip() or "all", (value.strip() if value else None)
 
 
-def build_brief_payload(ix, asks, resists):
+def build_brief_payload(ix, asks, resists, context=None):
     """One gated row per issue on the table. A row that cannot be stated (no match,
     ambiguous, insufficient) stays in the brief as an explicit hole — an issues list that
     silently drops its unsupported items overstates how much of the deal the data covers."""
@@ -2432,12 +2512,24 @@ def build_brief_payload(ix, asks, resists):
         for spec in specs:
             term, stratum, value = parse_issue(spec)
             row = {"input": spec, "posture": posture, "stratum": stratum}
-            pid, err = resolve_one(ix, term, prefer_kinds=("distribution", "categorical")
-                                   if value else None)
+            pid, err, notes = resolve_issue(ix, term, stratum, context=context,
+                                            prefer_kinds=("distribution", "categorical") if value else None)
+            row |= notes
             if err:
                 rows.append(row | err)
                 continue
             p = ix["positions"][pid]
+            if stratum == "all" and not value:
+                # a figure that defers to a closer-fit lens makes no call of its own (hard rule
+                # 4): where exactly one such lens is in play, the row is read from it, and says so
+                closer = [o for o in read_deferred_to(ix, pid, p, p["strata"].get("all"))
+                          if not context or in_context(ix, o, context)]
+                if len(closer) == 1:
+                    prev0, _ci0, n0, _c0 = prevalence_of(p, p["strata"]["all"])
+                    row["followed_from"] = {"position": pid, "corpus": ix["corpora"][p["corpus"]]["name"],
+                                            "prevalence": prev0, "n": n0}
+                    pid = closer[0]
+                    p = ix["positions"][pid]
             row |= {"position": pid, "kind": p["kind"],
                     "short_description": p["short_description"],
                     "corpus": ix["corpora"][p["corpus"]]["name"],
@@ -2448,7 +2540,11 @@ def build_brief_payload(ix, asks, resists):
             q, _ = build_query_payload(ix, pid, p, stratum)
             row["gate"] = q["gate"]
             if q["gate"] != "OK":
-                rows.append(row | {k: q[k] for k in ("note", "n", "n_parsed") if k in q})
+                row |= {k: q[k] for k in ("note", "n", "n_parsed") if k in q}
+                others = other_lenses_with_a_figure(ix, pid)
+                if others:
+                    row["other_lenses"] = others
+                rows.append(row)
                 continue
             if q.get("lens_divergence"):
                 row["lens_divergence"] = q["lens_divergence"]
@@ -2494,15 +2590,22 @@ def build_brief_payload(ix, asks, resists):
     ok = [r for r in rows if r.get("gate") == "OK"]
     summary = {k: sum(1 for r in ok if r.get("leverage") == k) for k in ("strong", "contested", "weak")}
     summary["unsupported"] = len(rows) - len(ok)
-    return {"command": "brief", "built": str(ix.get("built")), "rows": rows, "summary": summary}, \
-        (0 if len(ok) == len(rows) else 5)
+    out = {"command": "brief", "built": str(ix.get("built")), "rows": rows, "summary": summary}
+    if context:
+        out["context"] = context
+    return out, (0 if len(ok) == len(rows) else 5)
 
 
 def _brief_figure(r):
     if r.get("gate") != "OK":
         g = r.get("gate", "?")
         if g == "AMBIGUOUS":
-            return "AMBIGUOUS: " + ", ".join(r["matches"])
+            t = "AMBIGUOUS: " + ", ".join(r["matches"])
+            if r.get("concept"):
+                t += " — one provision, several lenses that each state a figure; pick the lens that fits the deal"
+            if r.get("narrow_with_context"):
+                t += " (--context " + " | ".join(r["narrow_with_context"]) + ", or name one by id)"
+            return t
         if g == "NO_MATCH" and r.get("known_gap"):
             kg = r["known_gap"]
             return f"KNOWN GAP — {kg['title']}: the index does not measure this; no empirical claim" + (
@@ -2512,7 +2615,12 @@ def _brief_figure(r):
             return "NO MATCH — outside the index; no empirical claim" + (
                 f" (nearest: {', '.join(r['did_you_mean'][:3])})" if r.get("did_you_mean") else "")
         if g == "INSUFFICIENT":
-            return "INSUFFICIENT — no figure can be stated from this stratum"
+            t = "INSUFFICIENT — no figure can be stated from this stratum"
+            for o in r.get("other_lenses", []):
+                t += (f"; another lens on the same provision states one — {o['position']} [{o['corpus']}, "
+                      f"{o['measurement']}]: {o['summary']} (a different kind of document: not this "
+                      "lens's figure; ask for it by id)")
+            return t
         return g.replace("_", " ")
     if r["kind"] in ("presence", "presence-nli"):
         ci = r["wilson95"]
@@ -2533,8 +2641,8 @@ def _brief_figure(r):
     return t
 
 
-def cmd_brief(ix, asks, resists, fmt="text"):
-    d, rc = build_brief_payload(ix, asks, resists)
+def cmd_brief(ix, asks, resists, fmt="text", context=None):
+    d, rc = build_brief_payload(ix, asks, resists, context=context)
     if fmt == "json":
         emit_json(d)
         return rc
@@ -2544,7 +2652,8 @@ def cmd_brief(ix, asks, resists, fmt="text"):
     verb = {"ask": "you propose", "resist": "you resist"}
     if fmt == "md":
         print("**Deal sheet — internal calibration only; never quote figures to a counterparty**\n")
-        print(f"{head} · index built {d['built']}\n")
+        print(f"{head} · index built {d['built']}"
+              + (f" · read for {CONTEXTS[context][0]}" if context else "") + "\n")
         print("| Issue | You | Leverage | Market figure | Stratum · lens |")
         print("|---|---|---|---|---|")
         for r in d["rows"]:
@@ -2552,8 +2661,7 @@ def cmd_brief(ix, asks, resists, fmt="text"):
             print(f"| {name} | {verb[r['posture']].split()[1]} | "
                   f"{(r.get('leverage') or '—').upper()} | {_brief_figure(r)} | "
                   f"{r['stratum']} · {r.get('corpus', '—')} ({r.get('measurement', '—')}) |")
-        flags = [r for r in d["rows"] if r.get("band_edge") or r.get("divergence") or r.get("caveat")
-                 or r.get("missingness_caution") or r.get("lens_divergence")]
+        flags = [r for r in d["rows"] if r.get("short_description") and _brief_flags(r)]
         if flags:
             print("\nFlags:")
             for r in flags:
@@ -2561,6 +2669,8 @@ def cmd_brief(ix, asks, resists, fmt="text"):
         return rc
     print(f"DEAL SHEET  {head}  (index built {d['built']})")
     print("INTERNAL CALIBRATION ONLY — never quote figures, intervals, or corpus names to a counterparty.")
+    if context:
+        print(f"CONTEXT  {context}: {CONTEXTS[context][0]} — narrows which lens answers; it never changes a figure")
     for r in d["rows"]:
         name = r.get("short_description", r["input"])
         lev = (r.get("leverage") or "—").upper()
@@ -2580,6 +2690,20 @@ def cmd_brief(ix, asks, resists, fmt="text"):
 
 def _brief_flags(r):
     out = []
+    if r.get("followed_from"):
+        f = r["followed_from"]
+        out.append(f"read from the closer-fit lens: '{r['input'].split('@')[0].split('=')[0]}' first matched "
+                   f"{f['position']} [{f['corpus']}] ({f['prevalence']:.1%}, n={f['n']}), which makes no call "
+                   "of its own while this lens lands in another band")
+    if r.get("lens_fallback"):
+        out.append("the only lens on this provision that can state a figure here; no figure from "
+                   + ", ".join(r["lens_fallback"]["no_figure"])
+                   + " (below the gate) — say which kind of document this figure describes")
+    if r.get("context_note"):
+        out.append(r["context_note"])
+    if r.get("details_not_shown"):
+        out.append("read as the provision itself; its details are separate rows if wanted: "
+                   + ", ".join(r["details_not_shown"]))
     if r.get("caveat"):
         out.append(r["caveat"])
     if r.get("read_deferred_to"):
@@ -3138,7 +3262,7 @@ def main():
     ap.add_argument("--stratum-estate", default="all",
                     help="compare: slice of your own estate to set beside the market (default: all)")
     ap.add_argument("--context", choices=sorted(CONTEXTS),
-                    help="query: the kind of agreement the question is about; narrows a term that "
+                    help="query/brief: the kind of agreement the question is about; narrows a term that "
                          "matches several corpora (" + "; ".join(f"{k}: {v[0]}" for k, v in sorted(CONTEXTS.items())) + ")")
     ap.add_argument("--posture", choices=["ask", "resist"], default="ask",
                     help="query: read from the side proposing (ask) or resisting the provision")
@@ -3205,7 +3329,7 @@ def _dispatch(ix, args):
         return cmd_stats(ix)
     if args.command == "brief":
         return cmd_brief(ix, args.ask, args.resist,
-                         "json" if args.json else "md" if args.md else "text")
+                         "json" if args.json else "md" if args.md else "text", context=args.context)
     if args.command == "check":
         return cmd_check(ix, args.term, args.value, args.stratum, as_json=args.json)
     return cmd_query(ix, args.term, args.stratum, as_json=args.json, posture=args.posture,

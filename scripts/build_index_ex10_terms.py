@@ -477,6 +477,7 @@ def _views(r):
     ceiling = cap["type"] == "ceiling"
     v["cap_general"] = cap.get("general") if ceiling else None
     v["cap_basis"] = cap.get("basis") if ceiling else None
+    v["cap_protects"] = cap.get("protects") if ceiling and cap.get("general") else None
     v["cap_period_months"] = cap.get("period_months") if ceiling else None
     v["cap_multiple"] = cap.get("multiple") if ceiling else None
     v["carveouts"] = r["carveouts"]["present"] if ceiling else None
@@ -486,6 +487,7 @@ def _views(r):
     v["supercap"] = r["supercap"]["present"] if ceiling else None
     for f in PRESENCE[:4]:
         v[f] = r[f]["present"]
+    v["indemnity_direction"] = indemnity_direction(r)
     bn = r["breach_notification"]
     v["breach_notification"] = bn["present"]
     v["breach_deadline_hours"] = _hours(bn) if bn["present"] is True else None
@@ -622,6 +624,27 @@ def distribution(recs, value, applies, unit):
     return per
 
 
+PROTECTS = {"both": "mutual", "supplier": "supplier-only", "customer": "customer-only"}
+
+
+def cap_protects(r):
+    """Whose liability the general ceiling limits, in the index's words; None where the reader
+    did not say."""
+    return PROTECTS.get((r.get("cap") or {}).get("protects"))
+
+
+def indemnity_direction(r):
+    """Which way the indemnities run, from the four indemnity calls: 'mutual' (the supplier gives
+    at least one and the customer gives one), 'supplier-only', 'customer-only' or 'none'. None
+    where a call that would settle it does not count (its quote was not found)."""
+    sup = [r[f]["present"] for f in PRESENCE[:3]]
+    cus = r[PRESENCE[3]]["present"]
+    s = True if True in sup else (None if None in sup else False)
+    if s is None or cus is None:
+        return None
+    return "mutual" if s and cus else "supplier-only" if s else "customer-only" if cus else "none"
+
+
 def annual_multiple(r):
     """The ceiling as a multiple of twelve months' fees, where the agreement lets it be told."""
     cap = r["cap"]
@@ -695,6 +718,10 @@ def build_positions(recs, audit):
                 caveat += (f"{what}: the two readers gave the same one in {a['agree']} of "
                            f"{a['compared']} exhibits where both gave one"
                            + ("" if a["passed"] is not None else " (too few to test)") + ". ")
+        if "cap_protects" in gate_keys:
+            a = second["cap_protects"]
+            caveat += (f"Whose liability the ceiling limits: the two readers agreed in {a['agree']} of "
+                       f"{a['compared']} exhibits where both found a general ceiling. ")
         caveat += ("Every 'present' rests on a quote found verbatim in the filed text, and every number on "
                    "its appearing in that quote; 'absent' has no quote behind it and is the weaker call. "
                    "Figures omitted under Item 601(b)(10)(iv) cannot be read. " + POPULATION)
@@ -720,6 +747,11 @@ def build_positions(recs, audit):
         "the measure itself was omitted from the filing.",
         categorical(recs, lambda r: VENDOR_BASIS[r["cap"]["basis"]], general), ["cap_basis"], cuad_gated=True,
         twin="vendor-cap-basis", exs=exemplars(recs, capq))
+    add("edgar-tech-cap-protects", "categorical", "Whose liability the cap limits: mutual or one party's",
+        "Of agreements with a general monetary ceiling: whether the same ceiling limits each party's "
+        "liability ('mutual') or only the supplier's ('supplier-only') or only the customer's ('customer-only').",
+        categorical(recs, cap_protects, general), ["cap_protects"], cuad_gated=True,
+        exs=exemplars(recs, lambda r: capq(r) if general(r) and cap_protects(r) == "supplier-only" else None))
     add("edgar-tech-cap-multiple", "categorical", "Liability cap as a multiple of annual fees",
         "Of agreements with a general monetary ceiling: the ceiling's fee measure as a multiple of twelve "
         "months' fees (multiplier times period). 'figure-withheld-or-unstated' counts ceilings whose "
@@ -772,6 +804,12 @@ def build_positions(recs, audit):
         add(f"edgar-tech-{key.replace('_', '-')}", "presence", short, hyp,
             presence(recs, lambda r, key=key: r[key]["present"]), [key], twin=twin,
             exs=exemplars(recs, lambda r, key=key: (r[key]["doc"], r[key].get("quote"))))
+    add("edgar-tech-indemnity-direction", "categorical", "Which way the indemnities run: mutual or one party's",
+        "Whether the supplier and the customer each give an indemnity ('mutual': the supplier gives at least "
+        "one of the IP, data or general indemnities and the customer gives one), only the supplier does "
+        "('supplier-only'), only the customer does ('customer-only'), or neither ('none'). Derived from the "
+        "four indemnity calls; it says nothing of how wide each indemnity is.",
+        categorical(recs, indemnity_direction), ["indemnity_direction", *PRESENCE[:4]])
     add("edgar-tech-breach-notification", "presence", "Security-incident notice to the customer",
         "The supplier must notify the customer of a security incident, data breach or unauthorised "
         "access affecting the customer's data. Agreements that send the duty to a data processing agreement "

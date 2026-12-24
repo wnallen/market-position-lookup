@@ -112,6 +112,15 @@ read, so `edgar-tech-cap-multiple` carries a `figure-withheld-or-unstated` class
 notice-deadline and uptime magnitudes report INSUFFICIENT. "Unclear" on breach notice and service
 levels means the agreement sends the term to a document not filed.
 
+Two positions say which way a term runs (added v0.34.0, from fields already read; no exhibit was
+read again). `edgar-tech-cap-protects`: of agreements with a general ceiling, whether it limits
+both parties' liability (`mutual`), only the supplier's or only the customer's ("is a mutual cap
+market", "one-way cap"). `edgar-tech-indemnity-direction`: whether both parties give an indemnity,
+one only, or neither, derived from the four indemnity calls ("mutual indemnity"). Say with either:
+it is the direction only, not how high the cap is or how wide an indemnity is; and the population
+caveats of this lens apply (a third of these agreements were filed by the supplier, WHOSE FILING).
+`check edgar-tech-cap-protects "supplier-only"` places a form.
+
 ## Termination, assignment, disputes, insurance, personnel (`edgar-ex10-clauses-2022`)
 
 Questions about termination, assignment, disputes, insurance and personnel in signed deals ("how

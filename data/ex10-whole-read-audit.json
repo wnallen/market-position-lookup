@@ -1,0 +1,530 @@
+{
+ "what": "the whole reading of every exhibit of the signed services and technology agreements under references/ex10-tech-gaps-rubric.md, references/ex10-tech-gaps-2-rubric.md, references/ex10-force-majeure-rubric.md",
+ "rules": "fixed 2026-12-23 before reading; see the docstring of scripts/build_index_ex10_whole_read.py",
+ "second_reader": {
+  "exhibits_read_twice": 60,
+  "fields": {
+   "tech_gaps.data_residency": {
+    "compared": 60,
+    "agree": 57,
+    "agreement": 0.95,
+    "wilson95": [
+     0.863,
+     0.9829
+    ],
+    "both_present": 5,
+    "first_only": 0,
+    "second_only": 3,
+    "positive_agreement": 0.7692,
+    "positive_tested": true,
+    "passed": false
+   },
+   "tech_gaps.security_standard": {
+    "compared": 60,
+    "agree": 60,
+    "agreement": 1.0,
+    "wilson95": [
+     0.9398,
+     1.0
+    ],
+    "both_present": 11,
+    "first_only": 0,
+    "second_only": 0,
+    "positive_agreement": 1.0,
+    "positive_tested": true,
+    "passed": true
+   },
+   "tech_gaps.security_obligations": {
+    "compared": 60,
+    "agree": 57,
+    "agreement": 0.95,
+    "wilson95": [
+     0.863,
+     0.9829
+    ],
+    "both_present": 26,
+    "first_only": 1,
+    "second_only": 2,
+    "positive_agreement": 0.9455,
+    "positive_tested": true,
+    "passed": true
+   },
+   "tech_gaps.business_continuity": {
+    "compared": 60,
+    "agree": 60,
+    "agreement": 1.0,
+    "wilson95": [
+     0.9398,
+     1.0
+    ],
+    "both_present": 15,
+    "first_only": 0,
+    "second_only": 0,
+    "positive_agreement": 1.0,
+    "positive_tested": true,
+    "passed": true
+   },
+   "tech_gaps.fixed_location": {
+    "compared": 5,
+    "agree": 5,
+    "agreement": 1.0,
+    "wilson95": [
+     0.5655,
+     1.0
+    ],
+    "passed": true
+   },
+   "tech_gaps.soc2": {
+    "compared": 11,
+    "agree": 11,
+    "agreement": 1.0,
+    "wilson95": [
+     0.7412,
+     1.0
+    ],
+    "passed": true
+   },
+   "tech_gaps.iso27001": {
+    "compared": 11,
+    "agree": 11,
+    "agreement": 1.0,
+    "wilson95": [
+     0.7412,
+     1.0
+    ],
+    "passed": true
+   },
+   "tech_gaps.tested": {
+    "compared": 15,
+    "agree": 14,
+    "agreement": 0.9333,
+    "wilson95": [
+     0.7018,
+     0.9881
+    ],
+    "passed": true
+   },
+   "tech_gaps.rto_hours": {
+    "compared": 0,
+    "agree": 0,
+    "agreement": null,
+    "wilson95": [
+     0.0,
+     0.0
+    ],
+    "passed": null
+   },
+   "tech_gaps_2.step_in": {
+    "compared": 60,
+    "agree": 57,
+    "agreement": 0.95,
+    "wilson95": [
+     0.863,
+     0.9829
+    ],
+    "both_present": 3,
+    "first_only": 3,
+    "second_only": 0,
+    "positive_agreement": 0.6667,
+    "positive_tested": true,
+    "passed": false
+   },
+   "tech_gaps_2.price_benchmarking": {
+    "compared": 60,
+    "agree": 60,
+    "agreement": 1.0,
+    "wilson95": [
+     0.9398,
+     1.0
+    ],
+    "both_present": 0,
+    "first_only": 0,
+    "second_only": 0,
+    "positive_agreement": null,
+    "positive_tested": false,
+    "passed": true
+   },
+   "tech_gaps_2.benchmark_publication": {
+    "compared": 60,
+    "agree": 60,
+    "agreement": 1.0,
+    "wilson95": [
+     0.9398,
+     1.0
+    ],
+    "both_present": 2,
+    "first_only": 0,
+    "second_only": 0,
+    "positive_agreement": 1.0,
+    "positive_tested": false,
+    "passed": true
+   },
+   "tech_gaps_2.change_control": {
+    "compared": 60,
+    "agree": 52,
+    "agreement": 0.8667,
+    "wilson95": [
+     0.7583,
+     0.9309
+    ],
+    "both_present": 17,
+    "first_only": 1,
+    "second_only": 7,
+    "positive_agreement": 0.8095,
+    "positive_tested": true,
+    "passed": false
+   },
+   "tech_gaps_2.ip_warranty": {
+    "compared": 60,
+    "agree": 58,
+    "agreement": 0.9667,
+    "wilson95": [
+     0.8864,
+     0.9908
+    ],
+    "both_present": 16,
+    "first_only": 2,
+    "second_only": 0,
+    "positive_agreement": 0.9412,
+    "positive_tested": true,
+    "passed": true
+   },
+   "tech_gaps_2.kind": {
+    "compared": 3,
+    "agree": 3,
+    "agreement": 1.0,
+    "wilson95": [
+     0.4385,
+     1.0
+    ],
+    "passed": null
+   },
+   "tech_gaps_2.adjusts": {
+    "compared": 0,
+    "agree": 0,
+    "agreement": null,
+    "wilson95": [
+     0.0,
+     0.0
+    ],
+    "passed": null
+   },
+   "tech_gaps_2.mandatory": {
+    "compared": 17,
+    "agree": 16,
+    "agreement": 0.9412,
+    "wilson95": [
+     0.7302,
+     0.9895
+    ],
+    "passed": true
+   },
+   "tech_gaps_2.knowledge_qualified": {
+    "compared": 16,
+    "agree": 16,
+    "agreement": 1.0,
+    "wilson95": [
+     0.8064,
+     1.0
+    ],
+    "passed": true
+   },
+   "force_majeure.force_majeure": {
+    "compared": 60,
+    "agree": 60,
+    "agreement": 1.0,
+    "wilson95": [
+     0.9398,
+     1.0
+    ],
+    "both_present": 51,
+    "first_only": 0,
+    "second_only": 0,
+    "positive_agreement": 1.0,
+    "positive_tested": true,
+    "passed": true
+   },
+   "force_majeure.who": {
+    "compared": 51,
+    "agree": 51,
+    "agreement": 1.0,
+    "wilson95": [
+     0.93,
+     1.0
+    ],
+    "passed": true
+   },
+   "force_majeure.payment_excluded": {
+    "compared": 51,
+    "agree": 51,
+    "agreement": 1.0,
+    "wilson95": [
+     0.93,
+     1.0
+    ],
+    "passed": true
+   },
+   "force_majeure.epidemic_named": {
+    "compared": 51,
+    "agree": 51,
+    "agreement": 1.0,
+    "wilson95": [
+     0.93,
+     1.0
+    ],
+    "passed": true
+   },
+   "force_majeure.notice_required": {
+    "compared": 51,
+    "agree": 51,
+    "agreement": 1.0,
+    "wilson95": [
+     0.93,
+     1.0
+    ],
+    "passed": true
+   },
+   "force_majeure.termination_right": {
+    "compared": 51,
+    "agree": 51,
+    "agreement": 1.0,
+    "wilson95": [
+     0.93,
+     1.0
+    ],
+    "passed": true
+   },
+   "force_majeure.termination_days": {
+    "compared": 15,
+    "agree": 15,
+    "agreement": 1.0,
+    "wilson95": [
+     0.7961,
+     1.0
+    ],
+    "passed": true
+   }
+  }
+ },
+ "recall_of_screened_readings": {
+  "tech_gaps": {
+   "exhibits_read_whole": 295,
+   "read": "2026-12-24",
+   "data_residency": {
+    "whole_read_present": 43,
+    "screened_reading_found": 35,
+    "recall": 0.814,
+    "recall_wilson95": [
+     0.6738,
+     0.9026
+    ],
+    "missed_by_screen": 6,
+    "missed_in_reading": 2,
+    "screened_only": 2,
+    "relationships": {
+     "whole_read": 43,
+     "screened": 37,
+     "both": 35,
+     "of": 275
+    },
+    "tested": true,
+    "passed": true
+   },
+   "security_standard": {
+    "whole_read_present": 53,
+    "screened_reading_found": 45,
+    "recall": 0.8491,
+    "recall_wilson95": [
+     0.7295,
+     0.9215
+    ],
+    "missed_by_screen": 4,
+    "missed_in_reading": 4,
+    "screened_only": 1,
+    "relationships": {
+     "whole_read": 51,
+     "screened": 44,
+     "both": 43,
+     "of": 275
+    },
+    "tested": true,
+    "passed": true
+   },
+   "security_obligations": {
+    "whole_read_present": 109,
+    "screened_reading_found": 75,
+    "recall": 0.6881,
+    "recall_wilson95": [
+     0.596,
+     0.7674
+    ],
+    "missed_by_screen": 23,
+    "missed_in_reading": 11,
+    "screened_only": 1,
+    "relationships": {
+     "whole_read": 107,
+     "screened": 74,
+     "both": 73,
+     "of": 275
+    },
+    "tested": true,
+    "passed": false
+   },
+   "business_continuity": {
+    "whole_read_present": 55,
+    "screened_reading_found": 50,
+    "recall": 0.9091,
+    "recall_wilson95": [
+     0.8042,
+     0.9605
+    ],
+    "missed_by_screen": 1,
+    "missed_in_reading": 4,
+    "screened_only": 1,
+    "relationships": {
+     "whole_read": 53,
+     "screened": 49,
+     "both": 48,
+     "of": 275
+    },
+    "tested": true,
+    "passed": true
+   }
+  },
+  "tech_gaps_2": {
+   "exhibits_read_whole": 295,
+   "read": "2026-12-24",
+   "step_in": {
+    "whole_read_present": 35,
+    "screened_reading_found": 13,
+    "recall": 0.3714,
+    "recall_wilson95": [
+     0.2317,
+     0.5366
+    ],
+    "missed_by_screen": 21,
+    "missed_in_reading": 1,
+    "screened_only": 3,
+    "relationships": {
+     "whole_read": 35,
+     "screened": 16,
+     "both": 13,
+     "of": 275
+    },
+    "tested": true,
+    "passed": false
+   },
+   "price_benchmarking": {
+    "whole_read_present": 6,
+    "screened_reading_found": 3,
+    "recall": 0.5,
+    "recall_wilson95": [
+     0.1876,
+     0.8124
+    ],
+    "missed_by_screen": 3,
+    "missed_in_reading": 0,
+    "screened_only": 0,
+    "relationships": {
+     "whole_read": 6,
+     "screened": 3,
+     "both": 3,
+     "of": 275
+    },
+    "tested": false,
+    "passed": null
+   },
+   "benchmark_publication": {
+    "whole_read_present": 3,
+    "screened_reading_found": 3,
+    "recall": 1.0,
+    "recall_wilson95": [
+     0.4385,
+     1.0
+    ],
+    "missed_by_screen": 0,
+    "missed_in_reading": 0,
+    "screened_only": 0,
+    "relationships": {
+     "whole_read": 3,
+     "screened": 3,
+     "both": 3,
+     "of": 275
+    },
+    "tested": false,
+    "passed": null
+   },
+   "change_control": {
+    "whole_read_present": 107,
+    "screened_reading_found": 64,
+    "recall": 0.5981,
+    "recall_wilson95": [
+     0.5034,
+     0.6861
+    ],
+    "missed_by_screen": 36,
+    "missed_in_reading": 7,
+    "screened_only": 3,
+    "relationships": {
+     "whole_read": 105,
+     "screened": 64,
+     "both": 62,
+     "of": 275
+    },
+    "tested": true,
+    "passed": false
+   },
+   "ip_warranty": {
+    "whole_read_present": 90,
+    "screened_reading_found": 84,
+    "recall": 0.9333,
+    "recall_wilson95": [
+     0.8621,
+     0.9691
+    ],
+    "missed_by_screen": 4,
+    "missed_in_reading": 2,
+    "screened_only": 1,
+    "relationships": {
+     "whole_read": 87,
+     "screened": 84,
+     "both": 83,
+     "of": 275
+    },
+    "tested": true,
+    "passed": true
+   }
+  }
+ },
+ "corpus": {
+  "exhibits_read": 295,
+  "relationships": 275,
+  "words_read": 3307078,
+  "quotes_not_found": 0,
+  "numbers_dropped": {}
+ },
+ "limits": [
+  "No expert label exists for any of these terms: second-reader agreement shows two readers of different models read alike, not that either is right.",
+  "One reader answered three rubrics in one reading of each exhibit.",
+  "60 exhibits were read twice: each agreement rate carries a wide interval.",
+  "Recall is measured against the whole reading, which is itself a model's: a term both readings miss is counted by neither."
+ ],
+ "indexed": [
+  "edgar-ex10-force-majeure",
+  "edgar-ex10-force-majeure-epidemic-named",
+  "edgar-ex10-force-majeure-mutual",
+  "edgar-ex10-force-majeure-notice-required",
+  "edgar-ex10-force-majeure-payment-excluded",
+  "edgar-ex10-force-majeure-termination-magnitude",
+  "edgar-ex10-force-majeure-termination-right",
+  "edgar-ex10-security-obligations"
+ ],
+ "withheld": {
+  "edgar-ex10-change-control": [
+   "change_control (second reader)"
+  ],
+  "edgar-ex10-change-control-mandatory": [
+   "change_control"
+  ]
+ }
+}

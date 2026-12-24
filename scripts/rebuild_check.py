@@ -3,7 +3,7 @@
 # Copyright (C) 2026 Warren Allen. Part of market-position-lookup; see LICENSE and NOTICE.
 """Does the shipped index follow from its inputs? Rebuild it and compare.
 
-The tests rebuild one corpus at a time. This runs the whole recipe (SKILL.md, Step 3) in a
+The tests rebuild one corpus at a time. This runs the whole recipe (references/rebuild-recipe.md) in a
 scratch copy of the repository and compares the result with what is committed: every corpus
 block and every position of data/market-index.yaml, and every audit file a builder writes
 beside it. Nothing in the working tree is touched.
@@ -69,6 +69,7 @@ SPLICED = [
     ("edgar-ex10-renewal-notice-2022", ["build_index_ex10_renewal_notice.py", "build"]),
     ("edgar-ex10-tech-gaps-2022", ["build_index_ex10_tech_gaps.py", "build"]),
     ("edgar-ex10-tech-gaps-2-2022", ["build_index_ex10_tech_gaps_2.py", "build"]),
+    ("edgar-ex10-whole-read-2022", ["build_index_ex10_whole_read.py", "build"]),
     ("edgar-nda-tender-2022", ["build_index_nda_edgar.py", "build"]),
     ("edgar-private-deals-2022", ["build_index_private_edgar.py", "build"]),
     ("edgar-licdist-2022", ["build_index_licdist_edgar.py", "build"]),

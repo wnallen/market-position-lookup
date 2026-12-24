@@ -365,12 +365,14 @@ class Cli(unittest.TestCase):
         for pid in IX["positions"]:
             if pid.startswith("edgar-"):
                 self.assertTrue(al.get(pid), f"{pid} has no alias")
-        for term, want in (("limitation of liability", "edgar-ex10-cap-on-liability"),
-                           ("right to audit", "edgar-ex10-audit-rights"),
-                           ("reverse engineering", "edgar-nda-11"),
-                           ("pandemic carveout", "edgar-ma-mae-pandemic-carveout")):
+        # exit 3 where the candidates are different positions, 0 where they are all lenses on
+        # one provision (gate LENSES)
+        for term, want, code in (("limitation of liability", "edgar-ex10-cap-on-liability", 3),
+                                 ("right to audit", "edgar-ex10-audit-rights", 3),
+                                 ("reverse engineering", "edgar-nda-11", 0),
+                                 ("pandemic carveout", "edgar-ma-mae-pandemic-carveout", 3)):
             rc, out = run("query", term)
-            self.assertEqual(rc, 3, term)
+            self.assertEqual(rc, code, term)
             self.assertIn(want, out, term)
         # the British spelling reaches CUAD's position, now beside its 2022-onward twin
         mfn = run("query", "most favoured nation")[1]
@@ -1065,10 +1067,21 @@ class EvidenceGrade(unittest.TestCase):
 
     def test_a_screened_reading_with_untested_recall_is_a_floor(self):
         screened = {pid for pid, p in IX["positions"].items() if qm.floor_kind(IX, p) == "screened"}
-        self.assertEqual(len(screened), 7)
+        # every exhibit was read whole on 2026-12-24: four screens kept 80% or more of what the
+        # whole reading found and are estimates again; step-in kept 37%, and benchmarking is too rare
+        self.assertEqual(screened, {"edgar-ex10-step-in", "edgar-ex10-price-benchmarking",
+                                    "edgar-ex10-benchmark-publication"})
+        for pid in ("edgar-ex10-data-residency", "edgar-ex10-security-standard",
+                    "edgar-ex10-business-continuity", "edgar-ex10-ip-noninfringement-warranty"):
+            rc = IX["positions"][pid]["reader_check"]
+            self.assertGreaterEqual(rc["full_read_present"], qm.MIN_RECALL_POSITIVES, pid)
+            self.assertGreaterEqual(rc["full_read_recall"], qm.MIN_RECALL, pid)
+            self.assertIn("read whole without the screen", IX["positions"][pid]["caveat"], pid)
         for pid in screened:
             p = IX["positions"][pid]
-            self.assertLess(p["reader_check"]["full_read_present"] or 0, qm.MIN_RECALL_POSITIVES)
+            rc = p["reader_check"]
+            self.assertTrue((rc["full_read_present"] or 0) < qm.MIN_RECALL_POSITIVES
+                            or rc["full_read_recall"] < qm.MIN_RECALL, pid)
             for stratum in p["strata"]:
                 d, _rc = qm.build_query_payload(IX, pid, p, stratum)
                 if d["gate"] != "OK":
@@ -1081,15 +1094,18 @@ class EvidenceGrade(unittest.TestCase):
                     pb = d["postures"][posture]
                     self.assertNotIn("minority position", pb["read"])
                     self.assertNotIn(pb["leverage"], ("weak", "strong") if d["negotiation_band"] != "standard-ask" else ())
-        _rc, out = run("query", "edgar-ex10-business-continuity")
+        _rc, out = run("query", "edgar-ex10-step-in")
         self.assertIn("SCREENED PREVALENCE (a FLOOR)", out)
+        self.assertIn("had found only 37%", out)
         self.assertIn("LEVERAGE  NO CALL", out)
         self.assertNotIn("GENUINE ASK", out)
-        self.assertNotIn("STRONG GROUND", run("query", "edgar-ex10-business-continuity", "--posture", "resist")[1])
-        # a reading whose recall was measured on enough positives is an estimate again
+        self.assertNotIn("STRONG GROUND", run("query", "edgar-ex10-step-in", "--posture", "resist")[1])
+        self.assertIn("tested on only 6 exhibit(s)", run("query", "edgar-ex10-price-benchmarking")[1])
+        # a reading whose recall was measured on enough positives, and is high enough, is an estimate again
+        self.assertIsNone(qm.floor_kind(IX, IX["positions"]["edgar-ex10-business-continuity"]))
         p = copy.deepcopy(IX["positions"]["edgar-ex10-business-continuity"])
-        p["reader_check"]["full_read_present"] = qm.MIN_RECALL_POSITIVES
-        self.assertIsNone(qm.floor_kind(IX, p))
+        p["reader_check"]["full_read_recall"] = 0.5
+        self.assertEqual(qm.floor_kind(IX, p), "screened")
         # the declared corpus is still the other sort of floor, with its own words
         self.assertEqual({qm.floor_kind(IX, p) for p in IX["positions"].values()
                           if qm.measurement_of(IX, p) == "declared"}, {"declared"})
@@ -1098,7 +1114,7 @@ class EvidenceGrade(unittest.TestCase):
 
     def test_filed_2022_onward_is_split_by_the_year_signed(self):
         split = [cid for cid, c in IX["corpora"].items() if "signed-pre-2022" in c["strata_definitions"]]
-        self.assertEqual(len(split), 14)
+        self.assertEqual(len(split), 15)
         for cid in split:
             c = IX["corpora"][cid]
             self.assertIn("filed 2022 onward", c["name"], cid)
@@ -1117,6 +1133,85 @@ class EvidenceGrade(unittest.TestCase):
         self.assertEqual((base["signed-2022-plus"]["n"], base["signed-pre-2022"]["n"]), (196, 63))
         _rc, out = run("query", "edgar-ex10-early-termination-for-convenience")
         self.assertIn("DIVERGENCE  stratum 'signed-pre-2022' differs materially", out)
+
+
+class Retrieval(unittest.TestCase):
+    """tests/fixtures/retrieval-cases.yaml: what a phrasing must resolve to, with and without a
+    deal context. Retrieval changes no figure, so a row names positions and gates only."""
+
+    @classmethod
+    def setUpClass(cls):
+        import yaml
+        with open(os.path.join(ROOT, "tests", "fixtures", "retrieval-cases.yaml")) as f:
+            cls.cases = yaml.safe_load(f)["cases"]
+
+    def test_every_case_resolves_as_recorded(self):
+        self.assertGreaterEqual(len(self.cases), 30)
+        codes = {"OK": 0, "LENSES": 0, "AMBIGUOUS": 3, "KNOWN_GAP": 2, "NO_MATCH": 2}
+        for c in self.cases:
+            tag = f"{c['term']!r} context={c.get('context')}"
+            args = ["query", c["term"], "--json"] + (["--context", c["context"]] if c.get("context") else [])
+            rc, out = run(*args)
+            d = json.loads(out)
+            self.assertEqual(rc, codes[c["gate"]], tag)
+            if c["gate"] in ("KNOWN_GAP", "NO_MATCH"):
+                self.assertEqual(d["gate"], "NO_MATCH", tag)
+                self.assertEqual((d.get("known_gap") or {}).get("id"), c.get("gap"), tag)
+                continue
+            got = [d["position"]] if "position" in d else [m["position"] for m in d["matches"]]
+            if c["gate"] == "OK":
+                self.assertEqual(len(got), 1, tag)
+            else:
+                self.assertEqual(d["gate"], c["gate"], tag)
+            if "is" in c:
+                self.assertEqual(sorted(got), sorted(c["is"]), tag)
+            for pid in c.get("has", []):
+                self.assertIn(pid, got, tag)
+            for pid in c.get("not", []):
+                self.assertNotIn(pid, got, tag)
+            for pid in got + c.get("not", []):
+                self.assertIn(pid, IX["positions"], tag)
+
+    def test_lenses_gate_lists_gated_figures_and_says_they_do_not_compare(self):
+        rc, out = run("query", "governing law")
+        self.assertEqual(rc, 0)
+        self.assertTrue(out.startswith("LENSES: "))
+        self.assertIn("NOT directly comparable", out)
+        d = json.loads(run("query", "SLA uptime", "--json")[1])
+        self.assertEqual((d["gate"], d["concept"]), ("LENSES", "uptime-percentage"))
+        # a lens below its gate stays gated inside the list
+        self.assertTrue(any(m["summary"].startswith("INSUFFICIENT") for m in d["matches"]))
+        self.assertTrue(set(d) & FIGURE_KEYS == set())
+
+    def test_context_never_changes_a_figure(self):
+        plain = json.loads(run("query", "edgar-ex10-audit-rights", "--json")[1])
+        ctx = json.loads(run("query", "audit rights", "--json", "--context", "signed")[1])
+        self.assertIn("edgar-ex10-audit-rights", ctx.pop("context_note"))
+        self.assertEqual(ctx.pop("context"), "signed")
+        self.assertEqual(ctx, plain)
+        # every corpus of the bundled index sits in a context, and every context holds a corpus
+        for cid in IX["corpora"]:
+            pid = next(p for p, v in IX["positions"].items() if v["corpus"] == cid)
+            self.assertTrue(any(qm.in_context(IX, pid, c) for c in qm.CONTEXTS), cid)
+        for c in qm.CONTEXTS:
+            self.assertTrue(any(qm.in_context(IX, p, c) for p in IX["positions"]), c)
+
+    def test_an_ambiguous_term_names_how_to_narrow_it_and_a_gap_beside_it(self):
+        rc, out = run("query", "escrow")
+        self.assertEqual(rc, 3)
+        self.assertIn("NARROW  --context", out)
+        self.assertIn("KNOWN GAP NEARBY  ma-private-deal-sizes", out)
+        d = json.loads(run("query", "escrow", "--json")[1])
+        self.assertIn("ma", d["narrow_with_context"])
+        self.assertEqual(d["known_gaps_nearby"][0]["id"], "ma-private-deal-sizes")
+
+    def test_a_provision_is_not_crowded_out_by_its_details_or_by_mentions(self):
+        # the six details of the clause, and a position whose definition only excludes it, stay out
+        hits = qm.resolve(IX, "force majeure")
+        self.assertEqual(set(hits), {"maud-mae-carveout-war-fm", "ledgar-force-majeure", "edgar-ex10-force-majeure"})
+        # a detail is reached by its own words
+        self.assertEqual(qm.resolve(IX, "force majeure notice"), ["edgar-ex10-force-majeure-notice-required"])
+        self.assertEqual(run("query", "force majeure", "--context", "signed")[0], 0)
 
 
 if __name__ == "__main__":

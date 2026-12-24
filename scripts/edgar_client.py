@@ -14,6 +14,9 @@ read 2026-11-30):
   * a 403 or 429 from the SEC stops the run. It is not retried and not routed around.
   * only paths robots.txt allows: /Archives/edgar/data on www.sec.gov, and the full-text search
     endpoint on efts.sec.gov. /cgi-bin (browse-edgar) is disallowed there and is not used.
+    One more path: /submissions/CIK<ten digits>.json on data.sec.gov, the API the SEC publishes
+    for a filer's own record (https://www.sec.gov/search-filings/edgar-application-programming-interfaces;
+    the host serves no robots.txt, checked 2026-12-23).
 
 Standard library only.
 
@@ -39,7 +42,8 @@ import urllib.parse
 import urllib.request
 import zlib
 
-HOSTS = ("www.sec.gov", "efts.sec.gov")
+HOSTS = ("www.sec.gov", "efts.sec.gov", "data.sec.gov")
+SUBMISSIONS = "https://data.sec.gov/submissions/CIK{:010d}.json"
 MIN_GAP = 0.6
 MAX_BYTES = 200 * 1024 * 1024   # far above any exhibit; a ceiling, not a working limit
 SEARCH = "https://efts.sec.gov/LATEST/search-index?"
@@ -60,6 +64,8 @@ def allowed(url):
         return False
     if u.hostname == "efts.sec.gov":
         return u.path == "/LATEST/search-index"
+    if u.hostname == "data.sec.gov":
+        return re.fullmatch(r"/submissions/CIK\d{10}\.json", u.path) is not None
     return u.path.startswith("/Archives/edgar/data/")
 
 

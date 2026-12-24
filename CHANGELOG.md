@@ -5,7 +5,101 @@ figures that moved. The canonical current version is the one named in `SKILL.md`
 name two working files, `references/corpus-roadmap.md` and `references/corpus-candidates.md`,
 that were not published; the candidates table in `README.md` carries their conclusions.
 
-- **Unreleased**
+- **v0.33.0** (2026-12-24) — the signed services and technology agreements read whole. 355 ->
+  363 positions, 23 -> 24 corpora. No existing count or percentage moved.
+
+  *Why:* seven figures of the two keyword-screened readings were printed as floors because the
+  check of what a screen loses had only 20 exhibits behind it (0 to 4 with a term); two terms
+  (security obligations, change control) were withheld on that check; and force majeure in a
+  commercial agreement had no reading at all.
+  *How:* `scripts/build_index_ex10_whole_read.py`, with rules and the force majeure rubric
+  (`references/ex10-force-majeure-rubric.md`) fixed and committed on 2026-12-23 before any
+  exhibit was read. Every one of the 295 exhibits (3.3 million words) was read from first line
+  to last by one model answering three rubrics, in 163 batches; a random 60 were read whole
+  again, blind, by a different model. Every quote was found verbatim (none failed). A term is
+  indexed from this reading at 90% agreement between the two readers (80% positive agreement).
+  The screened figures still count the screened reading; the whole reading measures them:
+  recall is, of the exhibits where the whole reading finds a term, the share where the
+  screened reading had found it. `query_market.floor_kind` now calls a screened figure a floor
+  unless that recall rests on 30 or more exhibits and is 80% or more.
+  *What it shows:*
+  - Force majeure (two readers agreed on all 60 exhibits, and on every detail): a clause in
+    227 of 275 relationships (83%; technology 85%). Of those: either party excused 90%;
+    payment not excused 39%; an epidemic, pandemic or public health emergency named 56%;
+    notice required 58%; a right to terminate for a prolonged event 44%, after a median of 40
+    days (p25 30, p75 60; 30 days the commonest, 26 of 77 stated).
+  - Concrete security obligations (95% agreement): 107 of 275 (39%; technology 51%).
+  - Recall of the screened readings, per exhibit: data residency 35 of 43 (81%), security
+    standards 45 of 53 (85%), business continuity 50 of 55 (91%), IP non-infringement warranty
+    84 of 90 (93%): no longer floors. Step-in 13 of 35 (37%; 21 of the misses lay outside the
+    passages the screen laid out): still a floor, and the output now says the screen found
+    only 37%. Price benchmarking 3 of 6 and benchmark publication 3 of 3: too few, still floors.
+  - Change control stays withheld: the two whole readers agreed on 87% of 60 exhibits. The
+    whole reading found a procedure in 105 relationships and the screened one in 64.
+  *Also:* the known gaps for force majeure and security measures are retired (17 -> 15);
+  `query` drops a provision's conditional shares when the provision itself matched and prefers
+  a position the term names over one whose definition only mentions it ("force majeure" now
+  offers three lenses, and `--context signed` answers); `review_contract.py` gains a
+  force majeure rubric (sixteen for a services agreement).
+  *Not done:* no expert label exists for any of these terms. The whole reading is one model's,
+  so recall is measured against a model, and a clause both readings miss is counted by
+  neither. The whole readers agreed poorly on step-in (positive agreement 67%) and on data
+  residency's positives (77%), so those two recall figures are the least firm. The screened
+  figures were not replaced by the whole reading's counts. Exhibits were fetched from EDGAR
+  after two 429 answers and a wait of some twenty hours.
+
+- **v0.32.0** (2026-12-23) — everything since v0.31.0: 279 -> 355 positions, 12 -> 23 corpora.
+  No figure of an older position was restated except where an entry below says so. The entries
+  below are the record, newest first; each was written when its change was made.
+
+  - **2026-12-23** — Deal context for a query, one-provision answers, filer industry, and the
+    review's later readings. No count or percentage of an `all` stratum changed and no position
+    was added or removed (355 across 23 corpora); 660 position-strata were added and two
+    filer-side strata gained members.
+    *Why:* thirty everyday phrasings were put to `query`; seventeen came back AMBIGUOUS, most
+    because the same provision is measured in several corpora, and one ("indemnification for IP
+    infringement") reached a generic position through a short alias inside it. The filed-agreement
+    lenses said nothing about the filer's industry, three in ten filers were not placed on a
+    side, and `review_contract.py` did not read the ten lens groups added since v0.31.0.
+    *How:* (1) `query --context nda|vendor|signed|services|licence|ma` keeps the corpora that
+    answer for one kind of agreement; a match outside the context gives way to its
+    `concepts.yaml` sibling inside it, and the output says so. (2) Candidates that are all
+    lenses on one concept answer `LENSES` (exit 0) with each lens's gated figure and a note that
+    they are not comparable; anything else stays `AMBIGUOUS` (exit 3), now with a `NARROW` line
+    naming the contexts that would split it and a `KNOWN GAP NEARBY` line. (3) Where an alias
+    explains only part of a term, positions carrying every content word of the term replace it.
+    (4) `tests/fixtures/retrieval-cases.yaml` pins what 34 phrasings must resolve to. (5)
+    `data/coverage-gaps.yaml` gains `force-majeure-terms` (17 gaps): events, notice and the
+    termination right of a commercial force majeure clause are not measured. (6)
+    `scripts/edgar_covariates.py collect-filers` reads one filing header per filer from EDGAR
+    (`data/edgar-filer-profile.yaml`: 492 filers, 481 with an industry code) and every position
+    of the fourteen filed-agreement corpora gains `filer-industry-technology`,
+    `filer-industry-life-sciences` and `filer-industry-other`. A fourth side rule tries the
+    filer's former names and co-registrants when its current name matched neither party. (7)
+    `review_contract.py` has fifteen rubrics for a services agreement (five core, ten later); a
+    keyword-screened floor never makes a term unusual to have. (8) `SKILL.md` is 837 -> about
+    540 lines: per-lens routing, the workbench guide and the rebuild recipe moved, unchanged,
+    to `references/lens-routing.md`, `workbench-guide.md` and `rebuild-recipe.md`.
+    *What it shows:* services and technology relationships by filer industry: 70 technology,
+    59 life sciences, 141 other (5 no code); licence and distribution: 22, 130, 85. Twenty-two
+    presence figures differ by 15 points or more between two industry groups of 30 or more
+    (IP ownership assignment 81% life sciences against 44% technology; insurance in licence and
+    distribution agreements 79% against 40% other). The former-name rule placed 20 exhibits:
+    filer side is now 130 customer and 68 supplier of 275 (was 125 and 66; 77 not placed, was
+    84) and 109 and 62 of 242 (was 106 and 60), so the figures of those four strata moved.
+    (9) Filer size: `edgar_covariates.py collect-size` reads the `category` field of each filer's
+    record at `data.sec.gov/submissions` (446 of 492 have one; nothing else of the record is
+    kept) and the same positions gain `filer-size-large` (a large accelerated filer) and
+    `filer-size-smaller` (a smaller reporting company, non-accelerated filer or emerging growth
+    company): 39 against 201 of the 275 services and technology relationships, 23 against 183
+    of the 242 licence and distribution relationships. Nineteen presence figures differ by 15
+    points or more between the two (dispute escalation 74% against 30%; audit rights 90% against
+    59%). The category is the one EDGAR holds today, not the filer's size at signing.
+    *Not done:* Placing the remaining filers from subsidiary lists (EX-21): EDGAR's full-text search
+    answered 403 partway and the run stopped, as the client's rule requires. Recall of the seven
+    screened floors on 30 agreements with the term, and a reading of commercial force majeure:
+    both need whole-text reading of the 295 exhibits and were not run. The human spot-check
+    sheet (`review/spot-check-sheet.csv`) is still unfilled.
 
   - **2026-12-23** — The filed-agreement lenses are split by which party filed and by whether
     terms were omitted. No count or percentage changed and no position was added or removed

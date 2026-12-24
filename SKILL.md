@@ -130,228 +130,66 @@ and why, in the WHY line's terms. The NEAREST positions measure something DIFFER
 them as a second query, with the NOTE's distinction, never as the answer. A plain NO MATCH
 means only that the phrase was not recognised.
 
-Stratum selection: default `all`. Strata are corpus-specific — ContractNLI: `web-form` vs
-`sec-filed`; CUAD: contract-type families (`licensing`, `services-outsourcing`,
-`distribution-reseller`, `marketing-alliance`, `supply-manufacturing`) plus agreement
-vintages (`vintage-pre-2010`, `vintage-2010-2015`, `vintage-2016-plus` — from Agreement Date
-gold spans; use these when the user asks whether practice has SHIFTED, and repeat the
-calibration caveat that vintage drift mixes era with contract-type mix). When the user's context
-clearly indicates one, pick it and say which and why; when unclear, report `all` and note the
-divergent strata if flagged. MAUD adds deal-consideration strata (`all-cash`, `all-stock`).
-Presence questions about commercial contracts route to `cuad-*`
-positions; NDA questions to `nda-*`; magnitude questions ("how many days' notice", "typical
-renewal term") to the `cuad-*-magnitude` distributions — the presence query prints a RELATED
-line when a magnitude twin exists. M&A deal-point questions ("is this MAE carve-out market",
-"typical matching-rights period", "is hell-or-high-water common") route to `maud-*` positions —
-public-target US merger agreements of the 2021 ABA study window: say so when quoting, and flag
-that pandemic-era carve-out rates reflect that moment. The `maud-mae-dispro-*` positions are
-CONDITIONAL: their denominator is deals whose MAE carries that carve-out (the query prints an
-APPLICABILITY line) — quote them as "of deals with the carve-out, X% qualify it", never as a
-share of all deals. PRIVATE-target deal questions ("is an earn-out common in a stock
-purchase", "do buyers get R&W insurance", "how long do reps survive", "is a tipping basket
-market") route to the `edgar-pd-*` positions, never to `maud-*` (public targets): 139
-stock, equity and asset purchase agreements filed on EDGAR since 2022, a random sample of
-975. Say every time: model-read with NO expert check (the CAVEAT gives a second reader's
-agreement, which is consistency, not accuracy); a sample, so quote the interval; deals a
-public company filed as material, as buyer or seller, not private M&A at large; and an
-"absent" has no quote behind it and is the weaker call. Quote the `equity-purchase` or
-`asset-purchase` stratum when the question names one. Sizes (earn-out share of price,
-escrow percent, cap percent, basket size) are a KNOWN GAP (`ma-private-deal-sizes`); only
-the general survival period has a magnitude (`edgar-pd-survival-magnitude`). Jurisdiction questions ("what governing law is most common") route to the
-`cuad-governing-law` / `vendor-governing-law` categoricals. Questions about what parties
-actually SIGN for services and technology ("do negotiated SaaS deals have audit rights", "is
-a minimum commitment usual in a signed technology agreement") route to the `edgar-ex10-*`
-positions: 275 relationships filed as SEC material contracts since 2022, model-read and
-checked against CUAD. Quote the `technology` stratum (n=155) for software, cloud, data and
-compute deals; `found-by-dpa` and `found-by-title` are the two search frames, for checking
-that a figure does not depend on how the agreements were found. "2022 onward" is the FILING
-window: 63 of the 275 relationships were signed before 2022 (88 of the 224 dated licence and
-distribution relationships). Every `edgar-ex10-*`, `edgar-tech-*` and `edgar-ld-*` position
-has the strata `signed-2022-plus` and `signed-pre-2022`: quote `signed-2022-plus` when the
-user's claim is about recent drafting, and report a DIVERGENCE line that names either. The
-same positions carry `filer-is-customer` / `filer-is-supplier` (which party filed the agreement,
-worked out from names; about three in ten are not placed) and `terms-omitted` / `filed-in-full`
-(whether the filer left terms out, counted in the filed text). Use a filer-side stratum when the
-user says which seat they sit in, and say it is the seat the SAMPLE was drawn from, never whose
-paper it is or whom the term favours. Never present `terms-omitted` against `filed-in-full` as
-the effect of redaction: the agreements with omissions are the longer ones. When quoting a
-magnitude from these lenses, say that omitted figures could not be read. Say "model-read", give the
-reader's agreement rate from the CAVEAT line, and say these are deals a public company
-judged material enough to file. There is no `edgar-ex10` termination-for-convenience
-position: the reader fell under the 90% check on it, so use `cuad-termination-for-convenience`.
-Questions about a LICENCE or a DISTRIBUTION, reseller or franchise
-agreement ("are liquidated damages usual in a distribution agreement", "do licences have audit
-rights", "does a distributor agreement usually auto-renew", "can a licensee terminate for
-convenience") route to the `edgar-ld-*` positions: 242 relationships filed as SEC material
-contracts since 2022, every screened exhibit within the word limit, model-read under CUAD's
-definitions and checked blind against 94 CUAD licence and distribution contracts. Always quote
-the `licensing` (n=152) or `distribution-reseller` (n=99) stratum, never `all`, which only mixes the two halves of the
-sample; the strata use CUAD's own title rule, so the same stratum of the `cuad-*` twin is the
-like-for-like older figure: give both when they differ. Say "model-read", give the reader's
-agreement rate from the CAVEAT line, say it is a sample (quote the interval) and that these
-are agreements a public company filed as material, with many drug and medical-product
-licences among them. Eleven CUAD categories are indexed; change of control, exclusivity,
-minimum commitment, non-compete, post-termination services, price restrictions, source code
-escrow and uncapped liability fell under the check or had too few expert examples, so use
-the `cuad-*` position for those.
-Questions about the TERMS of a signed technology deal ("what cap multiple do signed SaaS
-deals land on", "is gross negligence carved out of the cap", "do signed deals have a
-super-cap", "does the customer indemnify", "72-hour breach notice", "are service credits the
-sole remedy") route to the `edgar-tech-*` positions: the same 155 technology relationships
-read a second time. Three things to say every time. (1) Only cap structure has an outside
-check (the CUAD cap layer); carve-outs, super-cap, indemnities, breach notice and service
-levels have NO expert label, and the CAVEAT gives two readers' agreement, which is
-consistency, not accuracy. (2) Carve-out, super-cap and cap-basis figures are shares of the
-123 agreements with a general ceiling, and credits, sole remedy and SLA termination are
-shares of the 56 with a quantified service level; the query prints APPLICABILITY. (3)
-Filers redact figures: about a quarter of ceilings and over 40% of uptime percentages
-cannot be read, so `edgar-tech-cap-multiple` carries a `figure-withheld-or-unstated` class
-and the notice-deadline and uptime magnitudes report INSUFFICIENT. "Unclear" on breach
-notice and service levels means the agreement sends the term to a document not filed. Questions about termination, assignment, disputes, insurance and personnel in signed deals
-("how often can you terminate for insolvency", "typical cure period", "can you assign to an
-affiliate", "is mediation usual before arbitration", "what cyber insurance limit", "key
-personnel clauses", "residuals clause") route to the positions of `edgar-ex10-clauses-2022`:
-the same 275 relationships read a third time. No expert label exists; give the two readers'
-agreement from the CAVEAT, which is consistency, not accuracy. Assignment exceptions are shares
-of the agreements that restrict assignment, and mediation of those with an escalation step.
-The limitation-period months and the insurance limits were too few among the agreements read
-twice to test, so say the number is untested. Payment questions ("payment terms", "net 60",
-"late payment interest", "can the customer withhold disputed fees", "suspension for
-non-payment", "who bears taxes", "gross-up", "CPI increases") route to `edgar-ex10-payment-2022`:
-the same relationships read once more, under the same no-expert-label rule. A relationship
-whose exhibits send payment to an order form that was not filed is unclear and left out;
-the late-interest rate is a percentage per year, and the index link is a share of the
-agreements with a fee-increase mechanism. Indemnity-terms and acceptance questions ("is the
-indemnity capped", "indemnity basket", "indemnification procedure", "who controls the
-defence", "consent to settle", "acceptance testing", "deemed acceptance") route to
-`edgar-ex10-indemnity-acceptance-2022`: the same relationships read once more, same
-no-expert-label rule. Every indemnity term is a share of the agreements that HAVE an
-indemnity, and deemed acceptance and the exit after repeated failure are shares of the
-agreements with an acceptance procedure (65 of 266): say so. The deemed-acceptance days
-are INSUFFICIENT (18 parsed). Amounts of an indemnity cap or basket remain a KNOWN GAP.
-Acceptance terms often sit in an unfiled statement of work; such relationships are unclear
-and left out. Non-disparagement questions have two lenses: `cuad-non-disparagement`
-(expert-labelled, 510 contracts c. 2020-21, CUAD's WIDER label: marks-use and
-reputation-conduct clauses count) and `edgar-ex10-non-disparagement` (the 275 relationships,
-2022 onward, the covenant on STATEMENTS only). The second is screened and model-read: only
-passages near a fixed word list were read, and its only check is a blind second reader of
-every screened exhibit, so say MODEL-READ and give the narrower scope whenever you set the two
-side by side. Its CUAD-scope twin failed its expert check and is withheld; do not compute
-one. `edgar-ex10-non-disparagement-mutual` is CONDITIONAL (of agreements with the covenant)
-and INSUFFICIENT on `all`. Termination-for-convenience questions have
-`edgar-ex10-early-termination-for-convenience` (the 275 relationships, 2022 onward): an EARLY
-exit without cause, at any time or on notice before the term ends; a right not to renew or to
-opt out of auto-renewal is NOT counted, so say so beside `cuad-termination-for-convenience`.
-Its `-customer`, `-supplier` and `-fee` shares are CONDITIONAL (of agreements with the right);
-`-notice-magnitude` gives the notice days. Change-of-control questions have
-`edgar-ex10-change-of-control-trigger` (termination right, consent, notice or deemed
-assignment on a change of control; a bare right to assign to a successor is absent) and the
-CONDITIONAL `-termination-right`. Both are screened and MODEL-READ, checked against CUAD's
-experts on a random 150 and by a blind second reader of 60. MFN in these agreements is
-WITHHELD (CUAD check sensitivity 71% against an 80% gate): answer MFN from
-`cuad-most-favored-nation` only, and do not compute a 2022-onward figure. Post-termination and
-transition questions have `edgar-ex10-transition-assistance` (services continued, or a handover
-to the customer or a successor, after the end; records, audit, data return and surviving terms
-alone are absent, so it is narrower than `cuad-post-termination-services` — say so) and the
-CONDITIONAL `-paid` share. Exclusivity and uncapped liability in these agreements are WITHHELD
-(CUAD specificity 75% and sensitivity 42% against gates of 80%): answer from `cuad-exclusivity`,
-`cuad-uncapped-liability` and, for technology caps, `edgar-tech-cap-carveouts`, and do not compute
-a 2022-onward figure. Customer no-solicit, covenant-not-to-sue and right-of-first-refusal
-questions have `edgar-ex10-no-solicit-of-customers`, `edgar-ex10-covenant-not-to-sue` (an IP
-no-challenge, or a covenant not to sue, release or waiver of claims outside the contract, as
-CUAD counts it; `-ip-challenge` is the no-challenge share) and `edgar-ex10-rofr-rofo-rofn`, each
-checked against CUAD's experts on all 510 contracts. Their shares are CONDITIONAL and, with fewer
-than 30 agreements behind them, INSUFFICIENT on every stratum; the ROFR kind (first refusal versus
-first offer or negotiation) had too few double readings to test, and the two readers agreed on
-only 1 of 4, so do not quote the first-refusal share. Third-party beneficiaries in these
-agreements are WITHHELD (89% CUAD agreement against a 90% gate): answer from
-`cuad-third-party-beneficiary` and `ledgar-third-party-beneficiaries`. Licence questions have
-`edgar-ex10-license-grant` (a licence in either direction, SaaS access rights included). None of
-these figures records who licenses whom: never present one as the share of agreements in which the
-customer is licensed (or the supplier is), and say so whenever you quote one. `edgar-ex10-perpetual-or-irrevocable-license` and
-`edgar-ex10-affiliate-license-licensee`, each checked against CUAD's experts on a random 250;
-`-sublicensable` and `-perpetual` are CONDITIONAL shares. A non-transferable licence in these
-agreements is WITHHELD (89% CUAD agreement against a 90% gate): answer from
-`cuad-non-transferable-license`. Renewal notice questions ("how much notice of non-renewal is
-market?") have `edgar-ex10-renewal-notice` (notice before the end of a term to stop a renewal or
-continuation, or to renew; early termination on notice is `edgar-ex10-early-termination-for-convenience`),
-`-auto-renews` (CONDITIONAL: the share where the term renews unless notice is given) and
-`-magnitude` (days), all checked against CUAD's experts on all 510, the days against CUAD's spans.
-Which party must give the notice is not recorded: do not present a figure as the customer's (or
-the supplier's) notice. Data residency, security certification and business continuity questions
-have `edgar-ex10-data-residency` (`-fixed-location`), `edgar-ex10-security-standard` (`-soc2`,
-`-iso27001`) and `edgar-ex10-business-continuity` (`-rto-magnitude`, one value only). NO EXPERT
-LABEL EXISTS for these: say that the figures rest on two readers agreeing and a whole-text check of
-20 exhibits, not on an accuracy measure, and that a term living only in an unfiled security
-policy or DPA is counted absent, so each is a floor. The script reads them that way: a
-keyword-screened reading whose recall was tested on fewer than 30 agreements with the term
-prints SCREENED PREVALENCE (a FLOOR) and the AT LEAST COMMON or FLOOR ONLY read, never
-"minority position" and never a leverage call below 60%. Say "at least X%". Concrete safeguards (encryption, access
-controls) and a recovery point objective stay known gaps. Step-in, benchmarking and IP warranty
-questions have `edgar-ex10-step-in` (`-manufacturing`), `edgar-ex10-price-benchmarking`
-(`-adjusts`), `edgar-ex10-benchmark-publication` and `edgar-ex10-ip-noninfringement-warranty`
-(`-knowledge`), read and checked the same way, with the same caveat; benchmarking is rare (3 of
-275 either way), so say the share is too small to call a market norm. Change control stays a
-known gap. NDA residuals questions also have
-`edgar-nda-residuals` (143 deal NDAs, also model-read, also unlabelled by ContractNLI).
-Boilerplate and general-clause questions ("is a severability clause standard", "how
-common is force majeure", "do contracts usually have a jury waiver") route to `ledgar-*`
-positions. LEDGAR is DECLARED prevalence — a FLOOR: it counts contracts that HEAD a paragraph
-with the provision, and misses the same content under another heading (how much it
-misses is not measured: only 29 CUAD contracts are also in LEDGAR — on those the heading missed
-7 of 26 governing-law clauses and 12 of 17 liability caps, a descriptive read, not a rate). So: say "at
-least X% carry it under its own heading"; a floor at or above 60% supports "standard"; a low
-floor supports NOTHING — never call a provision uncommon on a LEDGAR figure, and use the
-script's FLOOR ONLY read as written. For a commercial-contract question quote the
-`family-commercial` stratum, not `all` (the corpus mixes employment, equity, credit and lease
-paper), and say that stratum is a commercial-leaning slice (24 of 30 on hand review).
-Concepts CUAD also labels (liability cap, assignment, change of control, …) are deliberately
-absent from LEDGAR: use the `cuad-*` position. AI and operational questions
-("do vendors train on our data", "who owns the output", "is a super-cap market", "is 72
-hours market for breach notice", "is an SLA standard") route to the vendor corpus's field
-set v2 — the only lens that has them. Three reading rules for those positions: (a) a
-COVERAGE line means some records were never assessed for the field, so the n is not the whole
-corpus; (b) `vendor-output-*`, `vendor-model-deprecation-notice` and
-`vendor-sla-credits-sole-remedy` are CONDITIONAL (of AI providers / of vendors with an SLA),
-and so are the DPA terms (subprocessor notice and objection, deletion at exit, audit right,
-audit reports: of vendors that offer a DPA, read from the 86 to 90 DPAs that were read);
-(c) the corpus is not a balanced sample: 124 vendors, of which 56 enterprise agreements, 44
-self-serve and 24 prosumer terms, and 48 AI providers — say which slice you are quoting, and
-check the `segment-*` and `ai-provider` strata (a stratum gates INSUFFICIENT until it reaches
-n=30: `segment-enterprise`, `segment-self-serve` and `ai-provider` report on most positions,
-`segment-prosumer` on none). A REFERENCE FORMS block lists what the Common Paper and
-Bonterms standard forms do on the same point: mention it as a committee default, never as a
-vendor, never as part of the percentage. A SIGNED AGREEMENTS block lists executed
-contracts from public procurement records (Texas DIR with AWS, Oracle and Cisco; NASPO master
-agreements signed by dozens of suppliers) and from SEC-filed exhibits (tagged "SEC-filed
-exhibit" with the filing year; figures the filer omitted show as `[***]` and must be reported
-as omitted, never estimated; several are a decade old, so give the year): these are negotiated OUTCOMES for named parties — quote them as
-"the State of Texas's contract with AWS provides …" or "N of 55 suppliers signed this
-wording", never as a rate and never blended with the percentage; where the line shows the
-same vendor's opening position, the pair is an opening-versus-signed comparison for that
-vendor only. Where a NASPO line carries "State addenda under this master", it means individual
-States added a liability cap in their own addendum although the master has none: quote it as
-"at least N of the readable addenda add a cap, for example Vermont at …" — a floor from a
-text screen, never "N% of States". A VENDORS block names the records behind a vendor figure
-(which vendors' terms carry the provision, which do not, which are unclear), with VENDOR
-LANGUAGE excerpts from the named vendors: use it to answer "which vendors?" and to show real
-wording, always as that vendor's public opening paper on its harvest date, never as what the
-vendor signs. On a gated stratum only a NAMED CASES line prints — anecdote, never counted
-into a share; `--json` and the workbench carry the same named cases and nothing else for that
-stratum. The six `vendor-sla-*` detail positions (uptime percentage, maximum credit,
-termination right, plan coverage, firm or efforts obligation, remedy) are CONDITIONAL on a
-quantified SLA (47 vendors): on `all`
-they report a distribution or share — give it with its FOCAL VALUES and the base rate (an SLA
-is in 43% of the terms read, 47 of 109), and say it is each vendor's core-service SLA. The
-enterprise slice (31 vendors) reports on all but the maximum credit; the other slices
-are gated and answer by named cases: say "Datadog commits to 99.8%; AWS, Google
-Cloud and Microsoft to 99.99% on multi-zone compute", name the SLA document, and give no
-typical or median figure for that slice. A DRAFTING PRECEDENTS block gives attorney-rated clauses (ACORD) — offer them
-as drafting language when the user is drafting; they say nothing about how common a clause is.
+Narrow by the kind of agreement when the user has said it: `query TERM --context
+nda|vendor|signed|services|licence|ma` keeps the corpora that answer for that kind (`vendor` is
+published opening paper, `signed` the 2022-onward signed services and technology agreements,
+`services` both of those with CUAD and LEDGAR, `ma` merger and purchase agreements). A match
+outside the context gives way to its sibling lens inside it and a CONTEXT line says so; if
+nothing in the context matches, what matched elsewhere is shown and the line says that too. A
+context never changes a figure.
+
+**Read the lens's section of `references/lens-routing.md` before quoting any figure from it.**
+That file holds, per lens, which positions answer which question, which stratum to quote, what
+is CONDITIONAL, what is WITHHELD and must not be computed, and the sentences that must go beside
+the figure. The table says which section; the query output's own CAVEAT, VALIDATION and
+CALIBRATION lines are never a substitute for it, nor it for them.
+
+| The question is about | Positions | Section of `references/lens-routing.md` |
+|---|---|---|
+| An NDA provision; strata and vintages; public-target M&A deal points | `nda-*`, `cuad-*`, `maud-*` | Strata, and the expert-annotated corpora |
+| A private-target stock, equity or asset purchase | `edgar-pd-*` (never `maud-*`) | Private-target purchase agreements |
+| Governing law | `cuad-governing-law`, `vendor-governing-law` | Governing law |
+| What parties SIGN for services and technology; the signed-year, filer-side, omitted-terms, filer-industry and filer-size strata | `edgar-ex10-*` | Signed services and technology agreements |
+| A licence, distribution, reseller or franchise agreement | `edgar-ld-*` (quote `licensing` or `distribution-reseller`, never `all`) | Licence and distribution agreements |
+| Cap multiple, carve-outs, super-cap, indemnities, breach notice, service levels in signed technology deals | `edgar-tech-*` | Signed technology terms |
+| Termination, cure, assignment, mediation, insurance, key personnel, residuals in signed deals | `edgar-ex10-clauses-2022` | Termination, assignment, disputes, insurance, personnel |
+| Payment terms, late interest, disputed fees, taxes, fee increases | `edgar-ex10-payment-2022` | Payment |
+| Indemnity limits and procedure; acceptance | `edgar-ex10-indemnity-acceptance-2022` | Indemnity terms and acceptance |
+| Non-disparagement | `cuad-non-disparagement`, `edgar-ex10-non-disparagement` | Non-disparagement |
+| Early termination for convenience, change of control, MFN | `edgar-ex10-early-termination-for-convenience`, `edgar-ex10-change-of-control-trigger` | Early termination for convenience, change of control, MFN |
+| Transition assistance, exclusivity, uncapped liability | `edgar-ex10-transition-assistance` | Transition assistance, exclusivity, uncapped liability |
+| Customer no-solicit, covenant not to sue, ROFR, third-party beneficiaries | `edgar-ex10-no-solicit-of-customers` and siblings | Customer no-solicit, covenant not to sue, ROFR |
+| Licence grants in signed agreements | `edgar-ex10-license-grant` and siblings | Licence grants in signed agreements |
+| Notice of non-renewal | `edgar-ex10-renewal-notice` (`-auto-renews`, `-magnitude`) | Renewal notice |
+| Data residency, security certification, business continuity | `edgar-ex10-data-residency`, `-security-standard`, `-business-continuity` | Data residency, security standards, business continuity |
+| Step-in, benchmarking, IP non-infringement warranty | `edgar-ex10-step-in` and siblings (step-in and benchmarking are floors: "at least X%") | Step-in, benchmarking, IP warranty |
+| Force majeure in a commercial agreement; concrete security safeguards | `edgar-ex10-force-majeure` and its details, `edgar-ex10-security-obligations` (every exhibit read whole) | Force majeure and security obligations |
+| Residuals in an NDA | `edgar-nda-residuals` | NDA residuals |
+| An NDA signed ahead of an acquisition (standstill, term, non-solicit period); tail period, specific performance, knowledge definition in merger agreements | `edgar-nda-*`, `edgar-ma-*` | Deal NDAs and the pattern-read merger questions |
+| Boilerplate and general clauses | `ledgar-*` (a FLOOR: "at least X%"; quote `family-commercial`) | Boilerplate and general clauses |
+| AI and operational terms; which vendors | `vendor-*` (opening paper; say which segment) | AI and operational terms in vendor paper |
+| A REFERENCE FORMS, SIGNED AGREEMENTS, VENDORS, NAMED CASES or DRAFTING PRECEDENTS block; the `vendor-sla-*` detail | (printed beside a vendor figure) | The blocks printed beside a vendor figure |
+
+Four rules hold in every section and are repeated here because they are the ones most often
+broken: a CONDITIONAL position is a share of the agreements with the parent term (the query
+prints APPLICABILITY), never of all; a WITHHELD term has no 2022-onward figure and none may be
+computed; a model-read figure is called "model-read" with its check named; and a floor (LEDGAR,
+a SCREENED PREVALENCE) is "at least X%" and never shows that a provision is uncommon.
 
 Resolution is forgiving but never silent: a term equal to a position's description resolves to
-it outright; word order does not matter ("rights audit"); an AMBIGUOUS list prints each
-candidate's gated one-line figure so the one question can be asked with the numbers in view;
+it outright; word order does not matter ("rights audit"); a term reached only through a short
+alias inside it gives way to positions that carry every word of it. Several matches print one
+of two lists, each candidate with its gated one-line figure:
+
+- **LENSES (exit 0)** — every candidate is a lens on ONE provision (`data/concepts.yaml`). That
+  is an answer: give each lens by name with its figure, say the figures are not comparable
+  across lenses (the NOTE line), and query the lens that fits the deal by its id for the full
+  read before using any wording. Never average them.
+- **AMBIGUOUS (exit 3)** — the candidates are different positions. Ask the one question with
+  the numbers in view, or re-run with the `--context` the NARROW line offers when the user has
+  already said what kind of agreement it is. A KNOWN GAP NEARBY line means the index also knows
+  it does not measure a narrower question under the same words: say so.
+
 NO MATCH prints DID YOU MEAN pointers — pointers for a second query, never an answer.
 
 Posture: `query TERM --posture resist` when the user is the one RESISTING the provision. The
@@ -374,7 +212,7 @@ saying so: pass that NOTE on. `--brief` on `query` and `vendor` shortens the ven
 precedent lists and keeps every figure, warning and caveat. `vendor NAME` may end with
 PUBLIC-BUYER CASES: counts of named cases and the command that prints them, never a rate.
 
-Exit codes: 2 = no match (out-of-corpus path, rule 3), 3 = ambiguous (ask the one question),
+Exit codes: 0 also covers the LENSES list above; 2 = no match (out-of-corpus path, rule 3), 3 = ambiguous (ask the one question),
 4 = insufficient evidence (rule 2), 5 = `brief` with at least one row that could not be stated.
 
 `--json` on `query`, `check`, `brief` and `compare` emits a structured payload with the same gates and exit
@@ -481,57 +319,9 @@ kept in the user's browser. Hand it over when the user asks for a dashboard, wor
 something to explore or keep open during a negotiation — it is a file to give them, not a
 replacement for the market read in chat.
 
-Finding one's way: the top bar holds four sections named for what the user came to do
-(Overview, Provisions, Counterparties, Signed deals), the ask-bar and the deal sheet. The
-ask-bar is the one search: as the user types it lists provisions (each with its gated figure),
-issues, vendors and signed agreements, names a known gap, and can send every match to the map;
-empty, it lists what was opened last. The Overview is an atlas: one card per issue, each dot
-one provision in its own source placed by prevalence (nothing averaged), filtered by deal
-type, followed by the pairs of sources that read the same concept and land in different
-bands. Provisions is the map beside a reading pane: filter by deal type and by question (is
-it there, how much, which form), group by issue or by source (inside an issue, still one
-source at a time), fold groups, and add any row to the deal sheet with its "+". A provision
-page gives the figure first, with what qualifies it directly beneath, then the same point in
-other sources on one scale in separate rows, then slices, named cases and language. Keys:
-`/` search, `J`/`K` next and previous provision, `A` add to the sheet, `S` switch sides, `G`
-map, `D` deal sheet, `H` overview, `?` the list. On a phone the map has its own address and
-a page replaces it. The page's name is the way home: it clears the deal type, the question
-and the filter.
-
-Beyond the map and the reading pane the page has these working views, all navigation over the
-same gated payload (`data/workbench.yaml` lays them out; none adds a figure):
-
-- **Issues** — a reading list per issue (liability, term and renewal, data and AI, MAE, ...):
-  every position that bears on it, source by source. An issue is not a concept grouping: its
-  positions are never averaged or compared as estimates (that join is `concepts.yaml`).
-- **Counterparties** — a table of the vendors (terms against the customer by leverage, terms
-  already on the customer's side, whether a signed deal is on file, when the terms were read;
-  sortable, filterable); a page per vendor; two to four vendors' paper side by side beside the
-  market figure, optionally only where they differ; and "Build a deal sheet from this paper",
-  which opens a deal named for the vendor holding every term its paper puts against the
-  customer, each on the side the customer would take. The counts are of terms in one paper,
-  never a score.
-- **Signed deals** — a grid of the executed contracts against their fields, one field
-  group at a time, with filters; a page per agreement (facts, notable terms, departures, each
-  field with its signed wording and the same vendor's opening position); a side-by-side
-  comparison of two to four agreements, optionally only where they differ; and "What moved in
-  signing", the `moves` view: each recorded difference between a signed agreement and the same
-  vendor's opening paper, point by point, with the signed wording. Cases, never counted: the
-  page shows no tally of them.
-- **Ladder** — on a magnitude, the focal values ordered from the user's best to worst once
-  they say which direction favours them, each labelled reach, ordinary or concession. The
-  zones are the same placement `check` makes; only the direction is the user's. The focal
-  values are also ticks on the distribution's axis.
-- **Issues list** — paste a list, one issue per line; each line goes through the ask-bar's
-  search and known-gap check. A line that names a provision or an alias is ticked; a looser
-  match is shown unticked; each source that measures the point is offered as a choice, the
-  user's deal type first. The ticked ones go to a deal sheet. A match points at a provision to read; it is not a
-  reading of the user's clause (that is `review_contract.py`).
-- **Deal sheet** — several named deals; per issue, our number and theirs each placed against
-  the market, and free-text notes; export as a formatted table for Word or as Markdown (the browser's own print still lays the
-  sheet out for paper).
-Every figure shows its corpus's vintage beside it, and a corpus whose documents stop four or
-more years back is marked "Dated" (computed in the page at viewing time).
+What each view holds, how the user finds their way and the keys are in
+`references/workbench-guide.md`: read it when the user asks what the page can do or where
+something is. Every view is navigation over the same gated payload; none adds a figure.
 
 ```bash
 python3 scripts/build_workbench.py                 # rebuild after any index change
@@ -633,8 +423,12 @@ python3 "$R" review --run "$RUN" [--nda-lens general|m-and-a] [--stratum S] [--b
 2. **Read.** Follow `READ.md` and each rubric to the letter: every line of the text, quotes
    copied character for character, the rubric's own JSON shape. Do not adapt a rubric, answer
    from what such agreements usually say, or fill a field you did not read for. Where you can
-   start subagents, give each rubric to its own reader. A services agreement has five rubrics,
-   an NDA two; a rubric left unread is reported as not read, never guessed. **Read the first
+   start subagents, give each rubric to its own reader. A services agreement has sixteen rubrics,
+   an NDA two. The first five of a services agreement are the core review; the other eleven widen
+   it to the later readings (payment, indemnity and acceptance, non-disparagement, early
+   termination and change of control, transition assistance, the rare clauses, licence grants,
+   renewal notice, the two security and operations readings, force majeure). Read all sixteen unless the user
+   asks for a quick pass; a rubric left unread is reported as not read, never guessed. **Read the first
    rubric `READ.md` lists first and run `review` once before the rest:** it says what the
    document is, so exit 3 stops an out-of-lens document before the other readings are spent,
    and until it is read nothing is compared (exit 2). `prompts/<key>.md` is each rubric's
@@ -664,6 +458,13 @@ Reporting rules, on top of the hard rules above:
   or "should be changed". Whether a departure matters, and for whom, is the user's call.
 - **Every 'unusual to lack' is a prompt to read, not a finding of fact.** 'Absent' has no
   quote behind it. Pass on the SCREEN lines and tell the user to check them.
+- **A floor never makes a term unusual to have.** Step-in and the two benchmarking terms are
+  keyword-screened floors (the screen is known to miss most step-in rights, and benchmarking is rare):
+  the report prints "at least X% have it (a floor)" and flags only their absence where the
+  floor itself is at or above 60%. Relay "at least".
+- **The later readings carry their reading's name** (`payment.payment_period`,
+  `coc-tfc-mfn.change_of_control`): the first rubric reads some of the same terms under CUAD's
+  wider definitions, and both lines are shown. Prefer the later, narrower one and say why.
 - **LOW-CONFIDENCE READINGS flag nothing.** The reader failed its 90% check on those terms
   (nine of the seventeen NDA statements; seven CUAD categories). Show the call and the
   expert-annotated figure, and say the call needs a person.
@@ -698,67 +499,11 @@ engine prints this caveat automatically — do not strip it when summarizing.
 
 ## Step 3 — Rebuild (only when asked)
 
-Per-corpus builders emit schema-1.2 fragments (each corpus declares its measurement kind;
-`merge_indexes.py` hard-fails on a fragment without one, and on a 1.1 fragment — rebuild it):
-
-```bash
-python3 scripts/build_index_contractnli.py --data-dir DIR --out /tmp/cnli.yaml
-python3 scripts/build_index_cuad.py --cuad-json CUADv1.json --out /tmp/cuad.yaml
-python3 scripts/build_index_vendor.py --corpus data/vendor-corpus.yaml --out /tmp/vendor.yaml
-python3 scripts/build_index_cap_classes.py --cuad-json CUADv1.json --out /tmp/caps.yaml \
-    --audit data/cap-class-audit.json
-python3 scripts/build_index_maud.py --maud-csv maud/data/raw/main.csv --out /tmp/maud.yaml
-python3 scripts/build_index_ledgar.py --jsonl sec_corpus_2016-2019.jsonl --out /tmp/ledgar.yaml \
-    --audit data/ledgar-audit.json --cuad-json CUADv1.json     # 1.4 GB raw file, ~2 min
-python3 scripts/merge_indexes.py /tmp/cnli.yaml /tmp/cuad.yaml /tmp/vendor.yaml /tmp/caps.yaml \
-    /tmp/maud.yaml /tmp/ledgar.yaml --out data/market-index.yaml
-# the seventeen EDGAR corpora are not fragments: splice them into the merged index, or it ships 171 short
-python3 scripts/build_index_merger_edgar.py build --from-readings --into data/market-index.yaml
-python3 scripts/build_index_ex10_edgar.py build --into data/market-index.yaml
-python3 scripts/build_index_ex10_terms.py build --into data/market-index.yaml   # after the line above: it reads that lens's relationships
-python3 scripts/build_index_ex10_clauses.py build --into data/market-index.yaml
-python3 scripts/build_index_ex10_payment.py build --into data/market-index.yaml
-python3 scripts/build_index_ex10_indemnity.py build --into data/market-index.yaml
-python3 scripts/build_index_ex10_nondisparagement.py build --into data/market-index.yaml
-python3 scripts/build_index_ex10_coc_tfc_mfn.py build --into data/market-index.yaml
-python3 scripts/build_index_ex10_excl_uncap_transition.py build --into data/market-index.yaml
-python3 scripts/build_index_ex10_rare_clauses.py build --into data/market-index.yaml
-python3 scripts/build_index_ex10_licences.py build --into data/market-index.yaml
-python3 scripts/build_index_ex10_renewal_notice.py build --into data/market-index.yaml
-python3 scripts/build_index_ex10_tech_gaps.py build --into data/market-index.yaml
-python3 scripts/build_index_ex10_tech_gaps_2.py build --into data/market-index.yaml
-python3 scripts/build_index_nda_edgar.py build --into data/market-index.yaml
-python3 scripts/build_index_private_edgar.py build --into data/market-index.yaml
-python3 scripts/build_index_licdist_edgar.py build --into data/market-index.yaml
-python3 scripts/query_market.py validate    # expect 355 positions across 23 corpora (124 vendors; 275 EX-10 relationships)
-python3 scripts/build_exemplars_acord.py --acord-dir "ACORD Dataset & ReadMe (external)"
-python3 scripts/build_workbench.py          # the shipped workbench must follow the index
-python3 scripts/rebuild_check.py            # the whole recipe in a scratch copy, compared with what is shipped
-python3 -m unittest discover tests          # gates still hold; workbench matches the index
-```
-
-`merge_indexes.py` writes only the fragments it is given, so the seventeen `build --into` lines are
-part of every re-merge. All seventeen run from committed files with no network: `--from-readings` takes
-the merger answers from `data/edgar-merger-readings.yaml`; without it the merger build
-re-reads all 612 exhibits (EDGAR cache or network, declared contact required).
-
-`tests/test_data.py` is the data audit: it recomputes every prevalence and Wilson interval,
-checks that denominators plus reported exclusions account for every document, checks strata,
-quartiles and focal tables against each other, checks vendor-record integrity (quote on every
-`present`, no `absent` from a truncated read), and rebuilds the vendor fragment from
-`vendor-corpus.yaml`. Set `MPL_CNLI_DIR`, `MPL_CUAD_JSON` and `MPL_MAUD_CSV` to the raw
-corpora to also rebuild the expert-annotated positions from source and require an exact match.
-
-Raw corpora are fetchable via GitHub raw routes (raw.githubusercontent.com — verified working
-where codeload tarballs 403 behind some session gateways): ContractNLI as
-`stanfordnlp/contract-nli` gh-pages `resources/contract-nli.zip`; CUAD as
-`TheAtticusProject/cuad` `data.zip` (contains `CUADv1.json`); MAUD as `TheAtticusProject/maud`
-`data.zip` (contains `data/raw/main.csv`). Each
-builder hard-fails unless it sees the exact published corpus size (607 / 510 / 153). The CUAD builder
-also writes a `.audit.json` of sampled magnitude parses — re-audit it manually after any parser
-change and update the spot-audit calibration note. Bump this skill's version (the Version section below, mirrored
-in `CHANGELOG.md`) on any release that changes shipped data, positions or engine
-behaviour; bump the INDEX schema version only when the index format itself changes.
+Read `references/rebuild-recipe.md` and run it in order: the six fragment builders, the merge,
+the eighteen `build --into` splices (the merge writes only the fragments it is given, so they
+are part of every re-merge), then `validate`, the workbench build, `rebuild_check.py` and the
+tests. Expect 363 positions across 24 corpora. Bump the Version section below (mirrored in
+`CHANGELOG.md`) on any release that changes shipped data, positions or engine behaviour.
 
 ## Integration notes
 
@@ -782,55 +527,16 @@ installed, skip its note and say plainly that the neighbouring job is outside th
 
 ## Version
 
-Canonical version for this skill: **v0.31.0**. `CHANGELOG.md` is the record of every
+Canonical version for this skill: **v0.33.0**. `CHANGELOG.md` is the record of every
 release (what changed, and the figures that moved) and must not contradict this line; read it
 there when the history matters, not here.
 
-- **v0.31.0** — first tagged public release; 234 -> 279 positions across 12 corpora.
-  Single-contract review (`review_contract.py`: one agreement read under the index's rubrics
-  and set beside its figures); private-target deal terms (`edgar-pd-*`, corpus
-  `edgar-private-deals-2022`); signed-agreement clauses, residuals and data terms; every vendor
-  record verified against its text; licence `AGPL-3.0-only`; the not-legal-advice line in
-  every output format.
-- **v0.30.0** — signed technology terms; 209 -> 234 positions, nothing else moved. The 155
-  technology relationships were read again in full for cap structure, basis and multiple,
-  carve-outs, super-cap, indemnity scope, breach notice and service levels (`edgar-tech-*`,
-  corpus `edgar-ex10-tech-terms-2022`). Cap structure is checked against the CUAD cap layer
-  (98% on 50 blind contracts); every other field only by a second independent reader.
-- **v0.29.0** — counterparty view; no figure moved. `vendor NAME` reads one vendor's public
-  terms against the market from the customer's seat (push, already on your side, numbers,
-  what they signed beside their opening paper); `moves` lists every field where a signed
-  agreement differs from the same vendor's opening paper. The workbench has a page for each
-  of the 124 vendors.
-- **v0.28.0** — retrieval only; no figure moved. Known gaps: 31 provisions the index does not
-  measure answer KNOWN GAP with the reason and the nearest (different) positions, in `query`,
-  `check`, `brief`, `--json` (`known_gap`) and the workbench; `gaps` lists them. Matching is
-  by whole words ("venue" no longer reaches revenue sharing), and a gap outranks a weaker
-  match ("termination for cause" no longer returns the convenience figure). New vocabulary for
-  consequential damages, take-or-pay, service levels, the MAE by name and others.
-- **v0.27.0** — two lenses grown past their gates; still 209 positions. (1) Vendor corpus
-  68 -> 113: 45 vendors harvested live with their SLA and DPA read (34 enterprise agreements,
-  18 AI products). Enterprise 15 -> 49, AI providers 26 -> 44, vendors with a quantified SLA
-  14 -> 40: the enterprise and AI-provider strata and the four SLA detail positions now
-  report. Every vendor figure moved. (2) `edgar-ex10-*` 64 -> 275 relationships (technology
-  32 -> 155), from two wider EDGAR searches by agreement name; corpus id is now
-  `edgar-ex10-2022`, with strata `found-by-dpa` and `found-by-title`. The reader check is now
-  100 CUAD contracts in two blind draws: `edgar-ex10-termination-for-convenience` is WITHDRAWN
-  (89% pooled, under the 90% rule) and `edgar-ex10-minimum-commitment` is added (90%).
-- **v0.26.1** — no figure changed. Every 2022-onward EDGAR position now carries its twin's
-  aliases (a shared phrasing resolves AMBIGUOUS with both lenses in view); a LENS DIVERGENCE
-  line, `lens_divergence` in `--json`, a `brief` flag and a workbench callout name a sibling
-  lens that makes a different call. Workbench: phone pages no longer scroll sideways, and the
-  negotiated agreements sit under the Commercial contracts tab.
-- **v0.26.0** — deal NDAs and four more merger questions; 192 -> 209 positions, nothing else
-  changed. (1) `edgar-nda-*` (corpus `edgar-nda-tender-2022`, `model-extracted`): 143
-  confidentiality agreements filed in tender offers 2022-2026, strata `mutual`, `one-way`,
-  `filed-2022`, `filed-2025`. Eight ContractNLI hypotheses (`edgar-nda-3`, `-8`, `-10`, `-11`,
-  `-12`, `-13`, `-15`, `-18`), each at 90% or more agreement with ContractNLI's annotators on 50
-  documents read blind; nine withheld. `edgar-nda-standstill`, `edgar-nda-term-stated` and three
-  period distributions (`-standstill-magnitude`, `-employee-non-solicit-magnitude`,
-  `-term-magnitude`, in months) have NO expert check: say "quote-audited extraction" when
-  quoting them. The population is public-company M&A, not ordinary commercial NDAs: never
-  offer these figures as market for a commercial NDA without saying so. (2) `edgar-ma-tail-period`,
-  `edgar-ma-specific-performance`, `edgar-ma-knowledge-definition`, `edgar-ma-mae-taken-as-whole`:
-  categorical, pattern-read over the 612 merger agreements, each at 95% or more against MAUD.
+- **v0.33.0** — 355 -> 363 positions across 24 corpora; no existing count moved. Every exhibit of the 275 signed services and technology relationships read whole: force majeure and its details and concrete security obligations are indexed; four keyword-screened readings have a measured recall of 80% or more and are no longer floors (step-in, at 37%, and benchmarking stay floors); change control stays withheld. `review_contract.py` reads sixteen services rubrics.
+- **v0.32.0** — 279 -> 355 positions across 23 corpora; no older figure restated. Eleven later readings of the signed agreements and the licence and distribution lens; confidence graded by validation and screened readings read as floors; filed-agreement strata by year signed, filer side, omitted terms, filer industry and filer size; `query --context` and the LENSES gate; `review_contract.py` reads all fifteen services rubrics; per-lens routing, the workbench guide and the rebuild recipe moved to `references/`.
+- **v0.31.0** — first tagged public release; 234 -> 279 positions across 12 corpora: single-contract review, private-target deal terms, signed-agreement clauses, residuals and data terms; licence `AGPL-3.0-only`.
+- **v0.30.0** — signed technology terms (`edgar-tech-*`); 209 -> 234 positions, nothing else moved.
+- **v0.29.0** — counterparty view (`vendor NAME`, `moves`); no figure moved.
+- **v0.28.0** — retrieval only: known gaps and whole-word matching; no figure moved.
+- **v0.27.0** — vendor corpus 68 -> 113 and `edgar-ex10-*` 64 -> 275 relationships; every vendor figure moved; `edgar-ex10-termination-for-convenience` withdrawn.
+- **v0.26.1** — every 2022-onward EDGAR position carries its twin's aliases; LENS DIVERGENCE; no figure changed.
+- **v0.26.0** — deal NDAs (`edgar-nda-*`) and four more merger questions; 192 -> 209 positions.

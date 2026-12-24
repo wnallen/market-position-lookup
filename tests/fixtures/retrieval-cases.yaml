@@ -1,0 +1,65 @@
+# What a lawyer's phrasing must resolve to. tests/test_engine.py (Retrieval) runs every row.
+# A row is: term, optional context (query --context), gate, and positions.
+#   gate OK         one position, `is` names it
+#   gate LENSES     several lenses on one provision (exit 0); `is` lists them all
+#   gate AMBIGUOUS  several different positions (exit 3); `has` must be among them and `not`
+#                   must not be
+#   gate KNOWN_GAP  no position; `gap` names the entry in data/coverage-gaps.yaml
+#   gate NO_MATCH   nothing
+# Add a row when a phrasing is found to land badly, with the fix. A row is a claim about
+# retrieval only: no figure appears here.
+cases:
+  - {term: non-compete, gate: OK, is: [cuad-non-compete]}
+  - {term: termination for convenience, gate: OK, is: [cuad-termination-for-convenience]}
+  - {term: most favored nation, gate: OK, is: [cuad-most-favored-nation]}
+  - {term: source code escrow, gate: OK, is: [cuad-source-code-escrow]}
+  - {term: AI training on customer data, gate: OK, is: [vendor-customer-data-training]}
+  - {term: price increase cap, gate: OK, is: [vendor-renewal-price-increase-cap]}
+  - {term: limitation period for claims, gate: OK, is: [edgar-ex10-limitation-period]}
+  - {term: standstill period, gate: OK, is: [edgar-nda-standstill-magnitude]}
+  - {term: net 30 payment terms, gate: OK, is: [edgar-ex10-payment-period-magnitude]}
+  - {term: sla service credit cap, gate: OK, is: [vendor-sla-max-credit-magnitude]}
+  # a short alias inside a longer term does not answer for the whole term
+  - {term: indemnification for IP infringement, gate: AMBIGUOUS,
+     has: [vendor-vendor-ip-indemnity, edgar-tech-supplier-ip-indemnity], not: [ledgar-indemnification]}
+  - {term: uncapped liability for data breach, gate: OK,
+     is: [edgar-tech-cap-carveout-data-protection-security]}
+  - {term: price increase on renewal, gate: AMBIGUOUS,
+     has: [vendor-renewal-price-increase-cap, edgar-ex10-fee-increase]}
+  # one provision seen through several corpora is an answer, not a question
+  - {term: governing law, gate: LENSES,
+     is: [cuad-governing-law, vendor-governing-law, edgar-nda-governing-law]}
+  - {term: SLA uptime, gate: LENSES, is: [vendor-sla-uptime-magnitude, edgar-tech-sla-uptime-magnitude]}
+  - {term: insurance requirements, gate: LENSES, is: [cuad-insurance, edgar-ex10-insurance]}
+  - {term: reverse engineering, gate: LENSES, is: [nda-11, edgar-nda-11]}
+  # different questions under one phrase stay a question
+  - {term: IP indemnity, gate: AMBIGUOUS,
+     has: [vendor-vendor-ip-indemnity, vendor-output-ip-indemnity, edgar-tech-supplier-ip-indemnity]}
+  - {term: termination for cause, gate: AMBIGUOUS,
+     has: [vendor-customer-termination-for-cause, edgar-ex10-termination-for-breach],
+     not: [cuad-termination-for-convenience]}
+  - {term: cure period, gate: AMBIGUOUS, has: [vendor-cure-period, edgar-ex10-cure-period-magnitude]}
+  - {term: force majeure, gate: AMBIGUOUS, has: [ledgar-force-majeure, maud-mae-carveout-war-fm, edgar-ex10-force-majeure],
+     not: [edgar-ex10-force-majeure-mutual, edgar-ex10-force-majeure-termination-magnitude]}
+  - {term: force majeure, context: signed, gate: OK, is: [edgar-ex10-force-majeure]}
+  # the context narrows the candidates
+  - {term: governing law, context: services, gate: LENSES, is: [cuad-governing-law, vendor-governing-law]}
+  - {term: governing law, context: nda, gate: OK, is: [edgar-nda-governing-law]}
+  - {term: IP indemnity, context: signed, gate: OK, is: [edgar-tech-supplier-ip-indemnity]}
+  - {term: force majeure, context: ma, gate: OK, is: [maud-mae-carveout-war-fm]}
+  - {term: liability cap, context: vendor, gate: AMBIGUOUS,
+     has: [vendor-liability-cap, vendor-cap-basis], not: [cuad-cap-on-liability]}
+  # a match outside the context gives way to its sibling lens inside it
+  - {term: auto renewal, context: signed, gate: OK, is: [edgar-ex10-renewal-term]}
+  - {term: audit rights, context: signed, gate: OK, is: [edgar-ex10-audit-rights]}
+  - {term: notice period for non-renewal, context: vendor, gate: OK, is: [vendor-renewal-notice-magnitude]}
+  # and with no sibling there, what matched elsewhere is shown
+  - {term: non-compete, context: nda, gate: OK, is: [cuad-non-compete]}
+  # gaps and misses
+  # read whole on 2026-12-24: no longer gaps
+  - {term: force majeure events, gate: OK, is: [edgar-ex10-force-majeure-epidemic-named]}
+  - {term: security safeguards, gate: OK, is: [edgar-ex10-security-obligations]}
+  - {term: change control procedure, gate: KNOWN_GAP, gap: change-control}
+  - {term: penetration testing, gate: KNOWN_GAP, gap: security-audit}
+  - {term: indemnity cap amount, gate: KNOWN_GAP, gap: indemnity-cap-amount}
+  - {term: zzz nonsense term, gate: NO_MATCH}

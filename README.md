@@ -42,6 +42,7 @@ mounted under `/mnt/skills` the skill finds its own scripts by it. Elsewhere it 
 Q=scripts/query_market.py
 python3 $Q query "non-solicit"                       # ambiguous by design: lists each lens with its figure
 python3 $Q query nda-18 --stratum sec-filed          # the full market read
+python3 $Q query "audit rights" --context signed     # one kind of agreement: nda | vendor | signed | services | licence | ma
 python3 $Q query cuad-most-favored-nation --posture resist   # read it from the resisting side
 python3 $Q check cuad-renewal-notice-magnitude "45 days"     # is THIS number market?
 python3 $Q check vendor-governing-law NY                     # or THIS formulation ("NY", "English law")
@@ -73,7 +74,10 @@ absent and at or above 60%; a number outside p25 to p75). Terms on which the rea
 calibration are shown but never flagged, and every "unusual to lack" is screened by keyword
 because an absence has no quote behind it. The first rubric says what the document is: read it
 first, since nothing is compared without it and a document outside the lenses is refused on it
-alone. An NDA is read against deal NDAs where the reading finds a standstill, otherwise against
+alone. A services or technology agreement has sixteen rubrics: the first five are the core
+review, the other eleven the later readings (payment, indemnity and acceptance, licence grants,
+renewal notice, force majeure and the rest), reported under their reading's name; a keyword-screened floor is
+printed as "at least X%" and never makes a term unusual to have. An NDA is read against deal NDAs where the reading finds a standstill, otherwise against
 NDAs at large, unless `--nda-lens` says which. Text and markdown carry the same caveats. Each quote names the clause it sits in (and the page
 of a PDF); a .docx's automatic clause numbers, which Word keeps out of the text, are rebuilt
 from its numbering. The report is in plain words, with the index's ids under `--ids`. A run
@@ -351,11 +355,12 @@ page still matches the index.
 - **Whose filing, and what was left out:** two covariates of a filed exhibit that no rubric
   reads split every position of the same fourteen corpora (`scripts/edgar_covariates.py`).
   `filer-is-customer` and `filer-is-supplier` say which party put the agreement on EDGAR, worked
-  out from the names the readings hold by three fixed rules (the filer's name matches one party;
-  its first distinctive word does; or the other party is a university or public body): 125
-  against 66 of the 275 services and technology relationships (84 not placed) and 106 against
-  60 of the 242 licence and distribution relationships (76 not placed). A filer that is a parent
-  under an unrelated name stays unplaced: nothing is placed from recall of who owns whom. It is
+  out from the names the readings hold by four fixed rules (the filer's name matches one party;
+  its first distinctive word does; a former name or co-registrant on EDGAR's own record does; or
+  the other party is a university or public body): 130 against 68 of the 275 services and
+  technology relationships (77 not placed) and 109 against 62 of the 242 licence and
+  distribution relationships (71 not placed). A filer that is a parent under an unrelated name
+  stays unplaced: nothing is placed from recall of who owns whom. It is
   the seat the sample was drawn from, not a reading of whose paper it is or whom a term favours.
   `terms-omitted` and `filed-in-full` say whether the filer left terms out under Item
   601(b)(10)(iv): each of the 646 exhibits was fetched once and its omission marks and legend
@@ -365,7 +370,26 @@ page still matches the index.
   agreements 78% against 36%), so the split shows two populations, not an effect of omission;
   for a NUMBER it is a warning that the values on file are the ones filers chose to show.
   Early termination for convenience is 70% where the customer filed and 47% where the supplier
-  did; late-payment interest 58% against 34%.
+  did; late-payment interest 58% against 34% (as measured on 2026-12-23, before the former-name
+  rule placed 20 more exhibits; `query` prints the current split).
+  `filer-industry-technology`, `filer-industry-life-sciences` and `filer-industry-other` split
+  the same positions by the industry code EDGAR holds for the filer
+  (`data/edgar-filer-profile.yaml`, one filing header a filer; 481 of 492 filers have a code):
+  70, 59 and 141 of the 275 services and technology relationships and 22, 130 and 85 of the
+  242 licence and distribution relationships. It is the filer's industry, not the agreement's
+  subject. Twenty-two presence figures differ by 15 points or more between two groups of 30 or
+  more: IP ownership assignment is 81% where a life sciences company filed and 44% where a
+  technology company did; insurance in licence and distribution agreements 79% against 40%
+  elsewhere.
+  `filer-size-large` and `filer-size-smaller` split them by the filer category EDGAR lists
+  today (`category` in the same file, from EDGAR's submissions record; 446 of 492 filers have
+  one): 39 relationships filed by a large accelerated filer against 201 by a smaller reporting
+  company, non-accelerated filer or emerging growth company, of 275 (35 in neither), and 23
+  against 183 of 242. A contract is material more easily to a small company, and the split
+  shows it: five in six placed relationships come from the smaller group. Nineteen presence
+  figures differ by 15 points or more between the two: a dispute escalation step 74% against
+  30%, audit rights 90% against 59%, a right to withhold disputed amounts 72% against 45%. It
+  is today's category, not the filer's size at signing, and never the other party's.
 - **Measurement kinds (schema 1.2):** every corpus declares how its numbers were measured —
   `expert-annotated` (ContractNLI, CUAD, cap layer, MAUD), `model-extracted` (vendor corpus),
   `census` (estate), `declared` (LEDGAR: a contract counts only when it HEADS a paragraph
@@ -500,6 +524,7 @@ market-position-lookup/               # the repository, named for the skill
 │   ├── edgar-licdist-manifest.yaml   # 1,534 EX-10 exhibits found by the name of a licence or distribution agreement: title, family, duplicates
 │   ├── edgar-licdist-readings.yaml   # the model readers' answers and quotes for 269 licence and distribution exhibits
 │   ├── edgar-exhibit-redaction.yaml  # omission marks and legends counted in the filed text of those 646 exhibits
+│   ├── edgar-filer-profile.yaml      # industry code, former names, co-registrants and current filer category of their 492 filers, from EDGAR
 │   ├── licdist-calibration-readings.yaml # the same readers on 94 CUAD licence and distribution contracts, beside CUAD's expert labels
 │   ├── licdist-reader-audit.json     # per-field agreement with CUAD, pooled and by draw: which fields passed
 │   ├── licdist-yes-check.yaml        # every "yes" behind two lean-high licdist fields, reread from its quote: clear, arguable or not
@@ -533,6 +558,8 @@ market-position-lookup/               # the repository, named for the skill
 │   ├── ex10-tech-gaps-audit.json     # second-reader agreement and the whole-text check per term; what was indexed and withheld
 │   ├── edgar-ex10-tech-gaps-2-readings.yaml # the same for step-in, benchmarking, change control and IP warranty: 250 screened, 60 twice, 20 whole
 │   ├── ex10-tech-gaps-2-audit.json   # second-reader agreement and the whole-text check per term; what was indexed and withheld
+│   ├── edgar-ex10-whole-readings.yaml # every exhibit of the 275 relationships read whole under three rubrics (295), and 60 read whole twice
+│   ├── ex10-whole-read-audit.json    # second-reader agreement per term, and the recall of the two screened readings against the whole one
 │   ├── edgar-nda-residuals-readings.yaml # the 143 deal NDAs read again for residuals, with 30 blind second readings
 │   ├── vendor-reharvest.yaml         # vendors re-read from their current documents: batches, readings and what moved
 │   ├── vendor-tranche.yaml           # vendors added on 2026-12-20: both readings, the adjudication, what was not obtained
@@ -542,6 +569,9 @@ market-position-lookup/               # the repository, named for the skill
 │   ├── cuad-parse-audit.json         # sampled magnitude parses for manual re-audit
 │   └── cap-class-audit.json          # sampled cap-structure classifications for re-audit
 ├── references/
+│   ├── lens-routing.md               # per lens: which positions answer which question, and what to say beside the figure (SKILL.md Step 1)
+│   ├── workbench-guide.md            # what each view of the workbench holds
+│   ├── rebuild-recipe.md             # the whole rebuild, in order
 │   ├── private-deal-reading-rubric.md # the fixed rubric for the private-deal readers
 │   ├── nda-reading-rubric.md         # the fixed rubric for the NDA readers (ContractNLI hypotheses verbatim)
 │   ├── ex10-reading-rubric.md        # the fixed rubric the model readers followed (CUAD definitions verbatim)
@@ -560,6 +590,7 @@ market-position-lookup/               # the repository, named for the skill
 │   ├── ex10-renewal-notice-rubric.md # the fixed rubric for the notice period to stop or exercise a renewal, and its days
 │   ├── ex10-tech-gaps-rubric.md      # the fixed rubric for data residency, security standards and safeguards, and business continuity
 │   ├── ex10-tech-gaps-2-rubric.md    # the fixed rubric for step-in, benchmarking, change control and the IP non-infringement warranty
+│   ├── ex10-force-majeure-rubric.md  # the fixed rubric for force majeure, read from the whole exhibit
 │   ├── nda-residuals-rubric.md       # the fixed rubric for residuals in the deal NDAs
 │   ├── adjudication-rubric.md        # the rubric the two adjudicators followed on reader-vs-expert disagreements
 │   ├── vendor-harvest-protocol.md    # per-vendor harvest + extraction rubric
@@ -590,6 +621,7 @@ market-position-lookup/               # the repository, named for the skill
     ├── build_index_ex10_renewal_notice.py # the screened renewal-notice reading, checked on all of CUAD with its days: prepare | collect | build
     ├── build_index_ex10_tech_gaps.py # the screened residency, security and continuity reading, no expert label: prepare | collect | build
     ├── build_index_ex10_tech_gaps_2.py # the same machinery for step-in, benchmarking, change control and IP warranty
+    ├── build_index_ex10_whole_read.py # every exhibit read whole: force majeure, security obligations, and the screens' recall: prepare | collect | build
     ├── build_index_nda_residuals.py  # the residuals reading of the deal NDAs: prepare | collect (build_index_nda_edgar.py builds it)
     ├── vendor_dpa_terms.py           # the vendors' DPAs read for their terms: prepare | collect (first reading, and the seeded second)
     ├── rebuild_check.py              # the whole rebuild recipe in a scratch copy, compared with the shipped index and audits
@@ -604,7 +636,7 @@ market-position-lookup/               # the repository, named for the skill
     ├── build_index_ledgar.py         # LEDGAR declared-prevalence fragment + CUAD calibration
     ├── personal_data.py              # keeps individuals out of exemplars and exhibit titles (pattern check)
     ├── edgar_client.py               # throttled, cached SEC EDGAR client (declared contact required)
-    ├── edgar_covariates.py           # filer side (from names) and omitted terms (counted in the filed text) as strata
+    ├── edgar_covariates.py           # filer side (from names), omitted terms (counted in the filed text), filer industry (SIC) and filer size (filer category) as strata
     ├── harvest_edgar.py              # lists, downloads, titles and de-duplicates an EDGAR exhibit population (network)
     ├── merger_reader.py              # pattern reader: MAE definition, interim covenants, tail period, specific performance, knowledge
     ├── vendor_sla_rescore.py         # prepare | collect | apply | show: the corpus-wide SLA re-score (obligation and remedy)
@@ -660,7 +692,7 @@ market-position-lookup/               # the repository, named for the skill
 
 Everything on the original roadmap has shipped; `CHANGELOG.md` is the record. Each row gives
 the counts as they stood at that release; later releases moved some (617 merger agreements
-are now 612, 31 known gaps are now 16, 40 vendors with an SLA are now 47). Methodology above
+are now 612, 31 known gaps are now 15, 40 vendors with an SLA are now 47). Methodology above
 has the current figures.
 
 | Item | Shipped | What it is |
@@ -679,19 +711,21 @@ has the current figures.
 | P8 and side layers | v0.16.0 | LEDGAR as a floor corpus; ACORD precedents; signed agreements |
 | SLA detail, named vendors | v0.17.0 | Vendors named behind every figure; DPAs and SLAs read; four SLA detail positions |
 | SEC-filed signed agreements | v0.18.0 | Ten EDGAR exhibits read as signed-agreement cases; EDGAR survey and client |
-| Evidence grade, screened floors and signing-year strata | Unreleased (2026-12-22) | No count or percentage moved. `CONFIDENCE` is HIGH only with an expert anchor: the 155 positions checked by a second model reader alone, or not checked, never print HIGH (36 did), and every read prints a `VALIDATION` line (`validation` in `--json`). Seven keyword-screened positions whose recall was tested on 0 to 4 agreements are read as floors, like LEDGAR's. "2022 onward" is the filing window, so the fourteen `EX-10` corpora carry the strata `signed-2022-plus` and `signed-pre-2022` (63 of 275 services and technology relationships were signed before 2022) and say "filed 2022 onward" in their names |
-| Filer-side and omitted-terms strata | Unreleased (2026-12-23) | No count or percentage moved. Every position of the fourteen filed-agreement corpora gains the strata `filer-is-customer`, `filer-is-supplier`, `terms-omitted` and `filed-in-full` (528 position-strata) and two calibration notes; `scripts/edgar_covariates.py` works the side out from names and counts omission marks in the filed text of all 646 exhibits |
-| Licence and distribution agreements, 2022 on | Unreleased (2026-12-21) | 269 `EX-10` licence, distribution, reseller and franchise exhibits model-read, every screened one within the word limit (242 relationships): 11 CUAD categories as `edgar-ld-*` positions (corpus `edgar-licdist-2022`), strata `licensing` and `distribution-reseller` by CUAD's title rule; reader checked blind on 94 CUAD contracts of the same families in two draws; eight categories withheld; four flagged as leaning high or low, and every yes of liquidated damages and IP ownership reread |
-| Indemnity terms and acceptance in signed agreements | Unreleased (2026-12-19) | The 275 relationships read again for an indemnity's own limit, the general cap, a basket, claim notice, late notice, control of the defence, consent to settle, an acceptance procedure, deemed acceptance and exit after repeated failure: 12 `edgar-ex10-*` positions (corpus `edgar-ex10-indemnity-acceptance-2022`); the acceptance gap closed and the indemnity-cap gap narrowed to amounts. Not yet part of `review_contract.py` |
-| Non-disparagement in signed agreements | Unreleased (2026-12-21) | The 275 relationships screened for a fixed word list and the passages read for a covenant on statements and whether it binds both: 2 `edgar-ex10-*` positions (corpus `edgar-ex10-nondisparagement-2022`); the screen and reader scored against CUAD's experts on all 510 contracts, and the CUAD-scope term withheld at 87% agreement. Not yet part of `review_contract.py` |
-| Early termination for convenience and change of control in signed agreements | Unreleased (2026-12-21) | The 275 relationships screened per term and the passages read for an early exit without cause (holder, scope, notice, fee) and a change-of-control trigger (and whether it gives a termination right): 7 `edgar-ex10-*` positions (corpus `edgar-ex10-coc-tfc-mfn-2022`); each term scored against CUAD's experts; MFN withheld at 71% sensitivity, and the whole-agreement scope share withheld at 90% second-reader agreement (just under the gate). Not yet part of `review_contract.py` |
-| Step-in, benchmarking and IP warranty in signed agreements | Unreleased (2026-12-22) | The 275 relationships screened and read for five terms no corpus labels: 7 `edgar-ex10-*` positions (corpus `edgar-ex10-tech-gaps-2-2022`); same checks as the security reading; change control withheld. Not yet part of `review_contract.py` |
-| Data residency, security standards and continuity in signed agreements | Unreleased (2026-12-22) | The 275 relationships screened and read for four terms no corpus labels: 7 `edgar-ex10-*` positions (corpus `edgar-ex10-tech-gaps-2022`); checked only by a second reader and a whole-text reading of 20 exhibits; concrete safeguards withheld. Not yet part of `review_contract.py` |
-| Renewal notice period in signed agreements | Unreleased (2026-12-22) | The 275 relationships screened and the passages read for the notice to stop or exercise a renewal: 3 `edgar-ex10-*` positions (corpus `edgar-ex10-renewal-notice-2022`), presence, auto-renewal share and days; checked against CUAD's experts on all 510, days included. Not yet part of `review_contract.py` |
-| Licence grants in signed agreements | Unreleased (2026-12-22) | The 275 relationships screened and the passages read for licence grants: 5 `edgar-ex10-*` positions (corpus `edgar-ex10-licences-2022`); each term scored against CUAD's experts on a random 250; non-transferable licence withheld at 89% agreement. Not yet part of `review_contract.py` |
-| Customer no-solicit, covenant not to sue and ROFR in signed agreements | Unreleased (2026-12-21) | The 275 relationships screened per term and the passages read for four rare CUAD clauses: 7 `edgar-ex10-*` positions (corpus `edgar-ex10-rare-clauses-2022`); each term scored against CUAD's experts on all 510 contracts; third-party beneficiary withheld at 89% agreement. Not yet part of `review_contract.py` |
-| Transition assistance in signed agreements | Unreleased (2026-12-21) | The 275 relationships screened per term and the passages read for exclusive dealing, uncapped liability and transition assistance: 2 `edgar-ex10-*` positions (corpus `edgar-ex10-excl-uncap-transition-2022`); exclusive dealing withheld at 75% CUAD specificity and uncapped liability at 42% CUAD sensitivity (CUAD's label also counts consequential-damages carve-outs). Not yet part of `review_contract.py` |
-| Payment terms in signed agreements | Unreleased (2026-12-19) | The 275 relationships read again for payment period, late-payment interest, withholding of disputed amounts, suspension for non-payment, taxes, withholding gross-up and fee increases: 10 `edgar-ex10-*` positions (corpus `edgar-ex10-payment-2022`); three known gaps closed. Not yet part of `review_contract.py` |
+| Evidence grade, screened floors and signing-year strata | v0.32.0 (2026-12-22) | No count or percentage moved. `CONFIDENCE` is HIGH only with an expert anchor: the 155 positions checked by a second model reader alone, or not checked, never print HIGH (36 did), and every read prints a `VALIDATION` line (`validation` in `--json`). Seven keyword-screened positions whose recall was tested on 0 to 4 agreements are read as floors, like LEDGAR's. "2022 onward" is the filing window, so the fourteen `EX-10` corpora carry the strata `signed-2022-plus` and `signed-pre-2022` (63 of 275 services and technology relationships were signed before 2022) and say "filed 2022 onward" in their names |
+| Signed agreements read whole: force majeure, security obligations, and the recall of the screens | v0.33.0 (2026-12-24) | All 295 exhibits of the 275 relationships read whole under three rubrics, 60 of them twice by a different model: 8 positions (corpus `edgar-ex10-whole-read-2022`). A force majeure clause is in 83% (227 of 275); of those, 90% excuse either party, 39% say payment is not excused, 56% name an epidemic or pandemic, 58% require notice, 44% give a right to terminate after a median 40 days (30 the commonest). Concrete security obligations are in 39% (51% of technology agreements). The keyword-screened readings keep their counts; against the whole reading they had found 81% (data residency), 85% (security standards), 91% (business continuity) and 93% (IP warranty) of the exhibits with the term, so those four are no longer floors. Step-in (37%) and benchmarking (too rare) stay floors; change control stays withheld (two whole readers agreed on 87%). No expert label exists for any of these. Known gaps 17 to 15 |
+| Deal context, one-provision answers and the review's later readings | v0.32.0 (2026-12-23) | No count or percentage moved. `query --context` narrows a term to one kind of agreement; candidates that are all lenses on one concept answer as `LENSES` (exit 0) instead of `AMBIGUOUS`; a short alias inside a longer term no longer answers for it; `tests/fixtures/retrieval-cases.yaml` holds what a phrasing must resolve to. Force majeure in commercial agreements is a known gap (17). Every position of the fourteen filed-agreement corpora gains three filer-industry and two filer-size strata (660 position-strata) and a former name or co-registrant places 20 more exhibits (`data/edgar-filer-profile.yaml`). `review_contract.py` reads the ten later lens groups: fifteen rubrics for a services agreement |
+| Filer-side and omitted-terms strata | v0.32.0 (2026-12-23) | No count or percentage moved. Every position of the fourteen filed-agreement corpora gains the strata `filer-is-customer`, `filer-is-supplier`, `terms-omitted` and `filed-in-full` (528 position-strata) and two calibration notes; `scripts/edgar_covariates.py` works the side out from names and counts omission marks in the filed text of all 646 exhibits |
+| Licence and distribution agreements, 2022 on | v0.32.0 (2026-12-21) | 269 `EX-10` licence, distribution, reseller and franchise exhibits model-read, every screened one within the word limit (242 relationships): 11 CUAD categories as `edgar-ld-*` positions (corpus `edgar-licdist-2022`), strata `licensing` and `distribution-reseller` by CUAD's title rule; reader checked blind on 94 CUAD contracts of the same families in two draws; eight categories withheld; four flagged as leaning high or low, and every yes of liquidated damages and IP ownership reread |
+| Indemnity terms and acceptance in signed agreements | v0.32.0 (2026-12-19) | The 275 relationships read again for an indemnity's own limit, the general cap, a basket, claim notice, late notice, control of the defence, consent to settle, an acceptance procedure, deemed acceptance and exit after repeated failure: 12 `edgar-ex10-*` positions (corpus `edgar-ex10-indemnity-acceptance-2022`); the acceptance gap closed and the indemnity-cap gap narrowed to amounts. Part of `review_contract.py` since 2026-12-23 |
+| Non-disparagement in signed agreements | v0.32.0 (2026-12-21) | The 275 relationships screened for a fixed word list and the passages read for a covenant on statements and whether it binds both: 2 `edgar-ex10-*` positions (corpus `edgar-ex10-nondisparagement-2022`); the screen and reader scored against CUAD's experts on all 510 contracts, and the CUAD-scope term withheld at 87% agreement. Part of `review_contract.py` since 2026-12-23 |
+| Early termination for convenience and change of control in signed agreements | v0.32.0 (2026-12-21) | The 275 relationships screened per term and the passages read for an early exit without cause (holder, scope, notice, fee) and a change-of-control trigger (and whether it gives a termination right): 7 `edgar-ex10-*` positions (corpus `edgar-ex10-coc-tfc-mfn-2022`); each term scored against CUAD's experts; MFN withheld at 71% sensitivity, and the whole-agreement scope share withheld at 90% second-reader agreement (just under the gate). Part of `review_contract.py` since 2026-12-23 |
+| Step-in, benchmarking and IP warranty in signed agreements | v0.32.0 (2026-12-22) | The 275 relationships screened and read for five terms no corpus labels: 7 `edgar-ex10-*` positions (corpus `edgar-ex10-tech-gaps-2-2022`); same checks as the security reading; change control withheld. Part of `review_contract.py` since 2026-12-23 |
+| Data residency, security standards and continuity in signed agreements | v0.32.0 (2026-12-22) | The 275 relationships screened and read for four terms no corpus labels: 7 `edgar-ex10-*` positions (corpus `edgar-ex10-tech-gaps-2022`); checked only by a second reader and a whole-text reading of 20 exhibits; concrete safeguards withheld. Part of `review_contract.py` since 2026-12-23 |
+| Renewal notice period in signed agreements | v0.32.0 (2026-12-22) | The 275 relationships screened and the passages read for the notice to stop or exercise a renewal: 3 `edgar-ex10-*` positions (corpus `edgar-ex10-renewal-notice-2022`), presence, auto-renewal share and days; checked against CUAD's experts on all 510, days included. Part of `review_contract.py` since 2026-12-23 |
+| Licence grants in signed agreements | v0.32.0 (2026-12-22) | The 275 relationships screened and the passages read for licence grants: 5 `edgar-ex10-*` positions (corpus `edgar-ex10-licences-2022`); each term scored against CUAD's experts on a random 250; non-transferable licence withheld at 89% agreement. Part of `review_contract.py` since 2026-12-23 |
+| Customer no-solicit, covenant not to sue and ROFR in signed agreements | v0.32.0 (2026-12-21) | The 275 relationships screened per term and the passages read for four rare CUAD clauses: 7 `edgar-ex10-*` positions (corpus `edgar-ex10-rare-clauses-2022`); each term scored against CUAD's experts on all 510 contracts; third-party beneficiary withheld at 89% agreement. Part of `review_contract.py` since 2026-12-23 |
+| Transition assistance in signed agreements | v0.32.0 (2026-12-21) | The 275 relationships screened per term and the passages read for exclusive dealing, uncapped liability and transition assistance: 2 `edgar-ex10-*` positions (corpus `edgar-ex10-excl-uncap-transition-2022`); exclusive dealing withheld at 75% CUAD specificity and uncapped liability at 42% CUAD sensitivity (CUAD's label also counts consequential-damages carve-outs). Part of `review_contract.py` since 2026-12-23 |
+| Payment terms in signed agreements | v0.32.0 (2026-12-19) | The 275 relationships read again for payment period, late-payment interest, withholding of disputed amounts, suspension for non-payment, taxes, withholding gross-up and fee increases: 10 `edgar-ex10-*` positions (corpus `edgar-ex10-payment-2022`); three known gaps closed. Part of `review_contract.py` since 2026-12-23 |
 | Single-contract review | v0.31.0 | `review_contract.py`: one services, technology or confidentiality agreement read under the index's own rubrics and set beside its figures; off-market by the whole interval only; a report, not a redline |
 | Private-target deal terms, 2022 on | v0.31.0 | 150 of 975 stock, equity and asset purchase agreements model-read at random: earn-out, escrows, R&W insurance, working-capital adjustment, seller non-compete, indemnity basket and cap, survival and its period: 10 `edgar-pd-*` positions |
 | Signed technology terms | v0.30.0 | The 155 technology relationships read again for cap structure, basis and multiple, carve-outs, super-cap, indemnities, breach notice and service levels, then (2026-12-06) for subcontracting control, security audit rights, audit reports and return or deletion of the customer's data at exit: 30 `edgar-tech-*` positions |

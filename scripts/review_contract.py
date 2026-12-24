@@ -83,6 +83,17 @@ import build_index_ex10_edgar as first  # noqa: E402
 import build_index_ex10_terms as terms  # noqa: E402
 import build_index_ex10_clauses as clauses  # noqa: E402
 import build_index_ex10_data_terms as data_terms  # noqa: E402
+import build_index_ex10_payment as payment  # noqa: E402
+import build_index_ex10_indemnity as indemnity  # noqa: E402
+import build_index_ex10_nondisparagement as nondisparagement  # noqa: E402
+import build_index_ex10_coc_tfc_mfn as coc  # noqa: E402
+import build_index_ex10_excl_uncap_transition as excl  # noqa: E402
+import build_index_ex10_rare_clauses as rare  # noqa: E402
+import build_index_ex10_licences as licences  # noqa: E402
+import build_index_ex10_renewal_notice as renewal_notice  # noqa: E402
+import build_index_ex10_tech_gaps as tech_gaps  # noqa: E402
+import build_index_ex10_tech_gaps_2 as tech_gaps_2  # noqa: E402
+import build_index_ex10_whole_read as whole_read  # noqa: E402
 import build_index_nda_edgar as nda  # noqa: E402
 import build_index_nda_residuals as residuals  # noqa: E402
 
@@ -106,12 +117,44 @@ RUBRICS = {
          "subprocessors, security audit, audit reports (its question 2 is superseded by data-return)"),
         ("data-return", "references/ex10-data-return-rubric.md",
          "return or deletion of the customer's data at exit"),
+        # the eleven later readings of the same 275 relationships (CORE_RUBRICS is the five above)
+        ("payment", payment.RUBRIC,
+         "payment period, late-payment interest, disputed amounts, suspension for non-payment, taxes, fee increases"),
+        ("indemnity", indemnity.RUBRIC,
+         "indemnities and their limits, claims procedure, acceptance of deliverables"),
+        ("non-disparagement", nondisparagement.RUBRIC, "non-disparagement"),
+        ("coc-tfc-mfn", coc.RUBRIC,
+         "early termination for convenience, change of control, most-favoured-nation"),
+        ("excl-uncap-transition", excl.RUBRIC, "exclusive dealing, uncapped liability, transition assistance"),
+        ("rare-clauses", rare.RUBRIC,
+         "customer no-solicit, third-party beneficiaries, covenant not to sue, rights of first refusal"),
+        ("licences", licences.RUBRIC, "licence grants: sublicensing, transfer, perpetual or irrevocable, affiliates"),
+        ("renewal-notice", renewal_notice.RUBRIC, "the notice to stop or exercise a renewal"),
+        ("tech-gaps", tech_gaps.RUBRIC,
+         "data residency, named security standards, security safeguards, business continuity"),
+        ("tech-gaps-2", tech_gaps_2.RUBRIC,
+         "step-in, benchmarking, publication of benchmark tests, change control, IP non-infringement warranty"),
+        ("force-majeure", whole_read.FM_RUBRIC,
+         "force majeure: who is excused, payment, epidemics, notice, the right to terminate and its period"),
     ),
     "nda": (
         ("nda", "references/nda-reading-rubric.md",
          "ContractNLI's seventeen statements, standstill, employee non-solicit, term"),
         ("residuals", "references/nda-residuals-rubric.md", "residuals"),
     ),
+}
+CORE_RUBRICS = 5      # services: the first five rubrics are the core review; the rest widen it
+# The later readings that share one shape: key -> (builder, {attribute holding a magnitude position:
+# (field, the number's key)}). Each builder gives FIELDS, SHORT (field -> position), CONDITIONAL
+# (a detail asked where the term is present) and reading_of.
+SCREENED = {
+    "coc-tfc-mfn": (coc, {"NOTICE": (coc.TFC, "notice_days")}),
+    "excl-uncap-transition": (excl, {}),
+    "rare-clauses": (rare, {}),
+    "licences": (licences, {}),
+    "renewal-notice": (renewal_notice, {"NOTICE": (renewal_notice.RN, "notice_days")}),
+    "tech-gaps": (tech_gaps, {"RTO": (tech_gaps.BC, "rto_hours")}),
+    "tech-gaps-2": (tech_gaps_2, {}),
 }
 OUTSIDE = {
     "services": {"goods-licence-other-commercial": "a supply, distribution, licence or other commercial "
@@ -480,7 +523,7 @@ rubric's JSON object, in exactly the shape the rubric gives, to the file named b
 - One rubric at a time; a reader per rubric, working apart, is better than one reader for all.
   `prompts/<key>.md` is that rubric's brief, complete with paths: hand it to a reader as it
   stands. `python3 scripts/review_contract.py status --run <this folder>` says what is left.
-- READ THE FIRST ROW FIRST, then run the command below before reading the rest. That rubric
+{"- The first " + str(CORE_RUBRICS) + " rows are the core review. The rows after them widen it to terms read later of the same" + chr(10) + "  agreements; any of them may be left unread, and `review` lists what was not read." + chr(10) if kind == "services" else ""}- READ THE FIRST ROW FIRST, then run the command below before reading the rest. That rubric
   says what kind of document this is: exit status 3 means it is outside what the review
   covers, and the other rubrics are not worth reading. Without it nothing is compared.
 
@@ -657,6 +700,8 @@ class Review:
              "hypothesis": p["hypothesis"]}
         if note:
             m["stratum_note"] = note
+        if qm.is_floor(self.ix, p):
+            m["floor"] = qm.floor_kind(self.ix, p)
         if payload["gate"] != "OK":
             m["note"] = payload.get("note")
             return m
@@ -738,6 +783,12 @@ class Review:
             c["share"] = {"count": k, "share": round(k / m["n"], 4), "wilson95": [round(lo, 4), round(hi, 4)],
                           "rank": 1 + sum(1 for _n, v in order if v > k), "of": len(order)}
             f["status"] = "rare-form" if hi < RARE_FORM else "ordinary"
+        if m.get("floor") and f["status"] == "unusual-to-have":
+            # a floor counts only what a keyword screen or a heading found: it can show a term is
+            # common, never that it is rare
+            f["status"] = "ordinary"
+            f["notes"].append("the market figure is a floor (found through a keyword screen whose misses are "
+                              "not measured): it cannot show the term is rare, so having it is not flagged")
         if confidence:
             f["confidence"] = "low"
             f["notes"].append(confidence)
@@ -904,6 +955,99 @@ def review_services(rv, raws, meta):
     if d.get("present") is True and d.get("days") is not None:
         rv.add("data_return_deletion.days", True, rv.market("edgar-tech-data-deletion-magnitude", prefer),
                value=d["days"], group="data", context=loose)
+
+
+    review_later_readings(rv, raws, prefer)
+
+
+def _present(d):
+    """A reading's call on one term: True, False, 'elsewhere' or None (unverified or unanswered)."""
+    return "elsewhere" if d.get("elsewhere") else d["present"]
+
+
+def review_later_readings(rv, raws, prefer):
+    """The eleven readings made of the 275 relationships after the first five rubrics. Each goes
+    through its builder's own `reading_of`; a term the builder withheld has no position in the
+    index and is not compared."""
+    have = rv.ix["positions"]
+
+    def add(group, field, call, pid, **kw):
+        # the field carries its reading's name: the first rubric reads some of the same terms
+        # (change of control, licence grant) under CUAD's wider definitions
+        if pid in have:
+            rv.add(f"{group}.{field}", call, rv.market(pid, prefer), group=group, **kw)
+
+    def tabled(group, mod, r, sub=None):
+        """A builder with PRESENCE (field -> position), an optional PARENT and DISTRIBUTIONS."""
+        parent = getattr(mod, "PARENT", {})
+        for f, row in mod.PRESENCE.items():
+            call = _present(r[f])
+            up = parent.get(f)
+            if up and r[up]["present"] is not True:
+                call = "n/a" if r[up]["present"] is False else None
+            add(group, f, call, row[0], quote=r[f].get("quote"))
+        for nkey, row in mod.DISTRIBUTIONS.items():
+            pid, pfield = row[0], row[1]
+            if r[pfield]["present"] is True and r[pfield].get(nkey) is not None:
+                add(group, f"{pfield}.{nkey}", True, pid, value=r[pfield][nkey])
+        if sub:
+            (pfield, key), pid = sub
+            d = r[pfield]
+            call = "n/a" if d["present"] is False else None if d["present"] is None else d.get(key)
+            add(group, f"{pfield}.{key}", call, pid, quote=d.get("quote") if call is True else None)
+
+    for group, mod, sub in (("payment", payment, (payment.SUB, payment.SUB_POSITION[0])),
+                            ("indemnity", indemnity, None)):
+        if group in raws:
+            r = mod.reading_of(raws[group], rv.text)
+            rv.unverified += [f"{group}.{b}" for b in r["quotes_not_found"]]
+            rv.dropped += [f"{group}.{d}" for d in r["dropped"]]
+            tabled(group, mod, r, sub)
+    if "non-disparagement" in raws:
+        group = "non-disparagement"
+        r = nondisparagement.reading_of(raws[group], rv.text)
+        rv.unverified += [f"{group}.{b}" for b in r["quotes_not_found"]]
+        st = r["statements"]
+        add(group, "statements", st["present"], "edgar-ex10-non-disparagement", quote=st.get("quote"))
+        mutual = "n/a" if st["present"] is False else None if st["present"] is None else st.get("mutual")
+        add(group, "statements.mutual", mutual, "edgar-ex10-non-disparagement-mutual",
+            quote=st.get("quote") if mutual is True else None)
+    if "force-majeure" in raws:
+        group, FM = "force-majeure", whole_read.FM
+        raw = raws[group].get(FM) if isinstance(raws[group], dict) else None
+        fm = whole_read.fm_reading_of(raw, rv.text)
+        rv.unverified += [f"{group}.{b}" for b in fm["quotes_not_found"]]
+        rv.dropped += [f"{group}.{d}" for d in fm["dropped"]]
+        add(group, FM, fm["present"], whole_read.SHORT[FM][0], quote=fm.get("quote"))
+        rec = {FM: fm}
+        for pid, (f, _short, _hyp, value, applies, _detail) in whole_read.CONDITIONAL.items():
+            if f != FM:
+                continue
+            got = fm["present"]
+            call = None if got is None else "n/a" if got is False or not applies(rec) else bool(value(rec))
+            add(group, f"{FM}.{pid.removeprefix('edgar-ex10-')}", call, pid,
+                quote=(fm.get("termination_quote") if pid.endswith("termination-right") else fm.get("quote"))
+                if call is True else None)
+        if fm["present"] is True and fm.get("termination_days") is not None:
+            add(group, f"{FM}.termination_days", True, whole_read.DAYS[0], value=fm["termination_days"])
+    for group, (mod, magnitudes) in SCREENED.items():
+        if group not in raws:
+            continue
+        r = mod.reading_of(raws[group], rv.text)
+        rv.unverified += [f"{group}.{b}" for b in r["quotes_not_found"]]
+        rv.dropped += [f"{group}.{d}" for d in r.get("dropped", [])]
+        for f in mod.FIELDS:
+            add(group, f, r[f]["present"], mod.SHORT[f][0], quote=r[f].get("quote"))
+        for pid, (f, _short, _hyp, value, applies, detail) in mod.CONDITIONAL.items():
+            if mod.SHORT[f][0] not in have:
+                continue
+            got = r[f]["present"]
+            call = None if got is None else "n/a" if got is False or not applies(r) else bool(value(r))
+            add(group, f"{f}.{pid.removeprefix('edgar-ex10-')}", call, pid,
+                quote=r[f].get("quote") if call is True else None)
+        for attr, (f, key) in magnitudes.items():
+            if r[f]["present"] is True and r[f].get(key) is not None:
+                add(group, f"{f}.{key}", True, getattr(mod, attr)[0], value=r[f][key])
 
 
 # ------------------------------------------------------------------------------ NDA lenses
@@ -1102,6 +1246,8 @@ def _market_line(f):
     if m["gate"] != "OK":
         return f"no figure: {m.get('note') or 'insufficient evidence'}{tag}"
     of = " of those it applies to" if m.get("conditional") else ""
+    if m["kind"] == "presence" and m.get("floor"):
+        return f"present in at least {_pct(m['prevalence'])} (a floor, not a rate) n={m['n']}{of}{tag}"
     if m["kind"] == "presence":
         return f"present in {_pct(m['prevalence'])} [{_pct(m['wilson95'][0])}-{_pct(m['wilson95'][1])}] n={m['n']}{of}{tag}"
     if m["kind"] == "presence-nli":
@@ -1127,7 +1273,9 @@ def _market_line(f):
 def _market_short(f):
     m, c = f["market"], f["contract"]
     of = " of those it applies to" if m.get("conditional") else ""
-    if m["kind"] == "presence":
+    if m["kind"] == "presence" and m.get("floor"):
+        s = f"at least {_pct(m['prevalence'])} have it (a floor), n={m['n']}{of}"
+    elif m["kind"] == "presence":
         s = f"{_pct(m['prevalence'])} [{_pct(m['wilson95'][0])}-{_pct(m['wilson95'][1])}] have it, n={m['n']}{of}"
     elif m["kind"] == "presence-nli":
         s = (f"{_pct(m['prevalence'])} [{_pct(m['wilson95'][0])}-{_pct(m['wilson95'][1])}] say so, "

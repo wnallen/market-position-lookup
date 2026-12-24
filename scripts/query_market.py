@@ -78,6 +78,8 @@ _EXPERT_CHECK_KEYS = {"false_yes", "false_no", "adjudicated", "expert_no_total",
                       "expert_minority_total", "located", "sensitivity", "specificity"}
 # a screened reading whose recall was tested on fewer positives than this is a floor
 MIN_RECALL_POSITIVES = 30
+# ... and so is one whose measured recall is under this: the screen is known to lose too much
+MIN_RECALL = 0.80
 
 
 def validation_of(ix, p):
@@ -146,12 +148,12 @@ FLOOR_READS = {
 
 SCREEN_FLOOR_READS = {
     ("ask", "floor-common"): (
-        "AT LEAST COMMON — this is a FLOOR: the count comes from a keyword screen whose misses were "
-        "never measured, so at least this share carry the provision and more may. 'Commonly seen' is "
+        "AT LEAST COMMON — this is a FLOOR: the count comes from a keyword screen whose misses are "
+        "unmeasured or large, so at least this share carry the provision and more may. 'Commonly seen' is "
         "supported; 'standard' is not established by this figure, and neither is 'unusual'."),
     ("ask", "floor-only"): (
         "FLOOR ONLY — a keyword screen found this share; agreements it did not match were counted "
-        "absent without being read, and its recall is untested. A low figure is a lower bound, not "
+        "absent without being read, and its recall is untested or low. A low figure is a lower bound, not "
         "evidence that the provision is uncommon. This figure supports no market claim either way. "
         "Lead with your reason."),
     ("resist", "floor-common"): (
@@ -159,7 +161,7 @@ SCREEN_FLOOR_READS = {
         "seen and may be standard. 'Unusual' or 'off-market' is not supported. Resist on deal-specific "
         "grounds."),
     ("resist", "floor-only"): (
-        "FLOOR ONLY — a keyword screen found this share and its misses were never measured; a low "
+        "FLOOR ONLY — a keyword screen found this share and its misses are unmeasured or large; a low "
         "figure does NOT show the provision is uncommon. Do not call it unusual or non-customary on "
         "this figure. Resist on deal-specific grounds only."),
 }
@@ -962,6 +964,19 @@ def known_gap(ix, term):
     return best
 
 
+def gaps_nearby(term):
+    """Gaps one of whose phrases contains the whole term ('force majeure' inside 'force majeure
+    events'): the term reached positions, and the index also knows it does not measure a
+    narrower question under the same words. Named beside an AMBIGUOUS list, never a figure."""
+    t = _norm(term)
+    out = []
+    for g in load_gaps():
+        if isinstance(g, dict) and len(t) >= 4 and any(
+                _phrase_in(t, _norm(ph)) for ph in (g.get("phrases") or [])):
+            out.append({"id": g.get("id"), "title": g.get("title")})
+    return out
+
+
 def cmd_gaps(ix, as_json=False):
     """What the index knows it does not measure — the other half of `list`."""
     gaps = [g for g in load_gaps() if isinstance(g, dict)]
@@ -1024,6 +1039,10 @@ def resolve(ix, term):
     # description, otherwise only the alias found inside the term
     explained = len(tn) if hits else 0
     span = dict.fromkeys(hits, len(tn))
+    # a position NAMED by the term (in its description or id) against one that only mentions it
+    # in its definition, often as what it excludes ("a force majeure clause alone is absent")
+    named = {pid for pid in hits if _phrase_in(tn, _norm(positions[pid].get("short_description", "")))
+             or _phrase_in(tn, _norm(pid))}
     al = load_aliases()
     for pid, aliases in al.items():
         if pid not in positions or not isinstance(aliases, list):
@@ -1032,6 +1051,7 @@ def resolve(ix, term):
                            or re.search(rf"\b{re.escape(t)}\b", str(a).lower())) else len(_norm(a))
                for a in aliases if _alias_hit(t, a)]
         if got:
+            named.add(pid)
             explained = max(explained, max(got))
             span[pid] = max(span.get(pid, 0), max(got))
             if pid not in hits:
@@ -1046,16 +1066,57 @@ def resolve(ix, term):
         # some position accounts for the whole term: one reached only through a shorter alias
         # found inside it ('indemnity' in 'indemnity cap') is a weaker answer and is dropped
         hits = [pid for pid in hits if span[pid] >= len(tn)]
-    if not hits:
+        if any(pid in named for pid in hits):
+            hits = [pid for pid in hits if pid in named]
+    if not hits or explained < len(tn):
         # word-order-free fallback ("liability cap", "cap liability", "notice renewal days"):
-        # every content word must appear somewhere in the position's searchable text
+        # every content word must appear somewhere in the position's searchable text. It also
+        # runs when an alias accounted for only part of the term: positions that carry every
+        # word of 'indemnification for IP infringement' are a better answer than the generic
+        # position reached through the alias 'indemnification' alone, and replace it.
         toks = [w for w in re.findall(r"[a-z0-9]+", t) if w not in _STOPWORDS and len(w) > 1]
+        whole = []
         if toks:
             for pid, p in positions.items():
                 hay = _haystack(pid, p, al)
-                if all(re.search(rf"\b{re.escape(w)}", hay) for w in toks):
-                    hits.append(pid)
-    return hits
+                if all(re.search(rf"\b{re.escape(_stem(w))}", hay) for w in toks):
+                    whole.append(pid)
+        if whole:
+            hits = whole
+    return _without_details(positions, hits, t, al)
+
+
+def _without_details(positions, hits, t, al):
+    """Drop a conditional share of a provision (it names its parent in see_also, within one corpus)
+    when the parent itself matched and the term is not one of the share's own aliases: 'force
+    majeure' is a question about the clause, and its details are reached by their own words or
+    from the parent's page. A magnitude stays ('notice period' asks for one) unless it hangs off
+    a share that was dropped."""
+    if len(hits) < 2:
+        return hits
+    got = set(hits)
+
+    def own(pid):
+        aliases = al.get(pid) if isinstance(al.get(pid), list) else []
+        return any(t == str(a).lower().strip() for a in aliases)
+
+    def share_of_a_hit(pid):
+        par = positions[pid].get("see_also")
+        return (isinstance(par, str) and par in got
+                and positions[par]["corpus"] == positions[pid]["corpus"] and not own(pid))
+
+    def dropped(pid):
+        src = positions[pid].get("source_presence_position")
+        return share_of_a_hit(pid) or (isinstance(src, str) and src in got and share_of_a_hit(src)
+                                       and not own(pid))
+
+    return [pid for pid in hits if not dropped(pid)] or hits
+
+
+def _stem(w):
+    """A long word matches by its first seven letters, so 'indemnification' finds 'indemnity'
+    and 'infringement' finds 'infringe'. Short words match from their start as written."""
+    return w[:7] if len(w) > 8 else w
 
 
 _STOPWORDS = {"a", "an", "the", "of", "for", "to", "in", "on", "is", "it", "this", "that", "what",
@@ -1087,6 +1148,47 @@ def suggest(ix, term, limit=5):
         if best >= 0.6 or overlap:
             scored.append((score, pid))
     return [pid for _, pid in sorted(scored, key=lambda x: (-x[0], x[1]))[:limit]]
+
+
+# Deal contexts for `query --context`: which corpora answer a question asked about one kind of
+# agreement. A context narrows the candidates a term resolves to; it never changes a figure.
+# A corpus may sit in several (CUAD's commercial contracts answer a services question and a
+# licence question). A corpus named in none (a user's own estate) is in no context.
+CONTEXTS = {
+    "nda": ("confidentiality agreements", ("contractnli-v1", "edgar-nda-tender-2022")),
+    "vendor": ("vendors' published terms (opening paper)", ("vendor-terms-v1",)),
+    "signed": ("signed services and technology agreements filed 2022 onward", ("edgar-ex10-",)),
+    "services": ("services, software and cloud agreements: published terms, signed agreements, CUAD and LEDGAR",
+                 ("vendor-terms-v1", "edgar-ex10-", "cuad-v1", "cuad-v1-caps", "ledgar-2016-2019")),
+    "licence": ("licence, distribution and reseller agreements, with CUAD and LEDGAR", ("edgar-licdist-2022", "cuad-v1", "cuad-v1-caps",
+                                                                   "ledgar-2016-2019")),
+    "ma": ("merger and purchase agreements", ("maud-v1", "edgar-mergers-2022", "edgar-private-deals-2022")),
+}
+
+
+def in_context(ix, pid, context):
+    corpus = str(ix["positions"][pid].get("corpus", ""))
+    return any(corpus == c or (c.endswith("-") and corpus.startswith(c)) for c in CONTEXTS[context][1])
+
+
+def contexts_of(ix, pids):
+    """The contexts that would keep some, but not all, of these candidates."""
+    out = []
+    for name in CONTEXTS:
+        kept = sum(1 for pid in pids if in_context(ix, pid, name))
+        if 0 < kept < len(pids):
+            out.append(name)
+    return out
+
+
+def shared_concept(ix, pids):
+    """The concept (data/concepts.yaml) every candidate belongs to, or None. Candidates that
+    are all lenses on one provision are one answer seen from several corpora, not a question
+    of which provision was meant."""
+    for name, members in load_concepts().items():
+        if isinstance(members, list) and all(pid in members for pid in pids):
+            return name
+    return None
 
 
 def _amb_summary(ix, pid):
@@ -1238,8 +1340,9 @@ def floor_kind(ix, p):
     if measurement_of(ix, p) in FLOOR_KINDS:
         return "declared"
     rc = p.get("reader_check") or {}
-    if (p.get("kind") == "presence" and "full_read_present" in rc
-            and (rc.get("full_read_present") or 0) < MIN_RECALL_POSITIVES):
+    if p.get("kind") == "presence" and "full_read_present" in rc and (
+            (rc.get("full_read_present") or 0) < MIN_RECALL_POSITIVES
+            or (rc.get("full_read_recall") or 0) < MIN_RECALL):
         return "screened"
     return None
 
@@ -1500,8 +1603,30 @@ def build_query_payload(ix, pid, p, stratum):
     return payload, rc
 
 
-def cmd_query(ix, term, stratum, as_json=False, posture="ask"):
+LENSES_NOTE = ("Figures across lenses are NOT directly comparable: the corpora, years and drafting "
+               "contexts differ. Say which lens you are quoting; query a position id for its full "
+               "read, caveats and strata.")
+
+
+def cmd_query(ix, term, stratum, as_json=False, posture="ask", context=None):
     hits = resolve(ix, term)
+    context_note = None
+    if context and hits:
+        kept = [pid for pid in hits if in_context(ix, pid, context)]
+        if not kept:
+            # the term reached another corpus's lens on the provision: its siblings on the same
+            # concept (data/concepts.yaml) that sit in the context are what was asked for
+            for pid in hits:
+                kept += [o for o in concept_siblings(ix, pid)
+                         if in_context(ix, o, context) and o not in kept]
+            if kept:
+                context_note = (f"'{term}' matched {', '.join(hits)}; in context '{context}' the same "
+                                f"provision is measured by {', '.join(kept)}")
+        if kept:
+            hits = kept
+        else:
+            context_note = (f"no match for '{term}' is in context '{context}' "
+                            f"({CONTEXTS[context][0]}) — what matched elsewhere is shown")
     if not hits:
         types = sorted({c.get("contract_type", "") for c in ix["corpora"].values()})
         gap = known_gap(ix, term)
@@ -1528,21 +1653,50 @@ def cmd_query(ix, term, stratum, as_json=False, posture="ask"):
               "outside the index, say so explicitly — do not improvise a market claim.")
         return 2
     if len(hits) > 1:
+        # candidates that are all lenses on ONE provision (data/concepts.yaml) are an answer,
+        # not a question: gate LENSES, exit 0. Anything else is AMBIGUOUS, exit 3.
+        concept = shared_concept(ix, hits)
+        narrow = [] if concept else contexts_of(ix, hits)
+        nearby = [] if concept else gaps_nearby(term)
         if as_json:
-            emit_json({"command": "query", "term": term, "gate": "AMBIGUOUS",
-                              "matches": [{"position": pid,
-                                           "short_description": ix["positions"][pid]["short_description"],
-                                           "corpus": ix["corpora"][ix["positions"][pid]["corpus"]]["name"],
-                                           "kind": ix["positions"][pid]["kind"],
-                                           "summary": _amb_summary(ix, pid)}
-                                          for pid in hits]})
-            return 3
-        print(f"AMBIGUOUS: '{term}' matches {len(hits)} positions — disambiguate:")
+            out = {"command": "query", "term": term, "gate": "LENSES" if concept else "AMBIGUOUS",
+                   "matches": [{"position": pid,
+                                "short_description": ix["positions"][pid]["short_description"],
+                                "corpus": ix["corpora"][ix["positions"][pid]["corpus"]]["name"],
+                                "kind": ix["positions"][pid]["kind"],
+                                "summary": _amb_summary(ix, pid)}
+                               for pid in hits]}
+            if concept:
+                out["concept"] = concept
+                out["note"] = LENSES_NOTE
+            if narrow:
+                out["narrow_with_context"] = narrow
+            if nearby:
+                out["known_gaps_nearby"] = nearby
+            if context:
+                out["context"] = context
+            if context_note:
+                out["context_note"] = context_note
+            emit_json(out)
+            return 0 if concept else 3
+        if context_note:
+            print(f"CONTEXT  {context_note}")
+        if concept:
+            print(f"LENSES: '{term}' is one provision ({concept}) measured in {len(hits)} corpora:")
+        else:
+            print(f"AMBIGUOUS: '{term}' matches {len(hits)} positions — disambiguate:")
         for pid in hits:
             p = ix["positions"][pid]
             print(f"  {pid}: {p.get('short_description', '(no description)')} "
                   f"[{ix['corpora'][p['corpus']]['name']}, {p['kind']}] — {_amb_summary(ix, pid)}")
-        return 3
+        if concept:
+            print(f"NOTE  {LENSES_NOTE}")
+        elif narrow:
+            print("NARROW  --context " + " | ".join(narrow) + "  (the kind of agreement the question is about)")
+        for g in nearby:
+            print(f"KNOWN GAP NEARBY  {g['id']}: {g['title']} — not measured; run `gaps` for what is and "
+                  "is not read")
+        return 0 if concept else 3
 
     pid = hits[0]
     p = ix["positions"][pid]
@@ -1559,9 +1713,15 @@ def cmd_query(ix, term, stratum, as_json=False, posture="ask"):
         return 2
     if as_json:
         payload, rc = build_query_payload(ix, pid, p, stratum)
+        if context:
+            payload["context"] = context
+        if context_note:
+            payload["context_note"] = context_note
         emit_json(payload)
         return rc
     s = p["strata"][stratum]
+    if context_note:
+        print(f"CONTEXT  {context_note}")
     print_common_header(ix, pid, p, stratum, c)
 
     if p["kind"] == "distribution":
@@ -1623,9 +1783,13 @@ def query_presence(ix, pid, p, s, stratum, posture="ask"):
         rc = p["reader_check"]
         print(f"SCREENED PREVALENCE (a FLOOR)  at least {prev:.1%} ({s['present']}/{n}) carry the "
               f"provision where a keyword screen found it, Wilson 95% CI [{ci[0]:.1%}-{ci[1]:.1%}] — "
-              "agreements the screen did not match were counted absent unread, and the screen's recall "
-              f"was tested on only {rc.get('full_read_present') or 0} agreement(s) with the term, so the "
-              "true share is higher by an unmeasured amount")
+              "agreements the screen did not match were counted absent unread, and "
+              + (f"read whole, {rc['full_read_present']} exhibits had the term of which the screened reading "
+                 f"had found only {rc['full_read_recall']:.0%}, so the true share is well above this (the "
+                 "CAVEAT gives the whole reading's count)"
+                 if (rc.get("full_read_present") or 0) >= MIN_RECALL_POSITIVES else
+                 f"the screen's recall was tested on only {rc.get('full_read_present') or 0} exhibit(s) with "
+                 "the term, so the true share is higher by an unmeasured amount"))
     elif is_floor(ix, p):
         print(f"DECLARED PREVALENCE (a FLOOR)  at least {prev:.1%} ({s['present']}/{n}) carry the "
               f"provision under its own heading, Wilson 95% CI [{ci[0]:.1%}-{ci[1]:.1%}] — the "
@@ -2973,6 +3137,9 @@ def main():
                          "name lists the ones available)")
     ap.add_argument("--stratum-estate", default="all",
                     help="compare: slice of your own estate to set beside the market (default: all)")
+    ap.add_argument("--context", choices=sorted(CONTEXTS),
+                    help="query: the kind of agreement the question is about; narrows a term that "
+                         "matches several corpora (" + "; ".join(f"{k}: {v[0]}" for k, v in sorted(CONTEXTS.items())) + ")")
     ap.add_argument("--posture", choices=["ask", "resist"], default="ask",
                     help="query: read from the side proposing (ask) or resisting the provision")
     ap.add_argument("--ask", action="append", default=[], metavar="TERM[@STRATUM][=VALUE]",
@@ -3041,7 +3208,8 @@ def _dispatch(ix, args):
                          "json" if args.json else "md" if args.md else "text")
     if args.command == "check":
         return cmd_check(ix, args.term, args.value, args.stratum, as_json=args.json)
-    return cmd_query(ix, args.term, args.stratum, as_json=args.json, posture=args.posture)
+    return cmd_query(ix, args.term, args.stratum, as_json=args.json, posture=args.posture,
+                     context=args.context)
 
 
 if __name__ == "__main__":

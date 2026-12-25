@@ -1,0 +1,1242 @@
+{
+ "contracts": 41,
+ "draws": {
+  "1": 41
+ },
+ "failed": [
+  "audit_rights",
+  "cap_on_liability",
+  "change_of_control",
+  "ip_ownership_assignment",
+  "liquidated_damages",
+  "minimum_commitment",
+  "most_favored_nation",
+  "non_compete",
+  "post_termination_services",
+  "price_restrictions",
+  "source_code_escrow",
+  "termination_for_convenience",
+  "uncapped_liability"
+ ],
+ "fields": {
+  "anti_assignment": {
+   "agreement": 1.0,
+   "agreement_wilson95": [
+    0.9143,
+    1.0
+   ],
+   "by_draw": {
+    "1": {
+     "agreement": 1.0,
+     "compared": 41
+    }
+   },
+   "compared": 41,
+   "cuad_category": "Anti-Assignment",
+   "expert_yes_total": 33,
+   "on_expert_reference": {
+    "false_finds": 0,
+    "found": 33,
+    "left": 8,
+    "missed": 0,
+    "reference_no": 8,
+    "reference_yes": 33,
+    "sensitivity": 1.0,
+    "sensitivity_wilson95": [
+     0.8957,
+     1.0
+    ],
+    "specificity": 1.0,
+    "specificity_wilson95": [
+     0.6756,
+     1.0
+    ]
+   },
+   "passed": true,
+   "quote_not_found": 0,
+   "reader_no_expert_no": 8,
+   "reader_no_expert_yes": 0,
+   "reader_yes_expert_no": 0,
+   "reader_yes_expert_yes": 33
+  },
+  "audit_rights": {
+   "agreement": 0.878,
+   "agreement_wilson95": [
+    0.7446,
+    0.9468
+   ],
+   "by_draw": {
+    "1": {
+     "agreement": 0.878,
+     "compared": 41
+    }
+   },
+   "compared": 41,
+   "cuad_category": "Audit Rights",
+   "expert_yes_total": 19,
+   "on_expert_reference": {
+    "false_finds": 2,
+    "found": 16,
+    "left": 20,
+    "missed": 3,
+    "reference_no": 22,
+    "reference_yes": 19,
+    "sensitivity": 0.8421,
+    "sensitivity_wilson95": [
+     0.6243,
+     0.9448
+    ],
+    "specificity": 0.9091,
+    "specificity_wilson95": [
+     0.7219,
+     0.9747
+    ]
+   },
+   "passed": false,
+   "quote_not_found": 0,
+   "reader_no_expert_no": 20,
+   "reader_no_expert_yes": 3,
+   "reader_yes_expert_no": 2,
+   "reader_yes_expert_yes": 16
+  },
+  "cap_on_liability": {
+   "agreement": 0.878,
+   "agreement_wilson95": [
+    0.7446,
+    0.9468
+   ],
+   "by_draw": {
+    "1": {
+     "agreement": 0.878,
+     "compared": 41
+    }
+   },
+   "compared": 41,
+   "cuad_category": "Cap On Liability",
+   "expert_yes_total": 25,
+   "on_expert_reference": {
+    "false_finds": 1,
+    "found": 21,
+    "left": 15,
+    "missed": 4,
+    "reference_no": 16,
+    "reference_yes": 25,
+    "sensitivity": 0.84,
+    "sensitivity_wilson95": [
+     0.6535,
+     0.936
+    ],
+    "specificity": 0.9375,
+    "specificity_wilson95": [
+     0.7167,
+     0.9889
+    ]
+   },
+   "passed": false,
+   "quote_not_found": 0,
+   "reader_no_expert_no": 15,
+   "reader_no_expert_yes": 4,
+   "reader_yes_expert_no": 1,
+   "reader_yes_expert_yes": 21
+  },
+  "change_of_control": {
+   "agreement": 0.8293,
+   "agreement_wilson95": [
+    0.6874,
+    0.9147
+   ],
+   "by_draw": {
+    "1": {
+     "agreement": 0.8293,
+     "compared": 41
+    }
+   },
+   "compared": 41,
+   "cuad_category": "Change Of Control",
+   "expert_yes_total": 13,
+   "on_expert_reference": {
+    "false_finds": 5,
+    "found": 11,
+    "left": 23,
+    "missed": 2,
+    "reference_no": 28,
+    "reference_yes": 13,
+    "sensitivity": 0.8462,
+    "sensitivity_wilson95": [
+     0.5777,
+     0.9567
+    ],
+    "specificity": 0.8214,
+    "specificity_wilson95": [
+     0.6441,
+     0.9212
+    ]
+   },
+   "passed": false,
+   "quote_not_found": 0,
+   "reader_no_expert_no": 23,
+   "reader_no_expert_yes": 2,
+   "reader_yes_expert_no": 5,
+   "reader_yes_expert_yes": 11
+  },
+  "exclusivity": {
+   "agreement": 0.9024,
+   "agreement_wilson95": [
+    0.7745,
+    0.9614
+   ],
+   "by_draw": {
+    "1": {
+     "agreement": 0.9024,
+     "compared": 41
+    }
+   },
+   "compared": 41,
+   "cuad_category": "Exclusivity",
+   "expert_yes_total": 12,
+   "on_expert_reference": {
+    "false_finds": 4,
+    "found": 12,
+    "left": 25,
+    "missed": 0,
+    "reference_no": 29,
+    "reference_yes": 12,
+    "sensitivity": 1.0,
+    "sensitivity_wilson95": [
+     0.7575,
+     1.0
+    ],
+    "specificity": 0.8621,
+    "specificity_wilson95": [
+     0.6944,
+     0.945
+    ]
+   },
+   "passed": true,
+   "quote_not_found": 0,
+   "reader_no_expert_no": 25,
+   "reader_no_expert_yes": 0,
+   "reader_yes_expert_no": 4,
+   "reader_yes_expert_yes": 12
+  },
+  "insurance": {
+   "agreement": 0.9756,
+   "agreement_wilson95": [
+    0.874,
+    0.9957
+   ],
+   "by_draw": {
+    "1": {
+     "agreement": 0.9756,
+     "compared": 41
+    }
+   },
+   "compared": 41,
+   "cuad_category": "Insurance",
+   "expert_yes_total": 15,
+   "on_expert_reference": {
+    "false_finds": 0,
+    "found": 14,
+    "left": 26,
+    "missed": 1,
+    "reference_no": 26,
+    "reference_yes": 15,
+    "sensitivity": 0.9333,
+    "sensitivity_wilson95": [
+     0.7018,
+     0.9881
+    ],
+    "specificity": 1.0,
+    "specificity_wilson95": [
+     0.8713,
+     1.0
+    ]
+   },
+   "passed": true,
+   "quote_not_found": 0,
+   "reader_no_expert_no": 26,
+   "reader_no_expert_yes": 1,
+   "reader_yes_expert_no": 0,
+   "reader_yes_expert_yes": 14
+  },
+  "ip_ownership_assignment": {
+   "agreement": 0.878,
+   "agreement_wilson95": [
+    0.7446,
+    0.9468
+   ],
+   "by_draw": {
+    "1": {
+     "agreement": 0.878,
+     "compared": 41
+    }
+   },
+   "compared": 41,
+   "cuad_category": "Ip Ownership Assignment",
+   "expert_yes_total": 10,
+   "on_expert_reference": {
+    "false_finds": 5,
+    "found": 10,
+    "left": 26,
+    "missed": 0,
+    "reference_no": 31,
+    "reference_yes": 10,
+    "sensitivity": 1.0,
+    "sensitivity_wilson95": [
+     0.7225,
+     1.0
+    ],
+    "specificity": 0.8387,
+    "specificity_wilson95": [
+     0.6737,
+     0.9291
+    ]
+   },
+   "passed": false,
+   "quote_not_found": 0,
+   "reader_no_expert_no": 26,
+   "reader_no_expert_yes": 0,
+   "reader_yes_expert_no": 5,
+   "reader_yes_expert_yes": 10
+  },
+  "liquidated_damages": {
+   "agreement": 0.878,
+   "agreement_wilson95": [
+    0.7446,
+    0.9468
+   ],
+   "by_draw": {
+    "1": {
+     "agreement": 0.878,
+     "compared": 41
+    }
+   },
+   "compared": 41,
+   "cuad_category": "Liquidated Damages",
+   "expert_yes_total": 6,
+   "on_expert_reference": {
+    "false_finds": 5,
+    "found": 6,
+    "left": 30,
+    "missed": 0,
+    "reference_no": 35,
+    "reference_yes": 6,
+    "sensitivity": 1.0,
+    "sensitivity_wilson95": [
+     0.6097,
+     1.0
+    ],
+    "specificity": 0.8571,
+    "specificity_wilson95": [
+     0.7062,
+     0.9374
+    ]
+   },
+   "passed": false,
+   "quote_not_found": 0,
+   "reader_no_expert_no": 30,
+   "reader_no_expert_yes": 0,
+   "reader_yes_expert_no": 5,
+   "reader_yes_expert_yes": 6
+  },
+  "minimum_commitment": {
+   "agreement": 0.8537,
+   "agreement_wilson95": [
+    0.7156,
+    0.9312
+   ],
+   "by_draw": {
+    "1": {
+     "agreement": 0.8537,
+     "compared": 41
+    }
+   },
+   "compared": 41,
+   "cuad_category": "Minimum Commitment",
+   "expert_yes_total": 7,
+   "on_expert_reference": {
+    "false_finds": 2,
+    "found": 3,
+    "left": 32,
+    "missed": 4,
+    "reference_no": 34,
+    "reference_yes": 7,
+    "sensitivity": 0.4286,
+    "sensitivity_wilson95": [
+     0.1582,
+     0.7495
+    ],
+    "specificity": 0.9412,
+    "specificity_wilson95": [
+     0.8091,
+     0.9837
+    ]
+   },
+   "passed": false,
+   "quote_not_found": 0,
+   "reader_no_expert_no": 32,
+   "reader_no_expert_yes": 4,
+   "reader_yes_expert_no": 2,
+   "reader_yes_expert_yes": 3
+  },
+  "most_favored_nation": {
+   "agreement": 0.878,
+   "agreement_wilson95": [
+    0.7446,
+    0.9468
+   ],
+   "by_draw": {
+    "1": {
+     "agreement": 0.878,
+     "compared": 41
+    }
+   },
+   "compared": 41,
+   "cuad_category": "Most Favored Nation",
+   "expert_yes_total": 2,
+   "on_expert_reference": {
+    "false_finds": 3,
+    "found": 0,
+    "left": 36,
+    "missed": 2,
+    "reference_no": 39,
+    "reference_yes": 2,
+    "sensitivity": 0.0,
+    "sensitivity_wilson95": [
+     0.0,
+     0.6576
+    ],
+    "specificity": 0.9231,
+    "specificity_wilson95": [
+     0.7968,
+     0.9735
+    ]
+   },
+   "passed": false,
+   "quote_not_found": 0,
+   "reader_no_expert_no": 36,
+   "reader_no_expert_yes": 2,
+   "reader_yes_expert_no": 3,
+   "reader_yes_expert_yes": 0
+  },
+  "no_solicit_of_employees": {
+   "agreement": 0.9756,
+   "agreement_wilson95": [
+    0.874,
+    0.9957
+   ],
+   "by_draw": {
+    "1": {
+     "agreement": 0.9756,
+     "compared": 41
+    }
+   },
+   "compared": 41,
+   "cuad_category": "No-Solicit Of Employees",
+   "expert_yes_total": 6,
+   "on_expert_reference": {
+    "false_finds": 1,
+    "found": 6,
+    "left": 34,
+    "missed": 0,
+    "reference_no": 35,
+    "reference_yes": 6,
+    "sensitivity": 1.0,
+    "sensitivity_wilson95": [
+     0.6097,
+     1.0
+    ],
+    "specificity": 0.9714,
+    "specificity_wilson95": [
+     0.8547,
+     0.9949
+    ]
+   },
+   "passed": true,
+   "quote_not_found": 0,
+   "reader_no_expert_no": 34,
+   "reader_no_expert_yes": 0,
+   "reader_yes_expert_no": 1,
+   "reader_yes_expert_yes": 6
+  },
+  "non_compete": {
+   "agreement": 0.8537,
+   "agreement_wilson95": [
+    0.7156,
+    0.9312
+   ],
+   "by_draw": {
+    "1": {
+     "agreement": 0.8537,
+     "compared": 41
+    }
+   },
+   "compared": 41,
+   "cuad_category": "Non-Compete",
+   "expert_yes_total": 8,
+   "on_expert_reference": {
+    "false_finds": 6,
+    "found": 8,
+    "left": 27,
+    "missed": 0,
+    "reference_no": 33,
+    "reference_yes": 8,
+    "sensitivity": 1.0,
+    "sensitivity_wilson95": [
+     0.6756,
+     1.0
+    ],
+    "specificity": 0.8182,
+    "specificity_wilson95": [
+     0.6561,
+     0.9139
+    ]
+   },
+   "passed": false,
+   "quote_not_found": 0,
+   "reader_no_expert_no": 27,
+   "reader_no_expert_yes": 0,
+   "reader_yes_expert_no": 6,
+   "reader_yes_expert_yes": 8
+  },
+  "post_termination_services": {
+   "agreement": 0.5366,
+   "agreement_wilson95": [
+    0.3875,
+    0.6794
+   ],
+   "by_draw": {
+    "1": {
+     "agreement": 0.5366,
+     "compared": 41
+    }
+   },
+   "compared": 41,
+   "cuad_category": "Post-Termination Services",
+   "expert_yes_total": 16,
+   "on_expert_reference": {
+    "false_finds": 19,
+    "found": 16,
+    "left": 6,
+    "missed": 0,
+    "reference_no": 25,
+    "reference_yes": 16,
+    "sensitivity": 1.0,
+    "sensitivity_wilson95": [
+     0.8064,
+     1.0
+    ],
+    "specificity": 0.24,
+    "specificity_wilson95": [
+     0.115,
+     0.4343
+    ]
+   },
+   "passed": false,
+   "quote_not_found": 0,
+   "reader_no_expert_no": 6,
+   "reader_no_expert_yes": 0,
+   "reader_yes_expert_no": 19,
+   "reader_yes_expert_yes": 16
+  },
+  "price_restrictions": {
+   "agreement": 0.7805,
+   "agreement_wilson95": [
+    0.6329,
+    0.88
+   ],
+   "by_draw": {
+    "1": {
+     "agreement": 0.7805,
+     "compared": 41
+    }
+   },
+   "compared": 41,
+   "cuad_category": "Price Restrictions",
+   "expert_yes_total": 0,
+   "on_expert_reference": {
+    "false_finds": 9,
+    "found": 0,
+    "left": 32,
+    "missed": 0,
+    "reference_no": 41,
+    "reference_yes": 0,
+    "sensitivity": null,
+    "sensitivity_wilson95": null,
+    "specificity": 0.7805,
+    "specificity_wilson95": [
+     0.6329,
+     0.88
+    ]
+   },
+   "passed": false,
+   "quote_not_found": 0,
+   "reader_no_expert_no": 32,
+   "reader_no_expert_yes": 0,
+   "reader_yes_expert_no": 9,
+   "reader_yes_expert_yes": 0
+  },
+  "renewal_term": {
+   "agreement": 0.9512,
+   "agreement_wilson95": [
+    0.8386,
+    0.9865
+   ],
+   "by_draw": {
+    "1": {
+     "agreement": 0.9512,
+     "compared": 41
+    }
+   },
+   "compared": 41,
+   "cuad_category": "Renewal Term",
+   "expert_yes_total": 14,
+   "on_expert_reference": {
+    "false_finds": 2,
+    "found": 14,
+    "left": 25,
+    "missed": 0,
+    "reference_no": 27,
+    "reference_yes": 14,
+    "sensitivity": 1.0,
+    "sensitivity_wilson95": [
+     0.7847,
+     1.0
+    ],
+    "specificity": 0.9259,
+    "specificity_wilson95": [
+     0.7663,
+     0.9794
+    ]
+   },
+   "passed": true,
+   "quote_not_found": 0,
+   "reader_no_expert_no": 25,
+   "reader_no_expert_yes": 0,
+   "reader_yes_expert_no": 2,
+   "reader_yes_expert_yes": 14
+  },
+  "source_code_escrow": {
+   "agreement": 1.0,
+   "agreement_wilson95": [
+    0.9143,
+    1.0
+   ],
+   "by_draw": {
+    "1": {
+     "agreement": 1.0,
+     "compared": 41
+    }
+   },
+   "compared": 41,
+   "cuad_category": "Source Code Escrow",
+   "expert_yes_total": 0,
+   "on_expert_reference": {
+    "false_finds": 0,
+    "found": 0,
+    "left": 41,
+    "missed": 0,
+    "reference_no": 41,
+    "reference_yes": 0,
+    "sensitivity": null,
+    "sensitivity_wilson95": null,
+    "specificity": 1.0,
+    "specificity_wilson95": [
+     0.9143,
+     1.0
+    ]
+   },
+   "passed": false,
+   "quote_not_found": 0,
+   "reader_no_expert_no": 41,
+   "reader_no_expert_yes": 0,
+   "reader_yes_expert_no": 0,
+   "reader_yes_expert_yes": 0
+  },
+  "termination_for_convenience": {
+   "agreement": 0.8293,
+   "agreement_wilson95": [
+    0.6874,
+    0.9147
+   ],
+   "by_draw": {
+    "1": {
+     "agreement": 0.8293,
+     "compared": 41
+    }
+   },
+   "compared": 41,
+   "cuad_category": "Termination For Convenience",
+   "expert_yes_total": 20,
+   "on_expert_reference": {
+    "false_finds": 6,
+    "found": 19,
+    "left": 15,
+    "missed": 1,
+    "reference_no": 21,
+    "reference_yes": 20,
+    "sensitivity": 0.95,
+    "sensitivity_wilson95": [
+     0.7639,
+     0.9911
+    ],
+    "specificity": 0.7143,
+    "specificity_wilson95": [
+     0.5004,
+     0.8619
+    ]
+   },
+   "passed": false,
+   "quote_not_found": 0,
+   "reader_no_expert_no": 15,
+   "reader_no_expert_yes": 1,
+   "reader_yes_expert_no": 6,
+   "reader_yes_expert_yes": 19
+  },
+  "uncapped_liability": {
+   "agreement": 0.8537,
+   "agreement_wilson95": [
+    0.7156,
+    0.9312
+   ],
+   "by_draw": {
+    "1": {
+     "agreement": 0.8537,
+     "compared": 41
+    }
+   },
+   "compared": 41,
+   "cuad_category": "Uncapped Liability",
+   "expert_yes_total": 8,
+   "on_expert_reference": {
+    "false_finds": 6,
+    "found": 8,
+    "left": 27,
+    "missed": 0,
+    "reference_no": 33,
+    "reference_yes": 8,
+    "sensitivity": 1.0,
+    "sensitivity_wilson95": [
+     0.6756,
+     1.0
+    ],
+    "specificity": 0.8182,
+    "specificity_wilson95": [
+     0.6561,
+     0.9139
+    ]
+   },
+   "passed": false,
+   "quote_not_found": 0,
+   "reader_no_expert_no": 27,
+   "reader_no_expert_yes": 0,
+   "reader_yes_expert_no": 6,
+   "reader_yes_expert_yes": 8
+  },
+  "warranty_duration": {
+   "agreement": 0.9268,
+   "agreement_wilson95": [
+    0.8057,
+    0.9748
+   ],
+   "by_draw": {
+    "1": {
+     "agreement": 0.9268,
+     "compared": 41
+    }
+   },
+   "compared": 41,
+   "cuad_category": "Warranty Duration",
+   "expert_yes_total": 5,
+   "on_expert_reference": {
+    "false_finds": 1,
+    "found": 3,
+    "left": 35,
+    "missed": 2,
+    "reference_no": 36,
+    "reference_yes": 5,
+    "sensitivity": 0.6,
+    "sensitivity_wilson95": [
+     0.2307,
+     0.8824
+    ],
+    "specificity": 0.9722,
+    "specificity_wilson95": [
+     0.8583,
+     0.9951
+    ]
+   },
+   "passed": true,
+   "quote_not_found": 0,
+   "reader_no_expert_no": 35,
+   "reader_no_expert_yes": 2,
+   "reader_yes_expert_no": 1,
+   "reader_yes_expert_yes": 3
+  }
+ },
+ "governing_law": {
+  "both none": 4,
+  "same": 37
+ },
+ "limits": [
+  "41 contracts: each agreement rate carries the interval shown, roughly plus or minus 9 points near 90%.",
+  "CUAD's contracts are older than the corpus and were labelled span by span; a 'reader yes, expert no' can be a reader error or a clause the annotators did not mark. Neither was adjudicated.",
+  "The calibration contracts are the services, software and support titles the EX-10 lens left unused: the nearest CUAD has, and filed by reporting companies, not Regulation A issuers."
+ ],
+ "pass_rule": "agreement of at least 0.9 over the calibration contracts and at least 5 contracts in which CUAD's experts marked the term; both set before any exhibit was read",
+ "passed": [
+  "anti_assignment",
+  "exclusivity",
+  "insurance",
+  "no_solicit_of_employees",
+  "renewal_term",
+  "warranty_duration"
+ ],
+ "quotes": {
+  "present_answers_quote_not_found": 0,
+  "present_answers_with_quote_found": 277
+ },
+ "read": {
+  "by_agreement_type": {
+   "goods-licence-other-commercial": 13,
+   "not-commercial": 11,
+   "other-services": 44,
+   "technology": 21
+  },
+  "by_scope": {
+   "full-agreement": 83,
+   "order-or-sow-only": 6
+  },
+  "exhibits_read": 89,
+  "fields": {
+   "anti_assignment": {
+    "of": 62,
+    "present": 52,
+    "wilson95": [
+     0.7279,
+     0.91
+    ]
+   },
+   "audit_rights": {
+    "of": 62,
+    "present": 22,
+    "wilson95": [
+     0.2474,
+     0.4792
+    ]
+   },
+   "cap_on_liability": {
+    "of": 62,
+    "present": 41,
+    "wilson95": [
+     0.5372,
+     0.7666
+    ]
+   },
+   "change_of_control": {
+    "of": 62,
+    "present": 19,
+    "wilson95": [
+     0.2058,
+     0.4297
+    ]
+   },
+   "exclusivity": {
+    "of": 62,
+    "present": 15,
+    "wilson95": [
+     0.1525,
+     0.3615
+    ]
+   },
+   "insurance": {
+    "of": 62,
+    "present": 21,
+    "wilson95": [
+     0.2334,
+     0.4628
+    ]
+   },
+   "ip_ownership_assignment": {
+    "of": 62,
+    "present": 21,
+    "wilson95": [
+     0.2334,
+     0.4628
+    ]
+   },
+   "liquidated_damages": {
+    "of": 62,
+    "present": 16,
+    "wilson95": [
+     0.1655,
+     0.3788
+    ]
+   },
+   "minimum_commitment": {
+    "of": 62,
+    "present": 5,
+    "wilson95": [
+     0.0349,
+     0.1753
+    ]
+   },
+   "most_favored_nation": {
+    "of": 62,
+    "present": 2,
+    "wilson95": [
+     0.0089,
+     0.1102
+    ]
+   },
+   "no_solicit_of_employees": {
+    "of": 62,
+    "present": 10,
+    "wilson95": [
+     0.09,
+     0.2721
+    ]
+   },
+   "non_compete": {
+    "of": 62,
+    "present": 6,
+    "wilson95": [
+     0.0451,
+     0.1955
+    ]
+   },
+   "post_termination_services": {
+    "of": 62,
+    "present": 55,
+    "wilson95": [
+     0.7848,
+     0.9442
+    ]
+   },
+   "price_restrictions": {
+    "of": 62,
+    "present": 11,
+    "wilson95": [
+     0.1021,
+     0.2904
+    ]
+   },
+   "renewal_term": {
+    "of": 62,
+    "present": 27,
+    "wilson95": [
+     0.3194,
+     0.5591
+    ]
+   },
+   "source_code_escrow": {
+    "of": 62,
+    "present": 1,
+    "wilson95": [
+     0.0029,
+     0.0859
+    ]
+   },
+   "termination_for_convenience": {
+    "of": 62,
+    "present": 38,
+    "wilson95": [
+     0.4885,
+     0.7242
+    ]
+   },
+   "uncapped_liability": {
+    "of": 62,
+    "present": 21,
+    "wilson95": [
+     0.2334,
+     0.4628
+    ]
+   },
+   "warranty_duration": {
+    "of": 62,
+    "present": 5,
+    "wilson95": [
+     0.0349,
+     0.1753
+    ]
+   }
+  },
+  "note": "counts of what the readings hold, for the record. Index positions are written by `build`, only for fields that pass both checks",
+  "relationships_by_type": {
+   "other-services": 41,
+   "technology": 21
+  },
+  "relationships_with_governing_terms": 62
+ },
+ "second_reading": {
+  "exhibits_not_read_twice": [],
+  "exhibits_read_twice": 89,
+  "fields": {
+   "anti_assignment": {
+    "both_no": 22,
+    "both_yes": 67,
+    "compared": 89,
+    "first_yes": 67,
+    "indexable": true,
+    "pair_agreement": 1.0,
+    "passed_second_reading": true,
+    "positive_agreement": 1.0,
+    "positive_agreement_tested": true,
+    "second_reader_agreement_with_cuad": 0.9756,
+    "second_yes": 67
+   },
+   "audit_rights": {
+    "both_no": 53,
+    "both_yes": 34,
+    "compared": 89,
+    "first_yes": 36,
+    "indexable": false,
+    "pair_agreement": 0.9775,
+    "passed_second_reading": true,
+    "positive_agreement": 0.9714,
+    "positive_agreement_tested": true,
+    "second_reader_agreement_with_cuad": 0.8537,
+    "second_yes": 34
+   },
+   "cap_on_liability": {
+    "both_no": 35,
+    "both_yes": 49,
+    "compared": 89,
+    "first_yes": 49,
+    "indexable": false,
+    "pair_agreement": 0.9438,
+    "passed_second_reading": true,
+    "positive_agreement": 0.9515,
+    "positive_agreement_tested": true,
+    "second_reader_agreement_with_cuad": 0.9268,
+    "second_yes": 54
+   },
+   "change_of_control": {
+    "both_no": 61,
+    "both_yes": 27,
+    "compared": 89,
+    "first_yes": 27,
+    "indexable": false,
+    "pair_agreement": 0.9888,
+    "passed_second_reading": false,
+    "positive_agreement": 0.9818,
+    "positive_agreement_tested": true,
+    "second_reader_agreement_with_cuad": 0.8049,
+    "second_yes": 28
+   },
+   "exclusivity": {
+    "both_no": 68,
+    "both_yes": 20,
+    "compared": 89,
+    "first_yes": 21,
+    "indexable": true,
+    "pair_agreement": 0.9888,
+    "passed_second_reading": true,
+    "positive_agreement": 0.9756,
+    "positive_agreement_tested": true,
+    "second_reader_agreement_with_cuad": 0.9024,
+    "second_yes": 20
+   },
+   "insurance": {
+    "both_no": 60,
+    "both_yes": 29,
+    "compared": 89,
+    "first_yes": 29,
+    "indexable": true,
+    "pair_agreement": 1.0,
+    "passed_second_reading": true,
+    "positive_agreement": 1.0,
+    "positive_agreement_tested": true,
+    "second_reader_agreement_with_cuad": 0.9512,
+    "second_yes": 29
+   },
+   "ip_ownership_assignment": {
+    "both_no": 54,
+    "both_yes": 31,
+    "compared": 89,
+    "first_yes": 33,
+    "indexable": false,
+    "pair_agreement": 0.9551,
+    "passed_second_reading": true,
+    "positive_agreement": 0.9394,
+    "positive_agreement_tested": true,
+    "second_reader_agreement_with_cuad": 0.878,
+    "second_yes": 33
+   },
+   "liquidated_damages": {
+    "both_no": 66,
+    "both_yes": 22,
+    "compared": 89,
+    "first_yes": 22,
+    "indexable": false,
+    "pair_agreement": 0.9888,
+    "passed_second_reading": true,
+    "positive_agreement": 0.9778,
+    "positive_agreement_tested": true,
+    "second_reader_agreement_with_cuad": 0.878,
+    "second_yes": 23
+   },
+   "minimum_commitment": {
+    "both_no": 82,
+    "both_yes": 6,
+    "compared": 89,
+    "first_yes": 6,
+    "indexable": false,
+    "pair_agreement": 0.9888,
+    "passed_second_reading": false,
+    "positive_agreement": 0.9231,
+    "positive_agreement_tested": true,
+    "second_reader_agreement_with_cuad": 0.8293,
+    "second_yes": 7
+   },
+   "most_favored_nation": {
+    "both_no": 86,
+    "both_yes": 3,
+    "compared": 89,
+    "first_yes": 3,
+    "indexable": false,
+    "pair_agreement": 1.0,
+    "passed_second_reading": true,
+    "positive_agreement": 1.0,
+    "positive_agreement_tested": false,
+    "second_reader_agreement_with_cuad": 0.878,
+    "second_yes": 3
+   },
+   "no_solicit_of_employees": {
+    "both_no": 78,
+    "both_yes": 11,
+    "compared": 89,
+    "first_yes": 11,
+    "indexable": true,
+    "pair_agreement": 1.0,
+    "passed_second_reading": true,
+    "positive_agreement": 1.0,
+    "positive_agreement_tested": true,
+    "second_reader_agreement_with_cuad": 0.9756,
+    "second_yes": 11
+   },
+   "non_compete": {
+    "both_no": 77,
+    "both_yes": 10,
+    "compared": 89,
+    "first_yes": 10,
+    "indexable": false,
+    "pair_agreement": 0.9775,
+    "passed_second_reading": true,
+    "positive_agreement": 0.9091,
+    "positive_agreement_tested": true,
+    "second_reader_agreement_with_cuad": 0.8537,
+    "second_yes": 12
+   },
+   "post_termination_services": {
+    "both_no": 15,
+    "both_yes": 68,
+    "compared": 89,
+    "first_yes": 73,
+    "indexable": false,
+    "pair_agreement": 0.9326,
+    "passed_second_reading": false,
+    "positive_agreement": 0.9577,
+    "positive_agreement_tested": true,
+    "second_reader_agreement_with_cuad": 0.5366,
+    "second_yes": 69
+   },
+   "price_restrictions": {
+    "both_no": 73,
+    "both_yes": 13,
+    "compared": 89,
+    "first_yes": 14,
+    "indexable": false,
+    "pair_agreement": 0.9663,
+    "passed_second_reading": false,
+    "positive_agreement": 0.8966,
+    "positive_agreement_tested": true,
+    "second_reader_agreement_with_cuad": 0.7317,
+    "second_yes": 15
+   },
+   "renewal_term": {
+    "both_no": 60,
+    "both_yes": 29,
+    "compared": 89,
+    "first_yes": 29,
+    "indexable": true,
+    "pair_agreement": 1.0,
+    "passed_second_reading": true,
+    "positive_agreement": 1.0,
+    "positive_agreement_tested": true,
+    "second_reader_agreement_with_cuad": 0.9268,
+    "second_yes": 29
+   },
+   "source_code_escrow": {
+    "both_no": 87,
+    "both_yes": 2,
+    "compared": 89,
+    "first_yes": 2,
+    "indexable": false,
+    "pair_agreement": 1.0,
+    "passed_second_reading": true,
+    "positive_agreement": 1.0,
+    "positive_agreement_tested": false,
+    "second_reader_agreement_with_cuad": 1.0,
+    "second_yes": 2
+   },
+   "termination_for_convenience": {
+    "both_no": 44,
+    "both_yes": 45,
+    "compared": 89,
+    "first_yes": 45,
+    "indexable": false,
+    "pair_agreement": 1.0,
+    "passed_second_reading": false,
+    "positive_agreement": 1.0,
+    "positive_agreement_tested": true,
+    "second_reader_agreement_with_cuad": 0.7805,
+    "second_yes": 45
+   },
+   "uncapped_liability": {
+    "both_no": 60,
+    "both_yes": 26,
+    "compared": 89,
+    "first_yes": 27,
+    "indexable": false,
+    "pair_agreement": 0.9663,
+    "passed_second_reading": true,
+    "positive_agreement": 0.9455,
+    "positive_agreement_tested": true,
+    "second_reader_agreement_with_cuad": 0.8537,
+    "second_yes": 28
+   },
+   "warranty_duration": {
+    "both_no": 81,
+    "both_yes": 7,
+    "compared": 89,
+    "first_yes": 7,
+    "indexable": true,
+    "pair_agreement": 0.9888,
+    "passed_second_reading": true,
+    "positive_agreement": 0.9333,
+    "positive_agreement_tested": true,
+    "second_reader_agreement_with_cuad": 0.9024,
+    "second_yes": 8
+   }
+  },
+  "indexable": [
+   "anti_assignment",
+   "exclusivity",
+   "insurance",
+   "no_solicit_of_employees",
+   "renewal_term",
+   "warranty_duration"
+  ],
+  "reader_models": [
+   "claude-sonnet (Agent model \"sonnet\")"
+  ],
+  "rule": "a field the first reading passed is indexed only with pair agreement of at least 0.9, positive agreement of at least 0.8 where either reader found the term in 5 exhibits or more, and the second reader at 0.85 or more against CUAD; set before the second reading was made",
+  "same_agreement_type": 83,
+  "same_services_or_technology_call": 84,
+  "what": "every exhibit and calibration contract read a second time, blind, by a reader of a different model; the counted answer stays the first reader's",
+  "withheld_by_second_reading": []
+ },
+ "what": "model reader compared with CUAD expert labels on calibration contracts read blind in the same batches as the EDGAR agreements"
+}

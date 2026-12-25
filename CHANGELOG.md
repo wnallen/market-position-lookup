@@ -5,6 +5,206 @@ figures that moved. The canonical current version is the one named in `SKILL.md`
 name two working files, `references/corpus-roadmap.md` and `references/corpus-candidates.md`,
 that were not published; the candidates table in `README.md` carries their conclusions.
 
+- **v0.42.0** (2026-12-25) — GSA agreements: fragments out of the frame, and the corpus vendors
+  paired. 403 positions, unchanged. Only `gsa-csa-2026` moved, from 300 agreements to 287.
+
+  - Rules committed before any figure was recomputed (`scripts/gsa_frame.py`). What had been seen:
+    the number of undecided terms per file, which is 0 to 5 in 288 files and 9 to 17 in twelve.
+  - Fragments: a file whose first reading leaves 9 or more of eighteen fixed terms undecided. Twelve
+    files, 366 to 19,688 words: order forms, riders and product terms whose agreement sits
+    elsewhere. Not customer terms: one file, named and not found by rule, the manufacturer's channel
+    partnership agreement with the reseller. All 13 are listed in
+    `data/gsa-csa-frame-exclusions.yaml` and keep their readings.
+  - Effect: no rate moves by more than one point, since an undecided file was already out of
+    each denominator. The undecided counts fall: liability cap 12 to 3, warranty disclaimer 9 to 0,
+    quantified SLA 48 to 38, termination for convenience 78 to 69. Read twice: 77 of the 287. All
+    eighteen fields and the same six value positions still pass. Kinds of paper: 44 rider, 224
+    federalized, 19 commercial-form. Termination by source: not granted 162, by citation 64, own
+    text 44 of 270. One of the four linked-page calls was on the excluded file; three remain.
+  - Pairs (`data/gsa-paired-vendors.yaml`): 30 corpus vendors have a whole GSA-approved agreement
+    beside a corpus record. Field by field, in both / in neither / public terms only / federal
+    paper only: automatic renewal 0 / 11 / 13 / 0; binding arbitration 0 / 23 / 6 / 0; class action
+    waiver 0 / 24 / 5 / 0; unilateral amendment 11 / 4 / 10 / 4; publicity 6 / 12 / 10 / 2; DPA 19 /
+    1 / 8 / 1; IP indemnity 22 / 1 / 6 / 1; quantified SLA 5 / 11 / 7 / 1; liability cap and warranty
+    disclaimer 30 / 0 / 0 / 0. Each federal position carries its line. Named cases read once: counts
+    and names, never a rate. A term 'dropped' where the federal file is thinner (DPA, SLA, breach
+    notice) often sits at an address outside the file.
+
+- **v0.41.0** (2026-12-24) — GSA agreements: the linked service level and data processing pages. 403
+  positions, unchanged. Four calls in `gsa-csa-2026` resolved; nothing else moved.
+
+  - Rules committed before any address was fetched (`scripts/gsa_links.py`): only files whose
+    service level or breach notice is undecided; only an address printed in the file whose path
+    names the document; no search, no guessed or repaired address; a call changes only from
+    'unclear'.
+  - 65 files are undecided on one or both. Seven print such an address (nine addresses). Four
+    documents came back for three manufacturers; two pages are script-rendered shells, one is an
+    index page, one site refused the request and one address is broken across a line in the PDF.
+  - Read with the linked document beside the file by two blind readers of different models, who
+    agree on every field. Resolved: a quantified SLA in two files (63 of 252, was 61 of 250) and
+    breach notification in two (86 of 264, was 84 of 262). Each position says how many of its calls
+    rest on a page as the manufacturer publishes it today, which is not the version GSA approved.
+  - What this shows: the undecided calls cannot be closed from the files. 58 of the 65 refer to an
+    'attached' or 'applicable' document and print no address for it.
+
+- **v0.40.0** (2026-12-24) — GSA agreements: kinds of paper, where termination comes from, and the
+  values. 397 -> 403 positions, 27 corpora. Nothing was read again; only `gsa-csa-2026` moved, and
+  none of its eighteen 'all' figures changed.
+
+  - Rules committed before anything was counted (`scripts/gsa_detail.py`). What had been seen: how
+    many files contain each marker phrase.
+  - Kinds of paper, a pattern match on each file's text (`data/gsa-csa-file-tags.yaml`): 47 carry a
+    government rider, 230 have no rider but are written for a federal buyer, 23 are commercial paper
+    as it stands. Each presence position has a stratum for each. The riders explain much of what
+    looked like federal drafting: automatic renewal 0 of 47 under a rider, 10 of 208 federalized, 6
+    of 22 commercial-form; unilateral amendment 2 of 46, 77 of 225, 3 of 20; publicity 1 of 47, 77 of
+    224, 5 of 20. The commercial-form stratum is under the floor and prints no rate.
+  - `gsa-csa-customer-tfc-source`: of 277 files, the right is in the supplier's own words in 47,
+    reached only by a citation to FAR 52.212-4 or its GSA counterpart in 67, and not granted in 163;
+    23 fit none. Under a rider it is by citation in 42 of 46. The two readings give the same class in
+    70 of 73. 'Not granted' describes the supplier's paper: every schedule order carries the clause.
+  - Values the readers had already given, indexed where the first reader gave thirty and the two
+    readers give the same value in 90% of at least fifteen: cap basis (fees over a lookback 162,
+    fees paid 81, greater-of 14, other 13, fixed 2 of 272; readers identical in 67 of 72), lookback
+    months (12 in 160 of 171), uptime percentage (median 99.9, 61 agreements), SLA plan scope (all
+    paid plans in 60 of 61) and training on customer data (not addressed in 254 of 285, opt-in 16,
+    permitted 8, no training 7).
+  - Withheld: breach-notice hours (26 values), renewal-notice days (17), largest SLA credit (30
+    values, but only 10 compared).
+
+- **v0.39.0** (2026-12-24) — GSA-approved supplier agreements, read whole. 394 -> 397 positions, 27
+  corpora. Only `gsa-csa-2026` moved.
+
+  - Rules committed before any of the other files was opened (`scripts/build_index_gsa.py`): every
+    file of the frame outside the sample is read by the same first reader; the first 40 of them in
+    the seeded order are read twice; count and check are unchanged and recomputed over everything
+    read; a field may gain or lose its place.
+  - Read: 180 agreements, 40 of them twice. The corpus is all 300 readable agreements, 80 read twice.
+    Every quote behind a 'present' was found in the text, in both readings.
+  - Eighteen of 21 fields pass: warranty disclaimer 285 of 291 (98%), liability cap 272 of 288 (94%), vendor ip indemnity to customer 205 of 285 (72%), service credits as sole remedy for sla failure 34 of 61 (56%), vendor may suspend without prior notice 124 of 287 (43%), security-incident / data-breach notification commitment 84 of 262 (32%), vendor publicity/logo rights 83 of 291 (29%), vendor unilateral amendment right 82 of 291 (28%), beta/preview features carved out 79 of 285 (28%), dpa linked/incorporated 79 of 288 (27%), customer termination for convenience 59 of 222 (27%), quantified service-level commitment 61 of 250 (24%), customer may terminate for repeated sla failure 9 of 60 (15%), elevated liability cap 18 of 288 (6%), auto-renewal of subscription term 16 of 277 (6%), cap on renewal price increases 11 of 286 (4%), class action waiver 6 of 290 (2%), binding arbitration 4 of 292 (1%).
+  - Newly indexed: unilateral amendment (the readers agree on 72 of 79, 91%; on the first 40 it was
+    88% and failed), service credits as sole remedy and termination for repeated SLA failure (21
+    calls compared each, where there were too few). The three AI-only fields stay out: eleven AI
+    products.
+  - The fifteen sample figures moved by under six points (quantified SLA 19% to 24%, beta
+    carve-out 23% to 28%, breach notification 28% to 32%); none lost its place.
+  - Riders: many files put a reseller's government rider over the manufacturer's terms. The rubric
+    has no rule for it; readers scored the position after the rider applies. A calibration note says
+    so. The intervals are still computed as for a sample and overstate sampling error for a list
+    read whole.
+
+- **v0.38.0** (2026-12-24) — GSA-approved supplier agreements, counted; the business associate and
+  acceptable use frames closed. 379 -> 394 positions, 26 -> 27 corpora. No existing count,
+  percentage, gate or call moved.
+
+  - Rules committed before any reader opened a file (`scripts/build_index_gsa.py`): the frame is the
+    300 surveyed agreements with a text layer and at most 45,000 words; 120 drawn with seed 20261224;
+    the first 40 of the drawn order read twice; readers of different models, blind; the rate is
+    present over decided in the first reading; a field is indexed at 90% agreement on at least 15
+    calls both readers decided, with at least 30 decided calls. No expert labels exist for these
+    terms, and the caveats say the check is an upper bound.
+  - Read under `references/vendor-second-reading-rubric.md`: 120 agreements, 40 twice. Every quote
+    behind a 'present' was found in the text, in both readings.
+  - Fifteen of 21 fields pass: warranty disclaimer 116 of 119 (97%), liability cap 109 of 117 (93%), vendor ip indemnity to customer 85 of 117 (73%), vendor may suspend without prior notice 55 of 119 (46%), vendor publicity/logo rights 36 of 120 (30%), security-incident / data-breach notification commitment 30 of 109 (28%), customer termination for convenience 26 of 97 (27%), dpa linked/incorporated 30 of 117 (26%), beta/preview features carved out 27 of 116 (23%), quantified service-level commitment 20 of 106 (19%), elevated liability cap 9 of 118 (8%), auto-renewal of subscription term 5 of 112 (4%), cap on renewal price increases 4 of 119 (3%), class action waiver 4 of 120 (3%), binding arbitration 3 of 120 (2%).
+  - Not indexed: unilateral amendment (the readers agree on 88%: they differ on whether a right to
+    change an incorporated policy counts), the three AI-only fields (four AI products in the sample),
+    and the two SLA detail fields (too few decided).
+  - Automatic renewal, arbitration and class action waivers are rare because GSAR 552.212-4(w)
+    overrides them for every supplier; the caveats say so. Termination for convenience, service
+    levels and breach notice are often sent to a document outside the file: those files are left out
+    of the rate, and each position prints how many.
+  - Reach: `gsa ...`, `federal ...`, or `--context federal`, and no other way: the engine holds
+    this corpus out of the candidates of a plain term (`OWN_WORDS` in `query_market.py`), so a
+    commercial question is never answered or made ambiguous by federal paper. The workbench shows
+    it under its own lens. Each position names its twin in the vendor corpus. The 41 agreements of corpus vendors stay named cases and are not in the sample.
+  - `baa` and `aup` frames (`scripts/screen_edgar_frames.py`, `data/edgar-frame-screen.yaml`): of 159
+    distinct exhibits naming a business associate agreement, 31 show its heading and 23 also speak of
+    it five times or more; of 87 naming an acceptable use policy, 21 and 7. Under the floor of 30,
+    both are closed with no rubric and no reading. The disposition was decided with the counts in view.
+
+- **v0.37.0** (2026-12-24) — Regulation A issuers' licence, distribution and supply agreements. 371 ->
+  379 positions, 25 -> 26 corpora. No existing count, percentage, gate or call moved.
+
+  - Rules committed before any reader opened an exhibit (`build_index_rega_edgar.py --set licence`): the
+    42 draftings titled as licence, collaboration or supply agreements, under
+    `references/licdist-reading-rubric.md`; two readers of different models, each blind to the other;
+    the first counted; the same pass rule and second-reading rules as v0.36.0; a corpus only with 30
+    relationships and a surviving field.
+  - Read: 41 exhibits (one is over the word limit) and 41 CUAD licence and distribution contracts.
+    Every CUAD contract with such a title had been read by the licence and distribution lens, so the
+    41 are a seeded draw read afresh; no earlier answer is used. All 302 'present' answers of the
+    first reader on the calibration contracts carry a quote found verbatim.
+  - First reader's type calls: 31 licence, 4 distribution, 1 both, 4 other commercial, 1 not
+    commercial. 38 relationships with governing terms (30 licences).
+  - Eight fields pass 90% against CUAD: anti-assignment 98%, insurance 98%, warranty duration 98%,
+    no-solicit of employees 100%, audit rights 95%, termination for convenience 95%, renewal term 93%,
+    uncapped liability 90%. The second reading withheld none (98% to 100% between the readers; the
+    second reader 90% to 100% against CUAD). The readers gave the same answer on 763 of 779 exhibit
+    answers and the same agreement type on 40 of 41.
+  - Corpus `edgar-rega-licence-2022`, counted from the first reader: anti-assignment 30 of 38 (79%), termination for convenience 19 (50%),
+    renewal term 16 (42%), audit rights 14 (37%), insurance 9 (24%),
+    uncapped liability 7 (18%), warranty duration 2 (5%), no-solicit of employees 1 (3%). Strata: all, and licence (30).
+  - Not indexed: cap on liability (88% against CUAD, and the readers agree on only 85%), exclusivity
+    83%, change of control and minimum commitment 85%, and seven more.
+  - The positions answer to `reg a licence ...`, sit in the `licence` context, and name their twin
+    in the licence and distribution lens by `see_also`. No exemplar is shown from an agreement whose
+    party is an individual.
+
+- **v0.36.0** (2026-12-24) — Regulation A issuers' services and technology agreements. 365 -> 371
+  positions, 24 -> 25 corpora. No existing count, percentage, gate or call moved.
+
+  - Rules for a second reading were committed after the first reading was scored and before any second
+    reading was made: a different model reads everything again blind; it can only withhold; a field
+    needs 90% agreement between the readers, 80% positive agreement where either found the term in 5
+    exhibits, and the second reader at 85% against CUAD.
+  - The second reading (`data/edgar-rega-second-readings.yaml`,
+    `data/rega-second-calibration-readings.yaml`): all 89 exhibits and 41 calibration contracts. The
+    readers gave the same answer on 1,661 of 1,691 exhibit answers (98%), the same agreement type on 83
+    of 89 exhibits and the same services-or-technology call on 84. Where both found a term they quoted
+    the same passage in 258 of 499. No second reader opened a file of the first run.
+  - None of the six fields the first reading passed was withheld: anti-assignment, insurance, no-solicit
+    of employees and renewal term at 100% between the readers, exclusivity and warranty duration at 99%;
+    the second reader 90% to 98% against CUAD.
+  - Corpus `edgar-rega-2022` (`build_index_rega_edgar.py build`, in `rebuild_check.py`): 62
+    relationships, counted from the first reader. Anti-assignment 52 of 62 (84%),
+    renewal term 27 (44%), insurance 21 (34%), exclusivity 15 (24%), no-solicit of employees 10 (16%), warranty duration 5 (8%). Strata: all, and other services (41); technology
+    (21) is under 30 and not published.
+  - The other 13 fields stay out. The readers agree with each other on every one (93% to 100%) and
+    neither agrees with CUAD at 90%: agreement between two models is not the test.
+  - The positions answer to `reg a ...`, `regulation a ...` or `small issuer ...`, sit in the `services`
+    context, and each names its larger twin by `see_also`. They are in no concept, so a plain question
+    about the provision answers as before.
+
+- **After v0.35.0** (2026-12-24) — frames for later readings; one frame partly read, no position. 365
+  positions, 24 corpora. No count, percentage, gate or call moved.
+
+  - `scripts/build_index_rega_edgar.py` (rules committed before any reading) reads the `rega` frame's
+    services-and-software, other and untitled draftings under `references/ex10-reading-rubric.md`: 89
+    exhibits, one model reader, 41 CUAD services contracts the EX-10 lens had not used mixed in blind.
+    Reader's type calls: 44 other services, 21 technology, 13 goods, licence or other commercial, 11
+    not commercial (three are exhibit stubs with no text). 62 services and technology relationships
+    carry governing terms. All 277 'present' answers on the calibration contracts carry a quote found
+    verbatim. 6 of 19 fields pass the rule fixed beforehand (agreement of at least 90% with CUAD and
+    at least 5 expert-yes contracts): anti-assignment 100%, insurance 98%, no-solicit of employees
+    98%, renewal term 95%, warranty duration 93%, exclusivity 90%. 13 fail, among them cap on
+    liability 88%, termination for convenience 83% and post-termination services 54%; price
+    restrictions and source-code escrow had no expert yes. The readings
+    (`data/edgar-rega-readings.yaml`, `data/rega-calibration-readings.yaml`) and the audit
+    (`data/rega-reader-audit.json`) are a record: one reading, no second reader, no index position.
+    The 42 licence, collaboration and supply titles are not read.
+
+  - `scripts/harvest_edgar.py` gains four profiles, each set from hit counts before any exhibit was
+    opened: `rega` (`EX1A-6` material contracts of Form 1-A), `fpi` (`EX-4` material contracts of Form
+    20-F), `baa` (`EX-10` exhibits naming a business associate agreement) and `aup` (`EX-10` exhibits
+    naming an acceptable use policy). Manifests: `rega` 392 listed and 190 distinct draftings, `baa` 266
+    and 114, `aup` 123 and 53. `fpi` has none: the SEC answered 429 during its downloads and the run
+    stopped.
+  - `scripts/vendor_gsa.py survey` lists and measures the 333 GSA-approved supplier agreements on
+    Carahsoft's list that have not been read (`data/vendor-gsa-candidates.yaml`): 306 have a text layer,
+    20 are scans and 7 are not PDFs. The README had said 329.
+  - GSA eLibrary is ruled out as a source by its `robots.txt`; Florida FACTS is a postback search form
+    and is not harvested. The candidates table in `README.md` says so.
+
 - **v0.35.0** (2026-12-24) — an issues list written the way a negotiator writes it: sentences
   are matched, a figure goes to the provision that measures it, and the user's seat sets each
   row's side. 365 positions, 24 corpora. No count, percentage, gate or leverage call moved.

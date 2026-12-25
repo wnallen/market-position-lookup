@@ -36,6 +36,22 @@ Profiles (all set by the 2026-11-30 survey of EDGAR full-text search):
           and screened by title; the distribution queries' hits are fewer and all are taken. An
           exhibit one of the technology manifests already lists is not taken.
 
+  rega    material contracts of Regulation A offerings: exhibits of type EX1A-6 to Form 1-A
+          filings, found by the name of a services, licence, distribution or supply agreement,
+          filed 2022-01-01 on. Small issuers that are not reporting companies; the other profiles
+          ask for EX-10 and never see these exhibits.
+  fpi     material contracts of foreign private issuers: exhibits of type EX-4 to Form 20-F
+          annual reports (where exhibit 4 is the material-contract slot), found by the same
+          names, filed 2022-01-01 on. EX-4 on other forms is an instrument defining the rights
+          of security holders, so only 20-F is searched.
+          NOT HARVESTED: on 2026-12-24 the SEC answered 429 part-way through the downloads
+          and the run stopped, as the client requires. There is no fpi manifest.
+  baa     EX-10 exhibits whose text contains "business associate agreement", filed 2022-01-01
+          on: agreements that carry or refer to HIPAA business associate terms. An exhibit one
+          of the technology manifests already lists is marked `in_manifest`.
+  aup     EX-10 exhibits whose text contains "acceptable use policy", filed 2022-01-01 on. The
+          same marking of exhibits the technology manifests hold.
+
 A full-text hit only says the phrase occurs somewhere in the exhibit, so nothing is counted
 from the hit. Every exhibit is downloaded once (cached), reduced to text, titled from its own
 first page, classified by that title, and fingerprinted so the same agreement filed twice
@@ -119,6 +135,20 @@ PROFILES = {
                 # rest of that side's listing was downloaded too
                 "sample": 400, "take_all": ["distribution"], "seed": 20261220, "not_in": ["dpa", "tech", "tech2"],
                 "forms": None, "exhibit": "EX-10", "by_year": True, "same_form_once": True},
+    # the four below were set 2026-12-24 from hit counts alone, before any exhibit was opened.
+    # `exhibit` is matched as a prefix of the hit's file type ("EX1A-6 MAT CTRCT", "EX-4.12")
+    "rega": {"queries": ['"master services agreement"', '"services agreement"', '"license agreement"',
+                         '"distribution agreement"', '"supply agreement"'],
+             "forms": "1-A", "exhibit": "EX1A-6", "by_year": False, "same_form_once": True},
+    "fpi": {"queries": ['"master services agreement"', '"services agreement"', '"license agreement"',
+                        '"distribution agreement"', '"supply agreement"'],
+            "forms": "20-F", "exhibit": "EX-4", "by_year": False, "same_form_once": True},
+    "baa": {"queries": ['"business associate agreement"'],
+            "forms": None, "exhibit": "EX-10", "by_year": False, "same_form_once": True,
+            "also_in": ["dpa", "tech", "tech2"]},
+    "aup": {"queries": ['"acceptable use policy"'],
+            "forms": None, "exhibit": "EX-10", "by_year": False, "same_form_once": True,
+            "also_in": ["dpa", "tech", "tech2"]},
     # root form types are searched one at a time (the endpoint takes one list, but a hit's
     # schedule matters here); (d) is the bidder's exhibit letter, (e) the target's
     "nda": {"queries": ['"confidentiality agreement"', '"non-disclosure agreement"',
@@ -275,6 +305,15 @@ def dpa_family(title, text=""):
 
 
 _AMENDMENT = DPA_FAMILIES[0][1]
+
+
+def baa_family(title, text=""):
+    """The technology title screen, with one family before it: an exhibit that is itself a
+    business associate agreement, as against an agreement that attaches or mentions one."""
+    if title and re.search(r"\bbusiness associate\b", title, re.I) \
+            and not (re.search(_AMENDMENT, title, re.I) and "amended and restated" not in title.lower()):
+        return "business-associate-agreement"
+    return dpa_family(title, text)
 
 
 def licdist_family(title, text=""):
@@ -484,7 +523,8 @@ def harvest(profile, end, cache):
             pick += drawn
         listed_all, hits = len(hits), sorted(pick, key=lambda h: (h["filed"] or "", h["id"]))
     family = {"licdist": licdist_family, "dpa": dpa_family, "tech": dpa_family, "tech2": dpa_family, "merger": merger_family,
-              "nda": nda_family, "private": private_family}[profile]
+              "nda": nda_family, "private": private_family, "rega": dpa_family, "fpi": dpa_family,
+              "baa": baa_family, "aup": dpa_family}[profile]
     rows, kept, by_id, unreadable = [], [], {}, 0
     # exhibits another manifest already holds: the same file is recognised by its id, the same
     # agreement filed again by its text

@@ -1862,7 +1862,148 @@ corpora:
       has stopped reporting). The strata filer-size-large and filer-size-smaller split every figure by that. It
       is the category EDGAR holds TODAY, not the filer''s size when the agreement was signed or filed, and it is
       the filer''s size only: the other party may be far larger or smaller.'
-built: '2026-12-24'
+  edgar-rega-2022:
+    name: EDGAR services and technology agreements of Regulation A issuers, filed 2022 onward
+    measurement: model-extracted
+    citation: EX1A-6 material contracts filed with Form 1-A offering statements on SEC EDGAR since 2022-01-01, found
+      by full-text search for the name of a services, licence, distribution or supply agreement and screened by
+      title (data/edgar-rega-manifest.yaml); read under references/ex10-reading-rubric.md; reader checked against
+      CUAD (Hendrycks et al. 2021) and against a second reader of a different model
+    license: facts extracted from public SEC filings; quotes are brief excerpts for audit
+    n_documents: 62
+    contract_type: services and technology agreements filed as material contracts by Regulation A issuers
+    exhibits_read: 89
+    fields_passed: 6
+    fields_failed:
+    - audit_rights
+    - cap_on_liability
+    - change_of_control
+    - ip_ownership_assignment
+    - liquidated_damages
+    - minimum_commitment
+    - most_favored_nation
+    - non_compete
+    - post_termination_services
+    - price_restrictions
+    - source_code_escrow
+    - termination_for_convenience
+    - uncapped_liability
+    strata_definitions:
+      all: All 62 commercial relationships with governing terms on file
+      other-services: Other services (administration, management, marketing, broker-dealer and transfer-agent services),
+        n=41
+    calibration_notes:
+    - 'MODEL-READ: a model read each agreement in full under the EX-10 lens''s rubric, CUAD''s own category definitions.
+      Every ''present'' rests on a quote found verbatim in the filed text; a ''present'' whose quote was not found
+      is not counted. ''Absent'' has no quote behind it and is the weaker call.'
+    - 'Two checks, both fixed beforehand. The reader read 41 CUAD contracts blind: a field needs 90% agreement with
+      CUAD''s experts and at least 5 contracts in which they marked the term. A second reader of a different model
+      then read every exhibit again, blind: a field needs 90% agreement between the readers, 80% positive agreement
+      where either found the term in 5 exhibits, and the second reader at 85% against CUAD. Withheld: audit_rights,
+      cap_on_liability, change_of_control, ip_ownership_assignment, liquidated_damages, minimum_commitment, most_favored_nation,
+      non_compete, post_termination_services, price_restrictions, source_code_escrow, termination_for_convenience,
+      uncapped_liability.'
+    - 'SMALL: 62 relationships. An interval near the middle of the range is about 12 points either way.'
+    - 'Population: contracts a company making a Regulation A offering (at most $75 million a year, no reporting-company
+      status needed) filed as material, found by the name of a services agreement. The issuers are small, and some
+      of the agreements are with an affiliate, a manager or an offering platform. It is not the EX-10 population
+      and not all negotiated paper.'
+    - 'The unit is a relationship between two parties: several exhibits between them count once. Order forms and
+      statements of work filed without their governing terms are left out. Technology and other services are the
+      reader''s own call; a stratum under 30 relationships is not published.'
+    - 'Compare with the edgar-ex10-* twin only loosely: those are reporting companies'' EX-10 exhibits.'
+  edgar-rega-licence-2022:
+    name: EDGAR licence, distribution and supply agreements of Regulation A issuers, filed 2022 onward
+    measurement: model-extracted
+    citation: EX1A-6 material contracts filed with Form 1-A offering statements on SEC EDGAR since 2022-01-01, found
+      by full-text search for the name of a services, licence, distribution or supply agreement and screened by
+      title (data/edgar-rega-manifest.yaml); read under references/licdist-reading-rubric.md; reader checked against
+      CUAD (Hendrycks et al. 2021) and against a second reader of a different model
+    license: facts extracted from public SEC filings; quotes are brief excerpts for audit
+    n_documents: 38
+    contract_type: licence, distribution and supply agreements filed as material contracts by Regulation A issuers
+    exhibits_read: 41
+    fields_passed: 8
+    fields_failed:
+    - cap_on_liability
+    - change_of_control
+    - exclusivity
+    - ip_ownership_assignment
+    - liquidated_damages
+    - minimum_commitment
+    - most_favored_nation
+    - non_compete
+    - post_termination_services
+    - price_restrictions
+    - source_code_escrow
+    strata_definitions:
+      all: All 38 commercial relationships with governing terms on file
+      licence: The reader called it a licence, alone or with distribution, n=30
+    calibration_notes:
+    - 'MODEL-READ: a model read each agreement in full under the licence and distribution lens''s rubric, CUAD''s
+      own category definitions. Every ''present'' rests on a quote found verbatim in the filed text; a ''present''
+      whose quote was not found is not counted. ''Absent'' has no quote behind it and is the weaker call.'
+    - 'Two checks, both fixed beforehand. The reader read 41 CUAD contracts blind: a field needs 90% agreement with
+      CUAD''s experts and at least 5 contracts in which they marked the term. A second reader of a different model
+      then read every exhibit again, blind: a field needs 90% agreement between the readers, 80% positive agreement
+      where either found the term in 5 exhibits, and the second reader at 85% against CUAD. Withheld: cap_on_liability,
+      change_of_control, exclusivity, ip_ownership_assignment, liquidated_damages, minimum_commitment, most_favored_nation,
+      non_compete, post_termination_services, price_restrictions, source_code_escrow.'
+    - 'SMALL: 38 relationships. An interval near the middle of the range is about 12 points either way.'
+    - 'Population: contracts a company making a Regulation A offering (at most $75 million a year, no reporting-company
+      status needed) filed as material, found by the name of a licence, distribution or supply agreement. The issuers
+      are small. It is not the population of the licence and distribution lens (reporting companies'' EX-10 exhibits)
+      and not all negotiated paper. The calibration contracts were read before by that lens; these readers read
+      them afresh.'
+    - 'The unit is a relationship between two parties: several exhibits between them count once. Order forms and
+      statements of work filed without their governing terms are left out. Licence, distribution and other commercial
+      are the reader''s own call; a stratum under 30 relationships is not published.'
+    - 'Compare with the edgar-ld-* twin only loosely: those are reporting companies'' EX-10 exhibits.'
+  gsa-csa-2026:
+    name: GSA-approved Commercial Supplier Agreements (Carahsoft schedule), 2026
+    measurement: model-extracted
+    citation: The 287 readable supplier agreements (text layer, at most 45000 words) Carahsoft Technology Corp.
+      publishes as approved by GSA for its Multiple Award Schedule contract (data/vendor-gsa-candidates.yaml), read
+      under references/vendor-second-reading-rubric.md; two readers compared in data/gsa-csa-reader-audit.json
+    license: facts extracted from publicly posted agreements; quotes are brief excerpts for audit
+    n_documents: 287
+    contract_type: software and cloud manufacturers' supplier agreements as approved for federal buyers
+    fields_passed: 24
+    fields_failed:
+    - output_ownership
+    - output_ip_indemnity
+    - model_deprecation_notice
+    strata_definitions:
+      all: All 287 agreements; each rate is over the files that decide the term
+      paper-rider: 'The 44 files that carry a government rider over the manufacturer''s terms (a pattern match on
+        the text: data/gsa-csa-file-tags.yaml)'
+      paper-federalized: 'The 224 files with no rider whose terms are written for a federal buyer (a pattern match
+        on the text: data/gsa-csa-file-tags.yaml)'
+      paper-commercial-form: 'The 19 files that are the manufacturer''s commercial paper as it stands (a pattern
+        match on the text: data/gsa-csa-file-tags.yaml)'
+    values_withheld:
+    - breach_notification_hours
+    - renewal_notice_days
+    - sla_max_credit_pct
+    calibration_notes:
+    - 'MODEL-READ with no expert labels. The check is a second, blind reader of a different model on 77 of the 287:
+      a field is indexed at 90% agreement on at least 15 calls both readers decided. It is an upper bound on accuracy.'
+    - 'WHOLE FRAME: 300 files have a text layer and at most 45000 words and all were read. 13 are in no figure (data/gsa-csa-frame-exclusions.yaml):
+      12 fragments, in which the reading leaves 9 or more of 18 terms undecided because they sit in a document the
+      file does not hold, and 1 that is not customer terms. A seeded sample of 120 was read and indexed first; the
+      rest were read under rules fixed before they were opened. The intervals are computed as for a sample and so
+      overstate sampling error for this list; reader error, which they do not measure, is what remains.'
+    - 'RIDERS: many files put a reseller''s government rider over the manufacturer''s terms. The rubric has no rule
+      for this; readers scored the position after the rider applies, so a clause the rider deletes (automatic renewal,
+      termination, suspension) is absent or unclear though the manufacturer''s own text has it.'
+    - 'Population: manufacturers on one reseller''s GSA schedule that are not in the vendor corpus. The forty-one
+      that are were read as named cases (vendor_gsa.py) and are not counted here. 30 of them are a whole agreement
+      beside a corpus record; each position says how many of those have the term on both sides, on one, or on neither
+      (data/gsa-paired-vendors.yaml). Counts of named cases, never a rate.'
+    - Federal paper. GSAR 552.212-4(w) overrides automatic renewal, unilateral change and binding arbitration for
+      every supplier. Do not read these rates as what a commercial customer obtains.
+    - 'Compare with the vendor-* twin only loosely: those are the vendors'' public commercial terms.'
+built: '2026-12-25'
 positions:
   nda-1:
     corpus: contractnli-v1
@@ -66679,3 +66820,2496 @@ positions:
       agreement: 1.0
       compared: 15
     source_presence_position: edgar-ex10-force-majeure-termination-right
+  edgar-rega-anti-assignment:
+    corpus: edgar-rega-2022
+    kind: presence
+    short_description: Anti-assignment (agreements of Regulation A issuers, filed 2022 onward)
+    hypothesis: Consent or notice is required to assign the agreement.
+    strata:
+      all:
+        n: 62
+        present: 52
+        absent: 10
+        unclear_excluded: 0
+        prevalence: 0.8387
+        wilson95:
+        - 0.7279
+        - 0.91
+      other-services:
+        n: 41
+        present: 34
+        absent: 7
+        unclear_excluded: 0
+        prevalence: 0.8293
+        wilson95:
+        - 0.6874
+        - 0.9147
+    caveat: 'MODEL-READ. On 41 CUAD contracts read blind under the same rubric the reader agreed with CUAD''s experts
+      on 100% (95% interval 91%-100%): 0 reader-yes/expert-no, 0 reader-no/expert-yes. A second reader of a different
+      model read all 89 exhibits again, blind, and gave the same answer on 100% (first reader found it in 67, second
+      in 67, both in 67); the figure is the first reader''s and disagreements were not adjudicated. The interval
+      on the figure is sampling error only. Material contracts that small companies filed with a Regulation A offering
+      statement, found by the name of a services agreement: a small sample of small issuers, not all negotiated
+      paper.'
+    reader_check:
+      agreement: 1.0
+      compared: 41
+      false_yes: 0
+      false_no: 0
+      second_reader:
+        exhibits: 89
+        pair_agreement: 1.0
+        positive_agreement: 1.0
+        agreement_with_cuad: 0.9756
+    see_also: edgar-ex10-anti-assignment
+    exemplars:
+    - doc_id: 0002146072-26-000010:ex1a-6-5.htm
+      stratum: all
+      filer: ZQ Platforms Inc.
+      text: The Developer may not assign, subcontract or otherwise transfer any right or obligation under this Agreement
+        except as Section 6 permits.
+    - doc_id: 0001683168-26-007327:nomyx_ex0603.htm
+      stratum: all
+      filer: Nomyx Technology Labs Inc.
+      text: Neither party shall assign or transfer any of its rights or obligations hereunder without the prior
+        written consent of the other party
+    - doc_id: 0002126686-26-000005:ex6.htm
+      stratum: all
+      filer: Upstream Life Securities Fund I, LLC
+      text: this Agreement may not be assigned or otherwise transferred, nor may any right or obligation hereunder
+        be assigned or transferred by either Party without the express written consent of the other Party
+  edgar-rega-exclusivity:
+    corpus: edgar-rega-2022
+    kind: presence
+    short_description: Exclusivity (agreements of Regulation A issuers, filed 2022 onward)
+    hypothesis: The agreement contains an exclusive-dealing commitment.
+    strata:
+      all:
+        n: 62
+        present: 15
+        absent: 47
+        unclear_excluded: 0
+        prevalence: 0.2419
+        wilson95:
+        - 0.1525
+        - 0.3615
+      other-services:
+        n: 41
+        present: 11
+        absent: 30
+        unclear_excluded: 0
+        prevalence: 0.2683
+        wilson95:
+        - 0.1569
+        - 0.4193
+    caveat: 'MODEL-READ. On 41 CUAD contracts read blind under the same rubric the reader agreed with CUAD''s experts
+      on 90% (95% interval 77%-96%): 4 reader-yes/expert-no, 0 reader-no/expert-yes. A second reader of a different
+      model read all 89 exhibits again, blind, and gave the same answer on 99% (first reader found it in 21, second
+      in 20, both in 20); the figure is the first reader''s and disagreements were not adjudicated. The interval
+      on the figure is sampling error only. Material contracts that small companies filed with a Regulation A offering
+      statement, found by the name of a services agreement: a small sample of small issuers, not all negotiated
+      paper.'
+    reader_check:
+      agreement: 0.9024
+      compared: 41
+      false_yes: 4
+      false_no: 0
+      second_reader:
+        exhibits: 89
+        pair_agreement: 0.9888
+        positive_agreement: 0.9756
+        agreement_with_cuad: 0.9024
+    see_also: cuad-exclusivity
+    exemplars:
+    - doc_id: 0002146072-26-000010:ex1a-6-5.htm
+      stratum: all
+      filer: ZQ Platforms Inc.
+      text: During the term, the Developer shall develop the Game exclusively for the Company.
+    - doc_id: 0001683168-25-008605:tranquil_ex0601.htm
+      stratum: other-services
+      filer: Tranquil Healthcare, Inc.
+      text: the Company will appoint Manager as its sole and exclusive provider of Management Services, and Manager
+        shall serve as the Company’s sole and exclusive manager with respect to the Project.
+    - doc_id: 0001214659-25-016510:ex1a-6b.htm
+      stratum: other-services
+      filer: Alternative Canning Solutions dba Aqua Beato
+      text: During the Term, the Client shall not authorize, appoint, or permit any third party to market, promote,
+        or sell its products or services in any territory or channel covered by this Agreement without the Service
+        Provider’s prior written consent.
+  edgar-rega-insurance:
+    corpus: edgar-rega-2022
+    kind: presence
+    short_description: Insurance requirement (agreements of Regulation A issuers, filed 2022 onward)
+    hypothesis: A party must maintain insurance for the other's benefit.
+    strata:
+      all:
+        n: 62
+        present: 21
+        absent: 41
+        unclear_excluded: 0
+        prevalence: 0.3387
+        wilson95:
+        - 0.2334
+        - 0.4628
+      other-services:
+        n: 41
+        present: 17
+        absent: 24
+        unclear_excluded: 0
+        prevalence: 0.4146
+        wilson95:
+        - 0.2776
+        - 0.5663
+    caveat: 'MODEL-READ. On 41 CUAD contracts read blind under the same rubric the reader agreed with CUAD''s experts
+      on 98% (95% interval 87%-100%): 0 reader-yes/expert-no, 1 reader-no/expert-yes. A second reader of a different
+      model read all 89 exhibits again, blind, and gave the same answer on 100% (first reader found it in 29, second
+      in 29, both in 29); the figure is the first reader''s and disagreements were not adjudicated. The interval
+      on the figure is sampling error only. Material contracts that small companies filed with a Regulation A offering
+      statement, found by the name of a services agreement: a small sample of small issuers, not all negotiated
+      paper.'
+    reader_check:
+      agreement: 0.9756
+      compared: 41
+      false_yes: 0
+      false_no: 1
+      second_reader:
+        exhibits: 89
+        pair_agreement: 1.0
+        positive_agreement: 1.0
+        agreement_with_cuad: 0.9512
+    see_also: edgar-ex10-insurance
+    exemplars:
+    - doc_id: 0001683168-25-008605:tranquil_ex0601.htm
+      stratum: other-services
+      filer: Tranquil Healthcare, Inc.
+      text: Manager will be responsible for maintaining, repairing and insuring the Equipment, as well as paying
+        all applicable property taxes with respect to any Equipment.
+    - doc_id: 0001214659-25-016510:ex1a-6b.htm
+      stratum: other-services
+      filer: Alternative Canning Solutions dba Aqua Beato
+      text: at all times during the Term hereof, the Client shall name and maintain the Service Provider as an additional
+        insured on the Client’s product liability insurance policy.
+    - doc_id: 0001062993-25-016398:exhibit6-3.htm
+      stratum: other-services
+      filer: Frontieras North America
+      text: 'The Contractor shall maintain the following schedule of insurance by type and amount:'
+  edgar-rega-no-solicit-of-employees:
+    corpus: edgar-rega-2022
+    kind: presence
+    short_description: No-solicit of employees (agreements of Regulation A issuers, filed 2022 onward)
+    hypothesis: A party may not solicit or hire the other's employees or contractors.
+    strata:
+      all:
+        n: 62
+        present: 10
+        absent: 52
+        unclear_excluded: 0
+        prevalence: 0.1613
+        wilson95:
+        - 0.09
+        - 0.2721
+      other-services:
+        n: 41
+        present: 5
+        absent: 36
+        unclear_excluded: 0
+        prevalence: 0.122
+        wilson95:
+        - 0.0532
+        - 0.2554
+    caveat: 'MODEL-READ. On 41 CUAD contracts read blind under the same rubric the reader agreed with CUAD''s experts
+      on 98% (95% interval 87%-100%): 1 reader-yes/expert-no, 0 reader-no/expert-yes. A second reader of a different
+      model read all 89 exhibits again, blind, and gave the same answer on 100% (first reader found it in 11, second
+      in 11, both in 11); the figure is the first reader''s and disagreements were not adjudicated. The interval
+      on the figure is sampling error only. Material contracts that small companies filed with a Regulation A offering
+      statement, found by the name of a services agreement: a small sample of small issuers, not all negotiated
+      paper.'
+    reader_check:
+      agreement: 0.9756
+      compared: 41
+      false_yes: 1
+      false_no: 0
+      second_reader:
+        exhibits: 89
+        pair_agreement: 1.0
+        positive_agreement: 1.0
+        agreement_with_cuad: 0.9756
+    see_also: edgar-ex10-no-solicit-of-employees
+    exemplars:
+    - doc_id: 0001214659-25-016510:ex1a-6b.htm
+      stratum: other-services
+      filer: Alternative Canning Solutions dba Aqua Beato
+      text: Client shall not solicit, engage, or enter into any arrangement with any Service Provider employees,
+        contractors, team members, or third party introduced by Service Provider in connection with this Agreement,
+        without Service Provider’s prior written consent.
+    - doc_id: 0001104659-25-066397:tm2519245d1_ex6-3.htm
+      stratum: all
+      filer: Commune Omni Fund, LLC
+      text: solicit, recruit or hire, or attempt to solicit, recruit or hire any employee or independent contractor
+        of the other Party.
+    - doc_id: 0001062993-25-004716:exhibit1a6-10.htm
+      stratum: other-services
+      filer: Algernon Neuroscience Inc.
+      text: neither party nor any of its employees will, directly or indirectly, solicit or hire away any of the
+        other party's employees or personnel who were involved with any aspect of this Agreement.
+  edgar-rega-renewal-term:
+    corpus: edgar-rega-2022
+    kind: presence
+    short_description: Renewal or extension term (agreements of Regulation A issuers, filed 2022 onward)
+    hypothesis: The agreement provides for renewal or extension after the initial term.
+    strata:
+      all:
+        n: 62
+        present: 27
+        absent: 35
+        unclear_excluded: 0
+        prevalence: 0.4355
+        wilson95:
+        - 0.3194
+        - 0.5591
+      other-services:
+        n: 41
+        present: 16
+        absent: 25
+        unclear_excluded: 0
+        prevalence: 0.3902
+        wilson95:
+        - 0.2566
+        - 0.5427
+    caveat: 'MODEL-READ. On 41 CUAD contracts read blind under the same rubric the reader agreed with CUAD''s experts
+      on 95% (95% interval 84%-99%): 2 reader-yes/expert-no, 0 reader-no/expert-yes. A second reader of a different
+      model read all 89 exhibits again, blind, and gave the same answer on 100% (first reader found it in 29, second
+      in 29, both in 29); the figure is the first reader''s and disagreements were not adjudicated. The interval
+      on the figure is sampling error only. Material contracts that small companies filed with a Regulation A offering
+      statement, found by the name of a services agreement: a small sample of small issuers, not all negotiated
+      paper.'
+    reader_check:
+      agreement: 0.9512
+      compared: 41
+      false_yes: 2
+      false_no: 0
+      second_reader:
+        exhibits: 89
+        pair_agreement: 1.0
+        positive_agreement: 1.0
+        agreement_with_cuad: 0.9268
+    see_also: edgar-ex10-renewal-term
+    exemplars:
+    - doc_id: 0001683168-26-007327:nomyx_ex0603.htm
+      stratum: all
+      filer: Nomyx Technology Labs Inc.
+      text: If Licensee continues to use the Nomyx Platform after the End Date without a signed renewal, the Agreement
+        continues month to month at Nomyx’s then-current standard rates
+    - doc_id: 0001829126-26-002923:gratusreserve5_ex6-1.htm
+      stratum: all
+      filer: Gratus Reserve V, LLC
+      text: Thereafter, this Agreement shall automatically renew for successive three (3) year terms (each a “Renewal
+        Term”).
+    - doc_id: 0001753926-26-000132:g084976_ex6-1.htm
+      stratum: all
+      filer: NextTrip Privilege, Inc.
+      text: This Agreement shall automatically renew for subsequent five (5) year terms.
+  edgar-rega-warranty-duration:
+    corpus: edgar-rega-2022
+    kind: presence
+    short_description: Stated warranty duration (agreements of Regulation A issuers, filed 2022 onward)
+    hypothesis: The agreement states a duration for a warranty against defects or errors.
+    strata:
+      all:
+        n: 62
+        present: 5
+        absent: 57
+        unclear_excluded: 0
+        prevalence: 0.0806
+        wilson95:
+        - 0.0349
+        - 0.1753
+      other-services:
+        n: 41
+        present: 1
+        absent: 40
+        unclear_excluded: 0
+        prevalence: 0.0244
+        wilson95:
+        - 0.0043
+        - 0.126
+    caveat: 'MODEL-READ. On 41 CUAD contracts read blind under the same rubric the reader agreed with CUAD''s experts
+      on 93% (95% interval 81%-97%): 1 reader-yes/expert-no, 2 reader-no/expert-yes. A second reader of a different
+      model read all 89 exhibits again, blind, and gave the same answer on 99% (first reader found it in 7, second
+      in 8, both in 7); the figure is the first reader''s and disagreements were not adjudicated. The interval on
+      the figure is sampling error only. Material contracts that small companies filed with a Regulation A offering
+      statement, found by the name of a services agreement: a small sample of small issuers, not all negotiated
+      paper.'
+    reader_check:
+      agreement: 0.9268
+      compared: 41
+      false_yes: 1
+      false_no: 2
+      second_reader:
+        exhibits: 89
+        pair_agreement: 0.9888
+        positive_agreement: 0.9333
+        agreement_with_cuad: 0.9024
+    see_also: edgar-ex10-warranty-duration
+    exemplars:
+    - doc_id: 0001104659-25-066397:tm2519245d1_ex6-3.htm
+      stratum: all
+      filer: Commune Omni Fund, LLC
+      text: KoreConX represents and warrants to Issuer that, at all times during the term of this Agreement, the
+        Issuance Platform and All-in-One Platform will be reasonably designed to provide the services
+    - doc_id: 0001981779-24-000025:msatzero.htm
+      stratum: other-services
+      filer: C3 Bullion, Inc.
+      text: will be free of material defects for a period of 90 days after the Delivery Date (the “Warranty Period”)
+    - doc_id: 0001104659-22-103173:tm2226652d1_ex6-4.htm
+      stratum: all
+      filer: Miso Robotics, Inc.
+      text: Should any item of Equipment fail to comply with the foregoing warranty during the Term of this Agreement,
+        Customer shall promptly notify Miso in writing of the failure and provide sufficient detail to allow Miso
+        to troubleshoot the condition.
+  edgar-rega-licence-anti-assignment:
+    corpus: edgar-rega-licence-2022
+    kind: presence
+    short_description: Anti-assignment (licence and distribution agreements of Regulation A issuers, filed 2022
+      onward)
+    hypothesis: Consent or notice is required to assign the agreement.
+    strata:
+      all:
+        n: 38
+        present: 30
+        absent: 8
+        unclear_excluded: 0
+        prevalence: 0.7895
+        wilson95:
+        - 0.6365
+        - 0.8893
+      licence:
+        n: 30
+        present: 24
+        absent: 6
+        unclear_excluded: 0
+        prevalence: 0.8
+        wilson95:
+        - 0.6269
+        - 0.9049
+    caveat: 'MODEL-READ. On 41 CUAD contracts read blind under the same rubric the reader agreed with CUAD''s experts
+      on 98% (95% interval 87%-100%): 0 reader-yes/expert-no, 1 reader-no/expert-yes. A second reader of a different
+      model read all 41 exhibits again, blind, and gave the same answer on 98% (first reader found it in 32, second
+      in 33, both in 32); the figure is the first reader''s and disagreements were not adjudicated. The interval
+      on the figure is sampling error only. Material contracts that small companies filed with a Regulation A offering
+      statement, found by the name of a licence, distribution or supply agreement: a small sample of small issuers,
+      not all negotiated paper.'
+    reader_check:
+      agreement: 0.9756
+      compared: 41
+      false_yes: 0
+      false_no: 1
+      second_reader:
+        exhibits: 41
+        pair_agreement: 0.9756
+        positive_agreement: 0.9846
+        agreement_with_cuad: 0.9756
+    see_also: edgar-ld-anti-assignment
+    exemplars:
+    - doc_id: 0001104659-26-075802:tm2617498d1_ex6-1.htm
+      stratum: all
+      filer: Greenfield Robotics Corp
+      text: This Agreement may not be assigned by Supplier without Greenfield’s prior written consent.
+    - doc_id: 0001062993-25-016398:exhibit6-1.htm
+      stratum: licence
+      filer: Frontieras North America
+      text: Neither FAS nor FNA may assign, transfer or otherwise dispose of this Agreement or their rights and
+        obligations under this Agreement, m whole or in part, without the prior written consent of the other
+    - doc_id: 0001213900-25-100303:ea025809301ex6-2_wahed1.htm
+      stratum: licence
+      filer: Wahed Real Estate Fund I LLC
+      text: The Licensee shall not assign, transfer, mortgage, charge, delegate, declare a trust over or deal in
+        any other manner with any or all of its rights and obligations under this agreement without the prior written
+        consent of the Licensor.
+  edgar-rega-licence-audit-rights:
+    corpus: edgar-rega-licence-2022
+    kind: presence
+    short_description: Audit rights (licence and distribution agreements of Regulation A issuers, filed 2022 onward)
+    hypothesis: A party may audit the other's books, records or premises for compliance.
+    strata:
+      all:
+        n: 38
+        present: 14
+        absent: 24
+        unclear_excluded: 0
+        prevalence: 0.3684
+        wilson95:
+        - 0.2338
+        - 0.5272
+      licence:
+        n: 30
+        present: 12
+        absent: 18
+        unclear_excluded: 0
+        prevalence: 0.4
+        wilson95:
+        - 0.2459
+        - 0.5768
+    caveat: 'MODEL-READ. On 41 CUAD contracts read blind under the same rubric the reader agreed with CUAD''s experts
+      on 95% (95% interval 84%-99%): 2 reader-yes/expert-no, 0 reader-no/expert-yes. A second reader of a different
+      model read all 41 exhibits again, blind, and gave the same answer on 100% (first reader found it in 14, second
+      in 14, both in 14); the figure is the first reader''s and disagreements were not adjudicated. The interval
+      on the figure is sampling error only. Material contracts that small companies filed with a Regulation A offering
+      statement, found by the name of a licence, distribution or supply agreement: a small sample of small issuers,
+      not all negotiated paper.'
+    reader_check:
+      agreement: 0.9512
+      compared: 41
+      false_yes: 2
+      false_no: 0
+      second_reader:
+        exhibits: 41
+        pair_agreement: 1.0
+        positive_agreement: 1.0
+        agreement_with_cuad: 0.9512
+    see_also: edgar-ld-audit-rights
+    exemplars:
+    - doc_id: 0002077788-25-000006:materialcontractslicense.htm
+      stratum: licence
+      filer: Buffalo Chip Global Inc.
+      text: shall have the right, at Licensor's expense, to have an annual independent audit made of the books of
+        Licensee
+    - doc_id: 0001213900-25-084445:ea025575701ex6-4_central.htm
+      stratum: licence
+      filer: Central RoRo, LLC
+      text: Atari shall be entitled to inspect any Atari Hotel operated or sublicensed by Licensee periodically
+        to determine whether the Licensee or sublicensee is operating and maintaining each Hotel in compliance with
+        this Agreement
+    - doc_id: 0001213900-25-048870:ea024318701ex6-19_promicell.htm
+      stratum: licence
+      filer: Promicell, Inc.
+      text: Fred Hutch shall have the right to audit, or have an agent, accountant or other representative, audit
+        such books, records and all other material documentation of Company and its Affiliates and Sublicensees
+        relating to Net Sales and other payment obligations
+  edgar-rega-licence-insurance:
+    corpus: edgar-rega-licence-2022
+    kind: presence
+    short_description: Insurance requirement (licence and distribution agreements of Regulation A issuers, filed
+      2022 onward)
+    hypothesis: A party must maintain insurance for the other's benefit.
+    strata:
+      all:
+        n: 38
+        present: 9
+        absent: 29
+        unclear_excluded: 0
+        prevalence: 0.2368
+        wilson95:
+        - 0.1299
+        - 0.3921
+      licence:
+        n: 30
+        present: 5
+        absent: 25
+        unclear_excluded: 0
+        prevalence: 0.1667
+        wilson95:
+        - 0.0734
+        - 0.3356
+    caveat: 'MODEL-READ. On 41 CUAD contracts read blind under the same rubric the reader agreed with CUAD''s experts
+      on 98% (95% interval 87%-100%): 0 reader-yes/expert-no, 1 reader-no/expert-yes. A second reader of a different
+      model read all 41 exhibits again, blind, and gave the same answer on 100% (first reader found it in 9, second
+      in 9, both in 9); the figure is the first reader''s and disagreements were not adjudicated. The interval on
+      the figure is sampling error only. Material contracts that small companies filed with a Regulation A offering
+      statement, found by the name of a licence, distribution or supply agreement: a small sample of small issuers,
+      not all negotiated paper.'
+    reader_check:
+      agreement: 0.9756
+      compared: 41
+      false_yes: 0
+      false_no: 1
+      second_reader:
+        exhibits: 41
+        pair_agreement: 1.0
+        positive_agreement: 1.0
+        agreement_with_cuad: 0.9756
+    see_also: edgar-ld-insurance
+    exemplars:
+    - doc_id: 0001104659-26-075802:tm2617498d1_ex6-1.htm
+      stratum: all
+      filer: Greenfield Robotics Corp
+      text: During the term of this Agreement and for a three year period thereafter, Supplier shall maintain, at
+        its sole cost and expense, (a) commercial general liability insurance
+    - doc_id: 0001213900-25-100303:ea025809301ex6-2_wahed1.htm
+      stratum: licence
+      filer: Wahed Real Estate Fund I LLC
+      text: The Licensee shall, at its expense, carry product liability and comprehensive general liability insurance
+        coverage of an amount adequate to support its liabilities under this agreement.
+    - doc_id: 0002077788-25-000006:materialcontractslicense.htm
+      stratum: licence
+      filer: Buffalo Chip Global Inc.
+      text: All such policies shall (A) list Licensor as an additional insured; (B) be issued by a financially sound
+        and responsible insurance company authorized to do business in the Territory
+  edgar-rega-licence-no-solicit-of-employees:
+    corpus: edgar-rega-licence-2022
+    kind: presence
+    short_description: No-solicit of employees (licence and distribution agreements of Regulation A issuers, filed
+      2022 onward)
+    hypothesis: A party may not solicit or hire the other's employees or contractors.
+    strata:
+      all:
+        n: 38
+        present: 1
+        absent: 37
+        unclear_excluded: 0
+        prevalence: 0.0263
+        wilson95:
+        - 0.0047
+        - 0.1349
+      licence:
+        n: 30
+        present: 0
+        absent: 30
+        unclear_excluded: 0
+        prevalence: 0.0
+        wilson95:
+        - 0.0
+        - 0.1135
+    caveat: 'MODEL-READ. On 41 CUAD contracts read blind under the same rubric the reader agreed with CUAD''s experts
+      on 100% (95% interval 91%-100%): 0 reader-yes/expert-no, 0 reader-no/expert-yes. A second reader of a different
+      model read all 41 exhibits again, blind, and gave the same answer on 100% (first reader found it in 1, second
+      in 1, both in 1); the figure is the first reader''s and disagreements were not adjudicated. The interval on
+      the figure is sampling error only. Material contracts that small companies filed with a Regulation A offering
+      statement, found by the name of a licence, distribution or supply agreement: a small sample of small issuers,
+      not all negotiated paper.'
+    reader_check:
+      agreement: 1.0
+      compared: 41
+      false_yes: 0
+      false_no: 0
+      second_reader:
+        exhibits: 41
+        pair_agreement: 1.0
+        positive_agreement: 1.0
+        agreement_with_cuad: 1.0
+    see_also: edgar-ld-no-solicit-of-employees
+    exemplars:
+    - doc_id: 0001683168-25-002717:stellar_ex0603.htm
+      stratum: all
+      filer: Stellar Spirits & Wines, Inc.
+      text: During the term of this agreement and each subsequent year period thereafter, Supplier and Agent will
+        not hire personnel from each other, unless agreed to by prior Senior Management review of both Agent and
+        Supplier.
+  edgar-rega-licence-renewal-term:
+    corpus: edgar-rega-licence-2022
+    kind: presence
+    short_description: Renewal or extension term (licence and distribution agreements of Regulation A issuers, filed
+      2022 onward)
+    hypothesis: The agreement provides for renewal or extension after the initial term.
+    strata:
+      all:
+        n: 38
+        present: 16
+        absent: 22
+        unclear_excluded: 0
+        prevalence: 0.4211
+        wilson95:
+        - 0.2785
+        - 0.5781
+      licence:
+        n: 30
+        present: 11
+        absent: 19
+        unclear_excluded: 0
+        prevalence: 0.3667
+        wilson95:
+        - 0.2187
+        - 0.5449
+    caveat: 'MODEL-READ. On 41 CUAD contracts read blind under the same rubric the reader agreed with CUAD''s experts
+      on 93% (95% interval 81%-97%): 3 reader-yes/expert-no, 0 reader-no/expert-yes. A second reader of a different
+      model read all 41 exhibits again, blind, and gave the same answer on 100% (first reader found it in 17, second
+      in 17, both in 17); the figure is the first reader''s and disagreements were not adjudicated. The interval
+      on the figure is sampling error only. Material contracts that small companies filed with a Regulation A offering
+      statement, found by the name of a licence, distribution or supply agreement: a small sample of small issuers,
+      not all negotiated paper.'
+    reader_check:
+      agreement: 0.9268
+      compared: 41
+      false_yes: 3
+      false_no: 0
+      second_reader:
+        exhibits: 41
+        pair_agreement: 1.0
+        positive_agreement: 1.0
+        agreement_with_cuad: 0.9268
+    see_also: edgar-ld-renewal-term
+    exemplars:
+    - doc_id: 0001213900-26-099378:ea030277101ex6-11.htm
+      stratum: licence
+      filer: Naoris Quantum Protocol Inc.
+      text: XCURE may extend exclusivity by one (1) year upon written notice no later than thirty (30) days before
+        expiration and payment of USD $500,000.
+    - doc_id: 0001104659-26-075802:tm2617498d1_ex6-1.htm
+      stratum: all
+      filer: Greenfield Robotics Corp
+      text: This Agreement shall commence on the Effective Date and continue for two (2) years, automatically renewing
+        for successive one-year terms unless either Party provides thirty (30) days’ written notice of non-renewal.
+    - doc_id: 0002077788-25-000006:materialcontractslicense.htm
+      stratum: licence
+      filer: Buffalo Chip Global Inc.
+      text: The License shall be for a term of ninety-nine years (99 years) and shall be automatically renewed for
+        similar sukcessive terms upon the last day of the then expiring Term period
+  edgar-rega-licence-termination-for-convenience:
+    corpus: edgar-rega-licence-2022
+    kind: presence
+    short_description: Termination for convenience (licence and distribution agreements of Regulation A issuers,
+      filed 2022 onward)
+    hypothesis: A party may terminate without cause on notice.
+    strata:
+      all:
+        n: 38
+        present: 19
+        absent: 19
+        unclear_excluded: 0
+        prevalence: 0.5
+        wilson95:
+        - 0.3485
+        - 0.6515
+      licence:
+        n: 30
+        present: 14
+        absent: 16
+        unclear_excluded: 0
+        prevalence: 0.4667
+        wilson95:
+        - 0.3023
+        - 0.6386
+    caveat: 'MODEL-READ. On 41 CUAD contracts read blind under the same rubric the reader agreed with CUAD''s experts
+      on 95% (95% interval 84%-99%): 1 reader-yes/expert-no, 1 reader-no/expert-yes. A second reader of a different
+      model read all 41 exhibits again, blind, and gave the same answer on 98% (first reader found it in 19, second
+      in 18, both in 18); the figure is the first reader''s and disagreements were not adjudicated. The interval
+      on the figure is sampling error only. Material contracts that small companies filed with a Regulation A offering
+      statement, found by the name of a licence, distribution or supply agreement: a small sample of small issuers,
+      not all negotiated paper.'
+    reader_check:
+      agreement: 0.9512
+      compared: 41
+      false_yes: 1
+      false_no: 1
+      second_reader:
+        exhibits: 41
+        pair_agreement: 0.9756
+        positive_agreement: 0.973
+        agreement_with_cuad: 0.9756
+    see_also: edgar-ld-termination-for-convenience
+    exemplars:
+    - doc_id: 0001104659-26-075802:tm2617498d1_ex6-1.htm
+      stratum: all
+      filer: Greenfield Robotics Corp
+      text: Greenfield may terminate this Agreement for convenience upon ninety (90) days’ written notice.
+    - doc_id: 0001213900-25-100303:ea025809301ex6-2_wahed1.htm
+      stratum: licence
+      filer: Wahed Real Estate Fund I LLC
+      text: The Licensor shall have the right to terminate this agreement on giving the Licensee not less than three
+        months’ written notice of termination.
+    - doc_id: 0001213900-25-048870:ea024318701ex6-19_promicell.htm
+      stratum: licence
+      filer: Promicell, Inc.
+      text: Company may terminate this Agreement at any time by providing at least sixty (60) days’ written notice
+        to Fred Hutch.
+  edgar-rega-licence-uncapped-liability:
+    corpus: edgar-rega-licence-2022
+    kind: presence
+    short_description: Uncapped liability for some breaches (licence and distribution agreements of Regulation A
+      issuers, filed 2022 onward)
+    hypothesis: A party's liability is uncapped, generally or for named breaches such as IP infringement or confidentiality.
+    strata:
+      all:
+        n: 38
+        present: 7
+        absent: 31
+        unclear_excluded: 0
+        prevalence: 0.1842
+        wilson95:
+        - 0.0922
+        - 0.3342
+      licence:
+        n: 30
+        present: 6
+        absent: 24
+        unclear_excluded: 0
+        prevalence: 0.2
+        wilson95:
+        - 0.0951
+        - 0.3731
+    caveat: 'MODEL-READ. On 41 CUAD contracts read blind under the same rubric the reader agreed with CUAD''s experts
+      on 90% (95% interval 77%-96%): 4 reader-yes/expert-no, 0 reader-no/expert-yes. A second reader of a different
+      model read all 41 exhibits again, blind, and gave the same answer on 98% (first reader found it in 7, second
+      in 8, both in 7); the figure is the first reader''s and disagreements were not adjudicated. The interval on
+      the figure is sampling error only. Material contracts that small companies filed with a Regulation A offering
+      statement, found by the name of a licence, distribution or supply agreement: a small sample of small issuers,
+      not all negotiated paper.'
+    reader_check:
+      agreement: 0.9024
+      compared: 41
+      false_yes: 4
+      false_no: 0
+      second_reader:
+        exhibits: 41
+        pair_agreement: 0.9756
+        positive_agreement: 0.9333
+        agreement_with_cuad: 0.9024
+    see_also: cuad-uncapped-liability
+    exemplars:
+    - doc_id: 0001213900-25-100303:ea025809301ex6-2_wahed1.htm
+      stratum: licence
+      filer: Wahed Real Estate Fund I LLC
+      text: Nothing in this agreement shall have the effect of excluding or limiting any liability for death or
+        personal injury caused by negligence.
+    - doc_id: 0001213900-25-084445:ea025575701ex6-4_central.htm
+      stratum: licence
+      filer: Central RoRo, LLC
+      text: PROVIDED, HOWEVER, THAT THERE SHALL BE NO LIMITATION OF ACTUAL DAMAGES
+    - doc_id: 0001213900-24-091806:ea0218868ex6-1_jabez.htm
+      stratum: licence
+      filer: Jabez Biosciences, Inc.
+      text: OTHER THAN FOR LIABILITIES AGAINST LICENSEE FOR WHICH IT PROVIDES INDEMNIFICATION (SECTION 13) OR FOR
+        MISUSE, MISAPPROPRIATION OR INFRINGEMENT OF OSIF’S OR HENDRIX’S INTELLECTUAL PROPERTY RIGHTS
+  edgar-rega-licence-warranty-duration:
+    corpus: edgar-rega-licence-2022
+    kind: presence
+    short_description: Stated warranty duration (licence and distribution agreements of Regulation A issuers, filed
+      2022 onward)
+    hypothesis: The agreement states a duration for a warranty against defects or errors.
+    strata:
+      all:
+        n: 38
+        present: 2
+        absent: 36
+        unclear_excluded: 0
+        prevalence: 0.0526
+        wilson95:
+        - 0.0146
+        - 0.1729
+      licence:
+        n: 30
+        present: 0
+        absent: 30
+        unclear_excluded: 0
+        prevalence: 0.0
+        wilson95:
+        - 0.0
+        - 0.1135
+    caveat: 'MODEL-READ. On 41 CUAD contracts read blind under the same rubric the reader agreed with CUAD''s experts
+      on 98% (95% interval 87%-100%): 0 reader-yes/expert-no, 1 reader-no/expert-yes. A second reader of a different
+      model read all 41 exhibits again, blind, and gave the same answer on 98% (first reader found it in 2, second
+      in 3, both in 2); the figure is the first reader''s and disagreements were not adjudicated. The interval on
+      the figure is sampling error only. Material contracts that small companies filed with a Regulation A offering
+      statement, found by the name of a licence, distribution or supply agreement: a small sample of small issuers,
+      not all negotiated paper.'
+    reader_check:
+      agreement: 0.9756
+      compared: 41
+      false_yes: 0
+      false_no: 1
+      second_reader:
+        exhibits: 41
+        pair_agreement: 0.9756
+        positive_agreement: 0.8
+        agreement_with_cuad: 0.9756
+    see_also: edgar-ld-warranty-duration
+    exemplars:
+    - doc_id: 0001104659-26-075802:tm2617498d1_ex6-1.htm
+      stratum: all
+      filer: Greenfield Robotics Corp
+      text: The foregoing warranty shall extend for a period of twelve (12) months from the date such Robot is delivered
+        to the applicable end-customer of Greenfield (and in no event less than fifteen (15) months from the date
+        of delivery to Greenfield)
+    - doc_id: 0001104659-22-087052:tm227970d2_ex6-3.htm
+      stratum: all
+      filer: Lift Aircraft Inc.
+      text: shall be free from defects in material and workmanship, for a period of twelve (12) months after delivery
+        of such Product to Customer
+  gsa-csa-liability-cap:
+    corpus: gsa-csa-2026
+    kind: presence
+    short_description: Liability cap (vendor aggregate liability capped) (GSA-approved supplier agreements, Carahsoft
+      schedule)
+    hypothesis: 'The manufacturer''s GSA-approved supplier agreement contains: Liability cap (vendor aggregate liability
+      capped).'
+    strata:
+      all:
+        n: 284
+        present: 268
+        absent: 16
+        unclear_excluded: 3
+        prevalence: 0.9437
+        wilson95:
+        - 0.9105
+        - 0.965
+      paper-rider:
+        n: 44
+        present: 42
+        absent: 2
+        unclear_excluded: 0
+        prevalence: 0.9545
+        wilson95:
+        - 0.8487
+        - 0.9874
+      paper-federalized:
+        n: 221
+        present: 211
+        absent: 10
+        unclear_excluded: 3
+        prevalence: 0.9548
+        wilson95:
+        - 0.9187
+        - 0.9752
+      paper-commercial-form:
+        n: 19
+        present: 15
+        absent: 4
+        unclear_excluded: 0
+        prevalence: 0.7895
+        wilson95:
+        - 0.5667
+        - 0.9149
+    caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
+      read 77 of the 287 agreements again, blind; on the 77 where both decided this term they agreed on 100% (first
+      reader found it in 72, second in 72, both in 72). Two readers who agree in error are not detected, the figure
+      is the first reader''s and disagreements were not adjudicated. 3 of 287 files do not decide the term (it sits
+      in a document not in the file, or does not arise) and are left out. Every readable supplier agreement one
+      reseller publishes for its GSA schedule: federal paper, as GSA approved it, not a commercial contract and
+      not what an agency signed. Named cases, not a rate: of 30 corpus vendors whose GSA-approved agreement was
+      read beside their public terms, 30 have this in both, 0 in neither, 0 only in the public terms and 0 only
+      in the federal paper (0 not comparable); data/gsa-paired-vendors.yaml.'
+    reader_check:
+      kind: second-reader
+      compared: 77
+      agreement: 1.0
+      positive_agreement: 1.0
+      read_twice: 77
+    see_also: vendor-liability-cap
+    exemplars:
+    - doc_id: b8f61a2c0ee6915c
+      stratum: all
+      filer: Abridge
+      text: GREATER THAN THE AMOUNTS PAID BY CUSTOMER TO ABRIDGE UNDER THIS AGREEMENT DURING THE PERIOD OF TWELVE
+        (12) MONTHS PRECEDING THE DATE ON WHICH THE CLAIM FIRST AROSE (“GENERAL LIABILITY CAP”)
+    - doc_id: 9387ba84424a34e7
+      stratum: all
+      filer: Acquia, Inc.
+      text: EVENT SHALL EITHER PARTY'S TOTAL AGGREGATE LIABILITY RELATING TO
+    - doc_id: c3adaa4700bd3e39
+      stratum: all
+      filer: Adaptive Security
+      text: WILL EITHER PARTY’S TOTAL LIABILITY ARISING OUT OF OR RELATED TO THIS AGREEMENT EXCEED THE FEES THAT
+        CUSTOMER HAS PAID TO Adaptive DURING THE TERM
+  gsa-csa-auto-renewal:
+    corpus: gsa-csa-2026
+    kind: presence
+    short_description: Auto-renewal of subscription term (GSA-approved supplier agreements, Carahsoft schedule)
+    hypothesis: 'The manufacturer''s GSA-approved supplier agreement contains: Auto-renewal of subscription term.'
+    strata:
+      all:
+        n: 271
+        present: 15
+        absent: 256
+        unclear_excluded: 16
+        prevalence: 0.0554
+        wilson95:
+        - 0.0338
+        - 0.0893
+      paper-rider:
+        n: 44
+        present: 0
+        absent: 44
+        unclear_excluded: 0
+        prevalence: 0.0
+        wilson95:
+        - 0.0
+        - 0.0803
+      paper-federalized:
+        n: 208
+        present: 10
+        absent: 198
+        unclear_excluded: 16
+        prevalence: 0.0481
+        wilson95:
+        - 0.0263
+        - 0.0862
+      paper-commercial-form:
+        n: 19
+        present: 5
+        absent: 14
+        unclear_excluded: 0
+        prevalence: 0.2632
+        wilson95:
+        - 0.1181
+        - 0.4879
+    caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
+      read 77 of the 287 agreements again, blind; on the 69 where both decided this term they agreed on 99% (first
+      reader found it in 4, second in 5, both in 4). Two readers who agree in error are not detected, the figure
+      is the first reader''s and disagreements were not adjudicated. 16 of 287 files do not decide the term (it
+      sits in a document not in the file, or does not arise) and are left out. Every readable supplier agreement
+      one reseller publishes for its GSA schedule: federal paper, as GSA approved it, not a commercial contract
+      and not what an agency signed. Named cases, not a rate: of 30 corpus vendors whose GSA-approved agreement
+      was read beside their public terms, 0 have this in both, 11 in neither, 13 only in the public terms and 0
+      only in the federal paper (6 not comparable); data/gsa-paired-vendors.yaml. GSA''s clause for supplier agreements
+      (GSAR 552.212-4(w)) overrides this term for every supplier: the low rate is the regulation''s doing, not a
+      concession.'
+    reader_check:
+      kind: second-reader
+      compared: 69
+      agreement: 0.9855
+      positive_agreement: 0.8889
+      read_twice: 77
+    see_also: vendor-auto-renewal
+    exemplars:
+    - doc_id: 680ce1bc6f9a1742
+      stratum: all
+      filer: BeyondTrust Corporation
+      text: If the Initial Software Term is not perpetual, it will renew for successive periods
+    - doc_id: d8e03d64a8442809
+      stratum: all
+      filer: Boomi, LP
+      text: will automatically renew at the end of the term of each Order for an additional one-year term unless
+        either party provides 30 days’ notice prior to expiration of its intent not to renew
+    - doc_id: 970f6ada85ab92e7
+      stratum: all
+      filer: Cloud Software Group, LLC
+      text: auto-renewing subscription, the purchase constitutes agreement to auto renewals for additional twelve
+        (12) month terms.
+  gsa-csa-customer-tfc:
+    corpus: gsa-csa-2026
+    kind: presence
+    short_description: Customer termination for convenience (GSA-approved supplier agreements, Carahsoft schedule)
+    hypothesis: 'The manufacturer''s GSA-approved supplier agreement contains: Customer termination for convenience.'
+    strata:
+      all:
+        n: 218
+        present: 56
+        absent: 162
+        unclear_excluded: 69
+        prevalence: 0.2569
+        wilson95:
+        - 0.2034
+        - 0.3187
+      paper-rider:
+        n: 4
+        present: 4
+        absent: 0
+        unclear_excluded: 40
+        prevalence: 1.0
+        wilson95:
+        - 0.5101
+        - 1.0
+      paper-federalized:
+        n: 196
+        present: 49
+        absent: 147
+        unclear_excluded: 28
+        prevalence: 0.25
+        wilson95:
+        - 0.1946
+        - 0.315
+      paper-commercial-form:
+        n: 18
+        present: 3
+        absent: 15
+        unclear_excluded: 1
+        prevalence: 0.1667
+        wilson95:
+        - 0.0584
+        - 0.3922
+    caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
+      read 77 of the 287 agreements again, blind; on the 55 where both decided this term they agreed on 100% (first
+      reader found it in 11, second in 11, both in 11). Two readers who agree in error are not detected, the figure
+      is the first reader''s and disagreements were not adjudicated. 69 of 287 files do not decide the term (it
+      sits in a document not in the file, or does not arise) and are left out. Every readable supplier agreement
+      one reseller publishes for its GSA schedule: federal paper, as GSA approved it, not a commercial contract
+      and not what an agency signed. Named cases, not a rate: of 30 corpus vendors whose GSA-approved agreement
+      was read beside their public terms, 4 have this in both, 13 in neither, 4 only in the public terms and 3 only
+      in the federal paper (6 not comparable); data/gsa-paired-vendors.yaml.'
+    reader_check:
+      kind: second-reader
+      compared: 55
+      agreement: 1.0
+      positive_agreement: 1.0
+      read_twice: 77
+    see_also: vendor-customer-tfc
+    exemplars:
+    - doc_id: fd76bf540524957d
+      stratum: all
+      filer: Allyant
+      text: you may terminate this Agreement by ceasing to use and destroying all copies of the Software and Documentation
+    - doc_id: 4eea595ee6b0c808
+      stratum: all
+      filer: Arista Networks Solutions, Inc. (ANSI)
+      text: Customer may terminate this Agreement at any time by destroying all copies of Software including any
+        documentation.
+    - doc_id: 6691d9e04e01fd69
+      stratum: all
+      filer: Blackberry
+      text: such end user may terminate this Agreement to the extent permitted by, and consistent with the requirements
+        and limitations of, the provisions at GSAR 552.212-4(l) (Termination for the Ordering activity’s convenience)
+  gsa-csa-arbitration:
+    corpus: gsa-csa-2026
+    kind: presence
+    short_description: Binding arbitration (GSA-approved supplier agreements, Carahsoft schedule)
+    hypothesis: 'The manufacturer''s GSA-approved supplier agreement contains: Binding arbitration.'
+    strata:
+      all:
+        n: 287
+        present: 4
+        absent: 283
+        unclear_excluded: 0
+        prevalence: 0.0139
+        wilson95:
+        - 0.0054
+        - 0.0353
+      paper-rider:
+        n: 44
+        present: 0
+        absent: 44
+        unclear_excluded: 0
+        prevalence: 0.0
+        wilson95:
+        - 0.0
+        - 0.0803
+      paper-federalized:
+        n: 224
+        present: 2
+        absent: 222
+        unclear_excluded: 0
+        prevalence: 0.0089
+        wilson95:
+        - 0.0025
+        - 0.032
+      paper-commercial-form:
+        n: 19
+        present: 2
+        absent: 17
+        unclear_excluded: 0
+        prevalence: 0.1053
+        wilson95:
+        - 0.0294
+        - 0.3139
+    caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
+      read 77 of the 287 agreements again, blind; on the 77 where both decided this term they agreed on 100% (first
+      reader found it in 1, second in 1, both in 1). Two readers who agree in error are not detected, the figure
+      is the first reader''s and disagreements were not adjudicated. 0 of 287 files do not decide the term (it sits
+      in a document not in the file, or does not arise) and are left out. Every readable supplier agreement one
+      reseller publishes for its GSA schedule: federal paper, as GSA approved it, not a commercial contract and
+      not what an agency signed. Named cases, not a rate: of 30 corpus vendors whose GSA-approved agreement was
+      read beside their public terms, 0 have this in both, 23 in neither, 6 only in the public terms and 0 only
+      in the federal paper (1 not comparable); data/gsa-paired-vendors.yaml. GSA''s clause for supplier agreements
+      (GSAR 552.212-4(w)) overrides this term for every supplier: the low rate is the regulation''s doing, not a
+      concession.'
+    reader_check:
+      kind: second-reader
+      compared: 77
+      agreement: 1.0
+      positive_agreement: 1.0
+      read_twice: 77
+    see_also: vendor-arbitration
+    exemplars:
+    - doc_id: 6691d9e04e01fd69
+      stratum: all
+      filer: Blackberry
+      text: OF OR RELATING TO THIS LIMITED WARRANTY SHALL BE SETTLED BY FINAL AND BINDING ARBITRATION
+    - doc_id: 22c51d199983b3ea
+      stratum: all
+      filer: eCivis, Inc
+      text: scope or applicability of this agreement to arbitrate, shall be determined by arbitration in Delaware
+        before one arbitrator
+    - doc_id: 830a3beec4f869e1
+      stratum: all
+      filer: H2O.ai
+      text: to resolve a dispute by binding arbitration in the English language in San Francisco, California
+  gsa-csa-class-action-waiver:
+    corpus: gsa-csa-2026
+    kind: presence
+    short_description: Class action waiver (GSA-approved supplier agreements, Carahsoft schedule)
+    hypothesis: 'The manufacturer''s GSA-approved supplier agreement contains: Class action waiver.'
+    strata:
+      all:
+        n: 287
+        present: 6
+        absent: 281
+        unclear_excluded: 0
+        prevalence: 0.0209
+        wilson95:
+        - 0.0096
+        - 0.0449
+      paper-rider:
+        n: 44
+        present: 0
+        absent: 44
+        unclear_excluded: 0
+        prevalence: 0.0
+        wilson95:
+        - 0.0
+        - 0.0803
+      paper-federalized:
+        n: 224
+        present: 6
+        absent: 218
+        unclear_excluded: 0
+        prevalence: 0.0268
+        wilson95:
+        - 0.0123
+        - 0.0572
+      paper-commercial-form:
+        n: 19
+        present: 0
+        absent: 19
+        unclear_excluded: 0
+        prevalence: 0.0
+        wilson95:
+        - 0.0
+        - 0.1682
+    caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
+      read 77 of the 287 agreements again, blind; on the 77 where both decided this term they agreed on 100% (first
+      reader found it in 0, second in 0, both in 0). Two readers who agree in error are not detected, the figure
+      is the first reader''s and disagreements were not adjudicated. 0 of 287 files do not decide the term (it sits
+      in a document not in the file, or does not arise) and are left out. Every readable supplier agreement one
+      reseller publishes for its GSA schedule: federal paper, as GSA approved it, not a commercial contract and
+      not what an agency signed. Named cases, not a rate: of 30 corpus vendors whose GSA-approved agreement was
+      read beside their public terms, 0 have this in both, 24 in neither, 5 only in the public terms and 0 only
+      in the federal paper (1 not comparable); data/gsa-paired-vendors.yaml.'
+    reader_check:
+      kind: second-reader
+      compared: 77
+      agreement: 1.0
+      positive_agreement: null
+      read_twice: 77
+    see_also: vendor-class-action-waiver
+    exemplars:
+    - doc_id: 6691d9e04e01fd69
+      stratum: all
+      filer: Blackberry
+      text: NO DISPUTE BETWEEN THE PARTIES, OR INVOLVING ANY PERSON BUT YOU, MAY BE JOINED OR COMBINED TOGETHER,
+        WITHOUT THE PRIOR WRITTEN CONSENT OF BLACKBERRY.
+    - doc_id: 1ff69cb05e9b0280
+      stratum: all
+      filer: Commvault
+      text: monetary or equitable relief, in any lawsuit filed alleging class, collective or
+    - doc_id: be5833869a519e81
+      stratum: all
+      filer: Compulink Management Center, Inc. dba Laserfiche
+      text: Licensee further waives the right to bring a class action against Laserfiche, or to serve as a representative
+        of a class in a class action against Laserfiche.
+  gsa-csa-vendor-ip-indemnity:
+    corpus: gsa-csa-2026
+    kind: presence
+    short_description: Vendor IP indemnity to customer (GSA-approved supplier agreements, Carahsoft schedule)
+    hypothesis: 'The manufacturer''s GSA-approved supplier agreement contains: Vendor IP indemnity to customer.'
+    strata:
+      all:
+        n: 282
+        present: 203
+        absent: 79
+        unclear_excluded: 5
+        prevalence: 0.7199
+        wilson95:
+        - 0.6648
+        - 0.769
+      paper-rider:
+        n: 44
+        present: 32
+        absent: 12
+        unclear_excluded: 0
+        prevalence: 0.7273
+        wilson95:
+        - 0.5815
+        - 0.8365
+      paper-federalized:
+        n: 219
+        present: 162
+        absent: 57
+        unclear_excluded: 5
+        prevalence: 0.7397
+        wilson95:
+        - 0.6778
+        - 0.7934
+      paper-commercial-form:
+        n: 19
+        present: 9
+        absent: 10
+        unclear_excluded: 0
+        prevalence: 0.4737
+        wilson95:
+        - 0.2733
+        - 0.6829
+    caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
+      read 77 of the 287 agreements again, blind; on the 75 where both decided this term they agreed on 99% (first
+      reader found it in 61, second in 60, both in 60). Two readers who agree in error are not detected, the figure
+      is the first reader''s and disagreements were not adjudicated. 5 of 287 files do not decide the term (it sits
+      in a document not in the file, or does not arise) and are left out. Every readable supplier agreement one
+      reseller publishes for its GSA schedule: federal paper, as GSA approved it, not a commercial contract and
+      not what an agency signed. Named cases, not a rate: of 30 corpus vendors whose GSA-approved agreement was
+      read beside their public terms, 22 have this in both, 1 in neither, 6 only in the public terms and 1 only
+      in the federal paper (0 not comparable); data/gsa-paired-vendors.yaml.'
+    reader_check:
+      kind: second-reader
+      compared: 75
+      agreement: 0.9867
+      positive_agreement: 0.9917
+      read_twice: 77
+    see_also: vendor-vendor-ip-indemnity
+    exemplars:
+    - doc_id: b8f61a2c0ee6915c
+      stratum: all
+      filer: Abridge
+      text: by a third party alleging that the Abridge Services infringes any third party Intellectual Property
+        Rights or misappropriates any trade secret (a “Third-Party Claim”) and shall pay all damages, costs and
+        expenses
+    - doc_id: 9387ba84424a34e7
+      stratum: all
+      filer: Acquia, Inc.
+      text: the use of the Subscription Services hereunder infringes or misappropriates
+    - doc_id: c3adaa4700bd3e39
+      stratum: all
+      filer: Adaptive Security
+      text: such third party’s patent rights, then Adaptive will indemnify and has the right to intervene to defend
+        the Customer Released Party from the Third-Party Claim
+  gsa-csa-warranty-disclaimer:
+    corpus: gsa-csa-2026
+    kind: presence
+    short_description: Warranty disclaimer (AS-IS) (GSA-approved supplier agreements, Carahsoft schedule)
+    hypothesis: 'The manufacturer''s GSA-approved supplier agreement contains: Warranty disclaimer (AS-IS).'
+    strata:
+      all:
+        n: 287
+        present: 281
+        absent: 6
+        unclear_excluded: 0
+        prevalence: 0.9791
+        wilson95:
+        - 0.9551
+        - 0.9904
+      paper-rider:
+        n: 44
+        present: 44
+        absent: 0
+        unclear_excluded: 0
+        prevalence: 1.0
+        wilson95:
+        - 0.9197
+        - 1.0
+      paper-federalized:
+        n: 224
+        present: 218
+        absent: 6
+        unclear_excluded: 0
+        prevalence: 0.9732
+        wilson95:
+        - 0.9428
+        - 0.9877
+      paper-commercial-form:
+        n: 19
+        present: 19
+        absent: 0
+        unclear_excluded: 0
+        prevalence: 1.0
+        wilson95:
+        - 0.8318
+        - 1.0
+    caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
+      read 77 of the 287 agreements again, blind; on the 77 where both decided this term they agreed on 100% (first
+      reader found it in 76, second in 76, both in 76). Two readers who agree in error are not detected, the figure
+      is the first reader''s and disagreements were not adjudicated. 0 of 287 files do not decide the term (it sits
+      in a document not in the file, or does not arise) and are left out. Every readable supplier agreement one
+      reseller publishes for its GSA schedule: federal paper, as GSA approved it, not a commercial contract and
+      not what an agency signed. Named cases, not a rate: of 30 corpus vendors whose GSA-approved agreement was
+      read beside their public terms, 30 have this in both, 0 in neither, 0 only in the public terms and 0 only
+      in the federal paper (0 not comparable); data/gsa-paired-vendors.yaml.'
+    reader_check:
+      kind: second-reader
+      compared: 77
+      agreement: 1.0
+      positive_agreement: 1.0
+      read_twice: 77
+    see_also: vendor-warranty-disclaimer
+    exemplars:
+    - doc_id: b8f61a2c0ee6915c
+      stratum: all
+      filer: Abridge
+      text: DISCLAIMS, ANY AND ALL WARRANTIES, EXPRESS, STATUTORY AND IMPLIED, INCLUDING, BUT NOT LIMITED TO, WARRANTIES
+        OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE
+    - doc_id: 9387ba84424a34e7
+      stratum: all
+      filer: Acquia, Inc.
+      text: NO WARRANTIES OF ANY KIND, WHETHER EXPRESS, IMPLIED, ORAL OR
+    - doc_id: c3adaa4700bd3e39
+      stratum: all
+      filer: Adaptive Security
+      text: STATUTORY, OR OTHERWISE AND Adaptive HEREBY DISCLAIMS ALL IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION,
+        THE WARRANTIES OF MERCHANTABILITY
+  gsa-csa-dpa-available:
+    corpus: gsa-csa-2026
+    kind: presence
+    short_description: DPA linked/incorporated (GSA-approved supplier agreements, Carahsoft schedule)
+    hypothesis: 'The manufacturer''s GSA-approved supplier agreement contains: DPA linked/incorporated.'
+    strata:
+      all:
+        n: 285
+        present: 76
+        absent: 209
+        unclear_excluded: 2
+        prevalence: 0.2667
+        wilson95:
+        - 0.2187
+        - 0.3209
+      paper-rider:
+        n: 44
+        present: 3
+        absent: 41
+        unclear_excluded: 0
+        prevalence: 0.0682
+        wilson95:
+        - 0.0235
+        - 0.1823
+      paper-federalized:
+        n: 222
+        present: 71
+        absent: 151
+        unclear_excluded: 2
+        prevalence: 0.3198
+        wilson95:
+        - 0.262
+        - 0.3838
+      paper-commercial-form:
+        n: 19
+        present: 2
+        absent: 17
+        unclear_excluded: 0
+        prevalence: 0.1053
+        wilson95:
+        - 0.0294
+        - 0.3139
+    caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
+      read 77 of the 287 agreements again, blind; on the 75 where both decided this term they agreed on 99% (first
+      reader found it in 19, second in 20, both in 19). Two readers who agree in error are not detected, the figure
+      is the first reader''s and disagreements were not adjudicated. 2 of 287 files do not decide the term (it sits
+      in a document not in the file, or does not arise) and are left out. Every readable supplier agreement one
+      reseller publishes for its GSA schedule: federal paper, as GSA approved it, not a commercial contract and
+      not what an agency signed. Named cases, not a rate: of 30 corpus vendors whose GSA-approved agreement was
+      read beside their public terms, 19 have this in both, 1 in neither, 8 only in the public terms and 1 only
+      in the federal paper (1 not comparable); data/gsa-paired-vendors.yaml.'
+    reader_check:
+      kind: second-reader
+      compared: 75
+      agreement: 0.9867
+      positive_agreement: 0.9744
+      read_twice: 77
+    see_also: vendor-dpa-available
+    exemplars:
+    - doc_id: 9387ba84424a34e7
+      stratum: all
+      filer: Acquia, Inc.
+      text: (“DPA”) are hereby attached hereto and incorporated by reference and shall
+    - doc_id: 96bfb3293f3706fe
+      stratum: all
+      filer: Arctera US LLC
+      text: Veritas shall process such personal data in accordance with the Data Processing Terms and Conditions
+        at https://www.veritas.com/privacy
+    - doc_id: 9588907d604f24bc
+      stratum: all
+      filer: Ardoq, Inc
+      text: The data processing agreement set out in Appendix 2 (“Data Processing Agreement”), reflects the parties’
+        agreement with respect to Ardoq’s processing of personal data on behalf of the Customer.
+  gsa-csa-publicity-rights:
+    corpus: gsa-csa-2026
+    kind: presence
+    short_description: Vendor publicity/logo rights (GSA-approved supplier agreements, Carahsoft schedule)
+    hypothesis: 'The manufacturer''s GSA-approved supplier agreement contains: Vendor publicity/logo rights.'
+    strata:
+      all:
+        n: 287
+        present: 82
+        absent: 205
+        unclear_excluded: 0
+        prevalence: 0.2857
+        wilson95:
+        - 0.2365
+        - 0.3405
+      paper-rider:
+        n: 44
+        present: 0
+        absent: 44
+        unclear_excluded: 0
+        prevalence: 0.0
+        wilson95:
+        - 0.0
+        - 0.0803
+      paper-federalized:
+        n: 224
+        present: 77
+        absent: 147
+        unclear_excluded: 0
+        prevalence: 0.3438
+        wilson95:
+        - 0.2847
+        - 0.4081
+      paper-commercial-form:
+        n: 19
+        present: 5
+        absent: 14
+        unclear_excluded: 0
+        prevalence: 0.2632
+        wilson95:
+        - 0.1181
+        - 0.4879
+    caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
+      read 77 of the 287 agreements again, blind; on the 77 where both decided this term they agreed on 100% (first
+      reader found it in 18, second in 18, both in 18). Two readers who agree in error are not detected, the figure
+      is the first reader''s and disagreements were not adjudicated. 0 of 287 files do not decide the term (it sits
+      in a document not in the file, or does not arise) and are left out. Every readable supplier agreement one
+      reseller publishes for its GSA schedule: federal paper, as GSA approved it, not a commercial contract and
+      not what an agency signed. Named cases, not a rate: of 30 corpus vendors whose GSA-approved agreement was
+      read beside their public terms, 6 have this in both, 12 in neither, 10 only in the public terms and 2 only
+      in the federal paper (0 not comparable); data/gsa-paired-vendors.yaml.'
+    reader_check:
+      kind: second-reader
+      compared: 77
+      agreement: 1.0
+      positive_agreement: 1.0
+      read_twice: 77
+    see_also: vendor-publicity-rights
+    exemplars:
+    - doc_id: 9387ba84424a34e7
+      stratum: all
+      filer: Acquia, Inc.
+      text: Customer agrees that Acquia may identify Customer
+    - doc_id: c3adaa4700bd3e39
+      stratum: all
+      filer: Adaptive Security
+      text: Adaptive may use Customer’s name in both print and electronic media to identify Customer as an Adaptive
+        customer
+    - doc_id: eb71378cac23e1bc
+      stratum: all
+      filer: Alclear Healthcare, LLC
+      text: (iii) that either Party may reference the fact of this Agreement with prospective partners and in general
+        advertising
+  gsa-csa-liability-supercap:
+    corpus: gsa-csa-2026
+    kind: presence
+    short_description: Elevated liability cap (super-cap) for data/security claims (GSA-approved supplier agreements,
+      Carahsoft schedule)
+    hypothesis: 'The manufacturer''s GSA-approved supplier agreement contains: Elevated liability cap (super-cap)
+      for data/security claims.'
+    strata:
+      all:
+        n: 285
+        present: 18
+        absent: 267
+        unclear_excluded: 2
+        prevalence: 0.0632
+        wilson95:
+        - 0.0403
+        - 0.0976
+      paper-rider:
+        n: 44
+        present: 1
+        absent: 43
+        unclear_excluded: 0
+        prevalence: 0.0227
+        wilson95:
+        - 0.004
+        - 0.1181
+      paper-federalized:
+        n: 222
+        present: 17
+        absent: 205
+        unclear_excluded: 2
+        prevalence: 0.0766
+        wilson95:
+        - 0.0484
+        - 0.1192
+      paper-commercial-form:
+        n: 19
+        present: 0
+        absent: 19
+        unclear_excluded: 0
+        prevalence: 0.0
+        wilson95:
+        - 0.0
+        - 0.1682
+    caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
+      read 77 of the 287 agreements again, blind; on the 77 where both decided this term they agreed on 100% (first
+      reader found it in 4, second in 4, both in 4). Two readers who agree in error are not detected, the figure
+      is the first reader''s and disagreements were not adjudicated. 2 of 287 files do not decide the term (it sits
+      in a document not in the file, or does not arise) and are left out. Every readable supplier agreement one
+      reseller publishes for its GSA schedule: federal paper, as GSA approved it, not a commercial contract and
+      not what an agency signed. Named cases, not a rate: of 30 corpus vendors whose GSA-approved agreement was
+      read beside their public terms, 3 have this in both, 25 in neither, 1 only in the public terms and 1 only
+      in the federal paper (0 not comparable); data/gsa-paired-vendors.yaml.'
+    reader_check:
+      kind: second-reader
+      compared: 77
+      agreement: 1.0
+      positive_agreement: 1.0
+      read_twice: 77
+    see_also: vendor-liability-supercap
+    exemplars:
+    - doc_id: b8f61a2c0ee6915c
+      stratum: all
+      filer: Abridge
+      text: SHALL NOT EXCEED THE AMOUNT PAID TO ABRIDGE FOR THE IMPACTED SERVICES IN THE PRIOR TWELVE (12) MONTHS
+        UNDER THE APPLICABLE ORDER FORM(S) OR SOW (“TOTAL FEES”) TO WHICH SUCH LIABILITY RELATES TIMES TWO (2X)
+    - doc_id: adc72ca2086c42cd
+      stratum: all
+      filer: Aqua Security Software Ltd
+      text: LIABILITY UNDER EACH PURCHASE ORDER SHALL BE LIMITED, IN THE AGGREGATE, TO THE GREATER OF (I) TWO TIMES
+        (2X) THE FEES PAID UNDER THE APPLICABLE PURCHASE ORDER TO WHICH THE CLAIMS RELATE, OR (II) ONE MILLION DOLLARS
+    - doc_id: 7dc2e676f46e474c
+      stratum: all
+      filer: Armis, Inc.
+      text: RELATING TO ITS DATA SECURITY OR DATA PRIVACY OBLIGATIONS, WHETHER IN CONTRACT, TORT, OR ANY OTHER THEORY
+        OF LIABILITY, WILL NOT EXCEED TWO (2) TIMES THE TOTAL AMOUNTS PAID
+  gsa-csa-sla-commitment:
+    corpus: gsa-csa-2026
+    kind: presence
+    short_description: Quantified service-level commitment (SLA) (GSA-approved supplier agreements, Carahsoft schedule)
+    hypothesis: 'The manufacturer''s GSA-approved supplier agreement contains: Quantified service-level commitment
+      (SLA).'
+    strata:
+      all:
+        n: 249
+        present: 61
+        absent: 188
+        unclear_excluded: 38
+        prevalence: 0.245
+        wilson95:
+        - 0.1957
+        - 0.302
+      paper-rider:
+        n: 39
+        present: 5
+        absent: 34
+        unclear_excluded: 5
+        prevalence: 0.1282
+        wilson95:
+        - 0.056
+        - 0.2671
+      paper-federalized:
+        n: 193
+        present: 54
+        absent: 139
+        unclear_excluded: 31
+        prevalence: 0.2798
+        wilson95:
+        - 0.2212
+        - 0.3469
+      paper-commercial-form:
+        n: 17
+        present: 2
+        absent: 15
+        unclear_excluded: 2
+        prevalence: 0.1176
+        wilson95:
+        - 0.0329
+        - 0.3434
+    caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
+      read 77 of the 287 agreements again, blind; on the 66 where both decided this term they agreed on 98% (first
+      reader found it in 20, second in 21, both in 20). Two readers who agree in error are not detected, the figure
+      is the first reader''s and disagreements were not adjudicated. 38 of 287 files do not decide the term (it
+      sits in a document not in the file, or does not arise) and are left out. Every readable supplier agreement
+      one reseller publishes for its GSA schedule: federal paper, as GSA approved it, not a commercial contract
+      and not what an agency signed. 2 of the calls were undecided on the file and rest on the page the file links
+      to, as the manufacturer publishes it today: not the version GSA approved. Named cases, not a rate: of 30 corpus
+      vendors whose GSA-approved agreement was read beside their public terms, 5 have this in both, 11 in neither,
+      7 only in the public terms and 1 only in the federal paper (6 not comparable); data/gsa-paired-vendors.yaml.'
+    reader_check:
+      kind: second-reader
+      compared: 66
+      agreement: 0.9848
+      positive_agreement: 0.9756
+      read_twice: 77
+    see_also: vendor-sla-commitment
+    exemplars:
+    - doc_id: eb71378cac23e1bc
+      stratum: all
+      filer: Alclear Healthcare, LLC
+      text: CLEAR will provide system Availability (as defined below) for services that are within CLEAR’s Immediate
+        Control and necessary to fulfill CLEAR’s obligations under the Agreement (hereinafter the “Services”) of
+        at least 99.5% each month
+    - doc_id: 3b16601852f530e1
+      stratum: all
+      filer: Apex Analytix, LLC
+      text: Availability for the SaaS shall be ninety-nine and one-half percent (99.5%).
+    - doc_id: 6f2ab66f3fe5dbd7
+      stratum: all
+      filer: Apporto
+      text: We will use commercially reasonable efforts to make the Services available 99.9% of the time during
+        a calendar month
+  gsa-csa-breach-notification:
+    corpus: gsa-csa-2026
+    kind: presence
+    short_description: Security-incident / data-breach notification commitment (GSA-approved supplier agreements,
+      Carahsoft schedule)
+    hypothesis: 'The manufacturer''s GSA-approved supplier agreement contains: Security-incident / data-breach notification
+      commitment.'
+    strata:
+      all:
+        n: 261
+        present: 83
+        absent: 178
+        unclear_excluded: 26
+        prevalence: 0.318
+        wilson95:
+        - 0.2645
+        - 0.3768
+      paper-rider:
+        n: 42
+        present: 5
+        absent: 37
+        unclear_excluded: 2
+        prevalence: 0.119
+        wilson95:
+        - 0.0519
+        - 0.25
+      paper-federalized:
+        n: 200
+        present: 75
+        absent: 125
+        unclear_excluded: 24
+        prevalence: 0.375
+        wilson95:
+        - 0.3109
+        - 0.4439
+      paper-commercial-form:
+        n: 19
+        present: 3
+        absent: 16
+        unclear_excluded: 0
+        prevalence: 0.1579
+        wilson95:
+        - 0.0552
+        - 0.3757
+    caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
+      read 77 of the 287 agreements again, blind; on the 69 where both decided this term they agreed on 99% (first
+      reader found it in 23, second in 22, both in 22). Two readers who agree in error are not detected, the figure
+      is the first reader''s and disagreements were not adjudicated. 26 of 287 files do not decide the term (it
+      sits in a document not in the file, or does not arise) and are left out. Every readable supplier agreement
+      one reseller publishes for its GSA schedule: federal paper, as GSA approved it, not a commercial contract
+      and not what an agency signed. 1 of the calls were undecided on the file and rest on the page the file links
+      to, as the manufacturer publishes it today: not the version GSA approved. Named cases, not a rate: of 30 corpus
+      vendors whose GSA-approved agreement was read beside their public terms, 12 have this in both, 1 in neither,
+      8 only in the public terms and 0 only in the federal paper (9 not comparable); data/gsa-paired-vendors.yaml.'
+    reader_check:
+      kind: second-reader
+      compared: 69
+      agreement: 0.9855
+      positive_agreement: 0.9778
+      read_twice: 77
+    see_also: vendor-breach-notification
+    exemplars:
+    - doc_id: b8f61a2c0ee6915c
+      stratum: all
+      filer: Abridge
+      text: Breach of Unsecured PHI, Business Associate shall notify Customer without undue delay and in any event,
+        where feasible, within five (5) business days.
+    - doc_id: 9387ba84424a34e7
+      stratum: all
+      filer: Acquia, Inc.
+      text: Customer, without undue delay, upon becoming aware of such Incident, and in no case later than forty-eight
+        (48) hours after Acquia has
+    - doc_id: c3adaa4700bd3e39
+      stratum: all
+      filer: Adaptive Security
+      text: enforcement authority under Data Protection Laws, Adaptive shall notify Customer promptly and without
+        undue delay.
+  gsa-csa-suspension-right:
+    corpus: gsa-csa-2026
+    kind: presence
+    short_description: Vendor may suspend without prior notice (GSA-approved supplier agreements, Carahsoft schedule)
+    hypothesis: 'The manufacturer''s GSA-approved supplier agreement contains: Vendor may suspend without prior
+      notice.'
+    strata:
+      all:
+        n: 286
+        present: 123
+        absent: 163
+        unclear_excluded: 1
+        prevalence: 0.4301
+        wilson95:
+        - 0.374
+        - 0.488
+      paper-rider:
+        n: 43
+        present: 10
+        absent: 33
+        unclear_excluded: 1
+        prevalence: 0.2326
+        wilson95:
+        - 0.1315
+        - 0.3774
+      paper-federalized:
+        n: 224
+        present: 109
+        absent: 115
+        unclear_excluded: 0
+        prevalence: 0.4866
+        wilson95:
+        - 0.4219
+        - 0.5517
+      paper-commercial-form:
+        n: 19
+        present: 4
+        absent: 15
+        unclear_excluded: 0
+        prevalence: 0.2105
+        wilson95:
+        - 0.0851
+        - 0.4333
+    caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
+      read 77 of the 287 agreements again, blind; on the 77 where both decided this term they agreed on 95% (first
+      reader found it in 32, second in 34, both in 31). Two readers who agree in error are not detected, the figure
+      is the first reader''s and disagreements were not adjudicated. 1 of 287 files do not decide the term (it sits
+      in a document not in the file, or does not arise) and are left out. Every readable supplier agreement one
+      reseller publishes for its GSA schedule: federal paper, as GSA approved it, not a commercial contract and
+      not what an agency signed. Named cases, not a rate: of 30 corpus vendors whose GSA-approved agreement was
+      read beside their public terms, 23 have this in both, 0 in neither, 5 only in the public terms and 1 only
+      in the federal paper (1 not comparable); data/gsa-paired-vendors.yaml.'
+    reader_check:
+      kind: second-reader
+      compared: 77
+      agreement: 0.9481
+      positive_agreement: 0.9394
+      read_twice: 77
+    see_also: vendor-suspension-right
+    exemplars:
+    - doc_id: b8f61a2c0ee6915c
+      stratum: all
+      filer: Abridge
+      text: Abridge may suspend or terminate Customer’s access to the Beta Services at any time, with or without
+        cause or notice
+    - doc_id: 9387ba84424a34e7
+      stratum: all
+      filer: Acquia, Inc.
+      text: Acquia reserves the right to disable, suspend, or terminate your right to use or access the generative
+        AI features at any time in our sole discretion without prior notice.
+    - doc_id: 73009e4e8b8ed9d1
+      stratum: all
+      filer: Allocore
+      text: will be subject to immediate action including, but not limited to, suspension or termination of the
+        license to use the Services
+  gsa-csa-renewal-price-increase-cap:
+    corpus: gsa-csa-2026
+    kind: presence
+    short_description: Cap on renewal price increases (GSA-approved supplier agreements, Carahsoft schedule)
+    hypothesis: 'The manufacturer''s GSA-approved supplier agreement contains: Cap on renewal price increases.'
+    strata:
+      all:
+        n: 283
+        present: 11
+        absent: 272
+        unclear_excluded: 4
+        prevalence: 0.0389
+        wilson95:
+        - 0.0218
+        - 0.0682
+      paper-rider:
+        n: 44
+        present: 2
+        absent: 42
+        unclear_excluded: 0
+        prevalence: 0.0455
+        wilson95:
+        - 0.0126
+        - 0.1513
+      paper-federalized:
+        n: 220
+        present: 7
+        absent: 213
+        unclear_excluded: 4
+        prevalence: 0.0318
+        wilson95:
+        - 0.0155
+        - 0.0642
+      paper-commercial-form:
+        n: 19
+        present: 2
+        absent: 17
+        unclear_excluded: 0
+        prevalence: 0.1053
+        wilson95:
+        - 0.0294
+        - 0.3139
+    caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
+      read 77 of the 287 agreements again, blind; on the 76 where both decided this term they agreed on 99% (first
+      reader found it in 2, second in 3, both in 2). Two readers who agree in error are not detected, the figure
+      is the first reader''s and disagreements were not adjudicated. 4 of 287 files do not decide the term (it sits
+      in a document not in the file, or does not arise) and are left out. Every readable supplier agreement one
+      reseller publishes for its GSA schedule: federal paper, as GSA approved it, not a commercial contract and
+      not what an agency signed. Named cases, not a rate: of 30 corpus vendors whose GSA-approved agreement was
+      read beside their public terms, 0 have this in both, 25 in neither, 2 only in the public terms and 0 only
+      in the federal paper (3 not comparable); data/gsa-paired-vendors.yaml.'
+    reader_check:
+      kind: second-reader
+      compared: 76
+      agreement: 0.9868
+      positive_agreement: 0.8
+      read_twice: 77
+    see_also: vendor-renewal-price-increase-cap
+    exemplars:
+    - doc_id: 3b16601852f530e1
+      stratum: all
+      filer: Apex Analytix, LLC
+      text: Upon each SaaS Order Renewal, the SaaS Fees shall be the then-current SaaS Fees increased by five percent
+        (5%).
+    - doc_id: c27b2c0986dca99d
+      stratum: all
+      filer: Archive360
+      text: services provided by Licensor may be renewed after the initial period expires for additional ninety
+        (90) day increments upon request at the same rate as set forth in the Quote
+    - doc_id: d8e03d64a8442809
+      stratum: all
+      filer: Boomi, LP
+      text: Orders will renew at a rate that is 10% higher than the rate applicable to the last full year prior
+        to such renewal up to, but not exceeding, the then-current list price.
+  gsa-csa-beta-carveout:
+    corpus: gsa-csa-2026
+    kind: presence
+    short_description: Beta/preview features carved out (as-is) (GSA-approved supplier agreements, Carahsoft schedule)
+    hypothesis: 'The manufacturer''s GSA-approved supplier agreement contains: Beta/preview features carved out
+      (as-is).'
+    strata:
+      all:
+        n: 284
+        present: 78
+        absent: 206
+        unclear_excluded: 3
+        prevalence: 0.2746
+        wilson95:
+        - 0.226
+        - 0.3293
+      paper-rider:
+        n: 44
+        present: 5
+        absent: 39
+        unclear_excluded: 0
+        prevalence: 0.1136
+        wilson95:
+        - 0.0495
+        - 0.2398
+      paper-federalized:
+        n: 222
+        present: 72
+        absent: 150
+        unclear_excluded: 2
+        prevalence: 0.3243
+        wilson95:
+        - 0.2662
+        - 0.3884
+      paper-commercial-form:
+        n: 18
+        present: 1
+        absent: 17
+        unclear_excluded: 1
+        prevalence: 0.0556
+        wilson95:
+        - 0.0099
+        - 0.2576
+    caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
+      read 77 of the 287 agreements again, blind; on the 77 where both decided this term they agreed on 100% (first
+      reader found it in 17, second in 17, both in 17). Two readers who agree in error are not detected, the figure
+      is the first reader''s and disagreements were not adjudicated. 3 of 287 files do not decide the term (it sits
+      in a document not in the file, or does not arise) and are left out. Every readable supplier agreement one
+      reseller publishes for its GSA schedule: federal paper, as GSA approved it, not a commercial contract and
+      not what an agency signed. Named cases, not a rate: of 30 corpus vendors whose GSA-approved agreement was
+      read beside their public terms, 18 have this in both, 4 in neither, 2 only in the public terms and 1 only
+      in the federal paper (5 not comparable); data/gsa-paired-vendors.yaml.'
+    reader_check:
+      kind: second-reader
+      compared: 77
+      agreement: 1.0
+      positive_agreement: 1.0
+      read_twice: 77
+    see_also: vendor-beta-carveout
+    exemplars:
+    - doc_id: b8f61a2c0ee6915c
+      stratum: all
+      filer: Abridge
+      text: Beta Services are provided “as is” and may contain bugs, errors, or other issues; (2) Abridge makes
+        no warranties, express or implied, with respect to the Beta Services
+    - doc_id: 9387ba84424a34e7
+      stratum: all
+      filer: Acquia, Inc.
+      text: PROVIDED "AS IS" WITH NO EXPRESS OR IMPLIED WARRANTY AND ACQUIA
+    - doc_id: 3538327d85e085e9
+      stratum: all
+      filer: Anchore
+      text: provided by Anchore free of charge; and (v) any access to or use of Beta Previews.
+  gsa-csa-unilateral-amendment:
+    corpus: gsa-csa-2026
+    kind: presence
+    short_description: Vendor unilateral amendment right (GSA-approved supplier agreements, Carahsoft schedule)
+    hypothesis: 'The manufacturer''s GSA-approved supplier agreement contains: Vendor unilateral amendment right.'
+    strata:
+      all:
+        n: 286
+        present: 80
+        absent: 206
+        unclear_excluded: 1
+        prevalence: 0.2797
+        wilson95:
+        - 0.2309
+        - 0.3344
+      paper-rider:
+        n: 43
+        present: 1
+        absent: 42
+        unclear_excluded: 1
+        prevalence: 0.0233
+        wilson95:
+        - 0.0041
+        - 0.1206
+      paper-federalized:
+        n: 224
+        present: 77
+        absent: 147
+        unclear_excluded: 0
+        prevalence: 0.3438
+        wilson95:
+        - 0.2847
+        - 0.4081
+      paper-commercial-form:
+        n: 19
+        present: 2
+        absent: 17
+        unclear_excluded: 0
+        prevalence: 0.1053
+        wilson95:
+        - 0.0294
+        - 0.3139
+    caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
+      read 77 of the 287 agreements again, blind; on the 77 where both decided this term they agreed on 91% (first
+      reader found it in 19, second in 26, both in 19). Two readers who agree in error are not detected, the figure
+      is the first reader''s and disagreements were not adjudicated. 1 of 287 files do not decide the term (it sits
+      in a document not in the file, or does not arise) and are left out. Every readable supplier agreement one
+      reseller publishes for its GSA schedule: federal paper, as GSA approved it, not a commercial contract and
+      not what an agency signed. Named cases, not a rate: of 30 corpus vendors whose GSA-approved agreement was
+      read beside their public terms, 11 have this in both, 4 in neither, 10 only in the public terms and 4 only
+      in the federal paper (1 not comparable); data/gsa-paired-vendors.yaml. GSA''s clause for supplier agreements
+      (GSAR 552.212-4(w)) overrides this term for every supplier: the low rate is the regulation''s doing, not a
+      concession.'
+    reader_check:
+      kind: second-reader
+      compared: 77
+      agreement: 0.9091
+      positive_agreement: 0.8444
+      read_twice: 77
+    see_also: vendor-unilateral-amendment
+    exemplars:
+    - doc_id: 9387ba84424a34e7
+      stratum: all
+      filer: Acquia, Inc.
+      text: We may non- materially modify this Policy at any time by posting a revised version on the Acquia Site.
+    - doc_id: c3adaa4700bd3e39
+      stratum: all
+      filer: Adaptive Security
+      text: Adaptive may non-materially amend this Agreement from time to time by posting an amended version at
+        its website and sending Customer written notice thereof.
+    - doc_id: 73009e4e8b8ed9d1
+      stratum: all
+      filer: Allocore
+      text: Licensor may n o n - m a t e r i a l l y update this Agreement with a 60-day notice.
+  gsa-csa-sla-credits-sole-remedy:
+    corpus: gsa-csa-2026
+    kind: presence
+    short_description: Service credits as sole remedy for SLA failure (GSA-approved supplier agreements, Carahsoft
+      schedule)
+    hypothesis: 'The manufacturer''s GSA-approved supplier agreement contains: Service credits as sole remedy for
+      SLA failure.'
+    strata:
+      all:
+        n: 61
+        present: 35
+        absent: 26
+        unclear_excluded: 226
+        prevalence: 0.5738
+        wilson95:
+        - 0.449
+        - 0.6898
+      paper-rider:
+        n: 5
+        present: 1
+        absent: 4
+        unclear_excluded: 39
+        prevalence: 0.2
+        wilson95:
+        - 0.0362
+        - 0.6245
+      paper-federalized:
+        n: 54
+        present: 32
+        absent: 22
+        unclear_excluded: 170
+        prevalence: 0.5926
+        wilson95:
+        - 0.4597
+        - 0.7132
+      paper-commercial-form:
+        n: 2
+        present: 2
+        absent: 0
+        unclear_excluded: 17
+        prevalence: 1.0
+        wilson95:
+        - 0.3424
+        - 1.0
+    caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
+      read 77 of the 287 agreements again, blind; on the 20 where both decided this term they agreed on 100% (first
+      reader found it in 11, second in 11, both in 11). Two readers who agree in error are not detected, the figure
+      is the first reader''s and disagreements were not adjudicated. 226 of 287 files do not decide the term (it
+      sits in a document not in the file, or does not arise) and are left out. Every readable supplier agreement
+      one reseller publishes for its GSA schedule: federal paper, as GSA approved it, not a commercial contract
+      and not what an agency signed. 2 of the calls were undecided on the file and rest on the page the file links
+      to, as the manufacturer publishes it today: not the version GSA approved. Named cases, not a rate: of 30 corpus
+      vendors whose GSA-approved agreement was read beside their public terms, 4 have this in both, 1 in neither,
+      0 only in the public terms and 0 only in the federal paper (25 not comparable); data/gsa-paired-vendors.yaml.'
+    reader_check:
+      kind: second-reader
+      compared: 20
+      agreement: 1.0
+      positive_agreement: 1.0
+      read_twice: 77
+    see_also: vendor-sla-credits-sole-remedy
+    exemplars:
+    - doc_id: eb71378cac23e1bc
+      stratum: all
+      filer: Alclear Healthcare, LLC
+      text: Company’s sole and exclusive remedy, and CLEAR’s sole and exclusive liability, in the event CLEAR fails
+        to meet
+    - doc_id: 3b16601852f530e1
+      stratum: all
+      filer: Apex Analytix, LLC
+      text: The remedy in this Section is the sole, non-cumulative, and exclusive remedy for failure to achieve
+        Availability over any given calendar month during the Term.
+    - doc_id: 226b3641a88816d0
+      stratum: all
+      filer: Archer
+      text: shall be the Customer’s sole and exclusive remedies for the failure of Archer to meet its obligations
+        of Service Availability.
+  gsa-csa-sla-termination-right:
+    corpus: gsa-csa-2026
+    kind: presence
+    short_description: Customer may terminate for repeated SLA failure (GSA-approved supplier agreements, Carahsoft
+      schedule)
+    hypothesis: 'The manufacturer''s GSA-approved supplier agreement contains: Customer may terminate for repeated
+      SLA failure.'
+    strata:
+      all:
+        n: 60
+        present: 9
+        absent: 51
+        unclear_excluded: 227
+        prevalence: 0.15
+        wilson95:
+        - 0.081
+        - 0.2611
+      paper-rider:
+        n: 4
+        present: 0
+        absent: 4
+        unclear_excluded: 40
+        prevalence: 0.0
+        wilson95:
+        - 0.0
+        - 0.4899
+      paper-federalized:
+        n: 54
+        present: 9
+        absent: 45
+        unclear_excluded: 170
+        prevalence: 0.1667
+        wilson95:
+        - 0.0902
+        - 0.2874
+      paper-commercial-form:
+        n: 2
+        present: 0
+        absent: 2
+        unclear_excluded: 17
+        prevalence: 0.0
+        wilson95:
+        - 0.0
+        - 0.6576
+    caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
+      read 77 of the 287 agreements again, blind; on the 20 where both decided this term they agreed on 100% (first
+      reader found it in 2, second in 2, both in 2). Two readers who agree in error are not detected, the figure
+      is the first reader''s and disagreements were not adjudicated. 227 of 287 files do not decide the term (it
+      sits in a document not in the file, or does not arise) and are left out. Every readable supplier agreement
+      one reseller publishes for its GSA schedule: federal paper, as GSA approved it, not a commercial contract
+      and not what an agency signed. 2 of the calls were undecided on the file and rest on the page the file links
+      to, as the manufacturer publishes it today: not the version GSA approved. Named cases, not a rate: of 30 corpus
+      vendors whose GSA-approved agreement was read beside their public terms, 0 have this in both, 5 in neither,
+      0 only in the public terms and 0 only in the federal paper (25 not comparable); data/gsa-paired-vendors.yaml.'
+    reader_check:
+      kind: second-reader
+      compared: 20
+      agreement: 1.0
+      positive_agreement: 1.0
+      read_twice: 77
+    see_also: vendor-sla-termination-right
+    exemplars:
+    - doc_id: 9588907d604f24bc
+      stratum: all
+      filer: Ardoq, Inc
+      text: If the Service has not met the Availability Target for 3 consecutive months, Customer may terminate
+        the Service upon 30 calendar days’ notice to Ardoq
+    - doc_id: 7dc2e676f46e474c
+      stratum: all
+      filer: Armis, Inc.
+      text: then Customer’s only remedy is to stop using the Platform, terminate the Terms among Customer and Armis,
+        and receive any prepaid and unused fees
+    - doc_id: 0fa53d0296ec37d1
+      stratum: all
+      filer: Laserfiche
+      text: Subscriber will have the right to terminate the Agreement if Laserfiche Cloud’s Uptime in two or more
+        consecutive months within a calendar year is lower than 85% in each of such months.
+  gsa-csa-cap-lookback-magnitude:
+    corpus: gsa-csa-2026
+    kind: distribution
+    short_description: Liability cap fee lookback — magnitude (months) (GSA-approved supplier agreements, Carahsoft
+      schedule)
+    hypothesis: 'What the manufacturer''s GSA-approved supplier agreement states: Liability cap fee lookback — magnitude
+      (months).'
+    strata:
+      all:
+        n_present: 170
+        n_parsed: 170
+        coverage: 1.0
+        unit: months
+        p25: 12.0
+        p50: 12.0
+        p75: 12.0
+        min: 1.0
+        max: 36.0
+        top_values:
+        - - 12.0
+          - 159
+        - - 18.0
+          - 3
+        - - 3.0
+          - 2
+        - - 6.0
+          - 2
+        - - 24.0
+          - 2
+      paper-rider:
+        n_present: 22
+        n_parsed: 22
+        coverage: 1.0
+        unit: months
+        p25: 12.0
+        p50: 12.0
+        p75: 12.0
+        min: 6.0
+        max: 12.0
+        top_values:
+        - - 12.0
+          - 21
+      paper-federalized:
+        n_present: 140
+        n_parsed: 140
+        coverage: 1.0
+        unit: months
+        p25: 12.0
+        p50: 12.0
+        p75: 12.0
+        min: 3.0
+        max: 36.0
+        top_values:
+        - - 12.0
+          - 132
+        - - 18.0
+          - 3
+        - - 3.0
+          - 2
+      paper-commercial-form:
+        n_present: 8
+        n_parsed: 8
+        coverage: 1.0
+        unit: months
+        p25: 12.0
+        p50: 12.0
+        p75: 12.0
+        min: 1.0
+        max: 24.0
+        top_values:
+        - - 12.0
+          - 6
+    caveat: MODEL-READ, with no expert check. The first reader gave a value in 170 of 287 agreements; the second
+      reader, of a different model and blind, gave one for 40 of the same files and the two are identical in 100%.
+      The figure is the first reader's and disagreements were not adjudicated. Federal paper as GSA approved it,
+      not a commercial contract and not what an agency signed.
+    reader_check:
+      kind: second-reader
+      compared: 40
+      agreement: 1.0
+      read_twice: 77
+    see_also: vendor-cap-lookback-magnitude
+  gsa-csa-sla-uptime-magnitude:
+    corpus: gsa-csa-2026
+    kind: distribution
+    short_description: SLA uptime commitment — magnitude (percent) (GSA-approved supplier agreements, Carahsoft
+      schedule)
+    hypothesis: 'What the manufacturer''s GSA-approved supplier agreement states: SLA uptime commitment — magnitude
+      (percent).'
+    strata:
+      all:
+        n_present: 61
+        n_parsed: 61
+        coverage: 1.0
+        unit: percent
+        p25: 99.5
+        p50: 99.9
+        p75: 99.9
+        min: 95.0
+        max: 99.999
+        top_values:
+        - - 99.9
+          - 27
+        - - 99.5
+          - 16
+        - - 99.0
+          - 6
+        - - 99.99
+          - 4
+        - - 99.95
+          - 2
+      paper-rider:
+        n_present: 5
+        n_parsed: 5
+        coverage: 1.0
+        unit: percent
+        p25: 99.5
+        p50: 99.7
+        p75: 99.9
+        min: 99.5
+        max: 99.9
+        top_values:
+        - - 99.5
+          - 2
+        - - 99.9
+          - 2
+      paper-federalized:
+        n_present: 54
+        n_parsed: 54
+        coverage: 1.0
+        unit: percent
+        p25: 99.5
+        p50: 99.9
+        p75: 99.9
+        min: 95.0
+        max: 99.999
+        top_values:
+        - - 99.9
+          - 24
+        - - 99.5
+          - 14
+        - - 99.0
+          - 6
+        - - 99.99
+          - 3
+        - - 99.95
+          - 2
+      paper-commercial-form:
+        n_present: 2
+        n_parsed: 2
+        coverage: 1.0
+        unit: percent
+        p25: 99.923
+        p50: 99.945
+        p75: 99.968
+        min: 99.9
+        max: 99.99
+    caveat: MODEL-READ, with no expert check. The first reader gave a value in 61 of 287 agreements; the second
+      reader, of a different model and blind, gave one for 20 of the same files and the two are identical in 100%.
+      The figure is the first reader's and disagreements were not adjudicated. Federal paper as GSA approved it,
+      not a commercial contract and not what an agency signed.
+    reader_check:
+      kind: second-reader
+      compared: 20
+      agreement: 1.0
+      read_twice: 77
+    see_also: vendor-sla-uptime-magnitude
+  gsa-csa-cap-basis:
+    corpus: gsa-csa-2026
+    kind: categorical
+    short_description: Liability cap basis (GSA-approved supplier agreements, Carahsoft schedule)
+    hypothesis: 'What the manufacturer''s GSA-approved supplier agreement states: Liability cap basis.'
+    strata:
+      all:
+        n: 268
+        counts:
+          fees-lookback: 161
+          fees-paid: 80
+          greater-of: 14
+          other: 11
+          fixed: 2
+        unclear_excluded: 19
+      paper-rider:
+        n: 42
+        counts:
+          fees-lookback: 21
+          fees-paid: 12
+          other: 4
+          greater-of: 3
+          fixed: 2
+        unclear_excluded: 2
+      paper-federalized:
+        n: 211
+        counts:
+          fees-lookback: 133
+          fees-paid: 62
+          greater-of: 10
+          other: 6
+        unclear_excluded: 13
+      paper-commercial-form:
+        n: 15
+        counts:
+          fees-lookback: 7
+          fees-paid: 6
+          greater-of: 1
+          other: 1
+        unclear_excluded: 4
+    caveat: MODEL-READ, with no expert check. The first reader gave a value in 268 of 287 agreements; the second
+      reader, of a different model and blind, gave one for 72 of the same files and the two are identical in 93%.
+      The figure is the first reader's and disagreements were not adjudicated. Federal paper as GSA approved it,
+      not a commercial contract and not what an agency signed.
+    reader_check:
+      kind: second-reader
+      compared: 72
+      agreement: 0.9306
+      read_twice: 77
+    see_also: vendor-cap-basis
+  gsa-csa-sla-plan-scope:
+    corpus: gsa-csa-2026
+    kind: categorical
+    short_description: 'SLA coverage: all paid plans or named plans only (GSA-approved supplier agreements, Carahsoft
+      schedule)'
+    hypothesis: 'What the manufacturer''s GSA-approved supplier agreement states: SLA coverage: all paid plans or
+      named plans only.'
+    strata:
+      all:
+        n: 61
+        counts:
+          all-paid: 60
+          plan-gated: 1
+        unclear_excluded: 226
+      paper-rider:
+        n: 5
+        counts:
+          all-paid: 5
+        unclear_excluded: 39
+      paper-federalized:
+        n: 54
+        counts:
+          all-paid: 53
+          plan-gated: 1
+        unclear_excluded: 170
+      paper-commercial-form:
+        n: 2
+        counts:
+          all-paid: 2
+        unclear_excluded: 17
+    caveat: MODEL-READ, with no expert check. The first reader gave a value in 61 of 287 agreements; the second
+      reader, of a different model and blind, gave one for 20 of the same files and the two are identical in 95%.
+      The figure is the first reader's and disagreements were not adjudicated. Federal paper as GSA approved it,
+      not a commercial contract and not what an agency signed.
+    reader_check:
+      kind: second-reader
+      compared: 20
+      agreement: 0.95
+      read_twice: 77
+    see_also: vendor-sla-plan-scope
+  gsa-csa-customer-data-training:
+    corpus: gsa-csa-2026
+    kind: categorical
+    short_description: Training on customer data (GSA-approved supplier agreements, Carahsoft schedule)
+    hypothesis: 'What the manufacturer''s GSA-approved supplier agreement states: Training on customer data.'
+    strata:
+      all:
+        n: 285
+        counts:
+          not-addressed: 254
+          opt-in: 16
+          permitted: 8
+          no-training: 7
+        unclear_excluded: 2
+      paper-rider:
+        n: 44
+        counts:
+          not-addressed: 44
+        unclear_excluded: 0
+      paper-federalized:
+        n: 222
+        counts:
+          not-addressed: 191
+          opt-in: 16
+          permitted: 8
+          no-training: 7
+        unclear_excluded: 2
+      paper-commercial-form:
+        n: 19
+        counts:
+          not-addressed: 19
+        unclear_excluded: 0
+    caveat: MODEL-READ, with no expert check. The first reader gave a value in 285 of 287 agreements; the second
+      reader, of a different model and blind, gave one for 76 of the same files and the two are identical in 100%.
+      The figure is the first reader's and disagreements were not adjudicated. Federal paper as GSA approved it,
+      not a commercial contract and not what an agency signed.
+    reader_check:
+      kind: second-reader
+      compared: 76
+      agreement: 1.0
+      read_twice: 77
+    see_also: vendor-customer-data-training
+  gsa-csa-customer-tfc-source:
+    corpus: gsa-csa-2026
+    kind: categorical
+    short_description: 'Customer termination for convenience: where the right comes from (GSA-approved supplier
+      agreements, Carahsoft schedule)'
+    hypothesis: 'What the manufacturer''s GSA-approved supplier agreement states: Customer termination for convenience:
+      where the right comes from.'
+    strata:
+      all:
+        n: 270
+        counts:
+          not-granted: 162
+          by-regulation: 64
+          own-text: 44
+        unclear_excluded: 17
+      paper-rider:
+        n: 43
+        counts:
+          by-regulation: 40
+          own-text: 3
+        unclear_excluded: 1
+      paper-federalized:
+        n: 209
+        counts:
+          not-granted: 147
+          own-text: 38
+          by-regulation: 24
+        unclear_excluded: 15
+      paper-commercial-form:
+        n: 18
+        counts:
+          not-granted: 15
+          own-text: 3
+        unclear_excluded: 1
+    caveat: 'MODEL-READ, with no expert check. The first reader gave a value in 270 of 287 agreements; the second
+      reader, of a different model and blind, gave one for 71 of the same files and the two are identical in 96%.
+      The figure is the first reader''s and disagreements were not adjudicated. Federal paper as GSA approved it,
+      not a commercial contract and not what an agency signed. The split is a rule, not a reading: ''by-regulation''
+      means the right is found only by a citation to FAR 52.212-4 or its GSA counterpart, whose paragraph (l) gives
+      the Government termination for its convenience. Every schedule order carries that clause whatever the file
+      says, so ''not-granted'' describes the supplier''s paper and not the buyer''s position.'
+    reader_check:
+      kind: second-reader
+      compared: 71
+      agreement: 0.9577
+      read_twice: 77
+    see_also: gsa-csa-customer-tfc

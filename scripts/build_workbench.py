@@ -59,6 +59,8 @@ LENS_RULES = (("nda", "NDAs"), ("merger", "M&A"), ("purchase agreements", "M&A")
               # CUAD, as the deal NDAs sit with ContractNLI and the 2022 mergers with MAUD
               ("services and technology agreements", "Commercial contracts"),
               ("licence, distribution", "Commercial contracts"),
+              # GSA-approved supplier agreements: its own lens, so federal paper is never read as commercial
+              ("approved for federal buyers", "Federal supplier paper"),
               # LEDGAR: every kind of material contract together, read by its own headings
               ("material-contract exhibits", "Mixed material contracts"))
 # The order of the lens tabs: by deal context, not by the order corpora were added to the

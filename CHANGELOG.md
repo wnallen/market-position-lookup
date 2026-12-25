@@ -5,6 +5,20 @@ figures that moved. The canonical current version is the one named in `SKILL.md`
 name two working files, `references/corpus-roadmap.md` and `references/corpus-candidates.md`,
 that were not published; the candidates table in `README.md` carries their conclusions.
 
+- **after v0.35.0** (2026-12-25) — the 37 overturned PaaS and IaaS exhibit calls ruled on
+  by a third reader. 45 cases as before; no prevalence figure or gate changed.
+
+  - 32 upheld outright, 5 in part, none returned to the first reader. "In part" means the
+    change is real and unrecorded but its weight is arguable (IBM's staff-awareness
+    sentence, ESRI's test-results sentence) or the second reader overstated it (Oracle's
+    termination clause, which still makes content available during a suspension).
+  - 20 of the 21 added variations confirmed accurate; CDW-G's breach-cost item corrected:
+    the excluded compliance costs are only those under laws "not generally applicable to
+    information technology service providers".
+  - One prose note added (AT&T's PaaS exhibit also drops the subcontractor disclosure
+    duty); Oracle's two notes reworded. Each supplier's `paas_iaas_exhibits` carries
+    `third_reading`.
+
 - **after v0.35.0** (2026-12-24) — every negotiated clause checked for unrecorded changes,
   both NASPO masters. 45 cases as before; no prevalence figure or gate changed.
 

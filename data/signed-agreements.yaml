@@ -9448,14 +9448,17 @@ agreements:
     yielded 30 quoted variations and two changes with no distinctive words to quote. A second reader then re-read every clause
     classed as already recorded or minor (215 calls), reading the clause before the first reader''s note: 37 calls were overturned,
     adding 21 quoted variations; the rest are stated in prose under changed_not_quotable. The counts in paas_iaas_exhibits
-    are after that second reading. CGI and Unisys do not carry the State''s exhibits, Presidio has only the SaaS exhibit and
-    Kyndryl only the IaaS one. The baseline holds only the SaaS exhibit, so PaaS and IaaS exhibit changes were not compared.
-    CLAUSE REVIEW (2026-12-24): the master terms and SaaS exhibit were then split into numbered clauses and each clause that
-    differs from the unnegotiated copies (461 across 17 copies) was read beside the State''s text, each change in it checked
-    against the recorded items. 286 were fully covered, 52 held no change of substance and 123 held a change no item stated;
-    those yielded 131 further quoted variations, and deletions with nothing to quote are stated in prose in clause_review.
-    clause_review gives the counts per supplier. Additions that restate the State''s own wording from another edition (the
-    right to retain monies against claims) were left out.'
+    are after that second reading. A third reader then ruled on each of the 37 overturned calls, reading the clause before
+    either note: 32 were upheld outright and 5 in part (the change is real and unrecorded, but its weight is arguable or the
+    second reader overstated it); none went back to the first reader. One second-reading summary was corrected (CDW-G''s breach-cost
+    conditions) and two prose notes were reworded (Oracle''s termination clause). CGI and Unisys do not carry the State''s
+    exhibits, Presidio has only the SaaS exhibit and Kyndryl only the IaaS one. The baseline holds only the SaaS exhibit,
+    so PaaS and IaaS exhibit changes were not compared. CLAUSE REVIEW (2026-12-24): the master terms and SaaS exhibit were
+    then split into numbered clauses and each clause that differs from the unnegotiated copies (461 across 17 copies) was
+    read beside the State''s text, each change in it checked against the recorded items. 286 were fully covered, 52 held no
+    change of substance and 123 held a change no item stated; those yielded 131 further quoted variations, and deletions with
+    nothing to quote are stated in prose in clause_review. clause_review gives the counts per supplier. Additions that restate
+    the State''s own wording from another edition (the right to retain monies against claims) were left out.'
   state_addenda:
     what: 'Executed participating addenda: each State that buys under the master signs its own addendum with each supplier
       and may change the terms. Screened mechanically on 2026-11-29 for a sentence that limits liability to a stated amount
@@ -10886,10 +10889,10 @@ agreements:
     - Exhibit 3 cl. 4
     area: data breach
     topic: Breach cost claims must be documented and validated
-    what: Reimbursable remediation costs must be customary and reasonable, exclude costs of complying with laws applicable
-      to the Purchasing Entity or its industry, be documented by the Purchasing Entity and, on Contractor's request, be validated
-      by an independent third-party industry expert chosen by both parties. The unnegotiated text has no documentation or
-      validation condition.
+    what: Reimbursable remediation costs must be customary and reasonable and exclude costs of complying with laws applicable
+      to the Purchasing Entity or its industry or government function that are not generally applicable to information technology
+      service providers. The Purchasing Entity must document the costs and, on Contractor's request, have them validated by
+      an independent third-party industry expert chosen by both parties; the unnegotiated text has no such conditions.
     quote: those expenditures must be validated by an independent, internationally-recognized third party industry expert
       chosen by both parties
     also_in_other_copies: 2
@@ -16337,8 +16340,15 @@ agreements:
       changed_not_quotable:
       - 'Exhibit 2 cl. 3: Ban on storing data on portable devices and limit of remote access to technical support also removed.'
       - 'Exhibit 3 cl. 3: Ban on storing data on portable devices and limit of remote access to technical support also removed.'
+      - 'Exhibit 2 cl. 16: The clause that follows (cl. 17) is ''[RESERVED]'': the duty to identify subcontractors and strategic
+        business partners is removed.'
       - 'Exhibit 3 cl. 16: Run-on cl. 17 is ''[RESERVED]'': the duty to identify subcontractors and strategic business partners
         is removed.'
+      third_reading:
+        decided: 8
+        second_reader_upheld: 8
+        upheld_in_part: 0
+        first_reader_upheld: 0
     Carahsoft Technology Corp.:
       differing_clauses: 6
       already_recorded: 5
@@ -16360,6 +16370,11 @@ agreements:
       second_reading:
         checked: 28
         overturned: 2
+      third_reading:
+        decided: 2
+        second_reader_upheld: 2
+        upheld_in_part: 0
+        first_reader_upheld: 0
     CherryRoad Technologies, Inc.:
       differing_clauses: 4
       already_recorded: 2
@@ -16392,6 +16407,11 @@ agreements:
       second_reading:
         checked: 18
         overturned: 3
+      third_reading:
+        decided: 3
+        second_reader_upheld: 2
+        upheld_in_part: 1
+        first_reader_upheld: 0
     Hewlett Packard Enterprise Co.:
       differing_clauses: 37
       already_recorded: 14
@@ -16400,6 +16420,11 @@ agreements:
       second_reading:
         checked: 25
         overturned: 8
+      third_reading:
+        decided: 8
+        second_reader_upheld: 8
+        upheld_in_part: 0
+        first_reader_upheld: 0
     IBM Corp.:
       differing_clauses: 41
       already_recorded: 13
@@ -16410,9 +16435,14 @@ agreements:
         overturned: 11
       changed_not_quotable:
       - 'Exhibit 2 cl. 8: Sentence requiring Contractor to promote staff awareness of securing Purchasing Entity information
-        removed.'
+        removed; a general awareness duty, so whether this is a change of substance is arguable.'
       - 'Exhibit 3 cl. 8: Sentence requiring Contractor to promote staff awareness of securing Purchasing Entity information
-        removed.'
+        removed; a general awareness duty, so whether this is a change of substance is arguable.'
+      third_reading:
+        decided: 11
+        second_reader_upheld: 9
+        upheld_in_part: 2
+        first_reader_upheld: 0
     Insight Public Sector, Inc.:
       differing_clauses: 1
       already_recorded: 0
@@ -16429,6 +16459,11 @@ agreements:
       second_reading:
         checked: 16
         overturned: 3
+      third_reading:
+        decided: 3
+        second_reader_upheld: 3
+        upheld_in_part: 0
+        first_reader_upheld: 0
     Oracle America, Inc.:
       differing_clauses: 41
       already_recorded: 21
@@ -16437,13 +16472,20 @@ agreements:
       changed_not_quotable:
       - Oracle's Data Ownership clause (cl. 1) ends after the permitted grounds for Contractor access; the sentences limiting
         collection and use of user-specific information are absent. The remaining words are the State's.
-      - 'Exhibit 2 cl. 7: Template bar on erasing data during service suspension, and no-fee retrieval on termination for
-        cause, are gone.'
-      - 'Exhibit 3 cl. 7: Template bar on erasing data during service suspension, and no-fee retrieval on termination for
-        cause, are gone.'
+      - 'Exhibit 2 cl. 7: The sentences barring erasure of data during a service suspension and barring fees for access and
+        retrieval on termination for cause are absent. The copy still says Oracle will make the content available during any
+        suspension period, and its master terms give 60 days to retrieve content without stating whether a fee applies.'
+      - 'Exhibit 3 cl. 7: The sentences barring erasure of data during a service suspension and barring fees for access and
+        retrieval on termination for cause are absent. The copy still says Oracle will make the content available during any
+        suspension period, and its master terms give 60 days to retrieve content without stating whether a fee applies.'
       second_reading:
         checked: 23
         overturned: 2
+      third_reading:
+        decided: 2
+        second_reader_upheld: 0
+        upheld_in_part: 2
+        first_reader_upheld: 0
     SHI International Corp.:
       differing_clauses: 12
       already_recorded: 0

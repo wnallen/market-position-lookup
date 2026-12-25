@@ -63,6 +63,9 @@
 # (a deletion: the words left are the template's) or not_located.
 # `paas_iaas_exhibits` (2016 NASPO master) counts, per supplier, the PaaS and IaaS exhibit clauses
 # that differ from the unnegotiated copies and how each was classed.
+# `accuracy_check` counts, per supplier, the variations whose summary a second reader checked against the
+# whole copy (does another part of the copy keep what the summary says was lost?) and how many were
+# corrected or removed.
 # `clause_review` counts, per supplier, the clauses read to check that every change in them is
 # recorded (covered, uncovered, minor) and states in prose the uncovered changes with no words to quote.
 # `supplier_proposals` (Sourcewell) holds, per supplier, the categories awarded, whether a
@@ -1250,8 +1253,15 @@ agreements:
     first reviewer''s note. 142 calls were upheld, 31 upheld in part (the change is real and unrecorded, but its weight is
     arguable or it was overstated) and 14 rejected, eleven of them as the State''s own wording from another edition and three
     as not of substance. Of the 189 variations the clause review added, six were removed, 13 summaries were corrected (most
-    often because another part of the copy keeps what the summary said was lost) and the rest were confirmed; two earlier items with the same edition wording were removed as well. clause_review
-    carries second_reading per supplier.'
+    often because another part of the copy keeps what the summary said was lost) and the rest were confirmed; two earlier
+    items with the same edition wording were removed as well. clause_review carries second_reading per supplier. ACCURACY
+    CHECK (2026-12-25, both NASPO masters together): the 1,084 variations not re-read in an earlier pass were each checked
+    against the whole copy and the State''s text. 95 summaries were corrected and six removed (CSRA wording that sister copies
+    carry with no negotiated change listed). The usual correction: the summary said a right or protection was removed or replaced
+    when another part of the same copy keeps it (the supplier''s main terms prevailing over an attached manufacturer''s terms,
+    a data processing agreement, a later section, another exhibit). The two-times-charges liability cap in ten copies is a
+    shared form but is kept as negotiated: no unnegotiated copy carries it and its fallback amount differs by supplier; the
+    retain-monies sentence appears only in seven of those copies. accuracy_check gives the counts per supplier.'
   state_addenda:
     what: 'Executed participating addenda: each State that buys under the master signs its own addendum with each supplier
       and may change the terms. Screened mechanically on 2026-11-29 for a sentence that limits liability to a stated amount
@@ -1571,9 +1581,10 @@ agreements:
     - XIII.6
     area: insurance
     topic: Certificate evidencing blanket endorsement accepted
-    what: The Contractor provides a certificate of insurance copy evidencing a written blanket endorsement with protections
-      no less favorable than Section XIII requires, to the Lead State and to Participating Entities; the template requires
-      a written endorsement to the general liability policy itself.
+    what: The Contractor provides, to the Lead State and to Participating Entities, a certificate of insurance copy evidencing
+      a written blanket endorsement with coverage and protections no less favorable than Section XIII requires, in place of
+      the template's written endorsement to the general liability policy. Both the template and the copy also allow other
+      documentary evidence acceptable to the Lead State.
     quote: Contractor shall provide to the Lead State a certificate of insurance copy evidencing a written blanket endorsement
       to the Contractor's general liability insurance policy that provides coverage and protections no less favorable than
       those required by this Section XIII
@@ -1827,9 +1838,10 @@ agreements:
     - A1 8c
     area: data breach
     topic: 48-hour breach notice replaced by promptly
-    what: For a confirmed data breach subject to breach notification law, the 48-hour notification deadline is replaced with
-      an obligation to notify promptly, and the general duty to inform is limited to incidents impacting the services from
-      the provider's network or data storage facilities.
+    what: In section 8c of the SaaS and IaaS exhibits, the 48-hour deadline for notifying a confirmed data breach subject
+      to breach notification law is replaced by an obligation to notify promptly, and the general duty to inform covers incidents
+      impacting the services from the provider's network or data storage facilities. Section 9 of the same exhibits separately
+      keeps telephone notice within 72 hours for a confirmed or reasonably believed breach of personal data.
     quote: is subject to applicable data breach notification law, the service provider shall promptly notify the appropriate
       public jurisdiction identified contact
     also_in_other_copies: 0
@@ -2124,9 +2136,10 @@ agreements:
     - A1 3
     area: data protection
     topic: Duty to prevent misuse becomes endeavor
-    what: The data protection clause says the service provider shall endeavor to prevent inappropriate or unauthorized use
-      of public jurisdiction information, where the template says its practices are to ensure there is none; in the IaaS exhibit
-      the bar on retaining data for other transactions gains an exception where required by law.
+    what: In the SaaS exhibit only, the data protection clause says the service provider shall endeavor to prevent inappropriate
+      or unauthorized use of public jurisdiction information, where the template says its practices are to ensure there is
+      none; the IaaS exhibit keeps the template wording on that point. In the IaaS exhibit the bar on retaining data for other
+      transactions gains an exception where required by law.
     quote: service provider shall endeavor to prevent inappropriate or unauthorized use of public jurisdiction information
       at any time
     also_in_other_copies: 0
@@ -2441,9 +2454,10 @@ agreements:
     - XII.2.1.2
     area: indemnity
     topic: 'IP indemnity: third-party claims, modification and combination exclusions'
-    what: The IP indemnity is tied to a third party claim; it does not extend to any modification of the product; a combination
-      is covered only if specified in writing by the Contractor; and the template's limb covering products 'reasonably expected
-      to be used in combination with the Product' is removed.
+    what: The IP indemnity is tied to a third party claim and the exclusion covers any modification of the product as well
+      as combinations. A combination remains covered where the other product is provided by the Contractor or its affiliates,
+      specified in writing by the Contractor (the template does not require writing), or reasonably required to use the Product;
+      the template's limb for products 'reasonably expected to be used in combination with the Product' is removed.
     quote: The Contractor's obligations under this section will not extend to any modification of the product or combination
       of the Product with any other product, system or method
     also_in_other_copies: 0
@@ -3147,9 +3161,10 @@ agreements:
     area: termination
     topic: Default, cure and waiver provisions made mutual
     what: The notice of default, 15-day cure, remedies and waiver provisions apply to whichever party claims default, where
-      the template gives them to the Lead State, Participating Entity or Purchasing Entity against the Contractor. The Lead
-      State's right to terminate immediately without a cure period for public safety, and the remedy of assessing liquidated
-      damages, do not appear.
+      the template gives them to the Lead State, Participating Entity or Purchasing Entity against the Contractor. Section
+      14.8 omits the Lead State's right to terminate immediately without a cure period for public safety and the listed remedy
+      of assessing liquidated damages. Section 14.6 still says cancellation for Contractor default may be immediate, and 14.8.2
+      still preserves liability for liquidated damages to the extent the Master Agreement provides for them.
     quote: the party claiming default shall issue a written notice of default, identifying the nature of the default, and
       providing a period of fifteen (15) calendar days in which the other party shall have an opportunity to cure the default.
     also_in_other_copies: 0
@@ -3172,16 +3187,6 @@ agreements:
       the template allows withholding of payment without that limit.
     quote: Withholding of payment of the non-conforming or contested portion of the invoice until the default is remedied.
     also_in_other_copies: 0
-  - supplier: CSRA State & Local Solutions, LLC dba GDIT
-    sections:
-    - '10.2'
-    area: warranty
-    topic: One-year warranty for all Products
-    what: The warranty runs one year from Acceptance for all Products; the template gives one year for hardware and 90 days
-      for software Products and Services.
-    quote: 'The Contractor warrants for a period of one year from the date of Acceptance that: (a) the Product performs according
-      to all specific claims'
-    also_in_other_copies: 4
   - supplier: CSRA State & Local Solutions, LLC dba GDIT
     sections:
     - '10.3'
@@ -3234,16 +3239,6 @@ agreements:
     also_in_other_copies: 0
   - supplier: CSRA State & Local Solutions, LLC dba GDIT
     sections:
-    - 7.5.1
-    area: termination
-    topic: Orders limited to 120 days past term
-    what: Orders may have a delivery date or performance period up to 120 days past the termination date of the Master Agreement;
-      the template sets no limit and continues the Master Agreement terms for such Orders until they expire.
-    quote: but may have a delivery date or performance period up to 120 days past the then-current termination date of this
-      Master Agreement.
-    also_in_other_copies: 4
-  - supplier: CSRA State & Local Solutions, LLC dba GDIT
-    sections:
     - '6.2'
     area: payment
     topic: Payment tied to agreed incremental schedule
@@ -3276,28 +3271,6 @@ agreements:
     also_in_other_copies: 0
   - supplier: CSRA State & Local Solutions, LLC dba GDIT
     sections:
-    - III
-    area: order of precedence
-    topic: Order of precedence list restructured
-    what: The order of precedence is recast as the list of documents an Order consists of. Attachment A is listed with all
-      its attachments, without separate mention of the Scope of Work and Pricing attachments; Service Level Agreements are
-      not named in the third tier; and the template's last tier for any other attachments is absent.
-    quote: 'Any Order placed under this Master Agreement will consist of the following documents: 3.1.1 A Participating Entity''s
-      Participating Addendum'
-    also_in_other_copies: 4
-  - supplier: CSRA State & Local Solutions, LLC dba GDIT
-    sections:
-    - '1.8'
-    area: definitions
-    topic: End User Agreement includes SOWs and SLAs
-    what: The End User Agreement definition adds Statements of Work and Service Level Agreements, so the list of general terms
-      such documents may not contain applies to them. Terms are void if they contradict the Master Agreement; the template
-      also voids terms contradicting the applicable Participating Addendum.
-    quote: customer agreement, memorandum of understanding, Statement of Work, lease agreement, Service Level Agreement (SLA),
-      Order form, terms of use, or any other named document to the same effect
-    also_in_other_copies: 5
-  - supplier: CSRA State & Local Solutions, LLC dba GDIT
-    sections:
     - '5.6'
     area: termination
     topic: Under-utilization cancellation needs written reason
@@ -3305,14 +3278,6 @@ agreements:
       writing of the reason for cancellation.
     quote: provided that the Contractor is notified in writing of the reason for cancellation
     also_in_other_copies: 0
-  - supplier: CSRA State & Local Solutions, LLC dba GDIT
-    sections:
-    - 6.1.1
-    area: payment
-    topic: Rates as well as discounts guaranteed
-    what: Rates and discounts, where the template says discounts only, must be guaranteed for the initial term.
-    quote: All rates and discounts must be guaranteed for the initial term of the Master Agreement.
-    also_in_other_copies: 4
   - supplier: CSRA State & Local Solutions, LLC dba GDIT
     sections:
     - '4.3'
@@ -3338,7 +3303,7 @@ agreements:
     - A1 7b
     area: data protection
     topic: Security assessments on reasonable notice
-    what: The public jurisdiction's right to require security processes at intervals as frequent as it requires is subject
+    what: The public jurisdiction's ability to import or export data at intervals as frequent as it requires is made subject
       to reasonable notice to the Service Provider.
     quote: At intervals as frequent as the public jurisdiction requires, upon reasonable notice to the Service Provider.
     also_in_other_copies: 0
@@ -3352,19 +3317,6 @@ agreements:
     quote: The Service Provider shall identify all subcontractors or other entities or individuals who may be a party to a
       joint venture or similar agreement with the Service Provider
     also_in_other_copies: 1
-  - supplier: CSRA State & Local Solutions, LLC dba GDIT
-    sections:
-    - A1 1h
-    - A1 1i
-    area: definitions
-    topic: Service Provider and Statement of Work definitions
-    what: The Service Provider definition omits the template sentence that it includes a Third-party Provider providing services
-      under the contract. Statement of Work is defined as a written statement in a solicitation document or contract describing
-      the public jurisdiction's service needs and expectations, in place of the template's detailed document issued against
-      the Master Agreement.
-    quote: 'Statement of Work: A written statement in a solicitation document or contract that describes the public jurisdiction''s
-      service needs and expectations.'
-    also_in_other_copies: 4
   - supplier: CSRA State & Local Solutions, LLC dba GDIT
     sections:
     - 5.3.5
@@ -3458,7 +3410,9 @@ agreements:
     - A1 9b
     area: data breach
     topic: Breach notice 48 hours, by telephone or email
-    what: Data breach notification is due within 48 hours by telephone or email, where the template says 24 hours by telephone.
+    what: In the SaaS exhibit, data breach notification under clause 9b is due within 48 hours by telephone or email, where
+      the template says 24 hours by telephone. In the PaaS and IaaS exhibits the period stays at 24 hours and email is added
+      as a permitted means of notice.
     quote: shall notify the appropriate public jurisdiction identified contact within 48 hours or sooner by telephone or email,
       unless shorter time is required by applicable law
     also_in_other_copies: 0
@@ -3694,10 +3648,11 @@ agreements:
     - XII.2.3
     area: indemnity
     topic: IP indemnity for combinations limited to Contractor-provided items
-    what: The intellectual property indemnity extends to Custom Deliverables provided by the Contractor; for combinations
-      it applies only where the other product, system or method is provided by the Contractor, the Contractor's control of
-      the defence is subject to the terms of the section, and the word "vigorously" is removed from the duty to pursue the
-      defence.
+    what: The intellectual property indemnity extends to Custom Deliverables provided by the Contractor. For combinations,
+      the 'reasonably required' and 'reasonably expected' limbs now apply only where the other item is also provided by the
+      Contractor; the limbs for items provided by the Contractor or its affiliates and items specified by the Contractor are
+      kept. The Contractor's control of the defence is subject to the terms of the section, and 'vigorously' is removed from
+      the duty to pursue the defence.
     quote: reasonably expected to be used in combination with the Custom Deliverable or Product and provided by the Contractor
     also_in_other_copies: 0
   - supplier: Deloitte Consulting, LLP
@@ -3847,8 +3802,9 @@ agreements:
     area: intellectual property
     topic: Contractor keeps pre-existing IP; licence granted
     what: Title to Products and Custom Deliverables passes to the Purchasing Entity excluding Contractor Preexisting Intellectual
-      Property, for which the Purchasing Entity instead receives a nonexclusive, perpetual, royalty-free, irrevocable licence
-      for internal business purposes.
+      Property, for which XI.1 grants a nonexclusive, perpetual, royalty-free, irrevocable licence for internal business purposes.
+      XI.3 keeps the unnegotiated licence to use, publish, translate, reproduce, transfer, perform, display and dispose of
+      Pre-existing Intellectual Property used or delivered under the Master Agreement.
     quote: a nonexclusive, perpetual, royalty-free, irrevocable, license to use Contractor Preexisting Intellectual Property
       for the Purchasing Entity's internal business purposes in connection with its use of the Product or Custom Deliverables.
     also_in_other_copies: 0
@@ -3983,9 +3939,11 @@ agreements:
     - X.5
     area: warranty
     topic: Material defects only; other warranties disclaimed
-    what: The warranty is that the Product is free of material defects; the refund remedy applies unless otherwise agreed
-      with the Purchasing Entity; and the template clause preserving other rights and remedies at law, including damages and
-      attorneys' fees, is replaced by a disclaimer of all other warranties to the extent permitted by law.
+    what: The warranty that the Product is free of defects becomes free of material defects; the other four warranties (performance
+      to Solicitation claims, suitability for ordinary and special purposes, commercially reasonable design and manufacture)
+      are unchanged. The refund remedy applies unless otherwise agreed with the Purchasing Entity. The template clause preserving
+      other rights and remedies at law, including damages and attorneys' fees, is replaced by a disclaimer of all other warranties
+      to the extent permitted by law.
     quote: X.4 To the extent permitted by law, Contractor disclaims all other warranties.
     also_in_other_copies: 0
   - supplier: Hewlett Packard Enterprise Co.
@@ -4514,9 +4472,9 @@ agreements:
     area: data breach
     topic: Breach notice within 72 hours of determination
     what: Confirmed Data Breach notification is as agreed in the Transaction Document but no later than 72 hours after the
-      Service Provider determines Personal Data was breached, instead of 48 hours; the separate security-incident reporting
-      duty is replaced with Data Breach reporting, and the requirements are made subject to the security terms of the particular
-      offering.
+      Service Provider determines Personal Data was breached, instead of 48 hours. Section 8(b)'s security-incident reporting
+      duty is replaced with Data Breach reporting, while Section 9(a) still requires prompt notice of a reasonably believed
+      Security Incident. The Section 8 requirements are subject to the security terms of the particular offering.
     quote: but no later than 72 hours after Service Provider determines that Public Jurisdiction's Personal Data has been
       subject to a Data Breach
     also_in_other_copies: 0
@@ -4525,9 +4483,10 @@ agreements:
     - A1 9
     area: data breach
     topic: Telephone and 24-hour breach notice removed
-    what: Notice of a suspected Security Incident is 'promptly' rather than immediately by telephone, and notice of a Data
-      Breach is as described in the Transaction Document on confirmation, in place of 24 hours by telephone on confirmation
-      or reasonable belief; cooperation is as stipulated in the Transaction Document.
+    what: Notice of a suspected Security Incident is 'promptly' rather than immediately by telephone. Notice of a confirmed
+      Data Breach is as described in the Transaction Document, in place of 24 hours by telephone on confirmation or reasonable
+      belief; Section 8(c) sets an outer limit of 72 hours after the Service Provider determines Personal Data was breached.
+      Cooperation is as stipulated in the Transaction Document.
     quote: shall notify the appropriate Public Jurisdiction as described in an applicable Transaction Document, unless shorter
       time is required by applicable law, if Service Provider confirms that there is a Data Breach.
     also_in_other_copies: 0
@@ -4678,8 +4637,9 @@ agreements:
     topic: Security measures per IBM principles and Transaction Document
     what: 'Security measures follow IBM''s Data Security and Privacy Principles in Attachment E, the Transaction Document
       and NIST SP 800-53 alignment; the requirement that measures be not less stringent than those applied to the provider''s
-      own data is removed, and only Non-Public Data obtained from the Purchasing Entity becomes the Public Jurisdiction''s
-      property (template: all data obtained).'
+      own data is removed. Clause 3(b) makes only Non-Public Data obtained from the Purchasing Entity the Public Jurisdiction''s
+      property (template: all data obtained), while Section 2 and XIV.2.7 keep the Public Jurisdiction''s ownership of its
+      own data.'
     quote: Such security measures shall be in accordance with the Service Provider's Data Security and Privacy Principles
       included in Attachment E
     also_in_other_copies: 0
@@ -4690,9 +4650,10 @@ agreements:
     - A1 19
     area: data protection
     topic: Privacy, encryption and monitoring conditioned on Transaction Document
-    what: The data-mining and sale restrictions and the continuous-monitoring duty apply 'when and as mutually agreed' in
-      a Transaction Document, and the portable-device and FIPS 140-2 encryption rule applies unless otherwise agreed or specified
-      there; the template states them unconditionally.
+    what: The Section 4 data-mining and sale restrictions and the continuous-monitoring duty apply 'when and as mutually agreed'
+      in a Transaction Document, and the portable-device and FIPS 140-2 encryption rule applies unless otherwise agreed or
+      specified there; the template states them unconditionally. Exhibit clauses 3(e)-(f) and XIV.2.7 still bar use of the
+      data for any purpose other than providing the service and the sale or disclosure of usage information to third parties.
     quote: 'When and as mutually agreed to in an applicable Transaction Document, the Service Provider''s privacy controls
       will abide by the following:'
     also_in_other_copies: 0
@@ -4725,9 +4686,12 @@ agreements:
     - X
     area: warranty
     topic: Template warranties replaced with IBM warranties
-    what: 'The one-year hardware / 90-day software warranties of performance, fitness and freedom from defects are replaced:
-      hardware conforms to specifications for the period in the Transaction Document, IBM Programs conform to published specifications
-      for 12 months, and Cloud Services and Services are performed with commercially reasonable care and skill.'
+    what: The one-year hardware / 90-day software and Services warranties are replaced. Hardware conforms to its specifications
+      for the period in the Transaction Document, not less than the Contractor's standard commercial warranty. IBM Programs
+      are warranted for 12 months to conform to published specifications, to perform according to material claims in the Solicitation
+      response consistent with those specifications, and to be designed and manufactured in a commercially reasonable manner;
+      Cloud Services and Services are performed with commercially reasonable care and skill. Suitability for ordinary and
+      special purposes and freedom from defects are not warranted.
     quote: The Contractor warrants that it provides and performs Cloud Services and Services using commercially reasonable
       care and skill and as described in an applicable Transaction Document, including any completion criteria.
     also_in_other_copies: 0
@@ -4747,10 +4711,10 @@ agreements:
     - X
     area: warranty
     topic: 'Warranty remedies: repair, re-performance, limited refund'
-    what: Hardware is repaired or replaced, with a refund on return if that cannot be done in a commercially reasonable time;
-      for fixed-price Services IBM uses commercially reasonable efforts to correct, failing which the Purchasing Entity may
-      terminate and receive a refund for the deficient period. The template's refund of the full amount of payments has no
-      counterpart.
+    what: Hardware is repaired or replaced; if that cannot be done within a commercially reasonable time the Purchasing Entity
+      may return the Product for a refund of the fees paid for it. For fixed-price Services IBM uses commercially reasonable
+      efforts to correct, failing which the Purchasing Entity may terminate the deficient Services and receive a refund of
+      the fees for the period of deficiency. Section X.4 keeps other remedies at law or equity.
     quote: the Purchasing Entity may terminate the deficient Services and IBM will refund to the Purchasing Entity the fees
       paid for the deficient Services for the period of time during which the Services were deficient
     also_in_other_copies: 0
@@ -4792,8 +4756,9 @@ agreements:
     area: audit
     topic: Audit notice, frequency and conduct limits
     what: Government audits require thirty days' prior written notice, no more than once per year, at a mutually agreed time
-      during business hours and subject to security and confidentiality requirements; the rights to copy and transcribe records
-      are removed.
+      during business hours and subject to security and confidentiality requirements. The words 'copy and/or transcribe' are
+      deleted from the list of permitted acts, but the audit remains 'for the purpose of making audits, examinations, excerpts,
+      and transcriptions'.
     quote: upon thirty (30) days' prior written notice and no more than once per year, to audit, inspect, and examine Contractor's
       books, documents, papers and records directly pertinent to this Master Agreement
     also_in_other_copies: 0
@@ -4828,9 +4793,9 @@ agreements:
     area: insurance
     topic: Single $20M E&O/cyber policy replaces tiered cover
     what: The risk-tiered cloud cyber insurance minimums are replaced with a Professional Errors and Omissions policy including
-      cyber cover at $20 million per claim and aggregate; the workers' compensation compliance clause is reserved, a certificate
-      of insurance replaces the policy endorsement, and (in XIII.4) cancellation notice is within thirty business days rather
-      than five.
+      cyber cover at $20 million per claim and in the aggregate. The workers' compensation compliance clause is kept, renumbered
+      XIII.3.4. A certificate of insurance listing the two policies replaces the policy endorsement, and (in XIII.4) notice
+      is within thirty business days of cancellation or nonrenewal rather than five business days of first awareness.
     quote: The policy includes coverage for network security, unauthorized access, unauthorized use, receipt or transmission
       of a malicious code, denial of service attack, unauthorized disclosure or misappropriation of private information, and
       privacy liability, with a limit of $20 million per claim and in the aggregate.
@@ -4865,8 +4830,10 @@ agreements:
     area: payment
     topic: Payment due on invoice; no prepaid refunds
     what: Amounts are due on receipt of a correct invoice and payable within 30 days, without the template's link to acceptance
-      or delivery of the entire order; the Purchasing Entity pays overage charges and taxes, and the Contractor gives no credits
-      or refunds for prepaid or one-time charges.
+      or delivery of the entire order; the Purchasing Entity pays overage charges and taxes. Section VI.2 states that the
+      Contractor gives no credits or refunds for prepaid, one-time or other charges already due or paid, while the warranty
+      section (X.3) provides refunds for nonconforming hardware and deficient Services and XII.3 provides a credit for any
+      pre-paid unexpired term if a Service is discontinued.
     quote: Amounts are due upon receipt of a correct invoice and payable, unless otherwise agreed upon in a Participating
       Addendum or Order, within thirty (30) days following the date a correct invoice is received.
     also_in_other_copies: 0
@@ -4973,8 +4940,8 @@ agreements:
     area: definitions
     topic: Cloud Services, IBM Program, Services, SaaS defined
     what: Adds definitions separating Cloud Services (which exclude Professional Services), IBM Programs, and project or labor-based
-      Services (which exclude Cloud Services), plus a body definition of SaaS that includes Third Party applications and infrastructure;
-      the warranty and acceptance terms use these categories.
+      Services (which exclude Cloud Services). The existing body definition of SaaS is extended to cover a Third Party's applications
+      and infrastructure as well as the Contractor's. The warranty and acceptance terms use these categories.
     quote: Services means any project or labor-based Services IBM provides to a Purchasing Entity as described in the Scope
       of Services, an applicable Transaction Document, Service Level Agreement (SLA), Statement of Work (SOW), Ordering Document,
       or other similar document
@@ -5319,8 +5286,10 @@ agreements:
     - A1 9b
     area: data breach
     topic: Breach notice 48 hours, confirmed breaches only
-    what: Notification of a data breach is due within 48 hours instead of 24, the telephone requirement is removed, and notice
-      is triggered only when the service provider confirms a breach; the template's "reasonably believes" trigger is removed.
+    what: Notification of a data breach is due within 48 hours instead of 24 and is triggered only when the service provider
+      confirms a breach; the template's "reasonably believes" trigger for breaches is removed. The words "by telephone" are
+      dropped from that sentence in the SaaS terms only; the PaaS and IaaS terms keep them. All three keep the separate duty
+      to notify immediately by telephone of a security incident.
     quote: shall notify the appropriate public jurisdiction identified contact within 48 hours or sooner, unless shorter time
       is required by applicable law, if it confirms that there is a Data Breach
     also_in_other_copies: 0
@@ -5578,8 +5547,9 @@ agreements:
     - XII.2
     area: indemnity
     topic: Indemnities made subject to liability limits
-    what: The template says the IP indemnity is not subject to any limitation of liability; this copy says the whole indemnification
-      section is subject to the limitations of liability.
+    what: The copy says section XII is subject to any limitations of liability, where the template says the IP indemnity is
+      not. The copy's cap in XIV.8.1 excepts each party's indemnification obligations and the death, injury and tangible property
+      indemnity; its exclusion of consequential, indirect and lost-data loss is stated without exception.
     quote: This section XII is subject to any limitations of liability in this Master Agreement or in any other document executed
       in conjunction with this Master Agreement.
     also_in_other_copies: 0
@@ -5588,10 +5558,10 @@ agreements:
     - XII.1
     area: indemnity
     topic: General indemnity narrowed to direct third-party claims
-    what: The general indemnity is reworded to cover defined third-party claims brought against an Indemnified Party for death,
-      bodily injury or damage to tangible personal property arising directly from Contractor acts, and is performed 'by defending';
-      the template wording covered injury and tangible property damage arising from any act, error or omission and listed
-      reasonable attorneys' fees.
+    what: The general indemnity covers applicable defined third-party claims brought against an Indemnified Party for death,
+      bodily injury or damage to tangible personal property arising directly from Contractor acts, errors or omissions, and
+      is performed by defending, which the copy says includes paying fees and related costs of defense. The template covers
+      injury and tangible property damage arising from any act, error or omission, including reasonable attorneys' fees.
     quote: from and against applicable defined third-party claims, damages or causes of action brought against an Indemnified
       Party for any death, bodily injury, or damage to tangible personal property arising directly from act(s),
     also_in_other_copies: 0
@@ -5602,9 +5572,10 @@ agreements:
     - XII.2.1.4
     area: indemnity
     topic: IP indemnity is exclusive remedy
-    what: The IP indemnity runs to Purchasing Entities rather than the template's list of NASPO, the Lead State and Participating
-      Entities, is stated to be the exclusive remedy for third-party infringement claims, and lets the Contractor modify,
-      replace or discontinue a Service with a credit for the prepaid unexpired term.
+    what: The IP indemnity names Purchasing Entities and is performed by defending an Indemnified Party, a term the copy defines
+      to include NASPO, NASPO ValuePoint, the Lead State, Participating Entities and Purchasing Entities. It is stated to
+      be the Indemnified Party's exclusive remedy for third-party infringement claims, and the Contractor may modify, replace
+      or discontinue a Service with a credit for the prepaid unexpired term.
     quote: This Section XII.2 provides the Indemnified Party's exclusive remedy for any third- party infringement claims or
       damages.
     also_in_other_copies: 0
@@ -5629,8 +5600,9 @@ agreements:
     area: indemnity
     topic: IP defence conditioned on notice and control
     what: Adds that the Contractor defends and pays amounts finally awarded or included in a settlement it approves, provided
-      the Indemnified Party promptly notifies it in writing, supplies information and allows it to control the defence and
-      settlement. The template has no such conditions.
+      the Indemnified Party promptly notifies it in writing, supplies requested information and allows it to control the defence
+      and settlement. The copy also keeps the template sentence that failure to give reasonable notice does not relieve the
+      Contractor unless it shows prejudice.
     quote: (i) notifies Contractor in writing of the claim, (ii) supplies information requested by Contractor as specified
       in section 12.2.3, and (iii) allows Contractor to control, and reasonably cooperates in, the defense and settlement,
       including mitigation efforts.
@@ -5742,9 +5714,10 @@ agreements:
     - A1 9c
     area: data breach
     topic: Breach costs tied to provider-caused failure
-    what: The provider bears breach costs only where it failed to perform its security obligations and that failure caused
-      the breach; the section applies only to personal data uploaded into the Services, credit monitoring and call-centre
-      costs run for up to twelve months, and the costs are subject to the limitation of liability in XIV.8.
+    what: The provider bears breach costs where it failed to perform its security obligations and that failure caused the
+      breach; the section applies only to personal data uploaded into the Services, and credit monitoring and call-centre
+      costs run for up to twelve months. The template's statement that these costs are subject to the contract's limitation
+      of liability is kept, with a reference to section XIV.8 added.
     quote: because Service Provider failed to perform its security obligations and such failure is the cause of the Data Breach
       causing the unauthorized disclosure or access of personal information, the Service Provider shall bear the costs
     also_in_other_copies: 0
@@ -5788,9 +5761,10 @@ agreements:
     - X.6.3
     area: warranty
     topic: Exclusive remedy for services warranty breach
-    what: A new clause makes correction of deficient services the exclusive remedy and Kyndryl's entire liability for breach
-      of services warranty, or, if correction is not achieved, ending the services with a refund of fees for the period of
-      deficiency.
+    what: A new clause X.6.3 states that for breach of services warranty the exclusive remedy and Kyndryl's entire liability
+      is correction of the deficient services or, failing that, ending them with a refund of fees for the period of deficiency.
+      The copy also keeps X.4, which says warranty remedies are in addition to other remedies at law or equity, and IX.4,
+      which allows re-performance and a price reduction for non-conforming Services.
     quote: Kyndryl's entire liability shall be the correction of the deficient services that caused the breach of warranty,
       or, if Kyndryl cannot substantially correct the deficiency in a commercially reasonable manner, Purchasing Entity may
       end the deficient services
@@ -5825,9 +5799,10 @@ agreements:
     area: other
     topic: Deemed acceptance; replacement remedy removed
     what: If the Product fails acceptance testing the Purchasing Entity must give detailed revision requests within the testing
-      period or the Product or Service is deemed accepted; the template lets testing continue day to day. After the 15-day
-      revision period the option to demand replacement Product at no cost and the Contractor's obligation to pay return shipping
-      are removed.
+      period or the Product or Service is deemed accepted, although the copy keeps the sentence that no Product is deemed
+      accepted until the standard is met. After the 15-day revision period the option to demand replacement Product is not
+      listed and the separate return-shipping clause is deleted; IX.3.2 still makes the Contractor, if applicable, liable
+      for the expense of preparing and shipping rejected and returned Product.
     quote: If the Purchasing Entity does not provide such detail withinthe acceptance testing period the Product or Service
       will be deemed accepted.
     also_in_other_copies: 0
@@ -5866,9 +5841,9 @@ agreements:
     - A1 17
     area: audit
     topic: Contract audit financial; no competitor auditors
-    what: The service-model contract audit is described as a financial audit, the Public Jurisdiction's chosen auditor may
-      not be a competitor of the Service Provider, and the provider need not disclose its internal or external costs unless
-      required by law.
+    what: In the PaaS and IaaS terms the contract audit is described as a financial audit; the SaaS terms keep the template's
+      audit of conformance to the contract terms. In all three, the Public Jurisdiction's chosen auditor may not be a competitor
+      of the Service Provider and the provider need not disclose its internal or external costs unless required by law.
     quote: The Public Jurisdiction or a contractor of its choice (provided such contractor is not a competitor of Service
       Provider) may perform the audit.
     also_in_other_copies: 0
@@ -5912,9 +5887,10 @@ agreements:
     - XI.3
     area: intellectual property
     topic: Pre-existing IP licence narrowed
-    what: The licence to pre-existing IP is no longer perpetual, is limited to internal use, is conditional on payment, and
-      excludes separately licensed works such as software programs; the template's rights to publish, translate, transfer
-      and dispose are not granted.
+    what: For pre-existing IP that is not embedded in Project Materials and not separately licensed, the licence is non-exclusive,
+      royalty-free and irrevocable subject to payment, for internal use, without the word perpetual and without the template's
+      rights to publish, translate, transfer and dispose. Pre-existing IP embedded in Project Materials is licensed under
+      XI.2 on a perpetual, worldwide basis; separately licensed works such as software programs follow their own licences.
     quote: Contractor grants to the Purchasing Entity a nonexclusive, , royalty-free, irrevocable (subject to a Purchasing
       Entity's payment obligations), license to use, reproduce, perform, and display internally, the Pre-Existing Intellectual
       Property.
@@ -6049,8 +6025,9 @@ agreements:
     - A1 12
     area: other
     topic: Removal of personnel needs provider agreement
-    what: The right to remove individuals applies to dedicated Service Provider representatives, and removal for a potential
-      security violation is prompt rather than immediate and applies if the Service Provider agrees.
+    what: In all three service models the right to remove individuals applies to dedicated Service Provider representatives
+      and removal for a potential security violation is prompt rather than immediate. In the PaaS and IaaS terms that removal
+      applies if the Service Provider agrees; the SaaS terms do not include that condition.
     quote: If the Public Jurisdiction signifies that a potential security violation exists with respect to the request and
       if. Service Provider agrees, the Service Provider shall promptly remove such individual.
     also_in_other_copies: 0
@@ -6335,7 +6312,9 @@ agreements:
     area: liability cap
     topic: Mutual exclusion of indirect damages
     what: Adds a mutual exclusion of indirect, consequential, incidental, special, punitive and exemplary damages and of loss
-      of revenue, profits, sales, data, data use, goodwill or reputation. The template has no damages exclusion.
+      of revenue, profits (excluding fees under the agreement), sales, data, data use, goodwill or reputation. XIV.15.3 states
+      that the Contractor's infringement and bodily injury/property damage indemnities apply whether the damages are classified
+      as direct, indirect or otherwise. The template has no damages exclusion.
     quote: IN NO EVENT WILL ORACLE OR THE PURCHASING ENTITY OR ITS AFFILIATES BE LIABLE FOR ANY INDIRECT, CONSEQUENTIAL, INCIDENTAL,
       SPECIAL, PUNITIVE,
     also_in_other_copies: 0
@@ -6453,9 +6432,10 @@ agreements:
     area: assignment
     topic: Assignment on merger without approval
     what: The Contractor may assign the Master Agreement without Lead State approval in a merger, acquisition, restructuring
-      or sale of substantially all assets, with the Lead State able to terminate on 30 days' notice if it has a commercially
-      reasonable basis to reject the assignee; the Lead State and Participating Entities need Contractor approval to assign,
-      and the template's approval requirement for subcontracting is not in the copy.
+      or sale of substantially all assets, and the Lead State may then terminate on 30 days' notice if it has a commercially
+      reasonable basis to reject the assignee. The Lead State and Participating Entities need Contractor approval to assign,
+      except that the Lead State may still assign rights or duties to NASPO ValuePoint. XIV.3 no longer mentions subcontracting,
+      but Attachment B still requires Lead State approval before a Subcontractor's Products and Services are added.
     quote: Contractor may assign this Master Agreement without prior approval in connection with a merger, consolidation,
       acquisition, internal restructuring, or sale of all or substantially all of its assets
     also_in_other_copies: 0
@@ -6975,8 +6955,8 @@ agreements:
     - V.4.2
     area: other
     topic: Onboarding plan removed; review on request
-    what: The template's onboarding-plan obligation is not in the copy, and the annual contract performance review takes place
-      upon the request of the Lead State.
+    what: The template's staff-education clause is not in the copy; the onboarding-plan obligation is kept as V.4.1. The annual
+      contract performance review takes place upon the request of the Lead State.
     quote: Upon the request of the Lead State, Contractor shall participate in an annual contract performance review with
       the Lead State and NASPO ValuePoint
     also_in_other_copies: 0
@@ -7028,9 +7008,11 @@ agreements:
     - A1 6
     area: data protection
     topic: Offshore-access bar and 90-day data hold not included
-    what: Data Access describes Oracle's multi-factor authentication and VPN controls for its personnel. The template's duties
-      to prevent offshore access unless authorized and to keep data downloadable for 90 days after termination, with a certificate
-      of destruction, are not in the copy.
+    what: Data Access describes Oracle's multi-factor authentication and VPN controls for its personnel. The template's duty
+      to prevent offshore access unless authorized is not in the copy, which says Oracle and its affiliates may perform aspects
+      of the Services from locations worldwide. The 90-day download period and certificate of destruction are not in the copy;
+      section XX.1 makes content available for retrieval for a period specified in the Service Specifications, after which
+      Oracle deletes it.
     quote: All remote access to the Oracle Cloud Network by Oracle personnel that have access to Purchasing Entity's Content
       is restricted through the use of a Virtual Private Network that utilizes MFA.
     also_in_other_copies: 0
@@ -7623,9 +7605,11 @@ agreements:
     - '1.29'
     area: data protection
     topic: Service-model data terms reserved
-    what: Attachment A.1 (the SaaS/PaaS/IaaS terms covering data ownership, data location, breach notification and breach
-      costs, audits and data return) is marked RESERVED, the definitions of IaaS, PaaS and SaaS are marked RESERVED, and data
-      ownership and protection is left to be defined case by case for on-premises solutions.
+    what: Attachment A.1 (the SaaS/PaaS/IaaS terms on data ownership, data location, breach notification and costs, audits
+      and data return) and the definitions of IaaS, PaaS and SaaS are marked RESERVED; the copy's Scope of Work awards Red
+      Hat only the On-Premise and Value Added Services categories. The main terms still state that the Purchasing Entity retains
+      full rights and title to its Data and restrict the Contractor's use of it, and on-premises data ownership and protection
+      is defined case by case, as in the unnegotiated text.
     quote: Data Ownership and Protection for On-Prem will be defined on a case by case basis by any Purchasing Entity seeking
       an on-prem solution.
     also_in_other_copies: 0
@@ -8112,8 +8096,6 @@ agreements:
       - A1 23
       - A1 28d
       - '6.2'
-      - '7.1'
-      - '14.3'
       - A1 8a
       - A1 14
       - A1 14a
@@ -8127,6 +8109,8 @@ agreements:
         A1 1c: 'IaaS definition: "consumer" replaced by "Purchasing Entity"; lettered "c. d."'
         A1 1h: 'SaaS definition: "consumer" replaced by "Purchasing Entity"'
         A1 15: '"preservation" reads "reservation"; otherwise identical'
+        '14.3': a wording change a second reader judged not of substance
+        '7.1': a wording change a second reader judged not of substance
       no_change_found:
         5.5.11.3.1: Hosted Catalog text identical apart from numbering
         A1 1d: Public Jurisdiction Data definition identical
@@ -8158,9 +8142,9 @@ agreements:
       - XII.1
       - XII.2.5
       - XIII.3
-      - V.2.1
       minor:
         IV.2: Example ordering document reads "Scope of Work" instead of "contract"
+        V.2.1: a wording change a second reader judged not of substance
     CherryRoad Technologies, Inc.:
       recorded:
       - '1.25'
@@ -8288,14 +8272,9 @@ agreements:
       - XV
     CSRA State & Local Solutions, LLC dba GDIT:
       recorded:
-      - '1.8'
-      - III
       - '4.3'
       - '5.6'
-      - 6.1.1
-      - 7.5.1
       - '9.4'
-      - '10.2'
       - '10.3'
       - '12.1'
       - 12.2.1.1
@@ -8310,8 +8289,6 @@ agreements:
       - 14.8.4
       - '14.9'
       - '14.13'
-      - A1 1h
-      - A1 1i
       - A1 7b
       - A1 12
       - A1 17
@@ -8336,6 +8313,20 @@ agreements:
           from another edition, not recorded as negotiated'
         A1 6b: 'wording shared with five other copies (Follow the Sun support, NIST ''current version''): the State''s text
           from another edition, not recorded as negotiated'
+        '1.8': 'wording shared with other copies whose headers list no such change: the State''s text from another edition,
+          not recorded as negotiated'
+        '10.2': 'wording shared with other copies whose headers list no such change: the State''s text from another edition,
+          not recorded as negotiated'
+        6.1.1: 'wording shared with other copies whose headers list no such change: the State''s text from another edition,
+          not recorded as negotiated'
+        7.5.1: 'wording shared with other copies whose headers list no such change: the State''s text from another edition,
+          not recorded as negotiated'
+        A1 1h: 'wording shared with other copies whose headers list no such change: the State''s text from another edition,
+          not recorded as negotiated'
+        A1 1i: 'wording shared with other copies whose headers list no such change: the State''s text from another edition,
+          not recorded as negotiated'
+        III: 'wording shared with other copies whose headers list no such change: the State''s text from another edition,
+          not recorded as negotiated'
       no_change_found:
         9.3.2: Identical apart from numbering and capitalised 'Acceptance'
     Deloitte Consulting, LLP:
@@ -9164,6 +9155,111 @@ agreements:
       covered: 1
       uncovered: 0
       minor: 24
+  accuracy_check:
+    Accenture, LLP:
+      checked: 26
+      corrected: 1
+      removed: 0
+    AskReply, Inc. dba B2Gnow:
+      checked: 1
+      corrected: 0
+      removed: 0
+    AT&T Enterprises, LLC:
+      checked: 35
+      corrected: 2
+      removed: 0
+    CDW-G, LLC:
+      checked: 3
+      corrected: 0
+      removed: 0
+    CGI Technologies & Solutions, Inc.:
+      checked: 6
+      corrected: 0
+      removed: 0
+    CherryRoad Technologies, Inc.:
+      checked: 54
+      corrected: 1
+      removed: 0
+    Computer Aid, Inc.:
+      checked: 6
+      corrected: 0
+      removed: 0
+    Conduent State Healthcare, LLC:
+      checked: 7
+      corrected: 0
+      removed: 0
+    CSRA State & Local Solutions, LLC dba GDIT:
+      checked: 26
+      corrected: 2
+      removed: 6
+    Deloitte Consulting, LLP:
+      checked: 34
+      corrected: 2
+      removed: 0
+    Ernst & Young, LLP:
+      checked: 11
+      corrected: 1
+      removed: 0
+    Grant Street Group, LLC:
+      checked: 4
+      corrected: 0
+      removed: 0
+    Hewlett Packard Enterprise Co.:
+      checked: 41
+      corrected: 1
+      removed: 0
+    IBM Corp.:
+      checked: 66
+      corrected: 10
+      removed: 0
+    Insight Public Sector, Inc.:
+      checked: 24
+      corrected: 1
+      removed: 0
+    Kyndryl, Inc.:
+      checked: 61
+      corrected: 10
+      removed: 0
+    Nava, a Public Benefit Corp.:
+      checked: 2
+      corrected: 0
+      removed: 0
+    Oracle America, Inc.:
+      checked: 71
+      corrected: 4
+      removed: 0
+    Peraton, Inc.:
+      checked: 9
+      corrected: 0
+      removed: 0
+    Red Hat, LLC:
+      checked: 23
+      corrected: 1
+      removed: 0
+    RedMane Technology, LLC:
+      checked: 2
+      corrected: 0
+      removed: 0
+    SHI International Corp.:
+      checked: 3
+      corrected: 0
+      removed: 0
+    Softchoice Corp.:
+      checked: 16
+      corrected: 0
+      removed: 0
+    Trace3 Government, LLC:
+      checked: 1
+      corrected: 0
+      removed: 0
+    Unisys Corp.:
+      checked: 7
+      corrected: 0
+      removed: 0
+    World Wide Technology, LLC:
+      checked: 1
+      corrected: 0
+      removed: 0
 - agreement: NASPO ValuePoint Cloud Solutions master agreement (2016)
   kind: buyer-master
   buyer: State of Utah (Lead State), acting on behalf of NASPO ValuePoint
@@ -9461,8 +9557,15 @@ agreements:
     the first reviewer''s note. 142 calls were upheld, 31 upheld in part (the change is real and unrecorded, but its weight
     is arguable or it was overstated) and 14 rejected, eleven of them as the State''s own wording from another edition and
     three as not of substance. Of the 189 variations the clause review added, six were removed, 13 summaries were corrected
-    (most often because another part of the copy keeps what the summary said was lost) and the rest were confirmed; two earlier items with the same edition wording were removed as well. clause_review
-    carries second_reading per supplier.'
+    (most often because another part of the copy keeps what the summary said was lost) and the rest were confirmed; two earlier
+    items with the same edition wording were removed as well. clause_review carries second_reading per supplier. ACCURACY
+    CHECK (2026-12-25, both NASPO masters together): the 1,084 variations not re-read in an earlier pass were each checked
+    against the whole copy and the State''s text. 95 summaries were corrected and six removed (CSRA wording that sister copies
+    carry with no negotiated change listed). The usual correction: the summary said a right or protection was removed or replaced
+    when another part of the same copy keeps it (the supplier''s main terms prevailing over an attached manufacturer''s terms,
+    a data processing agreement, a later section, another exhibit). The two-times-charges liability cap in ten copies is a
+    shared form but is kept as negotiated: no unnegotiated copy carries it and its fallback amount differs by supplier; the
+    retain-monies sentence appears only in seven of those copies. accuracy_check gives the counts per supplier.'
   state_addenda:
     what: 'Executed participating addenda: each State that buys under the master signs its own addendum with each supplier
       and may change the terms. Screened mechanically on 2026-11-29 for a sentence that limits liability to a stated amount
@@ -9844,9 +9947,10 @@ agreements:
   - supplier: AT&T Enterprises, LLC
     area: termination
     topic: Early termination charges of 50% of remaining fees
-    what: 'Termination charges are added: where a Service is terminated after Cutover other than by the customer for cause
-      or non-appropriation, the Purchasing Entity pays 50% of unpaid recurring charges for the rest of the Minimum Payment
-      Period plus waived charges and third-party costs.'
+    what: Termination charges are added. Where the Contractor terminates a Service or Service Component for cause after Cutover,
+      the Purchasing Entity pays 50% of unpaid recurring charges for the rest of the Minimum Payment Period, plus waived or
+      credited charges within a Minimum Retention Period and third-party costs. A Purchasing Entity that terminates for cause
+      or for non-appropriation is not liable for termination charges.
     quote: 50% (unless a different amount is specified in the Pricing Schedule) of any unpaid recurring charges for the terminated
       Service or Service Component attributable to the unexpired portion of an applicable Minimum Payment Period
     also_in_other_copies: 0
@@ -9895,9 +9999,10 @@ agreements:
   - supplier: AT&T Enterprises, LLC
     area: payment
     topic: Late fees 1.5% monthly plus collection costs
-    what: Payment is due 30 days from invoice date, late fees run at up to 1.5% per month, the Purchasing Entity reimburses
-      collection costs including attorneys' fees, and charges not disputed within 6 months are waived; the template allows
-      1% per month after 45 days and a right to withhold disputed amounts.
+    what: Payment is due 30 days from invoice date, late fees run at up to 1.5% per month, and the Purchasing Entity reimburses
+      collection costs including attorneys' fees; the template allows 1% per month after 45 days. The copy keeps a right to
+      withhold the disputed portion of charges while the Contractor investigates, though late fees may accrue, and the right
+      to dispute a charge is waived unless notice is given within 6 months of the invoice.
     quote: Contractor may charge late payment fees at the lowest of (1) 1.5% per month (18% per annum), or (2) the maximum
       rate allowed by law for overdue payments
     also_in_other_copies: 0
@@ -9995,17 +10100,19 @@ agreements:
   - supplier: AT&T Enterprises, LLC
     area: payment
     topic: Prices changeable on 30 days' notice after term
-    what: After a Pricing Schedule Term ends service continues month to month and the Contractor may change prices, terms
-      or conditions on 30 days' notice; a price decrease given to one Purchasing Entity does not extend to others, and the
-      template's automatic benefit of price reductions for all entities does not appear.
+    what: The Contractor guarantees the Master Agreement pricing and discounts for the whole term, but a price decrease given
+      to one Purchasing Entity does not extend to others, and the template's automatic benefit of price reductions for all
+      entities does not appear. After a Pricing Schedule Term ends, service continues month to month and the Contractor may
+      change those prices, terms or conditions on 30 days' notice.
     quote: Contractor may change such prices, terms or conditions on thirty (30) days' prior notice to Purchasing Entity
     also_in_other_copies: 0
   - supplier: AT&T Enterprises, LLC
     area: payment
     topic: No set-off; deposit may be required
-    what: The Purchasing Entity pays without deduction, set-off or delay, bears surcharges, recovery fees and similar charges,
-      and may be required to give a deposit if the Contractor judges it not creditworthy; the template has none of these and
-      allows payment by purchasing card at no extra charge.
+    what: The Purchasing Entity pays without deduction, set-off or delay, except for withholding taxes and for the disputed
+      portion of charges, which may be withheld while the Contractor investigates. It also bears surcharges, recovery fees
+      and similar charges, and may be required to give a deposit if the Contractor judges it not creditworthy. The template
+      has none of these and allows payment by purchasing card at no extra charge.
     quote: Contractor may require Purchasing Entity or its Affiliates to tender a deposit if Contractor determines, in its
       reasonable judgment, that Purchasing Entity or its Affiliates are not creditworthy
     also_in_other_copies: 0
@@ -10029,9 +10136,10 @@ agreements:
   - supplier: AT&T Enterprises, LLC
     area: indemnity
     topic: Contractor may terminate infringing services
-    what: If it cannot procure rights or modify an infringing Service, the Contractor may terminate the affected Services
-      without liability beyond the Third Party Claims section; the indemnified party must let the Contractor control the defense,
-      and the template's statement that the IP indemnity is not subject to any limitation of liability does not appear.
+    what: If it cannot procure rights or replace or modify an infringing Service, the Contractor may terminate the affected
+      Services without liability beyond the Third Party Claims section. The template's sentence that the IP indemnity is not
+      subject to any limitation of liability does not appear, but the copy's limitation of liability places third-party claims
+      outside the monetary cap and outside the exclusion of indirect damages.
     quote: Contractor may at its option terminate the affected Services or Service Components without liability other than
       as stated in §13
     also_in_other_copies: 0
@@ -10068,8 +10176,9 @@ agreements:
     area: data protection
     topic: Security standards changeable without notice
     what: Security is governed by AT&T's own security program and standards, which AT&T may modify at its discretion and without
-      notice to or consultation with the customer; the customer is responsible for its own security measures. The template's
-      duty to disclose security plans and processes on request does not appear.
+      notice to or consultation with the customer; the customer is responsible for its own security measures. In place of
+      the template's duty to disclose security plans and processes on request, AT&T provides on request a current copy of
+      its security reference guide and answers questions about its program, while its security standards are kept confidential.
     quote: the AT&T Information & Network Security Customer Reference Guide may be changed by AT&T without notice to or consultation
       with Customer
     also_in_other_copies: 0
@@ -10094,9 +10203,10 @@ agreements:
   - supplier: AT&T Enterprises, LLC
     area: data protection
     topic: Legal request notice clause removed
-    what: The clause on legal requests is replaced by a cross-reference to the audit sections of the Data Security Addendum;
-      the template duty to notify the Purchasing Entity of subpoenas and discovery requests and not to respond without its
-      approval does not appear.
+    what: The exhibits' clause on legal requests is replaced by a cross-reference to the audit sections of the Data Security
+      Addendum; the template duty to notify the Purchasing Entity of subpoenas and discovery requests and not to respond without
+      its approval does not appear. The confidentiality section requires prompt notice, where practicable, before information
+      identified in writing as confidential is disclosed under legal process.
     quote: 'Notification of Legal Requests: See Attachment B, §§3 and 4.'
     also_in_other_copies: 0
   - supplier: AT&T Enterprises, LLC
@@ -10153,9 +10263,10 @@ agreements:
   - supplier: AT&T Enterprises, LLC
     area: service levels
     topic: System restoration under TSP rules only
-    what: The template's best-efforts duty to restore the system after failure or damage caused by the Contractor is replaced
-      by a statement that restoration follows the federal Telecommunications Service Priority program and the Contractor's
-      normal procedures.
+    what: 'The template''s best-efforts duty to restore the system after failure or damage caused by the Contractor is reworded:
+      the copy says priority restoration follows the federal Telecommunications Service Priority program, and that the Contractor
+      will restore service to the Lead State to the best of its ability, following its normal procedures, as quickly and safely
+      as possible.'
     quote: The Telecommunications Service Priority (TSP) restoration standard issued by the Federal Government is the only
       legal mechanism to receive priority provisioning and restoral of telecommunications service in the Contractor regions
     also_in_other_copies: 0
@@ -10645,8 +10756,10 @@ agreements:
   - supplier: CDW-G, LLC
     area: audit
     topic: Provider-run audits; report is confidential
-    what: The template requirement to provide an unredacted annual data-centre audit report on request is replaced by audits
-      conducted by auditors of Contractor's selection, with the resulting report treated as Contractor's Confidential Information.
+    what: Contractor audits each Online Service at least annually using independent third-party auditors of its selection
+      and at its expense. The audit report is Contractor's Confidential Information and is provided to a Purchasing Entity
+      on request, subject to non-disclosure and distribution limits; the template's wording on an unredacted version does
+      not appear.
     quote: Each audit will result in the generation of an audit report ("Microsoft Audit Report"), which will be Contractor's
       Confidential Information.
     also_in_other_copies: 0
@@ -10837,17 +10950,19 @@ agreements:
   - supplier: CDW-G, LLC
     area: warranty
     topic: 'Microsoft services: SLA-only warranty, others disclaimed'
-    what: Under the Microsoft terms the warranty for In-Scope Services is that they will meet the SLA, the SLA remedy is the
-      only remedy, and all other express, implied or statutory warranties are disclaimed.
+    what: The Microsoft terms (Attachment E s.4) say In-Scope Services will meet the SLA, the SLA states the only remedy for
+      breach of that warranty, and other warranties are disclaimed. The main terms keep the template warranty clause (s.31)
+      unchanged, and the order of precedence ranks the main terms above the Microsoft terms.
     quote: Contractor warrants that In-Scope Services will meet the SLA terms during the Subscription; Purchasing Entity’s
       only remedy for breach of warranty is stated in the SLA.
     also_in_other_copies: 2
   - supplier: CDW-G, LLC
     area: own terms
     topic: Online Services Terms incorporated; portal terms bind
-    what: 'The exhibits'' subscription terms, including the template statement that no Contractor click-through or website
-      terms apply, are replaced by the Microsoft terms: the Online Services Terms use rights are incorporated by reference,
-      and web portal or download terms of use bind where the Master Agreement has no equivalent terms.'
+    what: The exhibits' subscription terms clause refers to section 8.G of the Microsoft terms, which says no click-through
+      licensing terms are binding, except that terms of use for a web portal or software download bind to the extent the Master
+      Agreement has no equivalent terms. The Microsoft terms incorporate the Online Services Terms use rights by reference.
+      The main terms' Entire Agreement clause still says no click-through or end user terms bind.
     quote: such terms of use shall be binding, to the extent that there are no equivalent terms and conditions in the Master
       Agreement which pertain to the use of such web portals
     also_in_other_copies: 2
@@ -10948,8 +11063,10 @@ agreements:
     area: liability cap
     topic: Liability capped at 2x order charges or $1M
     what: Adds a Section 13B limiting Contractor's liability for any claim to direct damages of the greater of two times the
-      charges in the Purchase Order for the Services forming the basis of the claim or $1,000,000; the cap does not apply
-      to the IP indemnity. The template has no cap.
+      charges in the Purchase Order for the Services forming the basis of the claim or $1,000,000, except as otherwise provided
+      in the Participating Addendum. The limitations do not apply to CGI's indemnification obligations under Section 13A,
+      which covers both the third-party injury and property indemnity and the intellectual property indemnity. The template
+      has no cap.
     quote: an amount equal to two (2) times the charges specified in the Purchase Order for the Services, or parts thereof
       forming the basis of the Purchasing Entity’s claim or (ii) one million dollars ($1,000,000), whichever is greater
     also_in_other_copies: 1
@@ -11154,9 +11271,11 @@ agreements:
   - supplier: CGI Technologies & Solutions, Inc.
     area: data protection
     topic: Content may be destroyed unless requested in 90 days
-    what: In place of the template's data return and no-erasure periods, the CGI terms let CGI destroy Content unless the
-      Client requests a copy of the latest backup within ninety days after termination; delivery depends on all fees being
-      paid, conversion to another format is at current rates and the Client pays CGI's return or disposal expenses.
+    what: The copy has no SaaS exhibit with the template's data return and no-erasure periods. The CGI terms let CGI destroy
+      Content unless the Client requests a copy of the latest backup within ninety days after termination, with delivery dependent
+      on all fees being paid, conversion to another format at current rates and the Client paying CGI's return or disposal
+      expenses. The master's Section 31 still requires the Contractor to assist in exporting and extracting Data in a usable
+      format at no additional cost.
     quote: (iii) CGI may destroy or otherwise dispose of any of the
     also_in_other_copies: 0
   - supplier: CGI Technologies & Solutions, Inc.
@@ -11196,8 +11315,10 @@ agreements:
     area: service levels
     topic: CGI may change system and amend terms unilaterally
     what: The CGI terms let CGI make any changes to the system it determines in its sole discretion to be necessary and, where
-      a change requires new terms, amend the agreement unilaterally on advance written notice; the template bars updates that
-      reduce functionality or raise cost.
+      a change requires new terms, amend the agreement unilaterally on advance written notice, with prior notice of changes
+      likely to adversely affect the Client's use. The CGI terms also warrant that core application functionality will not
+      be materially decreased during the Subscription Term. The template's bar on updates that reduce functionality, adversely
+      affect use or raise cost does not appear.
     quote: Agreement, CGI will be entitled to a unilateral amendment
     also_in_other_copies: 0
   - supplier: CGI Technologies & Solutions, Inc.
@@ -11342,9 +11463,10 @@ agreements:
   - supplier: CherryRoad Technologies, Inc.
     area: liability cap
     topic: Liability capped at fees or $5M
-    what: Adds a Section 44 limiting Contractor's liability to direct damages of the greater of two times the Purchase Order
-      charges for the Services in the claim (not more than twelve months' charges) or $5,000,000. The cap does not apply to
-      bodily injury or death, confidentiality (Section 8), indemnification (Section 13) or Section 30.
+    what: Section 44 carries a limitation of liability in a form six other negotiated copies share (direct damages up to the
+      greater of two times the Purchase Order charges, not more than twelve months' charges, or $5,000,000). In this copy
+      the limitations do not apply to claims for bodily injury or death, Section 8 (confidentiality), Section 13 (indemnification)
+      and Section 30 (data privacy), where that shared form excepts only bodily injury or death.
     quote: (said amount not to exceed a total of twelve (12) months charges payable under the applicable Purchase Order) or
       (ii) five million dollars ($5,000,000), whichever is greater
     also_in_other_copies: 5
@@ -11376,9 +11498,10 @@ agreements:
   - supplier: CherryRoad Technologies, Inc.
     area: termination
     topic: Default termination made mutual with cure
-    what: Termination for default is available to either party and follows the default section's notice and 30-day cure process,
-      instead of permitting immediate termination for Contractor default; Contractor is paid for all services performed through
-      the termination date.
+    what: Termination for either party's default follows Section 10's notice and 30-day cure process, in place of the sentence
+      that termination for Contractor default may be immediate; Contractor is paid for all services performed through the
+      termination date. Section 10 keeps the Lead State's right to terminate immediately without notice or cure where it determines
+      this is reasonably necessary to preserve public safety or prevent immediate public crisis.
     quote: Termination of the Master Agreement due to either party’s default shall be in accordance with Section 10.
     also_in_other_copies: 0
   - supplier: CherryRoad Technologies, Inc.
@@ -11829,10 +11952,11 @@ agreements:
     - 31.f
     area: warranty
     topic: Products and services provided as is
-    what: The template's warranty that the Products are free of malware is replaced by a statement that Products or services
-      are provided 'as is'. Apart from an express malware-free warranty and a warranty to use appropriate industry-leading
-      detection technology, Contractor disclaims all other warranties, including merchantability, fitness for a particular
-      purpose and non-infringement.
+    what: Section 31.f states that Products or services are provided 'as is' and disclaims all other warranties, including
+      merchantability, fitness for a particular purpose and non-infringement, while keeping an express warranty that the Products
+      are free of malware and a warranty to use appropriate industry-leading detection technology. The warranties in 31.a
+      to 31.e (rights to provide the Services, material performance, non-interference with access, compatibility) remain as
+      in the template.
     quote: Contractor disclaims all warranties, including any implied warranties of merchantability, satisfactory quality,
       fitness for a particular purpose, non- infringement, or quiet enjoyment
     also_in_other_copies: 0
@@ -11939,8 +12063,10 @@ agreements:
   - supplier: Environmental Systems Research Institute (ESRI), Inc.
     area: data breach
     topic: Incident and breach notice within 72 hours
-    what: Security incidents and personal data breaches are to be reported within 72 hours by reference to DFARS 252.204.7012;
-      the template requires immediate incident reporting and breach notice within 24 hours.
+    what: Security incident reports (clause 4) and the telephone notices under the personal data breach clause (clause 5)
+      are due within 72 hours by reference to DFARS 252.204.7012, in place of immediate incident notice and 24-hour breach
+      notice. The PaaS exhibit's clause 4c still requires notice of a confirmed data breach subject to breach notification
+      law within 24 hours or sooner, and the SaaS and IaaS exhibits keep 'as soon as possible or promptly' for that notice.
     quote: shall promptly notify the appropriate Purchasing Entity identified contact within 72 hours in accordance with DFARS
       252.204.7012 by telephone, unless shorter time is required by applicable law
     also_in_other_copies: 0
@@ -11988,8 +12114,9 @@ agreements:
   - supplier: Environmental Systems Research Institute (ESRI), Inc.
     area: assignment
     topic: Contractor may assign or delegate
-    what: Contractor's added provisions allow it to assign rights or delegate performance, in whole or part, while remaining
-      responsible for delegated performance; the template requires the Lead State's prior written approval.
+    what: Contractor's added provisions state that it may assign its rights or delegate performance, in whole or part, while
+      remaining responsible for delegated performance. Section 5 of the main terms still appears unchanged and requires the
+      Lead State's prior written approval for any assignment or delegation by Contractor.
     quote: CONTRACTOR may, in whole or in part, assign any of its rights or delegate any performance under this Agreement,
       provided that CONTRACTOR shall remain responsible for the performance it delegates.
     also_in_other_copies: 0
@@ -12244,9 +12371,10 @@ agreements:
   - supplier: Hewlett Packard Enterprise Co.
     area: data breach
     topic: Breach notice within 48 hours of confirmation
-    what: Notification is owed for a Data Breach materially impacting the security of Purchasing Entity Data, within 48 hours
-      of confirmation by telephone or email; the template's immediate security-incident notice and 24-hour breach notice are
-      replaced, and the Data Breach definition drops 'reasonably suspected'.
+    what: The Contractor must inform the Purchasing Entity of any confirmed Data Breach of its Data (any Data Breach in the
+      PaaS and IaaS exhibits), with no period stated. A telephone or email notice within 48 hours of confirmation is owed
+      where the Data Breach materially impacts the security of Purchasing Entity Data. The template's immediate security-incident
+      notice and 24-hour breach notice do not appear, and the Data Breach definition drops 'reasonably suspected'.
     quote: within 48 hours of confirmation of such Data Breach, unless a shorter time is required by applicable law, and (2)
       take commercially reasonable measures to address the Data Breach in a timely manner.
     also_in_other_copies: 0
@@ -12301,9 +12429,10 @@ agreements:
   - supplier: Hewlett Packard Enterprise Co.
     area: insurance
     topic: Claims-made cyber cover; notice endorsements dropped
-    what: Data breach, cyber, technology E&O and professional liability cover need not be on an occurrence basis; the 'no
-      deductible' wording and the insurer 30-day revocation-notice condition are removed, and renewal certificates are provided
-      on request.
+    what: Section 16.b excepts Data Breach and Privacy/Cyber Liability including Technology E&O, and Professional Liability,
+      from the occurrence-basis requirement, although 16.b(4) still describes the Professional Liability policy as written
+      on an occurrence form. The 'no deductible' wording and the insurer 30-day revocation-notice and cancellation-notice
+      conditions do not appear, and renewal certificates are provided on request.
     quote: Except for Data Breach and Privacy/Cyber Liability including Technology Errors and Omissions and Professional Liability,
       coverage shall be written on an occurrence basis.
     also_in_other_copies: 0
@@ -12509,9 +12638,10 @@ agreements:
   - supplier: Hewlett Packard Enterprise Co.
     area: own terms
     topic: Subscription clause drops bar on Contractor terms
-    what: In the Subscription Terms clause the sentence that no Contractor terms, click-through licence, website terms or
-      privacy policy apply unless included in the Master Agreement does not appear, and the right to copy Contractor's documentation
-      is removed from the licence.
+    what: The Subscription Terms clause omits the sentence that no Contractor terms, click-through licence, website terms
+      or privacy policy apply unless included in the Master Agreement, and the licence no longer includes copying Contractor's
+      documentation. Section 47 of the main terms still provides that click-through or other end user terms do not bind Participating
+      or Purchasing Entities, except EULA terms attached to the Agreement or later agreed by executed amendment.
     quote: and (iii) view, upload and download (where applicable), and use Contractor's documentation.
     also_in_other_copies: 0
   - supplier: Hewlett Packard Enterprise Co.
@@ -12748,9 +12878,10 @@ agreements:
   - supplier: IBM Corp.
     area: liability cap
     topic: Liability capped at 2x annual fees or $1M
-    what: 'Adds a limitation of liability: Contractor''s aggregate liability for all damages is capped at the greater of two
-      times the amounts paid to IBM in the preceding twelve months (less refunds and credits) or US$1,000,000. The template
-      has no cap.'
+    what: 'Adds a limitation of liability: Contractor''s aggregate liability is capped at the greater of two times the amounts
+      paid to IBM in the preceding twelve months (less refunds and credits) or US$1,000,000. Section 44.f.C states that the
+      infringement and bodily injury/property damage indemnities apply without regard to that limit, while Section 13(c) says
+      the indemnification section is subject to any limitations of liability. The unnegotiated text has no cap.'
     quote: SHALL IN NO EVENT EXCEED THE GREATER OF (i) TWO (2) TIMES THE TOTAL AMOUNTS ACTUALLY PAID TO IBM IN THE TWELVE
       (12) MONTH PERIOD IMMEDIATELY PRECEDING THE EVENT GIVING RISE TO SUCH LIABILITY
     also_in_other_copies: 0
@@ -12758,7 +12889,9 @@ agreements:
     area: liability cap
     topic: Mutual exclusion of consequential damages
     what: Adds a mutual exclusion of consequential, indirect, incidental, punitive and special damages, including loss of
-      use, profit, revenue and data. The template has no such exclusion.
+      use, profit, revenue (other than fees under the Master Agreement) and data. Section 44.f.C states that Contractor's
+      infringement and bodily injury/property damage indemnities apply whether the damages are classified as direct, indirect
+      or otherwise. The unnegotiated text has no such exclusion.
     quote: NEITHER THE CONTRACTOR NOR THE PURCHASING ENTITY SHALL BE LIABLE FOR ANY CONSEQUENTIAL, INDIRECT, INCIDENTAL, PUNITIVE
       OR SPECIAL DAMAGES OF ANY KIND
     also_in_other_copies: 2
@@ -12830,9 +12963,12 @@ agreements:
   - supplier: IBM Corp.
     area: audit
     topic: Audit limited to yearly on 30 days notice
-    what: Government audit of records is limited to financial records, once a year, on thirty days' prior written notice,
-      at an agreed time in business hours and subject to Contractor's security and confidentiality procedures. The copy also
-      adds a right for Contractor to audit the Purchasing Entity's use of the Services.
+    what: Authorized government agents may audit financial data records once a year, on thirty days' prior written notice,
+      at an agreed time in business hours and subject to Contractor's security and confidentiality procedures. Contractor
+      also assists government auditors, under a confidentiality agreement, in auditing information (excluding costs) relevant
+      to the Services, and the Purchasing Entity's audit of conformance to the Master Agreement and Participating Addendum
+      is kept 'consistent with terms set forth above'. The copy adds a right for Contractor to audit the Purchasing Entity's
+      use of the Services.
     quote: once a year, subject to thirty (30) days prior written notice received by the Contractor, at a mutually agreed
       upon time during normal business hours
     also_in_other_copies: 1
@@ -13039,8 +13175,11 @@ agreements:
   - supplier: IBM Corp.
     area: data protection
     topic: Derived data and metadata ownership removed
-    what: The Purchasing Entity retains title to its Protected Data provided by it; the template's extension to derived data
-      and metadata is removed, and in the exhibits only Non-Public Data obtained from the Purchasing Entity becomes its property.
+    what: Section 25 says the Purchasing Entity retains title to its Protected Data provided by it, without the unnegotiated
+      words on derived data and metadata, and exhibit section 2.b makes only Non-Public Data obtained from the Purchasing
+      Entity its property. Section 1 of each exhibit still states that the Purchasing Entity owns all right, title and interest
+      in its Data related to the Services, and the Data definition includes the output of processing of information originating
+      with the entity.
     quote: Purchasing Entity retains full right and title to Purchasing Entity’s Protected Data provided by it.
     also_in_other_copies: 1
   - supplier: IBM Corp.
@@ -13204,10 +13343,10 @@ agreements:
     - Exhibit 3 cl. 1
     area: data protection
     topic: Data access and use exceptions widened
-    what: Contractor may access Purchasing Entity accounts and Data for compliance with applicable laws, may collect or use
-      user-specific Data beyond what is strictly necessary where a Transaction Document says so, and may disclose information
-      about a Purchasing Entity's use of the Service if it is publicly available. The unnegotiated text has none of these
-      three exceptions; the 'publicly available' exception is also in this copy's SaaS exhibit.
+    what: Contractor may access Purchasing Entity accounts and Data as required by the contract documents 'including compliance
+      with applicable laws', may collect or use user-specific Data beyond what is strictly necessary where a Transaction Document
+      says so, and may disclose information about a Purchasing Entity's use of the Service if it is publicly available. The
+      unnegotiated text has none of these three additions; all three are in this copy's SaaS, PaaS and IaaS exhibits.
     quote: Unless set forth in a TD, Contractor shall not collect, access, or use user-specific Purchasing Entity Data except
       as strictly necessary to provide Service to the Purchasing Entity
     also_in_other_copies: 1
@@ -13259,9 +13398,11 @@ agreements:
     - Exhibit 1 cl. 10
     area: audit
     topic: Contract audit limited to financial records
-    what: The Purchasing Entity may audit financial data and records for conformance with Section 26 (Records and Audit Administration).
-      The unnegotiated text lets it audit conformance to the Master Agreement terms, itself or through a third party at its
-      own expense; that sentence does not appear. The same wording is in the SaaS exhibit.
+    what: Clause 10 of each exhibit lets the Purchasing Entity audit financial data and records for conformance with Section
+      26 (Records and Audit Administration), in place of the unnegotiated exhibit wording on auditing conformance to the Master
+      Agreement terms. Section 26.d of the main terms still lets the Purchasing Entity audit conformance to the Master Agreement
+      and Participating Addendum terms, itself or through a third party at its own expense, 'consistent with terms set forth
+      above' (yearly, 30 days' notice, confidentiality conditions in 26.a).
     quote: The Contractor shall allow the Purchasing Entity to audit financial data and records for conformance with Section
       26 of the Master Agreement
     also_in_other_copies: 1
@@ -13591,7 +13732,8 @@ agreements:
     topic: Re-performance, else 2x fees or $1M
     what: If Contractor re-performs or replaces, its liability is limited to that re-performance; otherwise total aggregate
       liability is capped at the greater of two times the amount paid under the Purchase Order (not exceeding twelve months'
-      charges) or $1,000,000.
+      charges) or $1,000,000. The Indemnification section keeps the template statement that it is not subject to any limitations
+      of liability in the Master Agreement.
     quote: If Contractor, at its option, re-performs the Services or replaces the Product that is the subject of, or gave
       rise to, the claim, Contractor's total liability will be limited to such re-performance.
     also_in_other_copies: 1
@@ -13758,8 +13900,10 @@ agreements:
     area: insurance
     topic: Carrier rating and maintenance clause removed
     what: The Insurance section opens with the coverage basis; the template's opening requirement to maintain the insurance
-      for the term from carriers licensed in each state and rated A-, Class VII or better, and the right to terminate for
-      failure to buy and maintain it, do not appear, nor do renewal certificates or the acknowledgment of cancellation notice.
+      for the term from carriers licensed in each state and rated A-, Class VII or better, with termination for failure to
+      buy and maintain it, does not appear, nor do renewal certificates or the acknowledgment of cancellation notice. The
+      section keeps the right to terminate the Master Agreement or a Participating Addendum for failure to provide evidence
+      of coverage.
     quote: Coverage shall be written on an occurrence basis, cyber liability and professional liability is written on a claims
       made basis
     also_in_other_copies: 0
@@ -13816,9 +13960,10 @@ agreements:
   - supplier: Kyndryl, Inc.
     area: data breach
     topic: Data breach costs subject to liability cap
-    what: Contractor bears breach costs only where the Purchasing Entity retained it to encrypt Personal Data, and all data-breach
-      damages are subject to the liability cap (with the dollar floor raised to $2.5M or $3M for larger order values) as the
-      sole and exclusive remedy. The template sets a per-record cost ceiling instead.
+    what: Contractor bears breach costs only where the Purchasing Entity retained it to encrypt Personal Data under a Transaction
+      Document and the breach results directly from its failure to do so. The per-record cost ceiling of the unnegotiated
+      text is kept, and all data-breach damages are in addition subject to the liability cap (with the dollar floor raised
+      to $2.5M or $3M for larger order values) as the sole and exclusive remedy.
     quote: CONTRACTOR'S ENTIRE OBLIGATION FOR ALL DAMAGES AND EXPENSES RELATED TO A DATA BREACH SHALL BE SUBJECT TO THE LIMITATION
       SET FORTH IN SECTION 44.f.
     also_in_other_copies: 1
@@ -13903,17 +14048,21 @@ agreements:
   - supplier: Kyndryl, Inc.
     area: data protection
     topic: Encryption only if set out in TD
-    what: Encryption of Personal Data and Non-Public Data, security measures and post-termination data handling apply only
-      to the extent stipulated in the applicable Transaction Document, where the template requires encryption at rest and
-      in transit by default.
+    what: Personal Data is encrypted only if and to the extent set out in a Transaction Document, and Non-Public Data is encrypted
+      at rest and in transit only if stipulated there; the unnegotiated text requires both unless otherwise stipulated. The
+      duty to maintain appropriate security measures remains, measured against the measures described in the Transaction Document
+      rather than recognized industry practice. The post-termination retention period and secure disposal are as set out in
+      the Transaction Document.
     quote: All Personal Data shall be encrypted if, and to the extent as set forth in, an applicable TD regarding security
       requirements of data classification.
     also_in_other_copies: 1
   - supplier: Kyndryl, Inc.
     area: data protection
     topic: Data ownership limited to data provided
-    what: The Purchasing Entity's retained title covers its Protected Data provided by it; the template's reference to derived
-      data and metadata is removed, and the perpetual API licence becomes provision of the API during the term.
+    what: Section 25 states that the Purchasing Entity retains title to its Protected Data provided by it, without the unnegotiated
+      reference to derived data and metadata; Exhibit 1 section 1 still gives the Purchasing Entity all right, title and interest
+      in its Data, which is defined to include the output of processing its information. The perpetual API licence becomes
+      provision of the API during the term of the Services.
     quote: Purchasing Entity retains full right and title to Purchasing Entity's Protected Data provided by it.
     also_in_other_copies: 1
   - supplier: Kyndryl, Inc.
@@ -13962,10 +14111,11 @@ agreements:
   - supplier: Kyndryl, Inc.
     area: termination
     topic: Outstanding Orders run on but cannot renew
-    what: 'The termination clause is rewritten: outstanding Orders are performed as if the Master Agreement were still in
-      force, as permitted in the Participating Addendum, but may not be renewed after termination. The template''s list of
-      surviving Purchasing Entity rights and the statement that termination for Contractor default may be immediate do not
-      appear.'
+    what: Outstanding Orders are performed as if the Master Agreement were still in force, as permitted in the Participating
+      Addendum, but may not be renewed after termination. The unnegotiated list of surviving Purchasing Entity rights is replaced
+      by a general statement that rights and obligations relating to limitation of liability, indemnification, payment and
+      others intended by their nature to survive are not affected. The sentence that termination for Contractor default may
+      be immediate does not appear.
     quote: Termination of the Master Agreement or any Participating Addendum will not affect Orders that are outstanding at
       the time of termination, as permitted in a Participating Entity's Participating Addendum.
     also_in_other_copies: 1
@@ -14164,9 +14314,8 @@ agreements:
   - supplier: Kyndryl, Inc.
     area: other
     topic: Subcontractor disclosure narrowed; removal right absent
-    what: Contractor identifies only corporate entities involved in development or operations and need not identify its employees;
-      the template covers all strategic business partners, subcontractors and joint-venture parties. The template's clause
-      giving the Purchasing Entity the right to require removal of a Contractor representative does not appear in the exhibit.
+    what: Contractor identifies only corporate entities involved in application development or operations and need not identify
+      its employees; the unnegotiated text covers all strategic business partners, subcontractors and joint-venture parties.
     quote: For purposes of clarity, Contractor is not required to identify its employees who are providing Services.
     also_in_other_copies: 1
   - supplier: Kyndryl, Inc.
@@ -14213,10 +14362,11 @@ agreements:
     - Exhibit 3 cl. 2
     area: data protection
     topic: Data-use bars narrowed to defined data
-    what: The bar on copying, disclosing or retaining data or processes for other transactions applies only to those defined
-      as Confidential, and the purpose limitation covers Purchasing Entity Data rather than any information collected in connection
-      with the Services. A further item states that the clause does not enlarge the Contractor's confidentiality responsibilities
-      under Section 8.
+    what: In the IaaS exhibit the bar on copying, disclosing or retaining data or processes for other transactions applies
+      to those defined as Confidential, and the exhibit's purpose limitation refers to Purchasing Entity Data; an added item
+      says the clause does not enlarge the Contractor's Section 8 confidentiality responsibilities. Section 25 of the main
+      terms still bars use of any information collected in connection with the Master Agreement, including Purchasing Entity
+      Data, for any purpose other than fulfilling its obligations.
     quote: The Contractor shall not use any Purchasing Entity Data in connection with the Services issued from this Master
       Agreement for any purpose other than fulfilling the Services.
     also_in_other_copies: 1
@@ -14571,7 +14721,9 @@ agreements:
     area: own terms
     topic: Oracle online policies incorporated and changeable
     what: Oracle's Hosting and Delivery Policies, Data Processing Agreement and Service Specifications at oracle.com are incorporated
-      by reference and may change at Oracle's discretion; many exhibit clauses are marked 'Reserved' and point to those documents.
+      by reference and may change at Oracle's discretion, with the version current at each Order's Cloud Services start date
+      applying. Changes to the Service Specifications may not materially reduce the level of performance, security or availability
+      during the Services Period. Many exhibit clauses are marked 'Reserved' and point to those documents.
     quote: A copy of the Oracle's Hosting and Delivery Policies, current as of the effective date of this Master Agreement,
       is attached hereto as Addendum 1 for reference purposes only and is subject to change at Oracle's discretion
     also_in_other_copies: 0
@@ -14612,8 +14764,10 @@ agreements:
   - supplier: Oracle America, Inc.
     area: payment
     topic: Orders non-cancelable, fees non-refundable
-    what: Fees are due within 30 days of invoice date and Orders once placed are non-cancelable with sums paid non-refundable;
-      the template's right to withhold disputed amounts and its late-charge terms do not appear.
+    what: Fees are due within 30 days of invoice date and an Order once placed is non-cancelable with sums paid non-refundable,
+      except as the Master Agreement or the Order provides; the copy elsewhere gives refunds for uncorrected warranty deficiencies
+      and for withdrawn infringing material, and cancellation of affected Orders after 30 days of force majeure. The template's
+      right to withhold disputed amounts and its late-charge terms do not appear.
     quote: Once placed, Purchasing Entity's Order is non-cancelable and the sums paid nonrefundable, except as provided in
       this Master Agreement or Purchasing Entity's Order
     also_in_other_copies: 0
@@ -14639,9 +14793,10 @@ agreements:
   - supplier: Oracle America, Inc.
     area: audit
     topic: Oracle may audit customer usage
-    what: Oracle gains a right to audit the Purchasing Entity's use of the Services with excess-use fees payable within 30
-      days, while the Purchasing Entity's audit rights in the exhibits are marked Reserved and refer to Oracle's Data Processing
-      Agreement.
+    what: Oracle gains a right to audit the Purchasing Entity's use of the Services, with excess-use fees payable within 30
+      days. The exhibits' audit clauses are marked Reserved and refer to Oracle's Data Processing Agreement, which lets the
+      customer audit Oracle's compliance with the agreement up to once a year at the customer's expense, on a two-week audit
+      plan and with Oracle-approved third-party auditors.
     quote: The Purchasing Entity agrees to pay within 30 days of written notification any fees applicable to the Purchasing
       Entity's use of the Services in excess of the Purchasing Entity's rights
     also_in_other_copies: 0
@@ -14783,10 +14938,11 @@ agreements:
   - supplier: Oracle America, Inc.
     area: audit
     topic: Customer audit limited to invoice records
-    what: The Participating Entity's audit right covers only records of invoices and payments, once a year, at its own cost,
-      for six years from the Order's effective date, with third-party auditors bound by Oracle's nondisclosure terms; the
-      template lets the Lead State, entities and government agencies audit all records pertinent to the agreement and requires
-      reimbursement of overpayments.
+    what: The Participating Entity's audit right in the main terms covers records of invoices and payments, once a year, at
+      its own cost, for six years from the Order's effective date, with third-party auditors bound by Oracle's nondisclosure
+      terms. The Data Processing Agreement referred to in the same section also lets the customer audit Oracle's compliance
+      with the agreement up to once a year at the customer's expense. The template's audit by the Lead State and government
+      agencies of all pertinent records and its reimbursement of overpayments do not appear.
     quote: Participating Entity shall have the right to audit records relating to invoices and payments for the services provided
       to Participating Entity thereunder, upon reasonable written notice to Oracle, no more than one time per year
     also_in_other_copies: 0
@@ -14795,8 +14951,8 @@ agreements:
     topic: Oracle keeps IP in services and deliverables
     what: Oracle or its licensors keep all ownership and IP rights in the Services, Oracle Programs, ancillary software and
       anything developed or delivered under an Order, and the Purchasing Entity receives a non-assignable limited right of
-      use for internal business operations during the Services Period; the template's perpetual API licence and title provisions
-      do not appear.
+      use for internal business operations during the Services Period. The Purchasing Entity keeps ownership of its content,
+      applications and data. The template's perpetual API licence does not appear.
     quote: Oracle or its licensors retain all ownership and intellectual property rights to the Services, including Oracle
       Programs and Ancillary Software, and derivative works thereof, and to anything developed or delivered by or on behalf
       of Oracle
@@ -14831,8 +14987,9 @@ agreements:
     area: service levels
     topic: No refund if third-party content is withdrawn
     what: Oracle may change the Services or stop providing access to third-party content or services if a third party stops
-      making them available on reasonable terms, without liability, and the Purchasing Entity gets no refund or credit; the
-      exhibits' bar on changes that decrease functionality is marked Reserved.
+      making them available on reasonable terms, without liability, and the Purchasing Entity gets no refund or credit. The
+      exhibits' bar on changes that decrease functionality is marked Reserved; the main terms say changes to the Service Specifications
+      will not materially reduce the level of performance, security or availability during the Services Period.
     quote: the Purchasing Entity will not be entitled to any refund, credit or other compensation due to any such changes
     also_in_other_copies: 2
   - supplier: Oracle America, Inc.
@@ -14848,15 +15005,19 @@ agreements:
     area: service levels
     topic: Advance notice of upgrades clause reserved
     what: The exhibits' 48-hour notice of upgrades and 60-day notice of major upgrades are marked Reserved in favor of Oracle's
-      change management policy, and the Purchasing Entity must accept patches Oracle releases.
+      change management policy, under which Oracle will work to give at least 60 days' notice of a major change, prior notice
+      of changes expected to interrupt service and, where reasonable, 24 hours' notice of emergency maintenance. The Purchasing
+      Entity must accept patches Oracle releases.
     quote: 'Change Control and Advance Notice: Reserved. See Oracle Cloud Change Management and Maintenance section of Oracle
       Hosting and Delivery Policies'
     also_in_other_copies: 0
   - supplier: Oracle America, Inc.
     area: data protection
     topic: Legal request notice clause reserved
-    what: The duty to notify the Purchasing Entity of subpoenas and discovery requests and not to respond without its approval
-      is marked Reserved and replaced by a reference to Oracle's Data Processing Agreement.
+    what: The exhibits' legal-request clause is marked Reserved and refers to Oracle's Data Processing Agreement, under which
+      Oracle promptly notifies the customer of any subpoena or governmental order relating to Personal Data it processes,
+      unless the law requires otherwise. The duty not to respond without the Purchasing Entity's approval does not appear,
+      and the notice covers Personal Data only.
     quote: 'Notification of Legal Requests: Reserved. See Legally Required Disclosures section of Data Processing Agreement,
       which is subject to change from time to time at Oracle''s discretion'
     also_in_other_copies: 0
@@ -14925,9 +15086,11 @@ agreements:
     - Exhibit 3 cl. 2
     area: data protection
     topic: Encryption and security-measure duties removed
-    what: The Data Protection clause no longer requires security measures in line with recognized industry practice or encryption
-      of Personal Data and Non-Public Data at rest and in transit; safeguards are those defined in Oracle's Service Specifications.
-      The PaaS exhibit's FIPS 140-2 encryption-at-rest clause is marked Reserved.
+    what: The exhibits' Data Protection clause no longer states the template's industry-practice standard or encryption of
+      Personal Data and Non-Public Data at rest and in transit; safeguards are those in Oracle's Service Specifications. The
+      incorporated Data Processing Agreement requires appropriate technical and organizational security measures for Personal
+      Data and encryption of transfers outside the cloud environment unless otherwise specified. The FIPS 140-2 encryption-at-rest
+      clause is marked Reserved in the SaaS and PaaS exhibits.
     quote: The Service Specifications applicable to the Purchasing Entity's Order define the administrative, physical, technical
       and other safeguards applied to Your Content residing in the Services Environment
     also_in_other_copies: 0
@@ -14967,8 +15130,10 @@ agreements:
     - Exhibit 3 cl. 11
     area: audit
     topic: Annual data center audit clause reserved
-    what: The clause requiring an independent audit of the Contractor's data centers at least annually at its expense, with
-      the report provided on request, is marked Reserved and refers to the Audit Rights clause, which is itself Reserved.
+    what: The data center audit clause is marked Reserved and refers to clause 10 (Audit Rights), which is also Reserved and
+      refers to the Audit Rights section of Oracle's Data Processing Agreement, which Oracle may change. That section lets
+      the customer audit Oracle's compliance up to once a year at the customer's expense and has it accept a third-party audit
+      report (SSAE 16/ISAE 3402 or similar) from the prior twelve months in place of an audit of the controls covered.
     quote: '11. Data Center Audit: Reserved. See section 10 (Audit Rights) above.'
     also_in_other_copies: 0
   - supplier: Oracle America, Inc.
@@ -15003,9 +15168,10 @@ agreements:
     - Exhibit 3 cl. 17
     area: other
     topic: Subcontractor disclosure replaced by DPA reference
-    what: The unnegotiated duty to identify all strategic business partners and subcontractors involved in application development
-      or operations is replaced by a Reserved clause referring to the Affiliates and Subprocessors section of Oracle's Data
-      Processing Agreement, which Oracle may change.
+    what: The duty to identify all strategic business partners and subcontractors involved in application development or operations
+      is replaced by a Reserved clause referring to the Affiliates and Subprocessors section of Oracle's Data Processing Agreement,
+      which Oracle may change. That section says Oracle maintains a list of Subprocessors that may process customers' Personal
+      Data and provides a copy on request, and that the customer consents to Oracle's use of affiliates and subprocessors.
     quote: '17. Affiliates and Subprocessors: Reserved. See Affiliates and Subprocessors section of Data Processing Agreement
       which is subject to change from time to time at Oracle''s discretion.'
     also_in_other_copies: 0
@@ -15376,8 +15542,11 @@ agreements:
   - supplier: SHI International Corp.
     area: liability cap
     topic: Microsoft services capped at 12 months fees
-    what: For Microsoft In-Scope Services, an attachment limits each party's liability to direct damages up to the amount
-      paid for the service in the prior 12 months and excludes indirect and consequential damages.
+    what: Attachment E-1 (Microsoft terms) limits each party's liability for Microsoft In-Scope Services to direct damages
+      up to the amount paid for the service in the prior 12 months and excludes indirect and consequential damages. Section
+      44 of the main terms sets the Contractor's limit at the greater of two times the order charges or $5,000,000. Clause
+      1.b of the main terms resolves conflicts between Attachment A and the other Attachments in favour of Attachment A, with
+      Attachment E prevailing only over the Attachment A Exhibits.
     quote: is limited to direct damages up to the amount Purchasing Entity paid for the In-Scope Service during the prior
       12 months before the cause of action arose
     also_in_other_copies: 1
@@ -15409,8 +15578,11 @@ agreements:
   - supplier: SHI International Corp.
     area: indemnity
     topic: Microsoft indemnity is defense-only, sole remedy
-    what: For Microsoft products the attachment substitutes Microsoft's own defense obligations, with notice of legal proceedings
-      required within thirty days, and states them as the sole remedy for intellectual property claims.
+    what: Attachment E-1 sets out Microsoft's own obligation to defend intellectual property claims for Microsoft products,
+      requires notice of legal proceedings within thirty days, and states this as the sole remedy for those claims. The Contractor's
+      intellectual property indemnity in Section 13.b of the main terms remains. Clause 1.b of the main terms resolves conflicts
+      between Attachment A and the other Attachments in favour of Attachment A, with Attachment E prevailing only over the
+      Attachment A Exhibits.
     quote: Notice of any Intellectual Property Claim that is a legal proceeding, by suit or otherwise, must be provided to
       Microsoft within thirty (30) days of the Indemnified Party's learning of such proceeding.
     also_in_other_copies: 1
@@ -15461,16 +15633,20 @@ agreements:
   - supplier: SHI International Corp.
     area: warranty
     topic: 'Microsoft services: SLA-only warranty, others disclaimed'
-    what: For Microsoft In-Scope Services the warranty is that services will meet the SLA terms, with the SLA remedy as the
-      only remedy, and all other warranties are disclaimed.
+    what: Attachment E-1 states that Contractor warrants Microsoft In-Scope Services will meet the SLA terms, that the SLA
+      remedy is the only remedy, and that other warranties are disclaimed. The Contractor warranties in Section 31 of the
+      main terms remain. Clause 1.b of the main terms resolves conflicts between Attachment A and the other Attachments in
+      favour of Attachment A, with Attachment E prevailing only over the Attachment A Exhibits.
     quote: Contractor warrants that In-Scope Services will meet the SLA terms during the Subscription; Purchasing Entity's
       only remedy for breach of warranty is stated in the SLA.
     also_in_other_copies: 2
   - supplier: SHI International Corp.
     area: own terms
     topic: Citrix EUSA governs, including its liability limit
-    what: Citrix services are subject to all terms of the Citrix End User Services Agreement, including its limitation of
-      liability.
+    what: Attachment E-4 states that Citrix services are subject to all terms of the Citrix End User Services Agreement, including
+      its limitation of liability. Section 44 of the main terms sets the Contractor's limit at the greater of two times the
+      order charges or $5,000,000. Clause 1.b of the main terms resolves conflicts between Attachment A and the other Attachments
+      in favour of Attachment A, with Attachment E prevailing only over the Attachment A Exhibits.
     quote: shall be subject to all terms of the EUSA, including but not limited to, the limitation of liability in the EUSA.
     also_in_other_copies: 0
   - supplier: SHI International Corp.
@@ -15484,9 +15660,10 @@ agreements:
   - supplier: SHI International Corp.
     area: termination
     topic: Immediate termination for incurable default
-    what: An added sentence allows termination of the Master Agreement for Contractor default to be immediate where the default
-      cannot reasonably be cured; in-progress maintenance, license or service contracts between the Purchasing Entity and
-      the service provider are added to the matters that survive termination.
+    what: The unnegotiated text allows termination of the Master Agreement for Contractor default to be immediate; the copy
+      allows this only if the defaults cannot reasonably be cured under the Default and Remedies provision. In-progress maintenance,
+      license or service contracts between the Purchasing Entity and the service provider are added to the matters that survive
+      termination.
     quote: Termination of the Master Agreement due to Contractor default may be immediate if defaults cannot be reasonably
       cured as allowed per the Default and Remedies provision.
     also_in_other_copies: 1
@@ -15538,9 +15715,11 @@ agreements:
   - supplier: SHI International Corp.
     area: indemnity
     topic: 'Microsoft: injury claims defence-only, sole remedy'
-    what: For Microsoft products, death, injury and property claims are defended only where caused by Microsoft's negligence
-      or willful misconduct, not where the entities were negligent, settlements may not be publicized, and the defence is
-      the sole remedy.
+    what: Attachment E-1 sets out Microsoft's own obligation to defend death, injury and property claims caused by Microsoft's
+      negligence or willful misconduct, excludes claims arising from the entities' negligence, bars publicizing settlements,
+      and states this as the sole remedy for those claims. The Contractor's general indemnity in Section 13.a of the main
+      terms, covering its subcontractors, remains. Clause 1.b of the main terms resolves conflicts between Attachment A and
+      the other Attachments in favour of Attachment A, with Attachment E prevailing only over the Attachment A Exhibits.
     quote: EACH AND EVERY PARTICIPATING ENTITY’S/PURCHASING ENTITY’S SOLE REMEDY AND MICROSOFT’S SOLE AND EXCLUSIVE LIABILITY
       FOR ALL PI CLAIMS.
     also_in_other_copies: 1
@@ -15740,16 +15919,20 @@ agreements:
   - supplier: SHI International Corp.
     area: warranty
     topic: 'Citrix: limited warranty, others disclaimed'
-    what: Citrix warrants material conformity to its service descriptions, with conforming services or termination and a pro-rated
-      refund as the exclusive remedy, and disclaims all other warranties.
+    what: The Citrix terms warrant material conformity to Citrix's service descriptions, with conforming services or termination
+      and a pro-rated refund as the exclusive remedy, and disclaim all other Citrix warranties. The main terms keep the Contractor's
+      own warranties in section 31, and the order of precedence resolves conflicts between the main terms and Attachment E
+      in favour of the main terms.
     quote: CITRIX DISCLAIMS ALL OTHER WARRANTIES AND CONDITIONS, WHETHER EXPRESS, IMPLIED, STATUTORY, OR OTHERWISE
     also_in_other_copies: 0
   - supplier: SHI International Corp.
     area: liability cap
     topic: Citrix liability capped at 12 months fees
-    what: Under the Citrix terms each party's total liability is limited to amounts paid for the service in the preceding
-      twelve months, except for indemnification obligations and certain customer breaches, and indirect and consequential
-      losses including loss of data are excluded.
+    what: The Citrix terms limit each party's total liability to amounts paid for the service in the preceding twelve months,
+      except for indemnification obligations and customer breaches of sections 2 or 5, and exclude indirect and consequential
+      losses including loss of data. The main terms separately cap the Contractor's liability at the greater of two times
+      the order charges (up to twelve months' charges) or $5,000,000, and the order of precedence resolves conflicts between
+      the main terms and Attachment E in favour of the main terms.
     quote: SHALL BE LIMITED TO THE SUM OF THE AMOUNTS PAID FOR THE APPLICABLE SERVICE DURING THE TWELVE (12) MONTHS IMMEDIATELY
       PRECEDING THE INCIDENT GIVING RISE TO THE LIABILITY
     also_in_other_copies: 0
@@ -15764,8 +15947,10 @@ agreements:
   - supplier: SHI International Corp.
     area: indemnity
     topic: Citrix IP indemnity conditional and exclusive
-    what: Citrix's infringement indemnity requires prompt notice and sole control by Citrix, excludes open source software,
-      modifications and combinations, lets Citrix terminate and refund unused prepaid fees, and is the exclusive remedy.
+    what: Citrix's own infringement indemnity requires prompt notice and sole control by Citrix, excludes open source software,
+      modifications and combinations, lets Citrix terminate and refund unused prepaid fees, and is stated as the exclusive
+      remedy against Citrix. The main terms keep the Contractor's intellectual property indemnity in section 13.b, and the
+      order of precedence resolves conflicts between the main terms and Attachment E in favour of the main terms.
     quote: Citrix may, in its sole discretion and upon written notice to Customer, terminate this Agreement, cancel access
       to the Services and refund to Customer any prepaid, but unused Fees.
     also_in_other_copies: 0
@@ -15803,8 +15988,10 @@ agreements:
   - supplier: SHI International Corp.
     area: governing law
     topic: Citrix governing law set by its website
-    what: The Citrix terms state that the contracting entity, governing law and jurisdiction for disputes are those identified
-      on a Citrix web page.
+    what: The Citrix terms state that the Citrix contracting entity, governing law and jurisdiction for disputes are those
+      identified on a Citrix web page. The main terms provide that Orders are governed by the law of, and have venue in, the
+      Participating or Purchasing Entity's State, and the order of precedence resolves conflicts between the main terms and
+      Attachment E in favour of the main terms.
     quote: entity under this Agreement, and governing law and jurisdiction to resolve any dispute, are identified at
     also_in_other_copies: 0
   - supplier: SHI International Corp.
@@ -16007,9 +16194,10 @@ agreements:
   - supplier: Unisys Corp.
     area: warranty
     topic: SLA-only warranty with disclaimer
-    what: The pass-through service terms warrant only that in-scope services meet the SLA, make the SLA remedy the only remedy
-      for breach of warranty and disclaim all other warranties; the template's malware-free warranty has no counterpart in
-      the copy.
+    what: The attached Microsoft service terms warrant only that In-Scope Services meet the SLA, make the SLA remedy the only
+      remedy for breach of warranty and disclaim all other warranties. In the main terms the sentence warranting that Products
+      are free of malware does not appear, but the duty to use industry-leading technology to detect and remove worms, Trojans,
+      rootkits and spyware is kept, along with the other main-terms warranties.
     quote: Contractor provides no (and disclaims to the extent permitted by law any) other warranties, express, implied, or
       statutory, including warranties of merchantability or fitness for a particular purpose.
     also_in_other_copies: 2
@@ -16244,8 +16432,9 @@ agreements:
     topic: 'Google pass-through terms: no data export after termination'
     what: Attached Google Apps pass-through terms allow data to be stored in any country where the provider has facilities,
       let the provider name the customer in publicity, allow termination after more than two material breaches even if cured,
-      and on termination end the customer's access to and ability to export Customer Data while the provider begins deleting
-      it.
+      and say that on termination the customer has no access to or ability to export Customer Data while the provider begins
+      deleting it; they state that they take precedence over conflicting documents. The main terms separately keep Contractor's
+      duty to assist with data export at no cost for up to 60 days after termination or expiration.
     quote: neither Customer nor Partner will have access to, or the ability to export, the Customer Data
     also_in_other_copies: 1
   - supplier: Unisys Corp.
@@ -16676,6 +16865,79 @@ agreements:
         upheld: 3
         upheld_in_part: 3
         rejected: 1
+  accuracy_check:
+    Accenture, LLP:
+      checked: 7
+      corrected: 0
+      removed: 0
+    AT&T Enterprises, LLC:
+      checked: 48
+      corrected: 8
+      removed: 0
+    Carahsoft Technology Corp.:
+      checked: 8
+      corrected: 0
+      removed: 0
+    CDW-G, LLC:
+      checked: 38
+      corrected: 3
+      removed: 0
+    CGI Technologies & Solutions, Inc.:
+      checked: 41
+      corrected: 3
+      removed: 0
+    CherryRoad Technologies, Inc.:
+      checked: 23
+      corrected: 2
+      removed: 0
+    CSRA State & Local Solutions, LLC:
+      checked: 16
+      corrected: 0
+      removed: 0
+    DLT Solutions, LLC:
+      checked: 12
+      corrected: 1
+      removed: 0
+    Environmental Systems Research Institute (ESRI), Inc.:
+      checked: 28
+      corrected: 2
+      removed: 0
+    Hewlett Packard Enterprise Co.:
+      checked: 43
+      corrected: 3
+      removed: 0
+    IBM Corp.:
+      checked: 55
+      corrected: 6
+      removed: 0
+    Insight Public Sector, Inc.:
+      checked: 21
+      corrected: 2
+      removed: 0
+    Kyndryl, Inc.:
+      checked: 46
+      corrected: 6
+      removed: 0
+    Oracle America, Inc.:
+      checked: 49
+      corrected: 11
+      removed: 0
+    Presidio Networked Solutions, LLC:
+      checked: 9
+      corrected: 0
+      removed: 0
+    SHI International Corp.:
+      checked: 58
+      corrected: 10
+      removed: 0
+    Strategic Communications, LLC:
+      checked: 6
+      corrected: 0
+      removed: 0
+    Unisys Corp.:
+      checked: 36
+      corrected: 2
+      removed: 0
 - agreement: Google Cloud × Block.one (Google Cloud Master Agreement)
   kind: vendor-negotiated
   buyer: Block.one LLC

@@ -5,6 +5,25 @@ figures that moved. The canonical current version is the one named in `SKILL.md`
 name two working files, `references/corpus-roadmap.md` and `references/corpus-candidates.md`,
 that were not published; the candidates table in `README.md` carries their conclusions.
 
+- **after v0.35.0** (2026-12-25) — every remaining NASPO variation checked for accuracy
+  against the whole copy. 45 cases as before; no prevalence figure or gate changed.
+
+  - 1,084 variations checked (the other 213 were re-read in the two passes below): 95
+    summaries corrected, six removed. 1,291 quoted variations remain (587 and 704).
+  - The usual correction: a summary said a right or protection was removed or replaced
+    when another part of the same copy keeps it. SHI's and CDW-G's attached Microsoft and
+    Citrix terms sit under main terms that prevail; Oracle's data processing agreement
+    keeps audit, subpoena-notice and security commitments; AT&T's later sections keep
+    price guarantees and withholding of disputed charges; Kyndryl's cap excepts
+    indemnities. Others: a change recorded for all three exhibits that is in one only.
+  - Removed: six CSRA items whose wording sister copies carry with no negotiated change
+    listed (the State's text from another edition); their sections move to minor.
+  - Kept against a reader's call: the two-times-charges liability cap in ten older-master
+    copies. It is a shared form, but no unnegotiated copy carries it and the fallback
+    amount differs by supplier ($1M, $2M, $5M).
+  - One batch of 72 that came back with no findings was read again by a fresh reader, who
+    found two. Each supplier's record carries `accuracy_check`.
+
 - **after v0.35.0** (2026-12-25) — the 187 uncovered clauses read a second time, both
   NASPO masters. 45 cases as before; no prevalence figure or gate changed.
 

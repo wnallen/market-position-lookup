@@ -1257,7 +1257,7 @@ function renderPal() {
     var vs = named ? [named[0]] : q.length < 2 ? [] : (D.vendors || []).filter(function (v) { return v.name.toLowerCase().indexOf(ql) >= 0; });
     if (!vs.length && q.length > 4) { var vfix = null, vd = 3; (D.vendors || []).forEach(function (v) { var d = editDistance(ql, v.name.toLowerCase(), 2); if (d < vd) { vd = d; vfix = v; } }); if (vfix) vs = [vfix]; }
     if (found.fixed) el.appendChild(h("div", { class: "pal-fix" }, "Nothing matches “" + pq + "”. Showing ", h("b", null, found.fixed), "."));
-    var ag = q.length < 3 ? [] : (D.agreements || []).filter(function (a) { return (a.name + " " + (a.buyer || "") + " " + (a.vendor || "")).toLowerCase().indexOf(ql) >= 0; });
+    var ag = q.length < 3 ? [] : (D.agreements || []).filter(function (a) { return (a.name + " " + (a.buyer || "") + " " + (a.vendor || "") + " " + supNames(a)).toLowerCase().indexOf(ql) >= 0; });
     if (gap) el.appendChild(gapNote(gap, vis.length > 0));
     if (vis.length) {
       head("Provisions", vis.length > MAXP ? "first " + MAXP + " of " + vis.length : null);
@@ -2500,6 +2500,34 @@ function fieldLabel(f) { return FPID[f] ? h("a", { href: "#" + FPID[f] }, FL[f] 
 function agrMeta(a) {
   return [srcOf(a), a.year, a.law && a.law.length < 24 ? a.law : null, a.ai ? "AI product" : null].filter(Boolean).join(" · ");
 }
+function supNames(a) { return (a.suppliers || []).map(function (s) { return s.n; }).join(" "); }
+/* the suppliers on a buyer-drafted master: whose copy was read, and what differs in it */
+function suppliersBlock(a) {
+  var ss = a.suppliers || []; if (!ss.length) return null;
+  var listed = ss[0].b === "listed", rich = [], plain = [];
+  ss.forEach(function (s) { (s.miss || s.vars || s.prop || s.hdr ? rich : plain).push(s); });
+  var sec = h("section", { class: "blk", "data-nav": "Suppliers" }, h("h2", null, "Suppliers on this agreement",
+    h("small", null, listed ? "the buyer's own list of contract holders; the published form was read, not each holder's copy"
+      : "each signed its own copy; what differs in a copy is shown under its name. Named cases, never a rate")));
+  rich.forEach(function (s) {
+    var d = h("details", { class: "cal" }, h("summary", null, s.n));
+    if (s.hdr) d.appendChild(h("p", { class: "one-cal", style: "margin-top:8px" }, "This copy's own header: " + s.hdr));
+    if (s.miss) d.appendChild(h("p", { class: "one-cal", style: "margin-top:8px" }, "Quoted wording not found in this copy (different wording, or a different text layer): " + s.miss.join("; ")));
+    (s.reads || []).forEach(function (r) { d.appendChild(h("div", { class: "term", style: "margin-top:8px" }, h("b", null, "This copy reads: " + r.l), quoteBlock(r.q))); });
+    (s.vars || []).forEach(function (r) { d.appendChild(h("div", { class: "term", style: "margin-top:8px" }, h("b", null, "This supplier's wording: " + (r.sec ? "[" + r.sec + "] " : "") + r.topic), h("span", null, r.what), quoteBlock(r.quote))); });
+    if (s.cov && s.cov.length) d.appendChild(h("details", { class: "cal", style: "margin-top:8px" }, h("summary", null, "Sections the header lists that have no quoted change"),
+      h("ul", null, s.cov.map(function (c) { return h("li", { class: "one-cal" }, c); }))));
+    if (s.prop) {
+      if (s.prop.awarded) d.appendChild(h("p", { class: "one-cal", style: "margin-top:8px" }, "Awarded: " + s.prop.awarded));
+      if (s.prop.exceptions) d.appendChild(h("p", { class: "one-cal", style: "margin-top:8px" }, "Exceptions requested: " + s.prop.exceptions));
+      (s.prop.items || []).forEach(function (r) { d.appendChild(h("div", { class: "term", style: "margin-top:8px" }, h("b", null, "Proposal: " + r.topic), h("span", null, r.what), quoteBlock(r.quote))); });
+    }
+    sec.appendChild(d);
+  });
+  if (plain.length) sec.appendChild(h("details", { class: "cal" }, h("summary", null, rich.length ? "Other suppliers, nothing differing recorded" : "The suppliers"),
+    h("p", { class: "one-cal", style: "margin-top:8px" }, plain.map(function (s) { return s.n + (s.c ? " (" + s.c + ")" : ""); }).join("; "))));
+  return sec;
+}
 function agrVisible() {
   var q = st.aq.toLowerCase().trim();
   return (D.agreements || []).filter(function (a) {
@@ -2508,7 +2536,7 @@ function agrVisible() {
     if (st.af === "deals" && (a.source === "gsa" || a.source === "uk")) return false;
     if (st.af === "ai" && !a.ai) return false;
     if (st.af === "buyer" && a.kind !== "buyer-paper" && a.kind !== "buyer-master") return false;
-    return !q || (a.name + " " + (a.buyer || "") + " " + (a.vendor || "")).toLowerCase().indexOf(q) >= 0;
+    return !q || (a.name + " " + (a.buyer || "") + " " + (a.vendor || "") + " " + supNames(a)).toLowerCase().indexOf(q) >= 0;
   });
 }
 function renderAgreements() {
@@ -2572,6 +2600,7 @@ function renderAgreement() {
   terms(a.terms, "Notable terms", "what a reader would want to know beyond the fields below", "Notable terms");
   terms(a.departures, "Departures from the vendor's standard terms", "what this buyer obtained", "Departures");
   terms(a.exceptions, "Exceptions in the vendor's favour", "where the buyer's own standard terms gave way", "Exceptions");
+  var sb = suppliersBlock(a); if (sb) kids.push(sb);
   var by = h("section", { class: "blk", "data-nav": "Field by field" }, h("h2", null, "Field by field", h("small", null, "each heading opens what vendors' public opening paper says on the point")));
   FG.forEach(function (g) {
     by.appendChild(h("div", { class: "sub-h" }, g.title));

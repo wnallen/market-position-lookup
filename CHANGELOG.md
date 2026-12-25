@@ -5,6 +5,283 @@ figures that moved. The canonical current version is the one named in `SKILL.md`
 name two working files, `references/corpus-roadmap.md` and `references/corpus-candidates.md`,
 that were not published; the candidates table in `README.md` carries their conclusions.
 
+- **v0.43.0** (2026-12-25) — signed agreements from four more public buyers, and what each
+  supplier agreed to. 403 positions, unchanged; signed-agreement cases 40 -> 45, named cases
+  and never a rate. No prevalence figure or gate moved.
+
+  - New cases: the New York OGS manufacturer umbrella contract, two Virginia VITA contracts
+    (Microsoft, Everlaw), the Sourcewell software contract (13 signed copies and their
+    proposals) and Washington DES's addendum to the NASPO master (13 signed copies).
+  - Both NASPO masters are now read copy by copy: 1,291 supplier variations with quotes,
+    the copy's own list of changes, section coverage, and which document prevails in
+    each of 44 copies. `query_market.py supplier <name>` prints one supplier's record
+    across every source, and the workbench shows it.
+  - Every variation was read at least twice and its quote matched mechanically to the
+    copy. A random sample of 150 variations was then rated blind by two readers: both
+    rated 148 accurate, one faulted 2 for leaving out a liability cap's exceptions (now
+    added), and none was found to state something the copy does not say. A summary may
+    still omit an exception or qualifier, so read the quote and the clause.
+  - The current-term NASPO solicitation was not read. The items removed as "the State's
+    wording from another edition" were tested instead against the copies: the wording
+    of each is in four other copies whose own lists of negotiated sections do not name
+    the section.
+  - The "which document prevails" entries and the eleven added Washington variations
+    were each read a second time: 14 of 44 and 4 of 11 corrected.
+  - The from-source check's corpus download now tries a busy or unreachable host again
+    (three more attempts, after 5, 20 and 60 seconds); one upstream 503 had failed the check.
+  - The entries marked "v0.43.0, step" below are the working record, oldest last.
+
+- **v0.43.0, step** (2026-12-25) — which document prevails recorded per copy; the 2016
+  solicitation read; a second accuracy reading; the four other public sources re-read.
+  45 cases as before; no prevalence figure or gate changed.
+
+  - `copy_precedence` on both NASPO masters: for each of 44 signed copies, the order of
+    documents as the copy lists it, the quoted sentence, where the supplier's or a
+    third party's attached terms rank, and any overriding sentence. The supplier lookup
+    prints it as WHICH DOCUMENT PREVAILS.
+  - The 2016 solicitation (Utah CH16012) has no limitation of liability, and the Lead
+    State answered that one could come in only as an offeror's exception. The shared
+    two-times-charges cap and its right to retain monies against claims are therefore
+    negotiated, not the State's wording from another edition as an earlier entry said;
+    the retain-monies right is now stated in the cap item of the seven copies carrying
+    it. "Follow the Sun" support is confirmed as the State's 2016 text. The current-term
+    solicitation sits on a portal that does not serve automated requests and was not
+    read, so its edition calls remain inferred.
+  - 526 variations whose summary says something was removed, replaced or limited were
+    read a second time: 33 more summaries corrected. The figure check on the 95
+    corrected earlier raised only a figure quoted from the State's text.
+  - New York OGS, Virginia VITA (two contracts), Sourcewell and Washington DES each
+    re-read against their documents. Every quote and count held. Corrected: OGS (the
+    contractor may suspend for non-payment; the protected-provisions list), Everlaw (a
+    warranty disclaimer is present; the non-payment remedy), Sourcewell (eight entries,
+    among them order termination for uncured default and Tyler's and Konica Minolta's
+    changes), Washington DES (ten entries, and eleven supplier variations added, most
+    in the CDW-G copy). The Microsoft contract needed no change.
+
+- **v0.43.0, step** (2026-12-25) — every remaining NASPO variation checked for accuracy
+  against the whole copy. 45 cases as before; no prevalence figure or gate changed.
+
+  - 1,084 variations checked (the other 213 were re-read in the two passes below): 95
+    summaries corrected, six removed. 1,291 quoted variations remain (587 and 704).
+  - The usual correction: a summary said a right or protection was removed or replaced
+    when another part of the same copy keeps it. SHI's and CDW-G's attached Microsoft and
+    Citrix terms sit under main terms that prevail; Oracle's data processing agreement
+    keeps audit, subpoena-notice and security commitments; AT&T's later sections keep
+    price guarantees and withholding of disputed charges; Kyndryl's cap excepts
+    indemnities. Others: a change recorded for all three exhibits that is in one only.
+  - Removed: six CSRA items whose wording sister copies carry with no negotiated change
+    listed (the State's text from another edition); their sections move to minor.
+  - Kept against a reader's call: the two-times-charges liability cap in ten older-master
+    copies. It is a shared form, but no unnegotiated copy carries it and the fallback
+    amount differs by supplier ($1M, $2M, $5M).
+  - One batch of 72 that came back with no findings was read again by a fresh reader, who
+    found two. Each supplier's record carries `accuracy_check`.
+
+- **v0.43.0, step** (2026-12-25) — the 187 uncovered clauses read a second time, both
+  NASPO masters. 45 cases as before; no prevalence figure or gate changed.
+
+  - A second reader read each clause before the first reviewer's note: 142 calls upheld,
+    31 upheld in part (real and unrecorded, but of arguable weight or overstated), 14
+    rejected. Eleven rejections are the State's own wording from another edition ("may
+    retain monies", "Follow the Sun" support, NIST "current version"); three are not of
+    substance (AT&T's order-number and "seek and obtain" wording, CGI's payment method).
+  - Of the 189 variations the clause review added: six removed, 13 summaries corrected, the
+    rest confirmed. Most corrections are the same slip: the summary said a protection was
+    lost when another part of the copy keeps it (SHI and Unisys keep a step-in right and a
+    click-through bar in their Microsoft terms; AT&T's Attachment A keeps its data-use
+    limits; IBM's master terms keep a use bar its SaaS exhibit narrows).
+  - Two earlier CSRA items carrying the same edition wording removed; their seven exhibit
+    clauses move from recorded to minor in `section_coverage`.
+  - 1,297 quoted variations (593 and 704). `clause_review` carries `second_reading` per
+    supplier, and its uncovered counts are after this reading.
+
+- **v0.43.0, step** (2026-12-25) — the 37 overturned PaaS and IaaS exhibit calls ruled on
+  by a third reader. 45 cases as before; no prevalence figure or gate changed.
+
+  - 32 upheld outright, 5 in part, none returned to the first reader. "In part" means the
+    change is real and unrecorded but its weight is arguable (IBM's staff-awareness
+    sentence, ESRI's test-results sentence) or the second reader overstated it (Oracle's
+    termination clause, which still makes content available during a suspension).
+  - 20 of the 21 added variations confirmed accurate; CDW-G's breach-cost item corrected:
+    the excluded compliance costs are only those under laws "not generally applicable to
+    information technology service providers".
+  - One prose note added (AT&T's PaaS exhibit also drops the subcontractor disclosure
+    duty); Oracle's two notes reworded. Each supplier's `paas_iaas_exhibits` carries
+    `third_reading`.
+
+- **v0.43.0, step** (2026-12-24) — every negotiated clause checked for unrecorded changes,
+  both NASPO masters. 45 cases as before; no prevalence figure or gate changed.
+
+  Earlier passes treated a clause as dealt with once one recorded item named it. A further
+  reader listed each change in each clause and checked every one against the recorded items.
+
+  - *2026-2036 master*: all 918 sections and exhibit clauses the copy headers list. 693
+    fully covered, 161 no change of substance, 64 with a change no item stated (7%).
+    58 quoted variations added (600).
+  - *2016 master, main terms and SaaS exhibit*: the first clause-level check of these. 461
+    clauses differ from the unnegotiated copies across 17 copies. 286 fully covered, 52 no
+    change of substance, 123 with a change no item stated (27%). 131 quoted variations
+    added (705). Kyndryl (22 of 38 clauses), Oracle (20 of 62), IBM (19 of 60) and AT&T
+    (15 of 55) account for most.
+  - 1,305 quoted variations across both masters. 21 further changes are deletions with
+    nothing to quote and are stated in prose in the new `clause_review`, which also gives
+    the counts per supplier; `supplier NAME` prints them.
+  - Left out: additions that restate the State's own wording from another edition (seven
+    "may retain monies against claims" items).
+  - This pass was read once. Its quotes and figures were checked mechanically; its
+    "covered" and "minor" verdicts were not re-read.
+
+- **v0.43.0, step** (2026-12-24) — the PaaS and IaaS exhibit calls read a second time.
+  45 cases as before; no prevalence figure or gate changed.
+
+  - A second reader re-read all 215 clauses the first had classed as already recorded (168)
+    or minor (47), reading each clause before the first reader's note. 178 calls stand; 37
+    were overturned, mostly clauses holding more than one change where the recorded item
+    stated only one. Almost all were in four copies: IBM 11, HPE 8, AT&T 8, CDW-G 2 with
+    Kyndryl 3, ESRI 3 and Oracle 2.
+  - 21 quoted variations added (574 under this master; 1,116 across both); seven further
+    changes are deletions with nothing to quote and are stated in prose under
+    `changed_not_quotable`. The counts in `paas_iaas_exhibits` are after this reading, and
+    each supplier carries `second_reading` (checked, overturned).
+  - Every "minor or extraction noise" call for Accenture, SHI, DLT, Insight, CSRA and
+    CherryRoad was confirmed.
+
+- **v0.43.0, step** (2026-12-24) — PaaS and IaaS exhibits compared under the 2016 NASPO
+  master. 45 cases as before; no prevalence figure or gate changed.
+
+  - The template copy has only the SaaS exhibit, so each copy's Exhibit 2 and Exhibit 3 was
+    compared clause by clause with the unnegotiated copies that carry them. 274 clauses
+    differ across 14 copies: 168 state a change already recorded, 59 are new, 47 are minor
+    or extraction noise. `paas_iaas_exhibits` gives the counts per supplier.
+  - 30 quoted variations added (553 under this master; 1,095 across both). Most also sit in
+    the SaaS exhibit, where they had been missed: IBM's audit right limited to financial
+    records, Oracle's encryption duties removed, AT&T's security-log duty replaced by a
+    cross-reference, HPE's U.S. data location "unless otherwise stated" in the order.
+  - Two changes have no distinctive words to quote and are stated in prose (CDW-G's
+    termination periods, Oracle's usage-information sentences).
+  - CGI and Unisys do not carry the State's exhibits; Presidio has only SaaS, Kyndryl only
+    IaaS. Each clause was classed by one reader; quotes and figures were checked
+    mechanically.
+
+- **v0.43.0, step** (2026-12-24) — every differing NASPO copy read twice. 45 cases as
+  before; no prevalence figure or gate changed.
+
+  - The 13 copies that had one reading pass were read again in full beside the template by
+    a second reader who checked each first-pass item: 43 confirmed, 6 corrected, 3 dropped,
+    24 added. The two masters now carry 1,065 quoted variations (542 and 523).
+  - *Corrections worth knowing*: Accenture's 2016 cap carves out only bodily injury or
+    death and, where a purchase order applies it, data privacy; it does not carve out the
+    indemnity. CSRA's per-record breach-cost quote came from a rationale note, not a clause;
+    it now quotes the operative clause.
+  - *Five more copy headers.* Computer Aid, Grant Street, Nava, Trace3 and World Wide
+    Technology were recorded as having no header; each has a one-line one ("Change made to
+    X.2"). All nine sections they name are recorded, so `section_coverage` now covers 26
+    copies and 854 sections. Grant Street's copy also differs in three places its header
+    does not name. This supersedes the "five differing copies with no header" statement in
+    the entry below.
+  - *Strategic Communications* (2016 master): master terms unchanged, but the signed
+    contract attaches an AWS Access Policy as Attachment E; six items quote it, including
+    AWS's exclusion of all liability to the user.
+  - Deloitte and GuideSoft (2016 master) stay at zero variations after the second reading.
+    The 30 unchanged 2026 copies were not re-read: the sentence comparison found no
+    difference in them.
+
+- **v0.43.0, step** (2026-12-24) — the NASPO copies compared one by one. 45 cases as before;
+  no prevalence figure or gate changed. Eight "adopted in N of M copies" citations in the
+  index move with the recount (55 to 56 copies; two wordings found in more copies once page
+  headers and renumbering are ignored).
+
+  - *All 80 published NASPO master agreements downloaded again* (11,225 pages with one
+    amendment-only file; 380 image-only pages read by OCR) and compared sentence by sentence
+    with an unnegotiated copy, ignoring page headers and section renumbering. The recorded
+    adoption counts reproduced from the fresh copies before anything was changed.
+  - *2026-2036 master*: 56 suppliers (RADcube is new). 30 copies carry the template unchanged;
+    26 differ. Each recorded wording now names the copies that lack it and, where a sentence
+    was paired, quotes what that copy says instead (`reads_in`): breach notice at 48 or 72
+    hours in place of 24, uptime "as described in the applicable Transaction Document".
+    `copy_headers` holds the State's own list of each copy's negotiated sections.
+  - *2016 master*: 24 copies; 4 carry "No exceptions". The State used more than one edition
+    of these terms, so a missing wording can be an edition difference: the record says so.
+  - *1,041 quoted supplier variations* across the two masters (539 and 502). The first pass
+    kept at most 14 a copy; that limit is lifted. The record's earlier statement that the
+    master has no limitation of liability holds for the template only: negotiated copies add
+    a cap, commonly the greater of twice the order or a dollar floor, or the greater of
+    $5 million and 24 months' fees.
+  - *Coverage section by section* (2026-2036 master). The State's header on 21 copies lists
+    the sections negotiated with that supplier: 845 sections and exhibit clauses in all.
+    Every one now has an outcome in `section_coverage`: 687 recorded in a quoted variation
+    that names them, 124 a small change with what changed, 29 no change found, 5 changed
+    with nothing to quote because the change is a deletion. None is left unlocated.
+  - *`supplier NAME`* prints the copy's own header, what the copy reads in place of a
+    recorded wording, each variation with its section numbers, and the sections the header
+    lists that have no quoted change; the workbench shows the same.
+
+  The variations were picked by model readers in two passes. Every quote was matched
+  mechanically against its copy and against the unnegotiated copies; where a section could
+  be located, the quote was checked to sit inside a section it names (511 of 513); every
+  figure in a summary was checked against the copy near its quote. The second pass
+  corrected four first-pass statements (Deloitte ×3, Insight ×1). "Small change" and "no
+  change found" are the readers' judgement and were not re-read. The five differing copies
+  with no header, and the 2016 master, have no section list to check against; PaaS and
+  IaaS exhibit changes under the 2016 master were not compared.
+
+- **v0.43.0, step** (2026-12-24) — a per-supplier view of the signed agreements, and the
+  Sourcewell proposals read. 45 cases as before; no figure, gate or position changed.
+
+  - *`supplier NAME`* (new command; also a Suppliers section on each master's workbench page,
+    and supplier names in its search). One party across buyers: the masters it is on, whether
+    each quoted wording was found in its own copy, its own wording, its proposal. One party
+    under several spellings is joined only through its vendor-corpus link.
+  - *New York OGS*: the 182 listed contractors are now in the record; 14 are corpus vendors
+    (Adobe, AWS, Cisco, CrowdStrike, DocuSign, Google, Microsoft, Okta, Oracle, RingCentral,
+    Splunk, Workday, Zoom, Zscaler) and `vendor NAME` points to the contract. Their copies were
+    not read: the view shows the buyer's wording and says so.
+  - *Sourcewell, all 13 contracts compared sentence by sentence* with one copy (the two scanned
+    copies by close match). Eight match, two of them stating a 2% fee; five carry changes:
+    Hyland, Konica Minolta, Precision Task Group, Tyler and GTY (Euna). 26 variations are now
+    quoted, up from 7: four of the five replace the contract's defect and fitness warranties
+    with their own, Tyler and GTY bring in their own agreement, GTY adds an exit for
+    convenience at half the remaining fees, Konica Minolta adds a consequential-damages
+    exclusion.
+  - *Sourcewell proposals*: 191 quoted commitments from the 13 proposals (warranty, service
+    levels, support, data protection, generative AI, payment, own agreement, discount, price
+    changes, administrative fee). Six suppliers uploaded a redline; its content is not
+    published, so only what reached the contract text is known.
+  - *Washington DES*: each partial match now names the copies that lack the wording; one new
+    variation (Unisys: recovery objectives open to change by purchase order).
+
+  The proposal answers were extracted by three model readers working from OCR text, one pass
+  each, then reviewed; every quote was matched mechanically against the OCR text. They are
+  the suppliers' own statements, rank below the contract, and several describe a reseller's
+  third-party product. Proposal sections outside line items 53-80 were not read.
+
+- **v0.43.0, step** (2026-12-24) — signed agreements: four new public buyers, 40 to 45 cases.
+  No figure, gate or position changed; 21 `vendor-*` positions gained cases under SIGNED
+  AGREEMENTS and `vendor Microsoft` now has WHAT THEY SIGNED. Named cases, never a rate.
+
+  - *New York OGS*, the manufacturer umbrella contract (Award 22802): a buyer-drafted master.
+    OGS publishes the form with the contractor's name blank and lists 182 contractors on it;
+    no executed copy was read, so nothing is counted across copies. Scored for the cloud lot,
+    where the cap rises with the data's risk class.
+  - *Virginia VITA × Microsoft* (Enterprise Agreement, VA-230825-MCS): the vendor's own
+    agreement with a two-item amendment. Two departures quoted: public records carved out of
+    confidentiality, and licence audits under the State's IT policies.
+  - *Virginia VITA × Everlaw* (SaaS contract, VA-221206-EI): the State's own paper. Cap of
+    twice the contract value per incident, 48-hour incident notice, exit on 30 days.
+  - *Sourcewell* software contract (RFP 060624): 13 signed copies compared. The contract leaves
+    software terms to the supplier's agreement with each buyer, so most fields are absent;
+    seven variations are quoted from five suppliers' copies (Konica Minolta, Hyland, Precision
+    Task Group, GTY, Tyler).
+  - *Washington DES* addendum to the NASPO cloud master (contract 12425): 13 signed copies
+    compared. It adds a generative AI section, 72-hour incident notice and a bar on training
+    without written authorization; fields the master agreement governs are scored unclear.
+
+  Read once, by one reader; every quote was matched mechanically against the text of its
+  source and `adopted_in` counts are floors. The VITA contracts and two Sourcewell copies are
+  scans read through OCR. New keys (`supplier_variations`, `published_as`, `contra_source`,
+  `master_agreement`, `adopted_in` on a notable term) are described in the file's header.
+  *Not done:* VITA's portal was listed only in part (112 contract pages); Sourcewell's other
+  solicitations and OGS's other awards were not listed.
 - **v0.42.0** (2026-12-25) — GSA agreements: fragments out of the frame, and the corpus vendors
   paired. 403 positions, unchanged. Only `gsa-csa-2026` moved, from 300 agreements to 287.
 

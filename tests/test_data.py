@@ -371,6 +371,43 @@ class FromSource(unittest.TestCase):
         self.assertEqual(rebuilt, shipped)
 
 
+class FetchRetry(unittest.TestCase):
+    """The corpus download tries a busy host again and gives up at once on anything else."""
+
+    def _run(self, outcomes):
+        import importlib.util
+        import urllib.error
+        from unittest import mock
+        spec = importlib.util.spec_from_file_location("fetch_raw_corpora",
+                                                      os.path.join(SCRIPTS, "fetch_raw_corpora.py"))
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        calls, waits = [], []
+
+        def opener(req, timeout=None):
+            o = outcomes[len(calls)]
+            calls.append(o)
+            if isinstance(o, int):
+                raise urllib.error.HTTPError(req.full_url, o, "x", None, None)
+            return contextlib.closing(io.BytesIO(o))
+
+        with mock.patch.object(mod.urllib.request, "urlopen", opener), \
+                contextlib.redirect_stderr(io.StringIO()):
+            try:
+                return mod.get("https://example.invalid/a", sleep=waits.append), len(calls), waits
+            except urllib.error.HTTPError as e:
+                return e.code, len(calls), waits
+
+    def test_busy_host_is_tried_again(self):
+        self.assertEqual(self._run([503, 503, b"ok"]), (b"ok", 3, [5, 20]))
+
+    def test_gives_up_after_the_last_wait(self):
+        self.assertEqual(self._run([503] * 4), (503, 4, [5, 20, 60]))
+
+    def test_not_found_is_not_retried(self):
+        self.assertEqual(self._run([404, b"ok"]), (404, 1, []))
+
+
 class SideLayers(unittest.TestCase):
     """Layers that sit BESIDE the statistics — signed agreements, drafting precedents — must
     never leak into them, and the declared (floor) corpus must never read as an estimate."""

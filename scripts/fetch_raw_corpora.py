@@ -24,6 +24,8 @@ import json
 import os
 import re
 import sys
+import time
+import urllib.error
 import urllib.request
 import zipfile
 
@@ -35,10 +37,28 @@ UA = "market-position-lookup-rebuild-check"
 MAX_UNPACKED = 2 * 1024 ** 3   # the largest corpus unpacks to a small fraction of this
 
 
-def get(url, accept=None):
+RETRY_STATUS = {429, 500, 502, 503, 504}
+RETRY_WAITS = (5, 20, 60)      # seconds before the second, third and fourth attempt
+
+
+def get(url, accept=None, waits=RETRY_WAITS, sleep=time.sleep):
+    """The body at `url`. A host that is busy or unreachable is tried again after each wait;
+    any other error (a 404, a refused request) is raised at once."""
     req = urllib.request.Request(url, headers={"User-Agent": UA, **({"Accept": accept} if accept else {})})
-    with urllib.request.urlopen(req, timeout=300) as r:
-        return r.read()
+    for wait in (*waits, None):
+        try:
+            with urllib.request.urlopen(req, timeout=300) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            if wait is None or e.code not in RETRY_STATUS:
+                raise
+            why = f"HTTP {e.code}"
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+            if wait is None:
+                raise
+            why = str(getattr(e, "reason", e))
+        print(f"retrying in {wait}s ({why}): {url}", file=sys.stderr)
+        sleep(wait)
 
 
 def head_commit(repo, ref):

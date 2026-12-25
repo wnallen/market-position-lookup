@@ -522,6 +522,12 @@ select.pick { font: inherit; font-weight: 600; color: inherit; }
 .lede { font-family: var(--serif); font-size: clamp(1.625rem, 3.6vw, 2.375rem); line-height: 1.12; font-weight: 600; text-wrap: balance; max-width: 24ch; letter-spacing: -.02em; }
 .intro .hyp { max-width: 62ch; font-size: 1rem; }
 .ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+/* five cards never leave one alone on a row: five abreast, then three over two, then two pairs over one across */
+@media (min-width: 1100px) { .ways:has(> :nth-child(5):last-child) { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (min-width: 780px) and (max-width: 1099px) { .ways:has(> :nth-child(5):last-child) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .ways:has(> :nth-child(5):last-child) > * { grid-column: span 2; } .ways:has(> :nth-child(5):last-child) > :nth-child(n+4) { grid-column: span 3; } }
+@media (min-width: 504px) and (max-width: 779px) { .ways:has(> :nth-child(5):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ways > :nth-child(5):last-child { grid-column: 1 / -1; } }
 .way { display: grid; gap: 4px; align-content: start; background: var(--surface); border: 1px solid transparent; border-radius: 12px; padding: 14px 16px;
   text-decoration: none; color: var(--ink); text-align: left; transition: border-color .12s ease, transform .12s ease; }
 @media (hover: hover) { .way:hover { border-color: var(--pencil); } }
@@ -638,6 +644,8 @@ table.grid th[aria-sort="ascending"] button::after { content: " ↑"; }
   .icon-btn { width: 44px; } .ask > kbd { top: 12px; }
   .row, .srow, .xrow, .pal-i, .gh, .lk, .rung { min-height: 44px; }
   .qa::after { content: ""; position: absolute; inset: -11px; }
+  .doc .dn, .doc footer a, .doc footer .btn.quiet { min-height: 44px; display: inline-flex; align-items: center; }
+  .doc { gap: 0; padding: 6px 0; } .doc footer { gap: 0 20px; }
   .back, .gopen, .pager a, details summary { padding-block: 10px; }
   .hit .alt button { padding-block: 8px; }
 }
@@ -1190,6 +1198,10 @@ function renderNav() {
   if ((D.agreements || []).length) items.push(["agreements", "Signed deals", v === "agrs" || v === "agr" || v === "cmp" || v === "moves"]);
   items.push(["sources", "Sources", v === "sources" || v === "source" || v === "doc"]);
   items.forEach(function (it) { el.appendChild(h("a", { href: "#" + it[0], "aria-current": it[2] ? "page" : null }, it[1])); });
+  /* on a phone the bar scrolls: the section one is in is brought into view */
+  var cur = el.querySelector('[aria-current="page"]');
+  if (cur) { var nb = el.getBoundingClientRect(), cb = cur.getBoundingClientRect();
+    if (cb.right > nb.right - 28 || cb.left < nb.left) el.scrollLeft += cb.left - nb.left - (nb.width - cb.width) / 2; }
 }
 function rowFor(p, name) {
   var s = p.strata.all, c = corpus(p);
@@ -1302,6 +1314,17 @@ function palItem(href, title, sub, big, small, onclick) {
   return h("a", { class: "pal-i" + (onclick ? " act" : ""), href: href, role: "option", "aria-selected": "false", onclick: onclick || null },
     h("span", null, title, sub ? h("small", null, sub) : null), big || small ? h("span", { class: "r num" }, big ? h("b", null, big) : null, big && small ? " " : null, small || null) : null);
 }
+/* the sections of the page: listed when the box is empty, and found by name when it is not */
+function places() {
+  var out = [["#deal-sheet", "Deal sheet", "“" + store.cur + "”: " + sheet.length + (sheet.length === 1 ? " issue" : " issues")],
+    ["#intake", "Paste an issues list", "one issue per line, matched to the index in one pass"]];
+  if ((D.vendors || []).length) out.push(["#vendors", "Counterparties", D.vendors.length + " vendors' public terms, read against the market", "vendors"]);
+  if ((D.agreements || []).length) out.push(["#agreements", "Signed deals", "executed contracts, field by field", "agreements"],
+    ["#moves", "What moved in signing", "opening paper beside the signed text"]);
+  out.push(["#sources", "Sources", "where the numbers come from, and the documents behind them", "corpus corpora datasets documents"]);
+  out.push(["#browse", "Provisions", "the map of every provision measured", "map"]);
+  return out;
+}
 function renderPal() {
   var q = qEl.value.trim(), el = palEl, MAXP = 8;
   el.textContent = "";
@@ -1309,13 +1332,7 @@ function renderPal() {
   if (!q) {
     var rec = prefs.recent.map(function (x) { return [x, recentItem(x)]; }).filter(function (x) { return x[1]; });
     if (rec.length) { head("Recently opened", "kept in this browser only"); rec.forEach(function (x) { el.appendChild(palItem("#" + x[0], x[1][0], x[1][1], "", x[1][2])); }); }
-    head("Go to");
-    el.appendChild(palItem("#deal-sheet", "Deal sheet", "“" + store.cur + "”: " + sheet.length + (sheet.length === 1 ? " issue" : " issues")));
-    el.appendChild(palItem("#intake", "Paste an issues list", "one issue per line, matched to the index in one pass"));
-    if ((D.vendors || []).length) el.appendChild(palItem("#vendors", "Counterparties", D.vendors.length + " vendors' public terms, read against the market"));
-    if ((D.agreements || []).length) { el.appendChild(palItem("#agreements", "Signed deals", "executed contracts, field by field"));
-      el.appendChild(palItem("#moves", "What moved in signing", "opening paper beside the signed text")); }
-    el.appendChild(palItem("#sources", "Sources", "where the numbers come from, and the documents behind them"));
+    head("Go to"); places().forEach(function (x) { el.appendChild(palItem(x[0], x[1], x[2])); });
   } else {
     var ql = q.toLowerCase(), named = null;
     /* "salesforce liability cap": a vendor's name with a provision after it searches the provision and offers the vendor's page */
@@ -1325,7 +1342,10 @@ function renderPal() {
     var found = findProvisions(pq), vis = found.vis, gap = gapOf(pq), tops = topicsFor(found.q);
     var vs = named ? [named[0]] : q.length < 2 ? [] : (D.vendors || []).filter(function (v) { return v.name.toLowerCase().indexOf(ql) >= 0; });
     if (!vs.length && q.length > 4) { var vfix = null, vd = 3; (D.vendors || []).forEach(function (v) { var d = editDistance(ql, v.name.toLowerCase(), 2); if (d < vd) { vd = d; vfix = v; } }); if (vfix) vs = [vfix]; }
-    if (found.fixed) el.appendChild(h("div", { class: "pal-fix" }, "Nothing matches “" + pq + "”. Showing ", h("b", null, found.fixed), "."));
+    /* a section's own name opens the section, ahead of any provision spelt like it */
+    var plc = ql.length < 3 ? [] : places().filter(function (x) { return (" " + x[1] + " " + (x[3] || "")).toLowerCase().indexOf(" " + ql) >= 0; });
+    if (plc.length) { head("Go to"); plc.forEach(function (x) { el.appendChild(palItem(x[0], x[1], x[2])); }); }
+    if (found.fixed && !plc.length) el.appendChild(h("div", { class: "pal-fix" }, "Nothing matches “" + pq + "”. Showing ", h("b", null, found.fixed), "."));
     var ag = q.length < 3 ? [] : (D.agreements || []).filter(function (a) { return (a.name + " " + (a.buyer || "") + " " + (a.vendor || "") + " " + supNames(a)).toLowerCase().indexOf(ql) >= 0; });
     if (gap) el.appendChild(gapNote(gap, vis.length > 0));
     if (vis.length) {
@@ -1344,7 +1364,7 @@ function renderPal() {
     if (srcs.length) { head("Sources"); srcs.slice(0, 4).forEach(function (k) { var c = D.corpora[k]; el.appendChild(palItem("#s/" + k, c.short || c.name, c.measurement + " · " + c.n + " documents")); }); }
     if (dcs.length) { head("Agreements read", dcs.length > 6 ? "first 6 of " + dcs.length : null);
       dcs.slice(0, 6).forEach(function (d) { el.appendChild(palItem("#d/" + d.k, docName(d), docTitle(d) || D.corpora[d.c].name, "", d.d || "")); }); }
-    if (!vis.length && !tops.length && !vs.length && !ag.length && !gap && !srcs.length && !dcs.length) el.appendChild(h("div", { class: "empty", style: "padding:14px 10px" }, h("b", null, "Nothing in the index matches “" + q + "”."),
+    if (!vis.length && !tops.length && !vs.length && !ag.length && !gap && !srcs.length && !dcs.length && !plc.length) el.appendChild(h("div", { class: "empty", style: "padding:14px 10px" }, h("b", null, "Nothing in the index matches “" + q + "”."),
       "There is no empirical basis here for a market claim on this. Say so rather than improvise one; any view you add is professional judgement, labelled as such."));
   }
   var nres = el.querySelectorAll(".pal-i").length;
@@ -1864,6 +1884,13 @@ function docTitle(d) { return d.t ? calmText(d.t) : ""; }
 function docMeta(d) {
   return [d.d ? "filed " + d.d : "", d.g && d.g !== "multiple" ? d.g + " law" : "", d.x || ""].filter(Boolean).join(" · ");
 }
+/* the filter names only what these rows carry: a list with no governing law on it does not offer one */
+function filterBy(ds, first) {
+  var by = first.slice();
+  if (ds.some(function (d) { return d.g; })) by.push("governing law");
+  if (ds.some(function (d) { return d.d; })) by.push("year");
+  return "Filter by " + (by.length > 1 ? by.slice(0, -1).join(", ") + " or " + by[by.length - 1] : by[0]);
+}
 function docText(d) { return (docName(d) + " " + (d.t || "") + " " + (d.g || "") + " " + (d.d || "")).toLowerCase(); }
 function csvCell(v) { v = String(v == null ? "" : v); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; }
 function docRow(d, quote, c) {
@@ -1900,7 +1927,7 @@ function docsBlock(p, c) {
   if (kinds.indexOf(st.dcall) < 0) st.dcall = kinds[0];
   var rows = l[st.dcall].map(function (r) { return Array.isArray(r) ? { d: X.docs[r[0]], q: r[1] } : { d: X.docs[r], q: "" }; });
   var lst = listOf(rows, function (r) { return docText(r.d) + " " + r.q.toLowerCase(); }, function (r) { return docRow(r.d, r.q, c); },
-    { noun: rows.length === 1 ? "agreement" : "agreements", placeholder: "Filter by filer, wording, governing law or year" });
+    { noun: rows.length === 1 ? "agreement" : "agreements", placeholder: filterBy(rows.map(function (r) { return r.d; }), rows.some(function (r) { return r.q; }) ? ["filer", "wording"] : ["filer"]) });
   var total = kinds.reduce(function (n, k) { return n + l[k].length; }, 0);
   var csv = function () {
     var out = [["Provision", "Call", "Filer", "Title", "Filed", "Governing law", "Wording", "Filed document"].map(csvCell).join(",")];
@@ -1929,7 +1956,8 @@ function renderDoc() {
   var found = by.p.concat(by.c);
   var facts = [["Filed", d.d], ["Governing law", d.g], ["Agreement dated", d.y], ["Exhibit", d.x]].filter(function (x) { return x[1]; });
   return h("div", { class: "pane-in" },
-    h("div", { class: "head" }, h("a", { class: "back", href: "#s/" + d.c }, "← " + (c.short || c.name)),
+    h("div", { class: "head" }, st.dfrom && P[st.dfrom] ? h("a", { class: "back", href: "#" + st.dfrom }, "← " + shortDesc(P[st.dfrom]))
+        : h("a", { class: "back", href: "#s/" + d.c }, "← " + (c.short || c.name)),
       h("div", { class: "tags" }, h("a", { class: "tag", href: "#s/" + d.c }, c.name), kindTag(c)),
       h("h1", { class: "title" }, docName(d)), docTitle(d) ? h("p", { class: "hyp" }, docTitle(d)) : null),
     facts.length ? h("div", { class: "facts" }, facts.map(function (x) { return h("div", { class: "fact" }, h("span", null, x[0]), h("b", { class: "num" }, String(x[1]))); })) : null,
@@ -2003,7 +2031,7 @@ function renderSource() {
     var X = docsData(), mine = X.docs.filter(function (d) { return d.c === cid; }).sort(function (a, b) { return (b.d || "") < (a.d || "") ? -1 : (b.d || "") > (a.d || "") ? 1 : 0; });
     var lst = listOf(mine, docText, function (d) {
       return h("a", { class: "lk", href: "#d/" + d.k }, h("span", null, docName(d), h("small", null, docTitle(d) || docMeta(d))), h("span", { class: "r num" }, d.d || "")); },
-      { noun: "agreements", placeholder: "Filter by filer, title, governing law or year", step: 15 });
+      { noun: "agreements", placeholder: filterBy(mine, mine.some(function (d) { return d.t; }) ? ["filer", "title"] : ["filer"]), step: 15 });
     kids.push(h("section", { class: "blk", "data-nav": "Documents" }, h("h2", null, "The documents", h("small", null, "each opens to what the reader found in it, with the wording and the filed text")),
       h("div", { class: "docbar" }, lst.bar), h("div", { class: "links" }, lst.box)));
   }
@@ -3017,7 +3045,9 @@ function route() {
   else if (hsh.slice(0, 8) === "compare/") { st.view = "cmp"; st.cmp = hsh.slice(8).split(","); }
   else if (hsh === "sources") st.view = "sources";
   else if (hsh.slice(0, 2) === "s/" && has(D.corpora, hsh.slice(2))) { st.view = "source"; st.sid = hsh.slice(2); }
-  else if (hsh.slice(0, 2) === "d/" && docsData().byKey[hsh.slice(2)]) { st.view = "doc"; st.did = hsh.slice(2); remember(hsh); }
+  else if (hsh.slice(0, 2) === "d/" && docsData().byKey[hsh.slice(2)]) { /* opened from a provision's list, the document leads back to that provision; from anywhere else, to its source */
+    st.dfrom = was === "pos" && prev && P[prev] ? prev : was === "doc" && st.did === hsh.slice(2) ? st.dfrom : null;
+    st.view = "doc"; st.did = hsh.slice(2); remember(hsh); }
   else if (P[hsh]) {
     st.view = "pos"; st.pid = hsh; remember(hsh);
     /* a filtered map follows the open position into its lens, so the row is there and marked */

@@ -5,6 +5,22 @@ figures that moved. The canonical current version is the one named in `SKILL.md`
 name two working files, `references/corpus-roadmap.md` and `references/corpus-candidates.md`,
 that were not published; the candidates table in `README.md` carries their conclusions.
 
+- **v0.44.2** (2026-12-25) — workbench: seven fixes to the v0.44.0 pages, found by rendering
+  them at phone and desktop widths. No count, gate or call moved; the index is untouched.
+
+  - Phone: the section one is in is scrolled into view in the top bar (Sources sat off-screen,
+    so its pages showed no marked tab).
+  - A documents filter names only what its rows carry: a list with no governing law on it (the
+    595 merger agreements, for one) no longer offers to filter by it.
+  - Touch: a document's name, "Filed document" and "Copy with source" are 44px targets.
+  - Overview: the five cards no longer leave one alone on a row (five abreast, three over two,
+    or two pairs over one across, by width).
+  - Search: a section's name ("sources", "counterparties", "deal sheet") opens the section,
+    ahead of provisions spelt like it.
+  - A document opened from a provision's list leads back to that provision; opened any other
+    way, to its source as before.
+  - Checked, not changed: the title "Tavus oroer form" is the filing's own spelling.
+
 - **v0.44.1** (2026-12-25) — workbench corrections. No count, gate or call moved.
 
   - The Markdown deal sheet no longer carries markup typed into a note or a deal's name

@@ -230,14 +230,23 @@ def _status(r, key):
 def counted():
     """The first reading as counted: with the calls a linked page resolved (gsa_links.py) put in."""
     import gsa_links
+    import gsa_frame
     doc = _load(READINGS)
-    doc["readings"] = gsa_links.apply(doc["readings"])
+    out = gsa_frame.exclusions(doc["readings"])          # screened on the file alone, before any linked page
+    doc["readings"] = gsa_links.apply([r for r in doc["readings"] if r["sha256"] not in out])
+    doc["excluded"] = out
+    return doc
+
+
+def second_counted(first):
+    doc = _load(SECOND)
+    doc["readings"] = [r for r in doc["readings"] if r["sha256"] not in first["excluded"]]
     return doc
 
 
 def audit():
     first = counted()
-    second = _load(SECOND)
+    second = second_counted(first)
     one = {r["manufacturer"]: r for r in first["readings"]}
     fields = {}
     for key in FIELDS:
@@ -265,7 +274,8 @@ def audit():
            "rule": {"pair_agreement": PAIR_AGREEMENT, "min_compared": MIN_COMPARED,
                     "positive_agreement": POSITIVE_AGREEMENT, "min_found": MIN_FOUND,
                     "min_decided": MIN_DECIDED},
-           "frame": len(frame()), "sample": len(first["readings"]), "read_twice": len(second["readings"]),
+           "frame": len(frame()), "excluded": len(first["excluded"]),
+           "fragments": sum(e["why"] == "fragment" for e in first["excluded"].values()), "sample": len(first["readings"]), "read_twice": len(second["readings"]),
            "reader_models": {"first": first["reader_models"], "second": second["reader_models"]},
            "quotes_not_found": {"first": sum(len(r["quotes_not_found"]) for r in first["readings"]),
                                 "second": sum(len(r["quotes_not_found"]) for r in second["readings"])},
@@ -283,7 +293,9 @@ def build(into):
         a = json.load(fh)
     if not a["indexable"]:
         sys.exit("no field passed the check: no corpus")
+    import gsa_frame
     readings = counted()["readings"]
+    paired = gsa_frame.pairs()
     with open(into or INDEX) as fh:
         known = yaml.safe_load(fh)["positions"]
     n, positions = len(readings), {}
@@ -312,6 +324,7 @@ def build(into):
                           + (f" {f['resolved_from_linked_page']} of the calls were undecided on the file and rest "
                              "on the page the file links to, as the manufacturer publishes it today: not the "
                              "version GSA approved." if f.get("resolved_from_linked_page") else "")
+                          + gsa_frame.pair_note(key, paired)
                           + (" GSA's clause for supplier agreements (GSAR 552.212-4(w)) overrides this term for "
                              "every supplier: the low rate is the regulation's doing, not a concession."
                              if key in FEDERAL_RULE else "")),
@@ -349,7 +362,11 @@ def build(into):
             "MODEL-READ with no expert labels. The check is a second, blind reader of a different model on "
             f"{a['read_twice']} of the {n}: a field is indexed at {PAIR_AGREEMENT:.0%} agreement on at least "
             f"{MIN_COMPARED} calls both readers decided. It is an upper bound on accuracy.",
-            f"WHOLE FRAME: all {n} files with a text layer and at most {MAX_WORDS} words. A seeded sample of "
+            f"WHOLE FRAME: {a['frame']} files have a text layer and at most {MAX_WORDS} words and all were read. "
+            f"{a['excluded']} are in no figure (data/gsa-csa-frame-exclusions.yaml): {a['fragments']} fragments, "
+            f"in which the reading leaves {gsa_frame.FRAGMENT_AT} or more of {len(gsa_frame.SCREEN_FIELDS)} terms "
+            f"undecided because they sit in a document the file does not hold, and "
+            f"{a['excluded'] - a['fragments']} that is not customer terms. A seeded sample of "
             f"{SAMPLE} was read and indexed first; the rest were read under rules fixed before they were opened. "
             "The intervals are computed as for a sample and so overstate sampling error for this list; reader "
             "error, which they do not measure, is what remains.",
@@ -358,7 +375,10 @@ def build(into):
             "deletes (automatic renewal, termination, suspension) is absent or unclear though the "
             "manufacturer's own text has it.",
             "Population: manufacturers on one reseller's GSA schedule that are not in the vendor corpus. The "
-            "forty-one that are were read as named cases (vendor_gsa.py) and are not counted here.",
+            "forty-one that are were read as named cases (vendor_gsa.py) and are not counted here. "
+            f"{len(paired['vendors'])} of them are a whole agreement beside a corpus record; each position says "
+            "how many of those have the term on both sides, on one, or on neither "
+            "(data/gsa-paired-vendors.yaml). Counts of named cases, never a rate.",
             "Federal paper. GSAR 552.212-4(w) overrides automatic renewal, unilateral change and binding "
             "arbitration for every supplier. Do not read these rates as what a commercial customer obtains.",
             "Compare with the vendor-* twin only loosely: those are the vendors' public commercial terms."],

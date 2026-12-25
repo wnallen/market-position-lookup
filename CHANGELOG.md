@@ -5,6 +5,31 @@ figures that moved. The canonical current version is the one named in `SKILL.md`
 name two working files, `references/corpus-roadmap.md` and `references/corpus-candidates.md`,
 that were not published; the candidates table in `README.md` carries their conclusions.
 
+- **v0.42.0** (2026-12-25) — GSA agreements: fragments out of the frame, and the corpus vendors
+  paired. 403 positions, unchanged. Only `gsa-csa-2026` moved, from 300 agreements to 287.
+
+  - Rules committed before any figure was recomputed (`scripts/gsa_frame.py`). What had been seen:
+    the number of undecided terms per file, which is 0 to 5 in 288 files and 9 to 17 in twelve.
+  - Fragments: a file whose first reading leaves 9 or more of eighteen fixed terms undecided. Twelve
+    files, 366 to 19,688 words: order forms, riders and product terms whose agreement sits
+    elsewhere. Not customer terms: one file, named and not found by rule, the manufacturer's channel
+    partnership agreement with the reseller. All 13 are listed in
+    `data/gsa-csa-frame-exclusions.yaml` and keep their readings.
+  - Effect: no rate moves by more than half a point, since an undecided file was already out of
+    each denominator. The undecided counts fall: liability cap 12 to 3, warranty disclaimer 9 to 0,
+    quantified SLA 48 to 38, termination for convenience 78 to 69. Read twice: 77 of the 287. All
+    eighteen fields and the same six value positions still pass. Kinds of paper: 44 rider, 224
+    federalized, 19 commercial-form. Termination by source: not granted 162, by citation 64, own
+    text 44 of 270. One of the four linked-page calls was on the excluded file; three remain.
+  - Pairs (`data/gsa-paired-vendors.yaml`): 30 corpus vendors have a whole GSA-approved agreement
+    beside a corpus record. Field by field, in both / in neither / public terms only / federal
+    paper only: automatic renewal 0 / 11 / 13 / 0; binding arbitration 0 / 23 / 6 / 0; class action
+    waiver 0 / 24 / 5 / 0; unilateral amendment 11 / 4 / 10 / 4; publicity 6 / 12 / 10 / 2; DPA 19 /
+    1 / 8 / 1; IP indemnity 22 / 1 / 6 / 1; quantified SLA 5 / 11 / 7 / 1; liability cap and warranty
+    disclaimer 30 / 0 / 0 / 0. Each federal position carries its line. Named cases read once: counts
+    and names, never a rate. A term 'dropped' where the federal file is thinner (DPA, SLA, breach
+    notice) often sits at an address outside the file.
+
 - **v0.41.0** (2026-12-24) — GSA agreements: the linked service level and data processing pages. 403
   positions, unchanged. Four calls in `gsa-csa-2026` resolved; nothing else moved.
 

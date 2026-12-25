@@ -1288,10 +1288,30 @@ class NdaCorpus(unittest.TestCase):
         drawn = g.drawn()
         self.assertEqual(drawn[:g.SAMPLE], g.sample())
         self.assertEqual(len(drawn), len(g.frame()))
-        self.assertEqual(sorted(r["sha256"] for r in first["readings"]), sorted(m["sha256"] for m in drawn))
+        import gsa_frame as gf
+        self.assertEqual(sorted(r["sha256"] for r in on_file["readings"]), sorted(m["sha256"] for m in drawn))
+        # out of the frame: fragments by the fixed screen on the file's own reading, and the one named file
+        out = gf.exclusions(on_file["readings"])
+        self.assertEqual(first["excluded"], out)
+        with open(gf.EXCLUDED) as f:
+            self.assertEqual({x["sha256"] for x in yaml.safe_load(f)["files"]}, set(out))
+        for r in on_file["readings"]:
+            n_und = sum((r["fields"].get(k) or {}).get("status") == "unclear" for k in gf.SCREEN_FIELDS)
+            self.assertEqual(r["sha256"] in out, n_und >= gf.FRAGMENT_AT or r["sha256"] in gf.NOT_CUSTOMER_TERMS)
+        self.assertEqual(sorted(r["sha256"] for r in first["readings"]),
+                         sorted(m["sha256"] for m in drawn if m["sha256"] not in out))
+        self.assertEqual((a["excluded"], a["frame"]), (len(out), len(drawn)))
+        # the paired vendors: recomputed from the named cases and the corpus records; counts, never a rate
+        with open(gf.PAIRS) as f:
+            pd = yaml.safe_load(f)
+        self.assertEqual({k: pd[k] for k in ("vendors", "fields")}, gf.pairs())
+        self.assertFalse(set(pd["vendors"]) & {r["manufacturer"] for r in on_file["readings"]})
+        for v in pd["fields"].values():
+            self.assertEqual(sum(v["counts"].values()), pd["pairs"])
         self.assertEqual(len(g.twice()), g.SECOND_SAMPLE + g.SECOND_REST)
         self.assertEqual(sorted(r["sha256"] for r in second["readings"]),
                          sorted(m["sha256"] for m in g.twice()))
+        second = g.second_counted(first)
         self.assertFalse(set(first["reader_models"]) & set(second["reader_models"]))
         for r in first["readings"] + second["readings"]:
             self.assertEqual(r["quotes_not_found"], [], r["manufacturer"])
@@ -1319,7 +1339,7 @@ class NdaCorpus(unittest.TestCase):
         # the value fields and the kinds of paper: recomputed from the readings and the committed tags
         self.assertEqual(a["values"], gd.audit_values(first["readings"], second["readings"]))
         tg = gd.tags()
-        self.assertEqual(set(tg), set(one))
+        self.assertEqual(set(tg), {m["sha256"] for m in drawn})
         self.assertEqual({t["paper"] for t in tg.values()}, set(gd.KINDS))
         for k, f in a["values"].items():
             if f["indexable"]:
@@ -1329,7 +1349,7 @@ class NdaCorpus(unittest.TestCase):
         src = mine["gsa-csa-customer-tfc-source"]["strata"]["all"]
         calls = [gd.tfc_source(r, tg) for r in first["readings"]]
         self.assertEqual(src["counts"], {c: calls.count(c) for c in src["counts"]})
-        self.assertEqual(src["n"] + src["unclear_excluded"], len(drawn))
+        self.assertEqual(src["n"] + src["unclear_excluded"], len(first["readings"]))
         for key in a["indexable"]:
             st = mine[f"gsa-csa-{key.replace('_', '-')}"]["strata"]
             parts = [st[f"paper-{k}"] for k in gd.KINDS]
@@ -1338,7 +1358,7 @@ class NdaCorpus(unittest.TestCase):
         for key in a["indexable"]:
             st = mine[f"gsa-csa-{key.replace('_', '-')}"]["strata"]["all"]
             self.assertEqual((st["present"], st["absent"]), (a["fields"][key]["present"], a["fields"][key]["absent"]))
-        self.assertEqual(IX["corpora"][g.CORPUS_ID]["n_documents"], len(drawn))
+        self.assertEqual(IX["corpora"][g.CORPUS_ID]["n_documents"], len(first["readings"]))
 
     def test_federal_positions_answer_only_when_asked_for_by_name(self):
         """A plain term never lists a GSA position among its candidates; the corpus's own word

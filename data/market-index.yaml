@@ -1962,11 +1962,11 @@ corpora:
   gsa-csa-2026:
     name: GSA-approved Commercial Supplier Agreements (Carahsoft schedule), 2026
     measurement: model-extracted
-    citation: The 300 readable supplier agreements (text layer, at most 45000 words) Carahsoft Technology Corp.
+    citation: The 287 readable supplier agreements (text layer, at most 45000 words) Carahsoft Technology Corp.
       publishes as approved by GSA for its Multiple Award Schedule contract (data/vendor-gsa-candidates.yaml), read
       under references/vendor-second-reading-rubric.md; two readers compared in data/gsa-csa-reader-audit.json
     license: facts extracted from publicly posted agreements; quotes are brief excerpts for audit
-    n_documents: 300
+    n_documents: 287
     contract_type: software and cloud manufacturers' supplier agreements as approved for federal buyers
     fields_passed: 24
     fields_failed:
@@ -1974,33 +1974,36 @@ corpora:
     - output_ip_indemnity
     - model_deprecation_notice
     strata_definitions:
-      all: All 300 agreements; each rate is over the files that decide the term
-      paper-rider: 'The 47 files that carry a government rider over the manufacturer''s terms (a pattern match on
+      all: All 287 agreements; each rate is over the files that decide the term
+      paper-rider: 'The 44 files that carry a government rider over the manufacturer''s terms (a pattern match on
         the text: data/gsa-csa-file-tags.yaml)'
-      paper-federalized: 'The 230 files with no rider whose terms are written for a federal buyer (a pattern match
+      paper-federalized: 'The 224 files with no rider whose terms are written for a federal buyer (a pattern match
         on the text: data/gsa-csa-file-tags.yaml)'
-      paper-commercial-form: 'The 23 files that are the manufacturer''s commercial paper as it stands (a pattern
+      paper-commercial-form: 'The 19 files that are the manufacturer''s commercial paper as it stands (a pattern
         match on the text: data/gsa-csa-file-tags.yaml)'
     values_withheld:
     - breach_notification_hours
     - renewal_notice_days
     - sla_max_credit_pct
     calibration_notes:
-    - 'MODEL-READ with no expert labels. The check is a second, blind reader of a different model on 80 of the 300:
+    - 'MODEL-READ with no expert labels. The check is a second, blind reader of a different model on 77 of the 287:
       a field is indexed at 90% agreement on at least 15 calls both readers decided. It is an upper bound on accuracy.'
-    - 'WHOLE FRAME: all 300 files with a text layer and at most 45000 words. A seeded sample of 120 was read and
-      indexed first; the rest were read under rules fixed before they were opened. The intervals are computed as
-      for a sample and so overstate sampling error for this list; reader error, which they do not measure, is what
-      remains.'
+    - 'WHOLE FRAME: 300 files have a text layer and at most 45000 words and all were read. 13 are in no figure (data/gsa-csa-frame-exclusions.yaml):
+      12 fragments, in which the reading leaves 9 or more of 18 terms undecided because they sit in a document the
+      file does not hold, and 1 that is not customer terms. A seeded sample of 120 was read and indexed first; the
+      rest were read under rules fixed before they were opened. The intervals are computed as for a sample and so
+      overstate sampling error for this list; reader error, which they do not measure, is what remains.'
     - 'RIDERS: many files put a reseller''s government rider over the manufacturer''s terms. The rubric has no rule
       for this; readers scored the position after the rider applies, so a clause the rider deletes (automatic renewal,
       termination, suspension) is absent or unclear though the manufacturer''s own text has it.'
     - 'Population: manufacturers on one reseller''s GSA schedule that are not in the vendor corpus. The forty-one
-      that are were read as named cases (vendor_gsa.py) and are not counted here.'
+      that are were read as named cases (vendor_gsa.py) and are not counted here. 30 of them are a whole agreement
+      beside a corpus record; each position says how many of those have the term on both sides, on one, or on neither
+      (data/gsa-paired-vendors.yaml). Counts of named cases, never a rate.'
     - Federal paper. GSAR 552.212-4(w) overrides automatic renewal, unilateral change and binding arbitration for
       every supplier. Do not read these rates as what a commercial customer obtains.
     - 'Compare with the vendor-* twin only loosely: those are the vendors'' public commercial terms.'
-built: '2026-12-24'
+built: '2026-12-25'
 positions:
   nda-1:
     corpus: contractnli-v1
@@ -67631,54 +67634,56 @@ positions:
       capped).'
     strata:
       all:
-        n: 288
-        present: 272
+        n: 284
+        present: 268
         absent: 16
-        unclear_excluded: 12
-        prevalence: 0.9444
+        unclear_excluded: 3
+        prevalence: 0.9437
         wilson95:
-        - 0.9117
-        - 0.9655
+        - 0.9105
+        - 0.965
       paper-rider:
         n: 44
         present: 42
         absent: 2
-        unclear_excluded: 3
+        unclear_excluded: 0
         prevalence: 0.9545
         wilson95:
         - 0.8487
         - 0.9874
       paper-federalized:
-        n: 222
-        present: 212
+        n: 221
+        present: 211
         absent: 10
-        unclear_excluded: 8
-        prevalence: 0.955
+        unclear_excluded: 3
+        prevalence: 0.9548
         wilson95:
-        - 0.9191
-        - 0.9754
+        - 0.9187
+        - 0.9752
       paper-commercial-form:
-        n: 22
-        present: 18
+        n: 19
+        present: 15
         absent: 4
-        unclear_excluded: 1
-        prevalence: 0.8182
+        unclear_excluded: 0
+        prevalence: 0.7895
         wilson95:
-        - 0.6148
-        - 0.9269
+        - 0.5667
+        - 0.9149
     caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
-      read 80 of the 300 agreements again, blind; on the 77 where both decided this term they agreed on 100% (first
+      read 77 of the 287 agreements again, blind; on the 77 where both decided this term they agreed on 100% (first
       reader found it in 72, second in 72, both in 72). Two readers who agree in error are not detected, the figure
-      is the first reader''s and disagreements were not adjudicated. 12 of 300 files do not decide the term (it
-      sits in a document not in the file, or does not arise) and are left out. Every readable supplier agreement
-      one reseller publishes for its GSA schedule: federal paper, as GSA approved it, not a commercial contract
-      and not what an agency signed.'
+      is the first reader''s and disagreements were not adjudicated. 3 of 287 files do not decide the term (it sits
+      in a document not in the file, or does not arise) and are left out. Every readable supplier agreement one
+      reseller publishes for its GSA schedule: federal paper, as GSA approved it, not a commercial contract and
+      not what an agency signed. Named cases, not a rate: of 30 corpus vendors whose GSA-approved agreement was
+      read beside their public terms, 30 have this in both, 0 in neither, 0 only in the public terms and 0 only
+      in the federal paper (0 not comparable); data/gsa-paired-vendors.yaml.'
     reader_check:
       kind: second-reader
       compared: 77
       agreement: 1.0
       positive_agreement: 1.0
-      read_twice: 80
+      read_twice: 77
     see_also: vendor-liability-cap
     exemplars:
     - doc_id: b8f61a2c0ee6915c
@@ -67702,55 +67707,58 @@ positions:
     hypothesis: 'The manufacturer''s GSA-approved supplier agreement contains: Auto-renewal of subscription term.'
     strata:
       all:
-        n: 277
-        present: 16
-        absent: 261
-        unclear_excluded: 23
-        prevalence: 0.0578
+        n: 271
+        present: 15
+        absent: 256
+        unclear_excluded: 16
+        prevalence: 0.0554
         wilson95:
-        - 0.0359
-        - 0.0918
+        - 0.0338
+        - 0.0893
       paper-rider:
-        n: 47
+        n: 44
         present: 0
-        absent: 47
+        absent: 44
         unclear_excluded: 0
         prevalence: 0.0
         wilson95:
         - 0.0
-        - 0.0756
+        - 0.0803
       paper-federalized:
         n: 208
         present: 10
         absent: 198
-        unclear_excluded: 22
+        unclear_excluded: 16
         prevalence: 0.0481
         wilson95:
         - 0.0263
         - 0.0862
       paper-commercial-form:
-        n: 22
-        present: 6
-        absent: 16
-        unclear_excluded: 1
-        prevalence: 0.2727
+        n: 19
+        present: 5
+        absent: 14
+        unclear_excluded: 0
+        prevalence: 0.2632
         wilson95:
-        - 0.1315
-        - 0.4815
+        - 0.1181
+        - 0.4879
     caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
-      read 80 of the 300 agreements again, blind; on the 70 where both decided this term they agreed on 99% (first
+      read 77 of the 287 agreements again, blind; on the 69 where both decided this term they agreed on 99% (first
       reader found it in 4, second in 5, both in 4). Two readers who agree in error are not detected, the figure
-      is the first reader''s and disagreements were not adjudicated. 23 of 300 files do not decide the term (it
+      is the first reader''s and disagreements were not adjudicated. 16 of 287 files do not decide the term (it
       sits in a document not in the file, or does not arise) and are left out. Every readable supplier agreement
       one reseller publishes for its GSA schedule: federal paper, as GSA approved it, not a commercial contract
-      and not what an agency signed. GSA''s clause for supplier agreements (GSAR 552.212-4(w)) overrides this term
-      for every supplier: the low rate is the regulation''s doing, not a concession.'
+      and not what an agency signed. Named cases, not a rate: of 30 corpus vendors whose GSA-approved agreement
+      was read beside their public terms, 0 have this in both, 11 in neither, 13 only in the public terms and 0
+      only in the federal paper (6 not comparable); data/gsa-paired-vendors.yaml. GSA''s clause for supplier agreements
+      (GSAR 552.212-4(w)) overrides this term for every supplier: the low rate is the regulation''s doing, not a
+      concession.'
     reader_check:
       kind: second-reader
-      compared: 70
-      agreement: 0.9857
+      compared: 69
+      agreement: 0.9855
       positive_agreement: 0.8889
-      read_twice: 80
+      read_twice: 77
     see_also: vendor-auto-renewal
     exemplars:
     - doc_id: 680ce1bc6f9a1742
@@ -67774,54 +67782,56 @@ positions:
     hypothesis: 'The manufacturer''s GSA-approved supplier agreement contains: Customer termination for convenience.'
     strata:
       all:
-        n: 222
-        present: 59
-        absent: 163
-        unclear_excluded: 78
-        prevalence: 0.2658
+        n: 218
+        present: 56
+        absent: 162
+        unclear_excluded: 69
+        prevalence: 0.2569
         wilson95:
-        - 0.212
-        - 0.3275
+        - 0.2034
+        - 0.3187
       paper-rider:
-        n: 5
-        present: 5
+        n: 4
+        present: 4
         absent: 0
-        unclear_excluded: 42
+        unclear_excluded: 40
         prevalence: 1.0
         wilson95:
-        - 0.5655
+        - 0.5101
         - 1.0
       paper-federalized:
-        n: 197
+        n: 196
         present: 49
-        absent: 148
-        unclear_excluded: 33
-        prevalence: 0.2487
-        wilson95:
-        - 0.1936
-        - 0.3135
-      paper-commercial-form:
-        n: 20
-        present: 5
-        absent: 15
-        unclear_excluded: 3
+        absent: 147
+        unclear_excluded: 28
         prevalence: 0.25
         wilson95:
-        - 0.1119
-        - 0.4687
+        - 0.1946
+        - 0.315
+      paper-commercial-form:
+        n: 18
+        present: 3
+        absent: 15
+        unclear_excluded: 1
+        prevalence: 0.1667
+        wilson95:
+        - 0.0584
+        - 0.3922
     caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
-      read 80 of the 300 agreements again, blind; on the 55 where both decided this term they agreed on 100% (first
+      read 77 of the 287 agreements again, blind; on the 55 where both decided this term they agreed on 100% (first
       reader found it in 11, second in 11, both in 11). Two readers who agree in error are not detected, the figure
-      is the first reader''s and disagreements were not adjudicated. 78 of 300 files do not decide the term (it
+      is the first reader''s and disagreements were not adjudicated. 69 of 287 files do not decide the term (it
       sits in a document not in the file, or does not arise) and are left out. Every readable supplier agreement
       one reseller publishes for its GSA schedule: federal paper, as GSA approved it, not a commercial contract
-      and not what an agency signed.'
+      and not what an agency signed. Named cases, not a rate: of 30 corpus vendors whose GSA-approved agreement
+      was read beside their public terms, 4 have this in both, 13 in neither, 4 only in the public terms and 3 only
+      in the federal paper (6 not comparable); data/gsa-paired-vendors.yaml.'
     reader_check:
       kind: second-reader
       compared: 55
       agreement: 1.0
       positive_agreement: 1.0
-      read_twice: 80
+      read_twice: 77
     see_also: vendor-customer-tfc
     exemplars:
     - doc_id: fd76bf540524957d
@@ -67845,55 +67855,58 @@ positions:
     hypothesis: 'The manufacturer''s GSA-approved supplier agreement contains: Binding arbitration.'
     strata:
       all:
-        n: 292
+        n: 287
         present: 4
-        absent: 288
-        unclear_excluded: 8
-        prevalence: 0.0137
+        absent: 283
+        unclear_excluded: 0
+        prevalence: 0.0139
         wilson95:
-        - 0.0053
-        - 0.0347
+        - 0.0054
+        - 0.0353
       paper-rider:
-        n: 47
+        n: 44
         present: 0
-        absent: 47
+        absent: 44
         unclear_excluded: 0
         prevalence: 0.0
         wilson95:
         - 0.0
-        - 0.0756
+        - 0.0803
       paper-federalized:
-        n: 225
+        n: 224
         present: 2
-        absent: 223
-        unclear_excluded: 5
+        absent: 222
+        unclear_excluded: 0
         prevalence: 0.0089
         wilson95:
-        - 0.0024
-        - 0.0318
+        - 0.0025
+        - 0.032
       paper-commercial-form:
-        n: 20
+        n: 19
         present: 2
-        absent: 18
-        unclear_excluded: 3
-        prevalence: 0.1
+        absent: 17
+        unclear_excluded: 0
+        prevalence: 0.1053
         wilson95:
-        - 0.0279
-        - 0.301
+        - 0.0294
+        - 0.3139
     caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
-      read 80 of the 300 agreements again, blind; on the 79 where both decided this term they agreed on 100% (first
+      read 77 of the 287 agreements again, blind; on the 77 where both decided this term they agreed on 100% (first
       reader found it in 1, second in 1, both in 1). Two readers who agree in error are not detected, the figure
-      is the first reader''s and disagreements were not adjudicated. 8 of 300 files do not decide the term (it sits
+      is the first reader''s and disagreements were not adjudicated. 0 of 287 files do not decide the term (it sits
       in a document not in the file, or does not arise) and are left out. Every readable supplier agreement one
       reseller publishes for its GSA schedule: federal paper, as GSA approved it, not a commercial contract and
-      not what an agency signed. GSA''s clause for supplier agreements (GSAR 552.212-4(w)) overrides this term for
-      every supplier: the low rate is the regulation''s doing, not a concession.'
+      not what an agency signed. Named cases, not a rate: of 30 corpus vendors whose GSA-approved agreement was
+      read beside their public terms, 0 have this in both, 23 in neither, 6 only in the public terms and 0 only
+      in the federal paper (1 not comparable); data/gsa-paired-vendors.yaml. GSA''s clause for supplier agreements
+      (GSAR 552.212-4(w)) overrides this term for every supplier: the low rate is the regulation''s doing, not a
+      concession.'
     reader_check:
       kind: second-reader
-      compared: 79
+      compared: 77
       agreement: 1.0
       positive_agreement: 1.0
-      read_twice: 80
+      read_twice: 77
     see_also: vendor-arbitration
     exemplars:
     - doc_id: 6691d9e04e01fd69
@@ -67916,54 +67929,56 @@ positions:
     hypothesis: 'The manufacturer''s GSA-approved supplier agreement contains: Class action waiver.'
     strata:
       all:
-        n: 290
+        n: 287
         present: 6
-        absent: 284
-        unclear_excluded: 10
-        prevalence: 0.0207
+        absent: 281
+        unclear_excluded: 0
+        prevalence: 0.0209
         wilson95:
-        - 0.0095
-        - 0.0444
+        - 0.0096
+        - 0.0449
       paper-rider:
-        n: 46
+        n: 44
         present: 0
-        absent: 46
-        unclear_excluded: 1
+        absent: 44
+        unclear_excluded: 0
         prevalence: 0.0
         wilson95:
         - 0.0
-        - 0.0771
+        - 0.0803
       paper-federalized:
         n: 224
         present: 6
         absent: 218
-        unclear_excluded: 6
+        unclear_excluded: 0
         prevalence: 0.0268
         wilson95:
         - 0.0123
         - 0.0572
       paper-commercial-form:
-        n: 20
+        n: 19
         present: 0
-        absent: 20
-        unclear_excluded: 3
+        absent: 19
+        unclear_excluded: 0
         prevalence: 0.0
         wilson95:
         - 0.0
-        - 0.1611
+        - 0.1682
     caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
-      read 80 of the 300 agreements again, blind; on the 77 where both decided this term they agreed on 100% (first
+      read 77 of the 287 agreements again, blind; on the 77 where both decided this term they agreed on 100% (first
       reader found it in 0, second in 0, both in 0). Two readers who agree in error are not detected, the figure
-      is the first reader''s and disagreements were not adjudicated. 10 of 300 files do not decide the term (it
-      sits in a document not in the file, or does not arise) and are left out. Every readable supplier agreement
-      one reseller publishes for its GSA schedule: federal paper, as GSA approved it, not a commercial contract
-      and not what an agency signed.'
+      is the first reader''s and disagreements were not adjudicated. 0 of 287 files do not decide the term (it sits
+      in a document not in the file, or does not arise) and are left out. Every readable supplier agreement one
+      reseller publishes for its GSA schedule: federal paper, as GSA approved it, not a commercial contract and
+      not what an agency signed. Named cases, not a rate: of 30 corpus vendors whose GSA-approved agreement was
+      read beside their public terms, 0 have this in both, 24 in neither, 5 only in the public terms and 0 only
+      in the federal paper (1 not comparable); data/gsa-paired-vendors.yaml.'
     reader_check:
       kind: second-reader
       compared: 77
       agreement: 1.0
       positive_agreement: null
-      read_twice: 80
+      read_twice: 77
     see_also: vendor-class-action-waiver
     exemplars:
     - doc_id: 6691d9e04e01fd69
@@ -67987,54 +68002,56 @@ positions:
     hypothesis: 'The manufacturer''s GSA-approved supplier agreement contains: Vendor IP indemnity to customer.'
     strata:
       all:
-        n: 285
-        present: 205
-        absent: 80
-        unclear_excluded: 15
-        prevalence: 0.7193
+        n: 282
+        present: 203
+        absent: 79
+        unclear_excluded: 5
+        prevalence: 0.7199
         wilson95:
-        - 0.6645
-        - 0.7683
+        - 0.6648
+        - 0.769
       paper-rider:
         n: 44
         present: 32
         absent: 12
-        unclear_excluded: 3
+        unclear_excluded: 0
         prevalence: 0.7273
         wilson95:
         - 0.5815
         - 0.8365
       paper-federalized:
-        n: 220
+        n: 219
         present: 162
-        absent: 58
-        unclear_excluded: 10
-        prevalence: 0.7364
+        absent: 57
+        unclear_excluded: 5
+        prevalence: 0.7397
         wilson95:
-        - 0.6744
-        - 0.7902
+        - 0.6778
+        - 0.7934
       paper-commercial-form:
-        n: 21
-        present: 11
+        n: 19
+        present: 9
         absent: 10
-        unclear_excluded: 2
-        prevalence: 0.5238
+        unclear_excluded: 0
+        prevalence: 0.4737
         wilson95:
-        - 0.3237
-        - 0.7166
+        - 0.2733
+        - 0.6829
     caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
-      read 80 of the 300 agreements again, blind; on the 75 where both decided this term they agreed on 99% (first
+      read 77 of the 287 agreements again, blind; on the 75 where both decided this term they agreed on 99% (first
       reader found it in 61, second in 60, both in 60). Two readers who agree in error are not detected, the figure
-      is the first reader''s and disagreements were not adjudicated. 15 of 300 files do not decide the term (it
-      sits in a document not in the file, or does not arise) and are left out. Every readable supplier agreement
-      one reseller publishes for its GSA schedule: federal paper, as GSA approved it, not a commercial contract
-      and not what an agency signed.'
+      is the first reader''s and disagreements were not adjudicated. 5 of 287 files do not decide the term (it sits
+      in a document not in the file, or does not arise) and are left out. Every readable supplier agreement one
+      reseller publishes for its GSA schedule: federal paper, as GSA approved it, not a commercial contract and
+      not what an agency signed. Named cases, not a rate: of 30 corpus vendors whose GSA-approved agreement was
+      read beside their public terms, 22 have this in both, 1 in neither, 6 only in the public terms and 1 only
+      in the federal paper (0 not comparable); data/gsa-paired-vendors.yaml.'
     reader_check:
       kind: second-reader
       compared: 75
       agreement: 0.9867
       positive_agreement: 0.9917
-      read_twice: 80
+      read_twice: 77
     see_also: vendor-vendor-ip-indemnity
     exemplars:
     - doc_id: b8f61a2c0ee6915c
@@ -68059,54 +68076,56 @@ positions:
     hypothesis: 'The manufacturer''s GSA-approved supplier agreement contains: Warranty disclaimer (AS-IS).'
     strata:
       all:
-        n: 291
-        present: 285
+        n: 287
+        present: 281
         absent: 6
-        unclear_excluded: 9
-        prevalence: 0.9794
+        unclear_excluded: 0
+        prevalence: 0.9791
         wilson95:
-        - 0.9558
-        - 0.9905
+        - 0.9551
+        - 0.9904
       paper-rider:
         n: 44
         present: 44
         absent: 0
-        unclear_excluded: 3
+        unclear_excluded: 0
         prevalence: 1.0
         wilson95:
         - 0.9197
         - 1.0
       paper-federalized:
-        n: 226
-        present: 220
+        n: 224
+        present: 218
         absent: 6
-        unclear_excluded: 4
-        prevalence: 0.9735
+        unclear_excluded: 0
+        prevalence: 0.9732
         wilson95:
-        - 0.9433
-        - 0.9878
+        - 0.9428
+        - 0.9877
       paper-commercial-form:
-        n: 21
-        present: 21
+        n: 19
+        present: 19
         absent: 0
-        unclear_excluded: 2
+        unclear_excluded: 0
         prevalence: 1.0
         wilson95:
-        - 0.8454
+        - 0.8318
         - 1.0
     caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
-      read 80 of the 300 agreements again, blind; on the 77 where both decided this term they agreed on 100% (first
+      read 77 of the 287 agreements again, blind; on the 77 where both decided this term they agreed on 100% (first
       reader found it in 76, second in 76, both in 76). Two readers who agree in error are not detected, the figure
-      is the first reader''s and disagreements were not adjudicated. 9 of 300 files do not decide the term (it sits
+      is the first reader''s and disagreements were not adjudicated. 0 of 287 files do not decide the term (it sits
       in a document not in the file, or does not arise) and are left out. Every readable supplier agreement one
       reseller publishes for its GSA schedule: federal paper, as GSA approved it, not a commercial contract and
-      not what an agency signed.'
+      not what an agency signed. Named cases, not a rate: of 30 corpus vendors whose GSA-approved agreement was
+      read beside their public terms, 30 have this in both, 0 in neither, 0 only in the public terms and 0 only
+      in the federal paper (0 not comparable); data/gsa-paired-vendors.yaml.'
     reader_check:
       kind: second-reader
       compared: 77
       agreement: 1.0
       positive_agreement: 1.0
-      read_twice: 80
+      read_twice: 77
     see_also: vendor-warranty-disclaimer
     exemplars:
     - doc_id: b8f61a2c0ee6915c
@@ -68130,54 +68149,56 @@ positions:
     hypothesis: 'The manufacturer''s GSA-approved supplier agreement contains: DPA linked/incorporated.'
     strata:
       all:
-        n: 288
-        present: 79
+        n: 285
+        present: 76
         absent: 209
-        unclear_excluded: 12
-        prevalence: 0.2743
+        unclear_excluded: 2
+        prevalence: 0.2667
         wilson95:
-        - 0.226
-        - 0.3286
+        - 0.2187
+        - 0.3209
       paper-rider:
         n: 44
         present: 3
         absent: 41
-        unclear_excluded: 3
+        unclear_excluded: 0
         prevalence: 0.0682
         wilson95:
         - 0.0235
         - 0.1823
       paper-federalized:
-        n: 224
-        present: 73
+        n: 222
+        present: 71
         absent: 151
-        unclear_excluded: 6
-        prevalence: 0.3259
+        unclear_excluded: 2
+        prevalence: 0.3198
         wilson95:
-        - 0.2679
-        - 0.3898
+        - 0.262
+        - 0.3838
       paper-commercial-form:
-        n: 20
-        present: 3
+        n: 19
+        present: 2
         absent: 17
-        unclear_excluded: 3
-        prevalence: 0.15
+        unclear_excluded: 0
+        prevalence: 0.1053
         wilson95:
-        - 0.0524
-        - 0.3604
+        - 0.0294
+        - 0.3139
     caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
-      read 80 of the 300 agreements again, blind; on the 76 where both decided this term they agreed on 99% (first
-      reader found it in 20, second in 21, both in 20). Two readers who agree in error are not detected, the figure
-      is the first reader''s and disagreements were not adjudicated. 12 of 300 files do not decide the term (it
-      sits in a document not in the file, or does not arise) and are left out. Every readable supplier agreement
-      one reseller publishes for its GSA schedule: federal paper, as GSA approved it, not a commercial contract
-      and not what an agency signed.'
+      read 77 of the 287 agreements again, blind; on the 75 where both decided this term they agreed on 99% (first
+      reader found it in 19, second in 20, both in 19). Two readers who agree in error are not detected, the figure
+      is the first reader''s and disagreements were not adjudicated. 2 of 287 files do not decide the term (it sits
+      in a document not in the file, or does not arise) and are left out. Every readable supplier agreement one
+      reseller publishes for its GSA schedule: federal paper, as GSA approved it, not a commercial contract and
+      not what an agency signed. Named cases, not a rate: of 30 corpus vendors whose GSA-approved agreement was
+      read beside their public terms, 19 have this in both, 1 in neither, 8 only in the public terms and 1 only
+      in the federal paper (1 not comparable); data/gsa-paired-vendors.yaml.'
     reader_check:
       kind: second-reader
-      compared: 76
-      agreement: 0.9868
-      positive_agreement: 0.9756
-      read_twice: 80
+      compared: 75
+      agreement: 0.9867
+      positive_agreement: 0.9744
+      read_twice: 77
     see_also: vendor-dpa-available
     exemplars:
     - doc_id: 9387ba84424a34e7
@@ -68201,54 +68222,56 @@ positions:
     hypothesis: 'The manufacturer''s GSA-approved supplier agreement contains: Vendor publicity/logo rights.'
     strata:
       all:
-        n: 291
-        present: 83
-        absent: 208
-        unclear_excluded: 9
-        prevalence: 0.2852
-        wilson95:
-        - 0.2364
-        - 0.3396
-      paper-rider:
-        n: 47
-        present: 1
-        absent: 46
+        n: 287
+        present: 82
+        absent: 205
         unclear_excluded: 0
-        prevalence: 0.0213
+        prevalence: 0.2857
         wilson95:
-        - 0.0038
-        - 0.1111
+        - 0.2365
+        - 0.3405
+      paper-rider:
+        n: 44
+        present: 0
+        absent: 44
+        unclear_excluded: 0
+        prevalence: 0.0
+        wilson95:
+        - 0.0
+        - 0.0803
       paper-federalized:
         n: 224
         present: 77
         absent: 147
-        unclear_excluded: 6
+        unclear_excluded: 0
         prevalence: 0.3438
         wilson95:
         - 0.2847
         - 0.4081
       paper-commercial-form:
-        n: 20
+        n: 19
         present: 5
-        absent: 15
-        unclear_excluded: 3
-        prevalence: 0.25
+        absent: 14
+        unclear_excluded: 0
+        prevalence: 0.2632
         wilson95:
-        - 0.1119
-        - 0.4687
+        - 0.1181
+        - 0.4879
     caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
-      read 80 of the 300 agreements again, blind; on the 78 where both decided this term they agreed on 100% (first
+      read 77 of the 287 agreements again, blind; on the 77 where both decided this term they agreed on 100% (first
       reader found it in 18, second in 18, both in 18). Two readers who agree in error are not detected, the figure
-      is the first reader''s and disagreements were not adjudicated. 9 of 300 files do not decide the term (it sits
+      is the first reader''s and disagreements were not adjudicated. 0 of 287 files do not decide the term (it sits
       in a document not in the file, or does not arise) and are left out. Every readable supplier agreement one
       reseller publishes for its GSA schedule: federal paper, as GSA approved it, not a commercial contract and
-      not what an agency signed.'
+      not what an agency signed. Named cases, not a rate: of 30 corpus vendors whose GSA-approved agreement was
+      read beside their public terms, 6 have this in both, 12 in neither, 10 only in the public terms and 2 only
+      in the federal paper (0 not comparable); data/gsa-paired-vendors.yaml.'
     reader_check:
       kind: second-reader
-      compared: 78
+      compared: 77
       agreement: 1.0
       positive_agreement: 1.0
-      read_twice: 80
+      read_twice: 77
     see_also: vendor-publicity-rights
     exemplars:
     - doc_id: 9387ba84424a34e7
@@ -68274,54 +68297,56 @@ positions:
       for data/security claims.'
     strata:
       all:
-        n: 288
+        n: 285
         present: 18
-        absent: 270
-        unclear_excluded: 12
-        prevalence: 0.0625
+        absent: 267
+        unclear_excluded: 2
+        prevalence: 0.0632
         wilson95:
-        - 0.0399
-        - 0.0966
+        - 0.0403
+        - 0.0976
       paper-rider:
         n: 44
         present: 1
         absent: 43
-        unclear_excluded: 3
+        unclear_excluded: 0
         prevalence: 0.0227
         wilson95:
         - 0.004
         - 0.1181
       paper-federalized:
-        n: 223
+        n: 222
         present: 17
-        absent: 206
-        unclear_excluded: 7
-        prevalence: 0.0762
-        wilson95:
-        - 0.0481
-        - 0.1187
-      paper-commercial-form:
-        n: 21
-        present: 0
-        absent: 21
+        absent: 205
         unclear_excluded: 2
+        prevalence: 0.0766
+        wilson95:
+        - 0.0484
+        - 0.1192
+      paper-commercial-form:
+        n: 19
+        present: 0
+        absent: 19
+        unclear_excluded: 0
         prevalence: 0.0
         wilson95:
         - 0.0
-        - 0.1546
+        - 0.1682
     caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
-      read 80 of the 300 agreements again, blind; on the 77 where both decided this term they agreed on 100% (first
+      read 77 of the 287 agreements again, blind; on the 77 where both decided this term they agreed on 100% (first
       reader found it in 4, second in 4, both in 4). Two readers who agree in error are not detected, the figure
-      is the first reader''s and disagreements were not adjudicated. 12 of 300 files do not decide the term (it
-      sits in a document not in the file, or does not arise) and are left out. Every readable supplier agreement
-      one reseller publishes for its GSA schedule: federal paper, as GSA approved it, not a commercial contract
-      and not what an agency signed.'
+      is the first reader''s and disagreements were not adjudicated. 2 of 287 files do not decide the term (it sits
+      in a document not in the file, or does not arise) and are left out. Every readable supplier agreement one
+      reseller publishes for its GSA schedule: federal paper, as GSA approved it, not a commercial contract and
+      not what an agency signed. Named cases, not a rate: of 30 corpus vendors whose GSA-approved agreement was
+      read beside their public terms, 3 have this in both, 25 in neither, 1 only in the public terms and 1 only
+      in the federal paper (0 not comparable); data/gsa-paired-vendors.yaml.'
     reader_check:
       kind: second-reader
       compared: 77
       agreement: 1.0
       positive_agreement: 1.0
-      read_twice: 80
+      read_twice: 77
     see_also: vendor-liability-supercap
     exemplars:
     - doc_id: b8f61a2c0ee6915c
@@ -68347,62 +68372,59 @@ positions:
       (SLA).'
     strata:
       all:
-        n: 252
-        present: 63
-        absent: 189
-        unclear_excluded: 48
-        prevalence: 0.25
+        n: 249
+        present: 61
+        absent: 188
+        unclear_excluded: 38
+        prevalence: 0.245
         wilson95:
-        - 0.2006
-        - 0.3069
+        - 0.1957
+        - 0.302
       paper-rider:
         n: 39
         present: 5
         absent: 34
-        unclear_excluded: 8
+        unclear_excluded: 5
         prevalence: 0.1282
         wilson95:
         - 0.056
         - 0.2671
       paper-federalized:
-        n: 194
-        present: 55
+        n: 193
+        present: 54
         absent: 139
-        unclear_excluded: 36
-        prevalence: 0.2835
+        unclear_excluded: 31
+        prevalence: 0.2798
         wilson95:
-        - 0.2248
-        - 0.3507
+        - 0.2212
+        - 0.3469
       paper-commercial-form:
-        n: 19
-        present: 3
-        absent: 16
-        unclear_excluded: 4
-        prevalence: 0.1579
+        n: 17
+        present: 2
+        absent: 15
+        unclear_excluded: 2
+        prevalence: 0.1176
         wilson95:
-        - 0.0552
-        - 0.3757
+        - 0.0329
+        - 0.3434
     caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
-      read 80 of the 300 agreements again, blind; on the 67 where both decided this term they agreed on 99% (first
-      reader found it in 21, second in 22, both in 21). Two readers who agree in error are not detected, the figure
-      is the first reader''s and disagreements were not adjudicated. 48 of 300 files do not decide the term (it
+      read 77 of the 287 agreements again, blind; on the 66 where both decided this term they agreed on 98% (first
+      reader found it in 20, second in 21, both in 20). Two readers who agree in error are not detected, the figure
+      is the first reader''s and disagreements were not adjudicated. 38 of 287 files do not decide the term (it
       sits in a document not in the file, or does not arise) and are left out. Every readable supplier agreement
       one reseller publishes for its GSA schedule: federal paper, as GSA approved it, not a commercial contract
       and not what an agency signed. 2 of the calls were undecided on the file and rest on the page the file links
-      to, as the manufacturer publishes it today: not the version GSA approved.'
+      to, as the manufacturer publishes it today: not the version GSA approved. Named cases, not a rate: of 30 corpus
+      vendors whose GSA-approved agreement was read beside their public terms, 5 have this in both, 11 in neither,
+      7 only in the public terms and 1 only in the federal paper (6 not comparable); data/gsa-paired-vendors.yaml.'
     reader_check:
       kind: second-reader
-      compared: 67
-      agreement: 0.9851
-      positive_agreement: 0.9767
-      read_twice: 80
+      compared: 66
+      agreement: 0.9848
+      positive_agreement: 0.9756
+      read_twice: 77
     see_also: vendor-sla-commitment
     exemplars:
-    - doc_id: 1c4bc06f0e398903
-      stratum: all
-      filer: Accela, Inc.
-      text: operate and manage the Subscription Services with a ninety-nine and nine percent (99.9%) uptime goal
-        (the “Availability SLA”)
     - doc_id: eb71378cac23e1bc
       stratum: all
       filer: Alclear Healthcare, LLC
@@ -68413,6 +68435,11 @@ positions:
       stratum: all
       filer: Apex Analytix, LLC
       text: Availability for the SaaS shall be ninety-nine and one-half percent (99.5%).
+    - doc_id: 6f2ab66f3fe5dbd7
+      stratum: all
+      filer: Apporto
+      text: We will use commercially reasonable efforts to make the Services available 99.9% of the time during
+        a calendar month
   gsa-csa-breach-notification:
     corpus: gsa-csa-2026
     kind: presence
@@ -68422,55 +68449,57 @@ positions:
       commitment.'
     strata:
       all:
-        n: 264
-        present: 86
+        n: 261
+        present: 83
         absent: 178
-        unclear_excluded: 36
-        prevalence: 0.3258
+        unclear_excluded: 26
+        prevalence: 0.318
         wilson95:
-        - 0.2721
-        - 0.3844
+        - 0.2645
+        - 0.3768
       paper-rider:
         n: 42
         present: 5
         absent: 37
-        unclear_excluded: 5
+        unclear_excluded: 2
         prevalence: 0.119
         wilson95:
         - 0.0519
         - 0.25
       paper-federalized:
-        n: 202
-        present: 77
+        n: 200
+        present: 75
         absent: 125
-        unclear_excluded: 28
-        prevalence: 0.3812
+        unclear_excluded: 24
+        prevalence: 0.375
         wilson95:
-        - 0.317
-        - 0.4498
+        - 0.3109
+        - 0.4439
       paper-commercial-form:
-        n: 20
-        present: 4
+        n: 19
+        present: 3
         absent: 16
-        unclear_excluded: 3
-        prevalence: 0.2
+        unclear_excluded: 0
+        prevalence: 0.1579
         wilson95:
-        - 0.0807
-        - 0.416
+        - 0.0552
+        - 0.3757
     caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
-      read 80 of the 300 agreements again, blind; on the 70 where both decided this term they agreed on 99% (first
-      reader found it in 24, second in 23, both in 23). Two readers who agree in error are not detected, the figure
-      is the first reader''s and disagreements were not adjudicated. 36 of 300 files do not decide the term (it
+      read 77 of the 287 agreements again, blind; on the 69 where both decided this term they agreed on 99% (first
+      reader found it in 23, second in 22, both in 22). Two readers who agree in error are not detected, the figure
+      is the first reader''s and disagreements were not adjudicated. 26 of 287 files do not decide the term (it
       sits in a document not in the file, or does not arise) and are left out. Every readable supplier agreement
       one reseller publishes for its GSA schedule: federal paper, as GSA approved it, not a commercial contract
-      and not what an agency signed. 2 of the calls were undecided on the file and rest on the page the file links
-      to, as the manufacturer publishes it today: not the version GSA approved.'
+      and not what an agency signed. 1 of the calls were undecided on the file and rest on the page the file links
+      to, as the manufacturer publishes it today: not the version GSA approved. Named cases, not a rate: of 30 corpus
+      vendors whose GSA-approved agreement was read beside their public terms, 12 have this in both, 1 in neither,
+      8 only in the public terms and 0 only in the federal paper (9 not comparable); data/gsa-paired-vendors.yaml.'
     reader_check:
       kind: second-reader
-      compared: 70
-      agreement: 0.9857
-      positive_agreement: 0.9787
-      read_twice: 80
+      compared: 69
+      agreement: 0.9855
+      positive_agreement: 0.9778
+      read_twice: 77
     see_also: vendor-breach-notification
     exemplars:
     - doc_id: b8f61a2c0ee6915c
@@ -68496,54 +68525,56 @@ positions:
       notice.'
     strata:
       all:
-        n: 287
-        present: 124
+        n: 286
+        present: 123
         absent: 163
-        unclear_excluded: 13
-        prevalence: 0.4321
+        unclear_excluded: 1
+        prevalence: 0.4301
         wilson95:
-        - 0.376
-        - 0.4899
+        - 0.374
+        - 0.488
       paper-rider:
         n: 43
         present: 10
         absent: 33
-        unclear_excluded: 4
+        unclear_excluded: 1
         prevalence: 0.2326
         wilson95:
         - 0.1315
         - 0.3774
       paper-federalized:
-        n: 225
-        present: 110
+        n: 224
+        present: 109
         absent: 115
-        unclear_excluded: 5
-        prevalence: 0.4889
+        unclear_excluded: 0
+        prevalence: 0.4866
         wilson95:
-        - 0.4243
-        - 0.5538
+        - 0.4219
+        - 0.5517
       paper-commercial-form:
         n: 19
         present: 4
         absent: 15
-        unclear_excluded: 4
+        unclear_excluded: 0
         prevalence: 0.2105
         wilson95:
         - 0.0851
         - 0.4333
     caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
-      read 80 of the 300 agreements again, blind; on the 78 where both decided this term they agreed on 95% (first
-      reader found it in 33, second in 35, both in 32). Two readers who agree in error are not detected, the figure
-      is the first reader''s and disagreements were not adjudicated. 13 of 300 files do not decide the term (it
-      sits in a document not in the file, or does not arise) and are left out. Every readable supplier agreement
-      one reseller publishes for its GSA schedule: federal paper, as GSA approved it, not a commercial contract
-      and not what an agency signed.'
+      read 77 of the 287 agreements again, blind; on the 77 where both decided this term they agreed on 95% (first
+      reader found it in 32, second in 34, both in 31). Two readers who agree in error are not detected, the figure
+      is the first reader''s and disagreements were not adjudicated. 1 of 287 files do not decide the term (it sits
+      in a document not in the file, or does not arise) and are left out. Every readable supplier agreement one
+      reseller publishes for its GSA schedule: federal paper, as GSA approved it, not a commercial contract and
+      not what an agency signed. Named cases, not a rate: of 30 corpus vendors whose GSA-approved agreement was
+      read beside their public terms, 23 have this in both, 0 in neither, 5 only in the public terms and 1 only
+      in the federal paper (1 not comparable); data/gsa-paired-vendors.yaml.'
     reader_check:
       kind: second-reader
-      compared: 78
-      agreement: 0.9487
-      positive_agreement: 0.9412
-      read_twice: 80
+      compared: 77
+      agreement: 0.9481
+      positive_agreement: 0.9394
+      read_twice: 77
     see_also: vendor-suspension-right
     exemplars:
     - doc_id: b8f61a2c0ee6915c
@@ -68568,54 +68599,56 @@ positions:
     hypothesis: 'The manufacturer''s GSA-approved supplier agreement contains: Cap on renewal price increases.'
     strata:
       all:
-        n: 286
+        n: 283
         present: 11
-        absent: 275
-        unclear_excluded: 14
-        prevalence: 0.0385
+        absent: 272
+        unclear_excluded: 4
+        prevalence: 0.0389
         wilson95:
-        - 0.0216
-        - 0.0675
+        - 0.0218
+        - 0.0682
       paper-rider:
         n: 44
         present: 2
         absent: 42
-        unclear_excluded: 3
+        unclear_excluded: 0
         prevalence: 0.0455
         wilson95:
         - 0.0126
         - 0.1513
       paper-federalized:
-        n: 221
+        n: 220
         present: 7
-        absent: 214
-        unclear_excluded: 9
-        prevalence: 0.0317
+        absent: 213
+        unclear_excluded: 4
+        prevalence: 0.0318
         wilson95:
-        - 0.0154
-        - 0.0639
+        - 0.0155
+        - 0.0642
       paper-commercial-form:
-        n: 21
+        n: 19
         present: 2
-        absent: 19
-        unclear_excluded: 2
-        prevalence: 0.0952
+        absent: 17
+        unclear_excluded: 0
+        prevalence: 0.1053
         wilson95:
-        - 0.0265
-        - 0.2891
+        - 0.0294
+        - 0.3139
     caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
-      read 80 of the 300 agreements again, blind; on the 76 where both decided this term they agreed on 99% (first
+      read 77 of the 287 agreements again, blind; on the 76 where both decided this term they agreed on 99% (first
       reader found it in 2, second in 3, both in 2). Two readers who agree in error are not detected, the figure
-      is the first reader''s and disagreements were not adjudicated. 14 of 300 files do not decide the term (it
-      sits in a document not in the file, or does not arise) and are left out. Every readable supplier agreement
-      one reseller publishes for its GSA schedule: federal paper, as GSA approved it, not a commercial contract
-      and not what an agency signed.'
+      is the first reader''s and disagreements were not adjudicated. 4 of 287 files do not decide the term (it sits
+      in a document not in the file, or does not arise) and are left out. Every readable supplier agreement one
+      reseller publishes for its GSA schedule: federal paper, as GSA approved it, not a commercial contract and
+      not what an agency signed. Named cases, not a rate: of 30 corpus vendors whose GSA-approved agreement was
+      read beside their public terms, 0 have this in both, 25 in neither, 2 only in the public terms and 0 only
+      in the federal paper (3 not comparable); data/gsa-paired-vendors.yaml.'
     reader_check:
       kind: second-reader
       compared: 76
       agreement: 0.9868
       positive_agreement: 0.8
-      read_twice: 80
+      read_twice: 77
     see_also: vendor-renewal-price-increase-cap
     exemplars:
     - doc_id: 3b16601852f530e1
@@ -68641,19 +68674,19 @@ positions:
       (as-is).'
     strata:
       all:
-        n: 285
-        present: 79
+        n: 284
+        present: 78
         absent: 206
-        unclear_excluded: 15
-        prevalence: 0.2772
+        unclear_excluded: 3
+        prevalence: 0.2746
         wilson95:
-        - 0.2285
-        - 0.3319
+        - 0.226
+        - 0.3293
       paper-rider:
         n: 44
         present: 5
         absent: 39
-        unclear_excluded: 3
+        unclear_excluded: 0
         prevalence: 0.1136
         wilson95:
         - 0.0495
@@ -68662,33 +68695,35 @@ positions:
         n: 222
         present: 72
         absent: 150
-        unclear_excluded: 8
+        unclear_excluded: 2
         prevalence: 0.3243
         wilson95:
         - 0.2662
         - 0.3884
       paper-commercial-form:
-        n: 19
-        present: 2
+        n: 18
+        present: 1
         absent: 17
-        unclear_excluded: 4
-        prevalence: 0.1053
+        unclear_excluded: 1
+        prevalence: 0.0556
         wilson95:
-        - 0.0294
-        - 0.3139
+        - 0.0099
+        - 0.2576
     caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
-      read 80 of the 300 agreements again, blind; on the 77 where both decided this term they agreed on 100% (first
+      read 77 of the 287 agreements again, blind; on the 77 where both decided this term they agreed on 100% (first
       reader found it in 17, second in 17, both in 17). Two readers who agree in error are not detected, the figure
-      is the first reader''s and disagreements were not adjudicated. 15 of 300 files do not decide the term (it
-      sits in a document not in the file, or does not arise) and are left out. Every readable supplier agreement
-      one reseller publishes for its GSA schedule: federal paper, as GSA approved it, not a commercial contract
-      and not what an agency signed.'
+      is the first reader''s and disagreements were not adjudicated. 3 of 287 files do not decide the term (it sits
+      in a document not in the file, or does not arise) and are left out. Every readable supplier agreement one
+      reseller publishes for its GSA schedule: federal paper, as GSA approved it, not a commercial contract and
+      not what an agency signed. Named cases, not a rate: of 30 corpus vendors whose GSA-approved agreement was
+      read beside their public terms, 18 have this in both, 4 in neither, 2 only in the public terms and 1 only
+      in the federal paper (5 not comparable); data/gsa-paired-vendors.yaml.'
     reader_check:
       kind: second-reader
       compared: 77
       agreement: 1.0
       positive_agreement: 1.0
-      read_twice: 80
+      read_twice: 77
     see_also: vendor-beta-carveout
     exemplars:
     - doc_id: b8f61a2c0ee6915c
@@ -68711,55 +68746,58 @@ positions:
     hypothesis: 'The manufacturer''s GSA-approved supplier agreement contains: Vendor unilateral amendment right.'
     strata:
       all:
-        n: 291
-        present: 82
-        absent: 209
-        unclear_excluded: 9
-        prevalence: 0.2818
-        wilson95:
-        - 0.2332
-        - 0.3361
-      paper-rider:
-        n: 46
-        present: 2
-        absent: 44
+        n: 286
+        present: 80
+        absent: 206
         unclear_excluded: 1
-        prevalence: 0.0435
+        prevalence: 0.2797
         wilson95:
-        - 0.012
-        - 0.1453
+        - 0.2309
+        - 0.3344
+      paper-rider:
+        n: 43
+        present: 1
+        absent: 42
+        unclear_excluded: 1
+        prevalence: 0.0233
+        wilson95:
+        - 0.0041
+        - 0.1206
       paper-federalized:
-        n: 225
+        n: 224
         present: 77
-        absent: 148
-        unclear_excluded: 5
-        prevalence: 0.3422
+        absent: 147
+        unclear_excluded: 0
+        prevalence: 0.3438
         wilson95:
-        - 0.2833
-        - 0.4064
+        - 0.2847
+        - 0.4081
       paper-commercial-form:
-        n: 20
-        present: 3
+        n: 19
+        present: 2
         absent: 17
-        unclear_excluded: 3
-        prevalence: 0.15
+        unclear_excluded: 0
+        prevalence: 0.1053
         wilson95:
-        - 0.0524
-        - 0.3604
+        - 0.0294
+        - 0.3139
     caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
-      read 80 of the 300 agreements again, blind; on the 79 where both decided this term they agreed on 91% (first
+      read 77 of the 287 agreements again, blind; on the 77 where both decided this term they agreed on 91% (first
       reader found it in 19, second in 26, both in 19). Two readers who agree in error are not detected, the figure
-      is the first reader''s and disagreements were not adjudicated. 9 of 300 files do not decide the term (it sits
+      is the first reader''s and disagreements were not adjudicated. 1 of 287 files do not decide the term (it sits
       in a document not in the file, or does not arise) and are left out. Every readable supplier agreement one
       reseller publishes for its GSA schedule: federal paper, as GSA approved it, not a commercial contract and
-      not what an agency signed. GSA''s clause for supplier agreements (GSAR 552.212-4(w)) overrides this term for
-      every supplier: the low rate is the regulation''s doing, not a concession.'
+      not what an agency signed. Named cases, not a rate: of 30 corpus vendors whose GSA-approved agreement was
+      read beside their public terms, 11 have this in both, 4 in neither, 10 only in the public terms and 4 only
+      in the federal paper (1 not comparable); data/gsa-paired-vendors.yaml. GSA''s clause for supplier agreements
+      (GSAR 552.212-4(w)) overrides this term for every supplier: the low rate is the regulation''s doing, not a
+      concession.'
     reader_check:
       kind: second-reader
-      compared: 79
-      agreement: 0.9114
+      compared: 77
+      agreement: 0.9091
       positive_agreement: 0.8444
-      read_twice: 80
+      read_twice: 77
     see_also: vendor-unilateral-amendment
     exemplars:
     - doc_id: 9387ba84424a34e7
@@ -68784,55 +68822,57 @@ positions:
       SLA failure.'
     strata:
       all:
-        n: 63
-        present: 36
-        absent: 27
-        unclear_excluded: 237
-        prevalence: 0.5714
+        n: 61
+        present: 35
+        absent: 26
+        unclear_excluded: 226
+        prevalence: 0.5738
         wilson95:
-        - 0.4486
-        - 0.686
+        - 0.449
+        - 0.6898
       paper-rider:
         n: 5
         present: 1
         absent: 4
-        unclear_excluded: 42
+        unclear_excluded: 39
         prevalence: 0.2
         wilson95:
         - 0.0362
         - 0.6245
       paper-federalized:
-        n: 55
-        present: 33
+        n: 54
+        present: 32
         absent: 22
-        unclear_excluded: 175
-        prevalence: 0.6
+        unclear_excluded: 170
+        prevalence: 0.5926
         wilson95:
-        - 0.4681
-        - 0.7188
+        - 0.4597
+        - 0.7132
       paper-commercial-form:
-        n: 3
+        n: 2
         present: 2
-        absent: 1
-        unclear_excluded: 20
-        prevalence: 0.6667
+        absent: 0
+        unclear_excluded: 17
+        prevalence: 1.0
         wilson95:
-        - 0.2077
-        - 0.9385
+        - 0.3424
+        - 1.0
     caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
-      read 80 of the 300 agreements again, blind; on the 21 where both decided this term they agreed on 100% (first
-      reader found it in 12, second in 12, both in 12). Two readers who agree in error are not detected, the figure
-      is the first reader''s and disagreements were not adjudicated. 237 of 300 files do not decide the term (it
+      read 77 of the 287 agreements again, blind; on the 20 where both decided this term they agreed on 100% (first
+      reader found it in 11, second in 11, both in 11). Two readers who agree in error are not detected, the figure
+      is the first reader''s and disagreements were not adjudicated. 226 of 287 files do not decide the term (it
       sits in a document not in the file, or does not arise) and are left out. Every readable supplier agreement
       one reseller publishes for its GSA schedule: federal paper, as GSA approved it, not a commercial contract
       and not what an agency signed. 2 of the calls were undecided on the file and rest on the page the file links
-      to, as the manufacturer publishes it today: not the version GSA approved.'
+      to, as the manufacturer publishes it today: not the version GSA approved. Named cases, not a rate: of 30 corpus
+      vendors whose GSA-approved agreement was read beside their public terms, 4 have this in both, 1 in neither,
+      0 only in the public terms and 0 only in the federal paper (25 not comparable); data/gsa-paired-vendors.yaml.'
     reader_check:
       kind: second-reader
-      compared: 21
+      compared: 20
       agreement: 1.0
       positive_agreement: 1.0
-      read_twice: 80
+      read_twice: 77
     see_also: vendor-sla-credits-sole-remedy
     exemplars:
     - doc_id: eb71378cac23e1bc
@@ -68859,55 +68899,57 @@ positions:
       SLA failure.'
     strata:
       all:
-        n: 62
+        n: 60
         present: 9
-        absent: 53
-        unclear_excluded: 238
-        prevalence: 0.1452
+        absent: 51
+        unclear_excluded: 227
+        prevalence: 0.15
         wilson95:
-        - 0.0783
-        - 0.2534
+        - 0.081
+        - 0.2611
       paper-rider:
         n: 4
         present: 0
         absent: 4
-        unclear_excluded: 43
+        unclear_excluded: 40
         prevalence: 0.0
         wilson95:
         - 0.0
         - 0.4899
       paper-federalized:
-        n: 55
+        n: 54
         present: 9
-        absent: 46
-        unclear_excluded: 175
-        prevalence: 0.1636
+        absent: 45
+        unclear_excluded: 170
+        prevalence: 0.1667
         wilson95:
-        - 0.0886
-        - 0.2826
+        - 0.0902
+        - 0.2874
       paper-commercial-form:
-        n: 3
+        n: 2
         present: 0
-        absent: 3
-        unclear_excluded: 20
+        absent: 2
+        unclear_excluded: 17
         prevalence: 0.0
         wilson95:
         - 0.0
-        - 0.5615
+        - 0.6576
     caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
-      read 80 of the 300 agreements again, blind; on the 21 where both decided this term they agreed on 100% (first
+      read 77 of the 287 agreements again, blind; on the 20 where both decided this term they agreed on 100% (first
       reader found it in 2, second in 2, both in 2). Two readers who agree in error are not detected, the figure
-      is the first reader''s and disagreements were not adjudicated. 238 of 300 files do not decide the term (it
+      is the first reader''s and disagreements were not adjudicated. 227 of 287 files do not decide the term (it
       sits in a document not in the file, or does not arise) and are left out. Every readable supplier agreement
       one reseller publishes for its GSA schedule: federal paper, as GSA approved it, not a commercial contract
       and not what an agency signed. 2 of the calls were undecided on the file and rest on the page the file links
-      to, as the manufacturer publishes it today: not the version GSA approved.'
+      to, as the manufacturer publishes it today: not the version GSA approved. Named cases, not a rate: of 30 corpus
+      vendors whose GSA-approved agreement was read beside their public terms, 0 have this in both, 5 in neither,
+      0 only in the public terms and 0 only in the federal paper (25 not comparable); data/gsa-paired-vendors.yaml.'
     reader_check:
       kind: second-reader
-      compared: 21
+      compared: 20
       agreement: 1.0
       positive_agreement: 1.0
-      read_twice: 80
+      read_twice: 77
     see_also: vendor-sla-termination-right
     exemplars:
     - doc_id: 9588907d604f24bc
@@ -68934,8 +68976,8 @@ positions:
       (months).'
     strata:
       all:
-        n_present: 171
-        n_parsed: 171
+        n_present: 170
+        n_parsed: 170
         coverage: 1.0
         unit: months
         p25: 12.0
@@ -68945,7 +68987,7 @@ positions:
         max: 36.0
         top_values:
         - - 12.0
-          - 160
+          - 159
         - - 18.0
           - 3
         - - 3.0
@@ -68968,8 +69010,8 @@ positions:
         - - 12.0
           - 21
       paper-federalized:
-        n_present: 141
-        n_parsed: 141
+        n_present: 140
+        n_parsed: 140
         coverage: 1.0
         unit: months
         p25: 12.0
@@ -68979,7 +69021,7 @@ positions:
         max: 36.0
         top_values:
         - - 12.0
-          - 133
+          - 132
         - - 18.0
           - 3
         - - 3.0
@@ -68997,7 +69039,7 @@ positions:
         top_values:
         - - 12.0
           - 6
-    caveat: MODEL-READ, with no expert check. The first reader gave a value in 171 of 300 agreements; the second
+    caveat: MODEL-READ, with no expert check. The first reader gave a value in 170 of 287 agreements; the second
       reader, of a different model and blind, gave one for 40 of the same files and the two are identical in 100%.
       The figure is the first reader's and disagreements were not adjudicated. Federal paper as GSA approved it,
       not a commercial contract and not what an agency signed.
@@ -69005,7 +69047,7 @@ positions:
       kind: second-reader
       compared: 40
       agreement: 1.0
-      read_twice: 80
+      read_twice: 77
     see_also: vendor-cap-lookback-magnitude
   gsa-csa-sla-uptime-magnitude:
     corpus: gsa-csa-2026
@@ -69016,8 +69058,8 @@ positions:
       (percent).'
     strata:
       all:
-        n_present: 63
-        n_parsed: 63
+        n_present: 61
+        n_parsed: 61
         coverage: 1.0
         unit: percent
         p25: 99.5
@@ -69027,7 +69069,7 @@ positions:
         max: 99.999
         top_values:
         - - 99.9
-          - 29
+          - 27
         - - 99.5
           - 16
         - - 99.0
@@ -69052,8 +69094,8 @@ positions:
         - - 99.9
           - 2
       paper-federalized:
-        n_present: 55
-        n_parsed: 55
+        n_present: 54
+        n_parsed: 54
         coverage: 1.0
         unit: percent
         p25: 99.5
@@ -69063,7 +69105,7 @@ positions:
         max: 99.999
         top_values:
         - - 99.9
-          - 25
+          - 24
         - - 99.5
           - 14
         - - 99.0
@@ -69073,27 +69115,24 @@ positions:
         - - 99.95
           - 2
       paper-commercial-form:
-        n_present: 3
-        n_parsed: 3
+        n_present: 2
+        n_parsed: 2
         coverage: 1.0
         unit: percent
-        p25: 99.9
-        p50: 99.9
-        p75: 99.945
+        p25: 99.923
+        p50: 99.945
+        p75: 99.968
         min: 99.9
         max: 99.99
-        top_values:
-        - - 99.9
-          - 2
-    caveat: MODEL-READ, with no expert check. The first reader gave a value in 63 of 300 agreements; the second
-      reader, of a different model and blind, gave one for 21 of the same files and the two are identical in 100%.
+    caveat: MODEL-READ, with no expert check. The first reader gave a value in 61 of 287 agreements; the second
+      reader, of a different model and blind, gave one for 20 of the same files and the two are identical in 100%.
       The figure is the first reader's and disagreements were not adjudicated. Federal paper as GSA approved it,
       not a commercial contract and not what an agency signed.
     reader_check:
       kind: second-reader
-      compared: 21
+      compared: 20
       agreement: 1.0
-      read_twice: 80
+      read_twice: 77
     see_also: vendor-sla-uptime-magnitude
   gsa-csa-cap-basis:
     corpus: gsa-csa-2026
@@ -69102,14 +69141,14 @@ positions:
     hypothesis: 'What the manufacturer''s GSA-approved supplier agreement states: Liability cap basis.'
     strata:
       all:
-        n: 272
+        n: 268
         counts:
-          fees-lookback: 162
-          fees-paid: 81
+          fees-lookback: 161
+          fees-paid: 80
           greater-of: 14
-          other: 13
+          other: 11
           fixed: 2
-        unclear_excluded: 28
+        unclear_excluded: 19
       paper-rider:
         n: 42
         counts:
@@ -69118,24 +69157,24 @@ positions:
           other: 4
           greater-of: 3
           fixed: 2
-        unclear_excluded: 5
+        unclear_excluded: 2
       paper-federalized:
-        n: 212
+        n: 211
         counts:
-          fees-lookback: 134
+          fees-lookback: 133
           fees-paid: 62
           greater-of: 10
           other: 6
-        unclear_excluded: 18
+        unclear_excluded: 13
       paper-commercial-form:
-        n: 18
+        n: 15
         counts:
-          fees-paid: 7
           fees-lookback: 7
-          other: 3
+          fees-paid: 6
           greater-of: 1
-        unclear_excluded: 5
-    caveat: MODEL-READ, with no expert check. The first reader gave a value in 272 of 300 agreements; the second
+          other: 1
+        unclear_excluded: 4
+    caveat: MODEL-READ, with no expert check. The first reader gave a value in 268 of 287 agreements; the second
       reader, of a different model and blind, gave one for 72 of the same files and the two are identical in 93%.
       The figure is the first reader's and disagreements were not adjudicated. Federal paper as GSA approved it,
       not a commercial contract and not what an agency signed.
@@ -69143,7 +69182,7 @@ positions:
       kind: second-reader
       compared: 72
       agreement: 0.9306
-      read_twice: 80
+      read_twice: 77
     see_also: vendor-cap-basis
   gsa-csa-sla-plan-scope:
     corpus: gsa-csa-2026
@@ -69154,36 +69193,36 @@ positions:
       named plans only.'
     strata:
       all:
-        n: 63
+        n: 61
         counts:
-          all-paid: 62
+          all-paid: 60
           plan-gated: 1
-        unclear_excluded: 237
+        unclear_excluded: 226
       paper-rider:
         n: 5
         counts:
           all-paid: 5
-        unclear_excluded: 42
+        unclear_excluded: 39
       paper-federalized:
-        n: 55
+        n: 54
         counts:
-          all-paid: 54
+          all-paid: 53
           plan-gated: 1
-        unclear_excluded: 175
+        unclear_excluded: 170
       paper-commercial-form:
-        n: 3
+        n: 2
         counts:
-          all-paid: 3
-        unclear_excluded: 20
-    caveat: MODEL-READ, with no expert check. The first reader gave a value in 63 of 300 agreements; the second
-      reader, of a different model and blind, gave one for 21 of the same files and the two are identical in 95%.
+          all-paid: 2
+        unclear_excluded: 17
+    caveat: MODEL-READ, with no expert check. The first reader gave a value in 61 of 287 agreements; the second
+      reader, of a different model and blind, gave one for 20 of the same files and the two are identical in 95%.
       The figure is the first reader's and disagreements were not adjudicated. Federal paper as GSA approved it,
       not a commercial contract and not what an agency signed.
     reader_check:
       kind: second-reader
-      compared: 21
-      agreement: 0.9524
-      read_twice: 80
+      compared: 20
+      agreement: 0.95
+      read_twice: 77
     see_also: vendor-sla-plan-scope
   gsa-csa-customer-data-training:
     corpus: gsa-csa-2026
@@ -69198,12 +69237,12 @@ positions:
           opt-in: 16
           permitted: 8
           no-training: 7
-        unclear_excluded: 15
+        unclear_excluded: 2
       paper-rider:
         n: 44
         counts:
           not-addressed: 44
-        unclear_excluded: 3
+        unclear_excluded: 0
       paper-federalized:
         n: 222
         counts:
@@ -69211,13 +69250,13 @@ positions:
           opt-in: 16
           permitted: 8
           no-training: 7
-        unclear_excluded: 8
+        unclear_excluded: 2
       paper-commercial-form:
         n: 19
         counts:
           not-addressed: 19
-        unclear_excluded: 4
-    caveat: MODEL-READ, with no expert check. The first reader gave a value in 285 of 300 agreements; the second
+        unclear_excluded: 0
+    caveat: MODEL-READ, with no expert check. The first reader gave a value in 285 of 287 agreements; the second
       reader, of a different model and blind, gave one for 76 of the same files and the two are identical in 100%.
       The figure is the first reader's and disagreements were not adjudicated. Federal paper as GSA approved it,
       not a commercial contract and not what an agency signed.
@@ -69225,7 +69264,7 @@ positions:
       kind: second-reader
       compared: 76
       agreement: 1.0
-      read_twice: 80
+      read_twice: 77
     see_also: vendor-customer-data-training
   gsa-csa-customer-tfc-source:
     corpus: gsa-csa-2026
@@ -69236,33 +69275,33 @@ positions:
       where the right comes from.'
     strata:
       all:
-        n: 277
+        n: 270
         counts:
-          not-granted: 163
-          by-regulation: 67
-          own-text: 47
-        unclear_excluded: 23
+          not-granted: 162
+          by-regulation: 64
+          own-text: 44
+        unclear_excluded: 17
       paper-rider:
-        n: 46
+        n: 43
         counts:
-          by-regulation: 42
-          own-text: 4
+          by-regulation: 40
+          own-text: 3
         unclear_excluded: 1
       paper-federalized:
-        n: 211
+        n: 209
         counts:
-          not-granted: 148
+          not-granted: 147
           own-text: 38
-          by-regulation: 25
-        unclear_excluded: 19
+          by-regulation: 24
+        unclear_excluded: 15
       paper-commercial-form:
-        n: 20
+        n: 18
         counts:
           not-granted: 15
-          own-text: 5
-        unclear_excluded: 3
-    caveat: 'MODEL-READ, with no expert check. The first reader gave a value in 277 of 300 agreements; the second
-      reader, of a different model and blind, gave one for 73 of the same files and the two are identical in 96%.
+          own-text: 3
+        unclear_excluded: 1
+    caveat: 'MODEL-READ, with no expert check. The first reader gave a value in 270 of 287 agreements; the second
+      reader, of a different model and blind, gave one for 71 of the same files and the two are identical in 96%.
       The figure is the first reader''s and disagreements were not adjudicated. Federal paper as GSA approved it,
       not a commercial contract and not what an agency signed. The split is a rule, not a reading: ''by-regulation''
       means the right is found only by a citation to FAR 52.212-4 or its GSA counterpart, whose paragraph (l) gives
@@ -69270,7 +69309,7 @@ positions:
       says, so ''not-granted'' describes the supplier''s paper and not the buyer''s position.'
     reader_check:
       kind: second-reader
-      compared: 73
-      agreement: 0.9589
-      read_twice: 80
+      compared: 71
+      agreement: 0.9577
+      read_twice: 77
     see_also: gsa-csa-customer-tfc

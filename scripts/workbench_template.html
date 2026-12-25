@@ -874,7 +874,7 @@ function placeValue(x, v) {  /* mirrors query_market.place_value */
 }
 function matchCategory(x, raw) {
   /* mirrors query_market.match_formulation: whole words or the start of a word, never letters inside one ("NY" is not in "Germany") */
-  var want = String(raw).toLowerCase().replace(/\s+/g, " ").trim(); if (!want) return null;
+  var want = String(raw).toLowerCase().replace(/\s+/g, " ").trim().slice(0, 200); if (!want) return null;
   want = want.replace(/\s+law$/, "") || want;
   if (has(T.formulation_aliases, want)) want = T.formulation_aliases[want];
   var keys = Object.keys(x.counts).sort(function (a, b) { return x.counts[b] - x.counts[a] || (a < b ? -1 : 1); });
@@ -1017,7 +1017,7 @@ function kindOk(p, kind) {
 }
 function visible(raw, lens, kind) {
   var q = String(raw || "").toLowerCase().trim();
-  var toks = q.split(/[^a-z0-9]+/).filter(function (t) { return t.length > 1 && !STOP[t]; });
+  var toks = q.split(/[^a-z0-9]+/).filter(function (t) { return t.length > 1 && t.length <= 40 && !STOP[t]; });   /* a longer run is no word: it would only overflow the pattern built from it */
   var words = toks.filter(function (t) { return !/^\d+$/.test(t); });
   if (words.length) toks = words;   /* "uptime 99.9": the number is a value to test, not a word to find */
   var lt = q ? stems(q) : [], set = {}; lt.forEach(function (t) { set[t] = 1; });
@@ -1965,7 +1965,7 @@ function renderSources() {
       var c = D.corpora[k], ps = positionsOf(k), thin = ps.filter(gatedAll).length;
       list.appendChild(h("a", { class: "src", href: "#s/" + k },
         h("span", { class: "sn" }, h("b", null, c.short || c.name), h("small", null, c.type)),
-        h("span", { class: "num" }, c.n == null ? "–" : Number(c.n).toLocaleString("en-US"), h("i", null, " documents"), c.docs ? h("small", null, c.docs + " to open") : null),
+        h("span", { class: "num" }, c.n == null ? "–" : Number(c.n).toLocaleString("en-US"), h("i", null, " documents"), c.docs ? h("small", { title: c.docs > c.n ? "An agreement filed as more than one exhibit is counted once and listed once per exhibit." : null }, c.docs > c.n ? "filed as " + Number(c.docs).toLocaleString("en-US") + " exhibits, each listed" : "each listed to open") : null),
         h("span", null, kindTag(c)),
         h("span", { class: "sc" }, c.vintage ? [c.vintage.label, isDated(c) ? h("span", { class: "tag dated", style: "margin-left:6px" }, "Dated") : null] : "–"),
         h("span", { class: "num" }, ps.length, h("i", null, " provisions"), thin ? h("small", null, thin + " without enough evidence") : null,
@@ -2190,7 +2190,7 @@ function sheetMarkdown(rows) {
   if (d.lines.length) { L.push("", "## Lines to say (framing only, no figures)", ""); d.lines.forEach(function (x) { L.push("- **" + cellMd(x[0]) + ":** " + x[1]); }); }
   if (d.flags.length) { L.push("", "## Read before citing", ""); d.flags.forEach(function (f) { L.push("- " + f); }); }
   L.push("", "---", "", "_" + d.disclaimer + "_");
-  return L.join("\n");
+  return L.join("\n").replace(/</g, "&lt;");   /* a note or a deal's name is the user's text: a Markdown viewer must not read it as markup */
 }
 /* A formatted document for Word or an email: copied to the clipboard or saved as a file, never sent anywhere. */
 function esc(t) { return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
@@ -2578,7 +2578,7 @@ function renderMoves() {
 }
 /* An issues list, one per line, run through the same search and the same known-gap check as the ask-bar.
    A match is a pointer to a provision to read, not a reading of the user's clause. */
-function intakeLines() { return st.intake.split(/\n/).map(function (l) { return l.replace(/^\s*(?:[-*•·]|\d+[.)])\s*/, "").trim(); }).filter(Boolean).slice(0, 60); }
+function intakeLines() { return st.intake.split(/\n/).map(function (l) { return l.replace(/^\s*(?:[-*•·]|\d+[.)])\s*/, "").trim().slice(0, 400); }).filter(Boolean).slice(0, 60); }
 var ISSUE_NUM = /(?:\b(?:one|two|three|four|five|six|seven|eight|nine|ten|twelve|thirty|sixty|ninety)\b|\d[\d,]*(?:\.\d+)?)\s*(?:\(\d+\)\s*)?(?:business\s+|working\s+|calendar\s+)?(?:days?|weeks?|wks?|months?|mos?|years?|yrs?|hours?|hrs?)\b/i;
 var ISSUE_FILL = /\b(?:within|at least|at most|no more than|no less than|not less than|not more than|up to|prior|written|advance|minimum|maximum|max|min|of|for|after|before|notice period)\s*$/i;
 /* Every figure a line states, in the order written: a period ("90 days", "net 30"), a percentage ("99.5%", "1.5% per month"),

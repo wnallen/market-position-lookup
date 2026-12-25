@@ -5,6 +5,20 @@ figures that moved. The canonical current version is the one named in `SKILL.md`
 name two working files, `references/corpus-roadmap.md` and `references/corpus-candidates.md`,
 that were not published; the candidates table in `README.md` carries their conclusions.
 
+- **v0.44.1** (2026-12-25) — workbench corrections. No count, gate or call moved.
+
+  - The Markdown deal sheet no longer carries markup typed into a note or a deal's name
+    (`<` is written as an entity); the Word export already escaped it.
+  - A pasted run of more than 40 letters is not searched for (it raised a pattern error), and
+    an issues-list line is read to 400 characters.
+  - Direction marks and zero-width characters in quoted wording (68, from vendors' web pages)
+    are removed when the page is built; where a pair of marks stood for a space it becomes one.
+    The index and the readings keep the wording as harvested.
+  - Sources: a source whose agreements are filed as more than one exhibit says so ("275
+    documents, filed as 291 exhibits, each listed") in place of "291 to open".
+  - Corrected: v0.44.0 said only the filer is named. The other party is not listed, but a
+    title or a quote can name it.
+
 - **v0.44.0** (2026-12-25) — the workbench opens the data beneath the figures. 403 positions,
   unchanged; no count, percentage, gate or call moved. The index is untouched: this release
   changes what the page shows of it.
@@ -24,7 +38,8 @@ that were not published; the candidates table in `README.md` carries their concl
     no per-document readings in this layer. Filter, show more, CSV download.
   - A page per document: filer, date, governing law, the public record, and every provision
     it was read for beside the market figure. Quotes are cut at 420 characters; a quote or
-    title that names a person is dropped; only the filer is named.
+    title that names a person is dropped. The filer is named; the other party is not
+    listed, though a title or quoted wording can name it, as the filing does.
   - Reading a figure: slices named in words, grouped once there are more than six, with the
     chosen slice's definition printed; the reader's check (agreement with expert labels or a
     second reader, what a ceiling covers) in numbers above "Read before citing"; the source

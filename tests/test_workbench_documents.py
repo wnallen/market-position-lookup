@@ -14,6 +14,7 @@ import yaml
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
+import build_workbench as bw  # noqa: E402
 import workbench_documents as wd  # noqa: E402
 from personal_data import names_a_person  # noqa: E402
 
@@ -82,6 +83,11 @@ class Documents(unittest.TestCase):
             tried = sum(len(c.get(k) or []) for k in ("fields_failed", "hypotheses_failed",
                         "reader_questions_failed", "positions_withheld", "values_withheld"))
             self.assertEqual(bool(tried), cid in told, cid)
+
+    def test_the_page_carries_no_invisible_characters(self):
+        self.assertEqual(re.findall("[\u200b-\u200f\u202a-\u202e\u2060\u2066-\u2069\ufeff]", PAGE), [])
+        self.assertEqual(bw._UNSEEN.sub("", bw._JOINED.sub(" ", "\u202dsole\u202c\u202dand\u202c \u202dexclusive\u202c\u200b")),
+                         "sole and exclusive")
 
     def test_the_block_cannot_close_its_script_element(self):
         raw = re.search(r'id="mpl-docs">(.*?)</script>', PAGE, re.S).group(1)

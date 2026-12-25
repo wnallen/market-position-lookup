@@ -35,8 +35,9 @@ same gated payload (`data/workbench.yaml` lays them out; none adds a figure):
   those taking the opposite position, and those read but not counted; a filter by filer,
   date or wording, and a CSV download. A list that does not reconcile to the count is not
   shipped, and neither is one for a figure the gate withholds. Quotes are brief excerpts cut
-  at 420 characters; a quote or title that names a person is left out. Only the filer is
-  named, never the counterparty. Sources without per-document readings in the repository
+  at 420 characters; a quote or title that names a person is left out. The page
+  names the filer; the other party is not listed, but a title or the quoted wording can name
+  it, as the public filing does. Sources without per-document readings in the repository
   (CUAD, MAUD, ContractNLI, LEDGAR, the vendor terms) have no such list: the vendor terms
   keep their "Named vendors" block.
 - **A document's page** — one agreement read for the index: filer, date, governing law, the

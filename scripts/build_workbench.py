@@ -668,8 +668,15 @@ def build_data(ix, index_bytes):
     }
 
 
+# Direction marks and zero-width characters that web pages carry into quoted wording. They show
+# nothing, and they break a search for the words or a paste of them. Where a page separates words
+# with a pair of marks and no space, the pair becomes the space it stood for.
+_JOINED = re.compile("\u202c[\u202a-\u202e]")
+_UNSEEN = re.compile("[\u200b-\u200f\u202a-\u202e\u2060\u2066-\u2069\ufeff]")
+
+
 def _blob(data):
-    return (json.dumps(data, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+    return (_UNSEEN.sub("", _JOINED.sub(" ", json.dumps(data, ensure_ascii=False, separators=(",", ":"), sort_keys=True)))
             .replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
             .replace("\u2028", "\\u2028").replace("\u2029", "\\u2029"))
 

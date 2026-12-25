@@ -15,7 +15,7 @@ that were not published; the candidates table in `README.md` carries their concl
     elsewhere. Not customer terms: one file, named and not found by rule, the manufacturer's channel
     partnership agreement with the reseller. All 13 are listed in
     `data/gsa-csa-frame-exclusions.yaml` and keep their readings.
-  - Effect: no rate moves by more than half a point, since an undecided file was already out of
+  - Effect: no rate moves by more than one point, since an undecided file was already out of
     each denominator. The undecided counts fall: liability cap 12 to 3, warranty disclaimer 9 to 0,
     quantified SLA 48 to 38, termination for convenience 78 to 69. Read twice: 77 of the 287. All
     eighteen fields and the same six value positions still pass. Kinds of paper: 44 rider, 224

@@ -5,6 +5,24 @@ figures that moved. The canonical current version is the one named in `SKILL.md`
 name two working files, `references/corpus-roadmap.md` and `references/corpus-candidates.md`,
 that were not published; the candidates table in `README.md` carries their conclusions.
 
+- **after v0.35.0** (2026-12-25) — the 187 uncovered clauses read a second time, both
+  NASPO masters. 45 cases as before; no prevalence figure or gate changed.
+
+  - A second reader read each clause before the first reviewer's note: 142 calls upheld,
+    31 upheld in part (real and unrecorded, but of arguable weight or overstated), 14
+    rejected. Eleven rejections are the State's own wording from another edition ("may
+    retain monies", "Follow the Sun" support, NIST "current version"); three are not of
+    substance (AT&T's order-number and "seek and obtain" wording, CGI's payment method).
+  - Of the 189 variations the clause review added: six removed, 13 summaries corrected, the
+    rest confirmed. Most corrections are the same slip: the summary said a protection was
+    lost when another part of the copy keeps it (SHI and Unisys keep a step-in right and a
+    click-through bar in their Microsoft terms; AT&T's Attachment A keeps its data-use
+    limits; IBM's master terms keep a use bar its SaaS exhibit narrows).
+  - Two earlier CSRA items carrying the same edition wording removed; their seven exhibit
+    clauses move from recorded to minor in `section_coverage`.
+  - 1,297 quoted variations (593 and 704). `clause_review` carries `second_reading` per
+    supplier, and its uncovered counts are after this reading.
+
 - **after v0.35.0** (2026-12-25) — the 37 overturned PaaS and IaaS exhibit calls ruled on
   by a third reader. 45 cases as before; no prevalence figure or gate changed.
 

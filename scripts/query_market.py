@@ -3424,6 +3424,8 @@ def _supplier_master(ix, a, name, basis, contract):
         g["copy_header"] = str(a["copy_headers"][name])
     if copies and (a.get("clause_review") or {}).get(name):
         g["clause_review"] = a["clause_review"][name]
+    if copies and (a.get("copy_precedence") or {}).get(name):
+        g["copy_precedence"] = a["copy_precedence"][name]
     if copies and (a.get("paas_iaas_exhibits") or {}).get(name):
         g["paas_iaas_exhibits"] = a["paas_iaas_exhibits"][name]
     if copies and (a.get("section_coverage") or {}).get(name):
@@ -3546,6 +3548,13 @@ def cmd_supplier(ix, term, as_json=False):
             print(f"    THIS SUPPLIER'S WORDING  {sec}{r.get('topic')}: {_clip(r.get('what'), 300)}")
             if r.get("quote"):
                 print(f"        \"{_clip(r['quote'], 300)}\"")
+        cp = g.get("copy_precedence")
+        if cp:
+            print(f"    WHICH DOCUMENT PREVAILS  {' > '.join(_clip(o, 90) for o in cp.get('order') or [])}")
+            if cp.get("supplier_terms"):
+                print(f"        supplier or third-party terms: {_clip(cp['supplier_terms'], 300)}")
+            for o in cp.get("overrides") or []:
+                print(f"        override: {_clip(o, 300)}")
         cr = g.get("clause_review")
         if cr:
             print(f"    CLAUSE REVIEW  {cr['reviewed']} clauses read for unrecorded changes: {cr['covered']} fully recorded, "

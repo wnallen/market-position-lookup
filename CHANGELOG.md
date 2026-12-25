@@ -5,6 +5,33 @@ figures that moved. The canonical current version is the one named in `SKILL.md`
 name two working files, `references/corpus-roadmap.md` and `references/corpus-candidates.md`,
 that were not published; the candidates table in `README.md` carries their conclusions.
 
+- **after v0.35.0** (2026-12-25) — which document prevails recorded per copy; the 2016
+  solicitation read; a second accuracy reading; the four other public sources re-read.
+  45 cases as before; no prevalence figure or gate changed.
+
+  - `copy_precedence` on both NASPO masters: for each of 44 signed copies, the order of
+    documents as the copy lists it, the quoted sentence, where the supplier's or a
+    third party's attached terms rank, and any overriding sentence. The supplier lookup
+    prints it as WHICH DOCUMENT PREVAILS.
+  - The 2016 solicitation (Utah CH16012) has no limitation of liability, and the Lead
+    State answered that one could come in only as an offeror's exception. The shared
+    two-times-charges cap and its right to retain monies against claims are therefore
+    negotiated, not the State's wording from another edition as an earlier entry said;
+    the retain-monies right is now stated in the cap item of the seven copies carrying
+    it. "Follow the Sun" support is confirmed as the State's 2016 text. The current-term
+    solicitation sits on a portal that does not serve automated requests and was not
+    read, so its edition calls remain inferred.
+  - 526 variations whose summary says something was removed, replaced or limited were
+    read a second time: 33 more summaries corrected. The figure check on the 95
+    corrected earlier raised only a figure quoted from the State's text.
+  - New York OGS, Virginia VITA (two contracts), Sourcewell and Washington DES each
+    re-read against their documents. Every quote and count held. Corrected: OGS (the
+    contractor may suspend for non-payment; the protected-provisions list), Everlaw (a
+    warranty disclaimer is present; the non-payment remedy), Sourcewell (eight entries,
+    among them order termination for uncured default and Tyler's and Konica Minolta's
+    changes), Washington DES (ten entries, and eleven supplier variations added, most
+    in the CDW-G copy). The Microsoft contract needed no change.
+
 - **after v0.35.0** (2026-12-25) — every remaining NASPO variation checked for accuracy
   against the whole copy. 45 cases as before; no prevalence figure or gate changed.
 

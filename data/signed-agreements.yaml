@@ -1268,8 +1268,18 @@ agreements:
     CHECK (2026-12-25): this master''s own solicitation is published only on the Lead State''s procurement portal, which does
     not serve automated requests and was not read, so wording treated here as the State''s text from another edition (items
     removed from the CSRA and Grant Street copies) is inferred from identical text in sister copies whose headers list no
-    such change. One point is confirmed from the 2016 solicitation: the ''Follow the Sun'' support sentence is in the State''s
-    2016 exhibits.'
+    such change. That inference was tested item by item: the wording of every removed CSRA and Grant Street item is also in
+    the Conduent, SHI, Unisys and World Wide Technology copies, and none of those four copies'' lists of negotiated sections
+    names the section concerned. One point is confirmed from the 2016 solicitation: the ''Follow the Sun'' support sentence
+    is in the State''s 2016 exhibits. SAMPLED ACCURACY (2026-12-25): 150 of the 1,291 variations under the two masters were
+    drawn at random (fixed seed) and each was rated blind by two readers against the copy and the State''s text. Both rated
+    148 accurate; one reader rated 2 inaccurate, both limitation-of-liability summaries that left out the clause''s exceptions
+    (now added). No summary was found to state something the copy does not say. On 150 items that puts the share with a misstatement
+    both readers would catch below about 2.5% (95%), and the share one reader would fault at 1.3% (0.4% to 4.7%). Readers
+    also noted omitted detail they did not count as error: a summary may leave out exceptions to a cap or a qualifier in a
+    definition, so read the quote and the clause. The copy_precedence entries were read a second time on 2026-12-25: 30 of
+    44 confirmed, 14 corrected, nearly all by adding an overriding sentence the first reader had not listed; each entry carries
+    second_reading.'
   state_addenda:
     what: 'Executed participating addenda: each State that buys under the master signs its own addendum with each supplier
       and may change the terms. Screened mechanically on 2026-11-29 for a sentence that limits liability to a stated amount
@@ -9358,6 +9368,7 @@ agreements:
       - Attachment F (Third-party Provider Agreement template) states that Third-party Terms and End User Agreements will
         not supersede the Master Agreement or a Participating Addendum and will follow the Master Agreement order of precedence.
       differs_from_state_text: false
+      second_reading: confirmed
     AskReply, Inc. dba B2Gnow:
       order:
       - A Participating Entity's Participating Addendum (PA)
@@ -9386,6 +9397,7 @@ agreements:
       - 'Attachment F (template): Third-party Terms and End User Agreements will not supersede the Master Agreement or a Participating
         Addendum and follow the Master Agreement order of precedence.'
       differs_from_state_text: false
+      second_reading: confirmed
     AT&T Enterprises, LLC:
       order:
       - Participating Entity's Participating Addendum (PA)
@@ -9408,8 +9420,8 @@ agreements:
       overrides:
       - 'Cover page (cover page item 6): any conflicts between Attachment A and the other Attachments are resolved in favor
         of Attachment A.'
-      - 'Attachment A section 1.8: End User Agreement terms on the listed general topics (including order of precedence) or
-        that contradict the Master Agreement or applicable Participating Addendum are null and void.'
+      - 'Attachment A section 1.12: End User Agreement terms on the listed general topics (including order of precedence)
+        or that contradict the Master Agreement or applicable Participating Addendum are null and void.'
       - 'Attachment A section 4.2: Master Agreement terms apply to any Order except to the extent altered, modified, supplemented
         or amended by a Participating Addendum, subject to Section III.'
       - 'Attachment A section 3.2: Contractor terms that apply are only those expressly accepted by the Lead State in writing
@@ -9422,6 +9434,7 @@ agreements:
       - 'Attachment A section 1.40: any Service Guide provision that purports to modify or supersede the Master Agreement
         is null and void.'
       differs_from_state_text: true
+      second_reading: corrected
     CDW-G, LLC:
       order:
       - A Participating Entity's Participating Addendum (PA)
@@ -9453,6 +9466,7 @@ agreements:
       - Attachment F (Third-party Provider Agreement template) states that Third-party Terms and End User Agreements will
         not supersede the Master Agreement or a Participating Addendum and will follow the Master Agreement order of precedence.
       differs_from_state_text: false
+      second_reading: confirmed
     CGI Technologies & Solutions, Inc.:
       order:
       - A Participating Entity's Participating Addendum (PA)
@@ -9488,6 +9502,7 @@ agreements:
       - 'Attachment F (template): Third-party Terms and End User Agreements will not supersede the Master Agreement or a Participating
         Addendum and follow the Master Agreement order of precedence.'
       differs_from_state_text: true
+      second_reading: confirmed
     CherryRoad Technologies, Inc.:
       order:
       - Participating Entity's Participating Addendum (PA)
@@ -9518,6 +9533,7 @@ agreements:
       - 'Attachment A.1 (data breach cost provision, item 9): notwithstanding any language to the contrary in the Master Agreement
         or any attachment, the listed breach-response actions are subject to the limitation of liability in the Master Agreement.'
       differs_from_state_text: true
+      second_reading: confirmed
     Computer Aid, Inc.:
       order:
       - A Participating Entity's Participating Addendum (PA)
@@ -9549,6 +9565,7 @@ agreements:
       - Attachment F (Third-party Provider Agreement template) states that Third-party Terms and End User Agreements will
         not supersede the Master Agreement or a Participating Addendum and will follow the Master Agreement order of precedence.
       differs_from_state_text: false
+      second_reading: confirmed
     Conduent State Healthcare, LLC:
       order:
       - A Participating Entity's Participating Addendum (PA)
@@ -9578,6 +9595,7 @@ agreements:
       differs_from_state_text: false
       edition_note: The six-item list is worded as in the sister copies that list no negotiated change; treated as the State's
         text from another edition.
+      second_reading: confirmed
     CSRA State & Local Solutions, LLC dba GDIT:
       order:
       - Participating Entity's Participating Addendum (PA)
@@ -9597,16 +9615,19 @@ agreements:
       - 'Cover page (cover page item 6): any conflicts between Attachment A and the other Attachments are resolved in favor
         of Attachment A.'
       - 'Attachment A section 1.8: End User Agreement terms on the listed general topics (including order of precedence) or
-        that contradict the Master Agreement or applicable Participating Addendum are null and void.'
+        that contradict the Master Agreement are null and void.'
       - 'Attachment A section 4.2: Master Agreement terms apply to any Order except to the extent altered, modified, supplemented
         or amended by a Participating Addendum, subject to Section III.'
       - 'Attachment A section 3.2: Contractor terms that apply are only those expressly accepted by the Lead State in writing
         and attached as an Exhibit or Attachment.'
       - 'Attachment F (Third-party Provider Agreement template): third-party terms and End User Agreements will not supersede
         the Master Agreement or a Participating Addendum and follow the Master Agreement order of precedence.'
+      - Attachment A section 1.8 defines End User Agreement to include a Statement of Work, a Service Level Agreement and
+        an Order form, which places those documents under item 3.1.6 (last) and the section 1.8 null-and-void rule.
       differs_from_state_text: false
       edition_note: The six-item list is worded as in the sister copies that list no negotiated change; treated as the State's
         text from another edition.
+      second_reading: corrected
     Deloitte Consulting, LLP:
       order:
       - A Participating Entity's Participating Addendum (PA)
@@ -9636,7 +9657,10 @@ agreements:
         terms that contradict the Master Agreement, will be considered null and void.
       - Attachment F (Third-party Provider Agreement template) states that Third-party Terms and End User Agreements will
         not supersede the Master Agreement or a Participating Addendum and will follow the Master Agreement order of precedence.
+      - Section 1.9 defines End User Agreement to include a Statement of Work, a Service Level Agreement and an Order form,
+        so those documents rank sixth under III.1.6 as End User Agreements and are not part of the third-ranked item (III.1.3).
       differs_from_state_text: true
+      second_reading: corrected
     Ernst & Young, LLP:
       order:
       - A Participating Entity's Participating Addendum (PA)
@@ -9665,6 +9689,7 @@ agreements:
       - 'Attachment F (template): Third-party Terms and End User Agreements will not supersede the Master Agreement or a Participating
         Addendum and follow the Master Agreement order of precedence.'
       differs_from_state_text: false
+      second_reading: confirmed
     Grant Street Group, LLC:
       order:
       - Participating Entity's Participating Addendum (PA)
@@ -9692,7 +9717,11 @@ agreements:
         and attached as an Exhibit or Attachment.'
       - 'Attachment F (Third-party Provider Agreement template): third-party terms and End User Agreements will not supersede
         the Master Agreement or a Participating Addendum and follow the Master Agreement order of precedence.'
+      - Attachment A section 1.8 defines End User Agreement to include a Statement of Work and Contractor's order form, so
+        a Statement of Work is named both in item III.1.3 (third) and as an End User Agreement (item III.1.6, sixth, subject
+        to the section 1.8 null-and-void rule).
       differs_from_state_text: false
+      second_reading: corrected
     Hewlett Packard Enterprise Co.:
       order:
       - A Participating Entity's Participating Addendum (PA)
@@ -9727,7 +9756,11 @@ agreements:
         not supersede the Master Agreement or a Participating Addendum and will follow the Master Agreement order of precedence.
       - Attachment A.1 opening sentence states that, without contradicting the State PA or Master Agreement, terms regarding
         data privacy and security may be modified in a specific end user agreement.
+      - Section IX.5.3 of Attachment A states that HPE’s State, Local and Education Return Policy, Attachment G, will apply
+        to product returns, so the second-ranked terms themselves adopt the Attachment G return terms that otherwise rank
+        last under III.1.7.
       differs_from_state_text: true
+      second_reading: corrected
     IBM Corp.:
       order:
       - A Participating Entity's Participating Addendum (PA)
@@ -9766,6 +9799,7 @@ agreements:
       - 'Attachment F (template): Third-party Terms and End User Agreements will not supersede the Master Agreement or a Participating
         Addendum and follow the Master Agreement order of precedence.'
       differs_from_state_text: true
+      second_reading: confirmed
     Insight Public Sector, Inc.:
       order:
       - Participating Entity's Participating Addendum (PA)
@@ -9798,6 +9832,7 @@ agreements:
       - 'Attachment F (Third-party Provider Agreement template): third-party terms and End User Agreements will not supersede
         the Master Agreement or a Participating Addendum and follow the Master Agreement order of precedence.'
       differs_from_state_text: true
+      second_reading: confirmed
     Kyndryl, Inc.:
       order:
       - A Participating Entity's Participating Addendum (PA)
@@ -9832,6 +9867,7 @@ agreements:
       - Section III.1.4 states that the Contractor's response takes precedence over the Solicitation where its term, requirement,
         standard, specification, or feature exceeds the corresponding one in the Solicitation.
       differs_from_state_text: true
+      second_reading: confirmed
     Nava, a Public Benefit Corp.:
       order:
       - A Participating Entity's Participating Addendum (PA)
@@ -9860,6 +9896,7 @@ agreements:
       - 'Attachment F (template): Third-party Terms and End User Agreements will not supersede the Master Agreement or a Participating
         Addendum and follow the Master Agreement order of precedence.'
       differs_from_state_text: false
+      second_reading: confirmed
     Oracle America, Inc.:
       order:
       - Participating Entity's Participating Addendum (PA)
@@ -9902,6 +9939,7 @@ agreements:
       - 'Attachment F (Third-party Provider Agreement template): third-party terms and End User Agreements will not supersede
         the Master Agreement or a Participating Addendum and follow the Master Agreement order of precedence.'
       differs_from_state_text: true
+      second_reading: confirmed
     Peraton, Inc.:
       order:
       - A Participating Entity's Participating Addendum (PA)
@@ -9933,6 +9971,7 @@ agreements:
       - Attachment F (Third-party Provider Agreement template) states that Third-party Terms and End User Agreements will
         not supersede the Master Agreement or a Participating Addendum and will follow the Master Agreement order of precedence.
       differs_from_state_text: false
+      second_reading: confirmed
     Red Hat, LLC:
       order:
       - A Participating Entity's Participating Addendum (PA)
@@ -9968,6 +10007,7 @@ agreements:
       - 'Attachment F (template): Third-party Terms and End User Agreements will not supersede the Master Agreement or a Participating
         Addendum and follow the Master Agreement order of precedence.'
       differs_from_state_text: false
+      second_reading: confirmed
     RedMane Technology, LLC:
       order:
       - Participating Entity's Participating Addendum (PA)
@@ -9996,6 +10036,7 @@ agreements:
       - 'Attachment F (Third-party Provider Agreement template): third-party terms and End User Agreements will not supersede
         the Master Agreement or a Participating Addendum and follow the Master Agreement order of precedence.'
       differs_from_state_text: false
+      second_reading: confirmed
     SHI International Corp.:
       order:
       - A Participating Entity's Participating Addendum (PA)
@@ -10025,9 +10066,12 @@ agreements:
         not supersede the Master Agreement or a Participating Addendum and will follow the Master Agreement order of precedence.
       - Attachment H (SHI Return Policy) section C states that the OEM's return policy or the applicable license agreement
         will govern returns for licensed software.
+      - Section 1.8 defines End User Agreement to include a Statement of Work, a Service Level Agreement and an Order form,
+        so those documents rank sixth under 3.1.6 as End User Agreements and are not named in the third-ranked item (3.1.3).
       differs_from_state_text: false
       edition_note: The six-item list is worded as in the sister copies that list no negotiated change; treated as the State's
         text from another edition.
+      second_reading: corrected
     Softchoice Corp.:
       order:
       - A Participating Entity's Participating Addendum (PA)
@@ -10059,6 +10103,7 @@ agreements:
       - 'Attachment F (template): Third-party Terms and End User Agreements will not supersede the Master Agreement or a Participating
         Addendum and follow the Master Agreement order of precedence.'
       differs_from_state_text: true
+      second_reading: confirmed
     Trace3 Government, LLC:
       order:
       - Participating Entity's Participating Addendum (PA)
@@ -10086,6 +10131,7 @@ agreements:
       - 'Attachment F (Third-party Provider Agreement template): third-party terms and End User Agreements will not supersede
         the Master Agreement or a Participating Addendum and follow the Master Agreement order of precedence.'
       differs_from_state_text: false
+      second_reading: confirmed
     Unisys Corp.:
       order:
       - A Participating Entity's Participating Addendum (PA)
@@ -10114,9 +10160,12 @@ agreements:
         terms that contradict the Master Agreement, will be considered null and void.
       - Attachment F (Third-party Provider Agreement template) states that Third-party Terms and End User Agreements will
         not supersede the Master Agreement or a Participating Addendum and will follow the Master Agreement order of precedence.
+      - Section 1.8 defines End User Agreement to include a Statement of Work, a Service Level Agreement and an Order form,
+        so those documents rank sixth under 3.1.6 as End User Agreements and are not named in the third-ranked item (3.1.3).
       differs_from_state_text: false
       edition_note: The six-item list is worded as in the sister copies that list no negotiated change; treated as the State's
         text from another edition.
+      second_reading: corrected
     World Wide Technology, LLC:
       order:
       - A Participating Entity's Participating Addendum (PA)
@@ -10144,6 +10193,7 @@ agreements:
       differs_from_state_text: false
       edition_note: The six-item list is worded as in the sister copies that list no negotiated change; treated as the State's
         text from another edition.
+      second_reading: confirmed
 - agreement: NASPO ValuePoint Cloud Solutions master agreement (2016)
   kind: buyer-master
   buyer: State of Utah (Lead State), acting on behalf of NASPO ValuePoint
@@ -10456,7 +10506,15 @@ agreements:
     as the State''s own. Its terms contain no limitation of liability: the Lead State answered that ''Limitations of liability
     can be included in an Offeror''s exceptions and/or additions'', so the two-times-charges cap, the mutual exclusion of
     consequential damages and the right to retain monies against claims are negotiated additions on a shared form, not State
-    text. Its exhibits do contain the ''Follow the Sun'' support sentence, so that sentence is the State''s 2016 wording.'
+    text. Its exhibits do contain the ''Follow the Sun'' support sentence, so that sentence is the State''s 2016 wording.
+    SAMPLED ACCURACY (2026-12-25): 150 of the 1,291 variations under the two masters were drawn at random (fixed seed) and
+    each was rated blind by two readers against the copy and the State''s text. Both rated 148 accurate; one reader rated
+    2 inaccurate, both limitation-of-liability summaries that left out the clause''s exceptions (now added). No summary was
+    found to state something the copy does not say. On 150 items that puts the share with a misstatement both readers would
+    catch below about 2.5% (95%), and the share one reader would fault at 1.3% (0.4% to 4.7%). Readers also noted omitted
+    detail they did not count as error: a summary may leave out exceptions to a cap or a qualifier in a definition, so read
+    the quote and the clause. The copy_precedence entries were read a second time on 2026-12-25: 30 of 44 confirmed, 14 corrected,
+    nearly all by adding an overriding sentence the first reader had not listed; each entry carries second_reading.'
   state_addenda:
     what: 'Executed participating addenda: each State that buys under the master signs its own addendum with each supplier
       and may change the terms. Screened mechanically on 2026-11-29 for a sentence that limits liability to a stated amount
@@ -12814,7 +12872,8 @@ agreements:
     area: liability cap
     topic: Mutual consequential damages exclusion with Purchasing Entity
     what: Section 44.c, absent from the template, states that neither the Contractor nor the Purchasing Entity is liable for
-      consequential, indirect or special damages, including loss of use or loss of profit.
+      consequential, indirect or special damages, including loss of use or loss of profit. The Section 44 limitations do not
+      apply to claims for bodily injury or death, Section 8, Section 13(b) and Section 30.
     quote: neither the Contractor nor the Purchasing Entity shall be liable for any consequential, indirect or special damages
       of any kind which may result directly or indirectly from such performance
     also_in_other_copies: 6
@@ -12952,7 +13011,7 @@ agreements:
     topic: IP indemnity limited to U.S. copyright; refund remedy
     what: The IP indemnity covers claims that the Product infringes U.S. copyright only, is conditional on prompt written
       notice, lists six exclusions, and if a fix or licence is not practical Esri's sole liability is a refund of development
-      fees depreciated over five years. The template's defence-control, late-notice and 'not subject to any limitation of
+      fees depreciated over five years. The template's defence-control, late-notice and 'not subject to any limitations of
       liability' wording is replaced.
     quote: If neither of such alternatives is commercially practical, the infringing items shall be returned to Esri and Esri's
       sole liability shall be to refund development fees paid by Entity prorated on a twenty percent (20%) per year straight
@@ -16364,10 +16423,12 @@ agreements:
     - 13.c.i
     area: liability cap
     topic: Liability capped at greater of 2x charges or $5M
-    what: 'Section 13 is retitled ''Indemnification and Limitation of Liability'' and adds a limit: direct damages only, up
-      to the greater of two times the charges in the Purchase Order for the Services at issue (not above twelve months'' charges)
-      or $5,000,000. The template has no cap. The same clause lets the Purchasing Entity retain monies otherwise due to the
-      Contractor to satisfy claims asserted against it.'
+    what: 'Section 13 is retitled Indemnification and Limitation of Liability and adds a limit: direct damages up to the greater
+      of two times the Purchase Order charges for the Services at issue (not above twelve months of charges) or $5,000,000,
+      with neither party liable for consequential, indirect or special damages. The limits do not apply to bodily injury or
+      death claims, to Section 31 Data Privacy when made applicable under a purchase order, or to the intellectual property
+      indemnity. The Purchasing Entity may retain monies due to the Contractor to satisfy claims asserted against it unless
+      the Contractor shows a bond or insurance covers them.'
     quote: 'shall in no case exceed direct damages in: (i) an amount equal to two (2) times the charges specified in the Purchase
       Order for the Services'
     also_in_other_copies: 8
@@ -17931,7 +17992,14 @@ agreements:
         is Service Order, its exhibits, the agreement, the agreement''s exhibits.'
       - 'Attachment E, Proquire Sales Contract section 2: client purchase order terms inconsistent with or additional to the
         Sales Quotation or that contract have no force unless signed by Proquire.'
+      - Attachment E, Accenture Cloud Platform Agreement section 1.2 states that agreement governs ACP Services to the exclusion
+        of any other terms and conditions, and section 13.15 (sections 12.13 of the two other platform agreements) states
+        it overrides conflicting statements in any existing master services or related agreement between the parties.
+      - 'Attachment E, a second Accenture platform agreement section 1.4: between that agreement and a Service Order, the
+        order is the Schedules to the Service Order, the Service Order, the agreement, the agreement''s exhibits (the Service
+        Order''s schedules rank above the Service Order, unlike the Accenture Cloud Platform Agreement).'
       differs_from_state_text: false
+      second_reading: corrected
     AT&T Enterprises, LLC:
       order:
       - The Purchasing Entity's applicable Participating Addendum
@@ -17964,7 +18032,14 @@ agreements:
         Entities or Purchasing Entities, even if use of the Services requires an affirmative acceptance.
       - 'Exhibits 1-3 to Attachment A replace several cloud-exhibit sections with cross-references to Attachment A and to
         Attachment B (Data Security Addendum), e.g. ''Background Checks: See Attachment B''.'
+      - Exhibits 1-3, Subscription Terms section (section 24 in Exhibits 1 and 2, section 19 in Exhibit 3) states that Software,
+        Purchased Equipment and Third-Party Services may be provided subject to a separate license or other agreement with
+        the licensor, third-party provider or manufacturer, and that executing a Pricing Schedule or placing an Order is agreement
+        to comply with that separate agreement.
+      - Section 20(E) states that Participating Addenda shall not be construed to amend the terms of the Master Agreement
+        between the Lead State and Contractor.
       differs_from_state_text: true
+      second_reading: corrected
     Carahsoft Technology Corp.:
       order:
       - A Participating Entity's Participating Addendum (PA)
@@ -17989,13 +18064,25 @@ agreements:
         or privacy policy, apply to Purchasing Entities unless included in the Master Agreement; Exhibit 3''s version adds
         ''via amendment''.'
       - 'Attachment E, AODocs Terms of Service: if inconsistent with a reseller agreement, the AODocs Terms shall control.'
-      - 'Attachment E, FireEye Product Passthrough Terms 10.8: those terms take precedence over any other document making
-        up the agreement needed to use the Product.'
+      - 'Attachment E, Google Apps for Work Product Passthrough Terms 10.8: those terms take precedence over any other document
+        making up the agreement needed to use the Product.'
+      - 'Attachment E, FireEye Master Purchase Agreement, ''Structure and Order of Precedence'': in a conflict between that
+        agreement and one of its Exhibits, the Exhibit shall govern.'
       - 'Attachment E, SAP General Terms: the SAP agreement shall prevail over conflicting terms on any purchase order or
         clickwrap; 12.9 sets an internal hierarchy (Order Form, Schedules, Use Terms, GTC).'
+      - 'Attachment E, CA Channel Foundation Agreement 3.2 and 12.3: purchase-order or partner-order terms that conflict with
+        it do not apply to CA and are null and void; its internal order is U.S. Federal law, the relevant Module, the Foundation
+        Agreement.'
+      - 'Attachment E, DocuSign agreement 15.2: if that agreement conflicts with a Work Order, the agreement will control
+        unless the Work Order states a specific provision is superseded.'
+      - 'Attachment E, ServiceNow terms: additional or conflicting terms appearing in a purchase order shall not amend the
+        Order Form or the Agreement.'
       - 'Attachment E, VMware agreement section 13.12: its terms supersede and control over conflicting terms of any other
         purchasing document issued by the customer.'
+      - 'Attachment E, VMware vCloud Air terms 1.4: separate terms for additional data, content, software or applications
+        will prevail over that agreement as to their use.'
       differs_from_state_text: false
+      second_reading: corrected
     CDW-G, LLC:
       order:
       - Participating Entity's Participating Addendum (PA)
@@ -18028,6 +18115,7 @@ agreements:
       - 'Attachment E section 7: that agreement (including the SLA and Online Services Terms) and Contractor''s price sheet
         are the parties'' entire agreement on its subject.'
       differs_from_state_text: true
+      second_reading: confirmed
     CGI Technologies & Solutions, Inc.:
       order:
       - A Participating Entity's Participating Addendum (PA)
@@ -18057,6 +18145,7 @@ agreements:
       - CGI SaaS terms (Attachment 1) integration clause states that pre-printed terms in Client purchase orders or CGI invoices
         inconsistent with the Contract Documents will be void and of no effect.
       differs_from_state_text: true
+      second_reading: confirmed
     CherryRoad Technologies, Inc.:
       order:
       - A Participating Entity's Participating Addendum (PA)
@@ -18081,6 +18170,7 @@ agreements:
       - 'Exhibit 2 section 22 and Exhibit 3 section 19: no Contractor terms, including click-through licence, website terms
         or privacy policy, apply to Purchasing Entities unless included in the Master Agreement.'
       differs_from_state_text: false
+      second_reading: confirmed
     CSRA State & Local Solutions, LLC:
       order:
       - Participating Entity's Participating Addendum (PA)
@@ -18102,6 +18192,7 @@ agreements:
       - 'Exhibits 1-3, Subscription Terms: no Contractor terms, including click-through license, website terms or privacy
         policy, apply to Purchasing Entities unless included in the Master Agreement.'
       differs_from_state_text: false
+      second_reading: confirmed
     DLT Solutions, LLC:
       order:
       - A Participating Entity's Participating Addendum (PA)
@@ -18126,6 +18217,7 @@ agreements:
       - Exhibits 1-3, section 23 states that no Contractor terms, including standard click through license or website terms
         or use of privacy policy, shall apply to Purchasing Entities unless included in the Master Agreement.
       differs_from_state_text: false
+      second_reading: confirmed
     Environmental Systems Research Institute (ESRI), Inc.:
       order:
       - A Participating Entity's Participating Addendum (PA)
@@ -18154,6 +18246,7 @@ agreements:
         host''s terms of use, and the Purchasing Entity agrees to comply with all Infrastructure Host terms.'
       - 'Attachment C: for ArcGIS Online, ''Separate terms govern this offering'' and are found at an esri.com URL.'
       differs_from_state_text: false
+      second_reading: confirmed
     Hewlett Packard Enterprise Co.:
       order:
       - Participating Entity's Participating Addendum (PA)
@@ -18166,8 +18259,10 @@ agreements:
         (4) The Solicitation; and, (5) Contractor’s response to the Solicitation, as revised (if permitted) and accepted by
         the Lead State.
       supplier_terms: Attachment E (HPE Flexible Capacity Statement of Work template, HPE GreenLake Supplementary Terms and
-        HPE End User License Agreement) is attached and is not named in the section 1 order; section 47 excepts attached EULA
-        terms from the bar on end user terms.
+        HPE End User License Agreement) is attached and is not named by title in the section 1 order; under the section 2
+        definition of Order, statements of work, supplementary terms, published warranties and service level agreements incorporated
+        in an accepted order are part of the Order, ranked third of five, above the Solicitation; section 47 excepts attached
+        EULA terms from the bar on end user terms.
       overrides:
       - 'Section 1.b: Contractor terms that apply are only those expressly accepted by the Lead State in writing and attached
         to the Master Agreement as an Exhibit or Attachment.'
@@ -18183,7 +18278,14 @@ agreements:
         Agreement, then the SOW.'
       - 'Attachment E, HPE EULA: for non-HPE branded software the third party''s license terms govern (section 4), and open
         source licenses control over the EULA for the open source component.'
+      - 'Section 2 (Order definition): the Order ranked third includes Supporting Materials incorporated by attachment or
+        reference, such as supplementary terms, policies, statements of work, published warranties and service level agreements,
+        which may be on a designated Contractor website.'
+      - 'Attachment E, SOW template section 7.5: the SOW is governed by the Participating Addendum under Master Agreement
+        AR3104 and the HPE GreenLake Supplementary Terms (Exhibit D), unless otherwise specified in an attached exhibit or
+        appendix.'
       differs_from_state_text: true
+      second_reading: corrected
     IBM Corp.:
       order:
       - A Participating Entity's Participating Addendum (PA)
@@ -18218,7 +18320,11 @@ agreements:
         unless included in the Master Agreement or in an applicable TD.
       - The attached IBM Data Processing Addendum states that in the event of conflict the DPA Exhibit prevails over the DPA,
         which prevails over the rest of the Agreement.
+      - Section 20.f states that Participating Addenda shall not be construed to amend the terms of the Master Agreement between
+        the Lead State and Contractor, and that this does not prohibit the Lead State or other Participating States from negotiating
+        different terms and conditions in a Participating Addendum.
       differs_from_state_text: true
+      second_reading: corrected
     Insight Public Sector, Inc.:
       order:
       - A Participating Entity's Participating Addendum (PA)
@@ -18250,6 +18356,7 @@ agreements:
       - 'Attachment E2 (Microsoft HIPAA BAA): if the BAA conflicts with a provision in the Microsoft licence ''Agreement'',
         the BAA will control.'
       differs_from_state_text: false
+      second_reading: confirmed
     Kyndryl, Inc.:
       order:
       - Participating Entity's Participating Addendum (PA)
@@ -18279,6 +18386,7 @@ agreements:
       - 'Exhibit 1 section 19: except as set forth in the Master Agreement, no Contractor click-through, website or privacy
         terms apply unless included in the Master Agreement or in an applicable Transaction Document.'
       differs_from_state_text: true
+      second_reading: confirmed
     Oracle America, Inc.:
       order:
       - Oracle Ordering Document, which incorporates the applicable Oracle Hosting and Delivery Policies (supplier's order
@@ -18318,7 +18426,10 @@ agreements:
       - The attached Oracle Data Processing Agreement, section 1, states that in a conflict between the Agreement and the
         Data Processing Agreement, the Data Processing Agreement takes precedence.
       - Exhibits 1-3 'Subscription Terms' section (which in the State text bars click-through and website terms) reads 'Reserved'.
+      - Section 29 (Title to Product) states that where Ancillary Software is licensed to the Purchasing Entity under separate
+        third party license terms, the Purchasing Entity’s use of that software is subject solely to those separate terms.
       differs_from_state_text: true
+      second_reading: corrected
     Presidio Networked Solutions, LLC:
       order:
       - A Participating Entity's Participating Addendum (PA)
@@ -18347,6 +18458,7 @@ agreements:
         the order (1) that agreement, (2) Product Terms, (3) Online Services Terms, (4) other documents; Use Rights supersede
         any end user licence agreement accompanying a Product.'
       differs_from_state_text: false
+      second_reading: confirmed
     SHI International Corp.:
       order:
       - Participating Entity's Participating Addendum (PA)
@@ -18357,9 +18469,9 @@ agreements:
       - A Service Level Agreement issued against the Participating Addendum
       quote: Any conflicts between Attachment A and the other Attachments will be resolved in favor of Attachment A, except
         for conflicts between the Attachment A Exhibits and Attachment E, which in that event, Attachment E will prevail.
-      supplier_terms: Third-party cloud service provider terms (Attachment E-1 Microsoft, E-2 AWS by URL, E-3 CA placeholder,
-        E-4 Citrix, E-5 VMware EULA by URL) rank second alongside the Master Agreement terms and prevail over the Attachment
-        A Exhibits in a conflict.
+      supplier_terms: Third-party cloud service provider terms (Attachment E-1 Microsoft, E-2 AWS Public Sector Access Policy
+        by URL, E-3 CA placeholder, E-4 Citrix, E-5 VMware Standard EULA, PSO Standard Terms and Cloud Terms of Service, each
+        by URL) rank second alongside the Master Agreement terms and prevail over the Attachment A Exhibits in a conflict.
       overrides:
       - 'Section 1.b: conflicts between Attachment A and other Attachments are resolved in favor of Attachment A, except that
         Attachment E prevails over the Attachment A Exhibits.'
@@ -18380,6 +18492,7 @@ agreements:
       - 'Attachment E-4 (Citrix) section 10.16: Citrix Service Descriptions control over the Citrix terms for the affected
         Services, and nothing in a customer Order adds to or modifies the Citrix agreement.'
       differs_from_state_text: true
+      second_reading: corrected
     Strategic Communications, LLC:
       order:
       - A Participating Entity's Participating Addendum (PA)
@@ -18410,6 +18523,7 @@ agreements:
         between the customer and the Provider, and that the Access Policy supplements that agreement and may be updated by
         AWS.
       differs_from_state_text: false
+      second_reading: confirmed
     Unisys Corp.:
       order:
       - A Participating Entity's Participating Addendum (PA)
@@ -18442,6 +18556,7 @@ agreements:
       - 'Google Product Passthrough Terms 10.8: those terms take precedence over any other document making up the agreement
         needed to use the Product.'
       differs_from_state_text: true
+      second_reading: confirmed
 - agreement: Google Cloud × Block.one (Google Cloud Master Agreement)
   kind: vendor-negotiated
   buyer: Block.one LLC
@@ -25414,8 +25529,9 @@ agreements:
     no copy is it a term between the parties. adopted_in counts are mechanical text matches across the 13 signed PDFs and
     are floors. supplier_variations lists the departures found by comparing copies with the extracted copy; it is not a complete
     redline of every copy. A second reader compared all 13 copies on 2026-12-25: every quote and count held, ten summaries
-    or notes were corrected and eleven supplier variations were added. ''training data; algorithm;'' is removed from the AI
-    access list in the Unisys, Grant Street and Insight copies (a deletion, nothing to quote).'
+    or notes were corrected and eleven supplier variations were added. The eleven additions were then read by another reader:
+    quotes and counts held and four summaries were corrected. ''training data; algorithm;'' is removed from the AI access
+    list in the Grant Street and Insight copies, and ''algorithm;'' alone in the Unisys copy (a deletion, nothing to quote).'
   supplier_variations:
   - supplier: 9 of the 13 copies (those dated from October 2026)
     topic: Term and termination clause rewritten
@@ -25483,28 +25599,33 @@ agreements:
     also_in_other_copies: 0
   - supplier: CDW-G, LLC
     topic: Post-incident AI record narrowed
-    what: After a security incident the supplier produces a document of known data put into the AI process, in place of audit
-      trails, logs or hashes of inputs and outputs. In 7.2 the duty to notify of acquired GenAI is qualified by "when known".
+    what: After a security incident the supplier produces a document of known data purposefully put into the AI process, in
+      place of audit trails, logs or hashes of inputs and outputs. In 7.3 the duty to notify of modifications to the GenAI
+      system within 30 days is qualified by "when known".
     quote: shall produce a document of all known data that has been purposefully put into its Gen AI process
     also_in_other_copies: 0
   - supplier: Grant Street Group, LLC
     topic: 'AI transparency: proprietary material carved out'
     what: 'A carve-out is added to the transparency-of-records clause: the supplier need not disclose source code, algorithmic
       methodology, model weights, prompts, knowledge bases, training methodologies, trade secrets, other customers'' information
-      or restricted third-party information. The CDW-G copy carries the same carve-out.'
+      or restricted third-party information. Training data and the algorithm are also removed from the list of things the
+      purchaser gets reasonable access to (as in the Insight copy). The CDW-G copy carries the same carve-out with the algorithm
+      and training data added to it.'
     quote: Contractor need not disclose source code, algorithmic methodology
     also_in_other_copies: 1
   - supplier: CDW-G, LLC
     topic: 'AI transparency: proprietary material carved out'
-    what: The same carve-out as in the Grant Street copy is added to the transparency-of-records clause; this copy also excludes
-      the algorithm and training data, limits access to databases 'only applicable to this contract' and removes access for
-      the purchaser's designated representative.
+    what: The Grant Street carve-out is added to the transparency-of-records clause with the algorithm and training data added
+      to the list of what need not be disclosed, although the clause still lists training data and the algorithm among the
+      things the purchaser gets reasonable access to (the Grant Street copy deletes them there). This copy also limits access
+      to databases 'only applicable to this contract' and removes access for the purchaser's designated representative.
     quote: Contractor need not disclose source code, algorithmic methodology
     also_in_other_copies: 1
   - supplier: Insight Public Sector, Inc.
     topic: AI record access limited to the product
-    what: Access to records and databases is limited to those directly related to the product or services, and the purchaser's
-      right of reasonable access no longer covers training data and the algorithm.
+    what: Access to records and databases is limited to those directly related to the product or services (Insight only),
+      and the purchaser's right of reasonable access no longer covers training data and the algorithm. The Grant Street copy
+      drops training data and the algorithm in the same way, and the Unisys copy drops the algorithm only.
     quote: databases to the extent directly related to the Product or Services
     also_in_other_copies: 0
   - supplier: CDW-G, LLC

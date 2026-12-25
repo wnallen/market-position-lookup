@@ -17,9 +17,16 @@ that were not published; the candidates table in `README.md` carries their concl
     each of 44 copies. `query_market.py supplier <name>` prints one supplier's record
     across every source, and the workbench shows it.
   - Every variation was read at least twice and its quote matched mechanically to the
-    copy. Limits: the current-term NASPO solicitation was not read, so eight removals
-    made as "the State's wording from another edition" are inferred; the second
-    accuracy reading still corrected about 1 summary in 16.
+    copy. A random sample of 150 variations was then rated blind by two readers: both
+    rated 148 accurate, one faulted 2 for leaving out a liability cap's exceptions (now
+    added), and none was found to state something the copy does not say. A summary may
+    still omit an exception or qualifier, so read the quote and the clause.
+  - The current-term NASPO solicitation was not read. The items removed as "the State's
+    wording from another edition" were tested instead against the copies: the wording
+    of each is in four other copies whose own lists of negotiated sections do not name
+    the section.
+  - The "which document prevails" entries and the eleven added Washington variations
+    were each read a second time: 14 of 44 and 4 of 11 corrected.
   - The entries marked "v0.43.0, step" below are the working record, oldest last.
 
 - **v0.43.0, step** (2026-12-25) — which document prevails recorded per copy; the 2016

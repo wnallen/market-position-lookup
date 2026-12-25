@@ -1,0 +1,103 @@
+what: 'files of the surveyed GSA frame that are in no figure of corpus gsa-csa-2026: fragments, whose terms sit
+  in a document the file does not hold, and one file that is not customer terms. Their readings stay in data/gsa-csa-readings.yaml'
+rule:
+  fragment: 9 or more of the 18 screen fields 'unclear' in the first reading of the file alone
+  screen_fields:
+  - liability_cap
+  - auto_renewal
+  - customer_tfc
+  - unilateral_amendment
+  - arbitration
+  - class_action_waiver
+  - vendor_ip_indemnity
+  - warranty_disclaimer
+  - dpa_available
+  - publicity_rights
+  - liability_supercap
+  - sla_commitment
+  - sla_credits_sole_remedy
+  - breach_notification
+  - suspension_right
+  - renewal_price_increase_cap
+  - beta_carveout
+  - sla_termination_right
+  not_customer_terms: named in scripts/gsa_frame.py, not found by rule
+excluded: 13
+fragments: 12
+files:
+- sha256: 1c4bc06f0e39890334855615b2a468d362ae50b68de69543b67e7523920df853
+  manufacturer: Accela, Inc.
+  why: fragment
+  words: 699
+  undecided: 15
+  of: 18
+- sha256: a1f25320c689608db001d57cb5e404e092f7eb403bfbc1251fbe670610fdad42
+  manufacturer: Autodesk
+  why: fragment
+  words: 750
+  undecided: 15
+  of: 18
+- sha256: 70cb9d573028ad9247a4aa3413ac8dc54e07cac363ab0b59cd5b3772159ff35b
+  manufacturer: Code42
+  why: fragment
+  words: 19688
+  undecided: 12
+  of: 18
+- sha256: e32d278b588970fad1e50f41cbb46e4f889e6d43b10d7ec1ca7f24dd522acc2b
+  manufacturer: CostControl USA LLC
+  why: fragment
+  words: 366
+  undecided: 13
+  of: 18
+- sha256: fdca3a387a11f6efd514b531ff2eb8b46158528b4dded4e3af51014d9b095579
+  manufacturer: DataSnipper
+  why: fragment
+  words: 944
+  undecided: 16
+  of: 18
+- sha256: fa128a96b55364c5d25dcf97abbf5e545fcd5a77dbe69f046bfa010718d71432
+  manufacturer: imprivata
+  why: fragment
+  words: 2608
+  undecided: 9
+  of: 18
+- sha256: 1a342fb18e176e05f5dcb36d90f1e40d2d13702ace38f3a8d99ae9ad017147fc
+  manufacturer: Interactive Data, LLC
+  why: fragment
+  words: 4210
+  undecided: 11
+  of: 18
+- sha256: a916d0e99273225430324651f6dda49a4d35cec1a1054a62418fa3d6d64c3825
+  manufacturer: LinkedIn Corporation
+  why: not customer terms
+  detail: the manufacturer's channel partnership agreement with the reseller, not terms for a customer
+- sha256: bea74e8b1cf35bc178ea509c6b467b6491c4589740f83467bb99d942dba1f87e
+  manufacturer: Lookout Inc.
+  why: fragment
+  words: 3743
+  undecided: 11
+  of: 18
+- sha256: 6a98dedd47a2e6dedda47c34de791a996da6c5411a2b43aff8e88456badc79af
+  manufacturer: NVIDIA
+  why: fragment
+  words: 517
+  undecided: 17
+  of: 18
+- sha256: fa29118820d72f11d232ed4dfd417757baa2a7b19a98e8c63eb0a5324301c7a9
+  manufacturer: SDL Inc
+  why: fragment
+  words: 1386
+  undecided: 13
+  of: 18
+- sha256: 01e8cf939fa6c7fe830226e5c3d48210778831f46036af55d40de162ff95aacc
+  manufacturer: Veracode
+  why: fragment
+  words: 1389
+  undecided: 12
+  of: 18
+- sha256: 92d5831ed268c102a7827316823e3bd29e32ab66df0c208b8bdb775dff56a5d0
+  manufacturer: Verkada
+  why: fragment
+  words: 3813
+  undecided: 15
+  of: 18

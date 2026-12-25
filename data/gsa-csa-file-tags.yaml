@@ -1,0 +1,1701 @@
+what: 'each GSA-approved supplier agreement of corpus gsa-csa-2026 tagged by pattern: the kind of paper it is, and
+  whether it cites a termination clause of the FAR beside the word ''terminat''. A match on the text, not a reading;
+  no second reader'
+rules:
+  rider: \bcarahsoft rider\b|\brider to [^.]{0,90}?\(for u\.s\. (?:government|public sector)
+  federalized: \b5?52\.212-4|\bordering activity\b|\bcontract disputes act\b|\banti-deficiency\b
+  termination_clause: \b5?52\.212-4|\b52\.249-\d
+  near_characters: 400
+counts:
+  federalized: 230
+  commercial-form: 23
+  rider: 47
+cites_termination_clause: 105
+files:
+- manufacturer: Abridge
+  sha256: b8f61a2c0ee6915c9718b563a9d4bb3f9de310193a1a37f7708fb07f8b67b27c
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: Accela, Inc.
+  sha256: 1c4bc06f0e39890334855615b2a468d362ae50b68de69543b67e7523920df853
+  paper: commercial-form
+  cites_termination_clause: false
+- manufacturer: Acquia, Inc.
+  sha256: 9387ba84424a34e7f62e3e89352becaf5955b293cb55b996872201dec727c7d6
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: Adaptive Security
+  sha256: c3adaa4700bd3e3959d066943bad5c2c50806688094019a8076798aace8b8558
+  paper: federalized
+  matched: contract disputes act
+  cites_termination_clause: false
+- manufacturer: ADF Solutions
+  sha256: af5eddd5f4f1f54cb6352308a0f781d895e29711f0da472751c423377b6c2268
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: Alclear Healthcare, LLC
+  sha256: eb71378cac23e1bc564dab0223724712dd58be24d3b94d83a540fcc9c332c969
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: true
+  citation: s notice, clear may terminate this agreement by written notice to company. o. force majeure. in accordance
+    with gsar clause 552.212-4(f), neither party shall be in breach of this agreement as a result
+- manufacturer: Allocore
+  sha256: 73009e4e8b8ed9d1b5634384a80a23544797b196e1ad3d23bfbf820d341988b8
+  paper: federalized
+  matched: contract disputes act
+  cites_termination_clause: false
+- manufacturer: Allyant
+  sha256: fd76bf540524957dc6723d773a85df6a20433ac69b5223582d0421ac0b37a2eb
+  paper: federalized
+  matched: contract disputes act
+  cites_termination_clause: false
+- manufacturer: Alteryx, Inc.
+  sha256: 6e3749ab36fe26056dbeb038f04348dbe6825dab20439eee46d53a29215e6423
+  paper: federalized
+  matched: contract disputes act
+  cites_termination_clause: false
+- manufacturer: Anchore
+  sha256: 3538327d85e085e9b46e526b243a1163b159c6ceb5c3c8e42dc0956c8aea6c63
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: true
+  citation: ation. 10. term and termination 10.1. termination of this master agreement or any order form under this
+    master agreement shall be governed by the mas contract and gsar 552.212-4. 10.2. survival. the f
+- manufacturer: Anomali
+  sha256: a1a30b94b589b1d3ae8e1a6f7da0ee5d538c6d55e2412683a24a3e50b20a5638
+  paper: rider
+  matched: carahsoft rider
+  cites_termination_clause: true
+  citation: this agreement. (e) termination. clauses in the manufacturer eula referencing termination or cancellation
+    the manufacturer’s eula are hereby deemed to be deleted. termination shall be governed by the
+- manufacturer: Apex Analytix, LLC
+  sha256: 3b16601852f530e141d8d5e4526d368e19ebf529ecc39f50b05ba38f0d0ada9c
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: Apporto
+  sha256: 6f2ab66f3fe5dbd72499905fb42931f323a675e306c0295e4acc2b4d4bb5d989
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: true
+  citation: e of your intent to terminate services in conformance with the notice provisions provided below 4.2.
+    taxes. we shall state separately on invoices taxes excluded from the fees, and you agree either to
+- manufacturer: Aqua Security Software Ltd
+  sha256: adc72ca2086c42cd950cc665ebb7b9f3a49ebdf664cd9463a8e3b819f1c226a7
+  paper: rider
+  matched: carahsoft rider
+  cites_termination_clause: true
+  citation: with this csa. (e) termination. clauses in the manufacturer’s csa referencing suspension, termination
+    or cancellation of the manufacturer’s csa, the license, or the customer’s account are hereby deem
+- manufacturer: Archer
+  sha256: 226b3641a88816d0ce30ec19ff61a9d66a7549675aa8c9cda296ae1b4f5f6c69
+  paper: federalized
+  matched: 52.212-4
+  cites_termination_clause: true
+  citation: 'the following: (a) termination. clauses in the archer end user license agreement referencing termination
+    or cancellationof the archer end user license agreement are hereby deemed to be deleted. termi'
+- manufacturer: Archive360
+  sha256: c27b2c0986dca99dda31fa077e3b0f4ea0d3f7ac72c00e8ecb49665472f513ed
+  paper: federalized
+  matched: contract disputes act
+  cites_termination_clause: false
+- manufacturer: Arctera US LLC
+  sha256: 96bfb3293f3706fe6607436d9895f08b77ab39abbe54dca8e5aaa04d2aabeef9
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: Ardoq, Inc
+  sha256: 9588907d604f24bc5d89a258d9abf38ed75381039c27aca14554879da0dc48d1
+  paper: federalized
+  matched: 552.212-4
+  cites_termination_clause: false
+- manufacturer: Arista Networks Solutions, Inc. (ANSI)
+  sha256: 4eea595ee6b0c8086d167d3d59fa180d4d2c29215795c34eb2245578af7bfe93
+  paper: commercial-form
+  cites_termination_clause: false
+- manufacturer: Armis, Inc.
+  sha256: 7dc2e676f46e474cc284c48b60d0b819ae6d13b25e39f2b5ccf0d969fce0f2e3
+  paper: federalized
+  matched: 552.212-4
+  cites_termination_clause: false
+- manufacturer: Ask Sage, Inc
+  sha256: 22c11166e9c52d654230970922828b4e82f20c7c42b84097cc182ee224c9d8fe
+  paper: commercial-form
+  cites_termination_clause: false
+- manufacturer: AspireHR
+  sha256: 43bdedfafea9c11360822ac4be78df42a5d53d63a802547af0dfa98cd89ae459
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: Authlogics Limited, an Intercede Company
+  sha256: 1b92b00d91fa1702435eca31ab3b091d216080257f493884937817efbc57ce76
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: true
+  citation: cting officer. upon termination of this agreement the customer shall cease all use of the software and
+    shall either return or certify the lawful destruction of the applicable software, as authlogics m
+- manufacturer: Autodesk
+  sha256: a1f25320c689608db001d57cb5e404e092f7eb403bfbc1251fbe670610fdad42
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: true
+  citation: ncluded therein. 8. termination 8.1 licensee’s termination rights shall be governed by far 52.212-4(1)
+    and (m) 8.2 licensor’s termination rights shall be governed by the far 52.212-4(d). 9. assignment
+- manufacturer: AvePoint Public Sector, Inc.
+  sha256: 8eabb8378b0e6211f76f970c54bafa22aa9f678b400fd1a0f45d1bd4b9878b15
+  paper: federalized
+  matched: 552.212-4
+  cites_termination_clause: false
+- manufacturer: Axiad IDS Inc.
+  sha256: a142c9fd9353aa8ff3108c71ecabbc4c857a5d609510a43f759519096b61a249
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: Axonius Federal Systems LLC
+  sha256: 83af742567a3cfd274f50592ba8564256df4343a0dd33f72ed62abfc0ee31822
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: true
+  citation: reductions, clause 52.212-4(h) – patent indemnification, and gsar 552.215-72 – price adjustment – failure
+    to provide accurate information). the foregoing limitation of liability shall not apply to (1
+- manufacturer: Axway
+  sha256: 8ebde6de58ab049efbf49cb916bfab557fc5da30ed6669a0599576392df1caf7
+  paper: rider
+  matched: carahsoft rider
+  cites_termination_clause: true
+  citation: this agreement. (e) termination . clauses in the manufacturer eula referencing termination or cance
+    llation the manufacturer's eula are hereby deemed to be deleted. termination sha ll be governed by t
+- manufacturer: Babel Street
+  sha256: 2dac712587241847f0e7bceef9e40bf4b25af3997045fac842b973ff9771dede
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: Backupta Inc.
+  sha256: de6b7eaf70181aaeb4b2dfd3b4420bc927694970fe5acc677fea402e612df996
+  paper: federalized
+  matched: contract disputes act
+  cites_termination_clause: false
+- manufacturer: Bastille
+  sha256: 4f5f0b154d2f2d164543456bb92fad1d8c3cb72166248cd610e3d4c91ccbc2f6
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: BEINCOURT
+  sha256: 77b539d04182fb0a9323646549ce75ff93cd23323d8e4ceec35d0b23e85fa968
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: true
+  citation: agreement. 4. early termination / cancellation this agreement may not be canceled once executed except
+    in accordance with gsar clause 552.212-4(l) or (m).there will be no refund in the purchase price
+- manufacturer: BeyondTrust Corporation
+  sha256: 680ce1bc6f9a1742d8f5a5e306156af29fc7174b17831e9bd58c8262ee88e4f7
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: true
+  citation: software term.” 5.2 termination for breach. beyondtrust may terminate this agreement in accordance with
+    gsar 552.212-4. 5.3 effects of termination. upon termination of this agreement or of a software
+- manufacturer: Binti
+  sha256: d98dd2bc685a69fe3d3c701825d22779059d3607fa54e1c859c5fba7f28020d2
+  paper: federalized
+  matched: 552.212-4
+  cites_termination_clause: true
+  citation: the services. upon termination or expiration of this agreement for any reason, binti will permit licensee
+    to download all data from the platform in .csv format. 2. use of the services. (a) binti’s ob
+- manufacturer: Blackberry
+  sha256: 6691d9e04e01fd69ff2868806aeefb185a57c7082e42e1dca835b95ad0f97ac7
+  paper: federalized
+  matched: 552.212-4
+  cites_termination_clause: true
+  citation: ue in effect unless terminated in accordance with the provisions at gsar 552.212-4(l) (termination for
+    the ordering activity’s convenience) and gsar 552.212-4(m) (termination for cause), the underlyin
+- manufacturer: Bluescape Buyer, LLC dba Bluescape
+  sha256: 4239847a4368df8d3cde9640d5c02f41a64713a131a702938dc3aec4f8acb01c
+  paper: rider
+  matched: rider to product specific license terms and conditions (for u.s. government
+  cites_termination_clause: true
+  citation: rder. g) unilateral termination. unilateral termination by the contractor does not apply to a gsa customer
+    purchase order and all clauses in the manufacturer specific terms referencing unilateral term
+- manufacturer: BlueVoyant
+  sha256: 37e0ee40a7be5811c8bfd39feeaba49ea71b751bfe61aac7512e4764b41d0ee9
+  paper: federalized
+  matched: contract disputes act
+  cites_termination_clause: false
+- manufacturer: Bonterra Tech
+  sha256: f16ef7714e1548144b372ef7ef123549fcdd02e8282f55419c667d65895b7446
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: true
+  citation: e a waiver of ssg’s termination rights and do not affect ssg’s right to payment for services and interest
+    fees related to usage in excess of the license metrics. 12.2 force majeure. excusable delays s
+- manufacturer: Boomi, LP
+  sha256: d8e03d64a844280976070f1c68ce664ad16374013663abb71bff2c86848ea1eb
+  paper: commercial-form
+  cites_termination_clause: false
+- manufacturer: C3.ai, Inc
+  sha256: bc64c50fa774b66641c523f473c41c5ab1365b1e89342e34d5db72a2ce80fc69
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: CA Technologies
+  sha256: a038476817c1a6002f17e3460eb42ddd4af8b3a013318f9735964d3c4d86018b
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: Calm
+  sha256: 56e44391c1cd2a8442954ce899024f346c9b028d547ffafdff32ea489b157407
+  paper: federalized
+  matched: 552.212-4
+  cites_termination_clause: false
+- manufacturer: cBEYONData
+  sha256: 6af272b3d32a229a34de607e65f6972b4abc92dea361381246835e568ee0fe2f
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: true
+  citation: le provision of far 52.212-4 or other applicable federal procurement regulation, (ii) federal law, such
+    as the contracts disputes act, and/or (iii) the terms of the u.s. government ordering agreement,
+- manufacturer: CData
+  sha256: c4aa9313ec40e80412700a579f1a83e62bfe23454da6842363130c319e97f253
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: Cellebrite
+  sha256: a8cfd648cd35e55d1bdd66228f9d898e7830668187e1ae0740f159c53991a220
+  paper: federalized
+  matched: 552.212-4
+  cites_termination_clause: false
+- manufacturer: Celonis Inc.
+  sha256: a972899983be74b7422689d91f7765f4685e40e01ffdb32db77096677824afdf
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: true
+  citation: greement, including termination, will be without prejudice to any other remedies it may have under this
+    agreement, by law, or otherwise. 16.10 force majeure. excusable delays shall be governed by far
+- manufacturer: Center for Internet Security (CISECURITY)
+  sha256: b04695bb3e5c4d5ecaffbc35e5dfb4c8f0d6b308f987a03da9e58967d1920d26
+  paper: rider
+  matched: carahsoft rider
+  cites_termination_clause: true
+  citation: with this csa. (e) termination. clauses in the manufacturer’s csa referencing suspension, termination
+    or cancellation of the manufacturer’s csa, the license, or the customer’s account are hereby deem
+- manufacturer: Chainalysis Government Solutions, LLC.
+  sha256: 23e71e1f333d7dfd9915707cb610cb98c22f4b6f028943b90337190bf73f0603
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: ChargePoint, Inc.
+  sha256: f5b8ff51227a04316fae499a7ec1753ddb299d98e7a7a02ba9e1f9efeab7612b
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: Check Point Software Technologies
+  sha256: 88af8a1ef887f27766820ef713ae0547d9c68b66cacc835ee77d72aa81360aa4
+  paper: commercial-form
+  cites_termination_clause: false
+- manufacturer: Cimcor
+  sha256: 5b2140715243ee736a113fb6f350752001f7c698eb692c4b43dc3dae4de8a85a
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: ClearCube
+  sha256: d6390b0eeb4a980db3c6234fb244c85bcb233ea50a7dcc165316f62e856002c6
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: Cloud Software Group, LLC
+  sha256: 970f6ada85ab92e7c820bd7a9c551725d14014f87e97f78082dbd94d2028fa27
+  paper: federalized
+  matched: 552.212-4
+  cites_termination_clause: true
+  citation: eement. 8. term and termination 8.1. term. this agreement remains in effect until terminated. the term
+    for any product starts on the effective date stated in an order and continues as indicated on the
+- manufacturer: Cloudera Government Solutions Inc.
+  sha256: 8b570f55bf404a8fda0603c0109a42dfde54c946fdf4126b2c55d7b717c2d385
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: true
+  citation: sma and gsar clause 552.212-4 (m), allowing for early termination, the subscription period is non-cancelable
+    and non-terminable. unless an order form has been terminated by ordering activity in accord
+- manufacturer: Code42
+  sha256: 70cb9d573028ad9247a4aa3413ac8dc54e07cac363ab0b59cd5b3772159ff35b
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: Cognitus
+  sha256: 8cb5b4d787a1cde65773219681af9230193d1f49e6ed5ce9683ca13e846939e3
+  paper: federalized
+  matched: 552.212-4
+  cites_termination_clause: false
+- manufacturer: Cohesity, Inc.
+  sha256: 6f3a3278f24319bf47fe69ec9783e17d81bdbbd6c8090e0895d6aa0a4b024c89
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: CollabraLink Technologies, Inc. d/b/a Groundswell
+  sha256: d53ee6a7ccdfd4fb66bff5c4bee4e274b2826fff5a2d156583652e1ca4663845
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: Collibra Inc
+  sha256: 6109ccb4948a5eddce53dbc69d38e939486065ceae8091f4931527f58523b47a
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: Commvault
+  sha256: 1ff69cb05e9b028062e7822ddd23ab7bc015cf0e12aed77383dfa5d4c3d9880c
+  paper: federalized
+  matched: contract disputes act
+  cites_termination_clause: false
+- manufacturer: Compulink Management Center, Inc. dba Laserfiche
+  sha256: be5833869a519e81d03dc7898f205e0a3276b1066c199cc7974c9e73c758875c
+  paper: federalized
+  matched: contract disputes act
+  cites_termination_clause: false
+- manufacturer: Contrast Security
+  sha256: ccd6093f1014b46c74c98e6232089dc3cd42465268eae0726ab02b30b54f7386
+  paper: rider
+  matched: carahsoft rider
+  cites_termination_clause: true
+  citation: with this csa. (e) termination. clauses in the manufacturer’s csa referencing suspension, termination
+    or cancellation of the manufacturer’s csa, the license, or the customer’s account are hereby deem
+- manufacturer: Corelight
+  sha256: 9bbb493d42575d558d70ac4580605d3bb78635896a479e5313e6dfe42d346db2
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: Cority Software Inc.
+  sha256: 87e24f6dc8d2a8f97b13031c21ecb8f5add600f4a243e727dfbbbc829e79c12d
+  paper: federalized
+  matched: contract disputes act
+  cites_termination_clause: false
+- manufacturer: CostControl USA LLC
+  sha256: e32d278b588970fad1e50f41cbb46e4f889e6d43b10d7ec1ca7f24dd522acc2b
+  paper: commercial-form
+  cites_termination_clause: false
+- manufacturer: CounterCraft
+  sha256: 4c46bf967fe92a4ddecdea2d071d752c9539512dcca0a2092effc5cef55550a0
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: Counterpoint Consulting
+  sha256: 0e934c93c84e3dd612bed83c88e4c249498fe14166bacfc4c63179c775a43558
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: Craft.co
+  sha256: cc3494853a150eb895b519abd2cbab6b61c16b348570b4e8e8b5cfd63611b3d6
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: Cribl
+  sha256: a4adddafba45c17bb7493b68ec3d4d641c0986aaafff575db27e32b882a5d95a
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: CriticalStart
+  sha256: c958f12c6a5360e44a5dd4c177ddcb6ddcbdf84cb8ef0ebcb45980f3c4b8cec7
+  paper: federalized
+  matched: contract disputes act
+  cites_termination_clause: false
+- manufacturer: Cyber-Ark
+  sha256: 59294bd358c9a868fb9188ce4e090607c9e26fb2c73f71948f89227a92b67279
+  paper: federalized
+  matched: 552.212-4
+  cites_termination_clause: true
+  citation: ure. subject to far 552.212-4(f) contract terms and conditions – commercial items and commercial services,
+    excusable delays (dec 2022). clauses in the saas terms referencing unilateral termination rig
+- manufacturer: Cybrary
+  sha256: 5db98fe5e70e9571057b97fbb604dbd4ef16ad1e3d82b08f8e937901cbf6572d
+  paper: federalized
+  matched: 552.212-4
+  cites_termination_clause: false
+- manufacturer: Daric
+  sha256: 55ec9b6e5e6acc1a6726708aa539b69beb828041e1bc7b2f50dcebaf36c15893
+  paper: commercial-form
+  cites_termination_clause: false
+- manufacturer: data.world
+  sha256: c45689b86c857e8ae3c3432423a329f8214f47fa57501ad62fcfe84b2f747ec7
+  paper: federalized
+  matched: 552.212-4
+  cites_termination_clause: false
+- manufacturer: DataLocker
+  sha256: d56c9aefe268db09ab9b3fb71cbdfb2e8c0e649f66ac989b31f49d69407a66b4
+  paper: rider
+  matched: carahsoft rider
+  cites_termination_clause: true
+  citation: property name. (e) termination. clauses in the manufacturer eula referencing termination or cancellation
+    the manufacturer’s eula are hereby deemed to be deleted. termination shall be governed by the
+- manufacturer: DataSnipper
+  sha256: fdca3a387a11f6efd514b531ff2eb8b46158528b4dded4e3af51014d9b095579
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: DeleteMe
+  sha256: adffee9494946dde05393de49494efc16a5432865bb18f3c7a2ba87a2c601a42
+  paper: federalized
+  matched: contract disputes act
+  cites_termination_clause: false
+- manufacturer: Delinea Inc.
+  sha256: aa8aa178273a42ca4a76be8bc1b2dc3482ff0814c1a6380202c13be2e7a19ba0
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: Dell Technologies (Commercial)
+  sha256: efa8a9a34ee1fa96a4eca7ef26fa7ccdbb82ba3be5a61f0f79d48f872ee54bac
+  paper: commercial-form
+  cites_termination_clause: false
+- manufacturer: Dell Technologies (Federal)
+  sha256: a0945b06600f72ba74c3459f47f6a65e535c32e0a490039a85d0f94e5f5fe79f
+  paper: federalized
+  matched: contract disputes act
+  cites_termination_clause: true
+  citation: hereunder shall be terminated (i) by company, if such remedy is granted after conclusion of the contract
+    disputes act dispute resolution process referenced in section 10 or if such remedy is 6 10107_
+- manufacturer: Delphix
+  sha256: 26b155f2435e82911d3b55c37a8f8156093edcc5d2af14ad9a3edd71a3b263c2
+  paper: rider
+  matched: carahsoft rider
+  cites_termination_clause: true
+  citation: this agreement. (e) termination. clauses in the manufacturer eula referencing termination or cancellation
+    the manufacturer’s eula are hereby deemed to be deleted. termination shall be governed by the
+- manufacturer: Deltek
+  sha256: ef4f5cad6fbd94d4c9029ac9c51b3e138d493bf35b4fc2b0806cc16fb4a7012e
+  paper: federalized
+  matched: contract disputes act
+  cites_termination_clause: true
+  citation: f the parties as at termination, or the continuation after termination of any provision expressly stated
+    to survive or implicitly s urviving termination, shall not be affected. termination shall not r
+- manufacturer: Denodo Technologies
+  sha256: 8c82428f48e9408d02516c690408f996fe6f302c4fc6947e9f5bdc55c9bf88a8
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: true
+  citation: rol. viii. term and termination. viii.1 term. this agreement will take effect on the effective date
+    and will remain in force until terminated in accordance with this agreement. viii.2 reserved. viii.3
+- manufacturer: Discover Technologies LLC
+  sha256: 460a611e2c6ec885d95f59c29acf0b7b18ad22e632b293c03b944ba22140db45
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: Docebo
+  sha256: 81a5b53f11c4a468ebd2838e13dd1875edb19031c03ab7a92c5d69abdba89703
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: Dragos Public Sector LLC
+  sha256: 6815d7b71162fab3daf8e9c23863eb0a2a544067bd44fbf386edc75ef1254979
+  paper: federalized
+  matched: 52.212-4
+  cites_termination_clause: true
+  citation: reductions, clause 52.212-4(h) – patent indemnification, and gsar 552.215-72 – price adjustment – failure
+    to provide accurate information). 10. term and termination 10.1. term. the term of this agree
+- manufacturer: Druva
+  sha256: 4d8eaf5893b12dad72332056f6ad9e259526ff1767a3635771986af86d0a0937
+  paper: rider
+  matched: carahsoft rider
+  cites_termination_clause: true
+  citation: with this csa. (e) termination. clauses in the manufacturer’s csa referencing suspension, termination
+    or cancellation of the manufacturer’s csa, the license, or the customer’s account are hereby deem
+- manufacturer: Dtex Systems
+  sha256: 344c58e6cf7ad0fb8297e48fb2382f25b6a304899c8b563fad288a3d53c18a37
+  paper: rider
+  matched: carahsoft rider
+  cites_termination_clause: true
+  citation: with this csa. (e) termination. clauses in the manufacturer’s csa referencing suspension, termination
+    or cancellation of the manufacturer’s csa, the license, or the customer’s account are hereby deem
+- manufacturer: e-PlanSoft
+  sha256: e1fb4ec9c29fd9fc0661f643b106ae46563791e71221038f8b546d3187925379
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: Early Birds Marketplace Pty Ltd
+  sha256: 12a398441035ec34bf7d26bf3b846189ed877f302d9abbbd35cef230beb38c45
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: EasyShifts
+  sha256: d7d9860af1bf992aafb53d89c98d120f32b18ad591016bbc26183447053f77ad
+  paper: federalized
+  matched: 552.212-4
+  cites_termination_clause: false
+- manufacturer: eCivis, Inc
+  sha256: 22c51d199983b3eac396c9392cb5a3618b0c52fbc9428e70ca76be6b53a72b9f
+  paper: commercial-form
+  cites_termination_clause: false
+- manufacturer: Eclypsium, Inc.
+  sha256: ae7343bdca8eb771dddff88877c72da15db016dc42e006bbfe9345dacf3484dc
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: true
+  citation: allowing for early termination and gsar clause 552.212-4(l) and (m), the license period is non-cancelable
+    and non-terminable.. for clarity, eclypsium products shall be deemed fully delivered upon com
+- manufacturer: Edvision Technologies, LLC
+  sha256: e3877e70e704beb3527a685173fa365aa18cae7852e346e643d15cb335864dae
+  paper: federalized
+  matched: 552.212-4
+  cites_termination_clause: false
+- manufacturer: Eightfold.ai
+  sha256: 678fb73aba8df43fdbdf88258cf7670ab17df97a407e7884cb2f74de100033a3
+  paper: commercial-form
+  cites_termination_clause: false
+- manufacturer: EnterpriseDB Corporation
+  sha256: 72e681b3a2a7b4a58a9f9f64c4d8a8b89178b4e9e6fed8551681316ae2754cff
+  paper: federalized
+  matched: 552.212-4
+  cites_termination_clause: false
+- manufacturer: Entrust
+  sha256: e71eaad7d4c444e655e642d193ac0b8c8db61bbecdb39064e77448048398695b
+  paper: federalized
+  matched: 552.212-4
+  cites_termination_clause: true
+  citation: in accordance with 552.212-4(k). 2.3. notwithstanding any of the foregoing, if customer has purchased
+    any offering through a partner then the terms relating to fees and taxes will be those terms esta
+- manufacturer: Ericsson Enterprise Wireless Solutions, Inc.
+  sha256: 899750246f5dcc0300106644eeed658a7fdee95b9114b6506da80f4870ce8b05
+  paper: federalized
+  matched: 552.212-4
+  cites_termination_clause: false
+- manufacturer: Euna Solutions, Inc.
+  sha256: 7bfff73fd406940bb4815b066775e52156bcc64c7395b58b0e03313f739da4d7
+  paper: federalized
+  matched: 552.212-4
+  cites_termination_clause: false
+- manufacturer: Everlaw
+  sha256: ff1bd267b23ac1b8696e4f86cadc4f2c418442af0f39a610b894797a1e92f765
+  paper: federalized
+  matched: 52.212-4
+  cites_termination_clause: true
+  citation: e agreement; or (c) terminates or suspends its business. 11.4. termination for convenience. federal
+    customer may terminate the agreement for its sole convenience in accordance with far 52.212-4(l) or
+- manufacturer: Exodus Intelligence
+  sha256: 7dd59d0f67a0feb44a3b06aa4c5758fc70f23ff6430ece5e0af91141f6d920d4
+  paper: federalized
+  matched: contract disputes act
+  cites_termination_clause: false
+- manufacturer: ExtraHop
+  sha256: 1bbc3e3f9bfec7b7270d0d4fda4120a388dfdefecfec4d428d1813e733bc6a31
+  paper: rider
+  matched: carahsoft rider
+  cites_termination_clause: false
+- manufacturer: F5 Networks, Inc.
+  sha256: 7081edb89ff8a863156f723acaf87b2f0e195154f9c0f260c31bc30f81d41876
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: Fidelis Security
+  sha256: f64a710ca34d7157ba2578e9806f842c642484491b769ea8b2cc177a13a36142
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: Fivecast Pty Ltd
+  sha256: 3262037109ad962cbaf619fee509fee82ba8da9bf9c1e80c04c68e3e01d5ab6f
+  paper: federalized
+  matched: 552.212-4
+  cites_termination_clause: true
+  citation: clause 13 survives termination of this agreement. the amount of the taxes (based on the current value
+    of the equipment) or provide evidence necessary to sustain an exemption, in accordance with 14. t
+- manufacturer: Flashpoint
+  sha256: 96a2c477b2fd55d4e6562c26d5f001793b973dd6df38ff31f43ae89d369e921f
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: Forcepoint, LLC
+  sha256: 052e25bef525b0b5f9024e3b4e6f8ba7fafd2bb5655661332cbedfd676b12962
+  paper: federalized
+  matched: contract disputes act
+  cites_termination_clause: false
+- manufacturer: Forescout Technologies
+  sha256: 244f22e3e8d577f4b024ff9be0bef000e01be0bf9f6e910fe48c9973bbfcab93
+  paper: federalized
+  matched: 552.212-4
+  cites_termination_clause: false
+- manufacturer: Forgerock
+  sha256: f49d583a41395dcfe69031e580a841360ed62c4d2a73a0c971769b04458eba7c
+  paper: rider
+  matched: carahsoft rider
+  cites_termination_clause: true
+  citation: with this csa. (e) termination. clauses in the manufacturer’s csa referencing suspension, termination
+    or cancellation of the manufacturer’s csa, the license, or the customer’s account are hereby deem
+- manufacturer: Fortinet
+  sha256: 0b1f465226292d958b5b9baf8bfafbb79ae8c77f0e13e146121d40324596e9bc
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: Fortra, LLC
+  sha256: 97588b6cf918438b4a238ce0f436fb4674f431cb0d033b5578001ac2b323d9e8
+  paper: federalized
+  matched: 552.212-4
+  cites_termination_clause: true
+  citation: ontracting officer. termination for cause. the client may terminate this contract, or any part hereof,
+    for cause under far 8.406-4, provided that there are no disputes from fortra under far 8.406-6. t
+- manufacturer: Forward Networks
+  sha256: d697c01d267fa1a8a89e2902b3555b53ace99aaf74e5089819f71353cd0a60b5
+  paper: federalized
+  matched: contract disputes act
+  cites_termination_clause: true
+  citation: ntire license shall terminate. 10.3 force majeure.excusable delays shall be governed by gsa schedule
+    contract clause 552.212-4(f). 7 forward networks 2021-11-04 10.4 independent contractors. the relat
+- manufacturer: Genesys
+  sha256: aab366cffcb2a6f63c73c3f8c3e34c3020a40f1e3c799a1bf24fdec9cebd1e6a
+  paper: rider
+  matched: carahsoft rider
+  cites_termination_clause: true
+  citation: with this csa. (e) termination. clauses in the manufacturer’s csa referencing termination or cancellation
+    of the manufacturer’s csa are hereby deemed to be deleted. termination shall be governed by t
+- manufacturer: Gigamon
+  sha256: dbc9c05e18e7c619a81b319f792a1475bbaae2376fc992bec8c500acbc278750
+  paper: federalized
+  matched: 52.212-4
+  cites_termination_clause: false
+- manufacturer: Gimmal
+  sha256: 29ae2b18bb1a2176088e28d06bfd92e1cf3c204eec590f796c1519db544dd86f
+  paper: rider
+  matched: carahsoft rider
+  cites_termination_clause: true
+  citation: with this csa. (e) termination. clauses in the manufacturer’s csa referencing suspension, termination
+    or cancellation of the manufacturer’s csa, the license, or the customer’s account are hereby deem
+- manufacturer: Granicus
+  sha256: 4ebc4c24a02d673e7e5be06eddb56bad0e264f306b512135211a2b43ccad8286
+  paper: federalized
+  matched: contract disputes act
+  cites_termination_clause: false
+- manufacturer: H2O.ai
+  sha256: 830a3beec4f869e1486ee1860241baf2f8b3e3bf98245b5ac740736a728a5b3c
+  paper: commercial-form
+  cites_termination_clause: false
+- manufacturer: Hack The Box
+  sha256: 73ccce13949e53250df5652a25aad628ebef98048d61f25549e9a6237fe36ed7
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: HashiCorp
+  sha256: c757269f21ffaef8b57604e657f36b60ca3f1697bcfb93cef0ba9aaf5c40628d
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: Hetherington Group
+  sha256: 768d74d86b95c82bdd406fd04de67f3a3d9f7be7b4b3582d8a80ab21fffc29e2
+  paper: commercial-form
+  cites_termination_clause: false
+- manufacturer: Hitachi Federal Corporation
+  sha256: d8b2560c7c150efc3ebf0a1affe3e5fe71a123d50c915da732707f3d06f88571
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: Hootsuite Media Inc.
+  sha256: 570ac0e4c49df52ef356862daea79eca38c91d5e56d246d52fedade605f90b31
+  paper: federalized
+  matched: contract disputes act
+  cites_termination_clause: false
+- manufacturer: HPE
+  sha256: 12598563e656e2f0015867bb38f8cb96873a10881b0dee4502139a4e0687b24a
+  paper: federalized
+  matched: 52.212-4
+  cites_termination_clause: true
+  citation: 'accordance with far 52.212-4 this provision does not limit eitherparty''s liability for: unauthorized
+    use of intellectual property, death or bodily injury caused by their negligence; acts of fraud; wil'
+- manufacturer: Hyland Software Inc.
+  sha256: 3508c33464a98063e123eb003516768d9966b892fc3fa9db52682fa125a79292
+  paper: federalized
+  matched: 552.212-4
+  cites_termination_clause: true
+  citation: d the expiration or termination of this agreement will survive and remain in effect until all obligations
+    are satisfied, including, but not limited to, section 2.1(d)(2) (as it relates to title and ow
+- manufacturer: Hypori
+  sha256: 4f79e863505fb8e7ef644f5205964c25af42ae51acdfe984fa2583ceb76c2ca6
+  paper: federalized
+  matched: contract disputes act
+  cites_termination_clause: false
+- manufacturer: i-PRO
+  sha256: 49d9152776dcf007824eae63f024a31e9564630df7a5e334f854a3c2f5a7359a
+  paper: federalized
+  matched: 552.212-4
+  cites_termination_clause: false
+- manufacturer: IBM
+  sha256: b9be2155f51fd29e4d60aaa27a5da0a6da12624aabe1238c7431b27ae28d3e49
+  paper: federalized
+  matched: contract disputes act
+  cites_termination_clause: false
+- manufacturer: iboss
+  sha256: e0214d3c3870e5afa8ad5defa14403146978518e801e03216c2811d362da66f8
+  paper: federalized
+  matched: 52.212-4
+  cites_termination_clause: false
+- manufacturer: Icertis
+  sha256: 0fdb6f46ad99d2c482cd8e51d456a53407e764b37fda8d2197f9d6f3c55f497e
+  paper: federalized
+  matched: 552.212-4
+  cites_termination_clause: true
+  citation: in accordance with 552.212-4(k). 4. term and termination 4.1 term. this agreement will commence on the
+    effective date and will continue until the earlier of this agreement being terminated in accorda
+- manufacturer: ID.me
+  sha256: 5ac246f15e1b35fac5a4fcbce343a442b6a9f26fade00e0019eb03b1d9c4b089
+  paper: commercial-form
+  cites_termination_clause: false
+- manufacturer: IGEL Technology Corporation
+  sha256: adb8dd363d9e754ae7309f1061af17e48442f0b5f9c2539366eeac719ce2ddab
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: Illumio
+  sha256: eb0a0bc25238e126ab2dec14bd526247fb459bcc8d69e1e354f295175cde8965
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: Image Access Corporation
+  sha256: 525ef4e04b8c74b90593d74b19cf953b91d252b7cd7a7c564d634a3dba63835d
+  paper: federalized
+  matched: contract disputes act
+  cites_termination_clause: false
+- manufacturer: Immuta
+  sha256: 9e309a671ccc2a57ce6e92f5657d3585db35585d5bb67a5289dc27bc80c027c9
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: imprivata
+  sha256: fa128a96b55364c5d25dcf97abbf5e545fcd5a77dbe69f046bfa010718d71432
+  paper: commercial-form
+  cites_termination_clause: false
+- manufacturer: Incode Technologies
+  sha256: c91b1c6c8fb19fd3fbcdd3e3aa7c6d4c1ff29fc49887b3153291b00cc0601c1a
+  paper: federalized
+  matched: anti-deficiency
+  cites_termination_clause: false
+- manufacturer: Indigov
+  sha256: 784c115701e9cf3bce9d9f19df8253f29a5922d60c1d1cb3cec4f47f5b5a47da
+  paper: federalized
+  matched: contract disputes act
+  cites_termination_clause: false
+- manufacturer: Infoblox
+  sha256: a32bbb03a204c32512b421abdc2648a20f462d323decbc0d0f6f350a4d8d1221
+  paper: rider
+  matched: carahsoft rider
+  cites_termination_clause: true
+  citation: this agreement. (e) termination. clauses in the manufacturer agreement referencing termination or cancellation
+    the manufacturer’s eula are hereby deemed to be deleted. termination shall be governed by
+- manufacturer: Informatica, Inc.
+  sha256: a0e843c25832b6fe421fbd01727bc8c6a9ed77a84eec7d4042c4b9d757f10ba5
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: Instabase
+  sha256: 1a223231fe590c25c286a81de93401c2054d99f8d2baf3fc52fc71f64617cb09
+  paper: federalized
+  matched: 52.212-4
+  cites_termination_clause: true
+  citation: ement. customer may terminate instabase to perform the professional services. while this agreement and
+    the applicable order in the event on customer’s premises, instabase personnel shall instabase bre
+- manufacturer: Interactive Data, LLC
+  sha256: 1a342fb18e176e05f5dcb36d90f1e40d2d13702ace38f3a8d99ae9ad017147fc
+  paper: federalized
+  matched: contract disputes act
+  cites_termination_clause: false
+- manufacturer: Intergral
+  sha256: 7647da66cedfeaf590ebc7ccda1648bbd3ff8fc57f84ee292585b4bbf801aeb6
+  paper: rider
+  matched: carahsoft rider
+  cites_termination_clause: true
+  citation: this agreement. (e) termination. clauses in the manufacturer eula referencing termination or cancellation
+    the manufacturer’s eula are hereby deemed to be deleted. termination shall be governed by the
+- manufacturer: Interos
+  sha256: 7cc5c8381f9627aa7184e55ffe2da49894238333b13b5af90db939ddf4f39134
+  paper: federalized
+  matched: 552.212-4
+  cites_termination_clause: false
+- manufacturer: Invicti
+  sha256: 7e5b288461121ed186f707ee71c07312bf1a6acffcad23fb776ee173e04b84d5
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: Island Technology
+  sha256: 6e93503189a564e22ef53a53c5616751be32fe75bb446389d3bad8827d8c7dfe
+  paper: federalized
+  matched: contract disputes act
+  cites_termination_clause: true
+  citation: ing officer for a determination of applicability prior to invoicing unless specifically agreed to otherwise
+    in the order. 19.6 from time to time, island may unilaterally modify immaterial terms of thi
+- manufacturer: Ivanti, Inc.
+  sha256: 837b92c997ce969a721fc8e1526aac1ebe5ba1d338c7559facd3083c0201687d
+  paper: rider
+  matched: carahsoft rider
+  cites_termination_clause: true
+  citation: this agreement. (e) termination. clauses in the manufacturer eula referencing tennination or cancellation
+    the manufacturer' s eula are hereby deemed to be deleted. tennination shall be governed by the
+- manufacturer: Jama Software
+  sha256: a8264b2800d81f9ee6bef79fe5ae02313aa89e4c1932cb5ae1ff5e0e783d4e94
+  paper: commercial-form
+  cites_termination_clause: false
+- manufacturer: Juniper
+  sha256: 8e115b8cf217449e92c5822d25632c3b9d14bccefee47294ccf87daea3836466
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: Kahua
+  sha256: c9f59390d942f4b7041aa74f561cf0ce7f55f549e556707fb73a3cfc532f63bb
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: true
+  citation: in arriving at the termination settlement. (d) if a stop-work order is not canceled and the work covered
+    by the order is terminated for default, the contracting officer shall allow, by equitable adju
+- manufacturer: Keeper Security, Inc.
+  sha256: 4ebb4c977524f765809b159d29e1cddd263a12bb6e0c1afe5ce186925e156b50
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: Kion
+  sha256: ed09c15b4bf8d36dde68cf846c5036662ca0e4eb6495ecaa9b6660aae0978d73
+  paper: federalized
+  matched: contract disputes act
+  cites_termination_clause: false
+- manufacturer: kiteworks
+  sha256: a7a47c981f7224a831a08896b84b27642a20483b2a0dc1bd6924df60ccdd553f
+  paper: federalized
+  matched: 52.212-4
+  cites_termination_clause: false
+- manufacturer: Kodak Alaris LLC
+  sha256: 4018382de77ba5c7b0a0ae0d515d0c21f4196b42b17d2437830ea458384f4c74
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: Laserfiche
+  sha256: 0fa53d0296ec37d1af1ae13d89771cdede096910792a0848022da1e22b4291f2
+  paper: federalized
+  matched: contract disputes act
+  cites_termination_clause: false
+- manufacturer: LexisNexis Special Services Inc.
+  sha256: 6b05778cfa4d1096b910336360d5d012b61d8ae82d34283f236eddd72b1d75c9
+  paper: federalized
+  matched: contract disputes act
+  cites_termination_clause: true
+  citation: in accordance with 552.212-4(k). 20. customer changes. customer shall notify ln immediately of any changes
+    to the information on customer's application for the ln services, and, if at any time custom
+- manufacturer: Liferay
+  sha256: c6a76627b619b0517ccfb7f021ad44471e4c5d42552e1e7499c38cdf40de5675
+  paper: federalized
+  matched: contract disputes act
+  cites_termination_clause: false
+- manufacturer: Lightbox
+  sha256: 5faa9c0ab3f360b1a7251840f056e2c8c39366c855e14fcb00240df10fe967c7
+  paper: rider
+  matched: carahsoft rider
+  cites_termination_clause: true
+  citation: with this csa. (e) termination. clauses in the manufacturer’s csa referencing termination or cancellation
+    of the manufacturer’s csa are hereby deemed to be deleted. termination shall be governed by t
+- manufacturer: Lineaje
+  sha256: b938f1c89d5b8f6b1b123f2e43a75cf37d64119926c575dfa41ab9ccff9ead13
+  paper: federalized
+  matched: 552.212-4
+  cites_termination_clause: false
+- manufacturer: LinkedIn Corporation
+  sha256: a916d0e99273225430324651f6dda49a4d35cec1a1054a62418fa3d6d64c3825
+  paper: commercial-form
+  cites_termination_clause: true
+  citation: ding far clause far 52.249-2, partner’s acceptance of clients termination for convenience language without
+    linkedin’s prior written consent will not relieve partner of any payment obligations for clie
+- manufacturer: Liquidware
+  sha256: c698f9e9941a0da55655cbc1ffbac2116b0e6613f3266ad47489085fe79ef317
+  paper: rider
+  matched: carahsoft rider
+  cites_termination_clause: true
+  citation: this agreement. (e) termination. clauses in the manufacturer eula referencing termination or cancellation
+    the manufacturer‟s eula are hereby deemed to be deleted. termination shall be governed by the
+- manufacturer: LogRhythm, Inc. dba Exabeam
+  sha256: b168db7d183fc272aa883294cb3d1a4aa31996ecc59937ba14ac272b68b3887d
+  paper: rider
+  matched: carahsoft rider
+  cites_termination_clause: true
+  citation: with this csa. (e) termination. clauses in the manufacturer’s csa referencing termination or cancellation
+    of the manufacturer’s csa are hereby deemed to be deleted. termination shall be governed by t
+- manufacturer: Lookout Inc.
+  sha256: bea74e8b1cf35bc178ea509c6b467b6491c4589740f83467bb99d942dba1f87e
+  paper: rider
+  matched: carahsoft rider
+  cites_termination_clause: true
+  citation: this agreement. (e) termination. to the extent the terms and conditions in the manufacturer eula referencing
+    termination or cancellation are inconsistent with far 52.212-4, such terms in the manufactu
+- manufacturer: Lucid Software
+  sha256: d08f8305bd8c607890afa4ddc99fac1a25471477959fd66094dce1914599c642
+  paper: federalized
+  matched: 552.212-4
+  cites_termination_clause: true
+  citation: (the “term”). 16.2. termination by you. if you want to terminate your subscription and close your account,
+    you must do soin accordance with gsar clause 552.212-4(l) or (m). in order to delete your dat
+- manufacturer: Manifest Cyber, Inc.
+  sha256: 29ebf56a07c90c1582e47f61214b88bf2114880e3ae23b9ce72c0343be07f361
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: Mark43, Inc.
+  sha256: fbe81de0f1c264402c987f4895087e3ea05060ba651d28162c25b75db630cbe7
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: Mattermost
+  sha256: 0591b1ef77cf5b8025704b5460912bedb6264f119371209d826dbc0ceeafd788
+  paper: federalized
+  matched: contract disputes act
+  cites_termination_clause: false
+- manufacturer: Mechanical Orchard
+  sha256: 0d574ffb8e2f0c60fbf6c5da3d1eb6846ebcedfab158425b26bbc3e647444e78
+  paper: federalized
+  matched: 552.212-4
+  cites_termination_clause: false
+- manufacturer: Medallia
+  sha256: dda8cc8c73cd13be6915664778524ca3c6d7b1f4de313226e15234d4589c1688
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: Menlo Security
+  sha256: 5a93f610c7ba065ee599452825503dfba7eda36b9edc6a040e93414c6bac70e9
+  paper: federalized
+  matched: contract disputes act
+  cites_termination_clause: false
+- manufacturer: Micro Focus
+  sha256: 7cfbd9ab5dc64b51a674b4989e107d25868a8352435e3cb25b0daf66fa0333f1
+  paper: rider
+  matched: carahsoft rider
+  cites_termination_clause: true
+  citation: with this csa. (e) termination. clauses in the manufacturer’s csa referencing termination or cancellation
+    of the manufacturer’s csa are hereby deemed to be deleted. termination shall be governed by t
+- manufacturer: MicroStrategy Services Corporation
+  sha256: 5099b65a4c066ecb89b89c72022118d3891b87c06502d6f881f089242097ae7e
+  paper: federalized
+  matched: contract disputes act
+  cites_termination_clause: false
+- manufacturer: Mobile DMV
+  sha256: 19ebee565ec131640f181353999bcf7605360e2e7a68b2ed35492c922d76276a
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: NetDocuments
+  sha256: 5827fe219da5d62e6c577e41956b67388a76c259c886a2430ac335f101bbdb2b
+  paper: federalized
+  matched: contract disputes act
+  cites_termination_clause: false
+- manufacturer: NetRise
+  sha256: 232896bbaa115a6bafb7c0bcd732e569d3241b295dcdbeeab064118f277c63c9
+  paper: federalized
+  matched: contract disputes act
+  cites_termination_clause: false
+- manufacturer: Netskope
+  sha256: ceb2f835162f044130ec4302133ae3025771764a969a3766b33a35107b177ce6
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: true
+  citation: scription term. 8.3 termination. termination of this agreement shall be governed by gsar 552.212-4.
+    8.4 return of customer data. promptly upon request by customer made within ninety (90) days after th
+- manufacturer: Netwrix Corporation
+  sha256: e57a12f62629244e13a7e8202dd83731984e4a56ec4cf371f18a147ac6c63641
+  paper: federalized
+  matched: contract disputes act
+  cites_termination_clause: false
+- manufacturer: NextLabs, Inc.
+  sha256: 377a95ad8d37a40b2aec0d6e2a5e55a89b44aa62b9abdc95a45ff2c7b996c03c
+  paper: federalized
+  matched: contract disputes act
+  cites_termination_clause: false
+- manufacturer: NICE
+  sha256: d67b2fe77105defaedd1aca9896c5f31b615918640f72a61cbe982ca2f113a66
+  paper: federalized
+  matched: 52.212-4
+  cites_termination_clause: false
+- manufacturer: Nintex
+  sha256: 122d09938237cff9a4001128285fc44bd7811a65af693f97b38dd49ae54dca3a
+  paper: rider
+  matched: carahsoft rider
+  cites_termination_clause: true
+  citation: with this csa. (e) termination. clauses in the manufacturer’s csa referencing suspension, termination
+    or cancellation of the manufacturer’s csa, the license, or the customer’s account are hereby deem
+- manufacturer: nlyte Software
+  sha256: ce10db72d6f00c3c4b9ccce9f9273fb794bf80b2dc3b612084f3607861fe18b4
+  paper: rider
+  matched: carahsoft rider
+  cites_termination_clause: true
+  citation: this agreement. (e) termination. clauses in the manufacturer eula referencing termination or cancellation
+    the manufacturer’s eula are hereby deemed to be deleted. termination shall be governed by the
+- manufacturer: Nozomi Networks Inc.
+  sha256: f07622e54fc48fb60055bdc09d455db205be948e0270ae90184e57286776d4fc
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: Ntrepid
+  sha256: beee9cf192d05e549d88dad04b013a0ab00be9f6efde890650c79d603c93bb81
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: NU Borders
+  sha256: e41c254a588928990aff4adb6a6810f2409c2e31bed33ba2ac74cd6908c6f94f
+  paper: federalized
+  matched: contract disputes act
+  cites_termination_clause: false
+- manufacturer: Nuggets.Life
+  sha256: ef4e035b546464a8afaa7fbd0485a5db30a97a6e0f9edc70844160030de88881
+  paper: federalized
+  matched: contract disputes act
+  cites_termination_clause: false
+- manufacturer: Nutanix
+  sha256: b3335201e8deb27d5906a5d9da35befd549c52d9f54b2bc8dd7f071d8539f2cd
+  paper: rider
+  matched: carahsoft rider
+  cites_termination_clause: true
+  citation: this agreement. (e) termination. clauses in the manufacturer eula referencing termination or cancellation
+    the manufacturer’s eula are hereby deemed to be deleted. termination shall be governed by the
+- manufacturer: Nuvolo Technologies
+  sha256: 431cd0b57e4c565760fabe8d8aaa9eb3457b6b7fba4a2688006330569c66abdb
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: NVIDIA
+  sha256: 6a98dedd47a2e6dedda47c34de791a996da6c5411a2b43aff8e88456badc79af
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: One Kosmos Inc
+  sha256: a3e759e18b91716c3a74d485f82bcb4cd747849ad7d8a11a4f47696c5e8de62b
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: OPEXUS
+  sha256: 41a79c358259de61a48618d470f4cb54acac1ee88fbdea0121b78f0491b9b988
+  paper: federalized
+  matched: 552.212-4
+  cites_termination_clause: true
+  citation: in accordance with 552.212-4(k). customer is responsible for providing complete and accurate billing
+    and contact information to opexus and promptly notifying opexus of any changes to such information
+- manufacturer: OrcHealth
+  sha256: 00903beea93ce194270cb15bd451acf2a8ba1705f509002536a042a04f5080be
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: OSIsoft, LLC.
+  sha256: 813876786f3361f8baec264633a6da878ac9dbb9947f4ba9ab3b92f4384ad727
+  paper: rider
+  matched: carahsoft rider
+  cites_termination_clause: true
+  citation: with this csa. (e) termination. clauses in the manufacturer’s csa referencing termination or cancellation
+    of the manufacturer’s csa are hereby deemed to be deleted. termination shall be governed by t
+- manufacturer: OutSystems
+  sha256: 3e56c04a56db217932105b79d8af95a49181ed0fb42a9ef0cab4c5796bfc620c
+  paper: rider
+  matched: carahsoft rider
+  cites_termination_clause: true
+  citation: with this csa. (e) termination. clauses in the manufacturer’s csa referencing suspension, termination
+    or cancellation of the manufacturer’s csa, the license, or the customer’s account are hereby deem
+- manufacturer: PacketViper
+  sha256: e264a1c618e5fd59d4168fe2c9c8f8bf6de0f706ef34e75a06ca2403bea4471a
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: true
+  citation: ranty shall survive termination of this agreement. in addition, the provisions of the section titled
+    'u.s. government end user purchasers' shall survive termination of this agreement. termination of t
+- manufacturer: Palo Alto Networks
+  sha256: 158f771d930ed70aa62ae2ca6575a47a3d0c245e9808b554479425b4aa0e11ca
+  paper: rider
+  matched: carahsoft rider
+  cites_termination_clause: true
+  citation: with this csa. (e) termination. clauses in the manufacturer’s csa referencing suspension, termination
+    or cancellation of the manufacturer’s csa, the license, or the customer’s account are hereby deem
+- manufacturer: PC Matic, Inc.
+  sha256: 8e952c7808de537a581694e5e4049c6c19d06deb09ba3df4777d8260a26dadef
+  paper: commercial-form
+  cites_termination_clause: false
+- manufacturer: Peregrine Technologies
+  sha256: 6c6f8a2bff762c931fa0bd6b432a761f9565bbcb997c2f8093ded6396199dcbc
+  paper: federalized
+  matched: 52.212-4
+  cites_termination_clause: false
+- manufacturer: Ping Identity Corporation
+  sha256: 9b32a998a64f9980916a31c9ee4290aeab43f568d852ccf5b97db5bc9a1b6f9a
+  paper: federalized
+  matched: contract disputes act
+  cites_termination_clause: false
+- manufacturer: Precisely Software Incorporated
+  sha256: 739284314a00190203528a26fec7186cd0368003e55d988de39f5215cc82118a
+  paper: federalized
+  matched: 52.212-4
+  cites_termination_clause: true
+  citation: ncluding far clause 52.212-4(l) or (m) with 30 day notice and right to cure) or as specifically set
+    forth in an order, customer cannot cancel or terminate any order prior to the expiration of the appl
+- manufacturer: Progress Federal Solutions, Inc.
+  sha256: a5336abb76ac3b3c3531d0bc4a72ed0e7caaf50600386d567c5e962a4b4d111a
+  paper: commercial-form
+  cites_termination_clause: false
+- manufacturer: Progress Software
+  sha256: da4e7fbbc2cb11073af74777bd21bc431533954a6ac8acd2863361feec42b38e
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: Proofpoint, Inc.
+  sha256: fdc370324eb6b74a97928d30c0f33f2dba7285814f2ed42eb7549abe734111b5
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: Proven Optics LLC
+  sha256: 62dd72368d728fa9e30eb66c24ba1413a0fecbdc06b4c3c13f4c71cb3e9fcb82
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: Pryzm Dynamics Inc.
+  sha256: 03664de6d04ca43f3049fa69f8fa5e886b0245029cb02d2e402a28bb9405c18b
+  paper: federalized
+  matched: 552.212-4
+  cites_termination_clause: false
+- manufacturer: Puppet Inc.
+  sha256: 2955a5926bea11be165d0377f986a8dc8566a2224ba8bbf6f4bac99797084387
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: true
+  citation: of liability), 11 (termination), and 13 (general). 12. transfer of rights. neither party may transfer
+    this agreement or any of its rights hereunder, nor delegate any of its obligations hereunder, to
+- manufacturer: Qmulos, LLC
+  sha256: 7301ad6d5edce54ebcb0761f729ac1aa3641cd2a9e604813e572c4aab0f17b6f
+  paper: rider
+  matched: carahsoft rider
+  cites_termination_clause: true
+  citation: with this csa. (e) termination. clauses in the manufacturer’s csa referencing termination or cancellation
+    of the manufacturer’s csa are hereby deemed to be deleted. termination shall be governed by t
+- manufacturer: Qualys, Inc.
+  sha256: b2f90c524c57394749290a9882554284b5d78f2cb2c49ec92b01366001d5ea33
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: true
+  citation: ve or otherwise may terminate the contract, or any part of the contract, for handle hardware and software
+    items. for the avoidance of cause in the event of any default by the contractor in doubt, qual
+- manufacturer: Quantum Corporation
+  sha256: 56848757f439c36332840df2c7c3ba3aa6bc27617244b4113bc36be75fd6da2c
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: true
+  citation: ch disclosure. upon termination of this eula, licensee shall have a senior officer certify to quantum
+    within thirty (30) days of termination that it has destroyed or returned to quantum, at quantum’s
+- manufacturer: Qumulo
+  sha256: 878795a5b4c5b917997b1c8ef799135a4336dda285fc7d3e4c5108a5a34a1233
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: true
+  citation: are effective until terminated or until and will not be deemed to be a waiver of such party’s rights
+    under this customer’s order has expired. customer may terminate this agreement and will not in any
+- manufacturer: QuSecure
+  sha256: 5dd48d251af7796ad92d6312feb8cc811463ea9545c310e07323175ebbe07da1
+  paper: rider
+  matched: carahsoft rider
+  cites_termination_clause: true
+  citation: rder. g) unilateral termination. unilateral termination by the contractor does not apply to a gsa customer
+    purchase order and all clauses in the manufacturer specific terms referencing unilateral term
+- manufacturer: Radiant Logic, Inc.
+  sha256: 65cd5e66b653d504737f9f120364fa43cf5da445250dfbde688378b573bca858
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: Rancher Government Solutions
+  sha256: 5ede0515aeff8cdbb009eeb86edbe18161cc2705217c4a0856cb71ed6ad9f05b
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: Rapid7
+  sha256: dd528854cdbc721b9f2172403806b919877c29697ee357f5ce1882091d45cd9e
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: Recorded Future
+  sha256: f4de877d48253f55c7f05246654c29968f8112e8c4b9d218e65e16b07a42cdb9
+  paper: rider
+  matched: carahsoft rider
+  cites_termination_clause: true
+  citation: this agreement. (e) termination. clauses in the manufacturer eula referencing termination or cancellation
+    the manufacturer’s eula are hereby deemed to be deleted. termination shall be governed by the
+- manufacturer: Red Hat
+  sha256: 3b6a59e793f65504c6a2bf0e3847b111518fdda860ad755aed499102c4e29826
+  paper: federalized
+  matched: contract disputes act
+  cites_termination_clause: false
+- manufacturer: Redis Labs Inc.
+  sha256: 78af0423c94074aa89c1b294ec6ab02cf64cb66fb28b2198f2c662640b5956a4
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: RegScale
+  sha256: 707801d472c1abc562844c06d02b74f1ad0cb719612d037ecd136e04d884bd1c
+  paper: federalized
+  matched: 52.212-4
+  cites_termination_clause: false
+- manufacturer: ReliaQuest
+  sha256: a4d3cdae3d387c67e7c7559d111334182c9083f4a7acd6f7eec742e2ff8dc4b1
+  paper: commercial-form
+  cites_termination_clause: false
+- manufacturer: RelishIQ, Inc.
+  sha256: 3de95505f43259d93f2fdc86c2134b679b001e609f6a7d61848258ebaa1c89f6
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: true
+  citation: d as of the date of termination. 4.2. taxes. relish shall state separately on invoices taxes excluded
+    from the fees, and the customer agrees either to pay the amount of the taxes (based on the current
+- manufacturer: Riskonnect
+  sha256: e79c47d1d1f03a083fc465ba246f97bef40ca9d473d2f294f7f75155f27b01c6
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: true
+  citation: 16.4 any expiry or termination of this agreement shall not affect any accrued rights or liabilities
+    of either party, nor shall it affect the coming into force or the continuance in force of sections
+- manufacturer: Rocket Software
+  sha256: e473d4f014f058ae281c93f0884047cd3029b3feff82e2a1cc3c4a2fc0c859b3
+  paper: federalized
+  matched: contract disputes act
+  cites_termination_clause: false
+- manufacturer: Rocket.Chat
+  sha256: dff8c0da8879a650993da87353ab08513c132cf1f48ab23ed08aa29f8156234b
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: Rubrik
+  sha256: 39a8a223387fc437fabbfbaff38a44594ed8002a401750744df4fc6d8e007f92
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: S-Docs
+  sha256: bb54962995746b0c0a56bb5f3b3ed96efb2d6011396812dab883b63329cd6de1
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: Sailpoint
+  sha256: b6c057491889fd78c629ff939c5c235d43e696086152314998bf642418e56f83
+  paper: federalized
+  matched: 552.212-4
+  cites_termination_clause: true
+  citation: in accordance with 552.212-4(k). 7. term, suspension, and termination. 7.1. term. the term of this agreement
+    shall begin on the effective date and continues until the stated order term in all orders
+- manufacturer: Salty Cloud, PBC
+  sha256: 0f3132be8e043a52cee40f0bd7bf9ef6b4cc7366f30e63f4aaf22fde883aa677
+  paper: federalized
+  matched: contract disputes act
+  cites_termination_clause: false
+- manufacturer: Samsara
+  sha256: 9d141cbda116871a4e09d3e46f469ef2c8f65bb9f195721b7b061b06a3bdef88
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: true
+  citation: ho violate the law. termination of federal contracts subject to the following far and gsar provisions
+    will be in accordance with far 52.212-4(l), far 52.212-4(m), and gsar 552.238-73. 6. hardware inst
+- manufacturer: SAP NS2
+  sha256: 6c918f340531112e572f7e3c908684d5bdfd181db783e56ace46cc0db8a466b4
+  paper: rider
+  matched: carahsoft rider
+  cites_termination_clause: true
+  citation: with this csa. (e) termination. clauses in the manufacturer’s csa referencing suspension, termination
+    or cancellation of the manufacturer’s csa, the license, or the customer’s account are hereby deem
+- manufacturer: SAS Institute
+  sha256: 6bee847af1001e2ce8c1172797aaa41ffa1edc7f5e4948d21bc08496935f8aed
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: true
+  citation: ial” by the vendor. termination for convenience policy this termination for convenience policy (the
+    “policy”) is effective october 1, 2023. termination for convenience right. a customer may terminate
+- manufacturer: Saviynt
+  sha256: 112ab0ce4fd5419a116c684f91cedbafd5b85f87b28ea8f04b2915e80e7db789
+  paper: rider
+  matched: carahsoft rider
+  cites_termination_clause: true
+  citation: with this csa. (e) termination. clauses in the manufacturer’s csa referencing suspension, termination
+    or cancellation of the manufacturer’s csa, the license, or the customer’s account are hereby deem
+- manufacturer: Sayari Analytics, LLC
+  sha256: 68ea9e6ddf617615cc302ea00fcb5afaf48e9f65568c560e36c663d6f74c791b
+  paper: federalized
+  matched: 552.212-4
+  cites_termination_clause: false
+- manufacturer: SDL Inc
+  sha256: fa29118820d72f11d232ed4dfd417757baa2a7b19a98e8c63eb0a5324301c7a9
+  paper: rider
+  matched: carahsoft rider
+  cites_termination_clause: true
+  citation: this agreement. (e) termination. clauses in the manufacturer eula referencing termination or cancellation
+    the manufacturer’s eula are hereby deemed to be deleted. termination shall be governed by the
+- manufacturer: Secureworks, Inc.
+  sha256: 60370f179175d478cc84c4847179c1dedde1da118180d0dbee11338bab930765
+  paper: rider
+  matched: carahsoft rider
+  cites_termination_clause: true
+  citation: with this csa. (e) termination. clauses in the manufacturer’s csa referencing suspension, termination
+    or cancellation of the manufacturer’s csa, the license, or the customer’s account are hereby deem
+- manufacturer: SecurityScorecard
+  sha256: c66727b2c1326ac236f91389edb5b151f6752bfb7160fc55a6ea1d2071313b45
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: true
+  citation: federal customers, termination of this eusa will be in accordance with far 52.212-4(l) and far 52.212-4(m)
+    and in the event a dispute arises concerning this agreement, such dispute will be subject to
+- manufacturer: ShadowDragon Federal
+  sha256: 9941f34a53a8a70b1b032ffd03e3227601d89ae5644b87096556ffc63fdfc17e
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: true
+  citation: e law. 7. effect of termination 7.1 the term of the agreement will be set by each ordering activity
+    in the corresponding purchase order. termination is set out in the schedule contract, far 52.212-4(l
+- manufacturer: Sierra Technologies, Inc.
+  sha256: 820a6131110dccfa98f275ad92c0e8014c829bc08d4b4a18488d218bf9fd2b74
+  paper: federalized
+  matched: contract disputes act
+  cites_termination_clause: false
+- manufacturer: SimpliGov LLC
+  sha256: 3d84545c7e3599d0571b19e939b409a2c806298a129731a879847ef1cb19939b
+  paper: federalized
+  matched: 552.212-4
+  cites_termination_clause: false
+- manufacturer: SimSpace
+  sha256: 5d97634b32a0d85d4369a830631b9f612908baa93cf18bdf9d8803a26dfee1b8
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: Skopenow
+  sha256: 8620bb27e455dab99c65838152e2c7543cbb6ef0ee43358ca09f34ff680098e7
+  paper: federalized
+  matched: contract disputes act
+  cites_termination_clause: false
+- manufacturer: Socrata, Inc.
+  sha256: 0b88468a4f5cac25921c1f06708e0876bbaf9061d3521585bd6a980fb4e601d9
+  paper: rider
+  matched: carahsoft rider
+  cites_termination_clause: true
+  citation: with this csa. (e) termination. clauses in the manufacturer’s csa referencing suspension, termination
+    or cancellation of the manufacturer’s csa, the license, or the customer’s account are hereby deem
+- manufacturer: Socure
+  sha256: 7571a26680941f06a3e9ae2572b1a370d35c527953bc56045d3036a9d743160e
+  paper: commercial-form
+  cites_termination_clause: false
+- manufacturer: Sodales Solutions
+  sha256: f3f17392c638a88a32ec0a85afc69dd8304f65598344e6d22a2149a29f6b2040
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: true
+  citation: scription term. 5.2 termination (a) customer may terminate this agreement (or any order form) at any
+    time after the first anniversary of the term, without causein accordance with gsar clause 552.212-4
+- manufacturer: SonarSource
+  sha256: d8a8f1d126165aedf4d8c96ce1d1b589d2faf5e9489c6844ca1506dbcbcd6ad0
+  paper: federalized
+  matched: 552.212-4
+  cites_termination_clause: true
+  citation: t. 14. duration and termination (a) this agreement is in effect as long as there is an active license
+    for a product and/or support. (b) customer may terminate this agreement unilaterally, at any time
+- manufacturer: Sonatype
+  sha256: 8e27cdc7696d3c9b58072441f9955ddc709f236bf1e1cb2c14369fcbca6303ca
+  paper: rider
+  matched: carahsoft rider
+  cites_termination_clause: true
+  citation: this agreement. (e) termination. clauses in the manufacturer agreement referencing termination or cancellation
+    the manufacturer’s eula are hereby deemed to be deleted. termination shall be governed by
+- manufacturer: Sophos Inc
+  sha256: 952c517c7bf0fae58923213b357b9233499232deb512e092889565038472d908
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: Spectralogic
+  sha256: a437bc6fba5e4f100b323bac9f5961b0d03f9c8a170d9a5c146fe43907bc52e9
+  paper: federalized
+  matched: contract disputes act
+  cites_termination_clause: false
+- manufacturer: SpinifexIT
+  sha256: 2aeff988106aee531bb8ede632d2fe40ce3b62f5b12153f56092d4caa1f99d76
+  paper: federalized
+  matched: 552.212-4
+  cites_termination_clause: false
+- manufacturer: Sprinklr
+  sha256: 694ce95f6e07991f44c6e94aadfa75dcbc47869984711bc6723cf24dc646f573
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: SpyCloud
+  sha256: 3b3f9251e6d18e084d94488d82dd885f30dfc9757c57977eed09baee172c7517
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: Starburst Data
+  sha256: b859758964b30a955694f99e9c3ac8aefddca10e30b5e23a6c371ad7eb93ecce
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: SteadyIQ
+  sha256: 127bacf1e23cbc9d16c4afe1dd740264ed0326c5d54d5ec6af0972e040e5ab9d
+  paper: federalized
+  matched: contract disputes act
+  cites_termination_clause: false
+- manufacturer: Sumo Logic
+  sha256: 019c8678e0c978d19a5d27163b93d1f6269d2a1ae25af0df47203bbbd5ec9766
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: Synack
+  sha256: bda78dd44793e0dd89a9fbb7b3ee3143b47a8975ef38b6682898a6c73528df4b
+  paper: federalized
+  matched: contract disputes act
+  cites_termination_clause: false
+- manufacturer: Synergist Technology
+  sha256: b248c2f6b3f1cd0ba27e2cc20fa6e1db1bc82dbb91be2a6351eb4e0a9668a76d
+  paper: federalized
+  matched: 552.212-4
+  cites_termination_clause: true
+  citation: acting officer. 8.3 termination by customer. customer shall have the right, upon notice to synergist,
+    to terminate this agreement in accordance with gsa schedule contract clause 552.212-4(l) or (m). 9
+- manufacturer: Syniverse
+  sha256: 219189b23f8761f16fac2f5f1574484e07a6573ce1c06fc475d0c7dea7529fab
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: Syntasa
+  sha256: ccd5e9123ccf317951cf5e6dbc41b4dce37dc28b2381b0cfa139e4723fa5c4d2
+  paper: rider
+  matched: carahsoft rider
+  cites_termination_clause: true
+  citation: with this csa. (e) termination. clauses in the manufacturer’s csa referencing termination or cancellation
+    of the manufacturer’s csa are hereby deemed to be deleted. termination shall be governed by t
+- manufacturer: Tableau Software
+  sha256: f2c38e1c9fdb91ee80e3e21c6198fb38a2f8d1051b025ecb4078cfa3cb9d06ca
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: Talkdesk
+  sha256: c4762b3f9cb99a4399d06553dc0deba63d3874774bc9fffb73376b07e90e88d7
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: Tanium Inc.
+  sha256: 9f002f1722960a436aa574a48c40131a27a1510181832a9292279bb0d6cbddc6
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: TeamViewer Germany GmbH
+  sha256: 6c6f15bfe911e644a3457b6dece1d8f1f2468b167ceabe003a9a7bcb0c735673
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: Tech Soft 3D, Inc.
+  sha256: 8211927f3fb5b7aa3b38c1fc5b6aeedf02b2736bd7686238c116a5f11a4d8364
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: Tenable Public Sector, LLC
+  sha256: a6ae402a92b754850ebf353941a55c34ef82b598d98ef8c59e7d3d38a5776a35
+  paper: rider
+  matched: rider to product specific license terms and conditions (for u.s. government
+  cites_termination_clause: true
+  citation: rder. g) unilateral termination. unilateral termination by the contractor does not apply to a gsa customer
+    purchase order and all clauses in the manufacturer specific terms referencing unilateral term
+- manufacturer: Terra Pixel, LLC
+  sha256: fbb071a892f979dea57d8f2efb1b23248c881693c2157f88fe7e1bc4e38e65eb
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: ThreatConnect, Inc.
+  sha256: ab3dba5f71cb8f4ad3100d9518fdf4ea4ea6c15ff20e02f7d5f4c793395da2c7
+  paper: rider
+  matched: carahsoft rider
+  cites_termination_clause: true
+  citation: with this csa. (e) termination. clauses in the manufacturer’s csa referencing suspension, termination
+    or cancellation of the manufacturer’s csa, the license, or the customer’s account are hereby deem
+- manufacturer: Tines Technology Inc
+  sha256: 513c9091f5f3c6a1e06a54e65d115ba68fa803bcb17eb33c3ead5bd8255b5b91
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: Tintri
+  sha256: 30f710fb2f6a1cad1c8d957af8301717a8446ab821cf24f18bebaa2acefff867
+  paper: rider
+  matched: carahsoft rider
+  cites_termination_clause: true
+  citation: this agreement. (e) termination. clauses in the manufacturer eula referencing termination or cancellation
+    the manufacturer’s eula are hereby deemed to be deleted. termination shall be governed by the
+- manufacturer: Torq Technologies Inc.
+  sha256: 47ea248aa94f640b4663d6c774a0ccd6ba143bd41d5cb6d8aead64696276e0d9
+  paper: federalized
+  matched: 552.212-4
+  cites_termination_clause: false
+- manufacturer: TrackLight, Inc,
+  sha256: 7fc6ccb134d9843b81c9c7546b3cb5ae57e64ffa4aee74dba1e661ca9192372a
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: true
+  citation: in accordance with 552.212-4(k). 4. term and termination a. agreement. the initial term of this agreement
+    (the “initial term”) will begin on the effective date and will end one(1) year thereafter (“i
+- manufacturer: TransUnion
+  sha256: cd3dadc7a4cd20b1911c9bf720f731a02332d8c00cd3035e7f06b5b60424cf3f
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: true
+  citation: ccordance with gsar 552.212-4(i), subscriber agrees to pay the gsa multiple award schedule (mas) contract
+    and the mas contractor agrees to pay transunion all applicable fees and charges for the servic
+- manufacturer: Trellix
+  sha256: 0faedd0020a86b17833103757f07680b7e42ea5650f17d8ae7762808ea25f227
+  paper: rider
+  matched: rider to application security end user license agreements (for u.s. public sector
+  cites_termination_clause: true
+  citation: ula page 1 of 3 (e) termination. without prejudice to the ordering activity’s payment obligations, the
+    ordering activity may terminate the ordering activity’s license at any time by uninstalling the s
+- manufacturer: Tricentis USA Corp
+  sha256: 3bd68e44b5d4cd152220cb5356966f3255cb908d1c53868d56f7a937092910c2
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: Trustwave
+  sha256: 59fe532835d775c73514ab30f9100ae416a2850d4eb8b97d46fe42b51bc42d46
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: true
+  citation: d-party sponsor. 7. termination. a. termination rights. trustwave may terminate this agreement only
+    for cause (as set forth below) or upon written notice to the other party if no services are in effec
+- manufacturer: Truv, Inc
+  sha256: 038923a5d2edb449b35fc4e486a982fb919eeea6268671a19a6e50d0f9e0739f
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: true
+  citation: in accordance with 552.212-4(k). v3.0824 section 3 term. 3.1 term. this agreement commences on the effective
+    date and continues until all subscriptions hereunder have expired or have been terminated
+- manufacturer: Tungsten Automation
+  sha256: 5ce4a8dc410c530135e8c39e947feb438969d4a6166e0980f1c3d298eaf18638
+  paper: federalized
+  matched: contract disputes act
+  cites_termination_clause: false
+- manufacturer: UberEther
+  sha256: 796b8022801bbc0196493f167494aa920258ff0386950ce251d47f793afb0e93
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: Udemy
+  sha256: 74d2d63fbe68a386687aae851aa7c2294297cefeb63c7d3b10b84625df772a70
+  paper: federalized
+  matched: contract disputes act
+  cites_termination_clause: false
+- manufacturer: UiPath, Inc.
+  sha256: 5875803664898deec2295e7b1425d66bc094d3f97f8d84c459faf8aacf55e62c
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: Unqork
+  sha256: 6de3e03b7ec9bed07a629b16efa5c61c3ac14035d59a979f55b0f2610158ea7f
+  paper: federalized
+  matched: contract disputes act
+  cites_termination_clause: false
+- manufacturer: Vanta Inc.
+  sha256: 41a276065fc9355bd2fb6a4170eda099afd22d0aafb76d3dc6d03c539189eea6
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: Varonis
+  sha256: e30d7a38eedae7b36c10e84a22a74592007ad9b6ad3e549ccd4f9b4caf5fe6c0
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: Vast Data Federal Inc.
+  sha256: 172e6181bfc476eb96f0aab519572a6236cd7142074019c7b22fb3ee8008a5b6
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: Vectra
+  sha256: efd02575b1ed9572fd78d36ed0e4386b435eb74869433e3b5d427f3283adc404
+  paper: commercial-form
+  cites_termination_clause: false
+- manufacturer: Veeam Software Corp.
+  sha256: 8a5e52a8b1e57e80ab25095191f7fb0275a4b9cfae38118282ca201742cd7333
+  paper: commercial-form
+  cites_termination_clause: false
+- manufacturer: Venafi
+  sha256: 27ab3e0f40462af0a480e1289c2d5f914496b72a1a64960de53a56452ec496b9
+  paper: rider
+  matched: carahsoft rider
+  cites_termination_clause: true
+  citation: this agreement. (e) termination. clauses in the manufacturer eula referencing termination or cancellation
+    the manufacturer’s eula are hereby deemed to be deleted. termination shall be governed by the
+- manufacturer: Veracode
+  sha256: 01e8cf939fa6c7fe830226e5c3d48210778831f46036af55d40de162ff95aacc
+  paper: rider
+  matched: carahsoft rider
+  cites_termination_clause: true
+  citation: this agreement. (e) termination. clauses in the manufacturer eula referencing termination or cancellation
+    the manufacturer’s eula are hereby deemed to be deleted. termination shall be governed by the
+- manufacturer: Veritone, Inc.
+  sha256: 6d5b16855c0d64a71ed631f7a12e604158e23718742b4a8303daa87481d1db4a
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: Verkada
+  sha256: 92d5831ed268c102a7827316823e3bd29e32ab66df0c208b8bdb775dff56a5d0
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: Vertesia, Inc.
+  sha256: 42b43fffa52c685e322441e90d8a5f53b47466ac67efb70dcec897ade9fe17d5
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: Virtru Corporation
+  sha256: 21089240e0bdfef97ee79560789eadc4c0121b02ccf58ea79342a6f028b0c061
+  paper: rider
+  matched: carahsoft rider
+  cites_termination_clause: true
+  citation: with this csa. (e) termination. clauses in the manufacturer’s csa referencing termination or cancellation
+    of the manufacturer’s csa are hereby deemed to be deleted. termination shall be governed by t
+- manufacturer: VLogic Systems Inc.
+  sha256: a6dce12a8563e0433c6c91c28f307d1ee016e29604b2610aab0d149c15e55c5f
+  paper: federalized
+  matched: 52.212-4
+  cites_termination_clause: false
+- manufacturer: VMRay, Inc.
+  sha256: 13f8675107ec5bba5f7dd8a98e3233af20355c67919346cc1951f7ed2ad6b409
+  paper: federalized
+  matched: 552.212-4
+  cites_termination_clause: false
+- manufacturer: VMware
+  sha256: 05e08edda56ce835d8019b298f6808ed8338909100362f6f15e3e3affea6c489
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: true
+  citation: 'the general terms (termination for cause) with the following: termination. customer may terminate the
+    agreement (in whole or in part) or customer’s entitlement to an offering under the agreement in a'
+- manufacturer: Voyager Labs
+  sha256: 931948fcfaebfed637565216b40ae87ebe0cc909ebcd3c36d85e4341708b6f75
+  paper: rider
+  matched: carahsoft rider
+  cites_termination_clause: true
+  citation: with this csa. (e) termination. clauses in the manufacturer’s csa referencing termination or cancellation
+    of the manufacturer’s csa are hereby deemed to be deleted. termination shall be governed by t
+- manufacturer: Wasabi Technologies, LLC
+  sha256: 2a3011cf5a9027011b44d6cfd4e283bb823a77ff42a5cca4a268f386f4c2f925
+  paper: federalized
+  matched: 52.212-4
+  cites_termination_clause: false
+- manufacturer: Wiiisdom USA, Inc
+  sha256: dd6aa0662e28e1048a3e075455e131f2fa8217e1f324deb65f0d93ad8b39391b
+  paper: rider
+  matched: carahsoft rider
+  cites_termination_clause: true
+  citation: this agreement. (e) termination. clauses in the manufacturer eula referencing termination or cancellation
+    the manufacturer’s eula are hereby deemed to be deleted. termination shall be governed by the
+- manufacturer: Wolters Kluwer
+  sha256: 0207fce61530d82f130e5fa2077ed14deed56d549783246d14cad28e5f033be4
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false
+- manufacturer: Workiva
+  sha256: c531d2db590484ffe619549011a20b2322e1085c15aa5d93fb62f4800aabfeee
+  paper: federalized
+  matched: 552.212-4
+  cites_termination_clause: false
+- manufacturer: Zebra
+  sha256: 393a3df043817ef09fa1f33f9816f760dde0a997fcd0250fd5ac82185181acb7
+  paper: commercial-form
+  cites_termination_clause: false
+- manufacturer: ZeroFox
+  sha256: 99bd2e6749393d150fb3f57e8dccfe8ec7c3d43bf766da7f75887788e4bb0e8f
+  paper: federalized
+  matched: contract disputes act
+  cites_termination_clause: false
+- manufacturer: Zignal Labs
+  sha256: f4a1e246a8ea613d4a4efc0adf6cbed683460b6af37ddf4edc36067bf324e252
+  paper: federalized
+  matched: contract disputes act
+  cites_termination_clause: false
+- manufacturer: Zimperium
+  sha256: da7f13af4755fa6c4e5f76326514a203ed3f79fe827b0c67d9de6cf95c2898be
+  paper: federalized
+  matched: ordering activity
+  cites_termination_clause: false

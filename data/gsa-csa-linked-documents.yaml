@@ -1,0 +1,368 @@
+what: the GSA-approved supplier agreements whose service level or breach notice the counted reading left undecided,
+  and the addresses each prints for the document that states it
+rules:
+  sla_commitment: sla\b|service-?level|uptime|availability
+  breach_notification: dpa\b|data-?process|data-?protect|gdpr
+files: 65
+with_an_address: 7
+hosts:
+- terms.tibco.com
+- www.boomi.com
+- www.celonis.com
+- www.collibra.com
+- www.linkedin.com
+- www.rapid7.com
+- www.tines.com
+rows:
+- manufacturer: Abridge
+  sha256: b8f61a2c0ee6915c9718b563a9d4bb3f9de310193a1a37f7708fb07f8b67b27c
+  undecided:
+  - sla_commitment
+- manufacturer: Accela, Inc.
+  sha256: 1c4bc06f0e39890334855615b2a468d362ae50b68de69543b67e7523920df853
+  undecided:
+  - breach_notification
+- manufacturer: Acquia, Inc.
+  sha256: 9387ba84424a34e7f62e3e89352becaf5955b293cb55b996872201dec727c7d6
+  undecided:
+  - sla_commitment
+- manufacturer: AspireHR
+  sha256: 43bdedfafea9c11360822ac4be78df42a5d53d63a802547af0dfa98cd89ae459
+  undecided:
+  - sla_commitment
+  - breach_notification
+- manufacturer: Autodesk
+  sha256: a1f25320c689608db001d57cb5e404e092f7eb403bfbc1251fbe670610fdad42
+  undecided:
+  - sla_commitment
+  - breach_notification
+- manufacturer: Bluescape Buyer, LLC dba Bluescape
+  sha256: 4239847a4368df8d3cde9640d5c02f41a64713a131a702938dc3aec4f8acb01c
+  undecided:
+  - sla_commitment
+- manufacturer: Boomi, LP
+  sha256: d8e03d64a844280976070f1c68ce664ad16374013663abb71bff2c86848ea1eb
+  undecided:
+  - sla_commitment
+  links:
+  - for: sla_commitment
+    address: www.boomi.com/sla
+    fetched: '2026-12-24'
+    final_address: https://boomi.com/sla/
+    sha256: e42ae011f505035c035d23a0f4653abda142493a4c746c6a4f5077126aba2772
+    words: 1890
+    result: document
+    file: d0f190b6ada105e0.txt
+- manufacturer: CA Technologies
+  sha256: a038476817c1a6002f17e3460eb42ddd4af8b3a013318f9735964d3c4d86018b
+  undecided:
+  - sla_commitment
+- manufacturer: Celonis Inc.
+  sha256: a972899983be74b7422689d91f7765f4685e40e01ffdb32db77096677824afdf
+  undecided:
+  - sla_commitment
+  - breach_notification
+  links:
+  - for: breach_notification
+    address: https://www.celonis.com/terms-and-conditions/#privacy-data-protection
+    fetched: '2026-12-24'
+    final_address: https://www.celonis.com/legal/terms-and-conditions
+    sha256: c50ed6a8ca1159c81fa3d89df7b8bc37aa9785289e1bb5917656c6cf25b6aec8
+    words: 1867
+    result: page does not hold the document
+- manufacturer: Chainalysis Government Solutions, LLC.
+  sha256: 23e71e1f333d7dfd9915707cb610cb98c22f4b6f028943b90337190bf73f0603
+  undecided:
+  - sla_commitment
+- manufacturer: Check Point Software Technologies
+  sha256: 88af8a1ef887f27766820ef713ae0547d9c68b66cacc835ee77d72aa81360aa4
+  undecided:
+  - sla_commitment
+- manufacturer: Cloud Software Group, LLC
+  sha256: 970f6ada85ab92e7c820bd7a9c551725d14014f87e97f78082dbd94d2028fa27
+  undecided:
+  - sla_commitment
+  links:
+  - for: sla_commitment
+    address: https://terms.tibco.com/#service-level-guide
+    fetched: '2026-12-24'
+    result: 'not fetched: HTTPError 403'
+- manufacturer: Cloudera Government Solutions Inc.
+  sha256: 8b570f55bf404a8fda0603c0109a42dfde54c946fdf4126b2c55d7b717c2d385
+  undecided:
+  - sla_commitment
+- manufacturer: Collibra Inc
+  sha256: 6109ccb4948a5eddce53dbc69d38e939486065ceae8091f4931527f58523b47a
+  undecided:
+  - sla_commitment
+  - breach_notification
+  links:
+  - for: sla_commitment
+    address: https://www.collibra.com/service-level-agreement
+    fetched: '2026-12-24'
+    final_address: https://www.collibra.com/legal/documents/collibra-service-level-agreement
+    sha256: 02f869766e539abb2a53a46322644c5f4b82ade332b70060ee8f4bdfbfe0165e
+    words: 54
+    result: page does not hold the document
+  - for: breach_notification
+    address: https://www.collibra.com/data-processing-addendum
+    fetched: '2026-12-24'
+    final_address: https://www.collibra.com/legal/documents/collibra-data-processing-addendum
+    sha256: 2639c82a7ba7c507b99323a6edf672b1d47c46546264a653776579c91b281a67
+    words: 59
+    result: page does not hold the document
+- manufacturer: CostControl USA LLC
+  sha256: e32d278b588970fad1e50f41cbb46e4f889e6d43b10d7ec1ca7f24dd522acc2b
+  undecided:
+  - breach_notification
+- manufacturer: Cribl
+  sha256: a4adddafba45c17bb7493b68ec3d4d641c0986aaafff575db27e32b882a5d95a
+  undecided:
+  - sla_commitment
+  - breach_notification
+- manufacturer: DataSnipper
+  sha256: fdca3a387a11f6efd514b531ff2eb8b46158528b4dded4e3af51014d9b095579
+  undecided:
+  - sla_commitment
+  - breach_notification
+- manufacturer: Deltek
+  sha256: ef4f5cad6fbd94d4c9029ac9c51b3e138d493bf35b4fc2b0806cc16fb4a7012e
+  undecided:
+  - breach_notification
+- manufacturer: Druva
+  sha256: 4d8eaf5893b12dad72332056f6ad9e259526ff1767a3635771986af86d0a0937
+  undecided:
+  - breach_notification
+- manufacturer: Edvision Technologies, LLC
+  sha256: e3877e70e704beb3527a685173fa365aa18cae7852e346e643d15cb335864dae
+  undecided:
+  - breach_notification
+- manufacturer: Entrust
+  sha256: e71eaad7d4c444e655e642d193ac0b8c8db61bbecdb39064e77448048398695b
+  undecided:
+  - breach_notification
+- manufacturer: Euna Solutions, Inc.
+  sha256: 7bfff73fd406940bb4815b066775e52156bcc64c7395b58b0e03313f739da4d7
+  undecided:
+  - sla_commitment
+- manufacturer: F5 Networks, Inc.
+  sha256: 7081edb89ff8a863156f723acaf87b2f0e195154f9c0f260c31bc30f81d41876
+  undecided:
+  - breach_notification
+- manufacturer: Forcepoint, LLC
+  sha256: 052e25bef525b0b5f9024e3b4e6f8ba7fafd2bb5655661332cbedfd676b12962
+  undecided:
+  - sla_commitment
+  - breach_notification
+- manufacturer: Forescout Technologies
+  sha256: 244f22e3e8d577f4b024ff9be0bef000e01be0bf9f6e910fe48c9973bbfcab93
+  undecided:
+  - sla_commitment
+- manufacturer: Fortra, LLC
+  sha256: 97588b6cf918438b4a238ce0f436fb4674f431cb0d033b5578001ac2b323d9e8
+  undecided:
+  - sla_commitment
+  - breach_notification
+- manufacturer: i-PRO
+  sha256: 49d9152776dcf007824eae63f024a31e9564630df7a5e334f854a3c2f5a7359a
+  undecided:
+  - sla_commitment
+  - breach_notification
+- manufacturer: Immuta
+  sha256: 9e309a671ccc2a57ce6e92f5657d3585db35585d5bb67a5289dc27bc80c027c9
+  undecided:
+  - sla_commitment
+- manufacturer: imprivata
+  sha256: fa128a96b55364c5d25dcf97abbf5e545fcd5a77dbe69f046bfa010718d71432
+  undecided:
+  - sla_commitment
+  - breach_notification
+- manufacturer: Informatica, Inc.
+  sha256: a0e843c25832b6fe421fbd01727bc8c6a9ed77a84eec7d4042c4b9d757f10ba5
+  undecided:
+  - sla_commitment
+  - breach_notification
+- manufacturer: Interactive Data, LLC
+  sha256: 1a342fb18e176e05f5dcb36d90f1e40d2d13702ace38f3a8d99ae9ad017147fc
+  undecided:
+  - sla_commitment
+  - breach_notification
+- manufacturer: Island Technology
+  sha256: 6e93503189a564e22ef53a53c5616751be32fe75bb446389d3bad8827d8c7dfe
+  undecided:
+  - sla_commitment
+- manufacturer: Jama Software
+  sha256: a8264b2800d81f9ee6bef79fe5ae02313aa89e4c1932cb5ae1ff5e0e783d4e94
+  undecided:
+  - sla_commitment
+- manufacturer: LexisNexis Special Services Inc.
+  sha256: 6b05778cfa4d1096b910336360d5d012b61d8ae82d34283f236eddd72b1d75c9
+  undecided:
+  - breach_notification
+- manufacturer: Liferay
+  sha256: c6a76627b619b0517ccfb7f021ad44471e4c5d42552e1e7499c38cdf40de5675
+  undecided:
+  - sla_commitment
+- manufacturer: LinkedIn Corporation
+  sha256: a916d0e99273225430324651f6dda49a4d35cec1a1054a62418fa3d6d64c3825
+  undecided:
+  - sla_commitment
+  - breach_notification
+  links:
+  - for: breach_notification
+    address: https://www.linkedin.com/legal/l/dpa
+    fetched: '2026-12-24'
+    final_address: https://www.linkedin.com/legal/l/dpa
+    sha256: 5afecde6ccc046d378a867ce8d369d74e03657a6376cfc91be3e6d8597231cb8
+    words: 7010
+    result: document
+    file: fcce5d62a3acef52.txt
+- manufacturer: Lookout Inc.
+  sha256: bea74e8b1cf35bc178ea509c6b467b6491c4589740f83467bb99d942dba1f87e
+  undecided:
+  - sla_commitment
+  - breach_notification
+- manufacturer: Medallia
+  sha256: dda8cc8c73cd13be6915664778524ca3c6d7b1f4de313226e15234d4589c1688
+  undecided:
+  - sla_commitment
+- manufacturer: Micro Focus
+  sha256: 7cfbd9ab5dc64b51a674b4989e107d25868a8352435e3cb25b0daf66fa0333f1
+  undecided:
+  - sla_commitment
+- manufacturer: Netskope
+  sha256: ceb2f835162f044130ec4302133ae3025771764a969a3766b33a35107b177ce6
+  undecided:
+  - sla_commitment
+- manufacturer: NVIDIA
+  sha256: 6a98dedd47a2e6dedda47c34de791a996da6c5411a2b43aff8e88456badc79af
+  undecided:
+  - sla_commitment
+  - breach_notification
+- manufacturer: OrcHealth
+  sha256: 00903beea93ce194270cb15bd451acf2a8ba1705f509002536a042a04f5080be
+  undecided:
+  - sla_commitment
+  - breach_notification
+- manufacturer: Proofpoint, Inc.
+  sha256: fdc370324eb6b74a97928d30c0f33f2dba7285814f2ed42eb7549abe734111b5
+  undecided:
+  - breach_notification
+- manufacturer: Rapid7
+  sha256: dd528854cdbc721b9f2172403806b919877c29697ee357f5ce1882091d45cd9e
+  undecided:
+  - sla_commitment
+  - breach_notification
+  links:
+  - for: sla_commitment
+    address: https://www.rapid7.com/legal/sla/
+    fetched: '2026-12-24'
+    final_address: https://www.rapid7.com/legal/sla/
+    sha256: d1b4ff4810dff7f8c56c33a99dd76a1ddc77ee778ef231fd17e909a68ffbef67
+    words: 793
+    result: document
+    file: 9ad6dd097f422c99.txt
+  - for: breach_notification
+    address: www.rapid7.com/legal/dpa
+    fetched: '2026-12-24'
+    final_address: https://www.rapid7.com/legal/dpa/
+    sha256: 4a6929a29e0b852ad21a45c8d210bd7266f62f448998779894d9d642eefe1225
+    words: 5339
+    result: document
+    file: f026d1d2ff0de8a4.txt
+- manufacturer: Rocket.Chat
+  sha256: dff8c0da8879a650993da87353ab08513c132cf1f48ab23ed08aa29f8156234b
+  undecided:
+  - breach_notification
+- manufacturer: Sailpoint
+  sha256: b6c057491889fd78c629ff939c5c235d43e696086152314998bf642418e56f83
+  undecided:
+  - breach_notification
+- manufacturer: SDL Inc
+  sha256: fa29118820d72f11d232ed4dfd417757baa2a7b19a98e8c63eb0a5324301c7a9
+  undecided:
+  - sla_commitment
+  - breach_notification
+- manufacturer: Secureworks, Inc.
+  sha256: 60370f179175d478cc84c4847179c1dedde1da118180d0dbee11338bab930765
+  undecided:
+  - sla_commitment
+- manufacturer: Sierra Technologies, Inc.
+  sha256: 820a6131110dccfa98f275ad92c0e8014c829bc08d4b4a18488d218bf9fd2b74
+  undecided:
+  - sla_commitment
+- manufacturer: SonarSource
+  sha256: d8a8f1d126165aedf4d8c96ce1d1b589d2faf5e9489c6844ca1506dbcbcd6ad0
+  undecided:
+  - sla_commitment
+- manufacturer: SpinifexIT
+  sha256: 2aeff988106aee531bb8ede632d2fe40ce3b62f5b12153f56092d4caa1f99d76
+  undecided:
+  - sla_commitment
+- manufacturer: Tenable Public Sector, LLC
+  sha256: a6ae402a92b754850ebf353941a55c34ef82b598d98ef8c59e7d3d38a5776a35
+  undecided:
+  - sla_commitment
+- manufacturer: Tines Technology Inc
+  sha256: 513c9091f5f3c6a1e06a54e65d115ba68fa803bcb17eb33c3ead5bd8255b5b91
+  undecided:
+  - sla_commitment
+  - breach_notification
+  links:
+  - for: sla_commitment
+    address: https://www.tines.com/service-level-agreement-
+    fetched: '2026-12-24'
+    result: 'not fetched: HTTPError 404'
+- manufacturer: Trellix
+  sha256: 0faedd0020a86b17833103757f07680b7e42ea5650f17d8ae7762808ea25f227
+  undecided:
+  - sla_commitment
+  - breach_notification
+- manufacturer: Tricentis USA Corp
+  sha256: 3bd68e44b5d4cd152220cb5356966f3255cb908d1c53868d56f7a937092910c2
+  undecided:
+  - sla_commitment
+  - breach_notification
+- manufacturer: Trustwave
+  sha256: 59fe532835d775c73514ab30f9100ae416a2850d4eb8b97d46fe42b51bc42d46
+  undecided:
+  - breach_notification
+- manufacturer: Udemy
+  sha256: 74d2d63fbe68a386687aae851aa7c2294297cefeb63c7d3b10b84625df772a70
+  undecided:
+  - breach_notification
+- manufacturer: UiPath, Inc.
+  sha256: 5875803664898deec2295e7b1425d66bc094d3f97f8d84c459faf8aacf55e62c
+  undecided:
+  - breach_notification
+- manufacturer: Varonis
+  sha256: e30d7a38eedae7b36c10e84a22a74592007ad9b6ad3e549ccd4f9b4caf5fe6c0
+  undecided:
+  - sla_commitment
+  - breach_notification
+- manufacturer: Vast Data Federal Inc.
+  sha256: 172e6181bfc476eb96f0aab519572a6236cd7142074019c7b22fb3ee8008a5b6
+  undecided:
+  - sla_commitment
+- manufacturer: Veracode
+  sha256: 01e8cf939fa6c7fe830226e5c3d48210778831f46036af55d40de162ff95aacc
+  undecided:
+  - sla_commitment
+  - breach_notification
+- manufacturer: Verkada
+  sha256: 92d5831ed268c102a7827316823e3bd29e32ab66df0c208b8bdb775dff56a5d0
+  undecided:
+  - sla_commitment
+- manufacturer: VMware
+  sha256: 05e08edda56ce835d8019b298f6808ed8338909100362f6f15e3e3affea6c489
+  undecided:
+  - sla_commitment
+- manufacturer: Wolters Kluwer
+  sha256: 0207fce61530d82f130e5fa2077ed14deed56d549783246d14cad28e5f033be4
+  undecided:
+  - breach_notification
+- manufacturer: Workiva
+  sha256: c531d2db590484ffe619549011a20b2322e1085c15aa5d93fb62f4800aabfeee
+  undecided:
+  - sla_commitment
+fetched_documents: 4

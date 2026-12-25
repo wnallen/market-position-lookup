@@ -1,0 +1,300 @@
+what: 'corpus vendors whose whole GSA-approved agreement was read beside their public terms (vendor_gsa.py), tallied
+  field by field. Named cases: counts and names, never a rate. One reading each; the public terms are today''s,
+  the GSA file is the version GSA approved'
+pairs: 30
+vendors:
+- Anthropic
+- Asana
+- Atlassian
+- Cisco
+- Confluent
+- CrowdStrike
+- Databricks
+- Datadog
+- DocuSign
+- Dynatrace
+- Elastic
+- Figma
+- GitLab
+- Google Cloud Platform
+- HackerOne
+- Microsoft
+- MongoDB
+- New Relic
+- Okta
+- OpenAI
+- Oracle
+- Qualtrics
+- Salesforce
+- Scale AI
+- Smartsheet
+- Splunk
+- Twilio
+- Zoom
+- Zscaler
+- xAI
+fields:
+  liability_cap:
+    counts:
+      in both: 30
+      in neither: 0
+      dropped in the federal paper: 0
+      added in the federal paper: 0
+      not comparable: 0
+    dropped: []
+    added: []
+  auto_renewal:
+    counts:
+      in both: 0
+      in neither: 11
+      dropped in the federal paper: 13
+      added in the federal paper: 0
+      not comparable: 6
+    dropped:
+    - Asana
+    - Atlassian
+    - Datadog
+    - Dynatrace
+    - GitLab
+    - Microsoft
+    - New Relic
+    - Okta
+    - Salesforce
+    - Smartsheet
+    - Splunk
+    - Zoom
+    - xAI
+    added: []
+  customer_tfc:
+    counts:
+      in both: 4
+      in neither: 13
+      dropped in the federal paper: 4
+      added in the federal paper: 3
+      not comparable: 6
+    dropped:
+    - Anthropic
+    - Microsoft
+    - MongoDB
+    - Twilio
+    added:
+    - Datadog
+    - Oracle
+    - Qualtrics
+  unilateral_amendment:
+    counts:
+      in both: 11
+      in neither: 4
+      dropped in the federal paper: 10
+      added in the federal paper: 4
+      not comparable: 1
+    dropped:
+    - Asana
+    - Confluent
+    - HackerOne
+    - Microsoft
+    - MongoDB
+    - New Relic
+    - Twilio
+    - Zoom
+    - Zscaler
+    - xAI
+    added:
+    - DocuSign
+    - Figma
+    - GitLab
+    - Okta
+  arbitration:
+    counts:
+      in both: 0
+      in neither: 23
+      dropped in the federal paper: 6
+      added in the federal paper: 0
+      not comparable: 1
+    dropped:
+    - Anthropic
+    - CrowdStrike
+    - OpenAI
+    - Scale AI
+    - Twilio
+    - Zoom
+    added: []
+  class_action_waiver:
+    counts:
+      in both: 0
+      in neither: 24
+      dropped in the federal paper: 5
+      added in the federal paper: 0
+      not comparable: 1
+    dropped:
+    - Anthropic
+    - HackerOne
+    - OpenAI
+    - Zoom
+    - xAI
+    added: []
+  vendor_ip_indemnity:
+    counts:
+      in both: 22
+      in neither: 1
+      dropped in the federal paper: 6
+      added in the federal paper: 1
+      not comparable: 0
+    dropped:
+    - HackerOne
+    - New Relic
+    - Okta
+    - Qualtrics
+    - Salesforce
+    - Twilio
+    added:
+    - MongoDB
+  warranty_disclaimer:
+    counts:
+      in both: 30
+      in neither: 0
+      dropped in the federal paper: 0
+      added in the federal paper: 0
+      not comparable: 0
+    dropped: []
+    added: []
+  dpa_available:
+    counts:
+      in both: 19
+      in neither: 1
+      dropped in the federal paper: 8
+      added in the federal paper: 1
+      not comparable: 1
+    dropped:
+    - CrowdStrike
+    - New Relic
+    - Qualtrics
+    - Salesforce
+    - Smartsheet
+    - Twilio
+    - Zoom
+    - Zscaler
+    added:
+    - HackerOne
+  publicity_rights:
+    counts:
+      in both: 6
+      in neither: 12
+      dropped in the federal paper: 10
+      added in the federal paper: 2
+      not comparable: 0
+    dropped:
+    - Asana
+    - Atlassian
+    - CrowdStrike
+    - Databricks
+    - Elastic
+    - GitLab
+    - HackerOne
+    - Smartsheet
+    - Twilio
+    - Zoom
+    added:
+    - MongoDB
+    - Splunk
+  liability_supercap:
+    counts:
+      in both: 3
+      in neither: 25
+      dropped in the federal paper: 1
+      added in the federal paper: 1
+      not comparable: 0
+    dropped:
+    - Okta
+    added:
+    - Confluent
+  sla_commitment:
+    counts:
+      in both: 5
+      in neither: 11
+      dropped in the federal paper: 7
+      added in the federal paper: 1
+      not comparable: 6
+    dropped:
+    - Datadog
+    - Dynatrace
+    - Elastic
+    - New Relic
+    - Qualtrics
+    - Smartsheet
+    - Twilio
+    added:
+    - HackerOne
+  sla_credits_sole_remedy:
+    counts:
+      in both: 4
+      in neither: 1
+      dropped in the federal paper: 0
+      added in the federal paper: 0
+      not comparable: 25
+    dropped: []
+    added: []
+  breach_notification:
+    counts:
+      in both: 12
+      in neither: 1
+      dropped in the federal paper: 8
+      added in the federal paper: 0
+      not comparable: 9
+    dropped:
+    - CrowdStrike
+    - New Relic
+    - Qualtrics
+    - Salesforce
+    - Smartsheet
+    - Twilio
+    - Zoom
+    - Zscaler
+    added: []
+  suspension_right:
+    counts:
+      in both: 23
+      in neither: 0
+      dropped in the federal paper: 5
+      added in the federal paper: 1
+      not comparable: 1
+    dropped:
+    - HackerOne
+    - Microsoft
+    - Qualtrics
+    - Smartsheet
+    - Twilio
+    added:
+    - Asana
+  renewal_price_increase_cap:
+    counts:
+      in both: 0
+      in neither: 25
+      dropped in the federal paper: 2
+      added in the federal paper: 0
+      not comparable: 3
+    dropped:
+    - Datadog
+    - Dynatrace
+    added: []
+  beta_carveout:
+    counts:
+      in both: 18
+      in neither: 4
+      dropped in the federal paper: 2
+      added in the federal paper: 1
+      not comparable: 5
+    dropped:
+    - Zoom
+    - Zscaler
+    added:
+    - Anthropic
+  sla_termination_right:
+    counts:
+      in both: 0
+      in neither: 5
+      dropped in the federal paper: 0
+      added in the federal paper: 0
+      not comparable: 25
+    dropped: []
+    added: []

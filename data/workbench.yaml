@@ -46,6 +46,9 @@ vintage:
   edgar-ex10-tech-gaps-2022: {label: "agreements filed 2022 to November 2026", end: 2026}
   edgar-ex10-tech-gaps-2-2022: {label: "agreements filed 2022 to November 2026", end: 2026}
   edgar-ex10-whole-read-2022: {label: "agreements filed 2022 to November 2026", end: 2026}
+  edgar-rega-2022: {label: "agreements filed 2022 to December 2026", end: 2026}
+  edgar-rega-licence-2022: {label: "agreements filed 2022 to December 2026", end: 2026}
+  gsa-csa-2026: {label: "agreements on the schedule in December 2026", end: 2026}
 
 magnitude_parents:
   vendor-renewal-notice-magnitude: vendor-auto-renewal
@@ -77,14 +80,18 @@ corpus_short:
   edgar-ex10-tech-gaps-2022: EDGAR 2022+ data residency, security and continuity
   edgar-ex10-tech-gaps-2-2022: EDGAR 2022+ step-in, benchmarking, change control, IP warranty
   edgar-ex10-whole-read-2022: EDGAR 2022+ force majeure and security obligations, read whole
+  edgar-rega-2022: EDGAR 2022+ Regulation A issuers' services agreements
+  edgar-rega-licence-2022: EDGAR 2022+ Regulation A issuers' licence and distribution agreements
+  gsa-csa-2026: GSA-approved supplier agreements
 
 topics:
   - id: liability
     title: Liability caps and exclusions
     also: [limitation of liability, cap, damages, super-cap, consequential]
-    positions: [vendor-liability-cap, vendor-cap-basis, vendor-cap-lookback-magnitude,
-                vendor-liability-supercap, cuad-cap-on-liability, edgar-ex10-cap-on-liability, cuad-cap-structure,
-                cuad-cap-lookback-magnitude, cuad-uncapped-liability, cuad-liquidated-damages, edgar-ex10-liquidated-damages,
+    positions: [vendor-liability-cap, gsa-csa-liability-cap, vendor-cap-basis, gsa-csa-cap-basis, vendor-cap-lookback-magnitude, gsa-csa-cap-lookback-magnitude,
+                vendor-liability-supercap, gsa-csa-liability-supercap, cuad-cap-on-liability, edgar-ex10-cap-on-liability, cuad-cap-structure,
+                cuad-cap-lookback-magnitude, cuad-uncapped-liability, edgar-rega-licence-uncapped-liability,
+                cuad-liquidated-damages, edgar-ex10-liquidated-damages,
                 edgar-tech-cap-structure, edgar-tech-cap-basis, edgar-tech-cap-protects, edgar-tech-cap-multiple,
                 edgar-tech-cap-lookback-magnitude, edgar-tech-cap-carveouts,
                 edgar-tech-cap-carveout-indemnification, edgar-tech-cap-carveout-confidentiality,
@@ -95,9 +102,9 @@ topics:
   - id: indemnity
     title: Indemnities and insurance
     also: [indemnification, infringement, hold harmless]
-    positions: [vendor-vendor-ip-indemnity, vendor-output-ip-indemnity, ledgar-indemnification,
+    positions: [vendor-vendor-ip-indemnity, gsa-csa-vendor-ip-indemnity, vendor-output-ip-indemnity, ledgar-indemnification,
                 cuad-covenant-not-to-sue, edgar-ex10-covenant-not-to-sue,
-                edgar-ex10-covenant-not-to-sue-ip-challenge, cuad-insurance, edgar-ex10-insurance,
+                edgar-ex10-covenant-not-to-sue-ip-challenge, cuad-insurance, edgar-ex10-insurance, edgar-rega-insurance, edgar-rega-licence-insurance,
                 edgar-ex10-insurance-cgl, edgar-ex10-insurance-cgl-limit-magnitude, edgar-ex10-insurance-eo,
                 edgar-ex10-insurance-eo-limit-magnitude, edgar-ex10-insurance-cyber,
                 edgar-ex10-insurance-cyber-limit-magnitude,
@@ -112,8 +119,9 @@ topics:
   - id: term-renewal
     title: Term, renewal and price
     also: [auto-renewal, evergreen, notice of non-renewal, price increase, uplift, benchmarking]
-    positions: [vendor-auto-renewal, vendor-renewal-notice-magnitude,
-                vendor-renewal-price-increase-cap, cuad-renewal-term, edgar-ex10-renewal-term, cuad-renewal-term-magnitude,
+    positions: [vendor-auto-renewal, gsa-csa-auto-renewal, vendor-renewal-notice-magnitude,
+                vendor-renewal-price-increase-cap, gsa-csa-renewal-price-increase-cap, cuad-renewal-term, edgar-ex10-renewal-term, edgar-rega-renewal-term, edgar-rega-licence-renewal-term,
+                cuad-renewal-term-magnitude,
                 cuad-initial-term-magnitude, cuad-notice-period-to-terminate-renewal,
                 cuad-renewal-notice-magnitude, edgar-ex10-renewal-notice, edgar-ex10-renewal-notice-auto-renews,
                 edgar-ex10-renewal-notice-magnitude, edgar-ex10-price-benchmarking,
@@ -121,11 +129,12 @@ topics:
   - id: termination
     title: Termination and exit
     also: [terminate for convenience, suspension, transition, wind-down, survival, step-in]
-    positions: [vendor-customer-tfc, vendor-customer-termination-for-cause, vendor-cure-period,
+    positions: [vendor-customer-tfc, gsa-csa-customer-tfc, gsa-csa-customer-tfc-source, vendor-customer-termination-for-cause, vendor-cure-period,
                 vendor-cure-period-magnitude, edgar-ex10-termination-for-breach, edgar-ex10-cure-period-magnitude,
                 edgar-ex10-termination-for-insolvency, vendor-breach-termination-refund, vendor-vendor-tfc,
-                vendor-suspension-right, vendor-sla-termination-right,
-                cuad-termination-for-convenience, edgar-ex10-early-termination-for-convenience,
+                vendor-suspension-right, gsa-csa-suspension-right, vendor-sla-termination-right,
+                cuad-termination-for-convenience, edgar-rega-licence-termination-for-convenience,
+                edgar-ex10-early-termination-for-convenience,
                 edgar-ex10-early-termination-for-convenience-customer,
                 edgar-ex10-early-termination-for-convenience-supplier,
                 edgar-ex10-early-termination-for-convenience-fee,
@@ -136,11 +145,12 @@ topics:
   - id: service-levels
     title: Service levels and warranties
     also: [SLA, uptime, availability, service credits, warranty, beta, IP warranty, benchmark testing]
-    positions: [vendor-sla-commitment, vendor-sla-uptime-magnitude,
-                vendor-sla-credits-sole-remedy, vendor-sla-max-credit-magnitude,
-                vendor-sla-termination-right, vendor-sla-plan-scope, vendor-sla-obligation,
-                vendor-sla-remedy, vendor-warranty-disclaimer,
-                vendor-beta-carveout, cuad-warranty-duration, edgar-ex10-warranty-duration, cuad-warranty-duration-magnitude,
+    positions: [vendor-sla-commitment, gsa-csa-sla-commitment, vendor-sla-uptime-magnitude, gsa-csa-sla-uptime-magnitude,
+                vendor-sla-credits-sole-remedy, gsa-csa-sla-credits-sole-remedy, vendor-sla-max-credit-magnitude,
+                vendor-sla-termination-right, gsa-csa-sla-termination-right, vendor-sla-plan-scope, gsa-csa-sla-plan-scope, vendor-sla-obligation,
+                vendor-sla-remedy, vendor-warranty-disclaimer, gsa-csa-warranty-disclaimer,
+                vendor-beta-carveout, gsa-csa-beta-carveout, cuad-warranty-duration, edgar-ex10-warranty-duration, edgar-rega-warranty-duration, edgar-rega-licence-warranty-duration,
+                cuad-warranty-duration-magnitude,
                 edgar-tech-sla-commitment, edgar-tech-sla-availability, edgar-tech-sla-uptime-magnitude,
                 edgar-tech-sla-credits, edgar-tech-sla-credits-sole-remedy, edgar-tech-sla-termination-right,
                 edgar-ex10-key-personnel, edgar-ex10-ip-noninfringement-warranty,
@@ -150,9 +160,9 @@ topics:
     also: [training, model, outputs, DPA, breach notice, privacy, security incident,
            subprocessor, data deletion, audit, SOC 2, data residency, ISO 27001,
            business continuity, disaster recovery]
-    positions: [vendor-customer-data-training, vendor-output-ownership,
+    positions: [vendor-customer-data-training, gsa-csa-customer-data-training, vendor-output-ownership,
                 vendor-output-ip-indemnity, vendor-model-deprecation-notice,
-                vendor-dpa-available, vendor-breach-notification,
+                vendor-dpa-available, gsa-csa-dpa-available, vendor-breach-notification, gsa-csa-breach-notification,
                 vendor-breach-notification-magnitude, vendor-subprocessor-notice,
                 vendor-subprocessor-notice-magnitude, vendor-subprocessor-objection,
                 vendor-data-deletion-at-exit, vendor-data-deletion-magnitude,
@@ -173,22 +183,24 @@ topics:
                 nda-17, nda-16, nda-20, nda-19, edgar-nda-residuals, edgar-ex10-residuals, edgar-nda-3, edgar-nda-8, edgar-nda-10, edgar-nda-12,
                 edgar-nda-13, edgar-nda-term-stated, edgar-nda-term-magnitude,
                 ledgar-confidentiality, ledgar-publicity,
-                vendor-publicity-rights]
+                vendor-publicity-rights, gsa-csa-publicity-rights]
   - id: restrictive-covenants
     title: Non-solicit, non-compete and exclusivity
     also: [restrictive covenants, no-hire, most favoured nation, MFN, right of first refusal]
     positions: [nda-18, edgar-nda-18, edgar-nda-employee-non-solicit-magnitude, edgar-nda-standstill,
-                edgar-nda-standstill-magnitude, cuad-no-solicit-of-employees, edgar-ex10-no-solicit-of-employees, cuad-no-solicit-of-customers,
+                edgar-nda-standstill-magnitude, cuad-no-solicit-of-employees, edgar-ex10-no-solicit-of-employees,
+                edgar-rega-no-solicit-of-employees, edgar-rega-licence-no-solicit-of-employees, cuad-no-solicit-of-customers,
                 edgar-ex10-no-solicit-of-customers, edgar-ex10-no-solicit-of-customers-after-term,
                 edgar-ex10-no-solicit-of-customers-mutual,
-                cuad-non-compete, edgar-ex10-non-compete, cuad-exclusivity, cuad-competitive-restriction-exception,
+                cuad-non-compete, edgar-ex10-non-compete, cuad-exclusivity, edgar-rega-exclusivity,
+                cuad-competitive-restriction-exception,
                 cuad-non-disparagement, edgar-ex10-non-disparagement,
                 edgar-ex10-non-disparagement-mutual, cuad-most-favored-nation, cuad-rofr-rofo-rofn,
                 edgar-ex10-rofr-rofo-rofn, edgar-ex10-rofr-rofo-rofn-first-refusal]
   - id: disputes
     title: Governing law and disputes
     also: [choice of law, venue, forum, arbitration, jury waiver, class action]
-    positions: [vendor-governing-law, vendor-arbitration, vendor-class-action-waiver,
+    positions: [vendor-governing-law, vendor-arbitration, gsa-csa-arbitration, vendor-class-action-waiver, gsa-csa-class-action-waiver,
                 cuad-governing-law, edgar-nda-governing-law, ledgar-jurisdiction-venue, ledgar-arbitration,
                 ledgar-jury-trial-waiver, ledgar-attorneys-fees, ledgar-specific-performance,
                 ledgar-cumulative-remedies, maud-specific-performance, edgar-ex10-dispute-escalation,
@@ -196,7 +208,8 @@ topics:
   - id: assignment
     title: Assignment and change of control
     also: [anti-assignment, transfer, third-party beneficiaries]
-    positions: [cuad-anti-assignment, edgar-ex10-anti-assignment, edgar-ex10-assignment-to-affiliate,
+    positions: [cuad-anti-assignment, edgar-ex10-anti-assignment, edgar-rega-anti-assignment, edgar-rega-licence-anti-assignment,
+                edgar-ex10-assignment-to-affiliate,
                 edgar-ex10-assignment-on-merger, cuad-change-of-control, edgar-ex10-change-of-control-trigger,
                 edgar-ex10-change-of-control-termination-right, cuad-third-party-beneficiary,
                 ledgar-third-party-beneficiaries]
@@ -215,7 +228,8 @@ topics:
     title: Commitments, pricing and audit
     also: [minimum commitment, revenue share, volume, audit]
     positions: [cuad-minimum-commitment, edgar-ex10-minimum-commitment, cuad-revenue-profit-sharing, cuad-price-restrictions,
-                cuad-volume-restriction, cuad-audit-rights, edgar-ex10-audit-rights, vendor-renewal-price-increase-cap]
+                cuad-volume-restriction, cuad-audit-rights, edgar-ex10-audit-rights, edgar-rega-licence-audit-rights,
+                vendor-renewal-price-increase-cap]
   - id: payment
     title: Payment, taxes and fee increases
     also: [payment terms, net 30, late fee, interest, disputed invoice, taxes, gross-up, cpi]
@@ -233,7 +247,7 @@ topics:
   - id: boilerplate
     title: Amendment and boilerplate
     also: [unilateral amendment, entire agreement, severability, notices, force majeure, waiver]
-    positions: [vendor-unilateral-amendment, ledgar-amendment, ledgar-waiver,
+    positions: [vendor-unilateral-amendment, gsa-csa-unilateral-amendment, ledgar-amendment, ledgar-waiver,
                 ledgar-entire-agreement, ledgar-severability, ledgar-notices,
                 ledgar-force-majeure, edgar-ex10-force-majeure, edgar-ex10-force-majeure-mutual,
                 edgar-ex10-force-majeure-payment-excluded, edgar-ex10-force-majeure-epidemic-named,

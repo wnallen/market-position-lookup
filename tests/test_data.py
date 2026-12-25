@@ -578,6 +578,118 @@ class EdgarCorpora(unittest.TestCase):
             cls.audit = json.load(f)
         cls.pos = {k: v for k, v in P.items() if v["corpus"] == "edgar-mergers-2022"}
 
+    def test_unread_frames_are_lists_and_nothing_more(self):
+        """The three frames harvested on 2026-12-24 are manifests only: every exhibit is of the
+        frame's own exhibit type and form, the counts follow from the rows, and no corpus,
+        reading or position is built on them."""
+        import harvest_edgar as h
+        self.assertFalse(os.path.exists(os.path.join(ROOT, "data", "edgar-fpi-manifest.yaml")))   # stopped at a 429
+        for frame, forms in (("rega", ("1-A",)), ("baa", None), ("aup", None)):
+            with open(os.path.join(ROOT, "data", f"edgar-{frame}-manifest.yaml")) as f:
+                m = yaml.safe_load(f)
+            prof, rows = h.PROFILES[frame], m["exhibits"]
+            self.assertEqual(m["queries"], prof["queries"])
+            self.assertEqual(m["exhibits_listed"], len(rows) + m["exhibits_unreadable"])
+            unique = [r for r in rows if "duplicate_of" not in r and "in_manifest" not in r]
+            self.assertEqual(m["exhibits_unique"], len(unique))
+            self.assertEqual(m["exhibits_counted"], sum(1 for r in unique if "same_form_as" not in r))
+            self.assertEqual(sum(m["families"].values()), m["exhibits_counted"])
+            self.assertEqual(len({r["id"] for r in rows}), len(rows))
+            for r in rows:
+                self.assertTrue(r["exhibit"].startswith(prof["exhibit"]), r["id"])
+                self.assertGreaterEqual(r["filed"], "2022-01-01")
+                if forms:
+                    self.assertTrue(r["form"].startswith(forms), r["id"])
+            # rega was read twice on 2026-12-24 (services and technology titles only) and is a corpus;
+            # the others are not read
+            self.assertEqual(bool([c for c in IX["corpora"] if frame in c.split("-")]), frame == "rega")
+            self.assertEqual(os.path.exists(os.path.join(ROOT, "data", f"edgar-{frame}-readings.yaml")),
+                             frame == "rega")
+
+    def test_rega_readings_and_the_two_checks_behind_its_positions(self):
+        """The Regulation A reading: every exhibit read is a counted manifest row of a family the script
+        reads, every 'present' carries a quote, the committed audit is what the script computes from the
+        committed readings, the pass rule is the EX-10 lens's own, and a field is a position only if it
+        passed the CUAD check and the second reading, counted from the first reader's answers."""
+        import build_index_ex10_edgar as ex10
+        import build_index_rega_edgar as b
+        self.addCleanup(b.use, "services")
+        for which in ("services", "licence"):
+            b.use(which)
+            prefix = b.CORPUS_ID[:-len("-2022")]
+            with open(b.MANIFEST) as f:
+                rows = {r["id"]: r for r in yaml.safe_load(f)["exhibits"]}
+            with open(b.READINGS) as f:
+                doc = yaml.safe_load(f)
+            readings = doc["readings"]
+            self.assertEqual(doc["agreements"], len(readings))
+            self.assertEqual(len({r["id"] for r in readings}), len(readings))
+            for r in readings:
+                row = rows[r["id"]]
+                self.assertNotIn("duplicate_of", row)
+                self.assertNotIn("same_form_as", row)
+                self.assertIn(row["family"], b.FAMILIES, r["id"])
+                self.assertEqual(set(r["answers"]), set(b.FIELDS), r["id"])
+                for key, v in r["answers"].items():
+                    if v is True:
+                        self.assertTrue(r["quotes"].get(key), (r["id"], key))
+            with open(b.AUDIT) as f:
+                committed = json.load(f)
+            with open(b.CALIBRATION) as f:
+                calib = yaml.safe_load(f)["readings"]
+            fresh = ex10.audit_of(calib)
+            self.assertEqual(committed["fields"], json.loads(json.dumps(fresh["fields"])))
+            self.assertEqual(committed["read"]["fields"], json.loads(json.dumps(b.summary()["fields"])))
+            self.assertEqual(committed["contracts"], len(calib))
+            for key, a in committed["fields"].items():
+                self.assertEqual(a["passed"], a["agreement"] >= ex10.PASS_AGREEMENT
+                                 and a["expert_yes_total"] >= ex10.MIN_EXPERT_YES, key)
+            self.assertEqual(committed["quotes"]["present_answers_quote_not_found"], 0)
+            # the second reading: every exhibit and calibration contract again, by another model
+            with open(b.SECOND) as f:
+                second = yaml.safe_load(f)["readings"]
+            with open(b.SECOND_CALIBRATION) as f:
+                calib2 = yaml.safe_load(f)["readings"]
+            self.assertEqual({r["id"] for r in second}, {r["id"] for r in readings})
+            self.assertEqual({r["title"] for r in calib2}, {r["title"] for r in calib})
+            self.assertFalse({r["reader_model"] for r in second} & {r["reader_model"] for r in readings})
+            for r in second:
+                for key, v in r["answers"].items():
+                    if v is True:
+                        self.assertTrue(r["quotes"].get(key), (r["id"], key))
+            sr = committed["second_reading"]
+            self.assertEqual(sr, json.loads(json.dumps(b.second_check(committed["passed"]))))
+            cuad2 = ex10.audit_of(calib2)["fields"]
+            by2 = {r["id"]: r for r in second}
+            for key, f2 in sr["fields"].items():
+                pairs = [(r["answers"][key], by2[r["id"]]["answers"][key]) for r in readings]
+                pairs = [(x, y) for x, y in pairs if x in (True, False) and y in (True, False)]
+                self.assertEqual(f2["compared"], len(pairs), key)
+                self.assertEqual(f2["pair_agreement"], round(sum(x == y for x, y in pairs) / len(pairs), 4), key)
+                self.assertEqual(f2["second_reader_agreement_with_cuad"], cuad2[key]["agreement"], key)
+                ok = (f2["pair_agreement"] >= b.PAIR_AGREEMENT
+                      and (max(f2["first_yes"], f2["second_yes"]) < b.MIN_FOUND
+                           or f2["positive_agreement"] >= b.POSITIVE_AGREEMENT)
+                      and cuad2[key]["agreement"] >= b.SECOND_FLOOR)
+                self.assertEqual(f2["indexable"], ok and committed["fields"][key]["passed"], key)
+            indexable = sorted(k for k, f2 in sr["fields"].items() if f2["indexable"])
+            self.assertEqual(sorted(sr["indexable"]), indexable)
+            # the corpus is exactly those fields, counted from the first reader over the relationships
+            mine = {k: p for k, p in IX["positions"].items() if p["corpus"] == b.CORPUS_ID}
+            self.assertEqual(sorted(mine), sorted(f"{prefix}-{k.replace('_', '-')}" for k in indexable))
+            units = b.units_of(readings)
+            self.assertEqual(C[b.CORPUS_ID]["n_documents"], len(units))
+            self.assertGreaterEqual(len(units), ex10.MIN_STRATUM)
+            for key in indexable:
+                p = mine[f"{prefix}-{key.replace('_', '-')}"]
+                self.assertEqual(p["strata"]["all"]["present"], sum(1 for u in units if u["answers"][key] is True))
+                self.assertEqual(p["strata"]["all"]["absent"], sum(1 for u in units if u["answers"][key] is False))
+                self.assertIn("MODEL-READ", p["caveat"])
+                for s, v in p["strata"].items():
+                    self.assertTrue(s == "all" or v["n"] + v["unclear_excluded"] >= ex10.MIN_STRATUM, (key, s))
+                for e in p.get("exemplars", []):
+                    self.assertIn(e["doc_id"], rows)
+
     def test_only_questions_that_passed_the_expert_check_are_indexed(self):
         import build_index_merger_edgar as b
         self.assertEqual(C["edgar-mergers-2022"]["measurement"], "pattern-read")
@@ -723,6 +835,9 @@ class EdgarCorpora(unittest.TestCase):
                            ("MASTER CUSTODY SERVICE AGREEMENT", "custody-payments"),
                            ("CREDIT AGREEMENT", "out-of-scope")):
             self.assertEqual(h.dpa_family(title), fam, title)
+        self.assertEqual(h.baa_family("BUSINESS ASSOCIATE AGREEMENT"), "business-associate-agreement")
+        self.assertEqual(h.baa_family("FIRST AMENDMENT TO BUSINESS ASSOCIATE AGREEMENT"), "amendment-only")
+        self.assertEqual(h.baa_family("MASTER SERVICES AGREEMENT"), "services-and-software")
         a = h.sketch("the quick brown fox jumps over the lazy dog " * 40 + "and then some more words follow here")
         self.assertEqual(h.overlap(a, a), 1.0)
         self.assertEqual(h.overlap(a, h.sketch("entirely different words in another order altogether " * 40)), 0.0)
@@ -1072,6 +1187,27 @@ class NdaCorpus(unittest.TestCase):
                 for a in n["attachments"]:
                     self.assertTrue(a["url"].startswith("https://www.contractsfinder.service.gov.uk/Notice/Attachment/"))
 
+    def test_gsa_candidates_list_is_consistent(self):
+        sys.path.insert(0, SCRIPTS)
+        import vendor_gsa as g
+        d = g.load(g.CANDIDATES)
+        rows = d["manufacturers"]
+        held = {e["url"] for e in g.load(g.MANIFEST)["vendors"]}
+        self.assertEqual(d["candidates"], len(rows))
+        self.assertEqual(d["listed"], d["in_manifest"] + len(rows) + len(d["not_downloaded"]))
+        self.assertEqual(d["with_text_layer"], sum(1 for r in rows if r.get("text_layer")))
+        self.assertEqual(d["without_text_layer"], sum(1 for r in rows if r.get("text_layer") is False))
+        self.assertEqual(len({r["url"] for r in rows}), len(rows))
+        for r in rows:
+            self.assertTrue(r["url"].startswith(g.HOST), r["manufacturer"])
+            self.assertNotIn(r["url"], held)                 # a frame of what has not been read
+            self.assertRegex(r["sha256"], r"^[0-9a-f]{64}$")
+            self.assertFalse(set(r) - {"manufacturer", "url", "sha256", "bytes", "pages", "words",
+                                       "text_layer", "not_a_pdf"})      # measured, never read
+        page = ('<a href="%s286450/c2f1c14f-4e0c-4ef0-bfa5-c0df96009662">Acme &amp; Co</a> '
+                '<a href="%s286450/c2f1c14f-4e0c-4ef0-bfa5-c0df96009662">again</a>') % (g.HOST, g.HOST)
+        self.assertEqual(g.listed(page), [("Acme & Co", g.HOST + "286450/c2f1c14f-4e0c-4ef0-bfa5-c0df96009662")])
+
     def test_uk_order_form_rows_follow_from_their_rules(self):
         """Every limb figure can be re-derived from the verbatim row; counts add up."""
         sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
@@ -1114,6 +1250,148 @@ class NdaCorpus(unittest.TestCase):
                 self.assertNotIn("against_corpus_record", r)
                 self.assertTrue(r["outside_corpus"])
 
+    def test_gsa_frame_is_read_whole_and_its_positions_follow_from_the_readings(self):
+        """The counted GSA agreements: the readings are the whole surveyed frame (the seeded sample
+        and then the rest), the second reading is the head of each, the audit follows from the two
+        readings, and the corpus holds exactly the fields that pass, counted from the first reader."""
+        sys.path.insert(0, SCRIPTS)
+        import build_index_gsa as g
+        import gsa_links as gl
+        with open(g.READINGS) as f:
+            on_file = yaml.safe_load(f)
+        first = g.counted()             # the file readings with the calls a linked page resolved put in
+        with open(g.SECOND) as f:
+            second = yaml.safe_load(f)
+        with open(g.AUDIT) as f:
+            a = json.load(f)
+        # linked pages: a call changes only from 'unclear', only for a document that was fetched, and
+        # only to what the first reader found; both readers of the linked documents agree on each
+        before = {r["sha256"]: r for r in on_file["readings"]}
+        with open(gl.LINKS) as f:
+            listed = {r["sha256"]: r for r in yaml.safe_load(f)["rows"]}
+        with open(gl.READ) as f:
+            linked = {r["sha256"]: r for r in yaml.safe_load(f)["readings"]}
+        changed = 0
+        for r in first["readings"]:
+            for k, v in r["fields"].items():
+                if v != before[r["sha256"]]["fields"].get(k):
+                    changed += 1
+                    need = "sla_commitment" if k.startswith("sla_") else "breach_notification"
+                    self.assertEqual(before[r["sha256"]]["fields"][need]["status"], "unclear", (r["manufacturer"], k))
+                    self.assertIn(need, [x["for"] for x in listed[r["sha256"]]["links"] if x["result"] == "document"])
+                    lr = linked[r["sha256"]]
+                    one_, two_ = (lr[w]["fields"][k] for w in ("first", "second"))
+                    call = lambda x: x.get("status") if isinstance(x, dict) else x  # noqa: E731
+                    self.assertEqual(call(one_), call(two_), (r["manufacturer"], k))
+        self.assertTrue(changed)
+        self.assertFalse(set(linked) - set(listed))
+        drawn = g.drawn()
+        self.assertEqual(drawn[:g.SAMPLE], g.sample())
+        self.assertEqual(len(drawn), len(g.frame()))
+        import gsa_frame as gf
+        self.assertEqual(sorted(r["sha256"] for r in on_file["readings"]), sorted(m["sha256"] for m in drawn))
+        # out of the frame: fragments by the fixed screen on the file's own reading, and the one named file
+        out = gf.exclusions(on_file["readings"])
+        self.assertEqual(first["excluded"], out)
+        with open(gf.EXCLUDED) as f:
+            self.assertEqual({x["sha256"] for x in yaml.safe_load(f)["files"]}, set(out))
+        for r in on_file["readings"]:
+            n_und = sum((r["fields"].get(k) or {}).get("status") == "unclear" for k in gf.SCREEN_FIELDS)
+            self.assertEqual(r["sha256"] in out, n_und >= gf.FRAGMENT_AT or r["sha256"] in gf.NOT_CUSTOMER_TERMS)
+        self.assertEqual(sorted(r["sha256"] for r in first["readings"]),
+                         sorted(m["sha256"] for m in drawn if m["sha256"] not in out))
+        self.assertEqual((a["excluded"], a["frame"]), (len(out), len(drawn)))
+        # the paired vendors: recomputed from the named cases and the corpus records; counts, never a rate
+        with open(gf.PAIRS) as f:
+            pd = yaml.safe_load(f)
+        self.assertEqual({k: pd[k] for k in ("vendors", "fields")}, gf.pairs())
+        self.assertFalse(set(pd["vendors"]) & {r["manufacturer"] for r in on_file["readings"]})
+        for v in pd["fields"].values():
+            self.assertEqual(sum(v["counts"].values()), pd["pairs"])
+        self.assertEqual(len(g.twice()), g.SECOND_SAMPLE + g.SECOND_REST)
+        self.assertEqual(sorted(r["sha256"] for r in second["readings"]),
+                         sorted(m["sha256"] for m in g.twice()))
+        second = g.second_counted(first)
+        self.assertFalse(set(first["reader_models"]) & set(second["reader_models"]))
+        for r in first["readings"] + second["readings"]:
+            self.assertEqual(r["quotes_not_found"], [], r["manufacturer"])
+            for k, v in r["fields"].items():
+                if isinstance(v, dict) and v.get("status") == "present":
+                    self.assertTrue(v.get("quote"), (r["manufacturer"], k))
+        one = {r["sha256"]: r for r in first["readings"]}
+        for key, f in a["fields"].items():
+            calls = [(r["fields"].get(key) or {}).get("status") for r in first["readings"]]
+            self.assertEqual((f["present"], f["absent"]), (calls.count("present"), calls.count("absent")), key)
+            both = [(x, y) for x, y in (((one[r["sha256"]]["fields"].get(key) or {}).get("status"),
+                                         (r["fields"].get(key) or {}).get("status")) for r in second["readings"])
+                    if x in g.DECIDED and y in g.DECIDED]
+            self.assertEqual((f["compared"], f["same"]), (len(both), sum(x == y for x, y in both)), key)
+            if f["indexable"]:
+                self.assertGreaterEqual(f["pair_agreement"], g.PAIR_AGREEMENT, key)
+                self.assertGreaterEqual(f["compared"], g.MIN_COMPARED, key)
+                self.assertGreaterEqual(f["present"] + f["absent"], g.MIN_DECIDED, key)
+        mine = {k: p for k, p in IX["positions"].items() if p["corpus"] == g.CORPUS_ID}
+        import gsa_detail as gd
+        want = [f"gsa-csa-{k.replace('_', '-')}" for k in a["indexable"]]
+        want += [f"gsa-csa-{gd.VALUES[k][0]}" for k, f in a["values"].items() if f["indexable"]]
+        self.assertEqual(sorted(mine), sorted(want))
+        self.assertTrue(mine)
+        # the value fields and the kinds of paper: recomputed from the readings and the committed tags
+        self.assertEqual(a["values"], gd.audit_values(first["readings"], second["readings"]))
+        tg = gd.tags()
+        self.assertEqual(set(tg), {m["sha256"] for m in drawn})
+        self.assertEqual({t["paper"] for t in tg.values()}, set(gd.KINDS))
+        for k, f in a["values"].items():
+            if f["indexable"]:
+                self.assertGreaterEqual(f["given"], gd.MIN_VALUES, k)
+                self.assertGreaterEqual(f["compared"], gd.MIN_COMPARED, k)
+                self.assertGreaterEqual(f["pair_agreement"], gd.PAIR_AGREEMENT, k)
+        src = mine["gsa-csa-customer-tfc-source"]["strata"]["all"]
+        calls = [gd.tfc_source(r, tg) for r in first["readings"]]
+        self.assertEqual(src["counts"], {c: calls.count(c) for c in src["counts"]})
+        self.assertEqual(src["n"] + src["unclear_excluded"], len(first["readings"]))
+        for key in a["indexable"]:
+            st = mine[f"gsa-csa-{key.replace('_', '-')}"]["strata"]
+            parts = [st[f"paper-{k}"] for k in gd.KINDS]
+            self.assertEqual(sum(p["present"] for p in parts), st["all"]["present"], key)
+            self.assertEqual(sum(p["absent"] for p in parts), st["all"]["absent"], key)
+        for key in a["indexable"]:
+            st = mine[f"gsa-csa-{key.replace('_', '-')}"]["strata"]["all"]
+            self.assertEqual((st["present"], st["absent"]), (a["fields"][key]["present"], a["fields"][key]["absent"]))
+        self.assertEqual(IX["corpora"][g.CORPUS_ID]["n_documents"], len(first["readings"]))
+
+    def test_federal_positions_answer_only_when_asked_for_by_name(self):
+        """A plain term never lists a GSA position among its candidates; the corpus's own word
+        or its context reaches it."""
+        sys.path.insert(0, SCRIPTS)
+        import query_market as qm
+        gsa = lambda hits: [h for h in hits if IX["positions"][h]["corpus"] == "gsa-csa-2026"]  # noqa: E731
+        for term in ("liability cap", "arbitration", "price increase cap", "auto-renewal", "suspension"):
+            self.assertEqual(gsa(qm.resolve(IX, term)), [], term)
+        self.assertEqual(qm.resolve(IX, "gsa liability cap"), ["gsa-csa-liability-cap"])
+        self.assertEqual(qm.resolve(IX, "federal arbitration"), ["gsa-csa-arbitration"])
+        self.assertIn("gsa-csa-arbitration", qm.resolve(IX, "arbitration", "federal"))
+
+    def test_closed_frames_are_screened_and_nothing_is_built_on_them(self):
+        """The business associate and acceptable use frames: the screen's counts follow from its
+        rows, both fall under the floor, and no reading, rubric or corpus exists for either."""
+        sys.path.insert(0, SCRIPTS)
+        import screen_edgar_frames as sc
+        with open(sc.OUT) as f:
+            d = yaml.safe_load(f)
+        self.assertEqual(sorted(d["frames"]), ["aup", "baa"])
+        for name, fr in d["frames"].items():
+            ex = fr["exhibits"]
+            with open(os.path.join(ROOT, "data", f"edgar-{name}-manifest.yaml")) as f:
+                rows = [r for r in yaml.safe_load(f)["exhibits"] if "duplicate_of" not in r and "same_form_as" not in r]
+            self.assertEqual([e["id"] for e in ex], [r["id"] for r in rows])
+            self.assertEqual(fr["own_heading"], sum(e["own_heading"] for e in ex))
+            self.assertEqual(fr["carried"], sum(e["own_heading"] and e["mentions"] >= sc.MIN_MENTIONS for e in ex))
+            self.assertLess(fr["carried"], sc.MIN_CARRIED)
+            self.assertTrue(fr["disposition"].startswith("closed"))
+            self.assertFalse(os.path.exists(os.path.join(ROOT, "data", f"edgar-{name}-readings.yaml")))
+            self.assertFalse([c for c in IX["corpora"] if name in c.split("-")])
+
     def test_gsa_named_cases_follow_from_their_readings(self):
         sys.path.insert(0, SCRIPTS)
         import vendor_gsa as g
@@ -1144,7 +1422,10 @@ class NdaCorpus(unittest.TestCase):
             self.assertEqual(r.get("different_agreement"), e.get("different_agreement"))
             if e["form"] == "overlay":          # an overlay's silence is never a move away from the record
                 self.assertFalse([v for v in against.values() if v.endswith("-> absent")])
-        self.assertNotIn("gsa", json.dumps(sorted(IX["corpora"])))        # named cases: no corpus, no figure
+        # named cases: in no corpus. The counted GSA frame (gsa-csa-2026) holds none of these vendors
+        with open(os.path.join(ROOT, "data", "gsa-csa-readings.yaml")) as f:
+            counted = {r["sha256"] for r in yaml.safe_load(f)["readings"]}
+        self.assertFalse(counted & {r["sha256"] for r in doc["readings"]})
 
     def test_dpa_recheck_records_follow_from_its_readings(self):
         sys.path.insert(0, SCRIPTS)

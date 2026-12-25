@@ -27,6 +27,8 @@ that were not published; the candidates table in `README.md` carries their concl
     the section.
   - The "which document prevails" entries and the eleven added Washington variations
     were each read a second time: 14 of 44 and 4 of 11 corrected.
+  - The from-source check's corpus download now tries a busy or unreachable host again
+    (three more attempts, after 5, 20 and 60 seconds); one upstream 503 had failed the check.
   - The entries marked "v0.43.0, step" below are the working record, oldest last.
 
 - **v0.43.0, step** (2026-12-25) — which document prevails recorded per copy; the 2016

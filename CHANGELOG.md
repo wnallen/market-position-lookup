@@ -5,6 +5,35 @@ figures that moved. The canonical current version is the one named in `SKILL.md`
 name two working files, `references/corpus-roadmap.md` and `references/corpus-candidates.md`,
 that were not published; the candidates table in `README.md` carries their conclusions.
 
+- **v0.44.0** (2026-12-25) — the workbench opens the data beneath the figures. 403 positions,
+  unchanged; no count, percentage, gate or call moved. The index is untouched: this release
+  changes what the page shows of it.
+
+  - What never reached the page before: the per-document readings (`data/*-readings.yaml`),
+    the corpus records of what was tried and withheld, and the slice definitions.
+  - Sources: a section listing every corpus by deal type (documents, how read, what it
+    answers, figures shown), and a page per source with what it measures, each slice's
+    definition grouped by what it cuts on, its limits, and the questions it looked for and
+    does not publish.
+  - The documents behind a figure (`scripts/workbench_documents.py`): for a presence position
+    the list of agreements counted each way, rebuilt from the readings under the builder's own
+    unit rules, with the quoted wording and the link to the filing. A list ships only where it
+    equals the published 'all' counts exactly and the gate shows the figure: 150 positions
+    over 1,816 agreements. 33 EDGAR and GSA presence positions do not reconcile (mostly
+    sub-questions) and ship no list; CUAD, MAUD, ContractNLI, LEDGAR and the vendor terms have
+    no per-document readings in this layer. Filter, show more, CSV download.
+  - A page per document: filer, date, governing law, the public record, and every provision
+    it was read for beside the market figure. Quotes are cut at 420 characters; a quote or
+    title that names a person is dropped; only the filer is named.
+  - Reading a figure: slices named in words, grouped once there are more than six, with the
+    chosen slice's definition printed; the reader's check (agreement with expert labels or a
+    second reader, what a ceiling covers) in numbers above "Read before citing"; the source
+    tag on a provision opens its source.
+  - Search finds sources and filers. A phone-width overflow on provision pages is fixed.
+  - The page grows from 5.6 MB to about 8.5 MB; the documents block is parsed only when a
+    list or a document is opened. `tests/test_workbench_documents.py` holds the reconciliation,
+    the gate and the personal-data checks.
+
 - **v0.43.0** (2026-12-25) — signed agreements from four more public buyers, and what each
   supplier agreed to. 403 positions, unchanged; signed-agreement cases 40 -> 45, named cases
   and never a rate. No prevalence figure or gate moved.

@@ -24,6 +24,7 @@ An index joined with an estate fragment (Step 2c) adds a "Your book" lens and bo
 compares. That build contains the user's private contract labels: write it outside the repo.
 """
 import argparse
+import collections
 import contextlib
 import hashlib
 import io
@@ -37,10 +38,14 @@ import yaml
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import query_market as qm  # noqa: E402
+import workbench_documents  # noqa: E402
 
 TEMPLATE = os.path.join(HERE, "workbench_template.html")
 DEFAULT_OUT = os.path.join(HERE, "..", "workbench", "market-workbench.html")
 DATA_SLOT = "/*__MPL_DATA__*/"
+# The documents behind the figures travel in a block of their own, read by the page only when a
+# list of documents is first opened, so the page opens as fast as it did without them.
+DOCS_SLOT = "/*__MPL_DOCS__*/"
 # The standalone page promises to make no network requests. The browser holds it to that: only
 # the page's own inline script and styles run, and nothing may be fetched, framed or posted.
 # A fragment (--fragment) carries no policy: its host page sets its own.
@@ -480,6 +485,78 @@ def shared_texts():
     }
 
 
+def _plain(key):
+    """A reader's field key as words: 'change_of_control' -> 'Change of control'."""
+    t = re.sub(r"[_-]+", " ", str(key)).strip()
+    return t[:1].upper() + t[1:]
+
+
+def tried_and_withheld(ix, c):
+    """What a source tried to measure and does not publish, in words: a field whose reader
+    failed its check against expert labels or a second reader. A reader of the page should be
+    able to see that a missing figure was looked for and withheld, not overlooked."""
+    out = []
+    for k in ("fields_failed", "reader_questions_failed", "values_withheld"):
+        out += [_plain(x) for x in c.get(k) or []]
+    for hyp in c.get("hypotheses_failed") or []:
+        named = ix["positions"].get(hyp) or {}
+        out.append(named.get("short_description") or _plain(hyp))
+    for pid, why in (c.get("positions_withheld") or {}).items():
+        if pid not in ix["positions"]:
+            out.append(_plain(re.sub(r"^edgar-(ex10|tech|rega|ld|ma|pd|nda)-", "", pid))
+                       + (" (" + ", ".join(_plain(w).lower() for w in why) + ")" if why else ""))
+    return sorted(dict.fromkeys(out), key=str.lower)
+
+
+def source_facts(c):
+    """How many documents a source listed and read, and the filing window, where it records them."""
+    out = {}
+    for short, keys in (("listed", ("exhibits_listed", "population_listed", "n_documents_raw")),
+                        ("read", ("exhibits_read",)), ("from", ("filed_from",)), ("to", ("filed_to",)),
+                        ("passed", ("fields_passed", "hypotheses_passed", "reader_questions_passed"))):
+        v = next((c[k] for k in keys if c.get(k) not in (None, "")), None)
+        if v is not None:
+            out[short] = v if isinstance(v, int) else str(v)
+    return out
+
+
+CHECK_KEYS = ("kind", "agreement", "compared", "false_yes", "false_no", "sensitivity", "specificity",
+              "positive_agreement", "held_out_agreement", "second_reader_agreement", "leans", "status")
+
+
+def reader_check(p):
+    """How the reader behind a position was checked, as numbers: what its caveat says in prose."""
+    rc = p.get("reader_check")
+    if not isinstance(rc, dict) or rc.get("agreement") is None or not rc.get("compared"):
+        return None
+    out = {k: rc[k] for k in CHECK_KEYS if rc.get(k) is not None}
+    adj = rc.get("adjudicated")
+    if isinstance(adj, dict):
+        out["adjudicated"] = {k: adj[k] for k in ("for_reader", "for_expert", "unclear") if adj.get(k) is not None}
+    two = p.get("second_reader") or rc.get("second_reader")
+    if isinstance(two, dict):
+        agree = two.get("agreement", two.get("pair_agreement"))
+        n = two.get("compared", two.get("exhibits"))
+        if agree is not None and n:
+            out["second"] = {"agreement": agree, "compared": n}
+    return out
+
+
+def attach_documents(data, docs):
+    """Counts the page shows without opening the documents block: per position how many
+    documents its list holds each way, per source how many of its documents can be opened."""
+    held = collections.Counter(d["c"] for d in docs["docs"])
+    for cid, c in data["corpora"].items():
+        if held.get(cid):
+            c["docs"] = held[cid]
+    for p in data["positions"]:
+        lst = docs["lists"].get(p["id"])
+        if lst:
+            p["docs"] = {k: len(v) for k, v in lst.items()}
+    data["docs_n"] = len(docs["docs"])
+    return data
+
+
 def build_data(ix, index_bytes):
     aliases = qm.load_aliases()
     favours, higher = qm.load_party_direction()
@@ -497,6 +574,12 @@ def build_data(ix, index_bytes):
         for k in ("oldest_record", "newest_record"):
             if c.get(k):
                 corpora[cid][k] = str(c[k])
+        if not c.get("census"):
+            withheld, facts = tried_and_withheld(ix, c), source_facts(c)
+            if withheld:
+                corpora[cid]["withheld"] = withheld
+            if facts:
+                corpora[cid]["facts"] = facts
         short = (layout.get("corpus_short") or {}).get(cid)
         if short:
             corpora[cid]["short"] = str(short)
@@ -516,6 +599,12 @@ def build_data(ix, index_bytes):
                   "reference_forms", "signed_agreements"):
             if p.get(k):
                 rec[k] = p[k]
+        check = reader_check(p)
+        if check:
+            rec["check"] = check
+        for k in ("ceiling_protects", "supercap_covers"):   # how a counted provision breaks down
+            if isinstance(p.get(k), dict) and p[k]:
+                rec.setdefault("breakdown", {})[k] = p[k]
         al = aliases.get(pid)
         if isinstance(al, list):
             rec["aliases"] = [str(a) for a in al]
@@ -579,19 +668,23 @@ def build_data(ix, index_bytes):
     }
 
 
-def render(data, fragment=False):
+def _blob(data):
+    return (json.dumps(data, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+            .replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
+            .replace("\u2028", "\\u2028").replace("\u2029", "\\u2029"))
+
+
+def render(data, fragment=False, docs=None):
     with open(TEMPLATE, encoding="utf-8") as f:
         tpl = f.read()
-    if tpl.count(DATA_SLOT) != 1:
-        sys.exit(f"FATAL: template must contain exactly one {DATA_SLOT} slot")
+    for slot in (DATA_SLOT, DOCS_SLOT):
+        if tpl.count(slot) != 1:
+            sys.exit(f"FATAL: template must contain exactly one {slot} slot")
     # Index content is untrusted text (a user may supply their own index, and an estate join
     # carries free-text contract labels). It is embedded as JSON inside a non-executing
     # <script type="application/json"> block with every '<', '>' and '&' escaped, and the page
     # only ever inserts it with textContent — it cannot close the block or become markup.
-    blob = (json.dumps(data, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
-            .replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
-            .replace("\u2028", "\\u2028").replace("\u2029", "\\u2029"))
-    page = tpl.replace(DATA_SLOT, blob)
+    page = tpl.replace(DATA_SLOT, _blob(data)).replace(DOCS_SLOT, _blob(docs or {"docs": [], "lists": {}}))
     if fragment:
         return page
     return ('<!doctype html>\n<html lang="en">\n<meta charset="utf-8">\n'
@@ -620,7 +713,11 @@ def main():
     with open(args.index, "rb") as f:
         raw = f.read()
     data = build_data(ix, raw)
-    page = render(data, args.fragment)
+    # the documents behind the figures: only for positions whose 'all' figure the page shows
+    shown = {p["id"] for p in data["positions"] if p["strata"].get("all", {}).get("gate") == "OK"}
+    docs = workbench_documents.build(ix, shown)
+    attach_documents(data, docs)
+    page = render(data, args.fragment, docs)
     out = os.path.normpath(args.out)
     if args.check:
         try:
@@ -645,7 +742,8 @@ def main():
     gated = sum(1 for p in data["positions"] for s in p["strata"].values() if s["gate"] != "OK")
     total = sum(len(p["strata"]) for p in data["positions"])
     print(f"Wrote {out}: {len(data['positions'])} positions, {total} position-strata "
-          f"({gated} gated, shipped without figures), {len(page) // 1024} KB"
+          f"({gated} gated, shipped without figures), {len(docs['lists'])} with the documents behind "
+          f"them ({len(docs['docs'])} documents), {len(page) // 1024} KB"
           + (" — includes YOUR BOOK (private; do not commit or share)" if has_estate else ""))
     return 0
 

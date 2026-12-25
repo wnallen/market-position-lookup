@@ -325,7 +325,10 @@ customer's seat and read PUSH as what to expect.
 (every position on one 0-100 scale, each in its own corpus so lenses are never blended), a reading
 pane (figure with interval, slices, your-side toggle, leverage call, a counterparty-safe line
 to copy, a test-a-number box, verbatim market language, cross-corpus lenses), and a deal sheet
-kept in the user's browser. Hand it over when the user asks for a dashboard, workbench, or
+kept in the user's browser. Its Sources section lists every corpus with what it measures,
+its slices' definitions and what it looked for and withheld; a provision whose list rebuilds
+the published count shows the documents behind the figure, each quoted and linked to the
+filing, and each document has its own page. Hand it over when the user asks for a dashboard, workbench, or
 something to explore or keep open during a negotiation — it is a file to give them, not a
 replacement for the market read in chat.
 
@@ -553,10 +556,13 @@ installed, skip its note and say plainly that the neighbouring job is outside th
 
 ## Version
 
-Canonical version for this skill: **v0.43.0**. `CHANGELOG.md` is the record of every
+Canonical version for this skill: **v0.44.2**. `CHANGELOG.md` is the record of every
 release (what changed, and the figures that moved) and must not contradict this line; read it
 there when the history matters, not here.
 
+- **v0.44.2** — workbench fixes, no figure moved: the current section stays in view in a phone's top bar, a documents filter names only what its rows carry, touch targets in document rows are 44px, the Overview cards no longer orphan one, a section's name is found by search, and a document leads back to the provision it was opened from.
+- **v0.44.1** — workbench corrections, no figure moved: the Markdown deal sheet escapes markup, an overlong pasted word no longer errors, invisible characters are stripped from quoted wording, and a source filed as more exhibits than agreements says so.
+- **v0.44.0** — 403 positions, unchanged; no count, gate or call moved. The workbench opens the data beneath the figures: a Sources section (what each corpus measures, slice definitions, what was looked for and withheld), the documents behind 150 positions (1,816 agreements, quoted and linked, each list equal to the published count), a page per document, and the reader's check in numbers above each caveat.
 - **v0.43.0** — 403 positions, unchanged; signed-agreement cases 40 -> 45 (New York OGS, Virginia VITA × Microsoft and × Everlaw, Sourcewell, Washington DES), named cases and never a rate. Both NASPO masters are read copy by copy: 1,291 supplier variations with quotes and, for 44 copies, which document prevails; `supplier <name>` prints one supplier's record across every source.
 - **v0.42.0** — 403 positions, unchanged. `gsa-csa-2026` is now 287 agreements: 12 fragments (9 or more of 18 terms undecided because they sit in a document the file does not hold) and one file that is not customer terms leave the frame; no rate moves by more than one point, and the undecided counts fall (liability cap 12 -> 3, SLA 48 -> 38). Each federal position also says, as counts of named cases and never a rate, how 30 corpus vendors compare between their public terms and their GSA-approved agreement.
 - **v0.41.0** — 403 positions, unchanged. Linked SLA and DPA pages of `gsa-csa-2026`: of the 65 files that leave the service level or breach notice undecided, seven print an address for the document and four documents (three manufacturers) could be fetched and read. Four calls resolved, both readers agreeing: quantified SLA 61 -> 63 of 252, breach notification 84 -> 86 of 264. The other undecided files name no address.

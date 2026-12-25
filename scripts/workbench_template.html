@@ -2,7 +2,7 @@
 <meta name="claude:search" content="Market Workbench is an offline research tool for contract negotiators: it shows how common a contract provision is, the typical number where there is one, and what can honestly be said about it across the table. Search a provision, browse by issue or deal type, read a vendor's public terms against the market, compare signed agreements, and build a deal sheet. A two-pane reference page with dot-and-interval charts on a 0 to 100 scale.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
-/* Layout: a top bar (name, four sections, the ask-bar, the deal sheet) over the page. Provisions
+/* Layout: a top bar (name, five sections, the ask-bar, the deal sheet) over the page. Provisions
    pages are two panes: the market map (every position on one 0–100 scale; grouped by issue or by
    source, and inside an issue still one source at a time, so lenses are never blended) and a
    reading pane. Every other section takes the full width. Phone width shows one pane at a time. */
@@ -430,6 +430,60 @@ td.who a::after { content: ""; position: absolute; inset: 0; }
 .cmp-row .fl a, .frow .fl a { color: var(--ink); font-weight: 600; text-decoration: none; }
 @media (hover: hover) { .cmp-row .fl a:hover, .frow .fl a:hover { color: var(--pencil); } }
 .qt { font-family: var(--serif); font-size: .9375rem; line-height: 1.45; color: var(--muted); margin-top: 4px; overflow-wrap: anywhere; }
+
+/* ---------- the documents behind a figure, one document, sources ---------- */
+.docbar { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.docbar .filter { flex: 1 1 220px; width: auto; max-width: 340px; }
+.docbar .seg .n { margin-left: 6px; font-weight: 400; color: var(--muted); }
+.docbar .seg button[aria-pressed="true"] .n { color: inherit; }
+.doclist { display: grid; }
+.doc { display: grid; gap: 4px; padding: 12px 0; border-top: 1px solid var(--rule); }
+.doclist .doc:first-child, .blk > h2 + .doc { border-top: 0; }
+.doc header { display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: baseline; }
+.doc header.split { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+.doc header.split .dm { text-align: right; white-space: nowrap; }
+.doc .dn { font-weight: 600; color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
+@media (hover: hover) { .doc .dn:hover { color: var(--pencil); } }
+.doc .dm { font-size: .8125rem; color: var(--muted); }
+.doc .dm b { color: var(--ink); }
+.doc .dq { font-family: var(--serif); font-size: 1rem; line-height: 1.5; max-width: 68ch; overflow-wrap: anywhere; margin: 0; }
+.doc footer { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; font-size: .8125rem; min-height: 28px; }
+.doc footer .btn.quiet { font-size: .8125rem; padding: 2px 0; }
+a.tag { text-decoration: none; }
+@media (hover: hover) { a.tag:hover { border-color: var(--pencil); color: var(--pencil); } }
+.tag.wh { font-size: .8125rem; padding: 3px 9px; border-style: dashed; color: var(--ink); }
+.pick { height: 34px; max-width: 100%; padding: 0 30px 0 10px; border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); font-weight: 600;
+  appearance: none; -webkit-appearance: none; cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: right 15px center, right 10px center; background-size: 5px 5px; background-repeat: no-repeat; }
+select.pick { font: inherit; font-weight: 600; color: inherit; }
+.slice-def { font-size: .8125rem; color: var(--muted); max-width: 62ch; }
+.dim { margin: 12px 0 2px; padding-left: 8px; }
+.checks { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 4px 0 8px; padding-bottom: 8px; border-bottom: 1px solid var(--rule); }
+.checks > div { display: flex; gap: 6px; align-items: baseline; }
+.callout .checks b { display: inline; font-family: var(--serif); font-size: 1.125rem; font-weight: 600; margin: 0; }
+.checks span { font-size: .8125rem; color: var(--muted); }
+.srcs { display: grid; }
+.src { display: grid; grid-template-columns: minmax(0, 2.3fr) 92px 132px minmax(0, 1.5fr) 132px; gap: 4px 16px; align-items: center;
+  padding: 10px 12px; margin: 0 -12px; border-radius: 8px; color: var(--ink); text-decoration: none; border-top: 1px solid var(--rule); }
+.src.hd { border-top: 0; padding-bottom: 2px; }
+.src-h { margin: 22px 0 6px; font-size: .8125rem; color: var(--ink); }
+.src-h + .src { border-top-color: transparent; }
+@media (hover: hover) { a.src:hover { background: var(--surface); border-top-color: transparent; } a.src:hover + .src { border-top-color: transparent; } a.src:hover .sn b { color: var(--pencil); } }
+.src .sn b { display: block; font-weight: 600; line-height: 1.3; }
+.src small { display: block; color: var(--muted); font-size: .75rem; line-height: 1.35; }
+.src i { display: none; font-style: normal; }
+.src .sc { font-size: .875rem; color: var(--muted); }
+@media (max-width: 880px) {
+  .src.hd { display: none; }
+  .src { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 14px; align-items: start; padding: 12px; }
+  .src .sn, .src .sc { grid-column: 1 / -1; }
+  .src i { display: inline; color: var(--muted); }
+}
+.defs { display: grid; grid-template-columns: minmax(120px, 210px) minmax(0, 1fr); gap: 8px 16px; margin: 0; }
+.defs dt { font-weight: 600; } .defs dd { margin: 0; color: var(--muted); }
+.notes { margin: 0; padding-left: 18px; display: grid; gap: 6px; color: var(--muted); max-width: 76ch; }
+@media (max-width: 880px) { .defs { grid-template-columns: minmax(0, 1fr); gap: 2px; } .defs dd { margin-bottom: 8px; } }
 .cmp-row .an { display: none; font-size: .75rem; color: var(--muted); margin-bottom: 2px; }
 @media (max-width: 880px) {
   .cmp-row { grid-template-columns: minmax(0, 1fr); }
@@ -468,6 +522,12 @@ td.who a::after { content: ""; position: absolute; inset: 0; }
 .lede { font-family: var(--serif); font-size: clamp(1.625rem, 3.6vw, 2.375rem); line-height: 1.12; font-weight: 600; text-wrap: balance; max-width: 24ch; letter-spacing: -.02em; }
 .intro .hyp { max-width: 62ch; font-size: 1rem; }
 .ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+/* five cards never leave one alone on a row: five abreast, then three over two, then two pairs over one across */
+@media (min-width: 1100px) { .ways:has(> :nth-child(5):last-child) { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (min-width: 780px) and (max-width: 1099px) { .ways:has(> :nth-child(5):last-child) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .ways:has(> :nth-child(5):last-child) > * { grid-column: span 2; } .ways:has(> :nth-child(5):last-child) > :nth-child(n+4) { grid-column: span 3; } }
+@media (min-width: 504px) and (max-width: 779px) { .ways:has(> :nth-child(5):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ways > :nth-child(5):last-child { grid-column: 1 / -1; } }
 .way { display: grid; gap: 4px; align-content: start; background: var(--surface); border: 1px solid transparent; border-radius: 12px; padding: 14px 16px;
   text-decoration: none; color: var(--ink); text-align: left; transition: border-color .12s ease, transform .12s ease; }
 @media (hover: hover) { .way:hover { border-color: var(--pencil); } }
@@ -516,6 +576,7 @@ td.who a::after { content: ""; position: absolute; inset: 0; }
 .xrow .xn small { display: block; color: var(--muted); font-size: .8125rem; }
 .xrow .xv { text-align: right; white-space: nowrap; }
 .xrow .xv small { color: var(--muted); display: block; font-size: .75rem; }
+@media (max-width: 880px) { .xrow { grid-template-columns: minmax(0, 1.4fr) minmax(48px, 1fr) minmax(0, auto); gap: 8px; } .xrow .xv small { white-space: normal; max-width: 9.5em; margin-left: auto; } }
 .xrow .xw { color: var(--muted); font-size: .8125rem; }
 .pager { display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid var(--rule); padding-top: 14px; }
 .pager a { text-decoration: none; color: var(--ink); max-width: 48%; display: grid; gap: 1px; }
@@ -583,6 +644,8 @@ table.grid th[aria-sort="ascending"] button::after { content: " ↑"; }
   .icon-btn { width: 44px; } .ask > kbd { top: 12px; }
   .row, .srow, .xrow, .pal-i, .gh, .lk, .rung { min-height: 44px; }
   .qa::after { content: ""; position: absolute; inset: -11px; }
+  .doc .dn, .doc footer a, .doc footer .btn.quiet { min-height: 44px; display: inline-flex; align-items: center; }
+  .doc { gap: 0; padding: 6px 0; } .doc footer { gap: 0 20px; }
   .back, .gopen, .pager a, details summary { padding-block: 10px; }
   .hit .alt button { padding-block: 8px; }
 }
@@ -602,7 +665,7 @@ table.grid th[aria-sort="ascending"] button::after { content: " ↑"; }
     <nav class="nav" id="nav" aria-label="Sections"></nav>
     <div class="ask" id="ask">
       <input id="q" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="pal"
-             placeholder="What's market for… liability cap, non-solicit, a vendor, a signed deal" aria-label="Search provisions, issues, vendors and signed agreements">
+             placeholder="What's market for… liability cap, non-solicit, a vendor, a filer" aria-label="Search provisions, issues, vendors, signed agreements and the agreements read">
       <kbd>/</kbd>
       <div class="pal" id="pal" role="listbox" aria-label="Results" hidden></div>
     </div>
@@ -628,6 +691,7 @@ table.grid th[aria-sort="ascending"] button::after { content: " ↑"; }
 <div id="tip" hidden></div>
 <div id="live" class="sr-only" role="status" aria-live="polite"></div>
 <script type="application/json" id="mpl-data">/*__MPL_DATA__*/</script>
+<script type="application/json" id="mpl-docs">/*__MPL_DOCS__*/</script>
 <script>
 (function () {
 "use strict";
@@ -669,7 +733,7 @@ function safeUrl(u) { return /^https?:\/\//i.test(String(u || "")) ? u : null; }
 /* ---------- state ---------- */
 var st = { lens: "All", kind: "all", q: "", group: "issue", open: {}, pid: null, view: "home", stratum: "all", posture: "ask", value: "",
   aid: null, tid: null, vid: null, cmp: [], vs: [], sel: [], vsel: [], grp: 0, af: "all", aq: "", diff: false, dir: "higher",
-  vq: "", vseg: "all", vsort: "push", mdir: "all", intake: "", pick: {}, allDiv: false, listY: 0 };
+  vq: "", vseg: "all", vsort: "push", mdir: "all", intake: "", pick: {}, allDiv: false, listY: 0, sid: null, did: null, dcall: "p" };
 /* one viewer's conveniences, kept in this browser only: theme, map grouping, recently opened pages */
 var LS_PREFS = "mpl-prefs-v1", prefs = { theme: null, group: "issue", recent: [], role: "" };
 try { var sp = JSON.parse(localStorage.getItem(LS_PREFS)); if (sp && typeof sp === "object") {
@@ -725,7 +789,17 @@ function toggleSheet(p, o) {
 function markQa(b, on) { b.setAttribute("aria-pressed", String(on)); b.textContent = on ? "✓" : "+"; b.title = on ? "On the deal sheet. Press to remove." : "Add to deal sheet"; }
 
 /* ---------- labels: slices and vintage ---------- */
-var SLICE = { all: "All", "ai-provider": "AI providers", "sec-filed": "SEC-filed", "web-form": "Web forms", "all-cash": "All-cash deals", "all-stock": "All-stock deals" };
+var SLICE = { all: "All", "ai-provider": "AI providers", "sec-filed": "SEC-filed", "web-form": "Web forms", "all-cash": "All-cash deals", "all-stock": "All-stock deals",
+  "found-by-dpa": "Found by a DPA search", "found-by-title": "Found by its title", "signed-2022-plus": "Signed 2022 or later", "signed-pre-2022": "Signed before 2022",
+  "filer-is-customer": "Filed by the customer", "filer-is-supplier": "Filed by the supplier", "filer-size-large": "Large filer", "filer-size-smaller": "Smaller filer",
+  "filer-industry-life-sciences": "Life sciences filer", "filer-industry-technology": "Technology filer", "filer-industry-other": "Filer in another industry",
+  "terms-omitted": "Terms omitted from the filing", "filed-in-full": "Filed in full", "other-services": "Other services", "one-way": "One-way" };
+/* under a heading that already says what divides the documents, the slice needs only its own half of the name */
+var SLICE_IN = { "filer-is-customer": "The customer", "filer-is-supplier": "The supplier", "filer-size-large": "Large", "filer-size-smaller": "Smaller",
+  "filer-industry-life-sciences": "Life sciences", "filer-industry-technology": "Technology", "filer-industry-other": "Any other industry",
+  "found-by-dpa": "By a data-processing-addendum search", "found-by-title": "By the agreement's title", "signed-2022-plus": "2022 or later", "signed-pre-2022": "Before 2022",
+  "terms-omitted": "Some terms omitted", "filed-in-full": "Filed in full" };
+function sliceIn(n, grouped) { return grouped && has(SLICE_IN, n) ? SLICE_IN[n] : sliceLabel(n).replace(grouped ? /^Filed (?=\d{4}$)/ : /^$/, ""); }
 function sliceLabel(n) {
   if (has(SLICE, n)) return SLICE[n];
   var m = /^vintage-(.+)$/.exec(n);
@@ -808,7 +882,7 @@ function placeValue(x, v) {  /* mirrors query_market.place_value */
 }
 function matchCategory(x, raw) {
   /* mirrors query_market.match_formulation: whole words or the start of a word, never letters inside one ("NY" is not in "Germany") */
-  var want = String(raw).toLowerCase().replace(/\s+/g, " ").trim(); if (!want) return null;
+  var want = String(raw).toLowerCase().replace(/\s+/g, " ").trim().slice(0, 200); if (!want) return null;
   want = want.replace(/\s+law$/, "") || want;
   if (has(T.formulation_aliases, want)) want = T.formulation_aliases[want];
   var keys = Object.keys(x.counts).sort(function (a, b) { return x.counts[b] - x.counts[a] || (a < b ? -1 : 1); });
@@ -951,7 +1025,7 @@ function kindOk(p, kind) {
 }
 function visible(raw, lens, kind) {
   var q = String(raw || "").toLowerCase().trim();
-  var toks = q.split(/[^a-z0-9]+/).filter(function (t) { return t.length > 1 && !STOP[t]; });
+  var toks = q.split(/[^a-z0-9]+/).filter(function (t) { return t.length > 1 && t.length <= 40 && !STOP[t]; });   /* a longer run is no word: it would only overflow the pattern built from it */
   var words = toks.filter(function (t) { return !/^\d+$/.test(t); });
   if (words.length) toks = words;   /* "uptime 99.9": the number is a value to test, not a word to find */
   var lt = q ? stems(q) : [], set = {}; lt.forEach(function (t) { set[t] = 1; });
@@ -1116,18 +1190,23 @@ function lensPills(onPick) {
       onclick: function () { st.lens = l; onPick(); } }, LENS_SHORT[l] || l);
   });
 }
-/* Four places, named for what a negotiator comes to do. The deal sheet has its own button. */
+/* Four places named for what a negotiator comes to do, and a fifth for where the numbers come from. The deal sheet has its own button. */
 function renderNav() {
   var el = document.getElementById("nav"), v = st.view; el.textContent = "";
   var items = [["", "Overview", v === "home"], ["browse", "Provisions", v === "browse" || v === "pos" || v === "topic" || v === "topics" || v === "intake"]];
   if ((D.vendors || []).length) items.push(["vendors", "Counterparties", v === "vendors" || v === "vendor" || v === "vs"]);
   if ((D.agreements || []).length) items.push(["agreements", "Signed deals", v === "agrs" || v === "agr" || v === "cmp" || v === "moves"]);
+  items.push(["sources", "Sources", v === "sources" || v === "source" || v === "doc"]);
   items.forEach(function (it) { el.appendChild(h("a", { href: "#" + it[0], "aria-current": it[2] ? "page" : null }, it[1])); });
+  /* on a phone the bar scrolls: the section one is in is brought into view */
+  var cur = el.querySelector('[aria-current="page"]');
+  if (cur) { var nb = el.getBoundingClientRect(), cb = cur.getBoundingClientRect();
+    if (cb.right > nb.right - 28 || cb.left < nb.left) el.scrollLeft += cb.left - nb.left - (nb.width - cb.width) / 2; }
 }
-function rowFor(p) {
+function rowFor(p, name) {
   var s = p.strata.all, c = corpus(p);
   var a = h("a", { class: "row", href: "#" + p.id, "aria-current": String(st.view === "pos" && st.pid === p.id) },
-    h("span", { class: "nm" }, p.desc));
+    h("span", { class: "nm" }, typeof name === "string" && name ? name : p.desc));   /* as a map callback the second argument is an index */
   if (!s || s.gate !== "OK") add(a, h("span", { class: "gated" }, "insufficient evidence"));
   else if (isPresence(p)) {
     var v = prevOf(p, s);
@@ -1228,11 +1307,23 @@ function recentItem(hsh) {
   if (hsh.slice(0, 2) === "v/" && V[hsh.slice(2)]) return [V[hsh.slice(2)].name, "their public terms against the market", "vendor"];
   if (hsh.slice(0, 2) === "a/" && A[hsh.slice(2)]) return [A[hsh.slice(2)].name, agrMeta(A[hsh.slice(2)]), "signed deal"];
   if (hsh.slice(0, 2) === "t/" && TP[hsh.slice(2)]) return [TP[hsh.slice(2)].title, TP[hsh.slice(2)].positions.length + " provisions", "issue"];
+  if (hsh.slice(0, 2) === "d/" && docsData().byKey[hsh.slice(2)]) { var rd = DX.byKey[hsh.slice(2)]; return [docName(rd), docTitle(rd) || docMeta(rd), "agreement"]; }
   return null;
 }
 function palItem(href, title, sub, big, small, onclick) {
   return h("a", { class: "pal-i" + (onclick ? " act" : ""), href: href, role: "option", "aria-selected": "false", onclick: onclick || null },
     h("span", null, title, sub ? h("small", null, sub) : null), big || small ? h("span", { class: "r num" }, big ? h("b", null, big) : null, big && small ? " " : null, small || null) : null);
+}
+/* the sections of the page: listed when the box is empty, and found by name when it is not */
+function places() {
+  var out = [["#deal-sheet", "Deal sheet", "“" + store.cur + "”: " + sheet.length + (sheet.length === 1 ? " issue" : " issues")],
+    ["#intake", "Paste an issues list", "one issue per line, matched to the index in one pass"]];
+  if ((D.vendors || []).length) out.push(["#vendors", "Counterparties", D.vendors.length + " vendors' public terms, read against the market", "vendors"]);
+  if ((D.agreements || []).length) out.push(["#agreements", "Signed deals", "executed contracts, field by field", "agreements"],
+    ["#moves", "What moved in signing", "opening paper beside the signed text"]);
+  out.push(["#sources", "Sources", "where the numbers come from, and the documents behind them", "corpus corpora datasets documents"]);
+  out.push(["#browse", "Provisions", "the map of every provision measured", "map"]);
+  return out;
 }
 function renderPal() {
   var q = qEl.value.trim(), el = palEl, MAXP = 8;
@@ -1241,12 +1332,7 @@ function renderPal() {
   if (!q) {
     var rec = prefs.recent.map(function (x) { return [x, recentItem(x)]; }).filter(function (x) { return x[1]; });
     if (rec.length) { head("Recently opened", "kept in this browser only"); rec.forEach(function (x) { el.appendChild(palItem("#" + x[0], x[1][0], x[1][1], "", x[1][2])); }); }
-    head("Go to");
-    el.appendChild(palItem("#deal-sheet", "Deal sheet", "“" + store.cur + "”: " + sheet.length + (sheet.length === 1 ? " issue" : " issues")));
-    el.appendChild(palItem("#intake", "Paste an issues list", "one issue per line, matched to the index in one pass"));
-    if ((D.vendors || []).length) el.appendChild(palItem("#vendors", "Counterparties", D.vendors.length + " vendors' public terms, read against the market"));
-    if ((D.agreements || []).length) { el.appendChild(palItem("#agreements", "Signed deals", "executed contracts, field by field"));
-      el.appendChild(palItem("#moves", "What moved in signing", "opening paper beside the signed text")); }
+    head("Go to"); places().forEach(function (x) { el.appendChild(palItem(x[0], x[1], x[2])); });
   } else {
     var ql = q.toLowerCase(), named = null;
     /* "salesforce liability cap": a vendor's name with a provision after it searches the provision and offers the vendor's page */
@@ -1256,7 +1342,10 @@ function renderPal() {
     var found = findProvisions(pq), vis = found.vis, gap = gapOf(pq), tops = topicsFor(found.q);
     var vs = named ? [named[0]] : q.length < 2 ? [] : (D.vendors || []).filter(function (v) { return v.name.toLowerCase().indexOf(ql) >= 0; });
     if (!vs.length && q.length > 4) { var vfix = null, vd = 3; (D.vendors || []).forEach(function (v) { var d = editDistance(ql, v.name.toLowerCase(), 2); if (d < vd) { vd = d; vfix = v; } }); if (vfix) vs = [vfix]; }
-    if (found.fixed) el.appendChild(h("div", { class: "pal-fix" }, "Nothing matches “" + pq + "”. Showing ", h("b", null, found.fixed), "."));
+    /* a section's own name opens the section, ahead of any provision spelt like it */
+    var plc = ql.length < 3 ? [] : places().filter(function (x) { return (" " + x[1] + " " + (x[3] || "")).toLowerCase().indexOf(" " + ql) >= 0; });
+    if (plc.length) { head("Go to"); plc.forEach(function (x) { el.appendChild(palItem(x[0], x[1], x[2])); }); }
+    if (found.fixed && !plc.length) el.appendChild(h("div", { class: "pal-fix" }, "Nothing matches “" + pq + "”. Showing ", h("b", null, found.fixed), "."));
     var ag = q.length < 3 ? [] : (D.agreements || []).filter(function (a) { return (a.name + " " + (a.buyer || "") + " " + (a.vendor || "") + " " + supNames(a)).toLowerCase().indexOf(ql) >= 0; });
     if (gap) el.appendChild(gapNote(gap, vis.length > 0));
     if (vis.length) {
@@ -1269,7 +1358,13 @@ function renderPal() {
     if (tops.length) { head("Issues"); tops.forEach(function (t) { el.appendChild(palItem("#t/" + t.id, t.title, "reading list across sources", "", t.positions.length + " provisions")); }); }
     if (vs.length) { head("Counterparties"); vs.slice(0, 6).forEach(function (v) { el.appendChild(palItem("#v/" + v.id, v.name, "their public terms against the market", "", (v.push || []).length + " to push")); }); }
     if (ag.length) { head("Signed deals"); ag.slice(0, 5).forEach(function (a) { el.appendChild(palItem("#a/" + a.id, a.name, agrMeta(a))); }); }
-    if (!vis.length && !tops.length && !vs.length && !ag.length && !gap) el.appendChild(h("div", { class: "empty", style: "padding:14px 10px" }, h("b", null, "Nothing in the index matches “" + q + "”."),
+    /* a filer's name finds the agreements it filed; a source's name finds the source */
+    var srcs = q.length < 3 ? [] : Object.keys(D.corpora).filter(function (k) { var c = D.corpora[k]; return !c.census && (c.name + " " + (c.short || "")).toLowerCase().indexOf(ql) >= 0; });
+    var dcs = q.length < 3 ? [] : docsData().docs.filter(function (d) { return docName(d).toLowerCase().indexOf(ql) >= 0; });
+    if (srcs.length) { head("Sources"); srcs.slice(0, 4).forEach(function (k) { var c = D.corpora[k]; el.appendChild(palItem("#s/" + k, c.short || c.name, c.measurement + " · " + c.n + " documents")); }); }
+    if (dcs.length) { head("Agreements read", dcs.length > 6 ? "first 6 of " + dcs.length : null);
+      dcs.slice(0, 6).forEach(function (d) { el.appendChild(palItem("#d/" + d.k, docName(d), docTitle(d) || D.corpora[d.c].name, "", d.d || "")); }); }
+    if (!vis.length && !tops.length && !vs.length && !ag.length && !gap && !srcs.length && !dcs.length && !plc.length) el.appendChild(h("div", { class: "empty", style: "padding:14px 10px" }, h("b", null, "Nothing in the index matches “" + q + "”."),
       "There is no empirical basis here for a market claim on this. Say so rather than improvise one; any view you add is professional judgement, labelled as such."));
   }
   var nres = el.querySelectorAll(".pal-i").length;
@@ -1299,7 +1394,7 @@ function kindTag(c) {
 function head(p, c) {
   return h("div", { class: "head" },
     h("a", { class: "back", href: "#browse" }, "← Provisions"),
-    h("div", { class: "tags" }, h("span", { class: "tag" }, c.name), kindTag(c), h("span", { class: "tag" }, c.n + " documents"), vintTag(c), h("span", { class: "mono", style: "color:var(--muted)" }, p.id)),
+    h("div", { class: "tags" }, c.census ? h("span", { class: "tag" }, c.name) : h("a", { class: "tag", href: "#s/" + p.corpus, title: "About this source" }, c.name), kindTag(c), h("span", { class: "tag" }, c.n + " documents"), vintTag(c), h("span", { class: "mono", style: "color:var(--muted)" }, p.id)),
     h("h1", { class: "title" }, p.desc),
     h("p", { class: "hyp" }, p.hyp),
     TOPICS_OF[p.id] ? h("div", { class: "chips" }, h("span", { class: "eyebrow" }, "Read with"), TOPICS_OF[p.id].map(function (t) {
@@ -1308,11 +1403,21 @@ function head(p, c) {
 function stratumCtl(p, c) {
   var names = Object.keys(p.strata);
   if (names.length < 2) return null;
-  return h("div", { class: "ctl" }, h("span", { class: "eyebrow" }, c.census ? "Slice of your book" : "Slice of the market"),
+  var label = c.census ? "Slice of your book" : "Slice of the market";
+  /* what the chosen slice is, in the source's own words: a slice's name alone does not say who is in it */
+  var what = st.stratum !== "all" && c.strata[st.stratum] ? h("span", { class: "slice-def" }, c.strata[st.stratum]) : null;
+  if (names.length > 6) {
+    var opt = function (n, grouped) { return h("option", { value: n, selected: st.stratum === n }, sliceIn(n, grouped) + (p.strata[n].gate !== "OK" ? " (not enough documents)" : "")); };
+    var sel = h("select", { class: "pick", "aria-label": label }, p.strata.all ? opt("all") : null, sliceDims(names).map(function (g) {
+      return g[0] ? h("optgroup", { label: g[0] }, g[1].map(function (n) { return opt(n, true); })) : g[1].map(function (n) { return opt(n); }); }));
+    sel.addEventListener("change", function () { st.stratum = sel.value; renderPane(); var again = document.querySelector("#pane select.pick"); if (again) again.focus(); });
+    return h("div", { class: "ctl" }, h("span", { class: "eyebrow" }, label + " · " + (names.length - 1) + " ways to cut it"), sel, what);
+  }
+  return h("div", { class: "ctl" }, h("span", { class: "eyebrow" }, label),
     h("div", { class: "seg" }, names.map(function (n) {
       return h("button", { type: "button", class: p.strata[n].gate !== "OK" ? "gate" : "", "aria-pressed": String(st.stratum === n), title: c.strata[n] || n,
         onclick: function () { st.stratum = n; renderPane(); } }, sliceLabel(n));
-    })));
+    })), what);
 }
 function postureCtl() {
   return h("div", { class: "ctl" }, h("span", { class: "eyebrow" }, "Your side"),
@@ -1390,14 +1495,16 @@ function presenceBody(p, c, s) {
   var names = Object.keys(p.strata);
   if (names.length > 1) {
     var div = {}; (s.divergence || []).forEach(function (d) { div[d.stratum] = 1; });
-    out.push(h("section", { class: "blk" }, h("h2", null, "By slice", h("small", null, "which number is market depends on the deal; you decide")),
-      names.map(function (n) {
+    var srow = function (n, grouped) {
         var o = p.strata[n], b = h("button", { class: "srow", type: "button", "aria-pressed": String(n === st.stratum), title: c.strata[n] || n,
-          onclick: function () { st.stratum = n; renderPane(); } }, h("span", { class: "sn" }, sliceLabel(n), div[n] ? h("span", { class: "dv" }, "diverges") : null));
+          onclick: function () { st.stratum = n; renderPane(); } }, h("span", { class: "sn" }, sliceIn(n, grouped), div[n] ? h("span", { class: "dv" }, "diverges") : null));
         if (o.gate !== "OK") { add(b, track(null)); add(b, h("span", { class: "sv" }, h("small", null, "insufficient, n=" + (o.n == null ? "?" : o.n)))); }
         else { var ov = prevOf(p, o); add(b, track(ov)); add(b, h("span", { class: "sv num" }, h("b", null, pct(ov.prev)), h("small", null, "  n=" + ov.n))); }
         return b;
-      })));
+      }, dims = sliceDims(names);
+    out.push(h("section", { class: "blk", "data-nav": "By slice" }, h("h2", null, "By slice", h("small", null, "which number is market depends on the deal; you decide")),
+      p.strata.all ? srow("all") : null,
+      dims.map(function (g) { var grouped = dims.length > 1 && !!g[0]; return [grouped ? h("div", { class: "dim eyebrow" }, g[0]) : null, g[1].map(function (n) { return srow(n, grouped); })]; })));
   }
   return out;
 }
@@ -1676,7 +1783,7 @@ function renderPosition() {
   else if (p.kind === "distribution") add(body, distributionBody(p, c, s));
   else add(body, categoricalBody(p, c, s));
   kids.push(body[0]);
-  if (p.caveat) kids.push(h("div", { class: "callout" }, h("b", null, "Read before citing"), p.caveat, p.see_also && P[p.see_also] ? [" ", h("a", { href: "#" + p.see_also }, P[p.see_also].desc)] : null));
+  if (p.caveat) kids.push(h("div", { class: "callout" }, h("b", null, "Read before citing"), !c.census ? checkStrip(p) : null, p.caveat, p.see_also && P[p.see_also] ? [" ", h("a", { href: "#" + p.see_also }, P[p.see_also].desc)] : null));
   staleNote(c).forEach(function (w) { kids.push(h("div", { class: "callout" }, h("b", null, "Stale"), w)); });
   if (!c.census && s.lens_divergence) kids.push(h("div", { class: "callout lensdiv" }, h("b", null, "Another source makes a different call"),
     s.lens_divergence.filter(function (d) { return P[d.position]; }).map(function (d) { return h("div", null, h("a", { href: "#" + d.position }, P[d.position].desc), lensDivCall(d)); }),
@@ -1687,6 +1794,7 @@ function renderPosition() {
   if (!c.census) kids.push(h("div", { class: "actions" }, addBtn(p), h("button", { class: "btn", type: "button", onclick: function () { copy(noteFor(p, c, s), document.getElementById("pane")); } }, "Copy internal note")));
   if (p.cross && !c.census) kids.push(lensBlock(p));
   add(kids, body.slice(1));
+  if (!c.census && s.gate === "OK") add(kids, breakdownBlocks(p));
   if (!c.census && s.gate === "OK" && s.stats && s.stats.vendors) kids.push(vendorBlock(p, s));
   if (p.signed_agreements) kids.push(signedBlock(p));
   if (p.drafting_precedents) {
@@ -1719,19 +1827,256 @@ function renderPosition() {
         return bq;
       })));
   }
+  if (!c.census && p.strata.all && p.strata.all.gate === "OK") kids.push(docsBlock(p, c));
   var rel = [];
   (p.related || []).forEach(function (o) { if (P[o]) rel.push(link(o, "How much? The magnitude distribution for this provision")); });
   if (p.source_presence_position && P[p.source_presence_position]) rel.push(link(p.source_presence_position, "Is it there? The presence rate behind this distribution"));
   if (p.see_also && P[p.see_also]) rel.push(link(p.see_also, "See also"));
   if (rel.length) kids.push(h("section", { class: "blk", "data-nav": "Related" }, h("h2", null, "Related"), h("div", { class: "links" }, rel)));
   if (c.notes.length) kids.push(h("details", { class: "cal" }, h("summary", null, "Calibration: what this corpus can and cannot show (" + c.notes.length + ")"),
-    h("ul", null, c.notes.map(function (n) { return h("li", null, n); })), h("p", { class: "one-cal", style: "margin-top:8px" }, c.citation)));
+    h("ul", null, c.notes.map(function (n) { return h("li", null, n); })), h("p", { class: "one-cal", style: "margin-top:8px" }, c.citation),
+    !c.census ? h("p", { style: "margin-top:8px" }, h("a", { href: "#s/" + p.corpus }, "Everything about this source →")) : null));
   kids.push(pager(p));
   /* long pages get a way to reach their lower sections without scrolling past the rest */
   var navs = kids.filter(function (k) { return k && k.getAttribute && k.getAttribute("data-nav"); });
   if (navs.length > 1) kids.splice(1, 0, h("div", { class: "jump" }, h("span", { class: "eyebrow" }, "On this page"), navs.map(function (k) {
     return h("button", { class: "pill-btn", type: "button", onclick: function () { k.scrollIntoView({ block: "start" }); } }, k.getAttribute("data-nav")); })));
   return h("div", { class: "pane-in" }, kids);
+}
+
+/* ---------- the documents behind the figures ----------
+   The second data block: per position, the agreements counted each way and the wording a 'present'
+   rests on. Python ships a list only where it comes to exactly the published figure. It is read
+   when a list is first opened, never at load. */
+var DX = null;
+function docsData() {
+  if (DX) return DX;
+  var raw = null;
+  try { raw = JSON.parse(document.getElementById("mpl-docs").textContent); } catch (e) {}
+  DX = { docs: (raw && raw.docs) || [], lists: (raw && raw.lists) || {}, byKey: Object.create(null), of: null };
+  DX.docs.forEach(function (d, i) { d.i = i; if (d.k) DX.byKey[d.k] = d; });
+  return DX;
+}
+/* what each document was counted as, across every list */
+function docCalls() {
+  var X = docsData();
+  if (!X.of) { X.of = {};
+    Object.keys(X.lists).forEach(function (pid) { if (!P[pid]) return;
+      CALL_ORDER.forEach(function (k) { (X.lists[pid][k] || []).forEach(function (r) {
+        var i = Array.isArray(r) ? r[0] : r; (X.of[i] = X.of[i] || []).push({ pid: pid, call: k, quote: Array.isArray(r) ? r[1] : "" }); }); }); }); }
+  return X.of;
+}
+var CALL_ORDER = ["p", "c", "a", "u"];
+var CALLS = { p: "Has it", c: "Takes the opposite position", a: "Lacks it", u: "Not counted" };
+/* a provision's name without the trailing note most of its source's provisions share ("(negotiated agreements,
+   filed 2022 onward)"), for a page that already names the source */
+var TAIL_OF = Object.create(null);
+function tailOf(desc) { var m = /\s*\(([^()]*)\)\s*$/.exec(desc); return m ? m[1] : ""; }
+function shortDesc(p) {
+  if (!(p.corpus in TAIL_OF)) { var n = {}, all = positionsOf(p.corpus), top = "";
+    all.forEach(function (o) { var t = tailOf(o.desc); if (t) { n[t] = (n[t] || 0) + 1; if (!top || n[t] > n[top]) top = t; } });
+    TAIL_OF[p.corpus] = top && all.length > 2 && n[top] * 2 > all.length ? top : ""; }
+  var cut = TAIL_OF[p.corpus] && tailOf(p.desc) === TAIL_OF[p.corpus] ? p.desc.replace(/\s*\([^()]*\)\s*$/, "") : p.desc;
+  return cut || p.desc;
+}
+function docName(d) { return String(d.f || "Unnamed filer").replace(/\s+\([^)]*\)\s*$/, "").trim(); }
+function docTitle(d) { return d.t ? calmText(d.t) : ""; }
+function docMeta(d) {
+  return [d.d ? "filed " + d.d : "", d.g && d.g !== "multiple" ? d.g + " law" : "", d.x || ""].filter(Boolean).join(" · ");
+}
+/* the filter names only what these rows carry: a list with no governing law on it does not offer one */
+function filterBy(ds, first) {
+  var by = first.slice();
+  if (ds.some(function (d) { return d.g; })) by.push("governing law");
+  if (ds.some(function (d) { return d.d; })) by.push("year");
+  return "Filter by " + (by.length > 1 ? by.slice(0, -1).join(", ") + " or " + by[by.length - 1] : by[0]);
+}
+function docText(d) { return (docName(d) + " " + (d.t || "") + " " + (d.g || "") + " " + (d.d || "")).toLowerCase(); }
+function csvCell(v) { v = String(v == null ? "" : v); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; }
+function docRow(d, quote, c) {
+  var u = safeUrl(d.u), el = h("article", { class: "doc" },
+    h("header", null, h("a", { class: "dn", href: "#d/" + d.k }, docName(d)), h("span", { class: "dm num" }, docMeta(d))));
+  if (quote) el.appendChild(h("p", { class: "dq" }, "“" + quote + "”"));
+  el.appendChild(h("footer", null, u ? h("a", { href: u, target: "_blank", rel: "noopener noreferrer" }, "Filed document ↗") : null,
+    quote ? h("button", { class: "btn quiet", type: "button", title: "Copies the wording with its source", onclick: function () {
+      copy(cite(quote, [docName(d), d.d ? "filed " + d.d : "", c.name, u, c.license]), el); } }, "Copy with source") : null));
+  return el;
+}
+/* a filter box over a long list: the list is redrawn, the box keeps the caret */
+function listOf(items, text, draw, opts) {
+  var STEP = opts.step || 12, shown = STEP, q = "", box = h("div", { class: "doclist" }), count = h("span", { class: "eyebrow num" });
+  var search = h("input", { class: "filter", type: "search", placeholder: opts.placeholder, "aria-label": opts.placeholder });
+  function fill() {
+    var hit = q ? items.filter(function (x) { return text(x).indexOf(q) >= 0; }) : items;
+    box.textContent = "";
+    count.textContent = hit.length === items.length ? items.length + " " + opts.noun : hit.length + " of " + items.length + " " + opts.noun;
+    if (!hit.length) { box.appendChild(h("div", { class: "empty" }, "Nothing here matches “" + q + "”.")); return; }
+    hit.slice(0, shown).forEach(function (x) { box.appendChild(draw(x)); });
+    if (hit.length > shown) box.appendChild(h("div", { class: "actions" },
+      h("button", { class: "btn", type: "button", onclick: function () { shown += STEP * 2; fill(); } }, "Show " + Math.min(STEP * 2, hit.length - shown) + " more"),
+      h("button", { class: "btn quiet", type: "button", onclick: function () { shown = hit.length; fill(); } }, "Show all " + hit.length)));
+  }
+  search.addEventListener("input", function () { q = search.value.trim().toLowerCase(); shown = STEP; fill(); });
+  fill();
+  return { bar: [items.length > STEP ? search : null, count], box: box };
+}
+function docsBlock(p, c) {
+  if (!p.docs) return null;
+  var l = docsData().lists[p.id]; if (!l) return null;
+  var X = docsData(), kinds = CALL_ORDER.filter(function (k) { return (l[k] || []).length; });
+  if (kinds.indexOf(st.dcall) < 0) st.dcall = kinds[0];
+  var rows = l[st.dcall].map(function (r) { return Array.isArray(r) ? { d: X.docs[r[0]], q: r[1] } : { d: X.docs[r], q: "" }; });
+  var lst = listOf(rows, function (r) { return docText(r.d) + " " + r.q.toLowerCase(); }, function (r) { return docRow(r.d, r.q, c); },
+    { noun: rows.length === 1 ? "agreement" : "agreements", placeholder: filterBy(rows.map(function (r) { return r.d; }), rows.some(function (r) { return r.q; }) ? ["filer", "wording"] : ["filer"]) });
+  var total = kinds.reduce(function (n, k) { return n + l[k].length; }, 0);
+  var csv = function () {
+    var out = [["Provision", "Call", "Filer", "Title", "Filed", "Governing law", "Wording", "Filed document"].map(csvCell).join(",")];
+    kinds.forEach(function (k) { l[k].forEach(function (r) { var d = X.docs[Array.isArray(r) ? r[0] : r];
+      out.push([p.desc, CALLS[k], docName(d), d.t || "", d.d || "", d.g || "", Array.isArray(r) ? r[1] : "", d.u || ""].map(csvCell).join(",")); }); });
+    download(p.id + "-documents.csv", "text/csv", out.join("\r\n") + "\r\n");
+  };
+  var note = st.dcall === "a" ? "No wording stands behind an absence: the reader found no such term in the text. It is the weaker call, and worth opening the document before relying on one."
+    : st.dcall === "u" ? "The reader marked these present, but the wording it gave could not be found in the filed text, so they are counted neither way."
+    : st.dcall === "c" ? "These agreements address the point and take the other side of it." : "";
+  return h("section", { class: "blk", "data-nav": "Documents" },
+    h("h2", null, "The documents behind this figure", h("small", null, "every agreement counted, newest first; the list comes to exactly the figure for all documents")),
+    st.stratum !== "all" ? h("p", { class: "one-cal" }, "This list is of all " + total + " documents, not only the slice chosen above.") : null,
+    h("div", { class: "docbar" }, h("div", { class: "seg" }, kinds.map(function (k) {
+      return h("button", { type: "button", "aria-pressed": String(st.dcall === k), onclick: function () { st.dcall = k; var y = window.scrollY; renderPane(); window.scrollTo(0, y); } },
+        CALLS[k], h("span", { class: "n num" }, l[k].length)); })), lst.bar,
+      h("button", { class: "btn quiet", type: "button", title: "Every row, each way, with its wording and address", onclick: csv }, "Download all " + total + " (CSV)")),
+    note ? h("p", { class: "one-cal" }, note) : null, lst.box);
+}
+
+/* ---------- one document: everything the readers found in it ---------- */
+function renderDoc() {
+  var X = docsData(), d = X.byKey[st.did], c = D.corpora[d.c], calls = docCalls()[d.i] || [], u = safeUrl(d.u);
+  var by = { p: [], c: [], a: [], u: [] }; calls.forEach(function (x) { by[x.call].push(x); });
+  var fig = function (pid) { var f = figShort(P[pid]); return [f[0] ? h("b", null, f[0]) : null, f[0] && f[1] ? " " : null, f[1] || null]; };
+  var found = by.p.concat(by.c);
+  var facts = [["Filed", d.d], ["Governing law", d.g], ["Agreement dated", d.y], ["Exhibit", d.x]].filter(function (x) { return x[1]; });
+  return h("div", { class: "pane-in" },
+    h("div", { class: "head" }, st.dfrom && P[st.dfrom] ? h("a", { class: "back", href: "#" + st.dfrom }, "← " + shortDesc(P[st.dfrom]))
+        : h("a", { class: "back", href: "#s/" + d.c }, "← " + (c.short || c.name)),
+      h("div", { class: "tags" }, h("a", { class: "tag", href: "#s/" + d.c }, c.name), kindTag(c)),
+      h("h1", { class: "title" }, docName(d)), docTitle(d) ? h("p", { class: "hyp" }, docTitle(d)) : null),
+    facts.length ? h("div", { class: "facts" }, facts.map(function (x) { return h("div", { class: "fact" }, h("span", null, x[0]), h("b", { class: "num" }, String(x[1]))); })) : null,
+    u ? h("div", { class: "actions" }, h("a", { class: "btn primary", href: u, target: "_blank", rel: "noopener noreferrer" }, "Open the filed document ↗")) : null,
+    found.length ? h("section", { class: "blk" }, h("h2", null, "What the reader found", h("small", null, found.length + (found.length === 1 ? " provision" : " provisions") + ", each beside how common it is in this source")),
+      found.map(function (x) {
+        var el = h("article", { class: "doc" }, h("header", { class: "split" }, h("span", null, h("a", { class: "dn", href: "#" + x.pid }, shortDesc(P[x.pid])),
+          x.call === "c" ? h("span", { class: "tag", style: "margin-left:8px" }, "opposite position") : null), h("span", { class: "dm num" }, fig(x.pid))));
+        if (x.quote) { el.appendChild(h("p", { class: "dq" }, "“" + x.quote + "”"));
+          el.appendChild(h("footer", null, h("button", { class: "btn quiet", type: "button", onclick: function () {
+            copy(cite(x.quote, [docName(d), d.d ? "filed " + d.d : "", c.name, u, c.license]), el); } }, "Copy with source"))); }
+        return el; })) : null,
+    by.a.length ? h("section", { class: "blk" }, h("h2", null, "Read for, and not found", h("small", null, "an absence has no wording behind it; check the document before relying on one")),
+      h("div", { class: "links" }, by.a.map(function (x) { return h("a", { class: "lk", href: "#" + x.pid }, h("span", null, shortDesc(P[x.pid])), h("span", { class: "r num" }, fig(x.pid))); }))) : null,
+    by.u.length ? h("section", { class: "blk" }, h("h2", null, "Not counted", h("small", null, "marked present, but the wording given was not found in the filed text")),
+      h("div", { class: "links" }, by.u.map(function (x) { return h("a", { class: "lk", href: "#" + x.pid }, h("span", null, shortDesc(P[x.pid])), h("span", { class: "r num" }, fig(x.pid))); }))) : null,
+    h("p", { class: "one-cal" }, "A model read this document under a fixed rubric; it is one of the " + c.n + " counted in “" + c.name + "”. Where several exhibits make up one commercial relationship, a call is shown on the exhibit that carries it. The filed text is the record: read it before quoting from it."));
+}
+
+/* ---------- sources: where the numbers come from ---------- */
+var MEASURE = { "expert-annotated": "Lawyers labelled each contract by hand. The labels are the published dataset's, not this project's.",
+  "model-extracted": "A language model read each document under a fixed rubric. Every ‘present’ rests on wording found verbatim in the text, and the reader was checked against expert labels or a second, independent reader.",
+  "pattern-read": "A fixed set of text patterns read each document, checked against expert labels on a labelled set.",
+  "declared": "Counted from what the documents themselves declare; a floor, not a rate." };
+function positionsOf(cid) { return D.positions.filter(function (p) { return p.corpus === cid; }); }
+function gatedAll(p) { return !p.strata.all || p.strata.all.gate !== "OK"; }
+function renderSources() {
+  var ids = Object.keys(D.corpora), lenses = (D.lens_order || []).filter(function (l) { return ids.some(function (k) { return D.corpora[k].lens === l; }); });
+  var list = h("div", { class: "srcs" }, h("div", { class: "src hd eyebrow", "aria-hidden": "true" }, h("span", null, "Source"), h("span", null, "Documents"), h("span", null, "How it was read"), h("span", null, "Covers"), h("span", null, "Provisions")));
+  lenses.forEach(function (l) {
+    list.appendChild(h("h2", { class: "src-h eyebrow" }, l));
+    ids.filter(function (k) { return D.corpora[k].lens === l; }).forEach(function (k) {
+      var c = D.corpora[k], ps = positionsOf(k), thin = ps.filter(gatedAll).length;
+      list.appendChild(h("a", { class: "src", href: "#s/" + k },
+        h("span", { class: "sn" }, h("b", null, c.short || c.name), h("small", null, c.type)),
+        h("span", { class: "num" }, c.n == null ? "–" : Number(c.n).toLocaleString("en-US"), h("i", null, " documents"), c.docs ? h("small", { title: c.docs > c.n ? "An agreement filed as more than one exhibit is counted once and listed once per exhibit." : null }, c.docs > c.n ? "filed as " + Number(c.docs).toLocaleString("en-US") + " exhibits, each listed" : "each listed to open") : null),
+        h("span", null, kindTag(c)),
+        h("span", { class: "sc" }, c.vintage ? [c.vintage.label, isDated(c) ? h("span", { class: "tag dated", style: "margin-left:6px" }, "Dated") : null] : "–"),
+        h("span", { class: "num" }, ps.length, h("i", null, " provisions"), thin ? h("small", null, thin + " without enough evidence") : null,
+          (c.withheld || []).length ? h("small", null, c.withheld.length + " withheld") : null)));
+    });
+  });
+  return h("div", { class: "pane-in", style: "max-width:1060px" },
+    h("div", { class: "head" }, h("span", { class: "eyebrow" }, "Sources · " + ids.length + " sets of documents" + (D.docs_n ? " · " + Number(D.docs_n).toLocaleString("en-US") + " agreements you can open" : "")),
+      h("h1", { class: "title" }, "Where the numbers come from"),
+      h("p", { class: "hyp" }, "Each set of documents answers a different question, and no figure is blended across them. Open one for what it measured, how its reader was checked, what it looked for and withheld, and the documents themselves.")),
+    list,
+    h("p", { class: "one-cal" }, "“Withheld” counts provisions a source looked for and does not publish, because its reader failed the check. “To open” counts agreements whose individual readings are on this page."));
+}
+function renderSource() {
+  var cid = st.sid, c = D.corpora[cid], ps = positionsOf(cid), f = c.facts || {};
+  var stats = [[c.n == null ? null : Number(c.n).toLocaleString("en-US"), "documents counted"], [ps.length, "provisions measured"],
+    [f.read, "exhibits read"], [f.listed ? Number(f.listed).toLocaleString("en-US") : null, "listed before screening"],
+    [f.from && f.to ? f.from.slice(0, 4) + " to " + f.to.slice(0, 4) : null, "filing window"]].filter(function (x) { return x[0] != null; });
+  var slices = Object.keys(c.strata || {}).filter(function (n) { return n !== "all"; });
+  var kids = [h("div", { class: "head" }, h("a", { class: "back", href: "#sources" }, "← Sources"),
+      h("div", { class: "tags" }, h("a", { class: "tag", href: "#sources" }, "Sources"), h("span", { class: "tag" }, c.lens), kindTag(c), vintTag(c)),
+      h("h1", { class: "title" }, c.name), h("p", { class: "hyp" }, c.type ? c.type.charAt(0).toUpperCase() + c.type.slice(1) + "." : "")),
+    h("div", { class: "stats" }, stats.map(function (x) { return h("div", { class: "stat" }, h("b", { class: "num" }, String(x[0])), h("span", { class: "eyebrow" }, x[1])); })),
+    MEASURE[c.measurement] ? h("div", { class: "callout", style: "border-left-color:var(--rule)" }, h("b", null, "How it was read: " + c.measurement), MEASURE[c.measurement]) : null];
+  staleNote(c).forEach(function (w) { kids.push(h("div", { class: "callout" }, h("b", null, "Stale"), w)); });
+  kids.push(h("section", { class: "blk", "data-nav": "Provisions" }, h("h2", null, "What it measures", h("small", null, ps.length + " provisions; the figure is for all documents")),
+    h("div", { class: "rows" }, axisHead(), sortRows(ps.map(function (p) { return { p: p, sc: 0 }; })).map(function (x) { return rowFor(x.p, shortDesc(x.p)); }))));
+  if ((c.withheld || []).length) kids.push(h("section", { class: "blk", "data-nav": "Withheld" }, h("h2", null, "Looked for, and withheld", h("small", null, "the reader failed its check on these, so no figure is published")),
+    h("div", { class: "chips" }, c.withheld.map(function (w) { return h("span", { class: "tag wh" }, w); })),
+    h("p", { class: "one-cal" }, "A provision missing from this source was not necessarily overlooked. These were read for, and the reading was not reliable enough to count. Their absence here says nothing about how common they are.")));
+  if (slices.length) kids.push(h("section", { class: "blk", "data-nav": "Slices" }, h("h2", null, "How it can be sliced", h("small", null, "a slice under " + TH.min_n + " documents shows no figure")),
+    sliceDims(slices).map(function (g) { return [g[0] ? h("div", { class: "dim eyebrow", style: "padding-left:0" }, g[0]) : null,
+      h("dl", { class: "defs" }, g[1].map(function (n) { return [h("dt", null, sliceIn(n, !!g[0])), h("dd", null, c.strata[n])]; }))]; })));
+  if (c.docs) {
+    var X = docsData(), mine = X.docs.filter(function (d) { return d.c === cid; }).sort(function (a, b) { return (b.d || "") < (a.d || "") ? -1 : (b.d || "") > (a.d || "") ? 1 : 0; });
+    var lst = listOf(mine, docText, function (d) {
+      return h("a", { class: "lk", href: "#d/" + d.k }, h("span", null, docName(d), h("small", null, docTitle(d) || docMeta(d))), h("span", { class: "r num" }, d.d || "")); },
+      { noun: "agreements", placeholder: filterBy(mine, mine.some(function (d) { return d.t; }) ? ["filer", "title"] : ["filer"]), step: 15 });
+    kids.push(h("section", { class: "blk", "data-nav": "Documents" }, h("h2", null, "The documents", h("small", null, "each opens to what the reader found in it, with the wording and the filed text")),
+      h("div", { class: "docbar" }, lst.bar), h("div", { class: "links" }, lst.box)));
+  }
+  if (c.notes.length) kids.push(h("section", { class: "blk", "data-nav": "Limits" }, h("h2", null, "What it can and cannot show"),
+    h("ul", { class: "notes" }, c.notes.map(function (n) { return h("li", null, n); }))));
+  kids.push(h("p", { class: "one-cal" }, c.citation, c.license ? " · " + c.license : ""));
+  var navs = kids.filter(function (k) { return k && k.getAttribute && k.getAttribute("data-nav"); });
+  if (navs.length > 1) kids.splice(1, 0, h("div", { class: "jump" }, h("span", { class: "eyebrow" }, "On this page"), navs.map(function (k) {
+    return h("button", { class: "pill-btn", type: "button", onclick: function () { k.scrollIntoView({ block: "start" }); } }, k.getAttribute("data-nav")); })));
+  return h("div", { class: "pane-in" }, kids);
+}
+
+/* ---------- slices, by what they divide the documents on ---------- */
+var DIMS = [["Who filed it", /^filer-is-/], ["The filer's industry", /^filer-industry-/], ["The filer's size", /^filer-size-/],
+  ["How the agreement was found", /^found-by-/], ["When it was signed", /^(signed-|vintage-)/], ["Whether terms were omitted", /^(terms-omitted|filed-in-full)$/],
+  ["Kind of service", /^(technology|other-services)$/], ["Kind of vendor", /^(segment-|ai-provider$)/], ["Kind of paper", /^(paper-|sec-filed$|web-form$)/],
+  ["Kind of contract", /^(family-|licensing$|licence$|distribution-reseller$|marketing-alliance$|services-outsourcing$|supply-manufacturing$|equity-purchase$|asset-purchase$)/],
+  ["Year filed", /^filed-\d{4}$/], ["Consideration", /^all-(cash|stock)$/], ["Direction", /^(mutual|one-way)$/]];
+function sliceDims(names) {
+  var out = [], left = names.filter(function (n) { return n !== "all"; });
+  DIMS.forEach(function (dm) { var g = left.filter(function (n) { return dm[1].test(n); });
+    if (g.length) { out.push([dm[0], g]); left = left.filter(function (n) { return g.indexOf(n) < 0; }); } });
+  if (left.length) out.push([out.length ? "Other" : "", left]);
+  return out;
+}
+/* how the reader behind a figure was checked, as numbers: what the note beneath says in prose */
+function checkStrip(p) {
+  var k = p.check; if (!k) return null;
+  var expert = k.false_yes != null || k.kind === "expert" || k.adjudicated;
+  var items = [[pct(k.agreement, 0), expert ? "agreement with expert labels" : k.kind === "second-reader" ? "agreement between two readers" : "agreement with a labelled set"],
+    [k.compared, expert ? "labelled contracts compared" : k.kind === "second-reader" ? "read twice and compared" : "documents compared"]];
+  if (k.false_yes != null) items.push([k.false_yes, "found where experts found none"]);
+  if (k.false_no != null) items.push([k.false_no, "missed where experts found one"]);
+  if (k.second) items.push([pct(k.second.agreement, 0), "second reader agreed, on " + k.second.compared]);
+  else if (k.second_reader_agreement != null) items.push([pct(k.second_reader_agreement, 0), "second reader agreed"]);
+  return h("div", { class: "checks" }, items.map(function (x) { return h("div", null, h("b", { class: "num" }, String(x[0])), h("span", null, x[1])); }),
+    k.leans ? h("div", null, h("b", null, k.leans === "high" ? "↑" : "↓"), h("span", null, "the reader leans " + (k.leans === "high" ? "high: it finds more than experts do" : "low: it finds fewer than experts do"))) : null);
+}
+var BREAKDOWN = { ceiling_protects: ["Whom the ceiling protects", "of agreements with a general ceiling"], supercap_covers: ["What the higher cap covers", "of agreements with a higher cap; one agreement can name several"] };
+function breakdownBlocks(p) {
+  return Object.keys(p.breakdown || {}).filter(function (k) { return BREAKDOWN[k]; }).map(function (k) {
+    var o = p.breakdown[k], keys = Object.keys(o).sort(function (a, b) { return o[b] - o[a]; }), total = keys.reduce(function (n, x) { return n + o[x]; }, 0);
+    return h("section", { class: "blk" }, h("h2", null, BREAKDOWN[k][0], h("small", null, BREAKDOWN[k][1])),
+      barList(keys.map(function (x) { return { label: sliceLabel(x), n: o[x] }; }), total));
+  });
 }
 
 /* ---------- reading pane: overview ---------- */
@@ -1799,7 +2144,9 @@ function renderHome() {
       nA ? h("a", { class: "way", href: "#agreements" }, h("span", { class: "q" }, "What did parties actually sign?"),
         h("span", { class: "a" }, "Executed contracts field by field, side by side, and beside the vendor's opening paper."), h("span", { class: "go" }, "Signed deals →")) : null,
       h("a", { class: "way", href: "#intake" }, h("span", { class: "q" }, "I have a list of open issues."),
-        h("span", { class: "a" }, "Paste it, one issue per line. Each is matched to the index and goes on a deal sheet, sorted by leverage."), h("span", { class: "go" }, "Paste an issues list →"))),
+        h("span", { class: "a" }, "Paste it, one issue per line. Each is matched to the index and goes on a deal sheet, sorted by leverage."), h("span", { class: "go" }, "Paste an issues list →")),
+      h("a", { class: "way", href: "#sources" }, h("span", { class: "q" }, "Where do these numbers come from?"),
+        h("span", { class: "a" }, Object.keys(D.corpora).length + " sets of documents" + (D.docs_n ? ", and " + Number(D.docs_n).toLocaleString("en-US") + " agreements you can open, each with what was found in it." : ", how each was read and what each withheld.")), h("span", { class: "go" }, "Sources →"))),
     (D.topics || []).length ? h("section", { class: "blk" },
       h("div", { class: "sec-h" }, h("div", null, h("h2", null, "The market, issue by issue"),
         h("p", null, "Each dot is one provision in one set of documents, placed by how often it appears. The lines mark 25% and 60%: under the first, a minority position; over the second, fair to call standard. Press a dot to read it, or a heading for the whole issue.")),
@@ -1810,7 +2157,7 @@ function renderHome() {
         h("p", null, "The same concept, measured in two sets of documents, lands in different bands. Neither is a second estimate of the other: decide which fits the deal before using either one's wording."))),
       h("div", null, (st.allDiv ? divs : divs.slice(0, DIV_OPEN)).map(divRow)),
       divs.length > DIV_OPEN && !st.allDiv ? h("div", { class: "actions" }, h("button", { class: "btn", type: "button", onclick: function () { st.allDiv = true; again(); } }, "Show all " + divs.length)) : null) : null,
-    h("details", { class: "about", open: !isPhone() }, h("summary", null, "How to read the figures, and what each source covers"), h("div", null,
+    h("details", { class: "about", open: !isPhone() }, h("summary", null, "How to read the figures"), h("div", null,
     h("section", { class: "blk" }, h("h2", null, "How the words follow the numbers"),
       h("div", { class: "rules" },
         h("div", { class: "rule-c" }, h("b", null, "60% and over"), h("span", null, "May honestly be called standard or customary. Hold with confidence; resisting it costs goodwill.")),
@@ -1818,11 +2165,8 @@ function renderHome() {
         h("div", { class: "rule-c" }, h("b", null, "Under 25%"), h("span", null, "A reasoned proposal. No appeal to market practice; cheap for the other side to strike.")),
         h("div", { class: "rule-c" }, h("b", null, "n under " + TH.min_n), h("span", null, "Insufficient evidence. No figure is shown anywhere on this page, by construction.")))),
     h("section", { class: "blk" }, h("h2", null, "Sources", h("small", null, "each set of documents answers a different question; figures are never blended across them")),
-      h("div", null, Object.keys(D.corpora).map(function (cid) {
-        var c = D.corpora[cid];
-        return h("div", { class: "corp" }, h("div", { class: "tags" }, h("h3", null, c.name), kindTag(c), h("span", { class: "tag" }, c.n + " documents"), h("span", { class: "tag" }, c.lens), vintTag(c)),
-          h("p", null, c.notes[0] || ""), h("p", { style: "font-size:.8125rem" }, c.citation + " · " + c.license));
-      }))))));
+      h("div", { class: "links" }, h("a", { class: "lk", href: "#sources" }, h("span", null, "Where the numbers come from", h("small", null, "every source: what it measured, how its reader was checked, what it withheld, and its documents")),
+        h("span", { class: "r" }, Object.keys(D.corpora).length + " sources")))))));
 }
 
 /* ---------- reading pane: deal sheet ---------- */
@@ -1874,7 +2218,7 @@ function sheetMarkdown(rows) {
   if (d.lines.length) { L.push("", "## Lines to say (framing only, no figures)", ""); d.lines.forEach(function (x) { L.push("- **" + cellMd(x[0]) + ":** " + x[1]); }); }
   if (d.flags.length) { L.push("", "## Read before citing", ""); d.flags.forEach(function (f) { L.push("- " + f); }); }
   L.push("", "---", "", "_" + d.disclaimer + "_");
-  return L.join("\n");
+  return L.join("\n").replace(/</g, "&lt;");   /* a note or a deal's name is the user's text: a Markdown viewer must not read it as markup */
 }
 /* A formatted document for Word or an email: copied to the clipboard or saved as a file, never sent anywhere. */
 function esc(t) { return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
@@ -2262,7 +2606,7 @@ function renderMoves() {
 }
 /* An issues list, one per line, run through the same search and the same known-gap check as the ask-bar.
    A match is a pointer to a provision to read, not a reading of the user's clause. */
-function intakeLines() { return st.intake.split(/\n/).map(function (l) { return l.replace(/^\s*(?:[-*•·]|\d+[.)])\s*/, "").trim(); }).filter(Boolean).slice(0, 60); }
+function intakeLines() { return st.intake.split(/\n/).map(function (l) { return l.replace(/^\s*(?:[-*•·]|\d+[.)])\s*/, "").trim().slice(0, 400); }).filter(Boolean).slice(0, 60); }
 var ISSUE_NUM = /(?:\b(?:one|two|three|four|five|six|seven|eight|nine|ten|twelve|thirty|sixty|ninety)\b|\d[\d,]*(?:\.\d+)?)\s*(?:\(\d+\)\s*)?(?:business\s+|working\s+|calendar\s+)?(?:days?|weeks?|wks?|months?|mos?|years?|yrs?|hours?|hrs?)\b/i;
 var ISSUE_FILL = /\b(?:within|at least|at most|no more than|no less than|not less than|not more than|up to|prior|written|advance|minimum|maximum|max|min|of|for|after|before|notice period)\s*$/i;
 /* Every figure a line states, in the order written: a period ("90 days", "net 30"), a percentage ("99.5%", "1.5% per month"),
@@ -2657,7 +3001,8 @@ function renderPane() {
   var pane = document.getElementById("pane");
   pane.textContent = "";
   var VIEWS = { pos: renderPosition, sheet: renderSheet, topic: renderTopic, agrs: renderAgreements, agr: renderAgreement, cmp: renderCompare, vendors: renderVendors, vendor: renderVendor,
-    vs: renderVs, moves: renderMoves, intake: renderIntake, topics: renderTopics, browse: renderTopics };
+    vs: renderVs, moves: renderMoves, intake: renderIntake, topics: renderTopics, browse: renderTopics,
+    sources: renderSources, source: renderSource, doc: renderDoc };
   try { pane.appendChild((VIEWS[st.view] || renderHome)()); }
   catch (e) {   /* never a blank page: say so, and drop the address from the pages remembered */
     pane.textContent = "";
@@ -2698,11 +3043,17 @@ function route() {
   else if (hsh === "topics" && (D.topics || []).length) st.view = "topics";
   else if (hsh.slice(0, 2) === "t/" && TP[hsh.slice(2)]) { st.view = "topic"; st.tid = hsh.slice(2); remember(hsh); }
   else if (hsh.slice(0, 8) === "compare/") { st.view = "cmp"; st.cmp = hsh.slice(8).split(","); }
+  else if (hsh === "sources") st.view = "sources";
+  else if (hsh.slice(0, 2) === "s/" && has(D.corpora, hsh.slice(2))) { st.view = "source"; st.sid = hsh.slice(2); }
+  else if (hsh.slice(0, 2) === "d/" && docsData().byKey[hsh.slice(2)]) { /* opened from a provision's list, the document leads back to that provision; from anywhere else, to its source */
+    st.dfrom = was === "pos" && prev && P[prev] ? prev : was === "doc" && st.did === hsh.slice(2) ? st.dfrom : null;
+    st.view = "doc"; st.did = hsh.slice(2); remember(hsh); }
   else if (P[hsh]) {
     st.view = "pos"; st.pid = hsh; remember(hsh);
     /* a filtered map follows the open position into its lens, so the row is there and marked */
     if (!st.q && st.lens !== "All" && corpus(P[hsh]).lens !== st.lens) st.lens = corpus(P[hsh]).lens;
     if (prev !== hsh) {
+      st.dcall = "p";
       var on = sheet.filter(function (it) { return it.id === hsh; })[0];
       st.stratum = on ? on.stratum : "all"; st.posture = on ? on.posture : st.posture; st.value = on ? on.value || on.theirs || "" : "";
       st.whose = on && !on.value && on.theirs ? "theirs" : "ours";

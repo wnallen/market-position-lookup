@@ -368,8 +368,12 @@ page still matches the index.
   `expert-benchmarked` (61: a model or pattern reader scored against expert labels),
   `model-agreement` (137: a second model reader only), `unchecked` (18: quote-audited, no
   accuracy rate recorded) and `declared` (25). The last three never print HIGH: a large sample
-  narrows the interval, it does not make the reading right. No person has yet checked a
-  model-read figure (`review/spot-check-sheet.csv` is unfilled).
+  narrows the interval, it does not make the reading right. One person has read one
+  sample (`review/spot-check-sheet.csv`, 2026-12-26): 60 cells over the twelve withheld fields
+  where two model adjudicators sided with the reader against the expert label. The person sided
+  with the reader in 37, with the experts in 16 and was unsure in 7; three fields met the bar of
+  four in five (change of control, post-termination services, express identification). No field
+  was admitted on it, and no published model-agreement figure has been read by a person.
 - **Filed is not signed:** "2022 onward" is when an exhibit was filed. Of the 275 services and
   technology relationships 196 are dated 2022 or later, 63 earlier (back to 2006) and 16 state
   no year; of the 242 licence and distribution relationships, 136 against 88 (18 undated). Every position

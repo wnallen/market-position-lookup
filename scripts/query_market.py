@@ -3175,32 +3175,138 @@ _PUBLIC_BUYER = (            # file, list key, what a row is, the script whose `
     ("vendor-uk-readings.yaml", "readings", "contract signed with a UK public body", "vendor_uk.py"),
     ("vendor-uk-orderforms.yaml", "entries", "G-Cloud order form (its liability row)", "vendor_uk_orderforms.py"))
 
+# WHY a public buyer's copy of a vendor's paper reads differently from the vendor's public terms.
+# Only the first is something the vendor can be said to have agreed for this buyer; the others
+# are differences a commercial buyer cannot cite as a concession. Each rests on what the
+# readings files record (the regulation's fields, whose paper it is, whether a quote stands
+# behind the call), never on a view of what a buyer's law requires.
+PUBLIC_BASIS = {
+    "vendor-paper": "the vendor's own paper reads differently for this buyer",
+    "rule": "required of every supplier by GSAR 552.212-4(w): the regulation, not a concession",
+    "buyer-paper": "the buyer's or the framework's terms sit above the vendor's: their paper, not the vendor rewriting its own",
+    "not-in-file": "a customer protection missing from this file with no quote behind it: usually in a schedule not attached, not withdrawn",
+}
+_BASIS_ORDER = ("vendor-paper", "rule", "buyer-paper", "not-in-file")
+_BASIS_SHORT = {"rule": "federal rule, every supplier", "buyer-paper": "the buyer's or framework's paper",
+                "not-in-file": "missing from the file, no quote"}
 
-def public_buyer_cases(name):
+
+def public_moves_of(ix, r, favours):
+    """The fields on which one public-buyer reading differs from the same vendor's corpus
+    record, each with its basis (PUBLIC_BASIS). Direction is given only for a present/absent
+    swap on a field with a side, and only where the vendor's own paper moved: a term the
+    regulation removes or the buyer's paper supplies has no direction to credit to anyone."""
+    rule, paper, out = set(r.get("federal_rule") or []), r.get("paper"), []
+    for f, how in (r.get("against_corpus_record") or {}).items():
+        if not str(how).startswith("moved: "):
+            continue
+        opening, _, theirs = str(how)[7:].partition(" -> ")
+        pid = _field_pid(ix, f)
+        row = {"field": f, "label": ix["positions"][pid]["short_description"] if pid else f.replace("_", " "),
+               "opening": opening, "public": theirs}
+        if pid:
+            row["position"] = pid
+        cell = (r.get("fields") or {}).get(f)
+        if isinstance(cell, dict) and cell.get("quote"):
+            row["quote"] = str(cell["quote"])
+        gained = None
+        side = favours.get(pid) if pid else None
+        if side and {opening, theirs} == {"present", "absent"}:
+            gained = "customer" if (theirs == "present") == (side == "customer") else "vendor"
+        if f in rule:
+            row["basis"] = "rule"
+        elif gained == "vendor" and theirs == "absent":
+            row["basis"] = "not-in-file"
+        elif paper in ("framework", "buyer"):
+            row["basis"] = "buyer-paper"
+        else:
+            row["basis"] = "vendor-paper"
+            if gained:
+                row["direction"] = "toward-" + gained
+        out.append(row)
+    return sorted(out, key=lambda x: _BASIS_ORDER.index(x["basis"]))
+
+
+def _public_hits(name, fname, rows):
+    key = party_key(name)
+    return [r for r in _load_sidecar(os.path.join(os.path.dirname(DEFAULT_SIGNED), fname), rows)
+            if isinstance(r, dict) and any(
+                k and (k == key or k.startswith(key + " ") or key.startswith(k + " "))
+                for k in (party_key(r.get("vendor")), party_key(r.get("supplier"))))]
+
+
+def public_buyer_cases(name, ix=None):
     """Where else the repository holds this vendor's paper: terms a public buyer approved or
-    signed. Counts of named cases and the command that prints them; never a figure. They are
-    read from their own files, which the index does not carry."""
-    key, out = party_key(name), []
-    if not key:
+    signed. Named cases and the command that prints them whole; never a figure. They are read
+    from their own files, which the index does not carry. With the index, each case that was
+    set beside the vendor's corpus record lists what differs and why (public_moves_of)."""
+    out = []
+    if not party_key(name):
         return out
-    data = os.path.dirname(DEFAULT_SIGNED)
+    favours = load_favours() if ix else {}
     for fname, rows, what, script in _PUBLIC_BUYER:
-        hits = [r for r in _load_sidecar(os.path.join(data, fname), rows) if isinstance(r, dict) and any(
-            k and (k == key or k.startswith(key + " ") or key.startswith(k + " "))
-            for k in (party_key(r.get("vendor")), party_key(r.get("supplier"))))]
-        if hits:
-            out.append({"what": what, "cases": len(hits),
-                        "vendor": sorted({str(r.get("vendor")) for r in hits})[0],
-                        "command": f'python3 scripts/{script} show "{sorted({str(r.get("vendor")) for r in hits})[0]}"'})
+        hits = _public_hits(name, fname, rows)
+        if not hits:
+            continue
+        vendor = sorted({str(r.get("vendor")) for r in hits})[0]
+        case = {"what": what, "cases": len(hits), "vendor": vendor,
+                "command": f'python3 scripts/{script} show "{vendor}"'}
+        if ix and rows == "readings":
+            case["agreements"] = [{k: v for k, v in {
+                "title": str(r.get("title") or ""), "buyer": r.get("buyer"), "awarded": r.get("awarded"),
+                "paper": r.get("paper"), "form": r.get("form"), "url": r.get("url"),
+                "compared": bool(r.get("corpus_record")),
+                "same": sum(v == "same" for v in (r.get("against_corpus_record") or {}).values()),
+                "moves": public_moves_of(ix, r, favours)}.items() if v not in (None, "")} for r in hits]
+        elif ix:
+            # a row that is not the default may be redacted or state no figure: only the default is counted
+            case["at_framework_default"] = sum(bool(e.get("default_other")) for e in hits)
+        out.append(case)
     return out
 
 
 def _print_public_buyer(cases):
-    if cases:
-        print("\nPUBLIC-BUYER CASES  the same vendor's paper as a public buyer approved or signed it "
-              "(named cases, never a rate; also on the vendor's workbench page):")
-        for c in cases:
-            print(f"  {c['cases']} × {c['what']}  —  {c['command']}")
+    if not cases:
+        return
+    print("\nPUBLIC-BUYER CASES  the same vendor's paper as a public buyer approved or signed it "
+          "(named cases, never a rate; also on the vendor's workbench page)")
+    print("NOTE  A public buyer's copy differs for several reasons, and only one is the vendor's doing. "
+          "THE VENDOR'S PAPER DIFFERS lists where its own agreement reads differently for this buyer: "
+          "the only kind worth citing, as a pointer to read the quoted text (a public buyer's leverage "
+          "is not yours). NOT A CONCESSION lists what the regulation, the buyer's paper or a thin "
+          "file accounts for.")
+    for c in cases:
+        if "agreements" not in c:
+            extra = (f"; {c['at_framework_default']} keep the framework's default cap"
+                     if "at_framework_default" in c else "")
+            print(f"\n  {c['cases']} × {c['what']}{extra}  —  {c['command']}")
+            continue
+        for g in c["agreements"]:
+            bits = [x for x in (g.get("buyer") and f"buyer: {g['buyer']}", g.get("awarded") and f"awarded {g['awarded']}",
+                                g.get("paper") and f"{g['paper']} paper", g.get("form")) if x]
+            print(f"\n  {c['what']} — {g.get('title') or c['vendor']}" + (f"  [{'; '.join(bits)}]" if bits else ""))
+            if not g["compared"]:
+                print("    no opening paper in the corpus to set it beside")
+                continue
+            cite = [m for m in g["moves"] if m["basis"] == "vendor-paper"]
+            if not g["moves"]:
+                print(f"    reads as the opening paper on all {g['same']} terms compared")
+            if cite:
+                print("    THE VENDOR'S PAPER DIFFERS")
+                for m in cite:
+                    d = {"toward-customer": " — toward the customer", "toward-vendor": " — toward the vendor"}.get(
+                        m.get("direction"), "")
+                    print(f"      {m['label']}: opening {m['opening']} -> here {m['public']}{d}")
+                    if m.get("quote"):
+                        print(f"          \"{_clip(m['quote'], 200)}\"")
+            rest = [m for m in g["moves"] if m["basis"] != "vendor-paper"]
+            if rest:
+                print("    NOT A CONCESSION")
+                for basis in _BASIS_ORDER[1:]:
+                    labels = [m["label"] for m in rest if m["basis"] == basis]
+                    if labels:
+                        print(f"      {_BASIS_SHORT[basis]}: {'; '.join(labels)}")
+        print(f"    the whole reading: {c['command']}")
 
 
 def cmd_vendor(ix, term, as_json=False):
@@ -3228,17 +3334,18 @@ def cmd_vendor(ix, term, as_json=False):
         if as_json:
             emit_json({"command": "vendor", "term": term, "gate": "NO_MATCH",
                               "did_you_mean": near, "signed_matches": signed,
-                              "public_buyer_cases": public_buyer_cases(term)})
+                              "public_buyer_cases": public_buyer_cases(term, ix)})
             return 2
         print(f"NO MATCH: no vendor named '{term}' among the {len(vendor_names(ix))} in the corpus. "
               "No claim can be made about this vendor's public opening paper from the index.")
-        _print_public_buyer(public_buyer_cases(term))
+        _print_public_buyer(public_buyer_cases(term, ix))
         if len(keys) > 1:
             print(f"Signed agreements name several parties matching it — name one: {'; '.join(signed)}")
         if near:
             print(f"DID YOU MEAN  {'; '.join(near)}")
         return 2
     payload = build_vendor_payload(ix, corpus[0])
+    payload["public_buyer_cases"] = public_buyer_cases(payload["vendor"], ix)
     if as_json:
         emit_json(payload)
         return 0
@@ -3289,7 +3396,7 @@ def cmd_vendor(ix, term, as_json=False):
     if payload["as_buyer"]:
         print("\nAS A BUYER  agreements this company signed as the customer: "
               + "; ".join(g["agreement"] for g in payload["as_buyer"]))
-    _print_public_buyer(public_buyer_cases(payload["vendor"]))
+    _print_public_buyer(payload["public_buyer_cases"])
     return 0
 
 
@@ -3312,8 +3419,28 @@ def build_moves_payload(ix):
                 {k: v for k, v in (r | {"agreement": g["agreement"], "vendor": name,
                                         "year": g.get("year")}).items()
                  if k not in ("field", "position", "label") and v is not None})
+    # the public-buyer readings set beside a corpus record (GSA, G-Cloud, UK contracts), kept
+    # apart from the signed cases and sorted by WHY they differ: see PUBLIC_BASIS
+    public_read = 0
+    for fname, rows, what, _script in _PUBLIC_BUYER:
+        if rows != "readings":
+            continue
+        for r in _load_sidecar(os.path.join(os.path.dirname(DEFAULT_SIGNED), fname), rows):
+            if not isinstance(r, dict) or r.get("corpus_record") not in names:
+                continue
+            public_read += 1
+            for m in public_moves_of(ix, r, favours):
+                if "position" not in m:
+                    continue
+                f = fields.setdefault(m["position"], {"position": m["position"], "label": m["label"], "cases": []})
+                f.setdefault("public_buyer_cases", []).append(
+                    {k: v for k, v in (m | {"vendor": r["corpus_record"], "what": what,
+                                            "buyer": r.get("buyer")}).items()
+                     if k not in ("field", "position", "label") and v is not None})
     return {"command": "moves", "built": str(ix.get("built")), "note": OPENING_CAVEAT,
-            "agreements_read": linked, "fields": sorted(fields.values(), key=lambda f: f["label"])}
+            "agreements_read": linked, "public_buyer_readings": public_read,
+            "public_buyer_basis": PUBLIC_BASIS,
+            "fields": sorted(fields.values(), key=lambda f: f["label"])}
 
 
 def cmd_moves(ix, as_json=False):
@@ -3324,6 +3451,10 @@ def cmd_moves(ix, as_json=False):
     print("MOVES  where a signed agreement differs from the same vendor's public opening paper")
     print(f"NOTE  {d['note']}")
     print(f"Agreements with an opening paper to compare: {'; '.join(d['agreements_read']) or 'none'}")
+    print(f"PUBLIC BUYERS  {d['public_buyer_readings']} readings of a vendor's paper as a public buyer approved or "
+          "signed it are listed under each term, apart from the agreements above and by why they differ. "
+          "Only a difference in the vendor's own paper is worth citing; one the federal rule, the buyer's "
+          "paper or a thin file accounts for is named as NOT A CONCESSION.")
     for f in d["fields"]:
         print(f"\n{f['label']}  ({f['position']})")
         for c in f["cases"]:
@@ -3333,6 +3464,21 @@ def cmd_moves(ix, as_json=False):
             print(f"  {c['agreement']}{yr}: opening {c['opening']} -> signed {c['signed']}{dr}")
             if c.get("signed_quote"):
                 print(f"      \"{c['signed_quote']}\"")
+        pub = f.get("public_buyer_cases") or []
+        own = [c for c in pub if c["basis"] == "vendor-paper"]
+        if own:
+            print("  PUBLIC BUYERS, the vendor's own paper differs:")
+            for c in own:
+                dr = {"toward-customer": " — toward the customer", "toward-vendor": " — toward the vendor"}.get(
+                    c.get("direction"), "")
+                who = c["vendor"] + (f" × {c['buyer']}" if c.get("buyer") else "") + f" ({c['what']})"
+                print(f"    {who}: opening {c['opening']} -> here {c['public']}{dr}")
+                if c.get("quote"):
+                    print(f"        \"{_clip(c['quote'], 200)}\"")
+        for basis in _BASIS_ORDER[1:]:
+            who = sorted({c["vendor"] for c in pub if c["basis"] == basis})
+            if who:
+                print(f"  NOT A CONCESSION, {_BASIS_SHORT[basis]}: {'; '.join(who)}")
     return 0
 
 

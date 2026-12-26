@@ -5,6 +5,27 @@ figures that moved. The canonical current version is the one named in `SKILL.md`
 name two working files, `references/corpus-roadmap.md` and `references/corpus-candidates.md`,
 that were not published; the candidates table in `README.md` carries their conclusions.
 
+- **v0.46.0** (2026-12-26) — public-buyer cases in the counterparty view, sorted by why they
+  differ. No count, gate or call moved; the index and the readings files are untouched.
+
+  - `vendor NAME` printed a count of its public-buyer cases and the command that shows them.
+    It now prints each case (the GSA-approved agreement, G-Cloud 15 terms, a contract signed
+    with a UK public body) with the terms that differ from the vendor's public paper, quoted.
+    G-Cloud order forms stay a count, with how many keep the framework's default cap.
+  - Every difference carries a basis, from what the readings files already record:
+    `vendor-paper` (the vendor's own agreement reads differently for this buyer: the only kind
+    worth citing, and a pointer to the quoted text), `rule` (GSAR 552.212-4(w), which binds
+    every supplier), `buyer-paper` (a UK framework's or buyer's terms sit above the vendor's)
+    and `not-in-file` (a customer protection absent with no quote behind it). The last three
+    print under NOT A CONCESSION. The workbench already drew these lines; the command line
+    did not.
+  - `moves` lists the 61 public-buyer readings under each term, apart from the signed
+    agreements: differences in the vendor's own paper in full, the rest as the vendors named
+    under each reason. `--json` carries `public_buyer_cases` per field and on `vendor`.
+  - Not done: a State's signed agreement (Texas DIR, Virginia VITA) is still listed as
+    signed, with no mark for a term the State's own law requires. Nothing in the files
+    records that, and it is not inferred.
+
 - **v0.45.0** (2026-12-26) — retrieval and value checks: five places where a plain phrasing
   reached the wrong answer or none. No count, gate or call moved; the index is untouched.
 

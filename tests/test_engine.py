@@ -1019,7 +1019,13 @@ class VendorView(unittest.TestCase):
             self.assertFalse({"share", "rate", "count", "n"} & set(f))
             for c in f["cases"]:
                 self.assertIn(c["agreement"], d["agreements_read"])
-        self.assertNotIn("%", run("moves")[1])
+        # no rate anywhere in the command's own words; a quoted clause may carry one of its own
+        # ("5% Innovation Index" in a public buyer's copy), and that is the vendor's text
+        said = [ln for ln in run("moves")[1].splitlines() if not ln.lstrip().startswith('"')]
+        self.assertNotIn("%", "\n".join(said))
+        for f in d["fields"]:
+            for c in f.get("public_buyer_cases", []):
+                self.assertFalse({"share", "rate", "count", "n"} & set(c))
 
     def test_cli_resolution(self):
         rc, out = run("vendor", "salesforce")

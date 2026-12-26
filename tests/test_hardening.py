@@ -211,6 +211,54 @@ class AsALawyerTypesIt(unittest.TestCase):
         code, out = run(Q, "vendor", "snowflake", "--json")
         self.assertTrue(json.loads(out).get("public_buyer_cases"))
 
+    def test_a_public_buyers_copy_says_why_it_differs(self):
+        ix = qm.load_index(qm.DEFAULT_INDEX)
+        fav = {"vendor-auto-renewal": "vendor", "vendor-vendor-ip-indemnity": "customer",
+               "vendor-arbitration": "vendor"}
+        r = {"federal_rule": ["auto_renewal"], "fields": {"arbitration": {"status": "absent"}},
+             "against_corpus_record": {"auto_renewal": "moved: present -> absent",
+                                       "vendor_ip_indemnity": "moved: present -> absent",
+                                       "arbitration": "moved: present -> absent",
+                                       "cap_basis": "moved: fees-lookback -> other",
+                                       "liability_cap": "same"}}
+        got = {m["field"]: m for m in qm.public_moves_of(ix, r, fav)}
+        self.assertEqual(set(got), {"auto_renewal", "vendor_ip_indemnity", "arbitration", "cap_basis"})
+        self.assertEqual(got["auto_renewal"]["basis"], "rule")              # the regulation, never directed
+        self.assertNotIn("direction", got["auto_renewal"])
+        self.assertEqual(got["vendor_ip_indemnity"]["basis"], "not-in-file")  # a protection merely missing
+        self.assertEqual(got["arbitration"]["basis"], "vendor-paper")
+        self.assertEqual(got["arbitration"]["direction"], "toward-customer")
+        self.assertEqual(got["cap_basis"]["basis"], "vendor-paper")          # a different form: no direction
+        self.assertNotIn("direction", got["cap_basis"])
+        # on a framework's or the buyer's paper nothing is credited to the vendor
+        uk = {m["field"]: m for m in qm.public_moves_of(ix, r | {"federal_rule": [], "paper": "framework"}, fav)}
+        self.assertEqual({m["basis"] for m in uk.values()}, {"buyer-paper", "not-in-file"})
+        self.assertFalse(any("direction" in m for m in uk.values()))
+        # every reading in the files sorts into a known basis, and the federal fields are never 'the vendor's'
+        for fname in ("vendor-gsa-readings.yaml", "vendor-gcloud-readings.yaml", "vendor-uk-readings.yaml"):
+            for rd in qm._load_sidecar(os.path.join(ROOT, "data", fname), "readings"):
+                for m in qm.public_moves_of(ix, rd, qm.load_favours()):
+                    self.assertIn(m["basis"], qm.PUBLIC_BASIS, (fname, rd["vendor"]))
+                    if m["field"] in (rd.get("federal_rule") or []):
+                        self.assertEqual(m["basis"], "rule", (fname, rd["vendor"]))
+
+    def test_the_vendor_view_and_moves_print_the_public_buyer_cases(self):
+        code, out = run(Q, "vendor", "Salesforce")
+        self.assertEqual(code, 0)
+        tail = out[out.index("PUBLIC-BUYER CASES"):]
+        self.assertIn("THE VENDOR'S PAPER DIFFERS", tail)
+        self.assertIn("federal rule, every supplier: Auto-renewal", tail)
+        self.assertLess(tail.index("THE VENDOR'S PAPER DIFFERS"), tail.index("NOT A CONCESSION"))
+        d = json.loads(run(Q, "vendor", "Salesforce", "--json")[1])
+        gsa = next(c for c in d["public_buyer_cases"] if "agreements" in c)["agreements"][0]
+        self.assertTrue(gsa["compared"] and gsa["moves"])
+        m = json.loads(run(Q, "moves", "--json")[1])
+        self.assertGreater(m["public_buyer_readings"], 0)
+        arb = next(f for f in m["fields"] if f["position"] == "vendor-arbitration")
+        self.assertTrue(all(c["basis"] in qm.PUBLIC_BASIS for c in arb["public_buyer_cases"]))
+        text = run(Q, "moves")[1]
+        self.assertIn("NOT A CONCESSION, federal rule, every supplier:", text)
+
     def test_brief_is_shorter_and_keeps_the_figures_and_the_warning(self):
         pid = "cuad-cap-on-liability"
         _, full = run(Q, "query", pid)

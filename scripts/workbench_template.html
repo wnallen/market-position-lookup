@@ -886,9 +886,14 @@ function matchCategory(x, raw) {
   want = want.replace(/\s+law$/, "") || want;
   if (has(T.formulation_aliases, want)) want = T.formulation_aliases[want];
   var keys = Object.keys(x.counts).sort(function (a, b) { return x.counts[b] - x.counts[a] || (a < b ? -1 : 1); });
-  var lit = want.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), c = keys.filter(function (k) { return k.toLowerCase() === want; });
-  if (!c.length) { var whole = new RegExp("(^|[^a-z0-9])" + lit + "(?![a-z0-9])"); c = keys.filter(function (k) { return whole.test(k.toLowerCase()); }); }
-  if (!c.length && want.length >= 3) { var start = new RegExp("(^|[^a-z0-9])" + lit); c = keys.filter(function (k) { return start.test(k.toLowerCase()); }); }
+  /* labels are hyphenated ("12-months-fees") and people type spaces ("12 months"): a hyphen is not a difference */
+  want = want.replace(/-/g, " ");
+  var plain = function (k) { return k.toLowerCase().replace(/-/g, " "); };
+  var lit = want.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), c = keys.filter(function (k) { return plain(k) === want; });
+  /* a label that BEGINS with the phrase is the one meant: "12 months" is "12-months-fees", not "under-12-months-fees" */
+  if (!c.length) { var begins = new RegExp("^" + lit + "(?![a-z0-9])"), b = keys.filter(function (k) { return begins.test(plain(k)); }); if (b.length === 1) c = b; }
+  if (!c.length) { var whole = new RegExp("(^|[^a-z0-9])" + lit + "(?![a-z0-9])"); c = keys.filter(function (k) { return whole.test(plain(k)); }); }
+  if (!c.length && want.length >= 3) { var start = new RegExp("(^|[^a-z0-9])" + lit); c = keys.filter(function (k) { return start.test(plain(k)); }); }
   if (c.length !== 1) return { err: c.length ? "Matches several formulations: " + c.slice(0, 5).join("; ") : "No formulation in this breakdown matches." };
   var cnt = x.counts[c[0]], rank = keys.map(function (k) { return x.counts[k]; }).indexOf(cnt) + 1;
   return { key: c[0], count: cnt, share: cnt / x.n, rank: rank, of: keys.length };

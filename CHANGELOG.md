@@ -5,6 +5,30 @@ figures that moved. The canonical current version is the one named in `SKILL.md`
 name two working files, `references/corpus-roadmap.md` and `references/corpus-candidates.md`,
 that were not published; the candidates table in `README.md` carries their conclusions.
 
+- **v0.45.0** (2026-12-26) — retrieval and value checks: five places where a plain phrasing
+  reached the wrong answer or none. No count, gate or call moved; the index is untouched.
+
+  - A term that is one corpus's label word for word no longer returns that corpus alone. The
+    other lenses on the same provision (`data/concepts.yaml`) that the term also names come
+    with it, as LENSES: "termination for convenience" showed CUAD's 35.9% and now shows it
+    beside the vendors' paper (46.7%) and the 2022-onward signed agreements (62.2%). 38 terms
+    change this way (17 CUAD labels, 12 MAUD, 8 ContractNLI hypotheses, the vendor cap basis).
+    `brief` and `check` need one position and are unchanged: a row still starts from the
+    named position and follows its one closer-fit lens where the figure defers to it.
+  - "audit of fees", "fee audit", "financial audit" reach the books-and-records audit
+    (`cuad-audit-rights`, `edgar-ex10-audit-rights`). They reached the security audit right,
+    whose definition names a fee audit only to exclude it.
+  - "lock-in" and "vendor lock-in" list transition assistance, return of data at exit and the
+    renewal price cap and ask which was meant. They reached the price cap alone, through the
+    word "lock" in its alias "price lock".
+  - `vendor NAME` matches a name from the start of one of its words, never from inside one:
+    "Box" returned Dropbox's paper and is now NO MATCH; "Sales" still reaches Salesforce.
+  - `check` and `brief` match a typed formulation to a hyphenated label ("12 months" is
+    `12-months-fees`; a label that begins with the phrase wins over one that contains it),
+    and a bare number goes to the magnitude where a term reaches a magnitude and a
+    formulation ("uptime=99.9" is the percentage). The workbench's number box matches labels
+    the same way.
+
 - **v0.44.2** (2026-12-25) — workbench: seven fixes to the v0.44.0 pages, found by rendering
   them at phone and desktop widths. No count, gate or call moved; the index is untouched.
 

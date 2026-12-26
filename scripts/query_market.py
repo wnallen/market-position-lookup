@@ -1026,7 +1026,7 @@ def print_gap(ix, term, gap):
 OWN_WORDS = {"gsa-csa-2026": ("gsa", "federal")}
 
 
-def resolve(ix, term, context=None):
+def resolve(ix, term, context=None, lenses=True):
     positions = ix["positions"]
     if term in positions:
         return [term]
@@ -1041,8 +1041,23 @@ def resolve(ix, term, context=None):
     # should not go ambiguous merely because longer descriptions contain it
     exact = [pid for pid, p in positions.items()
              if str(p.get("short_description", "")).lower() == t]
-    if len(exact) == 1:
+    if len(exact) == 1 and not lenses:
+        # a deal-sheet row or a value check needs ONE position: the named one, from which
+        # `brief` follows a closer-fit lens where the figure defers to it
         return exact
+    if len(exact) == 1:
+        # ...and the other lenses on the same provision (data/concepts.yaml) that the term also
+        # names come with it: 'termination for convenience' is CUAD's label word for word, but
+        # the signed-agreement and vendor lenses measure the same thing and must not be hidden
+        # behind the corpus that happens to use the phrase as its title
+        al = load_aliases()
+
+        def also_named(o):
+            aliases = al.get(o) if isinstance(al.get(o), list) else []
+            return (_phrase_in(tn, _norm(positions[o].get("short_description", "")))
+                    or any(t == str(a).lower().strip() for a in aliases))
+
+        return exact + [o for o in concept_siblings(ix, exact[0]) if o in positions and also_named(o)]
     hits = [pid for pid, p in positions.items()
             if tn and (_phrase_in(tn, _norm(p.get("short_description", "")))
                        or _phrase_in(tn, _norm(p.get("hypothesis", "")))
@@ -2282,12 +2297,20 @@ def match_formulation(keys, raw):
         exact = [k for k in keys if k.lower().replace("-", " ") == want.replace("-", " ")]
     if exact:
         return exact
+    # labels are hyphenated ('12-months-fees') and people type spaces ('12 months')
+    want = want.replace("-", " ")
+    plain = {k: k.lower().replace("-", " ") for k in keys}
     whole = re.compile(r"(?<![a-z0-9])" + re.escape(want) + r"(?![a-z0-9])")
-    hit = [k for k in keys if whole.search(k.lower())]
+    # a label that BEGINS with the phrase is the one meant: '12 months' is '12-months-fees',
+    # not 'under-12-months-fees', which merely contains it
+    begins = [k for k in keys if whole.match(plain[k])]
+    if len(begins) == 1:
+        return begins
+    hit = [k for k in keys if whole.search(plain[k])]
     if hit or len(want) < 3:
         return hit
     start = re.compile(r"(?<![a-z0-9])" + re.escape(want))
-    return [k for k in keys if start.search(k.lower())]
+    return [k for k in keys if start.search(plain[k])]
 
 
 PLACE_READS = {
@@ -2352,6 +2375,17 @@ def _prefer_kinds(ix, hits, prefer_kinds):
     return hits
 
 
+def value_kinds(raw_value):
+    """The kinds of position a proposed value can be tested against, most likely first: a bare
+    number ('99.9', '45 days') is a question for a magnitude, so where a term reaches a
+    magnitude and a formulation ('uptime': the percentage, and what the SLA obliges) the
+    magnitude answers; anything else, and a number no magnitude takes, tries both."""
+    both = ("distribution", "categorical")
+    if raw_value is not None and re.match(r"\s*[0-9]", str(raw_value)):
+        return (("distribution",), both)
+    return (both,)
+
+
 def _no_match(ix, term):
     gap = known_gap(ix, term)
     if gap:
@@ -2362,7 +2396,7 @@ def _no_match(ix, term):
 def resolve_one(ix, term, prefer_kinds=None):
     """(pid, None) on a unique resolution, else (None, {'gate': ..., ...}). prefer_kinds
     narrows an ambiguous hit list to the kinds a command can use (check wants magnitudes)."""
-    hits = [h for h in resolve(ix, term) if not is_census(ix, ix["positions"][h])]
+    hits = [h for h in resolve(ix, term, lenses=False) if not is_census(ix, ix["positions"][h])]
     hits = _prefer_kinds(ix, hits, prefer_kinds)
     if not hits:
         return None, _no_match(ix, term)
@@ -2389,7 +2423,7 @@ def resolve_issue(ix, term, stratum="all", prefer_kinds=None, context=None):
     Lenses that can each state a figure stay AMBIGUOUS: which one fits the deal is the user's
     call, and the error names the contexts that would settle it."""
     notes = {}
-    hits = [h for h in resolve(ix, term, context) if not is_census(ix, ix["positions"][h])]
+    hits = [h for h in resolve(ix, term, context, lenses=False) if not is_census(ix, ix["positions"][h])]
     hits, note = narrow_to_context(ix, hits, term, context)
     if note:
         notes["context_note"] = note
@@ -2436,7 +2470,10 @@ def other_lenses_with_a_figure(ix, pid):
 
 
 def build_check_payload(ix, term, raw_value, stratum):
-    pid, err = resolve_one(ix, term, prefer_kinds=("distribution", "categorical"))
+    for kinds in value_kinds(raw_value):
+        pid, err = resolve_one(ix, term, prefer_kinds=kinds)
+        if pid and ix["positions"][pid]["kind"] in kinds:
+            break
     base = {"command": "check", "term": term, "value": raw_value, "stratum": stratum}
     if err:
         return base | err, (2 if err["gate"] == "NO_MATCH" else 3)
@@ -2564,8 +2601,10 @@ def build_brief_payload(ix, asks, resists, context=None):
         for spec in specs:
             term, stratum, value = parse_issue(spec)
             row = {"input": spec, "posture": posture, "stratum": stratum}
-            pid, err, notes = resolve_issue(ix, term, stratum, context=context,
-                                            prefer_kinds=("distribution", "categorical") if value else None)
+            for kinds in (value_kinds(value) if value else (None,)):
+                pid, err, notes = resolve_issue(ix, term, stratum, context=context, prefer_kinds=kinds)
+                if pid and (not kinds or ix["positions"][pid]["kind"] in kinds):
+                    break
             row |= notes
             if err:
                 rows.append(row | err)
@@ -2894,9 +2933,13 @@ def resolve_vendor(ix, term):
     exact = [n for n in names if n.lower() == t]
     # initials reach the names people abbreviate ("aws", "gcp")
     initials = [n for n in names if len(t) > 2 and "".join(w[0] for w in re.findall(r"[a-z0-9]+", n.lower())) == t]
-    corpus = exact or [n for n in names if t and t in n.lower()] or initials
+    # a name is matched from the start of one of its words, never from inside one: 'sales'
+    # reaches Salesforce, but 'box' is not Dropbox - a different company's paper is worse
+    # than NO MATCH
+    starts = re.compile(r"(?<![a-z0-9])" + re.escape(t)) if t else None
+    corpus = exact or [n for n in names if starts and starts.search(n.lower())] or initials
     signed = sorted({str(a.get("vendor")) for a in load_signed()
-                     if a.get("vendor") and t and t in str(a["vendor"]).lower()})
+                     if a.get("vendor") and starts and starts.search(str(a["vendor"]).lower())})
     return corpus, signed
 
 

@@ -153,6 +153,38 @@ class AsALawyerTypesIt(unittest.TestCase):
         self.assertEqual(qm.match_formulation(self.LAW, "any"), [])        # not the end of "Germany"
         self.assertEqual(qm.match_formulation(self.LAW, "Del")[:1], ["Delaware"])
 
+    CAPS = ["12-months-fees", "figure-withheld-or-unstated", "under-12-months-fees",
+            "fees-no-period", "not-fee-based", "over-12-up-to-24-months-fees"]
+
+    def test_a_hyphenated_label_is_matched_by_the_words_typed(self):
+        # '12 months' is the label that begins with it, not the one that merely contains it
+        self.assertEqual(qm.match_formulation(self.CAPS, "12 months"), ["12-months-fees"])
+        self.assertEqual(qm.match_formulation(self.CAPS, "under 12 months"), ["under-12-months-fees"])
+        self.assertEqual(qm.match_formulation(self.CAPS, "24 months"), ["over-12-up-to-24-months-fees"])
+        self.assertEqual(qm.match_formulation(self.CAPS, "not fee based"), ["not-fee-based"])
+        # a phrase two labels carry and neither begins with stays a question
+        self.assertEqual(len(qm.match_formulation(self.CAPS, "months fees")), 3)
+
+    def test_a_number_asks_for_a_magnitude(self):
+        self.assertEqual(qm.value_kinds("99.9")[0], ("distribution",))
+        self.assertEqual(qm.value_kinds("45 days")[0], ("distribution",))
+        self.assertEqual(qm.value_kinds("New York"), (("distribution", "categorical"),))
+        ix = qm.load_index(qm.DEFAULT_INDEX)
+        # 'uptime' reaches the percentage and what the SLA obliges: 99.9 is the percentage
+        d = qm.build_brief_payload(ix, ["uptime=99.9"], [], context="vendor")[0]
+        self.assertEqual(d["rows"][0].get("position"), "vendor-sla-uptime-magnitude")
+        # a number that names a formulation still reaches it
+        c, rc = qm.build_check_payload(ix, "edgar-tech-cap-multiple", "12 months", "all")
+        self.assertEqual((rc, c["gate"], c["matched_value"]), (0, "OK", "12-months-fees"))
+
+    def test_a_vendor_is_not_found_inside_another_vendors_name(self):
+        ix = qm.load_index(qm.DEFAULT_INDEX)
+        self.assertEqual(qm.resolve_vendor(ix, "Box")[0], [])              # not Dropbox
+        self.assertEqual(qm.resolve_vendor(ix, "Dropbox")[0], ["Dropbox"])
+        self.assertEqual(qm.resolve_vendor(ix, "sales")[0], ["Salesforce"])  # the start of a name
+        self.assertEqual(qm.resolve_vendor(ix, "aws")[0], ["Amazon Web Services"])
+        self.assertEqual(len(qm.resolve_vendor(ix, "google")[0]), 2)
+
     def test_a_period_is_read_however_it_is_written(self):
         self.assertEqual(qm.parse_value("2 wks", "days")[0], 14)
         self.assertEqual(qm.parse_value("1,000", "days")[0], 1000)

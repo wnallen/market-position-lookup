@@ -335,10 +335,18 @@ class Cli(unittest.TestCase):
         self.assertLessEqual(len(front["description"]), 1024)
 
     def test_exact_description_and_word_order(self):
-        self.assertIn("POSITION  cuad-non-compete", run("query", "non-compete")[1])
-        # the exact description names CUAD's position; reordered words fall back to a search
-        # that lists every lens on the concept (two since the EDGAR EX-10 corpus) for a choice
-        self.assertIn("POSITION  cuad-audit-rights", run("query", "audit rights")[1])
+        # the exact description is CUAD's title, but the signed-agreement lens measures the same
+        # provision and is listed with it (LENSES, exit 0): one corpus's label does not hide
+        # the others. A deal-sheet row still starts from the named position.
+        for term, pids in (("non-compete", ("cuad-non-compete", "edgar-ex10-non-compete")),
+                           ("audit rights", ("cuad-audit-rights", "edgar-ex10-audit-rights"))):
+            rc, out = run("query", term)
+            self.assertEqual(rc, 0, term)
+            self.assertTrue(out.startswith("LENSES"), term)
+            for pid in pids:
+                self.assertIn(pid, out, term)
+        self.assertEqual(qm.resolve(IX, "audit rights", lenses=False), ["cuad-audit-rights"])
+        # reordered words fall back to a search that lists every lens on the concept for a choice
         rc, out = run("query", "rights audit")
         self.assertEqual(rc, 3)
         self.assertIn("cuad-audit-rights", out)
@@ -347,7 +355,7 @@ class Cli(unittest.TestCase):
     def test_a_lens_that_makes_a_different_call_is_named_up_front(self):
         """A sibling lens in another framing band is named beside the figure, in the payload,
         in the brief and in the page's data, and only where both sides clear the gate."""
-        rc, out = run("query", "audit rights")
+        rc, out = run("query", "cuad-audit-rights")
         self.assertEqual(rc, 0)
         lines = out.splitlines()
         div = [i for i, ln in enumerate(lines) if ln.startswith("LENS DIVERGENCE")]
@@ -356,7 +364,7 @@ class Cli(unittest.TestCase):
         self.assertLess(div[0], next(i for i, ln in enumerate(lines)
                                      if ln.startswith("NEGOTIATION READ")))
         # the same band on both lenses is not a divergence
-        self.assertNotIn("LENS DIVERGENCE", run("query", "non-compete")[1])
+        self.assertNotIn("LENS DIVERGENCE", run("query", "cuad-non-compete")[1])
         self.assertIn("another lens makes a different call",
                       run("brief", "--ask", "termination for convenience")[1])
         # a figure that defers to one closer-fit lens is read from that lens, and the row says so
@@ -1342,9 +1350,10 @@ class Retrieval(unittest.TestCase):
         self.assertTrue(set(d) & FIGURE_KEYS == set())
 
     def test_context_never_changes_a_figure(self):
-        plain = json.loads(run("query", "edgar-ex10-audit-rights", "--json")[1])
-        ctx = json.loads(run("query", "audit rights", "--json", "--context", "signed")[1])
-        self.assertIn("edgar-ex10-audit-rights", ctx.pop("context_note"))
+        # a phrase only CUAD's lens carries: the context finds the signed lens on the same provision
+        plain = json.loads(run("query", "edgar-ex10-early-termination-for-convenience", "--json")[1])
+        ctx = json.loads(run("query", "convenience termination", "--json", "--context", "signed")[1])
+        self.assertIn("edgar-ex10-early-termination-for-convenience", ctx.pop("context_note"))
         self.assertEqual(ctx.pop("context"), "signed")
         self.assertEqual(ctx, plain)
         # every corpus of the bundled index sits in a context, and every context holds a corpus

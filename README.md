@@ -107,9 +107,14 @@ paper into a deal sheet. Signed deals has a grid of the executed agreements, a p
 a side-by-side comparison of up to four, and every recorded difference between a signed
 agreement and the same vendor's opening paper. The grid also carries the GSA-approved
 agreements and UK contracts, tagged by source and filterable; a vendor's page lists them with
-the liability row of each of its G-Cloud order forms. The `vendor` command counts a vendor's
-public-buyer cases and names the command that prints them (also for a vendor the index does
-not hold); the page and the `vendor_gsa.py`, `vendor_uk.py` and `vendor_uk_orderforms.py`
+the liability row of each of its G-Cloud order forms. The `vendor` command prints a vendor's
+public-buyer cases term by term (also for a vendor the index does not hold), and `moves` lists
+them under each term. Each difference says why it differs: the vendor's own paper reads
+differently for that buyer (the only kind worth citing), or it is NOT A CONCESSION: the
+federal rule that binds every supplier, the buyer's or framework's own paper, or a customer
+protection missing from a thin file with no quote behind it. A State's signed term is marked
+STATE'S LAW where the text recorded for it names the State's own law, with the phrase found,
+and each G-Cloud order form's stated cap is printed; the page and the `vendor_gsa.py`, `vendor_uk.py` and `vendor_uk_orderforms.py`
 `show` commands print the cases themselves. Paste an issues list to match it to the index
 in one pass: a line may be a provision's name or a sentence from your notes ("Vendor may
 suspend service without notice"), and may carry its own number or formulation ("Auto-renewal /

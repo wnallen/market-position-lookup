@@ -211,6 +211,97 @@ class AsALawyerTypesIt(unittest.TestCase):
         code, out = run(Q, "vendor", "snowflake", "--json")
         self.assertTrue(json.loads(out).get("public_buyer_cases"))
 
+    def test_a_public_buyers_copy_says_why_it_differs(self):
+        ix = qm.load_index(qm.DEFAULT_INDEX)
+        fav = {"vendor-auto-renewal": "vendor", "vendor-vendor-ip-indemnity": "customer",
+               "vendor-arbitration": "vendor"}
+        r = {"federal_rule": ["auto_renewal"], "fields": {"arbitration": {"status": "absent"}},
+             "against_corpus_record": {"auto_renewal": "moved: present -> absent",
+                                       "vendor_ip_indemnity": "moved: present -> absent",
+                                       "arbitration": "moved: present -> absent",
+                                       "cap_basis": "moved: fees-lookback -> other",
+                                       "liability_cap": "same"}}
+        got = {m["field"]: m for m in qm.public_moves_of(ix, r, fav)}
+        self.assertEqual(set(got), {"auto_renewal", "vendor_ip_indemnity", "arbitration", "cap_basis"})
+        self.assertEqual(got["auto_renewal"]["basis"], "rule")              # the regulation, never directed
+        self.assertNotIn("direction", got["auto_renewal"])
+        self.assertEqual(got["vendor_ip_indemnity"]["basis"], "not-in-file")  # a protection merely missing
+        self.assertEqual(got["arbitration"]["basis"], "vendor-paper")
+        self.assertEqual(got["arbitration"]["direction"], "toward-customer")
+        self.assertEqual(got["cap_basis"]["basis"], "vendor-paper")          # a different form: no direction
+        self.assertNotIn("direction", got["cap_basis"])
+        # on a framework's or the buyer's paper nothing is credited to the vendor
+        uk = {m["field"]: m for m in qm.public_moves_of(ix, r | {"federal_rule": [], "paper": "framework"}, fav)}
+        self.assertEqual({m["basis"] for m in uk.values()}, {"buyer-paper", "not-in-file"})
+        self.assertFalse(any("direction" in m for m in uk.values()))
+        # every reading in the files sorts into a known basis, and the federal fields are never 'the vendor's'
+        for fname in ("vendor-gsa-readings.yaml", "vendor-gcloud-readings.yaml", "vendor-uk-readings.yaml"):
+            for rd in qm._load_sidecar(os.path.join(ROOT, "data", fname), "readings"):
+                for m in qm.public_moves_of(ix, rd, qm.load_favours()):
+                    self.assertIn(m["basis"], qm.PUBLIC_BASIS, (fname, rd["vendor"]))
+                    if m["field"] in (rd.get("federal_rule") or []):
+                        self.assertEqual(m["basis"], "rule", (fname, rd["vendor"]))
+
+    def test_the_vendor_view_and_moves_print_the_public_buyer_cases(self):
+        code, out = run(Q, "vendor", "Salesforce")
+        self.assertEqual(code, 0)
+        tail = out[out.index("PUBLIC-BUYER CASES"):]
+        self.assertIn("THE VENDOR'S PAPER DIFFERS", tail)
+        self.assertIn("federal rule, every supplier: Auto-renewal", tail)
+        self.assertLess(tail.index("THE VENDOR'S PAPER DIFFERS"), tail.index("NOT A CONCESSION"))
+        d = json.loads(run(Q, "vendor", "Salesforce", "--json")[1])
+        gsa = next(c for c in d["public_buyer_cases"] if "agreements" in c)["agreements"][0]
+        self.assertTrue(gsa["compared"] and gsa["moves"])
+        m = json.loads(run(Q, "moves", "--json")[1])
+        self.assertGreater(m["public_buyer_readings"], 0)
+        arb = next(f for f in m["fields"] if f["position"] == "vendor-arbitration")
+        self.assertTrue(all(c["basis"] in qm.PUBLIC_BASIS for c in arb["public_buyer_cases"]))
+        text = run(Q, "moves")[1]
+        self.assertIn("NOT A CONCESSION, federal rule, every supplier:", text)
+
+    def test_a_states_law_is_marked_only_where_the_recorded_text_names_it(self):
+        dep = {"topic": "Dispute resolution", "what": "Disputes follow the Texas Government Code Chapter 2260 process, "
+               "with no arbitration clause; immunity is preserved.", "quote": "no state agency waives any immunity"}
+        self.assertEqual(qm.law_cited(dep), "Texas Government Code Chapter 2260")   # the instrument before the word
+        self.assertEqual(qm.law_cited({"quote": "no state agency waives any immunity"}), "immunity")
+        self.assertIsNone(qm.law_cited({"topic": "Cap", "what": "The cap is twice the order value.", "quote": "two times"}))
+        a = {"departures": [dep, {"topic": "Liability limits", "what": "The exclusion of consequential damages applies "
+                                  "only so far as the Constitution of the State of Texas allows.", "quote": ""}]}
+        self.assertEqual(qm.state_law_for(a, "arbitration")["cited"], "Texas Government Code Chapter 2260")
+        self.assertIsNone(qm.state_law_for(a, "cap_basis"))        # a law beside the cap does not tie the cap
+        self.assertIsNone(qm.state_law_for(a, "class_action_waiver"))
+        self.assertIsNone(qm.state_law_for(a | {"filing": {"filed": "2024"}}, "arbitration"))   # never a private deal
+        # every mark in the shipped file is a phrase standing in the text recorded for that departure,
+        # and the set of scored fields so marked is the reviewed one
+        ix, marked = qm.load_index(qm.DEFAULT_INDEX), set()
+        for ag in qm.load_signed():
+            for d in ag.get("departures") or []:
+                c = qm.law_cited(d)
+                if c and not ag.get("filing"):
+                    self.assertIn(c, f"{d.get('quote', '')} {d.get('what', '')}", ag["agreement"])
+            marked |= {(ag["agreement"], f) for f in (ag.get("fields") or {}) if qm.state_law_for(ag, f)}
+            self.assertFalse(ag.get("filing") and any(r.get("state_law") for r in qm.signed_against_opening(
+                ix, ag, ag.get("corpus_vendor"), qm.load_favours())["moved"]), ag["agreement"])
+        self.assertEqual(marked, {("Texas DIR × Amazon Web Services (DIR-CPO-5172)", "arbitration"),
+                                  ("Texas DIR × Oracle (DIR-CPO-5439)", "arbitration")})
+        out = run(Q, "vendor", "Amazon Web Services")[1]
+        self.assertIn("STATE'S LAW", out)
+        self.assertIn("TIED TO THE STATE'S LAW OR SOVEREIGN POSITION", out)
+        self.assertIn("STATE'S LAW", run(Q, "moves")[1])
+
+    def test_order_form_caps_are_printed_as_stated(self):
+        ix = qm.load_index(qm.DEFAULT_INDEX)
+        self.assertEqual(qm._limb({"pct": [125], "gbp": [500000]}), "125% of charges / £500,000")
+        self.assertEqual(qm._limb({"pct": [], "gbp": []}), "")
+        case = next(c for c in qm.public_buyer_cases("Microsoft", ix) if "order_forms" in c)
+        self.assertEqual(len(case["order_forms"]), case["cases"])
+        dates = [e["awarded"] for e in case["order_forms"]]
+        self.assertEqual(dates, sorted(dates, reverse=True))                # newest first
+        self.assertFalse(any({"share", "rate"} & set(e) for e in case["order_forms"]))
+        out = run(Q, "vendor", "Microsoft")[1]
+        self.assertIn("state their own cap", out)
+        self.assertIn("% of charges", out)
+
     def test_brief_is_shorter_and_keeps_the_figures_and_the_warning(self):
         pid = "cuad-cap-on-liability"
         _, full = run(Q, "query", pid)

@@ -2978,6 +2978,56 @@ def _agreement_head(a):
             "source": "sec-exhibit" if f else "procurement-record"}
 
 
+# A State's signed agreement differs from a vendor's public paper partly because the State's own
+# law leaves it no choice. Nothing here decides what a State's law requires: a departure is
+# marked only where the text RECORDED for it (the quoted clause, or the reader's note of what
+# the clause does) itself names a constitution, a code, a public-records act, immunity, an
+# appropriation, the Attorney General or the State Auditor. The phrase found is shown, so the
+# mark can be checked against the agreement. No mark means no such words were recorded, not
+# that the term was freely given.
+_LAW_CITED = (re.compile(           # a named instrument first, then a sovereign position
+    r"Constitution(?: and the laws)? of the State of \w+|\w+ constitutional and statutory law"
+    r"|(?:Texas )?Gov(?:ernment|['’]t) Code(?: [Cc]h(?:apter|\.) ?\d+)?|(?:Section [\d.-]+ of the )?Code of Virginia"
+    r"|\d+ TAC §+ ?[\d.]+|(?:Texas )?Public Information Act|Freedom of Information Act"),
+    re.compile(r"[Ii]mmunity|not appropriated|Attorney General|State Auditor['’]s Office"))
+
+# which recorded departures speak to a scored field: the field's own word must be in the
+# departure's topic or note. Narrow on purpose: a cap is tied to a law only by a departure
+# about the cap, not by one about the damages exclusion beside it.
+_FIELD_IN_DEPARTURE = {
+    "arbitration": r"arbitrat", "class_action_waiver": r"class action",
+    "auto_renewal": r"auto-?renew|automatically renew",
+    "unilateral_amendment": r"cannot change|unilateral|no changes to",
+    "customer_tfc": r"for convenience|terminate for any reason",
+    "liability_cap": r"\bcap\b", "cap_basis": r"\bcap\b", "cap_lookback_months": r"\bcap\b",
+    "liability_supercap": r"super-?cap", "publicity_rights": r"logo|press release|publicis",
+    "governing_law": r"governing[- ]law", "dpa_available": r"data processing",
+}
+
+
+def law_cited(departure):
+    """The phrase in a recorded departure that names the State's law or sovereign position, or None."""
+    text = " ".join(str(departure.get(k) or "") for k in ("quote", "what"))
+    for pat in _LAW_CITED:
+        m = pat.search(text)
+        if m:
+            return m.group(0)
+    return None
+
+
+def state_law_for(a, field):
+    """{cited, departure} where a recorded departure about this field names the State's law."""
+    pat = _FIELD_IN_DEPARTURE.get(field)
+    if not pat or a.get("filing"):
+        return None
+    for d in a.get("departures") or []:
+        if re.search(pat, f"{d.get('topic', '')} {d.get('what', '')}", re.I):
+            cited = law_cited(d)
+            if cited:
+                return {"cited": cited, "departure": str(d.get("topic") or "")}
+    return None
+
+
 def signed_against_opening(ix, a, name, favours):
     """One signed agreement beside the same vendor's opening paper, field by field. `moved`
     lists fields where the two differ and both are readable; direction is given only for
@@ -3003,9 +3053,16 @@ def signed_against_opening(ix, a, name, favours):
             if side and {opening, signed} == {"present", "absent"}:
                 gained = "customer" if (signed == "present") == (side == "customer") else "vendor"
                 row["direction"] = "toward-" + gained
+            law = state_law_for(a, field)
+            if law:
+                row["state_law"] = law
             out["moved"].append(row)
     for src, dst in (("departures", "departures"), ("notable_terms", "notable_terms")):
         rows = [{k: str(r[k]) for k in ("topic", "what", "quote") if r.get(k)} for r in a.get(src) or []]
+        if src == "departures" and not a.get("filing"):
+            for row, r in zip(rows, a.get(src) or []):
+                if law_cited(r):
+                    row["law_cited"] = law_cited(r)
         if rows:
             out[dst] = rows
     return out
@@ -3146,9 +3203,17 @@ def _vendor_fig(r):
     return "market: no placement available"
 
 
+def _state_law_line(law):
+    return (f"STATE'S LAW  the recorded text ties this to the State's law or sovereign position (\"{law['cited']}\", "
+            f"under \"{law['departure']}\"): not a concession a commercial buyer can cite")
+
+
 def _print_signed(payload):
     for g in payload.get("signed") or []:
         tag = "SEC-filed exhibit" if g["source"] == "sec-exhibit" else "public procurement record"
+        if g["source"] != "sec-exhibit":
+            tag += {"vendor-negotiated": ", the vendor's paper as negotiated", "buyer-paper": ", the buyer's paper",
+                    "buyer-master": ", the buyer's master"}.get(g.get("kind"), "")
         yr = f", {g['year']}" if g.get("year") else ""
         print(f"\n  {g['agreement']}  [{tag}{yr}; buyer: {g.get('buyer')}]")
         for r in g["moved"]:
@@ -3157,6 +3222,8 @@ def _print_signed(payload):
             print(f"    MOVED  {r['label']}: opening {r['opening']} -> signed {r['signed']}{d}")
             if r.get("signed_quote"):
                 print(f"           \"{r['signed_quote']}\"")
+            if r.get("state_law"):
+                print(f"           {_state_law_line(r['state_law'])}")
         if g["same"]:
             print(f"    SAME   {'; '.join(r['label'] + ' (' + r['signed'] + ')' for r in g['same'])}")
         if g["not_comparable"]:
@@ -3167,6 +3234,10 @@ def _print_signed(payload):
         for key, label in (("departures", "DEPARTURES from vendor paper"), ("notable_terms", "NOTABLE TERMS")):
             if g.get(key):
                 print(f"    {label}  {'; '.join(r['topic'] for r in g[key] if r.get('topic'))}")
+                tied = [f"{r['topic']} (\"{r['law_cited']}\")" for r in g[key] if r.get("law_cited")]
+                if tied:
+                    print("    OF THOSE, TIED TO THE STATE'S LAW OR SOVEREIGN POSITION by the words recorded "
+                          f"(not concessions a commercial buyer can cite)  {'; '.join(tied)}")
 
 
 _PUBLIC_BUYER = (            # file, list key, what a row is, the script whose `show` prints them
@@ -3227,6 +3298,16 @@ def public_moves_of(ix, r, favours):
     return sorted(out, key=lambda x: _BASIS_ORDER.index(x["basis"]))
 
 
+def _limb(limb):
+    """The figures one limb of an order form's liability row states, as written: a percentage
+    is of the charges, as the row defines them."""
+    return " / ".join([f"{x}% of charges" for x in limb.get("pct", [])] + [f"£{x:,}" for x in limb.get("gbp", [])]
+                      + [f"${x:,}" for x in limb.get("usd", [])])
+
+
+ORDER_FORMS_SHOWN = 8
+
+
 def _public_hits(name, fname, rows):
     key = party_key(name)
     return [r for r in _load_sidecar(os.path.join(os.path.dirname(DEFAULT_SIGNED), fname), rows)
@@ -3259,8 +3340,15 @@ def public_buyer_cases(name, ix=None):
                 "same": sum(v == "same" for v in (r.get("against_corpus_record") or {}).values()),
                 "moves": public_moves_of(ix, r, favours)}.items() if v not in (None, "")} for r in hits]
         elif ix:
-            # a row that is not the default may be redacted or state no figure: only the default is counted
+            # one row a contract: the cap in each limb as the form states it. A row with no
+            # figure is blacked out or states its cap in words: it is named, never guessed
             case["at_framework_default"] = sum(bool(e.get("default_other")) for e in hits)
+            case["order_forms"] = [{k: v for k, v in {
+                "buyer": e.get("buyer"), "awarded": str(e.get("awarded") or ""), "framework": e.get("framework"),
+                "other": _limb(e["limbs"]["other"]), "buyer_data": _limb(e["limbs"]["buyer_data"]),
+                "property": _limb(e["limbs"]["property"]), "framework_default": bool(e.get("default_other")),
+                "redacted": bool(e.get("redacted")), "url": e.get("url")}.items() if v not in (None, "", False)}
+                for e in sorted(hits, key=lambda e: str(e.get("awarded") or ""), reverse=True)]
         out.append(case)
     return out
 
@@ -3277,9 +3365,19 @@ def _print_public_buyer(cases):
           "file accounts for.")
     for c in cases:
         if "agreements" not in c:
-            extra = (f"; {c['at_framework_default']} keep the framework's default cap"
-                     if "at_framework_default" in c else "")
-            print(f"\n  {c['cases']} × {c['what']}{extra}  —  {c['command']}")
+            forms = c.get("order_forms") or []
+            stated = [e for e in forms if not e.get("framework_default") and (e.get("other") or e.get("buyer_data") or e.get("property"))]
+            print(f"\n  {c['cases']} × {c['what']}: {len(stated)} state their own cap, "
+                  f"{c.get('at_framework_default', 0)} keep the framework's default, "
+                  f"{len(forms) - len(stated) - c.get('at_framework_default', 0)} show no figure (blacked out, or in words: read the row)")
+            for e in stated[:ORDER_FORMS_SHOWN]:
+                limbs = "; ".join(f"{label} {e[k]}" for k, label in (("other", "general"), ("buyer_data", "buyer data"),
+                                                                    ("property", "property")) if e.get(k))
+                print(f"      {e.get('buyer')} ({e.get('awarded')}, {e.get('framework')}): {limbs}")
+            if len(stated) > ORDER_FORMS_SHOWN:
+                print(f"      and {len(stated) - ORDER_FORMS_SHOWN} more, newest first")
+            print(f"    A cap the buyer's order form sets under the framework: the vendor signed it, and a "
+                  f"commercial buyer has no framework behind it. Every row: {c['command']}")
             continue
         for g in c["agreements"]:
             bits = [x for x in (g.get("buyer") and f"buyer: {g['buyer']}", g.get("awarded") and f"awarded {g['awarded']}",
@@ -3464,6 +3562,8 @@ def cmd_moves(ix, as_json=False):
             print(f"  {c['agreement']}{yr}: opening {c['opening']} -> signed {c['signed']}{dr}")
             if c.get("signed_quote"):
                 print(f"      \"{c['signed_quote']}\"")
+            if c.get("state_law"):
+                print(f"      {_state_law_line(c['state_law'])}")
         pub = f.get("public_buyer_cases") or []
         own = [c for c in pub if c["basis"] == "vendor-paper"]
         if own:

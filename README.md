@@ -112,7 +112,9 @@ public-buyer cases term by term (also for a vendor the index does not hold), and
 them under each term. Each difference says why it differs: the vendor's own paper reads
 differently for that buyer (the only kind worth citing), or it is NOT A CONCESSION: the
 federal rule that binds every supplier, the buyer's or framework's own paper, or a customer
-protection missing from a thin file with no quote behind it; the page and the `vendor_gsa.py`, `vendor_uk.py` and `vendor_uk_orderforms.py`
+protection missing from a thin file with no quote behind it. A State's signed term is marked
+STATE'S LAW where the text recorded for it names the State's own law, with the phrase found,
+and each G-Cloud order form's stated cap is printed; the page and the `vendor_gsa.py`, `vendor_uk.py` and `vendor_uk_orderforms.py`
 `show` commands print the cases themselves. Paste an issues list to match it to the index
 in one pass: a line may be a provision's name or a sentence from your notes ("Vendor may
 suspend service without notice"), and may carry its own number or formulation ("Auto-renewal /

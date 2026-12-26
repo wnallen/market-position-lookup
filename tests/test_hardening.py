@@ -259,6 +259,49 @@ class AsALawyerTypesIt(unittest.TestCase):
         text = run(Q, "moves")[1]
         self.assertIn("NOT A CONCESSION, federal rule, every supplier:", text)
 
+    def test_a_states_law_is_marked_only_where_the_recorded_text_names_it(self):
+        dep = {"topic": "Dispute resolution", "what": "Disputes follow the Texas Government Code Chapter 2260 process, "
+               "with no arbitration clause; immunity is preserved.", "quote": "no state agency waives any immunity"}
+        self.assertEqual(qm.law_cited(dep), "Texas Government Code Chapter 2260")   # the instrument before the word
+        self.assertEqual(qm.law_cited({"quote": "no state agency waives any immunity"}), "immunity")
+        self.assertIsNone(qm.law_cited({"topic": "Cap", "what": "The cap is twice the order value.", "quote": "two times"}))
+        a = {"departures": [dep, {"topic": "Liability limits", "what": "The exclusion of consequential damages applies "
+                                  "only so far as the Constitution of the State of Texas allows.", "quote": ""}]}
+        self.assertEqual(qm.state_law_for(a, "arbitration")["cited"], "Texas Government Code Chapter 2260")
+        self.assertIsNone(qm.state_law_for(a, "cap_basis"))        # a law beside the cap does not tie the cap
+        self.assertIsNone(qm.state_law_for(a, "class_action_waiver"))
+        self.assertIsNone(qm.state_law_for(a | {"filing": {"filed": "2024"}}, "arbitration"))   # never a private deal
+        # every mark in the shipped file is a phrase standing in the text recorded for that departure,
+        # and the set of scored fields so marked is the reviewed one
+        ix, marked = qm.load_index(qm.DEFAULT_INDEX), set()
+        for ag in qm.load_signed():
+            for d in ag.get("departures") or []:
+                c = qm.law_cited(d)
+                if c and not ag.get("filing"):
+                    self.assertIn(c, f"{d.get('quote', '')} {d.get('what', '')}", ag["agreement"])
+            marked |= {(ag["agreement"], f) for f in (ag.get("fields") or {}) if qm.state_law_for(ag, f)}
+            self.assertFalse(ag.get("filing") and any(r.get("state_law") for r in qm.signed_against_opening(
+                ix, ag, ag.get("corpus_vendor"), qm.load_favours())["moved"]), ag["agreement"])
+        self.assertEqual(marked, {("Texas DIR × Amazon Web Services (DIR-CPO-5172)", "arbitration"),
+                                  ("Texas DIR × Oracle (DIR-CPO-5439)", "arbitration")})
+        out = run(Q, "vendor", "Amazon Web Services")[1]
+        self.assertIn("STATE'S LAW", out)
+        self.assertIn("TIED TO THE STATE'S LAW OR SOVEREIGN POSITION", out)
+        self.assertIn("STATE'S LAW", run(Q, "moves")[1])
+
+    def test_order_form_caps_are_printed_as_stated(self):
+        ix = qm.load_index(qm.DEFAULT_INDEX)
+        self.assertEqual(qm._limb({"pct": [125], "gbp": [500000]}), "125% of charges / £500,000")
+        self.assertEqual(qm._limb({"pct": [], "gbp": []}), "")
+        case = next(c for c in qm.public_buyer_cases("Microsoft", ix) if "order_forms" in c)
+        self.assertEqual(len(case["order_forms"]), case["cases"])
+        dates = [e["awarded"] for e in case["order_forms"]]
+        self.assertEqual(dates, sorted(dates, reverse=True))                # newest first
+        self.assertFalse(any({"share", "rate"} & set(e) for e in case["order_forms"]))
+        out = run(Q, "vendor", "Microsoft")[1]
+        self.assertIn("state their own cap", out)
+        self.assertIn("% of charges", out)
+
     def test_brief_is_shorter_and_keeps_the_figures_and_the_warning(self):
         pid = "cuad-cap-on-liability"
         _, full = run(Q, "query", pid)

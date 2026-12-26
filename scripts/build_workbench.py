@@ -180,6 +180,7 @@ def _moved(r, labels, ix, favours, fp):
     does for the cited agreements; a term the federal rule removes is marked, not directed,
     and so is a customer protection that is merely missing from the file."""
     out, rule = [], set(r.get("federal_rule") or [])
+    theirs = r.get("paper") in ("framework", "buyer")     # a UK framework's or the buyer's own terms
     for f, how in (r.get("against_corpus_record") or {}).items():
         if not str(how).startswith("moved: "):
             continue
@@ -196,8 +197,12 @@ def _moved(r, labels, ix, favours, fp):
                 # and usually sits in a schedule or supplier terms not attached: no direction
                 if gained == "vendor" and g == "absent":
                     row["thin"] = True
-                else:
+                elif not theirs:
                     row["d"] = "toward-" + gained
+        # on a framework's or the buyer's paper a difference is their terms at work: marked, not
+        # directed, as the command line does (query_market.public_moves_of)
+        if theirs and f not in rule and not row.get("thin"):
+            row["bp"] = True
         if f in rule:
             row["rule"] = True
         if isinstance(cell, dict) and cell.get("quote"):
@@ -331,7 +336,8 @@ def build_vendors(ix, agreements, public=None):
             signed.append({k: x for k, x in {
                 "name": g["agreement"], "id": agr_id.get(g["agreement"]), "year": g.get("year"),
                 "moved": [{k2: x2 for k2, x2 in (("p", r["position"]), ("o", r["opening"]), ("g", r["signed"]),
-                                                  ("d", r.get("direction")), ("q", r.get("signed_quote"))) if x2}
+                                                  ("d", r.get("direction")), ("q", r.get("signed_quote")),
+                                                  ("law", (r.get("state_law") or {}).get("cited"))) if x2}
                           for r in g["moved"]],
                 "same": [r["position"] for r in g["same"]]}.items() if x not in (None, [])})
         rec = {"id": slug, "name": name, "strata": v["strata"], "doc": v["document"],

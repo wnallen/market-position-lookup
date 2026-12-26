@@ -599,7 +599,7 @@ table.grid th[aria-sort="ascending"] button::after { content: " ↑"; }
 .mv { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 14px; padding: 10px 0; border-top: 1px solid var(--rule); max-width: 86ch; }
 .mv .arrow { font-weight: 600; white-space: nowrap; }
 .mv .dir { font-size: .8125rem; border-radius: 6px; padding: 1px 8px; align-self: start; white-space: nowrap; }
-.mv .dir.c { background: var(--good-wash); } .mv .dir.v { background: var(--crit-wash); } .mv .dir.n, .mv .dir.r, .mv .dir.t { background: var(--sunk); color: var(--muted); }
+.mv .dir.c { background: var(--good-wash); } .mv .dir.v { background: var(--crit-wash); } .mv .dir.n, .mv .dir.r, .mv .dir.t, .mv .dir.b, .mv .dir.s { background: var(--sunk); color: var(--muted); }
 .mv .qt { grid-column: 1 / -1; }
 
 /* ---------- issues list intake ---------- */
@@ -2425,7 +2425,7 @@ function renderVendor() {
     v.signed.forEach(function (g) {
       var box = h("div", { class: "vrow" }, h("div", { class: "vh" }, g.id ? h("a", { href: "#a/" + g.id }, g.name) : g.name, g.year ? h("span", { class: "tag" }, String(g.year)) : null));
       (g.moved || []).forEach(function (m) { var p = P[m.p]; if (!p) return;
-        box.appendChild(h("div", { class: "vm" }, h("b", null, "Moved: "), p.desc + ". Opening " + m.o + ", signed " + m.g + (m.d === "toward-customer" ? ", toward the customer." : m.d === "toward-vendor" ? ", toward the vendor." : ".")));
+        box.appendChild(h("div", { class: "vm" }, h("b", null, "Moved: "), p.desc + ". Opening " + m.o + ", signed " + m.g + (m.law ? ". The recorded text ties this to the State's law (" + m.law + "): not a concession to cite." : m.d === "toward-customer" ? ", toward the customer." : m.d === "toward-vendor" ? ", toward the vendor." : ".")));
         if (m.q) box.appendChild(quoteBlock(m.q)); });
       if (!(g.moved || []).length) box.appendChild(h("div", { class: "vm" }, "No scored field differs from the opening paper."));
       if ((g.same || []).length) box.appendChild(h("div", { class: "vm" }, h("b", null, "Same as opening: "), g.same.map(function (id) { return P[id] ? P[id].desc : ""; }).filter(Boolean).join(" · ")));
@@ -2440,7 +2440,7 @@ function renderVendor() {
 /* What the vendor signed with public buyers: its GSA-approved agreement, one UK contract read in full, and the liability row of its G-Cloud order forms. Cases, shown one by one; nothing is counted. */
 function movedRows(box, moved) {
   (moved || []).forEach(function (m) {
-    box.appendChild(h("div", { class: "vm" }, h("b", null, m.thin ? "Missing from this file: " : "Moved: "), m.f + ". Opening paper to signed: " + m.how + (m.d === "toward-customer" ? ", toward the customer." : m.d === "toward-vendor" ? ", toward the vendor." : ".")));
+    box.appendChild(h("div", { class: "vm" }, h("b", null, m.thin ? "Missing from this file: " : m.bp ? "The buyer's or framework's paper: " : "Moved: "), m.f + ". Opening paper to signed: " + m.how + (m.d === "toward-customer" ? ", toward the customer." : m.d === "toward-vendor" ? ", toward the vendor." : ".")));
     if (m.q) box.appendChild(quoteBlock(m.q)); });
   if (!(moved || []).length) box.appendChild(h("div", { class: "vm" }, "No scored field differs from the opening paper."));
 }
@@ -2580,23 +2580,23 @@ function renderMoves() {
   var by = {}, order = [];
   (D.vendors || []).forEach(function (v) { (v.signed || []).forEach(function (g) { (g.moved || []).forEach(function (m) {
     if (!P[m.p]) return;
-    var k = m.d === "toward-customer" ? "c" : m.d === "toward-vendor" ? "v" : "n";
+    var k = m.law ? "s" : m.d === "toward-customer" ? "c" : m.d === "toward-vendor" ? "v" : "n";
     if (st.mdir !== "all" && st.mdir !== k) return;
     if (!by[m.p]) { by[m.p] = []; order.push(m.p); }
     by[m.p].push({ v: v, g: g, m: m, k: k }); }); });
     var pu = v.public || {};
     [pu.gsa, pu.uk].forEach(function (g) { if (!g || !A[g.aid]) return; (g.moved || []).forEach(function (m) {
       if (!P[m.p]) return;
-      var k = m.rule ? "r" : m.thin ? "t" : m.d === "toward-customer" ? "c" : m.d === "toward-vendor" ? "v" : "n";
+      var k = m.rule ? "r" : m.thin ? "t" : m.bp ? "b" : m.d === "toward-customer" ? "c" : m.d === "toward-vendor" ? "v" : "n";
       if (st.mdir !== "all" && st.mdir !== k) return;
       if (!by[m.p]) { by[m.p] = []; order.push(m.p); }
       by[m.p].push({ v: v, g: { id: g.aid, name: A[g.aid].name, year: A[g.aid].year, src: srcOf(A[g.aid]) }, m: m, k: k }); }); }); });
-  var DIR = { c: "toward the customer", v: "toward the vendor", n: "a different form", r: "federal rule, not negotiation", t: "missing from this file" };
+  var DIR = { c: "toward the customer", v: "toward the vendor", n: "a different form", r: "federal rule, not negotiation", t: "missing from this file", b: "the buyer's or framework's paper", s: "tied to the State's law" };
   var kids = [h("div", { class: "head" }, h("a", { class: "back", href: "#agreements" }, "← Signed deals"), h("span", { class: "eyebrow" }, "Executed contracts · individual cases"),
     h("h1", { class: "title" }, "What moved in signing"),
-    h("p", { class: "hyp" }, "Where a signed agreement reads differently from the same vendor's public opening paper, point by point. A term a US federal agreement drops because the federal rule forbids it is marked so: it is no concession. A customer protection that is merely missing from a public-buyer file usually sits in a schedule or in supplier terms that were not attached: it is marked so, not counted as a move toward the vendor. The useful question is not how often a vendor moves but what the signed words were: each case links to its agreement.")),
+    h("p", { class: "hyp" }, "Where a signed agreement reads differently from the same vendor's public opening paper, point by point. A term a US federal agreement drops because the federal rule forbids it is marked so: it is no concession. A customer protection that is merely missing from a public-buyer file usually sits in a schedule or in supplier terms that were not attached: it is marked so, not counted as a move toward the vendor. Under a UK framework or on a public body's own conditions a difference is the buyer's paper at work, and where the text recorded for a State's agreement names its own law (a code, its constitution, immunity) the difference is marked as tied to that law: neither is something the vendor gave. The useful question is not how often a vendor moves but what the signed words were: each case links to its agreement.")),
     h("div", { class: "callout" }, D.vendor_note),
-    h("div", { class: "controls" }, h("div", { class: "ctl" }, h("span", { class: "eyebrow" }, "Show"), h("div", { class: "seg" }, [["all", "Every difference"], ["c", "Toward the customer"], ["v", "Toward the vendor"], ["n", "A different form"], ["r", "Removed by the federal rule"], ["t", "Missing from the file"]].map(function (o) {
+    h("div", { class: "controls" }, h("div", { class: "ctl" }, h("span", { class: "eyebrow" }, "Show"), h("div", { class: "seg" }, [["all", "Every difference"], ["c", "Toward the customer"], ["v", "Toward the vendor"], ["n", "A different form"], ["r", "Removed by the federal rule"], ["b", "The buyer's paper"], ["s", "Tied to the State's law"], ["t", "Missing from the file"]].map(function (o) {
       return h("button", { type: "button", "aria-pressed": String(st.mdir === o[0]), onclick: function () { st.mdir = o[0]; renderPane(); } }, o[1]); }))))];
   order.sort(function (a, b) { return D.positions.indexOf(P[a]) - D.positions.indexOf(P[b]); });
   order.forEach(function (pid) {
@@ -2604,7 +2604,7 @@ function renderMoves() {
       h("div", null, by[pid].map(function (x) {
         return h("div", { class: "mv" }, h("div", null, x.g.id ? h("a", { href: "#a/" + x.g.id }, x.g.name) : x.g.name, x.g.year ? h("span", { style: "color:var(--muted)" }, " · " + x.g.year) : null, x.g.src ? h("span", { style: "color:var(--muted)" }, " · " + x.g.src) : null,
             h("div", { class: "arrow" }, "Opening: " + String(x.m.o).replace(/-/g, " ") + "  →  signed: " + String(x.m.g).replace(/-/g, " "))),
-          h("span", { class: "dir " + x.k }, DIR[x.k]), quoteBlock(x.m.q)); }))));
+          h("span", { class: "dir " + x.k }, DIR[x.k] + (x.m.law ? " (" + x.m.law + ")" : "")), quoteBlock(x.m.q)); }))));
   });
   if (!order.length) kids.push(h("div", { class: "callout" }, h("b", null, "Nothing to show"), "No recorded difference fits this filter."));
   return h("div", { class: "pane-in" }, kids);

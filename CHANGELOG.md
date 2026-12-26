@@ -5,6 +5,25 @@ figures that moved. The canonical current version is the one named in `SKILL.md`
 name two working files, `references/corpus-roadmap.md` and `references/corpus-candidates.md`,
 that were not published; the candidates table in `README.md` carries their conclusions.
 
+- **v0.47.0** (2026-12-26) — the three things v0.46.0 left open. No count, gate or call moved;
+  the index and the readings files are untouched.
+
+  - A State's law. A recorded departure of a State's signed agreement is marked where the text
+    recorded for it (the quoted clause, or the reader's note of what it does) itself names a
+    constitution, a code, a public-records act, immunity, an appropriation, the Attorney
+    General or the State Auditor, and the phrase found is printed. A scored term that moved is
+    marked STATE'S LAW where a departure about that term carries such a phrase: today that is
+    binding arbitration in the two Texas DIR agreements that drop it (Government Code chapter
+    2260). Nothing decides what a State's law requires, and no mark means only that no such
+    words were recorded. `vendor`, `moves` and `--json` (`state_law`, `law_cited`) carry it.
+  - G-Cloud order forms. `vendor NAME` prints the cap each form states, limb by limb and newest
+    first (eight, then the number left), with how many keep the framework's default and how
+    many show no figure. Microsoft's 32 forms, for one: 22 state their own cap.
+  - Workbench. "What moved in signing" marks a difference under a UK framework or on a public
+    body's conditions as the buyer's or framework's paper, with no direction, and a term tied
+    to a State's law as such, each with its own filter. A vendor's page says the same.
+    92 differences carry the first mark and one the second.
+
 - **v0.46.0** (2026-12-26) — public-buyer cases in the counterparty view, sorted by why they
   differ. No count, gate or call moved; the index and the readings files are untouched.
 

@@ -318,7 +318,10 @@ under each term in `moves`) say WHY a public buyer's copy differs: only THE VEND
 DIFFERS is worth citing, and then as a pointer to the quoted text, since a public buyer's
 leverage is not the user's. Never present a NOT A CONCESSION line (the federal rule that
 binds every supplier, the buyer's or framework's own paper, a protection missing from a
-thin file) as something the vendor gave. A name outside the corpus exits 2 (say so);
+thin file) as something the vendor gave. The same holds for a MOVED line marked STATE'S LAW
+and a departure listed as tied to the State's law: the agreement's recorded text names the
+law, so it is not a concession; an unmarked line carries no finding either way. A G-Cloud
+order form's cap is one buyer's row under a framework: quote it as that case, never as a rate. A name outside the corpus exits 2 (say so);
 a counterparty that appears only in signed agreements prints those cases and no market
 read; several matches exit 3 (ask which). Which side a term favours is curated in
 `data/vendor-view.yaml`. If the user is the VENDOR, say the view is written from the
@@ -561,10 +564,11 @@ installed, skip its note and say plainly that the neighbouring job is outside th
 
 ## Version
 
-Canonical version for this skill: **v0.46.0**. `CHANGELOG.md` is the record of every
+Canonical version for this skill: **v0.47.0**. `CHANGELOG.md` is the record of every
 release (what changed, and the figures that moved) and must not contradict this line; read it
 there when the history matters, not here.
 
+- **v0.47.0** — no figure moved: a State's signed term is marked STATE'S LAW where the text recorded for it names the State's own law (the phrase is printed; no mark is not a finding that it was freely given); `vendor NAME` prints each G-Cloud order form's stated cap; the workbench marks the buyer's or framework's paper and a State's law on its moves page.
 - **v0.46.0** — no figure moved: `vendor NAME` prints its public-buyer cases (GSA-approved agreement, G-Cloud terms, UK contracts) term by term instead of a count, and `moves` lists them under each term; every difference says why it differs: the vendor's own paper, the federal rule, the buyer's or framework's paper, or a protection missing from a thin file.
 - **v0.45.0** — retrieval and value checks only, no figure moved: a term that is one corpus's label word for word ("termination for convenience", "insurance", "non-compete"; 38 in all) now lists every lens on the provision instead of that corpus alone; "audit of fees" reaches the books-and-records audit; "lock-in" lists the exit and renewal-price terms; `vendor` matches a name from the start of a word ("Box" is not Dropbox); `check` and `brief` read "12 months" as `12-months-fees` and send a bare number to the magnitude.
 - **v0.44.2** — workbench fixes, no figure moved: the current section stays in view in a phone's top bar, a documents filter names only what its rows carry, touch targets in document rows are 44px, the Overview cards no longer orphan one, a section's name is found by search, and a document leads back to the provision it was opened from.

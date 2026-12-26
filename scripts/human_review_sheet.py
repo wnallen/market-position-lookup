@@ -13,9 +13,13 @@ saying which is the reader's; the key is written apart.
     python3 scripts/human_review_sheet.py score [--out review]
 
 `make` writes spot-check-sheet.csv (fill `your_answer` with X, Y or ?) and spot-check-key.csv.
-`score` prints, per field, how often the person gave the reader's answer. It changes nothing in
-the index: whether a field is then admitted, and at what bar, is a decision to write into the
-builders' pass rules before the sheet is scored.
+`score` prints, per field, how often the person gave the reader's answer, and whether that meets
+the bar. It changes nothing in the index: admitting a field that meets the bar is still a change
+to the builders' pass rules.
+
+The bar was set by the reviewer on 2026-12-26, after the sheet was filled and before the key was
+opened: a field meets it when at least PASS_BAR of its rows side with the reader. An unsure or
+blank row counts against the field.
 """
 import argparse
 import collections
@@ -30,6 +34,7 @@ sys.path.insert(0, HERE)
 import adjudicate_readers as ar  # noqa: E402
 
 SEED = 20261204
+PASS_BAR = 4  # rows for the reader, of the five sampled per field
 AUDITS = {"ex10": ("ex10-reader-audit.json", "CUAD v1 contract (title)"),
           "nda": ("nda-reader-audit.json", "ContractNLI document id")}
 
@@ -77,7 +82,8 @@ def score(out):
                                        "reader" if a == k["reader_is"] else "expert"] += 1
     for (lens, field), c in sorted(t.items()):
         print(f"{lens:5s} {field:28s} for the reader {c['reader']}, for the experts {c['expert']}, "
-              f"unsure {c['unsure']}, blank {c['blank']}")
+              f"unsure {c['unsure']}, blank {c['blank']}: "
+              f"{'meets' if c['reader'] >= PASS_BAR else 'below'} the bar of {PASS_BAR}")
 
 
 def main():

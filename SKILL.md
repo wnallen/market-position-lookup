@@ -556,10 +556,11 @@ installed, skip its note and say plainly that the neighbouring job is outside th
 
 ## Version
 
-Canonical version for this skill: **v0.44.2**. `CHANGELOG.md` is the record of every
+Canonical version for this skill: **v0.45.0**. `CHANGELOG.md` is the record of every
 release (what changed, and the figures that moved) and must not contradict this line; read it
 there when the history matters, not here.
 
+- **v0.45.0** — retrieval and value checks only, no figure moved: a term that is one corpus's label word for word ("termination for convenience", "insurance", "non-compete"; 38 in all) now lists every lens on the provision instead of that corpus alone; "audit of fees" reaches the books-and-records audit; "lock-in" lists the exit and renewal-price terms; `vendor` matches a name from the start of a word ("Box" is not Dropbox); `check` and `brief` read "12 months" as `12-months-fees` and send a bare number to the magnitude.
 - **v0.44.2** — workbench fixes, no figure moved: the current section stays in view in a phone's top bar, a documents filter names only what its rows carry, touch targets in document rows are 44px, the Overview cards no longer orphan one, a section's name is found by search, and a document leads back to the provision it was opened from.
 - **v0.44.1** — workbench corrections, no figure moved: the Markdown deal sheet escapes markup, an overlong pasted word no longer errors, invisible characters are stripped from quoted wording, and a source filed as more exhibits than agreements says so.
 - **v0.44.0** — 403 positions, unchanged; no count, gate or call moved. The workbench opens the data beneath the figures: a Sources section (what each corpus measures, slice definitions, what was looked for and withheld), the documents behind 150 positions (1,816 agreements, quoted and linked, each list equal to the published count), a page per document, and the reader's check in numbers above each caveat.

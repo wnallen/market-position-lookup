@@ -9,10 +9,9 @@
 # Add a row when a phrasing is found to land badly, with the fix. A row is a claim about
 # retrieval only: no figure appears here.
 cases:
-  - {term: non-compete, gate: OK, is: [cuad-non-compete]}
-  - {term: termination for convenience, gate: OK, is: [cuad-termination-for-convenience]}
+  - {term: non-compete, gate: LENSES, is: [cuad-non-compete, edgar-ex10-non-compete]}
   - {term: most favored nation, gate: OK, is: [cuad-most-favored-nation]}
-  - {term: source code escrow, gate: OK, is: [cuad-source-code-escrow]}
+  - {term: source code escrow, gate: LENSES, is: [cuad-source-code-escrow, edgar-ex10-source-code-escrow]}
   - {term: AI training on customer data, gate: OK, is: [vendor-customer-data-training]}
   - {term: price increase cap, gate: OK, is: [vendor-renewal-price-increase-cap]}
   - {term: limitation period for claims, gate: OK, is: [edgar-ex10-limitation-period]}
@@ -54,7 +53,7 @@ cases:
   - {term: audit rights, context: signed, gate: OK, is: [edgar-ex10-audit-rights]}
   - {term: notice period for non-renewal, context: vendor, gate: OK, is: [vendor-renewal-notice-magnitude]}
   # and with no sibling there, what matched elsewhere is shown
-  - {term: non-compete, context: nda, gate: OK, is: [cuad-non-compete]}
+  - {term: non-compete, context: nda, gate: LENSES, is: [cuad-non-compete, edgar-ex10-non-compete]}
   # gaps and misses
   # read whole on 2026-12-24: no longer gaps
   - {term: force majeure events, gate: OK, is: [edgar-ex10-force-majeure-epidemic-named]}
@@ -63,3 +62,18 @@ cases:
   - {term: penetration testing, gate: KNOWN_GAP, gap: security-audit}
   - {term: indemnity cap amount, gate: KNOWN_GAP, gap: indemnity-cap-amount}
   - {term: zzz nonsense term, gate: NO_MATCH}
+  # a term that is one corpus's label word for word still shows the other lenses on the provision:
+  # CUAD's title must not hide the 2022-onward signed agreements or the vendors' paper
+  - {term: termination for convenience, gate: LENSES,
+     is: [cuad-termination-for-convenience, vendor-customer-tfc, edgar-ex10-early-termination-for-convenience]}
+  - {term: termination for convenience, context: signed, gate: OK,
+     is: [edgar-ex10-early-termination-for-convenience]}
+  - {term: insurance, gate: LENSES, is: [cuad-insurance, edgar-ex10-insurance]}
+  # an audit of what was charged is the books-and-records audit, not the security audit whose
+  # definition names it only to exclude it
+  - {term: audit of fees, gate: LENSES, is: [cuad-audit-rights, edgar-ex10-audit-rights]}
+  - {term: fee audit, gate: LENSES, is: [cuad-audit-rights, edgar-ex10-audit-rights]}
+  # lock-in is not one provision: it lists the exit and renewal-price terms and asks
+  - {term: vendor lock-in, gate: AMBIGUOUS,
+     has: [edgar-ex10-transition-assistance, vendor-data-deletion-at-exit, vendor-renewal-price-increase-cap]}
+  - {term: price lock, gate: OK, is: [vendor-renewal-price-increase-cap]}

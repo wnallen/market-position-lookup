@@ -49,6 +49,11 @@ Rules fixed on 2026-12-27, before any service page or terms document of this dra
   * Only the rubric's presence fields are counted. Its numbers (cap look-back, notice days,
     uptime) are kept in the readings and are not indexed by this script.
 
+Changed on 2026-12-27 after the documents were fetched and before any was read: a service whose
+terms document is in another format (three, all .odt) was recorded as `no-terms-document`; it
+is now recorded as `not-a-pdf` with its address. The rule (a PDF qualifies) and the 120
+documents that qualified are unchanged.
+
 What the figures are. The supplier's own terms as published for one framework, not a contract
 a buyer signed. They sit under the G-Cloud call-off contract, which overrides them where the
 two conflict, so a term here is the supplier's offer and not what a buyer ends up with. Many
@@ -198,9 +203,12 @@ def fetch(store, pause=1.0):
                 rows.append({**row, "outcome": "service-page-not-obtained", "answer": err})
                 continue
         with open(page_path, encoding="utf-8", errors="replace") as fh:
-            url = _terms_url(fh.read(), sid)
+            page = fh.read()
+        url = _terms_url(page, sid)
         if not url:
-            rows.append({**row, "outcome": "no-terms-document"})
+            other = re.search(re.escape(ASSETS) + r"\d+/" + sid + r"-terms-and-conditions-[\w.-]+", page)
+            rows.append({**row, **({"url": other.group(0), "outcome": "not-a-pdf"} if other else
+                                   {"outcome": "no-terms-document"})})
             continue
         row["url"] = url
         if not os.path.exists(pdf):

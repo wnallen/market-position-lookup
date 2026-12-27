@@ -66,6 +66,8 @@ LENS_RULES = (("nda", "NDAs"), ("merger", "M&A"), ("purchase agreements", "M&A")
               ("licence, distribution", "Commercial contracts"),
               # GSA-approved supplier agreements: its own lens, so federal paper is never read as commercial
               ("approved for federal buyers", "Federal supplier paper"),
+              # G-Cloud suppliers' terms: its own lens too, framework paper for UK public bodies
+              ("uk public-sector buyers", "UK framework paper"),
               # LEDGAR: every kind of material contract together, read by its own headings
               ("material-contract exhibits", "Mixed material contracts"))
 # The order of the lens tabs: by deal context, not by the order corpora were added to the

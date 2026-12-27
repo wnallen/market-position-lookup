@@ -279,7 +279,7 @@ python3 "$Q" brief --ask edgar-ex10-audit-rights --ask "cuad-anti-assignment@lic
 ```
 
 Each issue is `TERM[@stratum][=VALUE]`; `--ask` is what the user proposes, `--resist` what the
-other side proposes. Add `--context nda|vendor|signed|services|licence|ma` when the user has said
+other side proposes. Add `--context nda|vendor|signed|services|licence|ma` (or `federal`, `uk-public` for those two bodies of public-buyer paper) when the user has said
 what kind of agreement it is: each row is narrowed as `query --context` narrows it (`signed` for
 what parties sign, `vendor` for opening paper), and plain-word issues then resolve without ids. A
 context never changes a figure. Three things `brief` does on its own, each printed as a FLAG to
@@ -537,9 +537,9 @@ engine prints this caveat automatically — do not strip it when summarizing.
 ## Step 3 — Rebuild (only when asked)
 
 Read `references/rebuild-recipe.md` and run it in order: the six fragment builders, the merge,
-the twenty-one `build --into` splices (the merge writes only the fragments it is given, so they
+the twenty-two `build --into` splices (the merge writes only the fragments it is given, so they
 are part of every re-merge), then `validate`, the workbench build, `rebuild_check.py` and the
-tests. Expect 403 positions across 27 corpora. Bump the Version section below (mirrored in
+tests. Expect 419 positions across 28 corpora. Bump the Version section below (mirrored in
 `CHANGELOG.md`) on any release that changes shipped data, positions or engine behaviour.
 
 ## Integration notes
@@ -564,10 +564,11 @@ installed, skip its note and say plainly that the neighbouring job is outside th
 
 ## Version
 
-Canonical version for this skill: **v0.47.0**. `CHANGELOG.md` is the record of every
+Canonical version for this skill: **v0.48.0**. `CHANGELOG.md` is the record of every
 release (what changed, and the figures that moved) and must not contradict this line; read it
 there when the history matters, not here.
 
+- **v0.48.0** — 403 -> 419 positions across 28 corpora; no existing figure moved. Corpus `gcloud15-saas-2026`: the terms documents of a seeded sample of 120 of the 2,108 suppliers of the G-Cloud 15 SaaS lot (11,921 services listed), read under the vendor rubric, 40 read twice by a reader of a different model; 16 of 21 fields indexed, no expert labels. UK framework paper under the call-off contract: reached only by `g-cloud`/`gcloud` in the term or `--context uk-public`.
 - **v0.47.0** — no figure moved: a State's signed term is marked STATE'S LAW where the text recorded for it names the State's own law (the phrase is printed; no mark is not a finding that it was freely given); `vendor NAME` prints each G-Cloud order form's stated cap; the workbench marks the buyer's or framework's paper and a State's law on its moves page.
 - **v0.46.0** — no figure moved: `vendor NAME` prints its public-buyer cases (GSA-approved agreement, G-Cloud terms, UK contracts) term by term instead of a count, and `moves` lists them under each term; every difference says why it differs: the vendor's own paper, the federal rule, the buyer's or framework's paper, or a protection missing from a thin file.
 - **v0.45.0** — retrieval and value checks only, no figure moved: a term that is one corpus's label word for word ("termination for convenience", "insurance", "non-compete"; 38 in all) now lists every lens on the provision instead of that corpus alone; "audit of fees" reaches the books-and-records audit; "lock-in" lists the exit and renewal-price terms; `vendor` matches a name from the start of a word ("Box" is not Dropbox); `check` and `brief` read "12 months" as `12-months-fees` and send a bare number to the magnitude.

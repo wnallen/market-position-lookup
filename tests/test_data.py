@@ -1207,7 +1207,9 @@ class NdaCorpus(unittest.TestCase):
                              r["against_corpus_record"])
             # an overlay's silence is never a move away from the record
             self.assertFalse([v for v in r["against_corpus_record"].values() if v.endswith("-> absent")])
-        self.assertNotIn("gcloud", json.dumps(sorted(IX["corpora"])))     # named cases: no corpus, no figure
+        # named cases: in no corpus and no figure. The counted sample (gcloud15-saas-2026) is drawn
+        # by seed from the whole lot and reads its own documents, never these readings
+        self.assertEqual([c for c in IX["corpora"] if "gcloud" in c], ["gcloud15-saas-2026"])
 
     def test_uk_candidates_list_is_consistent(self):
         with open(os.path.join(os.path.dirname(__file__), "..", "data", "vendor-uk-candidates.yaml"),

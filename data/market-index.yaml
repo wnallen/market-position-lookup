@@ -2009,7 +2009,39 @@ corpora:
     - Federal paper. GSAR 552.212-4(w) overrides automatic renewal, unilateral change and binding arbitration for
       every supplier. Do not read these rates as what a commercial customer obtains.
     - 'Compare with the vendor-* twin only loosely: those are the vendors'' public commercial terms.'
-built: '2026-12-25'
+  gcloud15-saas-2026:
+    name: G-Cloud 15 suppliers' terms (Lot 2b, Software as a Service), 2026
+    measurement: model-extracted
+    citation: The terms documents of a seeded sample of 120 suppliers of G-Cloud 15 Lot 2b as the UK Digital Marketplace
+      lists them (data/gcloud15-catalogue.yaml, data/gcloud15-sample.yaml), read under references/vendor-second-reading-rubric.md;
+      two readers compared in data/gcloud15-reader-audit.json
+    license: facts extracted from publicly posted supplier terms; quotes are brief excerpts for audit
+    n_documents: 120
+    contract_type: software suppliers' terms as published for UK public-sector buyers (G-Cloud 15)
+    fields_passed: 16
+    fields_failed:
+    - output_ownership
+    - output_ip_indemnity
+    - model_deprecation_notice
+    - sla_credits_sole_remedy
+    - sla_termination_right
+    strata_definitions:
+      all: All 120 documents; each rate is over the documents that decide the term
+    calibration_notes:
+    - 'MODEL-READ with no expert labels. The check is a second, blind reader of a different model on 40 of the 120:
+      a field is indexed at 90% agreement on at least 15 calls both readers decided. It is an upper bound on accuracy.'
+    - 'SAMPLE: 2108 suppliers list a service in the lot. They were walked in a seeded order, one seeded service
+      each, until 120 terms documents qualified (a PDF with a text layer of 300 to 45000 words); 11 suppliers were
+      passed over on the way (8 no-text-layer, 3 not-a-pdf). The unit is the supplier: one with many services counts
+      once, and its other services'' terms were not looked at.'
+    - 'FRAMEWORK PAPER: supplier terms sit under the G-Cloud 15 call-off contract, which overrides them where the
+      two conflict. A term here is the supplier''s offer, not what a buyer ends up with.'
+    - 'OVERLAYS: many documents send the rest to the supplier''s general terms by link. Where a matter sits in a
+      document not in the file the rubric says unclear, and the rate is over the documents that decide it.'
+    - 'Population: every kind of supplier on the lot, most of them small UK companies, some reselling or configuring
+      another company''s software under their own terms. Not the large-vendor population of the vendor corpus.'
+    - 'Compare with the vendor-* twin only loosely: those are vendors'' public commercial terms.'
+built: '2026-12-27'
 positions:
   nda-1:
     corpus: contractnli-v1
@@ -14216,7 +14248,7 @@ positions:
     - agreement: Virginia VITA × Everlaw (Software-as-a-Service Contract, eDiscovery, VA-221206-EI)
       kind: buyer-paper
       position: present
-      quote: "SUPPLIER MAKES NO OTHER WARRANTIES, EXPRESS OR IMPLIED"
+      quote: SUPPLIER MAKES NO OTHER WARRANTIES, EXPRESS OR IMPLIED
     - agreement: 'Sourcewell Software Solutions and Related Services contract (RFP #060624)'
       kind: buyer-master
       position: absent
@@ -20666,7 +20698,9 @@ positions:
     - agreement: New York OGS Information Technology Umbrella Contract, Manufacturer Based (Award 22802)
       kind: buyer-master
       position: present
-      quote: "the Contractor may, upon five business days advance written notice to both the Commissioner and the Authorized User’s purchasing official, suspend additional shipments of Product or provision of services to such entity"
+      quote: the Contractor may, upon five business days advance written notice to both the Commissioner and the
+        Authorized User’s purchasing official, suspend additional shipments of Product or provision of services
+        to such entity
     - agreement: Virginia VITA × Everlaw (Software-as-a-Service Contract, eDiscovery, VA-221206-EI)
       kind: buyer-paper
       position: present
@@ -69646,3 +69680,718 @@ positions:
       agreement: 0.9577
       read_twice: 77
     see_also: gsa-csa-customer-tfc
+  gcloud15-liability-cap:
+    corpus: gcloud15-saas-2026
+    kind: presence
+    short_description: Liability cap (vendor aggregate liability capped) (G-Cloud 15 suppliers' terms, SaaS lot)
+    hypothesis: 'The supplier''s G-Cloud 15 terms document contains: Liability cap (vendor aggregate liability capped).'
+    strata:
+      all:
+        n: 106
+        present: 102
+        absent: 4
+        unclear_excluded: 14
+        prevalence: 0.9623
+        wilson95:
+        - 0.907
+        - 0.9852
+    caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
+      read 40 of the 120 documents again, blind; on the 35 where both decided this term they agreed on 100% (first
+      reader found it in 34, second in 34, both in 34). Two readers who agree in error are not detected, the figure
+      is the first reader''s and disagreements were not adjudicated. 14 of 120 documents do not decide the term
+      (it sits in a document not in the file, or does not arise) and are left out. A seeded sample of 120 of the
+      2108 suppliers of the G-Cloud 15 SaaS lot, one service''s terms each: UK public-sector paper as the supplier
+      published it, not a contract a buyer signed. The G-Cloud call-off contract overrides these terms where the
+      two conflict.'
+    reader_check:
+      kind: second-reader
+      compared: 35
+      agreement: 1.0
+      positive_agreement: 1.0
+      read_twice: 40
+    see_also: vendor-liability-cap
+    exemplars:
+    - doc_id: '362696129676033'
+      stratum: all
+      filer: TEKWURX LIMITED
+      text: affiliates arising from or related to this Agreement will be limited to the total amounts paid by Customer
+        for the relevant Products or Services during the 12-month period immediately preceding the first occurrence
+        of the events giving rise to the liability.
+    - doc_id: '950462403565253'
+      stratum: all
+      filer: VOICEPOWER LIMITED
+      text: negligence), breach of statutory duty, or otherwise, shall be limited to the total sums paid by You
+        for Products under this Contract.
+    - doc_id: '355583206786972'
+      stratum: all
+      filer: PAGETIGER LIMITED
+      text: will not exceed the total amount paid and payable by You and any Customer Group Companies to PageTiger
+        under the Agreements during the 12 month period immediately preceding the event or events giving rise to
+        the claim
+  gcloud15-auto-renewal:
+    corpus: gcloud15-saas-2026
+    kind: presence
+    short_description: Auto-renewal of subscription term (G-Cloud 15 suppliers' terms, SaaS lot)
+    hypothesis: 'The supplier''s G-Cloud 15 terms document contains: Auto-renewal of subscription term.'
+    strata:
+      all:
+        n: 106
+        present: 60
+        absent: 46
+        unclear_excluded: 14
+        prevalence: 0.566
+        wilson95:
+        - 0.471
+        - 0.6564
+    caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
+      read 40 of the 120 documents again, blind; on the 31 where both decided this term they agreed on 100% (first
+      reader found it in 19, second in 19, both in 19). Two readers who agree in error are not detected, the figure
+      is the first reader''s and disagreements were not adjudicated. 14 of 120 documents do not decide the term
+      (it sits in a document not in the file, or does not arise) and are left out. A seeded sample of 120 of the
+      2108 suppliers of the G-Cloud 15 SaaS lot, one service''s terms each: UK public-sector paper as the supplier
+      published it, not a contract a buyer signed. The G-Cloud call-off contract overrides these terms where the
+      two conflict.'
+    reader_check:
+      kind: second-reader
+      compared: 31
+      agreement: 1.0
+      positive_agreement: 1.0
+      read_twice: 40
+    see_also: vendor-auto-renewal
+    exemplars:
+    - doc_id: '362696129676033'
+      stratum: all
+      filer: TEKWURX LIMITED
+      text: subscriptions will automatically renew at the end of any subscription term, at the then-current
+    - doc_id: '950462403565253'
+      stratum: all
+      filer: VOICEPOWER LIMITED
+      text: On the expiry of the Initial Term, the Contract shall automatically continue for further consecutive
+        periods of 12 months
+    - doc_id: '355583206786972'
+      stratum: all
+      filer: PAGETIGER LIMITED
+      text: The Minimum Term shall automatically renew for a further twelve (12) months on the anniversary of the
+        Service Start Date
+  gcloud15-customer-tfc:
+    corpus: gcloud15-saas-2026
+    kind: presence
+    short_description: Customer termination for convenience (G-Cloud 15 suppliers' terms, SaaS lot)
+    hypothesis: 'The supplier''s G-Cloud 15 terms document contains: Customer termination for convenience.'
+    strata:
+      all:
+        n: 105
+        present: 45
+        absent: 60
+        unclear_excluded: 15
+        prevalence: 0.4286
+        wilson95:
+        - 0.3381
+        - 0.5241
+    caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
+      read 40 of the 120 documents again, blind; on the 32 where both decided this term they agreed on 97% (first
+      reader found it in 13, second in 12, both in 12). Two readers who agree in error are not detected, the figure
+      is the first reader''s and disagreements were not adjudicated. 15 of 120 documents do not decide the term
+      (it sits in a document not in the file, or does not arise) and are left out. A seeded sample of 120 of the
+      2108 suppliers of the G-Cloud 15 SaaS lot, one service''s terms each: UK public-sector paper as the supplier
+      published it, not a contract a buyer signed. The G-Cloud call-off contract overrides these terms where the
+      two conflict.'
+    reader_check:
+      kind: second-reader
+      compared: 32
+      agreement: 0.9688
+      positive_agreement: 0.96
+      read_twice: 40
+    see_also: vendor-customer-tfc
+    exemplars:
+    - doc_id: '362696129676033'
+      stratum: all
+      filer: TEKWURX LIMITED
+      text: Customer may terminate a Software or Hosted Service subscription at any time for convenience on 30 days’
+        prior written notice to Barracuda
+    - doc_id: '950462403565253'
+      stratum: all
+      filer: VOICEPOWER LIMITED
+      text: Where You cancel Support Services; You must provide one calendar month’s prior notice.
+    - doc_id: '956584757342501'
+      stratum: all
+      filer: NTT DATA BUSINESS SOLUTIONS LIMITED
+      text: it shall continue in force until terminated in accordance with Clause 12 or upon either Party providing
+        the other with no less than three (3) months' written notice
+  gcloud15-unilateral-amendment:
+    corpus: gcloud15-saas-2026
+    kind: presence
+    short_description: Vendor unilateral amendment right (G-Cloud 15 suppliers' terms, SaaS lot)
+    hypothesis: 'The supplier''s G-Cloud 15 terms document contains: Vendor unilateral amendment right.'
+    strata:
+      all:
+        n: 115
+        present: 37
+        absent: 78
+        unclear_excluded: 5
+        prevalence: 0.3217
+        wilson95:
+        - 0.2433
+        - 0.4117
+    caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
+      read 40 of the 120 documents again, blind; on the 39 where both decided this term they agreed on 95% (first
+      reader found it in 12, second in 14, both in 12). Two readers who agree in error are not detected, the figure
+      is the first reader''s and disagreements were not adjudicated. 5 of 120 documents do not decide the term (it
+      sits in a document not in the file, or does not arise) and are left out. A seeded sample of 120 of the 2108
+      suppliers of the G-Cloud 15 SaaS lot, one service''s terms each: UK public-sector paper as the supplier published
+      it, not a contract a buyer signed. The G-Cloud call-off contract overrides these terms where the two conflict.'
+    reader_check:
+      kind: second-reader
+      compared: 39
+      agreement: 0.9487
+      positive_agreement: 0.9231
+      read_twice: 40
+    see_also: vendor-unilateral-amendment
+    exemplars:
+    - doc_id: '950462403565253'
+      stratum: all
+      filer: VOICEPOWER LIMITED
+      text: We reserve the right to modify these Support Conditions at any time insofar as this modification relates
+        to the way in which We will provide
+    - doc_id: '956584757342501'
+      stratum: all
+      filer: NTT DATA BUSINESS SOLUTIONS LIMITED
+      text: Hexagon retains the right to update the Policy Documentation from time to time by notification to Customer
+    - doc_id: '576410401705650'
+      stratum: all
+      filer: VALIANTYS LIMITED
+      text: The Supplier reserves the right to amend or vary these Terms at any time. The Supplier shall provide
+        30 days’ notice of any such change(s), which shall take effect upon expiry of the said notice.
+  gcloud15-arbitration:
+    corpus: gcloud15-saas-2026
+    kind: presence
+    short_description: Binding arbitration (G-Cloud 15 suppliers' terms, SaaS lot)
+    hypothesis: 'The supplier''s G-Cloud 15 terms document contains: Binding arbitration.'
+    strata:
+      all:
+        n: 113
+        present: 8
+        absent: 105
+        unclear_excluded: 7
+        prevalence: 0.0708
+        wilson95:
+        - 0.0363
+        - 0.1335
+    caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
+      read 40 of the 120 documents again, blind; on the 38 where both decided this term they agreed on 100% (first
+      reader found it in 0, second in 0, both in 0). Two readers who agree in error are not detected, the figure
+      is the first reader''s and disagreements were not adjudicated. 7 of 120 documents do not decide the term (it
+      sits in a document not in the file, or does not arise) and are left out. A seeded sample of 120 of the 2108
+      suppliers of the G-Cloud 15 SaaS lot, one service''s terms each: UK public-sector paper as the supplier published
+      it, not a contract a buyer signed. The G-Cloud call-off contract overrides these terms where the two conflict.'
+    reader_check:
+      kind: second-reader
+      compared: 38
+      agreement: 1.0
+      positive_agreement: null
+      read_twice: 40
+    see_also: vendor-arbitration
+    exemplars:
+    - doc_id: '727291328945957'
+      stratum: all
+      filer: SRC UK LIMITED
+      text: The Supplier agrees that the Relevant Authority has the exclusive right to refer any Dispute to be finally
+        resolved by arbitration under the London Court of International Arbitration Rules
+    - doc_id: '937915607025382'
+      stratum: all
+      filer: DATAMATICS INFOTECH LIMITED
+      text: The arbitration award rendered as a result of such arbitration shall bind upon both parties.
+    - doc_id: '837024456987255'
+      stratum: all
+      filer: DIGITAL DISPATCH (INTL) LTD
+      text: between the Parties that matter shall be referred to the arbitration of a single arbitrator with appropriate
+        qualifications and practical experience to resolve the particular dispute.
+  gcloud15-class-action-waiver:
+    corpus: gcloud15-saas-2026
+    kind: presence
+    short_description: Class action waiver (G-Cloud 15 suppliers' terms, SaaS lot)
+    hypothesis: 'The supplier''s G-Cloud 15 terms document contains: Class action waiver.'
+    strata:
+      all:
+        n: 114
+        present: 1
+        absent: 113
+        unclear_excluded: 6
+        prevalence: 0.0088
+        wilson95:
+        - 0.0016
+        - 0.048
+    caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
+      read 40 of the 120 documents again, blind; on the 38 where both decided this term they agreed on 100% (first
+      reader found it in 0, second in 0, both in 0). Two readers who agree in error are not detected, the figure
+      is the first reader''s and disagreements were not adjudicated. 6 of 120 documents do not decide the term (it
+      sits in a document not in the file, or does not arise) and are left out. A seeded sample of 120 of the 2108
+      suppliers of the G-Cloud 15 SaaS lot, one service''s terms each: UK public-sector paper as the supplier published
+      it, not a contract a buyer signed. The G-Cloud call-off contract overrides these terms where the two conflict.'
+    reader_check:
+      kind: second-reader
+      compared: 38
+      agreement: 1.0
+      positive_agreement: null
+      read_twice: 40
+    see_also: vendor-class-action-waiver
+    exemplars:
+    - doc_id: '767688635144931'
+      stratum: all
+      filer: CLARIA LTD
+      text: arbitrated on an individual basis and will not be consolidated in any arbitration with any claim or
+        controversy of any other party.
+  gcloud15-vendor-ip-indemnity:
+    corpus: gcloud15-saas-2026
+    kind: presence
+    short_description: Vendor IP indemnity to customer (G-Cloud 15 suppliers' terms, SaaS lot)
+    hypothesis: 'The supplier''s G-Cloud 15 terms document contains: Vendor IP indemnity to customer.'
+    strata:
+      all:
+        n: 110
+        present: 58
+        absent: 52
+        unclear_excluded: 10
+        prevalence: 0.5273
+        wilson95:
+        - 0.4346
+        - 0.6181
+    caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
+      read 40 of the 120 documents again, blind; on the 37 where both decided this term they agreed on 100% (first
+      reader found it in 18, second in 18, both in 18). Two readers who agree in error are not detected, the figure
+      is the first reader''s and disagreements were not adjudicated. 10 of 120 documents do not decide the term
+      (it sits in a document not in the file, or does not arise) and are left out. A seeded sample of 120 of the
+      2108 suppliers of the G-Cloud 15 SaaS lot, one service''s terms each: UK public-sector paper as the supplier
+      published it, not a contract a buyer signed. The G-Cloud call-off contract overrides these terms where the
+      two conflict.'
+    reader_check:
+      kind: second-reader
+      compared: 37
+      agreement: 1.0
+      positive_agreement: 1.0
+      read_twice: 40
+    see_also: vendor-vendor-ip-indemnity
+    exemplars:
+    - doc_id: '355583206786972'
+      stratum: all
+      filer: PAGETIGER LIMITED
+      text: PageTiger will indemnify and will keep indemnified You against all liabilities, damages, losses, costs
+        and expenses (including legal expenses and amounts paid upon legal advice in settlement of any disputes)
+        suffered or incurred by You and arising as a result of any breach by PageTiger
+    - doc_id: '385313908996951'
+      stratum: all
+      filer: INOAPPS LIMITED
+      text: If someone successfully brings a claim against You under which it is found that any part of the Software
+        infringes their Intellectual Property Rights, Inoapps will indemnify You against Your direct and reasonable
+        costs and liability arising from such claim
+    - doc_id: '956584757342501'
+      stratum: all
+      filer: NTT DATA BUSINESS SOLUTIONS LIMITED
+      text: expenses incurred by it as a result of any action, demand or claim that the provision of the Services
+        or the Deliverables infringes the Intellectual Property Rights of any third party
+  gcloud15-warranty-disclaimer:
+    corpus: gcloud15-saas-2026
+    kind: presence
+    short_description: Warranty disclaimer (AS-IS) (G-Cloud 15 suppliers' terms, SaaS lot)
+    hypothesis: 'The supplier''s G-Cloud 15 terms document contains: Warranty disclaimer (AS-IS).'
+    strata:
+      all:
+        n: 115
+        present: 95
+        absent: 20
+        unclear_excluded: 5
+        prevalence: 0.8261
+        wilson95:
+        - 0.7466
+        - 0.8845
+    caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
+      read 40 of the 120 documents again, blind; on the 39 where both decided this term they agreed on 97% (first
+      reader found it in 31, second in 32, both in 31). Two readers who agree in error are not detected, the figure
+      is the first reader''s and disagreements were not adjudicated. 5 of 120 documents do not decide the term (it
+      sits in a document not in the file, or does not arise) and are left out. A seeded sample of 120 of the 2108
+      suppliers of the G-Cloud 15 SaaS lot, one service''s terms each: UK public-sector paper as the supplier published
+      it, not a contract a buyer signed. The G-Cloud call-off contract overrides these terms where the two conflict.'
+    reader_check:
+      kind: second-reader
+      compared: 39
+      agreement: 0.9744
+      positive_agreement: 0.9841
+      read_twice: 40
+    see_also: vendor-warranty-disclaimer
+    exemplars:
+    - doc_id: '362696129676033'
+      stratum: all
+      filer: TEKWURX LIMITED
+      text: specifically disclaims all implied warranties, including any implied warranty of merchantability,
+    - doc_id: '950462403565253'
+      stratum: all
+      filer: VOICEPOWER LIMITED
+      text: The terms implied by sections 13 to 15 of the Sale of Goods Act 1979 and sections 3 to 5 of the Supply
+        of Goods and Services Act 1982 are excluded to the
+    - doc_id: '355583206786972'
+      stratum: all
+      filer: PAGETIGER LIMITED
+      text: To the maximum extent permitted by applicable law, no other warranties or representations concerning
+        the subject matter of each or any Agreement will be implied into an Agreement.
+  gcloud15-dpa-available:
+    corpus: gcloud15-saas-2026
+    kind: presence
+    short_description: DPA linked/incorporated (G-Cloud 15 suppliers' terms, SaaS lot)
+    hypothesis: 'The supplier''s G-Cloud 15 terms document contains: DPA linked/incorporated.'
+    strata:
+      all:
+        n: 112
+        present: 51
+        absent: 61
+        unclear_excluded: 8
+        prevalence: 0.4554
+        wilson95:
+        - 0.3661
+        - 0.5475
+    caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
+      read 40 of the 120 documents again, blind; on the 36 where both decided this term they agreed on 94% (first
+      reader found it in 22, second in 22, both in 21). Two readers who agree in error are not detected, the figure
+      is the first reader''s and disagreements were not adjudicated. 8 of 120 documents do not decide the term (it
+      sits in a document not in the file, or does not arise) and are left out. A seeded sample of 120 of the 2108
+      suppliers of the G-Cloud 15 SaaS lot, one service''s terms each: UK public-sector paper as the supplier published
+      it, not a contract a buyer signed. The G-Cloud call-off contract overrides these terms where the two conflict.'
+    reader_check:
+      kind: second-reader
+      compared: 36
+      agreement: 0.9444
+      positive_agreement: 0.9545
+      read_twice: 40
+    see_also: vendor-dpa-available
+    exemplars:
+    - doc_id: '362696129676033'
+      stratum: all
+      filer: TEKWURX LIMITED
+      text: Data in accordance with the Barracuda Data Processing Addendum located at https://trust.barracuda.com/legal/global-dpa,
+        which is hereby incorporated by reference
+    - doc_id: '385313908996951'
+      stratum: all
+      filer: INOAPPS LIMITED
+      text: Inoapps acknowledges and agrees that it will comply with the terms of Exhibit A with respect to all
+        Customer Data disclosed to Inoapps.
+    - doc_id: '956584757342501'
+      stratum: all
+      filer: NTT DATA BUSINESS SOLUTIONS LIMITED
+      text: Each Party shall comply with the provisions of Schedule 1 (Data Protection).
+  gcloud15-publicity-rights:
+    corpus: gcloud15-saas-2026
+    kind: presence
+    short_description: Vendor publicity/logo rights (G-Cloud 15 suppliers' terms, SaaS lot)
+    hypothesis: 'The supplier''s G-Cloud 15 terms document contains: Vendor publicity/logo rights.'
+    strata:
+      all:
+        n: 115
+        present: 30
+        absent: 85
+        unclear_excluded: 5
+        prevalence: 0.2609
+        wilson95:
+        - 0.1893
+        - 0.3479
+    caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
+      read 40 of the 120 documents again, blind; on the 39 where both decided this term they agreed on 100% (first
+      reader found it in 10, second in 10, both in 10). Two readers who agree in error are not detected, the figure
+      is the first reader''s and disagreements were not adjudicated. 5 of 120 documents do not decide the term (it
+      sits in a document not in the file, or does not arise) and are left out. A seeded sample of 120 of the 2108
+      suppliers of the G-Cloud 15 SaaS lot, one service''s terms each: UK public-sector paper as the supplier published
+      it, not a contract a buyer signed. The G-Cloud call-off contract overrides these terms where the two conflict.'
+    reader_check:
+      kind: second-reader
+      compared: 39
+      agreement: 1.0
+      positive_agreement: 1.0
+      read_twice: 40
+    see_also: vendor-publicity-rights
+    exemplars:
+    - doc_id: '362696129676033'
+      stratum: all
+      filer: TEKWURX LIMITED
+      text: permission to use Customer’s name and/or logo on the Barracuda website, or any other marketing material
+        when referring to Customer.
+    - doc_id: '355583206786972'
+      stratum: all
+      filer: PAGETIGER LIMITED
+      text: You grant PageTiger the right to use Your logo and name on PageTiger’s website, marketing materials
+        and promotional
+    - doc_id: '385313908996951'
+      stratum: all
+      filer: INOAPPS LIMITED
+      text: Inoapps may refer to You as a customer in sales presentations, marketing vehicles and activities.
+  gcloud15-liability-supercap:
+    corpus: gcloud15-saas-2026
+    kind: presence
+    short_description: Elevated liability cap (super-cap) for data/security claims (G-Cloud 15 suppliers' terms,
+      SaaS lot)
+    hypothesis: 'The supplier''s G-Cloud 15 terms document contains: Elevated liability cap (super-cap) for data/security
+      claims.'
+    strata:
+      all:
+        n: 104
+        present: 16
+        absent: 88
+        unclear_excluded: 16
+        prevalence: 0.1538
+        wilson95:
+        - 0.097
+        - 0.2354
+    caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
+      read 40 of the 120 documents again, blind; on the 34 where both decided this term they agreed on 97% (first
+      reader found it in 5, second in 4, both in 4). Two readers who agree in error are not detected, the figure
+      is the first reader''s and disagreements were not adjudicated. 16 of 120 documents do not decide the term
+      (it sits in a document not in the file, or does not arise) and are left out. A seeded sample of 120 of the
+      2108 suppliers of the G-Cloud 15 SaaS lot, one service''s terms each: UK public-sector paper as the supplier
+      published it, not a contract a buyer signed. The G-Cloud call-off contract overrides these terms where the
+      two conflict.'
+    reader_check:
+      kind: second-reader
+      compared: 34
+      agreement: 0.9706
+      positive_agreement: 0.8889
+      read_twice: 40
+    see_also: vendor-liability-supercap
+    exemplars:
+    - doc_id: '355583206786972'
+      stratum: all
+      filer: PAGETIGER LIMITED
+      text: PageTiger’s liability will be limited to £1,000,000 in respect of breaches of Clause 7.2 e (ii) and/or
+        11.
+    - doc_id: '956584757342501'
+      stratum: all
+      filer: NTT DATA BUSINESS SOLUTIONS LIMITED
+      text: Company’s total liability shall not exceed two (2) times amount of payment that Hexagon has been paid
+        under this Agreement from the Customer in respect of Cloud Service Fees for the twelve (12) Months
+    - doc_id: '641141415544327'
+      stratum: all
+      filer: LIGHTBULB ANALYTICS LIMITED
+      text: Lightbulb Analytics’ indemnification obligation under this section shall not exceed one million dollars
+        in the aggregate.
+  gcloud15-sla-commitment:
+    corpus: gcloud15-saas-2026
+    kind: presence
+    short_description: Quantified service-level commitment (SLA) (G-Cloud 15 suppliers' terms, SaaS lot)
+    hypothesis: 'The supplier''s G-Cloud 15 terms document contains: Quantified service-level commitment (SLA).'
+    strata:
+      all:
+        n: 93
+        present: 32
+        absent: 61
+        unclear_excluded: 27
+        prevalence: 0.3441
+        wilson95:
+        - 0.2555
+        - 0.4451
+    caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
+      read 40 of the 120 documents again, blind; on the 31 where both decided this term they agreed on 100% (first
+      reader found it in 13, second in 13, both in 13). Two readers who agree in error are not detected, the figure
+      is the first reader''s and disagreements were not adjudicated. 27 of 120 documents do not decide the term
+      (it sits in a document not in the file, or does not arise) and are left out. A seeded sample of 120 of the
+      2108 suppliers of the G-Cloud 15 SaaS lot, one service''s terms each: UK public-sector paper as the supplier
+      published it, not a contract a buyer signed. The G-Cloud call-off contract overrides these terms where the
+      two conflict.'
+    reader_check:
+      kind: second-reader
+      compared: 31
+      agreement: 1.0
+      positive_agreement: 1.0
+      read_twice: 40
+    see_also: vendor-sla-commitment
+    exemplars:
+    - doc_id: '956584757342501'
+      stratum: all
+      filer: NTT DATA BUSINESS SOLUTIONS LIMITED
+      text: Hexagon warrants that each Customer Environment used for Production Use in the Cloud Services will meet
+        or exceed a 99.5% Availability Service Level each Month
+    - doc_id: '495387327887724'
+      stratum: all
+      filer: PHARMAETHICAL LTD
+      text: We use commercially reasonable efforts to make the Service available with a monthly availability target
+        of 99.98%
+    - doc_id: '918224802566003'
+      stratum: all
+      filer: DR JULIAN MEDICAL GROUP LTD
+      text: Admin Access and control Uptime 99%
+  gcloud15-breach-notification:
+    corpus: gcloud15-saas-2026
+    kind: presence
+    short_description: Security-incident / data-breach notification commitment (G-Cloud 15 suppliers' terms, SaaS
+      lot)
+    hypothesis: 'The supplier''s G-Cloud 15 terms document contains: Security-incident / data-breach notification
+      commitment.'
+    strata:
+      all:
+        n: 96
+        present: 56
+        absent: 40
+        unclear_excluded: 24
+        prevalence: 0.5833
+        wilson95:
+        - 0.4834
+        - 0.6769
+    caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
+      read 40 of the 120 documents again, blind; on the 32 where both decided this term they agreed on 100% (first
+      reader found it in 19, second in 19, both in 19). Two readers who agree in error are not detected, the figure
+      is the first reader''s and disagreements were not adjudicated. 24 of 120 documents do not decide the term
+      (it sits in a document not in the file, or does not arise) and are left out. A seeded sample of 120 of the
+      2108 suppliers of the G-Cloud 15 SaaS lot, one service''s terms each: UK public-sector paper as the supplier
+      published it, not a contract a buyer signed. The G-Cloud call-off contract overrides these terms where the
+      two conflict.'
+    reader_check:
+      kind: second-reader
+      compared: 32
+      agreement: 1.0
+      positive_agreement: 1.0
+      read_twice: 40
+    see_also: vendor-breach-notification
+    exemplars:
+    - doc_id: '385313908996951'
+      stratum: all
+      filer: INOAPPS LIMITED
+      text: Inoapps shall notify You without undue delay and in writing on becoming aware of any Personal Data Breach
+        in respect of any Protected Data.
+    - doc_id: '956584757342501'
+      stratum: all
+      filer: NTT DATA BUSINESS SOLUTIONS LIMITED
+      text: notify the Data Controller without undue delay (and in any event, within 24 hours of becoming aware
+        of a security breach in respect of Personal Data that it processes on behalf of the Data Controller)
+    - doc_id: '576410401705650'
+      stratum: all
+      filer: VALIANTYS LIMITED
+      text: notify the Client without undue delay on becoming aware of a Personal Data breach;
+  gcloud15-suspension-right:
+    corpus: gcloud15-saas-2026
+    kind: presence
+    short_description: Vendor may suspend without prior notice (G-Cloud 15 suppliers' terms, SaaS lot)
+    hypothesis: 'The supplier''s G-Cloud 15 terms document contains: Vendor may suspend without prior notice.'
+    strata:
+      all:
+        n: 116
+        present: 78
+        absent: 38
+        unclear_excluded: 4
+        prevalence: 0.6724
+        wilson95:
+        - 0.5827
+        - 0.7511
+    caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
+      read 40 of the 120 documents again, blind; on the 39 where both decided this term they agreed on 100% (first
+      reader found it in 22, second in 22, both in 22). Two readers who agree in error are not detected, the figure
+      is the first reader''s and disagreements were not adjudicated. 4 of 120 documents do not decide the term (it
+      sits in a document not in the file, or does not arise) and are left out. A seeded sample of 120 of the 2108
+      suppliers of the G-Cloud 15 SaaS lot, one service''s terms each: UK public-sector paper as the supplier published
+      it, not a contract a buyer signed. The G-Cloud call-off contract overrides these terms where the two conflict.'
+    reader_check:
+      kind: second-reader
+      compared: 39
+      agreement: 1.0
+      positive_agreement: 1.0
+      read_twice: 40
+    see_also: vendor-suspension-right
+    exemplars:
+    - doc_id: '362696129676033'
+      stratum: all
+      filer: TEKWURX LIMITED
+      text: then Barracuda may immediately suspend access to the Hosted Services
+    - doc_id: '950462403565253'
+      stratum: all
+      filer: VOICEPOWER LIMITED
+      text: We shall not be required to continue providing any Products if any payment due from You under these
+        Terms is overdue
+    - doc_id: '355583206786972'
+      stratum: all
+      filer: PAGETIGER LIMITED
+      text: suspend any or all of the Services and/or Your access to the Platform while it investigates the matter.
+  gcloud15-renewal-price-increase-cap:
+    corpus: gcloud15-saas-2026
+    kind: presence
+    short_description: Cap on renewal price increases (G-Cloud 15 suppliers' terms, SaaS lot)
+    hypothesis: 'The supplier''s G-Cloud 15 terms document contains: Cap on renewal price increases.'
+    strata:
+      all:
+        n: 112
+        present: 21
+        absent: 91
+        unclear_excluded: 8
+        prevalence: 0.1875
+        wilson95:
+        - 0.126
+        - 0.2697
+    caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
+      read 40 of the 120 documents again, blind; on the 37 where both decided this term they agreed on 100% (first
+      reader found it in 8, second in 8, both in 8). Two readers who agree in error are not detected, the figure
+      is the first reader''s and disagreements were not adjudicated. 8 of 120 documents do not decide the term (it
+      sits in a document not in the file, or does not arise) and are left out. A seeded sample of 120 of the 2108
+      suppliers of the G-Cloud 15 SaaS lot, one service''s terms each: UK public-sector paper as the supplier published
+      it, not a contract a buyer signed. The G-Cloud call-off contract overrides these terms where the two conflict.'
+    reader_check:
+      kind: second-reader
+      compared: 37
+      agreement: 1.0
+      positive_agreement: 1.0
+      read_twice: 40
+    see_also: vendor-renewal-price-increase-cap
+    exemplars:
+    - doc_id: '950462403565253'
+      stratum: all
+      filer: VOICEPOWER LIMITED
+      text: We will increase the charges for Support Services, in line with the percentage increase in the Retail
+        Prices Index in the preceding 12‐month period
+    - doc_id: '918224802566003'
+      stratum: all
+      filer: DR JULIAN MEDICAL GROUP LTD
+      text: Any increase will be limited to a maximum increase equivalent to the percentage change in the Consumer
+        Price Index during the Initial Term.
+    - doc_id: '129047094881914'
+      stratum: all
+      filer: STRATA SECURITY SOLUTIONS LIMITED
+      text: aggregate percentage increase in the relevant element of the Charges during the Term that exceeds 2%
+        per annum over the percentage increase, during the same period, in the Retail Prices Index (all items) published
+        by the UK Office for National Statistics.
+  gcloud15-beta-carveout:
+    corpus: gcloud15-saas-2026
+    kind: presence
+    short_description: Beta/preview features carved out (as-is) (G-Cloud 15 suppliers' terms, SaaS lot)
+    hypothesis: 'The supplier''s G-Cloud 15 terms document contains: Beta/preview features carved out (as-is).'
+    strata:
+      all:
+        n: 114
+        present: 9
+        absent: 105
+        unclear_excluded: 6
+        prevalence: 0.0789
+        wilson95:
+        - 0.0421
+        - 0.1433
+    caveat: 'MODEL-READ, with no expert check: none exists for these terms. A second reader of a different model
+      read 40 of the 120 documents again, blind; on the 38 where both decided this term they agreed on 100% (first
+      reader found it in 3, second in 3, both in 3). Two readers who agree in error are not detected, the figure
+      is the first reader''s and disagreements were not adjudicated. 6 of 120 documents do not decide the term (it
+      sits in a document not in the file, or does not arise) and are left out. A seeded sample of 120 of the 2108
+      suppliers of the G-Cloud 15 SaaS lot, one service''s terms each: UK public-sector paper as the supplier published
+      it, not a contract a buyer signed. The G-Cloud call-off contract overrides these terms where the two conflict.'
+    reader_check:
+      kind: second-reader
+      compared: 38
+      agreement: 1.0
+      positive_agreement: 1.0
+      read_twice: 40
+    see_also: vendor-beta-carveout
+    exemplars:
+    - doc_id: '956584757342501'
+      stratum: all
+      filer: NTT DATA BUSINESS SOLUTIONS LIMITED
+      text: all Non-Production Customer Environments provided at no cost are provided “AS IS” and Hexagon hereby
+        disclaims any and all liability
+    - doc_id: '424507640948010'
+      stratum: all
+      filer: PROBIT LTD
+      text: Beta Features are optional, may be withdrawn or changed at any time, and are provided on an “as-is”
+        basis for evaluation purposes.
+    - doc_id: '280552456565435'
+      stratum: all
+      filer: ODYSSEY INTERACTIVE LIMITED
+      text: 'Support excludes the following, which is not exhaustive: a. End of Life features, Beta or Development
+        features'

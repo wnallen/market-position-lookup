@@ -79,8 +79,9 @@ SOURCES = {
     "edgar-private-deals-2022": (["edgar-private-readings"],
                                  ("document_type", ("equity-purchase", "asset-purchase"))),
     "gsa-csa-2026": (["gsa-csa-readings"], "gsa"),
+    "gcloud15-saas-2026": (["gcloud15-readings"], "doc"),
 }
-META = ("filer", "filed", "url", "title", "exhibit", "governing_law", "agreement_year", "manufacturer")
+META = ("filer", "filed", "url", "title", "exhibit", "governing_law", "agreement_year", "manufacturer", "supplier")
 _NLI = {"Entailment": PRESENT, "Contradiction": OPPOSITE, "NotMentioned": ABSENT}
 _STATUS = {"present": PRESENT, "absent": ABSENT, "unclear": UNCLEAR}
 
@@ -312,7 +313,7 @@ def _clip(q):
 
 
 def _meta(r):
-    filer = re.sub(r"\s+", " ", str(r.get("filer") or r.get("manufacturer") or "")).strip()
+    filer = re.sub(r"\s+", " ", str(r.get("filer") or r.get("manufacturer") or r.get("supplier") or "")).strip()
     m = {"f": filer}
     for short, key in (("d", "filed"), ("u", "url"), ("t", "title"), ("x", "exhibit"),
                        ("g", "governing_law"), ("y", "agreement_year")):

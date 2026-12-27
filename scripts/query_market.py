@@ -1023,7 +1023,9 @@ def print_gap(ix, term, gap):
 # Corpora answered only when asked for by name: a plain 'liability cap' is a commercial question,
 # and federal paper (terms GSA's own clause rewrites for every supplier) must not sit among its
 # candidates. The corpus answers to one of its words in the term, or to its own context.
-OWN_WORDS = {"gsa-csa-2026": ("gsa", "federal")}
+# G-Cloud supplier terms are framework paper for UK public bodies, held back the same way; "g" is what
+# is left of "g-cloud" once the term is split into words.
+OWN_WORDS = {"gsa-csa-2026": ("gsa", "federal"), "gcloud15-saas-2026": ("gcloud", "g")}
 
 
 def resolve(ix, term, context=None, lenses=True):
@@ -1192,6 +1194,8 @@ CONTEXTS = {
                                                                    "ledgar-2016-2019")),
     "federal": ("software and cloud manufacturers' supplier agreements as GSA approved them for federal buyers",
                 ("gsa-csa-2026",)),
+    "uk-public": ("software suppliers' terms as published for UK public-sector buyers under G-Cloud 15",
+                  ("gcloud15-saas-2026",)),
     "ma": ("merger and purchase agreements", ("maud-v1", "edgar-mergers-2022", "edgar-private-deals-2022")),
 }
 

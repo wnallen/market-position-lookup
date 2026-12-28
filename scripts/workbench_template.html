@@ -596,11 +596,12 @@ table.grid th[aria-sort="ascending"] button::after { content: " ↑"; }
 .vc { display: inline-flex; align-items: center; gap: 6px; border-radius: 6px; padding: 2px 8px; font-size: .8125rem; white-space: nowrap; }
 .vc.against { background: var(--crit-wash); } .vc.with { background: var(--good-wash); } .vc.na { color: var(--faint); }
 .vc i { font-style: normal; font-size: .6875rem; } .vc.against i { color: var(--crit); } .vc.with i { color: var(--good); }
-.mv { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 14px; padding: 10px 0; border-top: 1px solid var(--rule); max-width: 86ch; }
-.mv .arrow { font-weight: 600; white-space: nowrap; }
-.mv .dir { font-size: .8125rem; border-radius: 6px; padding: 1px 8px; align-self: start; white-space: nowrap; }
+.mv { display: grid; grid-template-columns: minmax(0, 1fr) fit-content(45%); gap: 4px 14px; padding: 10px 0; border-top: 1px solid var(--rule); max-width: 86ch; }
+.mv .arrow { font-weight: 600; overflow-wrap: anywhere; }
+.mv .dir { font-size: .8125rem; border-radius: 6px; padding: 1px 8px; align-self: start; white-space: normal; }
 .mv .dir.c { background: var(--good-wash); } .mv .dir.v { background: var(--crit-wash); } .mv .dir.n, .mv .dir.r, .mv .dir.t, .mv .dir.b, .mv .dir.s { background: var(--sunk); color: var(--muted); }
 .mv .qt { grid-column: 1 / -1; }
+@media (max-width: 560px) { .mv { grid-template-columns: minmax(0, 1fr); } .mv .dir { justify-self: start; } }
 
 /* ---------- issues list intake ---------- */
 .intake textarea { width: 100%; min-height: 150px; font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; resize: vertical; }

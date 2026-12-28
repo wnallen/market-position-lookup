@@ -5,6 +5,16 @@ figures that moved. The canonical current version is the one named in `SKILL.md`
 name two working files, `references/corpus-roadmap.md` and `references/corpus-candidates.md`,
 that were not published; the candidates table in `README.md` carries their conclusions.
 
+- **v0.48.1** (2026-12-28) — workbench: "What moved in signing" on a phone. No count, gate or
+  call moved; the index is untouched.
+
+  - The page scrolled sideways (42px at 390px wide, 112px at 320px): a long direction label
+    ("tied to the State's law (Texas Government Code Chapter 2260)", "federal rule, not
+    negotiation") could not wrap and took its row's whole width, leaving the agreement's name
+    none. The label now wraps and never takes more than 45% of a row; at 560px and under it
+    sits on its own line below the agreement. The opening-to-signed line wraps where it must.
+    Measured by rendering at 320, 390, 561, 640, 768 and 1280px: no row overflows.
+
 - **v0.48.0** (2026-12-27) — the G-Cloud 15 software catalogue as its own corpus. 403 -> 419
   positions, 27 -> 28 corpora; no existing figure moved.
 

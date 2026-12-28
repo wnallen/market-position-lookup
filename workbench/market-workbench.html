@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oxOEnFMciaL+lvNcwYGT6T6NU1ItSZnyeS1StFWDAY8='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Market Workbench</title>
 <meta name="claude:search" content="Market Workbench is an offline research tool for contract negotiators: it shows how common a contract provision is, the typical number where there is one, and what can honestly be said about it across the table. Search a provision, browse by issue or deal type, read a vendor's public terms against the market, compare signed agreements, and build a deal sheet. A two-pane reference page with dot-and-interval charts on a 0 to 100 scale.">
@@ -369,6 +369,7 @@ details.vq blockquote.ex { margin-bottom: 10px; }
 .grp { display: grid; gap: 8px; }
 .grp > h2 { font-size: .875rem; display: flex; gap: 8px; align-items: center; }
 .grp > p { color: var(--muted); font-size: .875rem; max-width: 70ch; }
+.banner.kept .btn { font-size: inherit; padding: 0 4px; text-decoration: underline; }
 .banner { font-size: .8125rem; color: var(--muted); border: 1px dashed var(--rule); border-radius: 6px; padding: 6px 10px; width: fit-content; max-width: 100%; }
 #pane h1:focus { outline: none; }
 .toast.act { display: flex; gap: 14px; align-items: center; }
@@ -660,7 +661,7 @@ table.grid th[aria-sort="ascending"] button::after { content: " ↑"; }
   .hero, .tile, .item, .way, .acard, .cmp, .gridwrap { border-color: var(--ink); }
 }
 @media print {
-  .deal, .jump, .pager, .qa, .item .seg, .item textarea:placeholder-shown, .top, #list, footer.legal .noprint, .actions, .back, .btn { display: none !important; }
+  .deal, .banner.kept, .jump, .pager, .qa, .item .seg, .item textarea:placeholder-shown, .top, #list, footer.legal .noprint, .actions, .back, .btn { display: none !important; }
   .shell { display: block; } #pane { padding: 0; } body { background: #fff; }
 }
 </style>
@@ -689,7 +690,7 @@ table.grid th[aria-sort="ascending"] button::after { content: " ↑"; }
   <p>Informational and workflow support only; not legal advice. Figures are statistical summaries of public corpora and may be incomplete,
   outdated, or inapplicable to a particular transaction. Empirical prevalence is not a legal standard and does not establish
   reasonableness or enforceability. Have a qualified attorney review anything before it reaches a counterparty.</p>
-  <p class="noprint">This page makes no network requests. Three things are kept, in this browser only and unencrypted: your deal sheets (a sheet built from a vendor's paper is named for that vendor), the last eight pages you opened, and your display choices. <button class="btn quiet" id="forget" type="button" style="font-size:.8125rem;padding:0 4px;text-decoration:underline">Forget the pages I opened</button> <button class="btn quiet" id="erase" type="button" style="font-size:.8125rem;padding:0 4px;text-decoration:underline">Erase everything kept here</button></p>
+  <p class="noprint">This page makes no network requests. Three things are kept, in this browser only and unencrypted: your deal sheets (a sheet built from a vendor's paper is named for that vendor), the last eight pages you opened, and your display choices. Anyone who uses this browser profile can read them, and so can other pages kept at the same address, or opened from this computer's disk; on a shared computer, erase them when you finish. <button class="btn quiet" id="forget" type="button" style="font-size:.8125rem;padding:0 4px;text-decoration:underline">Forget the pages I opened</button> <button class="btn quiet" id="erase" type="button" style="font-size:.8125rem;padding:0 4px;text-decoration:underline">Erase everything kept here</button></p>
   <p>Market Workbench is part of market-position-lookup, copyright (C) 2026 Warren Allen: free software under the GNU Affero General Public License,
   version 3 only, with no warranty. Source: https://github.com/wnallen/market-position-lookup. Quoted language and the documents measured belong
   to their owners and stay under their own terms, named beside each quote; the licence does not cover them.</p>
@@ -2262,6 +2263,9 @@ function renderSheet() {
   var pane = h("div", { class: "pane-in" });
   pane.appendChild(h("div", { class: "head" }, h("span", { class: "eyebrow" }, "Internal calibration only"),
     h("h1", { class: "title" }, "Deal sheet"), h("p", { class: "hyp" }, "Every issue on the table, sorted by where the data puts you. Spend capital on contested ground; do not spend it defending what the market already gives you.")));
+  /* said where the sheet is filled in, not only in the footer: what is typed here stays on this computer */
+  pane.appendChild(h("p", { class: "banner kept" }, "Kept in this browser only, unencrypted, until you erase it. On a shared computer, erase it when you finish. ",
+    h("button", { class: "btn quiet", type: "button", onclick: function () { document.getElementById("erase").click(); } }, "Erase everything kept here")));
   var names = Object.keys(store.deals);
   var nameIn = h("input", { type: "text", value: store.cur, maxlength: "60", "aria-label": "Deal name" });
   nameIn.addEventListener("change", function () {

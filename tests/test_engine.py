@@ -2,6 +2,7 @@
 # Copyright (C) 2026 Warren Allen. Part of market-position-lookup; see LICENSE and NOTICE.
 """Invariants the skill's hard rules depend on. Run: python3 -m unittest discover tests"""
 import copy
+import hashlib
 import html
 import json
 import os
@@ -26,6 +27,17 @@ FIGURE_KEYS = {"stats", "prevalence", "wilson95", "p25", "p50", "p75", "counts",
 def run(*args):
     r = subprocess.run(Q + list(args), capture_output=True, text=True)
     return r.returncode, r.stdout
+
+
+def with_driver(page, driver):
+    """A copy of the shipped page with a test driver appended. The page's policy runs the page's
+    own script only, so the copy's policy is told of the driver's too; the page's script still
+    runs under its own hash, as shipped."""
+    body = re.search(r"<script>(.*?)</script>", driver, re.S).group(1)
+    allowed = page.replace("script-src ", "script-src " + bw.script_hash(body) + " ", 1)
+    assert allowed != page, "the shipped page carries no script-src to add the driver to"
+    return allowed + driver
+
 
 # Appended to a copy of the shipped page. The page script is a closure, so the driver works the
 # page as a reader would: by the address fragment and by pressing its controls. Chrome ignores
@@ -665,6 +677,25 @@ class Workbench(unittest.TestCase):
         self.assertNotRegex(m.group(1), r"https?:|\*|connect-src|img-src")
         self.assertNotIn("Content-Security-Policy", bw.render({"positions": {}}, fragment=True))
 
+    def test_the_policy_names_the_pages_one_script_and_runs_no_other(self):
+        """A script that is not the page's own does not run, whoever wrote it into the file: the
+        policy allows one script, by its SHA-256, and no inline script at large."""
+        page = bw.render({"positions": {}})
+        csp = re.search(r'<meta http-equiv="Content-Security-Policy" content="([^"]+)">', page).group(1)
+        scripts = re.findall(r"<script>(.*?)</script>", page, re.S)
+        self.assertEqual(len(scripts), 1)
+        self.assertEqual(re.search(r"script-src ([^;]+)", csp).group(1), bw.script_hash(scripts[0]))
+        self.assertNotRegex(csp, r"script-src[^;]*unsafe")
+        # nothing in the markup runs outside that script: no handler attribute, no javascript: address
+        self.assertIsNone(re.search(r"""<[a-z][^>]*\son[a-z]+\s*=|javascript:""", page.replace(scripts[0], "")))
+
+    def test_the_shipped_page_has_its_published_checksum(self):
+        """A copy that reached someone by another road is checked against this file."""
+        with open(bw.DEFAULT_OUT, "rb") as f:
+            digest = hashlib.sha256(f.read()).hexdigest()
+        with open(bw.checksum_path(bw.DEFAULT_OUT), encoding="utf-8") as f:
+            self.assertEqual(f.read(), f"{digest}  {os.path.basename(bw.DEFAULT_OUT)}\n")
+
     def test_every_position_renders_in_a_browser(self):
         """Load the shipped page in headless Chrome, open every position, press every slice and
         side control, add each to the deal sheet, then open every topic, the agreement grid, every
@@ -686,10 +717,11 @@ class Workbench(unittest.TestCase):
         seen = {"added": 0, "sheet_items": 0, "notes": 0, "presses": 0}
         for part in range(parts):
             driver = SMOKE_DRIVER.replace("__PARTS__", str(parts)).replace("__PART__", str(part))
+            allowed = with_driver(page, driver)
             with tempfile.TemporaryDirectory() as tmp:
                 path = os.path.join(tmp, "smoke.html")
                 with open(path, "w", encoding="utf-8") as f:
-                    f.write(page + driver)
+                    f.write(allowed)
                 r = subprocess.run([chrome, "--headless=new", "--no-sandbox", "--disable-gpu",
                                     "--user-data-dir=" + os.path.join(tmp, "profile"),
                                     "--virtual-time-budget=20000", "--dump-dom", "file://" + path],
@@ -724,7 +756,7 @@ class Workbench(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             path = os.path.join(tmp, "interact.html")
             with open(path, "w", encoding="utf-8") as f:
-                f.write(page + INTERACT_DRIVER)
+                f.write(with_driver(page, INTERACT_DRIVER))
             # the J walk makes one same-page navigation per position; Chrome would throttle them
             r = subprocess.run([chrome, "--headless=new", "--no-sandbox", "--disable-gpu",
                                 "--disable-ipc-flooding-protection",

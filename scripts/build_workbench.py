@@ -24,6 +24,7 @@ An index joined with an estate fragment (Step 2c) adds a "Your book" lens and bo
 compares. That build contains the user's private contract labels: write it outside the repo.
 """
 import argparse
+import base64
 import collections
 import contextlib
 import hashlib
@@ -47,10 +48,38 @@ DATA_SLOT = "/*__MPL_DATA__*/"
 # list of documents is first opened, so the page opens as fast as it did without them.
 DOCS_SLOT = "/*__MPL_DOCS__*/"
 # The standalone page promises to make no network requests. The browser holds it to that: only
-# the page's own inline script and styles run, and nothing may be fetched, framed or posted.
+# the page's own script and inline styles run, and nothing may be fetched, framed or posted.
+# The script is named by its SHA-256 (script_hash), so a script that is not the page's own does
+# not run, whoever put it there: one written into a copy of the file is refused like any other.
 # A fragment (--fragment) carries no policy: its host page sets its own.
-CSP = ("default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; "
+CSP = ("default-src 'none'; script-src {scripts}; style-src 'unsafe-inline'; "
        "base-uri 'none'; form-action 'none'")
+_PAGE_SCRIPT = re.compile(r"<script>(.*?)</script>", re.S)
+
+
+def script_hash(text):
+    """The source a policy names an inline script by: 'sha256-<base64 of the digest>'."""
+    return "'sha256-" + base64.b64encode(hashlib.sha256(text.encode("utf-8")).digest()).decode("ascii") + "'"
+
+
+def policy(page):
+    """The standalone page's policy: it allows the one script the template carries, by hash.
+    The two data blocks are JSON, which a browser never runs, so they need no entry."""
+    scripts = _PAGE_SCRIPT.findall(page)
+    if len(scripts) != 1:
+        sys.exit(f"FATAL: the template must carry exactly one script to run; found {len(scripts)}")
+    return CSP.format(scripts=script_hash(scripts[0]))
+
+
+def checksum_path(out):
+    return out + ".sha256"
+
+
+def checksum_line(page, out):
+    """What `sha256sum` writes for the page, so `sha256sum -c` reads it back."""
+    return f"{hashlib.sha256(page.encode('utf-8')).hexdigest()}  {os.path.basename(out)}\n"
+
+
 LAYOUT = os.path.join(HERE, "..", "data", "workbench.yaml")
 SIGNED = os.path.join(HERE, "..", "data", "signed-agreements.yaml")
 PUBLIC = {k: os.path.join(HERE, "..", "data", f"vendor-{k}.yaml")
@@ -702,8 +731,9 @@ def render(data, fragment=False, docs=None):
     page = tpl.replace(DATA_SLOT, _blob(data)).replace(DOCS_SLOT, _blob(docs or {"docs": [], "lists": {}}))
     if fragment:
         return page
+    csp = policy(tpl)          # the script is the template's: the data sits in blocks of its own
     return ('<!doctype html>\n<html lang="en">\n<meta charset="utf-8">\n'
-            '<meta http-equiv="Content-Security-Policy" content="' + CSP + '">\n'
+            '<meta http-equiv="Content-Security-Policy" content="' + csp + '">\n'
             '<meta name="viewport" content="width=device-width, initial-scale=1, '
             'viewport-fit=cover">\n' + page + "</html>\n")
 
@@ -743,6 +773,15 @@ def main():
         if current != page:
             print(f"STALE: {out} does not match a fresh build — run build_workbench.py")
             return 1
+        if not args.fragment:
+            try:
+                with open(checksum_path(out), encoding="utf-8") as f:
+                    said = f.read()
+            except OSError:
+                said = None
+            if said != checksum_line(page, out):
+                print(f"STALE: {checksum_path(out)} is not the SHA-256 of {out} — run build_workbench.py")
+                return 1
         print(f"UP TO DATE: {out}")
         return 0
     has_estate = any(c["census"] for c in data["corpora"].values())
@@ -752,8 +791,13 @@ def main():
                  "book. Refusing to write it into the shipped workbench; pass --out to a "
                  "session-scoped path outside the repo.")
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
-    with open(out, "w", encoding="utf-8") as f:
+    with open(out, "w", encoding="utf-8", newline="\n") as f:
         f.write(page)
+    # The published checksum: a copy of the shipped page that reached someone by another road
+    # is checked against it. A page built from a user's own index has no published checksum.
+    if not args.fragment and os.path.abspath(out) == os.path.abspath(shipped):
+        with open(checksum_path(out), "w", encoding="utf-8", newline="\n") as f:
+            f.write(checksum_line(page, out))
     gated = sum(1 for p in data["positions"] for s in p["strata"].values() if s["gate"] != "OK")
     total = sum(len(p["strata"]) for p in data["positions"])
     print(f"Wrote {out}: {len(data['positions'])} positions, {total} position-strata "

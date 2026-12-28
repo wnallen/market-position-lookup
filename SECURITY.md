@@ -16,10 +16,26 @@ reproduce it, and what it affects.
   from a model's answer is echoed on one line, and only answers with a quote found in the text
   are compared.
 - The offline workbench page, `workbench/market-workbench.html`. It is meant to make no
-  network requests and to keep the deal sheet in the browser; anything that breaks either
-  promise is a security problem. Known and accepted: the deal sheet is kept unencrypted in the
-  browser's local storage, which other HTML files opened from disk in the same browser profile
-  may be able to read (the README says how to remove it).
+  network requests, to run no script but its own, and to keep the deal sheet in the browser;
+  anything that breaks one of those promises is a security problem. Its content security
+  policy forbids every request and names its one script by SHA-256, so a script that reached
+  the page some other way does not run. Known and accepted:
+  - The deal sheets, the last eight pages opened and the display choices are kept unencrypted
+    in the browser's local storage until they are erased. Anyone with the browser profile can
+    read them. So can any other page of the same origin: opened from disk, that is other HTML
+    files opened from disk in the same profile (in Chrome, all of them); hosted, it is every
+    page at the same scheme, host and port. Host the page at an origin that serves nothing
+    you do not trust, not beside other people's pages on a shared host. The page says this
+    beside the deal sheet and in its footer, where one button erases all of it.
+  - The policy travels inside the file, so it does not protect a copy someone has rewritten:
+    whoever can change the script can change the policy with it, and a rewritten copy opened
+    from disk could read the sheets a genuine copy kept. The checksum is the defence. Each
+    release publishes the page's SHA-256 in `workbench/market-workbench.html.sha256`; take
+    the checksum from this repository, never from whoever sent the file (README, "Checking a
+    copy").
+  - A page built with `--fragment` carries no policy: the page that hosts it sets its own.
+  - Following a link to a source (sec.gov, a vendor's site) is a visit to that site like any
+    other; the page sends no referrer with it.
 - The network clients. `scripts/edgar_client.py` and `scripts/harvest_edgar.py` (SEC EDGAR, also
   behind `verify_signed_quotes.py`); `scripts/fetch_raw_corpora.py` (GitHub);
   `scripts/vendor_second_reading.py`, whose `fetch` serves `vendor_tranche.py`,

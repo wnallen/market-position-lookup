@@ -5,6 +5,28 @@ figures that moved. The canonical current version is the one named in `SKILL.md`
 name two working files, `references/corpus-roadmap.md` and `references/corpus-candidates.md`,
 that were not published; the candidates table in `README.md` carries their conclusions.
 
+- **v0.48.2** (2026-12-28) — workbench: four hardening changes after a security audit. No
+  count, gate or call moved; the index is untouched.
+
+  - The audit. The shipped page was driven in headless Chromium: no request left it in any
+    view, and a hostile deal name, note, list of opened pages and ten hostile addresses all
+    rendered as text. Nothing in it needed fixing; what follows closes the gaps around it.
+  - One script, named by hash. The page's policy said `script-src 'unsafe-inline'`; it now
+    names the page's one script by SHA-256 (`build_workbench.script_hash`), so an inline
+    script that is not the page's own is refused by the browser. Checked in Chromium: the
+    page runs as before with no policy violation, and a script appended to a copy does not
+    run. The smoke test, which appends a driver script, adds that driver's hash to its copy.
+  - A published checksum. `build_workbench.py` writes `workbench/market-workbench.html.sha256`
+    beside the shipped page, `--check` fails when it is not the page's, and the README says
+    how to check a copy that arrived by another road. `.gitattributes` holds both files to LF
+    so a Windows checkout has the same bytes.
+  - Said beside the sheet. The deal sheet now carries a line, "Kept in this browser only,
+    unencrypted, until you erase it. On a shared computer, erase it when you finish.", with
+    the erase button beside it; the footer says who else can read what is kept.
+  - `SECURITY.md` and the README now cover a hosted page (every page of the same origin can
+    read what is kept), a rewritten copy (the policy travels in the file; the checksum is the
+    defence) and `--fragment` (no policy of its own).
+
 - **v0.48.1** (2026-12-28) — workbench: "What moved in signing" on a phone. No count, gate or
   call moved; the index is untouched.
 

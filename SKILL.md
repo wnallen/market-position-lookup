@@ -564,10 +564,11 @@ installed, skip its note and say plainly that the neighbouring job is outside th
 
 ## Version
 
-Canonical version for this skill: **v0.48.2**. `CHANGELOG.md` is the record of every
+Canonical version for this skill: **v0.48.3**. `CHANGELOG.md` is the record of every
 release (what changed, and the figures that moved) and must not contradict this line; read it
 there when the history matters, not here.
 
+- **v0.48.3** — workbench fix, no figure moved: shown inside a frame (an artifact viewer), where a download is refused without a word, the page offers the copy of each export and no longer says "Saved" with no file made.
 - **v0.48.2** — workbench hardening, no figure moved: the page's policy names its one script by SHA-256 instead of allowing any inline script; `workbench/market-workbench.html.sha256` is published to check a copy against; the deal sheet says beside itself that it is kept unencrypted in the browser, with the erase button; `SECURITY.md` and the README cover a hosted page and a rewritten copy.
 - **v0.48.1** — workbench fix, no figure moved: on a phone "What moved in signing" no longer scrolls sideways (a long direction label sits on its own line under the agreement and wraps).
 - **v0.48.0** — 403 -> 419 positions across 28 corpora; no existing figure moved. Corpus `gcloud15-saas-2026`: the terms documents of a seeded sample of 120 of the 2,108 suppliers of the G-Cloud 15 SaaS lot (11,921 services listed), read under the vendor rubric, 40 read twice by a reader of a different model; 16 of 21 fields indexed, no expert labels. UK framework paper under the call-off contract: reached only by `g-cloud`/`gcloud` in the term or `--context uk-public`.

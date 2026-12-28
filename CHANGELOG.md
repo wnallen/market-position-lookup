@@ -5,6 +5,17 @@ figures that moved. The canonical current version is the one named in `SKILL.md`
 name two working files, `references/corpus-roadmap.md` and `references/corpus-candidates.md`,
 that were not published; the candidates table in `README.md` carries their conclusions.
 
+- **v0.48.3** (2026-12-28) — workbench: no false "Saved" inside a frame. No count, gate or
+  call moved; the index is untouched.
+
+  - Shown inside another page's frame (an artifact viewer), the page may not start a download
+    and is not told when one is refused: "Save as Markdown", "Save as a Word file" and the
+    documents' CSV said "Saved" with no file made. Framed, the page now leaves the two save
+    buttons off the deal sheet (the copy of each stands beside it) and the CSV button reads
+    "Copy all N (CSV)" and copies. Opened on its own, nothing changes. Checked both ways in
+    Chromium: from disk both files download; in the viewer the copies report "Copied". A page
+    framed by a host that does allow downloads loses the save buttons too, and keeps the copies.
+
 - **v0.48.2** (2026-12-28) — workbench: four hardening changes after a security audit. No
   count, gate or call moved; the index is untouched.
 

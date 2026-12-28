@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oxOEnFMciaL+lvNcwYGT6T6NU1ItSZnyeS1StFWDAY8='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Xn2M3M8J7wnpwQOoV3f9sHqdHpHg651VAtfIjsmb8Jg='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Market Workbench</title>
 <meta name="claude:search" content="Market Workbench is an offline research tool for contract negotiators: it shows how common a contract provision is, the typical number where there is one, and what can honestly be said about it across the table. Search a provision, browse by issue or deal type, read a vendor's public terms against the market, compare signed agreements, and build a deal sheet. A two-pane reference page with dot-and-interval charts on a 0 to 100 scale.">
@@ -1169,7 +1169,11 @@ function toast(msg, undo) {
   document.body.appendChild(t); setTimeout(function () { t.remove(); }, undo ? 9000 : 1800);
 }
 /* A file for the user to keep, made in the page from what is already in it: nothing is requested from anywhere. */
+/* Shown inside another page's frame (an artifact viewer), the page may not start a download and is not told when one
+   is refused: it would say "Saved" with no file made. There it offers the copy of the same thing instead. */
+var CAN_SAVE = (function () { try { return window.self === window.top; } catch (e) { return false; } })();
 function download(name, mime, text) {
+  if (!CAN_SAVE) { copy(text); return; }
   try {
     var url = URL.createObjectURL(new Blob([text], { type: mime })), a = h("a", { href: url, download: name, style: "display:none" });
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
@@ -1956,7 +1960,7 @@ function docsBlock(p, c) {
     h("div", { class: "docbar" }, h("div", { class: "seg" }, kinds.map(function (k) {
       return h("button", { type: "button", "aria-pressed": String(st.dcall === k), onclick: function () { st.dcall = k; var y = window.scrollY; renderPane(); window.scrollTo(0, y); } },
         CALLS[k], h("span", { class: "n num" }, l[k].length)); })), lst.bar,
-      h("button", { class: "btn quiet", type: "button", title: "Every row, each way, with its wording and address", onclick: csv }, "Download all " + total + " (CSV)")),
+      h("button", { class: "btn quiet", type: "button", title: "Every row, each way, with its wording and address", onclick: csv }, (CAN_SAVE ? "Download all " : "Copy all ") + total + " (CSV)")),
     note ? h("p", { class: "one-cal" }, note) : null, lst.box);
 }
 
@@ -2306,10 +2310,10 @@ function renderSheet() {
     h("div", { class: "tile" }, h("b", null, n.weak), h("span", null, "uphill")), h("div", { class: "tile" }, h("b", null, n.hole), h("span", null, "no empirical support"))));
   pane.appendChild(h("div", { class: "actions" },
     h("button", { class: "btn", type: "button", onclick: function () { copyRich(sheetRich(rows), sheetMarkdown(rows), pane); } }, "Copy for Word"),
-    h("button", { class: "btn", type: "button", onclick: function () { download(sheetFileName("doc"), "application/msword",
+    !CAN_SAVE ? null : h("button", { class: "btn", type: "button", onclick: function () { download(sheetFileName("doc"), "application/msword",
       "<html><head><meta charset=\"utf-8\"><title>" + esc(store.cur) + "</title></head><body style=\"font-family:Calibri,Arial,sans-serif;font-size:11pt\">" + sheetRich(rows) + "</body></html>"); } }, "Save as a Word file"),
     h("button", { class: "btn", type: "button", onclick: function () { copy(sheetMarkdown(rows), pane); } }, "Copy sheet as Markdown"),
-    h("button", { class: "btn", type: "button", onclick: function () { download(sheetFileName("md"), "text/markdown", sheetMarkdown(rows)); } }, "Save as Markdown"),
+    !CAN_SAVE ? null : h("button", { class: "btn", type: "button", onclick: function () { download(sheetFileName("md"), "text/markdown", sheetMarkdown(rows)); } }, "Save as Markdown"),
     h("button", { class: "btn", type: "button", onclick: function () { copy(talkingPoints(rows), pane); } }, "Copy talking points (no figures)"),
     h("a", { class: "btn", href: "#intake" }, "Add from an issues list"),
     h("button", { class: "btn quiet", type: "button", onclick: function () { var kept = sheet; sheet = []; saveSheet(); renderSheetCount(); renderPane();

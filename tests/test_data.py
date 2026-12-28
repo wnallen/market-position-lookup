@@ -1207,7 +1207,9 @@ class NdaCorpus(unittest.TestCase):
                              r["against_corpus_record"])
             # an overlay's silence is never a move away from the record
             self.assertFalse([v for v in r["against_corpus_record"].values() if v.endswith("-> absent")])
-        self.assertNotIn("gcloud", json.dumps(sorted(IX["corpora"])))     # named cases: no corpus, no figure
+        # named cases: in no corpus and no figure. The counted sample (gcloud15-saas-2026) is drawn
+        # by seed from the whole lot and reads its own documents, never these readings
+        self.assertEqual([c for c in IX["corpora"] if "gcloud" in c], ["gcloud15-saas-2026"])
 
     def test_uk_candidates_list_is_consistent(self):
         with open(os.path.join(os.path.dirname(__file__), "..", "data", "vendor-uk-candidates.yaml"),
@@ -1408,6 +1410,96 @@ class NdaCorpus(unittest.TestCase):
         self.assertEqual(qm.resolve(IX, "gsa liability cap"), ["gsa-csa-liability-cap"])
         self.assertEqual(qm.resolve(IX, "federal arbitration"), ["gsa-csa-arbitration"])
         self.assertIn("gsa-csa-arbitration", qm.resolve(IX, "arbitration", "federal"))
+
+    def test_gcloud_sample_is_the_head_of_the_seeded_order_and_its_positions_follow_from_the_readings(self):
+        """The G-Cloud 15 suppliers' terms: the catalogue is consistent, the suppliers walked are the
+        head of the seeded order, the documents read are exactly those that qualified, the second
+        reading is their head, the audit follows from the two readings, and the corpus holds exactly
+        the fields that pass, counted from the first reader."""
+        sys.path.insert(0, SCRIPTS)
+        import build_index_gcloud as g
+        import gcloud_catalogue as gc
+        with open(gc.CATALOGUE) as f:
+            c = yaml.safe_load(f)
+        ids = [s["id"] for sup in c["by_supplier"] for s in sup["services"]]
+        self.assertEqual((len(ids), len(set(ids))), (c["services"], c["services"]))
+        self.assertEqual(len({sup["supplier"] for sup in c["by_supplier"]}), c["suppliers"])
+        self.assertEqual(len(c["by_supplier"]), c["suppliers"])
+        self.assertEqual(c["pages_not_obtained"], [])
+        with open(g.SAMPLED) as f:
+            s = yaml.safe_load(f)
+        rows, drawn = s["suppliers"], g.drawn()
+        self.assertEqual(len(drawn), c["suppliers"])
+        self.assertEqual((s["frame_suppliers"], s["walked"], s["seed"]), (c["suppliers"], len(rows), g.SEED))
+        self.assertEqual([(r["order"], r["supplier"], r["service_id"]) for r in rows],
+                         [(i + 1, d["supplier"], d["service"]["id"]) for i, d in enumerate(drawn[:len(rows)])])
+        ok = [r for r in rows if r["outcome"] == g.QUALIFIES]
+        self.assertEqual(len(ok), g.SAMPLE)
+        self.assertEqual(rows[-1]["outcome"], g.QUALIFIES)      # the walk stopped at the last one needed
+        self.assertEqual(s["outcomes"], {o: [r["outcome"] for r in rows].count(o) for o in s["outcomes"]})
+        self.assertEqual(sum(s["outcomes"].values()), len(rows))
+        for r in ok:
+            self.assertTrue(g.MIN_WORDS <= r["words"] <= g.MAX_WORDS and r["bytes"] <= g.MAX_BYTES, r["supplier"])
+            self.assertEqual(g._terms_url(r["url"], r["service_id"]), r["url"], r["supplier"])
+        for r in rows:
+            if r["outcome"] == "no-text-layer":
+                self.assertLess(r["words"], g.MIN_WORDS)
+            if r["outcome"] == "over-word-limit":
+                self.assertGreater(r["words"], g.MAX_WORDS)
+        with open(g.READINGS) as f:
+            first = yaml.safe_load(f)
+        with open(g.SECOND) as f:
+            second = yaml.safe_load(f)
+        with open(g.AUDIT) as f:
+            a = json.load(f)
+        self.assertEqual([(r["service_id"], r["sha256"]) for r in first["readings"]],
+                         [(r["service_id"], r["sha256"]) for r in ok])
+        self.assertEqual([r["service_id"] for r in second["readings"]],
+                         [r["service_id"] for r in ok[:g.SECOND_SAMPLE]])
+        self.assertTrue(first["reader_models"] and second["reader_models"])
+        self.assertFalse(set(first["reader_models"]) & set(second["reader_models"]))
+        for r in first["readings"] + second["readings"]:
+            for k, v in r["fields"].items():
+                if isinstance(v, dict) and v.get("status") == "present":
+                    self.assertTrue(v.get("quote"), (r["supplier"], k))
+            for k in r["quotes_not_found"]:        # a quote the text does not hold is counted neither way
+                self.assertIsNone(r["fields"][k]["status"], (r["supplier"], k))
+        one = {r["service_id"]: r for r in first["readings"]}
+        self.assertEqual(sorted(a["fields"]), sorted(g.FIELDS))
+        for key, f in a["fields"].items():
+            calls = [(r["fields"].get(key) or {}).get("status") for r in first["readings"]]
+            self.assertEqual((f["present"], f["absent"]), (calls.count("present"), calls.count("absent")), key)
+            both = [(x, y) for x, y in (((one[r["service_id"]]["fields"].get(key) or {}).get("status"),
+                                         (r["fields"].get(key) or {}).get("status")) for r in second["readings"])
+                    if x in g.DECIDED and y in g.DECIDED]
+            self.assertEqual((f["compared"], f["same"]), (len(both), sum(x == y for x, y in both)), key)
+            self.assertEqual(key in a["indexable"], f["indexable"], key)
+            if f["indexable"]:
+                self.assertGreaterEqual(f["pair_agreement"], g.PAIR_AGREEMENT, key)
+                self.assertGreaterEqual(f["compared"], g.MIN_COMPARED, key)
+                self.assertGreaterEqual(f["present"] + f["absent"], g.MIN_DECIDED, key)
+                if max(f["first_yes"], f["second_yes"]) >= g.MIN_FOUND:
+                    self.assertGreaterEqual(f["positive_agreement"], g.POSITIVE_AGREEMENT, key)
+        mine = {k: p for k, p in IX["positions"].items() if p["corpus"] == g.CORPUS_ID}
+        self.assertEqual(sorted(mine), sorted(f"{g.PREFIX}-{k.replace('_', '-')}" for k in a["indexable"]))
+        self.assertTrue(mine)
+        for key in a["indexable"]:
+            st = mine[f"{g.PREFIX}-{key.replace('_', '-')}"]["strata"]["all"]
+            self.assertEqual((st["present"], st["absent"]), (a["fields"][key]["present"], a["fields"][key]["absent"]))
+            self.assertEqual(st["n"] + st["unclear_excluded"], len(first["readings"]))
+        self.assertEqual(IX["corpora"][g.CORPUS_ID]["n_documents"], len(first["readings"]))
+
+    def test_gcloud_positions_answer_only_when_asked_for_by_name(self):
+        """A plain term never lists a G-Cloud position among its candidates: framework paper for UK
+        public bodies is not a commercial answer. The corpus's own word or its context reaches it."""
+        sys.path.insert(0, SCRIPTS)
+        import query_market as qm
+        mine = lambda hits: [h for h in hits if IX["positions"][h]["corpus"] == "gcloud15-saas-2026"]  # noqa: E731
+        for term in ("liability cap", "arbitration", "auto-renewal", "suspension", "warranty disclaimer"):
+            self.assertEqual(mine(qm.resolve(IX, term)), [], term)
+        self.assertEqual(qm.resolve(IX, "g-cloud liability cap"), ["gcloud15-liability-cap"])
+        self.assertEqual(qm.resolve(IX, "gcloud liability cap"), ["gcloud15-liability-cap"])
+        self.assertIn("gcloud15-liability-cap", qm.resolve(IX, "liability cap", "uk-public"))
 
     def test_closed_frames_are_screened_and_nothing_is_built_on_them(self):
         """The business associate and acceptable use frames: the screen's counts follow from its

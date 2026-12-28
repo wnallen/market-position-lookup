@@ -5,6 +5,47 @@ figures that moved. The canonical current version is the one named in `SKILL.md`
 name two working files, `references/corpus-roadmap.md` and `references/corpus-candidates.md`,
 that were not published; the candidates table in `README.md` carries their conclusions.
 
+- **v0.48.0** (2026-12-27) — the G-Cloud 15 software catalogue as its own corpus. 403 -> 419
+  positions, 27 -> 28 corpora; no existing figure moved.
+
+  - The catalogue. Every service of G-Cloud 15 Lot 2b (Software as a Service) is listed with
+    its supplier from the UK Digital Marketplace's search pages (`scripts/gcloud_catalogue.py`,
+    `data/gcloud15-catalogue.yaml`): 11,921 services of 2,108 suppliers on 2026-12-27; half the
+    suppliers list one or two services and the largest lists 356. No document is fetched at
+    this step. The site publishes no robots.txt; the 398 pages were fetched one at a time.
+  - The sample. Rules committed before any service page or terms document was opened
+    (`scripts/build_index_gcloud.py`): the unit is the supplier; the suppliers are put in a
+    seeded order, one seeded service each, and walked until 120 terms documents qualify (a PDF
+    with a text layer of 300 to 45,000 words). 131 suppliers were walked: eight terms PDFs
+    have no text layer and three are .odt files (`data/gcloud15-sample.yaml`). The 120
+    documents hold 800,874 words, median 6,162. None of the sixteen suppliers read earlier as
+    named cases was drawn.
+  - The reading. Under the fixed vendor rubric, by two readers of different models, each blind
+    to the other: the first read all 120 and is the one counted, the second the first 40 of the
+    seeded order. Every quote of both readers was found in its document. No expert labels
+    exist. 16 of 21 fields pass the rule fixed beforehand (90% agreement on at least 15 calls
+    both decided; 94% to 100% here) and have at least 30 decided calls: corpus
+    `gcloud15-saas-2026`. Not indexed: the three AI-only fields (8 AI products in the sample)
+    and the two service-level detail fields (13 compared calls each, under the 15 needed).
+  - The figures, each over the documents that decide the term: liability cap 102 of 106 (96%),
+    warranty disclaimer 95 of 115 (83%), suspension right 78 of 116 (67%), breach notification
+    56 of 96 (58%), automatic renewal 60 of 106 (57%), IP indemnity 58 of 110 (53%), DPA 51 of
+    112 (46%), termination for convenience 45 of 105 (43%), service level commitment 32 of 93
+    (34%), unilateral amendment 37 of 115 (32%), publicity 30 of 115 (26%), cap on renewal
+    price increases 21 of 112 (19%), super-cap 16 of 104 (15%), beta carve-out 9 of 114 (8%),
+    binding arbitration 8 of 113 (7%), class action waiver 1 of 114 (1%).
+  - What they are. A supplier's own terms as published for one framework, not a contract a
+    buyer signed; the G-Cloud call-off contract overrides them where the two conflict. Most
+    suppliers are small UK companies, some reselling another company's software: not the
+    vendor corpus's population, and the caveat on each position says so.
+  - Reaching them. Like the GSA figures, a plain term never lists a G-Cloud position: the
+    word `g-cloud` or `gcloud` in the term, or `--context uk-public`, does. The workbench
+    files them under their own lens, "UK framework paper", and opens the 120 documents
+    beneath each figure.
+  - Not done. The rubric's numbers (cap look-back, notice days, uptime) are kept in the
+    readings and not indexed. The other 1,977 suppliers of the lot, and Lots 1a, 2a and 3,
+    are unread.
+
 - **v0.47.0** (2026-12-26) — the three things v0.46.0 left open. No count, gate or call moved;
   the index and the readings files are untouched.
 

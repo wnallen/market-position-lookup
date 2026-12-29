@@ -33,6 +33,7 @@ import math
 import os
 import re
 import sys
+import unicodedata
 
 import yaml
 
@@ -345,6 +346,86 @@ def _yaml_load(stream):
     return yaml.load(stream, Loader=_SAFE_LOADER)
 
 
+MAX_NODES = 2_000_000      # values in a file once every alias is written out; the shipped index holds 108,000
+MAX_DEPTH = 60             # no index, estate or playbook nests this deep
+
+
+def bounded(doc, what="the file"):
+    """`doc` as loaded, or an exit. A YAML file somebody else wrote can name one block many times
+    over, and blocks of such names inside each other: twelve lines stand for billions of values,
+    and anything that walks, prints or copies them then runs out of memory. The size is counted
+    here as it would be written out, each block once (so in time linear in the file), and a file
+    past any real one's size, nested past any real one's depth, or holding itself, is refused."""
+    sizes = {}
+
+    def size(node, depth):
+        if not isinstance(node, (dict, list)):
+            return 1
+        k = id(node)
+        if k in sizes:
+            if sizes[k] is None:
+                sys.exit(f"FATAL: {what} holds a block that contains itself; not read")
+            return sizes[k]
+        if depth > MAX_DEPTH:
+            sys.exit(f"FATAL: {what} is nested too deeply to read")
+        sizes[k] = None
+        n = 1
+        for v in (node.values() if isinstance(node, dict) else node):
+            n += size(v, depth + 1)
+            if n > MAX_NODES:
+                sys.exit(f"FATAL: {what} is too large to read (its aliases stand for more than "
+                         f"{MAX_NODES:,} values)")
+        if isinstance(node, dict):
+            n += len(node)
+        sizes[k] = n
+        return n
+    size(doc, 0)
+    return doc
+
+
+class _Shown(dict):
+    """For str.translate: a line break or a tab becomes a space, any other character that is not
+    printable (a terminal's escape sequences, the marks that reorder text on screen, the Unicode
+    tag characters nobody sees and a model reads) becomes a space if it is a kind of space and is
+    dropped otherwise."""
+    def __missing__(self, cp):
+        ch = chr(cp)
+        self[cp] = ch if ch.isprintable() else \
+            " " if ch in "\n\r\t\v\f\x85" or unicodedata.category(ch)[0] == "Z" else ""
+        return self[cp]
+
+
+_SHOWN = _Shown()
+
+
+def shown(s):
+    """A string from a file, as it is safe to print: one line of printable characters."""
+    return s if s.isprintable() else s.translate(_SHOWN)
+
+
+def plain(doc):
+    """`doc` with every string in it, keys included, made one printable line (see _Shown), in
+    place. What an index or an estate says is printed to whoever, or whatever model, asked: text
+    in a file a user was sent cannot start a line of its own or hide what it says. Call after
+    bounded(): a block named many times is cleaned once."""
+    seen = set()
+
+    def clean(node):
+        if isinstance(node, str):
+            return shown(node)
+        if not isinstance(node, (dict, list)) or id(node) in seen:
+            return node
+        seen.add(id(node))
+        if isinstance(node, list):
+            node[:] = [clean(v) for v in node]
+        else:
+            items = [(clean(k), clean(v)) for k, v in node.items()]
+            node.clear()
+            node.update(items)
+        return node
+    return clean(doc)
+
+
 def load_index(path):
     if not os.path.exists(path):
         sys.exit(f"FATAL: index not found at {path}")
@@ -355,6 +436,7 @@ def load_index(path):
         sys.exit(f"FATAL: index is not valid YAML: {str(e).splitlines()[0][:160]}")
     if not isinstance(ix, dict):
         sys.exit("FATAL: index is not a YAML mapping — not a market index")
+    bounded(ix, "the index")
     for key in ("corpora", "positions") if "corpus" not in ix else ():
         if not isinstance(ix.get(key), dict):
             sys.exit(f"FATAL: index has no '{key}' mapping — not a market index "
@@ -3954,7 +4036,7 @@ def main():
     args = ap.parse_args()
     global BRIEF
     BRIEF = args.brief
-    ix = load_index(args.index)
+    ix = plain(load_index(args.index))
     if args.command == "compare" and not args.term:
         sys.exit("compare requires a TERM (e.g. cap-on-liability)")
     if args.command == "brief" and not (args.ask or args.resist):

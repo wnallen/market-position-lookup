@@ -11,9 +11,13 @@ same kind of number. A 1.1 fragment must be rebuilt with the current builders.
 """
 import argparse
 import datetime
+import os
 import sys
 
 import yaml
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import query_market as qm  # noqa: E402
 
 # The six measurement kinds. 'declared' (heading-derived prevalence, e.g. LEDGAR) and
 # 'change-event' (longitudinal terms tracking, e.g. Open Terms Archive) are reserved by the
@@ -33,7 +37,7 @@ def main():
     corpora, positions = {}, {}
     for path in args.fragments:
         with open(path) as f:
-            frag = yaml.safe_load(f)
+            frag = qm.bounded(yaml.safe_load(f), path)
         if not isinstance(frag, dict):
             sys.exit(f"FATAL: {path} is empty or not a YAML mapping")
         if frag.get("schema_version") != "1.2":

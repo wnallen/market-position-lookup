@@ -516,6 +516,43 @@ def guess_type(text):
     return "services"
 
 
+GITIGNORE = "# a contract under review and its reading: never committed\n*\n"
+
+
+def _private_dirs(run):
+    """The run folder and its three parts, each this user's alone. A folder that is a link is
+    refused: what is written here is a private contract, and a link planted where a run was
+    expected would carry it, or the files written beside it, somewhere else."""
+    for d in (run, *(os.path.join(run, sub) for sub in ("docs", "out", "prompts"))):
+        if os.path.islink(d):
+            sys.exit(f"FATAL: {d} is a link, not a folder: give the run a folder of its own")
+        os.makedirs(d, mode=0o700, exist_ok=True)
+        try:
+            os.chmod(d, 0o700)             # one made before, or under a parent that was
+        except OSError:
+            pass
+
+
+def _read(path):
+    try:
+        with open(path, encoding="utf-8", errors="replace") as fh:
+            return fh.read(4096)
+    except OSError:
+        return None
+
+
+def _write(path, text):
+    """Write one file of the run folder: readable by this user only, and never through a link."""
+    try:
+        fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC | getattr(os, "O_NOFOLLOW", 0), 0o600)
+    except OSError as e:
+        sys.exit(f"FATAL: cannot write {path} ({e.strerror}); a link there is not followed")
+    with os.fdopen(fd, "w", encoding="utf-8") as fh:
+        if hasattr(os, "fchmod"):
+            os.fchmod(fd, 0o600)           # a file left from an earlier run keeps no wider mode
+        fh.write(text)
+
+
 def prepare(path, run, kind):
     if not os.path.isfile(path):
         sys.exit(f"FATAL: no file at {path}")
@@ -543,15 +580,15 @@ def prepare(path, run, kind):
     if not same and os.path.isdir(out_dir) and any(f.endswith(".json") for f in os.listdir(out_dir)):
         sys.exit(f"FATAL: {run} already holds readings of another text. A reading is only good for the "
                  "text it was read from: use a new run folder.")
-    os.makedirs(os.path.join(run, "docs"), exist_ok=True)
-    os.makedirs(out_dir, exist_ok=True)
-    os.makedirs(os.path.join(run, "prompts"), exist_ok=True)
+    _private_dirs(run)
     # the folder holds a private contract: if it sits in a git work tree, git is told to pass it by
-    with open(os.path.join(run, ".gitignore"), "w", encoding="utf-8") as fh:
-        fh.write("# a contract under review and its reading: never committed\n*\n")
+    ignore = os.path.join(run, ".gitignore")
+    if os.path.lexists(ignore) and (os.path.islink(ignore) or _read(ignore) != GITIGNORE):
+        sys.exit(f"FATAL: {run} holds a .gitignore of its own, so it is somebody's working folder: "
+                 "give the run a folder of its own")
+    _write(ignore, GITIGNORE)
     if not same:                 # the same text is left alone, so its readings do not turn stale
-        with open(tpath, "w", encoding="utf-8") as fh:
-            fh.write(text)
+        _write(tpath, text)
     # the file's name is the sender's to choose, and it heads every report
     manifest = {"source": _plain(os.path.basename(path), 80), "type": kind, "type_guessed": guessed, "words": words,
                 "prepared": datetime.date.today().isoformat(), "text_sha256": sha,
@@ -559,8 +596,7 @@ def prepare(path, run, kind):
                             for k, r, _w in RUBRICS[kind]]}
     manifest.update(info)
     for i, (k, r, w) in enumerate(RUBRICS[kind]):
-        with open(os.path.join(run, "prompts", k + ".md"), "w", encoding="utf-8") as fh:
-            fh.write(f"""# Read one contract under one rubric
+        _write(os.path.join(run, "prompts", k + ".md"), f"""# Read one contract under one rubric
 
 Read `{os.path.abspath(tpath)}` (one contract, {words} words) under the rubric
 `{os.path.join(here, r)}` and write the rubric's JSON object to
@@ -578,11 +614,9 @@ This rubric covers: {w}.
   this task.
 - Write only that one JSON file. Report back one line: the file written{', and the type you recorded' if i == 0 else ''}.
 """)
-    with open(os.path.join(run, "manifest.json"), "w") as fh:
-        json.dump(manifest, fh, indent=1)
+    _write(os.path.join(run, "manifest.json"), json.dumps(manifest, indent=1))
     rows = "\n".join(f"| `{r}` | `out/{k}.json` | {w} |" for k, r, w in RUBRICS[kind])
-    with open(os.path.join(run, "READ.md"), "w", encoding="utf-8") as fh:
-        fh.write(f"""# Reading one contract for review
+    _write(os.path.join(run, "READ.md"), f"""# Reading one contract for review
 
 `docs/contract.txt` is one {'confidentiality agreement' if kind == 'nda' else 'services or technology agreement'}
 ({words} words). Read it under each rubric below (paths from the skill's root) and write that
@@ -1327,7 +1361,7 @@ def review_nda(rv, raws, meta, lens):
 def build_review(run, index=qm.DEFAULT_INDEX, stratum=None, nda_lens=None, force=False):
     manifest, text, raws = load_run(run)
     kind = manifest["type"]
-    ix = qm.load_index(index)
+    ix = qm.plain(qm.load_index(index))
     not_read = [{"key": k, "rubric": r, "covers": w} for k, r, w in RUBRICS[kind] if k not in raws]
     payload = {"command": "review", "source": _plain(manifest.get("source"), 80), "type": kind,
                "words": _words(manifest), "index_built": str(ix.get("built")), "reading": {},
@@ -1588,8 +1622,9 @@ def _not_assessed(p, md=False):
             out.append(f"{why}: " + "; ".join(f["label"] + (f" ({f['contract']['call']})" if st == "no-figure" else "")
                                               for f in fs))
     if p["numbers_dropped"]:
-        names = ", ".join(p["numbers_dropped"])        # a reader's own words can stand among them
-        out.append("numbers dropped (not found in their quote): " + (_md(names) if md else names))
+        # a reader's own words can stand among them: in Markdown a name that is not a plain key is escaped
+        out.append("numbers dropped (not found in their quote): " + ", ".join(
+            _md(x) if md and not re.fullmatch(r"[\w.-]+", x) else x for x in p["numbers_dropped"]))
     out += [f"not read: {r['rubric']} ({r['covers']})" for r in p["not_read"]]
     return out
 

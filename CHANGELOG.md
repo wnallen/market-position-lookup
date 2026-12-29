@@ -5,6 +5,49 @@ figures that moved. The canonical current version is the one named in `SKILL.md`
 name two working files, `references/corpus-roadmap.md` and `references/corpus-candidates.md`,
 that were not published; the candidates table in `README.md` carries their conclusions.
 
+- **v0.48.5** (2026-12-29) — the rest of the audit's medium findings: files a user was sent, the
+  run folder, and two of the maintainer's network clients. No count, gate or call moved; the
+  index is untouched.
+
+  - A file no larger than it looks. YAML lets one block be named many times, and twelve lines
+    of such names stand for billions of values: `stats` grew by 125 MB a second on one, and
+    `validate` called it valid. `query_market.bounded` counts a loaded file as it would be
+    written out, each block once, and refuses one past 2,000,000 values (the shipped index
+    holds 108,000), nested past 60 levels, or holding itself. Every index (`--index`), estate
+    index, playbook, mapping and fragment to merge passes through it; the shipped index's own
+    shared blocks are untouched.
+  - What an index says, on one line. An index or estate a user was sent is printed to whoever,
+    or whatever model, asked. `query_market.plain` makes every string in it one printable
+    line before anything is printed (in `query_market.py`, the review, and where an estate is
+    built into an index), so a counterparty's name cannot start a line of its own or carry
+    an escape sequence. In the shipped index this removes invisible marks from four quotes
+    as printed (zero-width spaces and direction marks their sources carry); the data file is
+    unchanged.
+  - The run folder is its user's alone. It and its parts are made mode 0700 and its files
+    0600 (they were readable by every user of the machine); a run folder or part that is a
+    link is refused and no file is written through one; and a folder that holds a
+    `.gitignore` of its own is somebody's working folder and is refused, where its
+    `.gitignore` used to be replaced.
+  - `gsa_links.py` fetched any address a supplier's PDF printed. It now asks only over https,
+    on the standard port, for a named host that resolves to public addresses, holds every
+    redirect to the same rule, and stops at 20 MB or two minutes; an address printed as
+    `http://` is asked for over https. Its page reader was the third copy of an expression
+    that reads a page of unclosed tags once per tag (97 seconds on 540 KB) and now uses the
+    one-pass reader the other two do.
+  - The headless browser (`vendor_second_reading.fetch`) asked for no sandbox, which is
+    Playwright's default, and followed a page wherever it redirected. It now asks for
+    Chromium's sandbox, falling back with a WARNING where one cannot start (as root, or in a
+    container without user namespaces); every request and every hop of a redirect must be
+    https to a named host; nothing is downloaded; the text is cut at 5,000,000 characters.
+    Not checked here: the sandboxed start itself, since this was run as root. Requests made
+    from inside a cross-site frame are checked when made but not at each hop of a redirect.
+  - A test of v0.48.4's own: in `--md`, the names under "numbers dropped" were escaped, which
+    put a backslash in `clauses.limitation_period` and failed
+    `test_markdown_carries_every_caveat_the_text_does`. A name that is a plain key is now
+    printed as it is.
+  - Still open from the audit: the branch ruleset on `main` is switched off (a repository
+    setting), and the low-severity items.
+
 - **v0.48.4** (2026-12-29) — the contract review: six hardening changes after a security audit
   of the whole repository. No count, gate or call moved; the index is untouched. (v0.48.3 is
   the workbench change open as its own pull request.)

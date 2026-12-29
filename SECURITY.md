@@ -9,13 +9,15 @@ reproduce it, and what it affects.
 ## What is in scope
 
 - The scripts in `scripts/`, including how they read index, estate and playbook files that a
-  user supplies.
+  user supplies. Such a file is refused when its YAML aliases stand for more values than any
+  real one holds, and what it says is printed one printable line at a time.
 - `scripts/review_contract.py`, which reads a contract nobody vouches for (.docx, .pdf, .html,
   .txt). A file that makes it hang, exhaust memory, read or write outside its run folder, or
   carry text into the report as if it were an instruction is a security problem. Only the
   printable characters of the text are kept. What it reads from a model's answer is echoed on
   one line, only answers with a quote found in the text are compared, and a quote is printed
-  on one line of at most 400 characters.
+  on one line of at most 400 characters. The run folder is made for its user alone (mode 0700,
+  files 0600) and is never written through a link.
 - The offline workbench page, `workbench/market-workbench.html`. It is meant to make no
   network requests, to run no script but its own, and to keep the deal sheet in the browser;
   anything that breaks one of those promises is a security problem. Its content security

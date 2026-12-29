@@ -48,7 +48,7 @@ TOOL_TAG = "market-position-lookup"
 # The query engine's own line (one wording, one place). It rides in every market block and
 # in the write-back report, where the engine's footer never reaches; the write-back guide
 # tells the redliners to carry it into any deliverable that cites a block.
-from query_market import DISCLAIMER  # noqa: E402
+from query_market import DISCLAIMER, bounded  # noqa: E402
 
 # --- position recognition: mirrors playbook-drift-auditor/scripts/inventory_positions.py ---
 TAG_VALUES = {"preferred", "fallback", "walkaway", "walk-away", "walk_away"}
@@ -134,7 +134,7 @@ def tokens(s):
 
 # ------------------------------------------------------------------ suggest
 def cmd_suggest(args):
-    ix = pyyaml.safe_load(Path(args.index).read_text())
+    ix = bounded(pyyaml.safe_load(Path(args.index).read_text()), "the index")
     market = {pid: p for pid, p in ix["positions"].items()
               if not ix["corpora"].get(p.get("corpus", ""), {}).get("census")}
     mtok = {pid: tokens(pid) | tokens(p.get("short_description", "")) | tokens(p.get("hypothesis", ""))
@@ -142,7 +142,7 @@ def cmd_suggest(args):
     entries, total = [], 0
     for f in suite_files(args.suite):
         try:
-            docs = list(pyyaml.safe_load_all(f.read_text()))
+            docs = [bounded(d, f"the playbook {f}") for d in pyyaml.safe_load_all(f.read_text())]
         except Exception as e:
             print(f"SKIP {f}: unparseable ({e})", file=sys.stderr)
             continue
@@ -301,8 +301,8 @@ def resolve_record(doc, yaml_path):
 
 
 def cmd_apply(args):
-    ix = pyyaml.safe_load(Path(args.index).read_text())
-    mapping = pyyaml.safe_load(Path(args.mapping).read_text())
+    ix = bounded(pyyaml.safe_load(Path(args.index).read_text()), "the index")
+    mapping = bounded(pyyaml.safe_load(Path(args.mapping).read_text()), "the mapping")
     outdir = Path(args.out_dir)
     outdir.mkdir(parents=True, exist_ok=True)
     by_file = {}
@@ -327,7 +327,7 @@ def cmd_apply(args):
         # One unparseable file in the suite must not abort the whole run (suggest already
         # tolerates this); report it and carry on with the rest.
         try:
-            data = ryaml.load(Path(f).read_text())
+            data = bounded(ryaml.load(Path(f).read_text()), f"the playbook {f}")
         except Exception as e:
             errors += 1
             report.append({"playbook_file": str(f), "error": f"unparseable YAML: {e}"})
@@ -384,7 +384,7 @@ def cmd_strip(args):
         rel = Path(f).name if Path(args.suite).is_file() else Path(f).relative_to(args.suite)
         # strip is the reversal path: one unparseable file must not block un-annotating the rest.
         try:
-            data = ryaml.load(Path(f).read_text())
+            data = bounded(ryaml.load(Path(f).read_text()), f"the playbook {f}")
         except Exception as e:
             skipped_files += 1
             print(f"SKIP {f}: unparseable ({e})", file=sys.stderr)

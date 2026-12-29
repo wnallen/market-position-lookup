@@ -12,10 +12,14 @@ Usage: python3 build_index_estate.py --estate estate-index.yaml --out estate-fra
 """
 import argparse
 import datetime
+import os
 import re
 import sys
 
 import yaml
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import query_market as qm  # noqa: E402
 
 INDEX_SCHEMA_VERSION = "1.2"
 CORPUS_ID = "estate-v1"
@@ -144,6 +148,8 @@ def field_bucket(f):
 def build(estate_path, out_path):
     with open(estate_path) as f:
         estate = yaml.safe_load(f)
+    # a file the user was sent: no larger than it looks, and every name in it one printable line
+    estate = qm.plain(qm.bounded(estate, "the estate index"))
     if not isinstance(estate, dict) or not isinstance(estate.get("contracts", []), list):
         sys.exit("FATAL: estate index is not a mapping with a `contracts` list")
     records = [r for r in estate.get("contracts", [])]
@@ -251,7 +257,7 @@ def build(estate_path, out_path):
         "corpora": {CORPUS_ID: {
             "name": "Your Executed Estate",
             "measurement": "census",
-            "citation": f"Built from the user's estate-index.yaml (contract-estate-interrogator), generated {estate.get('generated', '?')}",
+            "citation": f"Built from the user's estate-index.yaml (contract-estate-interrogator), generated {str(estate.get('generated', '?'))[:40]}",
             "license": "private — user's own contract data; never quote outside the user's context",
             "n_documents": n,
             "contract_type": "user's executed agreements (mixed)",

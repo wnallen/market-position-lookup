@@ -564,10 +564,11 @@ installed, skip its note and say plainly that the neighbouring job is outside th
 
 ## Version
 
-Canonical version for this skill: **v0.48.4**. `CHANGELOG.md` is the record of every
+Canonical version for this skill: **v0.48.5**. `CHANGELOG.md` is the record of every
 release (what changed, and the figures that moved) and must not contradict this line; read it
 there when the history matters, not here.
 
+- **v0.48.5** — hardening, no figure moved: an index, estate index, playbook or mapping whose YAML aliases stand for more than 2,000,000 values is refused (`FATAL: ... too large to read`); every string of an index or estate is printed as one printable line; a run folder is made mode 0700 with files 0600, is not written through a link, and a folder holding a `.gitignore` of its own is refused as a run folder; `gsa_links.py` and the headless browser fetch only public https addresses
 - **v0.48.4** — contract review hardening, no figure moved: a .docx part is inflated through a bounded read and a numbering pattern cannot multiply the text; `docs/contract.txt` keeps printable characters only (a run folder prepared from a file with control, bidi or tag characters must be prepared again); a quote in the report is one line of at most 400 characters and is escaped in `--md`; the type a reader wrote, a made-up carve-out category and the file's name are each printed as one bounded line
 - **v0.48.3** — workbench fix, no figure moved: shown inside a frame (an artifact viewer), where a download is refused without a word, the page offers the copy of each export and no longer says "Saved" with no file made.
 - **v0.48.2** — workbench hardening, no figure moved: the page's policy names its one script by SHA-256 instead of allowing any inline script; `workbench/market-workbench.html.sha256` is published to check a copy against; the deal sheet says beside itself that it is kept unencrypted in the browser, with the erase button; `SECURITY.md` and the README cover a hosted page and a rewritten copy.

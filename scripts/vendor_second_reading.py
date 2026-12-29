@@ -240,6 +240,51 @@ def html_text(raw):
     return "\n".join(ln for ln in lines if ln)
 
 
+# The page rendered is a vendor's, and whatever it redirects to or embeds. The browser is held to
+# what curl is held to, and a little more:
+#   * Chromium's own sandbox is asked for (Playwright's default is --no-sandbox). Where it cannot
+#     start (run as root, or a container without user namespaces) the page is still rendered,
+#     and a WARNING says the sandbox was off.
+#   * Every request, and every hop of a redirect, must be https on the standard port to a named
+#     host: not http, not an address by number, not a name of this machine or its network. A
+#     route alone is not asked about the hops of a redirect, so the page's own requests are
+#     also paused through the browser's Fetch domain, which is.
+#   * Nothing is downloaded, no service worker is installed, and the text is cut at a length no
+#     terms page reaches.
+BROWSER_MAX_CHARS = 5_000_000
+BROWSER_JS = r"""
+const {chromium} = require('playwright');
+const ok = href => {
+  let u; try { u = new URL(href) } catch (e) { return false }
+  if (['data:', 'blob:', 'about:'].includes(u.protocol)) return true;
+  const h = u.hostname.replace(/\.$/, '');
+  return u.protocol === 'https:' && (u.port === '' || u.port === '443') && h.includes('.') &&
+    !/^[0-9.]+$/.test(h) && !h.startsWith('[') && !/\.(local|localhost|internal)$/i.test(h);
+};
+(async () => {
+  let b;
+  try { b = await chromium.launch({chromiumSandbox: true}) }
+  catch (e) {
+    process.stderr.write('WARNING: Chromium could not start inside its sandbox here; this page was rendered without it\n');
+    b = await chromium.launch();
+  }
+  const c = await b.newContext({userAgent: process.argv[2], acceptDownloads: false, serviceWorkers: 'block'});
+  await c.route('**/*', r => ok(r.request().url()) ? r.continue() : r.abort());
+  const p = await c.newPage();
+  const s = await c.newCDPSession(p);
+  await s.send('Fetch.enable', {patterns: [{urlPattern: '*'}]});
+  s.on('Fetch.requestPaused', e => (ok(e.request.url)
+    ? s.send('Fetch.continueRequest', {requestId: e.requestId})
+    : s.send('Fetch.failRequest', {requestId: e.requestId, errorReason: 'BlockedByClient'})).catch(() => {}));
+  await p.goto(process.argv[1], {waitUntil: 'networkidle', timeout: 90000}).catch(() => {});
+  await p.waitForTimeout(2500);
+  const t = await p.evaluate(() => document.body.innerText).catch(() => '');
+  process.stdout.write(t.slice(0, %d));
+  await b.close();
+})();
+""" % BROWSER_MAX_CHARS
+
+
 def raw_url(url):
     """A github.com blob page -> its raw file."""
     m = re.match(r"https://github\.com/([^/]+/[^/]+)/blob/(.+)$", url)
@@ -276,13 +321,11 @@ def fetch(url, browser=False):
             if len(t2.split()) > len(text.split()):
                 text, how = t2, h2
         return text, how
-    js = ("const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();"
-          "const p=await b.newPage({userAgent:process.argv[2]});"
-          "await p.goto(process.argv[1],{waitUntil:'networkidle',timeout:90000}).catch(()=>{});"
-          "await p.waitForTimeout(2500);process.stdout.write(await p.evaluate(()=>document.body.innerText));"
-          "await b.close()})()")
-    r = subprocess.run(["node", "-e", js, url, UA], capture_output=True, timeout=180)
-    return r.stdout.decode("utf-8", "replace"), "rendered in a browser"
+    r = subprocess.run(["node", "-e", BROWSER_JS, url, UA], capture_output=True, timeout=180)
+    for line in r.stderr.decode("utf-8", "replace").splitlines():
+        if line.startswith("WARNING"):
+            print(line, file=sys.stderr)
+    return r.stdout.decode("utf-8", "replace")[:BROWSER_MAX_CHARS], "rendered in a browser"
 
 
 def documents_of(rec):

@@ -12,9 +12,10 @@ reproduce it, and what it affects.
   user supplies.
 - `scripts/review_contract.py`, which reads a contract nobody vouches for (.docx, .pdf, .html,
   .txt). A file that makes it hang, exhaust memory, read or write outside its run folder, or
-  carry text into the report as if it were an instruction is a security problem. What it reads
-  from a model's answer is echoed on one line, and only answers with a quote found in the text
-  are compared.
+  carry text into the report as if it were an instruction is a security problem. Only the
+  printable characters of the text are kept. What it reads from a model's answer is echoed on
+  one line, only answers with a quote found in the text are compared, and a quote is printed
+  on one line of at most 400 characters.
 - The offline workbench page, `workbench/market-workbench.html`. It is meant to make no
   network requests, to run no script but its own, and to keep the deal sheet in the browser;
   anything that breaks one of those promises is a security problem. Its content security

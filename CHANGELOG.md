@@ -5,6 +5,38 @@ figures that moved. The canonical current version is the one named in `SKILL.md`
 name two working files, `references/corpus-roadmap.md` and `references/corpus-candidates.md`,
 that were not published; the candidates table in `README.md` carries their conclusions.
 
+- **v0.48.4** (2026-12-29) — the contract review: six hardening changes after a security audit
+  of the whole repository. No count, gate or call moved; the index is untouched. (v0.48.3 is
+  the workbench change open as its own pull request.)
+
+  - The audit. `review_contract.py` was given files built to break it. Three got through what
+    `SECURITY.md` promises of a contract nobody vouches for, and three fields a reader or a
+    sender writes could put a line of their own into the report. Each is now a test in
+    `tests/test_hardening.py` that fails on the old reader.
+  - A part that understates its size. The 60 MB limit trusted the size a .docx records for each
+    part, and the part was then inflated whole: a 3 MB file that said 1,000 bytes took 4 GB of
+    memory. A part is now inflated through a bounded read, so no more than the limit is held.
+  - A numbering pattern that multiplies. A list's pattern may name a level any number of times,
+    and the label is written on every paragraph: 904 bytes of .docx wrote 229 MB of text. A
+    pattern or a label longer than 64 characters, or one that names more than nine levels, is
+    given no label, and the text of a .docx is held to the same 60 MB as its parts.
+  - Only what is shown as written. The text kept of a contract dropped two characters and kept
+    the rest: a terminal's escape sequences, the marks that reorder text on screen, and the
+    Unicode tag characters nobody sees and a model reads. `docs/contract.txt` now holds
+    printable characters only (other kinds of space become a space), so a run folder prepared
+    from a file that held any of them holds another text and must be prepared again.
+  - A quote is a quote. A verified quote is printed on one line, printable, and no longer than
+    400 characters, so a reading cannot carry the whole document into the report; the lines of
+    an absence screen likewise. In `--md` a quote, a screen line, the file's name and what the
+    reader wrote of the parties are escaped, so `![x](https://…)` is shown and not fetched.
+  - Three fields that wrote their own lines. The type the first reading gives the document
+    (`status` printed it as written, line breaks and all), a carve-out category the rubric does
+    not have (listed under "numbers dropped" as written), and the contract's file name (in the
+    heading of every report). Each is now one printable line of bounded length; a type that is
+    not a word is no type.
+  - Still open from the same audit, in the order found: YAML written to exhaust memory in a
+    user's index, estate or playbook; a run folder readable by other users of the machine;
+    `gsa_links.py` fetching any address a vendor's PDF prints; the headless browser's sandbox.
 - **v0.48.3** (2026-12-28) — workbench: no false "Saved" inside a frame. No count, gate or
   call moved; the index is untouched.
 

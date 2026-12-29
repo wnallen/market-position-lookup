@@ -89,6 +89,7 @@ import re
 import shutil
 import subprocess
 import sys
+import unicodedata
 import zipfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -117,6 +118,7 @@ RARE_LINE, STANDARD_LINE = qm.BAND_LINES
 RARE_FORM = 0.15
 MIN_WORDS = 200                 # fewer words than this from a PDF: probably a scan
 MAX_UNZIPPED = 60 * 1024 * 1024
+MAX_QUOTE = 400            # characters of a quote printed in the report
 MAX_WORDS = first.MAX_WORDS     # the corpus reader never read a longer exhibit in one pass
 
 VENDOR_RUBRIC = "references/review-vendor-paper-rubric.md"
@@ -253,7 +255,12 @@ def _xml(z, name):
         return None
     if info.file_size > MAX_UNZIPPED:
         sys.exit("FATAL: the document is too large to read")
-    raw = z.read(info)
+    # the size above is what the archive says of itself, and a crafted one understates it: the
+    # part is inflated through a bounded read, so no more than the limit is ever held
+    with z.open(info) as fh:
+        raw = fh.read(MAX_UNZIPPED + 1)
+    if len(raw) > MAX_UNZIPPED:
+        sys.exit("FATAL: the document is too large to read")
     # Word writes no DOCTYPE, and one can declare entities that expand without limit. The parser
     # is asked, not the bytes: a search for "<!DOCTYPE" misses a part encoded as UTF-16.
     from xml.parsers import expat
@@ -275,6 +282,7 @@ def _val(el, tag):
 
 
 MAX_COUNT = 100_000        # no clause number is larger; a .docx can declare any start value
+MAX_LABEL = 64             # characters in one clause number: "Section 12.3.4(a)(iv)" is 21
 MAX_VISITS = 5_000_000     # elements looked at in one document: paragraphs nested in paragraphs multiply
 
 
@@ -378,13 +386,19 @@ class _Numbering:
             del c[deeper]
         if levels[ilvl]["fmt"] not in _NUMFMT:
             return ""
+        # the pattern is the file's own and may name a level any number of times, each written
+        # out on every paragraph: a pattern no clause number has is given no label
+        pattern = levels[ilvl]["text"]
+        if len(pattern) > MAX_LABEL or pattern.count("%") > 9:
+            return ""
 
         def one(m):
             k = int(m.group(1)) - 1
             if k not in levels or levels[k]["fmt"] not in _NUMFMT:
                 return ""
             return _NUMFMT[levels[k]["fmt"]](c.get(k, levels[k]["start"]))
-        return re.sub(r"%(\d)", one, levels[ilvl]["text"]).strip()
+        made = re.sub(r"%(\d)", one, pattern).strip()
+        return made if len(made) <= MAX_LABEL else ""
 
 
 def _docx_text(path):
@@ -396,7 +410,7 @@ def _docx_text(path):
         if root is None:
             raise KeyError("word/document.xml")
         numbering = _Numbering(z)
-    lines, numbered, visits = [], 0, 0
+    lines, numbered, visits, size = [], 0, 0, 0
     for p in root.iter(_W + "p"):
         parts = []
         for el in p.iter():
@@ -410,6 +424,9 @@ def _docx_text(path):
         body, label = "".join(parts), numbering.label(p)
         if label and body.strip() and not body.lstrip().startswith(label):
             body, numbered = f"{label} {body.lstrip()}", numbered + 1
+        size += len(body) + 1
+        if size > MAX_UNZIPPED:               # a paragraph nested in others is written once per level
+            sys.exit("FATAL: the document is too large to read")
         lines.append(body)
     return "\n".join(lines), numbered
 
@@ -429,6 +446,26 @@ def _pdf_text(path):
     if r.returncode != 0:
         sys.exit("FATAL: pdftotext could not read the file: " + r.stderr.decode("utf-8", "replace")[:200])
     return r.stdout.decode("utf-8", "replace")
+
+
+class _Printable(dict):
+    """For str.translate: a character that is not printable becomes a space where it is a kind of
+    space and is dropped otherwise. That takes out control characters (a terminal's escape
+    sequences), the marks that reorder text on screen, and the invisible Unicode tag characters,
+    which a person never sees and a model reads."""
+    def __missing__(self, cp):
+        ch = chr(cp)
+        self[cp] = ch if ch.isprintable() or ch in "\n\f" else \
+            " " if ch == "\t" or unicodedata.category(ch)[0] == "Z" else ""
+        return self[cp]
+
+
+_PRINTABLE = _Printable()
+
+
+def printable(text):
+    """The text with nothing in it that is not shown as written: see _Printable."""
+    return text.translate(_PRINTABLE)
 
 
 def extract_text(path):
@@ -456,10 +493,11 @@ def extract_text(path):
     else:
         sys.exit(f"FATAL: cannot read '{ext or 'this file type'}'. Give a .docx, .pdf, .txt or .html; "
                  "save an old .doc or .rtf as .docx first.")
-    text = text.replace("\xa0", " ").replace("\u200b", "")
     lines, starts = [], []
     for page in text.split("\f"):
-        kept = [ln for ln in (re.sub(r"[ \t\v]+", " ", x).strip() for x in page.splitlines()) if ln]
+        # the text is a stranger's and is read by a model and quoted in the report: line by line,
+        # only what is shown as written is kept
+        kept = [ln for ln in (re.sub(r" +", " ", printable(x)).strip() for x in page.splitlines()) if ln]
         starts.append(len(lines) + 1)
         lines += kept
     if ext == ".pdf" and len(starts) > 1:
@@ -514,7 +552,8 @@ def prepare(path, run, kind):
     if not same:                 # the same text is left alone, so its readings do not turn stale
         with open(tpath, "w", encoding="utf-8") as fh:
             fh.write(text)
-    manifest = {"source": os.path.basename(path), "type": kind, "type_guessed": guessed, "words": words,
+    # the file's name is the sender's to choose, and it heads every report
+    manifest = {"source": _plain(os.path.basename(path), 80), "type": kind, "type_guessed": guessed, "words": words,
                 "prepared": datetime.date.today().isoformat(), "text_sha256": sha,
                 "rubrics": [{"key": k, "rubric": r, "out": f"out/{k}.json", "prompt": f"prompts/{k}.md"}
                             for k, r, _w in RUBRICS[kind]]}
@@ -622,12 +661,24 @@ def load_run(run):
     return manifest, text, raws
 
 
+def _words(manifest):
+    w = manifest.get("words")
+    return w if isinstance(w, int) and not isinstance(w, bool) else None
+
+
+def _type_read(raw, kind):
+    """What the first reading calls the document. A reader's word, echoed to whoever reads the
+    report: one printable line, and nothing at all if it is not a word."""
+    typ = (raw or {}).get("agreement_type" if kind == "services" else "document_type")
+    return _plain(typ, 40) if isinstance(typ, str) else None
+
+
 def status(run):
     """Which rubrics are read, and the next step. Reads nothing into the index; compares nothing."""
     manifest, _text, raws = load_run(run)
     kind = manifest["type"]
     first_key = RUBRICS[kind][0][0]
-    print(f"STATUS  {manifest.get('source')}  ({kind}, {manifest.get('words')} words)")
+    print(f"STATUS  {_plain(manifest.get('source'), 80)}  ({kind}, {_words(manifest)} words)")
     if manifest["_text_changed"]:
         print("WARNING  docs/contract.txt has changed since `prepare`: every reading made before the change is "
               "of another text.")
@@ -639,7 +690,7 @@ def status(run):
             left.append(key)
         print(f"  {state:<32} out/{key}.json   brief: {os.path.join(run, 'prompts', key + '.md')}"
               + ("   <- first: it says what the document is" if key == first_key else ""))
-    typ = (raws.get(first_key) or {}).get("agreement_type" if kind == "services" else "document_type")
+    typ = _type_read(raws.get(first_key), kind)
     cmd = f"python3 scripts/review_contract.py review --run {run}"
     if first_key in left:
         print(f"NEXT  hand {os.path.join(run, 'prompts', first_key + '.md')} to a reader, then run: {cmd}")
@@ -781,7 +832,9 @@ class Review:
         f["market"] = {k: v for k, v in m.items() if not k.startswith("_")}
         c = f["contract"]
         if quote:
-            c["quote"] = quote
+            # found in the text, and still a stranger's words: one line, printable, no longer
+            # than a clause needs, so a reading cannot carry the whole document into the report
+            c["quote"] = _plain(quote, MAX_QUOTE)
             ln = self.line_of(quote)
             if ln:
                 c.update(self.where(ln))
@@ -883,8 +936,8 @@ class Review:
             m = re.search(pat, ln, re.I)
             if m:
                 a = max(0, m.start() - 70)
-                hits.append(dict(self.where(i), text=("…" if a else "") + ln[a:m.end() + 90].strip()
-                                 + ("…" if m.end() + 90 < len(ln) else "")))
+                hits.append(dict(self.where(i), text=_plain(("…" if a else "") + ln[a:m.end() + 90].strip()
+                                                            + ("…" if m.end() + 90 < len(ln) else ""), 200)))
                 if len(hits) == limit:
                     break
         return hits
@@ -1276,8 +1329,8 @@ def build_review(run, index=qm.DEFAULT_INDEX, stratum=None, nda_lens=None, force
     kind = manifest["type"]
     ix = qm.load_index(index)
     not_read = [{"key": k, "rubric": r, "covers": w} for k, r, w in RUBRICS[kind] if k not in raws]
-    payload = {"command": "review", "source": manifest.get("source"), "type": kind,
-               "words": manifest.get("words"), "index_built": str(ix.get("built")), "reading": {},
+    payload = {"command": "review", "source": _plain(manifest.get("source"), 80), "type": kind,
+               "words": _words(manifest), "index_built": str(ix.get("built")), "reading": {},
                "not_read": not_read}
     if not raws:
         payload["gate"] = "NOT_READ"
@@ -1290,7 +1343,7 @@ def build_review(run, index=qm.DEFAULT_INDEX, stratum=None, nda_lens=None, force
                                 "kind of document this is, and the lens check and the choice of stratum "
                                 "rest on it; nothing is compared until it is read. (--force compares anyway.)"})
         return payload, 2
-    typ = (raws.get(typ_key) or {}).get("agreement_type" if kind == "services" else "document_type")
+    typ = _type_read(raws.get(typ_key), kind)
     if typ in OUTSIDE[kind] and not force:
         payload.update({"gate": "OUTSIDE_LENS", "reading": {"read_as": typ},
                         "note": f"The reading calls this {OUTSIDE[kind][typ]}. The review covers services "
@@ -1361,7 +1414,8 @@ def build_review(run, index=qm.DEFAULT_INDEX, stratum=None, nda_lens=None, force
     if any(f.get("lens") == "vendor-paper" for f in rv.findings):
         payload["second_lens"] = VENDOR_LENS
     payload.update({"gate": "OK", "warnings": warnings, "findings": rv.findings,
-                    "quotes_not_found": sorted(set(rv.unverified)), "numbers_dropped": sorted(set(rv.dropped)),
+                    "quotes_not_found": sorted({_plain(str(x), 80) for x in rv.unverified}),
+                    "numbers_dropped": sorted({_plain(str(x), 80) for x in rv.dropped}),
                     "summary": {s: sum(1 for f in rv.findings if f["section"] == s)
                                 for s in ("off_market", "in_line", "low_confidence", "context", "not_assessed")},
                     "rules": {"unusual_to_have": f"present, and the whole 95% interval of the market share is below {RARE_LINE:.0%}",
@@ -1453,13 +1507,19 @@ def _market_short(f):
     return s + _tag(m, measured=False)
 
 
-def _contract_line(f):
+def _md(s):
+    """A stranger's words inside Markdown: every mark that could open a link, an image, a tag or
+    emphasis is escaped, so they are shown and nothing is fetched or styled."""
+    return re.sub(r"([\\`*_\[\]()<>!|#~])", r"\\\1", s)
+
+
+def _contract_line(f, md=False):
     c = f["contract"]
     s = CALL_WORDS.get(c["call"]) or (c["call"].replace("-", " ") if "share" in c else c["call"])
     if "value" in c:
         s = f"{qm.fmt_val(c['value'])} {f['market'].get('unit', '')}".strip()
     if c.get("quote"):
-        s += f'  "{c["quote"]}"' + (f"  [{_loc(c)}]" if c.get("line") else "")
+        s += f'  "{_md(c["quote"]) if md else c["quote"]}"' + (f"  [{_loc(c)}]" if c.get("line") else "")
     return s
 
 
@@ -1475,11 +1535,11 @@ LOW_NOTE = ("each of these terms failed the reader's check against the experts' 
 IDS_NOTE = "the index's id for each figure, to look it up with `query_market.py query`: add --ids (or --json)."
 
 
-def _caveats(f):
+def _caveats(f, md=False):
     """What goes under an off-market finding in every format: (tag, line)."""
     out = [("FLAG", f"another lens reads it differently — {o['position']} [{o['corpus']}, "
                     f"{o['measurement']}]: {o['summary']}") for o in f["market"].get("other_lens") or []]
-    out += [("SCREEN", f"{_loc(h)}: {h['text']}") for h in f.get("absence_screen") or []]
+    out += [("SCREEN", f"{_loc(h)}: {_md(h['text']) if md else h['text']}") for h in f.get("absence_screen") or []]
     if f.get("absence_screen"):
         out.append(("CHECK", "'absent' has no quote behind it; read those lines before relying on this."))
     elif f["status"] == "unusual-to-lack":
@@ -1518,7 +1578,7 @@ def _sided(p, brief=False):
     return out
 
 
-def _not_assessed(p):
+def _not_assessed(p, md=False):
     """The lines of the NOT ASSESSED section, the same in every format."""
     na = [f for f in p["findings"] if f["section"] == "not_assessed"]
     out = []
@@ -1528,7 +1588,8 @@ def _not_assessed(p):
             out.append(f"{why}: " + "; ".join(f["label"] + (f" ({f['contract']['call']})" if st == "no-figure" else "")
                                               for f in fs))
     if p["numbers_dropped"]:
-        out.append("numbers dropped (not found in their quote): " + ", ".join(p["numbers_dropped"]))
+        names = ", ".join(p["numbers_dropped"])        # a reader's own words can stand among them
+        out.append("numbers dropped (not found in their quote): " + (_md(names) if md else names))
     out += [f"not read: {r['rubric']} ({r['covers']})" for r in p["not_read"]]
     return out
 
@@ -1629,18 +1690,18 @@ def print_md(p, brief=False):
     """Markdown for a narrow screen: one short block per off-market finding, lists not tables.
     It carries every caveat the text output carries."""
     if p["gate"] != "OK":
-        print(f"**Contract review — {p['source']}**: {p.get('note') or 'not read yet'}")
+        print(f"**Contract review — {_md(str(p['source']))}**: {p.get('note') or 'not read yet'}")
         if p["gate"] == "NOT_READ":
             print("\nRead `docs/contract.txt` under (the first one first):\n")
             for r in p["not_read"]:
                 print(f"- `{r['rubric']}` -> `out/{r['key']}.json`")
         return
     s = p["summary"]
-    print(f"## Contract review — {p['source']}\n")
+    print(f"## Contract review — {_md(str(p['source']))}\n")
     print("*Internal calibration only: never quote figures, intervals or corpus names to a counterparty.*\n")
     print(f"**{s['off_market']} off-market** · {s['in_line']} in line · {s['low_confidence']} low-confidence · "
           f"{s['context']} context only · {s['not_assessed']} not assessed\n")
-    print(f"- Read as: {_read_as(p)}\n- Lens: {_lens_line(p)}"
+    print(f"- Read as: {_md(_read_as(p))}\n- Lens: {_lens_line(p)}"
           + (f"\n- Second lens: {p['second_lens']}" if p.get("second_lens") else "")
           + f"\n- {p['type']}, {p['words']} words; index built {p['index_built']}\n")
     for w in p["warnings"]:
@@ -1650,9 +1711,9 @@ def print_md(p, brief=False):
         print("### Off-market\n\n*Unusual is not wrong: each needs a reason, not a rewrite.*\n")
     for i, f in enumerate(by("off_market"), 1):
         print(f"**{i}. {f['label']}** — {STATUS_WORDS[f['status']].lower()}\n")
-        print(f"- Contract: {_contract_line(f)}")
+        print(f"- Contract: {_contract_line(f, md=True)}")
         print(f"- Market: {_market_line(f)}")
-        for tag, line in _caveats(f):
+        for tag, line in _caveats(f, md=True):
             print(f"- {tag.capitalize()}: {line}")
         print()
     if p.get("one_sided"):
@@ -1681,7 +1742,7 @@ def print_md(p, brief=False):
             print(f"\n{LOW_NOTE[0].upper() + LOW_NOTE[1:]}")
         print()
     print("### Not assessed\n")
-    for line in _not_assessed(p):
+    for line in _not_assessed(p, md=True):
         print(f"- {line[0].upper() + line[1:]}")
     print("- Provisions the index does not measure at all: `query_market.py gaps`\n")
     if brief:

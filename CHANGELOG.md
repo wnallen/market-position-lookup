@@ -132,7 +132,7 @@ that were not published; the candidates table in `README.md` carries their concl
 
 - **v0.48.4** (2026-12-29) — the contract review: six hardening changes after a security audit
   of the whole repository. No count, gate or call moved; the index is untouched. (v0.48.3 is
-  the workbench change open as its own pull request.)
+  the workbench change below, merged from its own pull request.)
 
   - The audit. `review_contract.py` was given files built to break it. Three got through what
     `SECURITY.md` promises of a contract nobody vouches for, and three fields a reader or a

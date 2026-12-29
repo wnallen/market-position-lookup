@@ -5,6 +5,60 @@ figures that moved. The canonical current version is the one named in `SKILL.md`
 name two working files, `references/corpus-roadmap.md` and `references/corpus-candidates.md`,
 that were not published; the candidates table in `README.md` carries their conclusions.
 
+- **v0.48.6** (2026-12-29) — the audit's low findings. No count, gate or call moved; the index
+  is untouched. The workbench page is rebuilt (its script changed, so its policy's hash and
+  the published checksum did too).
+
+  - The contract review.
+    - Text a file marks as not shown is left out of `docs/contract.txt`, and `prepare` says how
+      many pieces (`HIDDEN`): runs of a .docx with `w:vanish`; in a web page, comments and an
+      element whose own tag hides it (`hidden`, or an inline `display:none`,
+      `visibility:hidden` or a font size of nothing). A person never reads these and the
+      reader model did. Not found: text hidden by a style sheet, a named Word style, colour or
+      position.
+    - An NDA's period (term, standstill, non-solicit) is now held to the rule every other number
+      is: not found in its quote, it is dropped and listed, where `months: 999` beside "five
+      years" was compared with the market.
+    - A reading with a number no contract states (infinite, not a number, past 10^15), nested
+      past reading, or not in its rubric's shape ends in one `FATAL` line, not a traceback.
+      (`MPL_DEBUG=1` keeps the traceback.)
+    - `pdftotext`'s output is read as it comes and stopped at the 60 MB limit: a 5.6 MB PDF
+      that names one page forty thousand times was held whole (831 MB) before its size was
+      looked at.
+  - The workbench.
+    - A source link is followed only over https. Nine source addresses in the index are
+      `http://` (ContractNLI's web-collected NDAs); they are now shown without a link.
+    - The Markdown sheet escapes `[`, `]` and `\` in every cell, line and flag: an issues list
+      pasted from a counterparty could carry `![x](https://…)`, which a Markdown viewer would
+      fetch.
+    - A deal can be named `__proto__` (renaming one to it used to empty the sheet): deals are
+      kept in a map with no prototype.
+    - `build_workbench.py` fills the template's two slots in one pass: a string in the data that
+      spelled a slot's name broke the page.
+  - The maintainer's fetchers.
+    - curl is told an address is one address (`--globoff`; `[1-40]` in a corpus address made
+      forty requests), every curl run has a time limit, and what the vendor fetch downloads is
+      counted as it arrives, since `--compressed` let a small body inflate past
+      `--max-filesize`.
+    - `pdfinfo`, `pdftotext`, `pandoc`, `pdftoppm` and `tesseract` each run under a time limit
+      (`vendor_second_reading.tool_text`); OCR stops at 400 pages.
+    - A stored file is checked against its pinned SHA-256 before it is read, in the four
+      `prepare` paths that did not (`vendor_second_reading.pinned`).
+    - A supplement's name becomes a file name in the text store and must be lower-case words
+      joined by hyphens: `../../x` wrote outside the store.
+    - git reads a clone and runs nothing its config names (no lazy fetch, no transport, no
+      monitor, hooks or signature program), and a clone is identified by its whole origin
+      address, which `https://evil.example/mirror/github.com/Owner/name` used to pass.
+      `screen_absent_calls.py` now keys clones by owner and name, as the other scripts do.
+    - An EDGAR address with `..` (plain or percent-encoded), a port or a user name is not one
+      this client fetches; an exhibit's file name from a search hit must be a file name. All
+      11,961 EDGAR addresses in the data still pass.
+  - CI installs from `requirements-ci.txt`: exact versions, every file held to its SHA-256
+    (`pip --require-hashes`), ruff included. `requirements.txt` is unchanged. The checkout
+    step no longer leaves its token in the work tree.
+  - Not done: a keyword test for the word "standstill" in a standstill's quote (real clauses
+    often do not use the word), and the audit's informational notes.
+
 - **v0.48.5** (2026-12-29) — the rest of the audit's medium findings: files a user was sent, the
   run folder, and two of the maintainer's network clients. No count, gate or call moved; the
   index is untouched.

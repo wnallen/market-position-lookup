@@ -750,6 +750,7 @@ market-position-lookup/               # the repository, named for the skill
 │   ├── spot-check-model-read.csv     # a model's pass over the same sheet, for comparison
 │   └── cuad-clauses.md               # the full CUAD clause behind each EX-10 row
 ├── requirements.txt                  # runtime and test dependencies
+├── requirements-ci.txt               # the same, at exact versions held to their SHA-256, for CI
 ├── .github/workflows/
 │   ├── tests.yml                     # CI: validate, tests, workbench check, rebuild check
 │   └── from-source.yml               # weekly: the expert corpora fetched at pinned hashes and rebuilt

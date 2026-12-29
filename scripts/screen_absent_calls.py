@@ -16,13 +16,11 @@ five wrong calls.
 Clones as for ota_sync.py (blobless is enough). Exit code is always 0.
 """
 import argparse
-import os
 import re
-import subprocess
 
 import yaml
 
-from ota_sync import safe_ref
+from ota_sync import Clones, git, safe_ref
 
 PATTERNS = {
     "liability_cap": r"(aggregate|total|entire|maximum|cumulative)[^.]{0,80}liab[^.]{0,200}"
@@ -54,17 +52,13 @@ def main():
     ap.add_argument("--ota-clone", action="append", required=True)
     ap.add_argument("--field")
     a = ap.parse_args()
-    clones = {}
-    for d in a.ota_clone:
-        url = subprocess.run(["git", "-C", d, "remote", "get-url", "origin"],
-                             capture_output=True, text=True).stdout.strip()
-        clones[url.rstrip("/").removesuffix(".git").split("/")[-1]] = d
+    clones = Clones(a.ota_clone).by_repo       # by owner/name, from each clone's whole origin address
     with open(a.corpus) as f:
         recs = yaml.safe_load(f)["vendors"]
     screened = hits = 0
     for r in recs:
         o = r.get("ota")
-        clone = clones.get(os.path.basename(o["repo"])) if o else None
+        clone = clones.get(str(o.get("repo")).lower()) if o else None
         if not clone:
             continue
         try:
@@ -73,8 +67,11 @@ def main():
         except ValueError as e:
             print(f"SKIP {r.get('vendor')}: {e}")
             continue
-        text = subprocess.run(["git", "-C", clone, "show", f"{commit}:{path}"],
-                              capture_output=True, text=True).stdout
+        try:
+            text = git(clone, "show", f"{commit}:{path}")
+        except RuntimeError as e:
+            print(f"SKIP {r.get('vendor')}: {e}")
+            continue
         text = re.sub(r"\s+", " ", text)
         for field, v in r["fields"].items():
             if not (isinstance(v, dict) and v.get("status") == "absent" and field in PATTERNS):

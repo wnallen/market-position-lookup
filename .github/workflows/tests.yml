@@ -13,12 +13,13 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false        # the code under test is a pull request's: it is left no token
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
-      - run: pip install -r requirements.txt
+      - run: pip install --require-hashes -r requirements-ci.txt
       # correctness lint only (syntax errors, undefined names, unused imports): see ruff.toml
-      - run: pip install ruff==0.16.9
       - run: ruff check scripts tests
       # the index must validate, the gates must hold, and the shipped workbench must match the index
       # and render every position (the smoke test uses the runner's Chrome and fails here without one)

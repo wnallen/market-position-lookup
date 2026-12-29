@@ -89,6 +89,8 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
+import threading
 import unicodedata
 import zipfile
 
@@ -401,7 +403,17 @@ class _Numbering:
         return made if len(made) <= MAX_LABEL else ""
 
 
-def _docx_text(path):
+def _vanished(p):
+    """The text elements of a paragraph that Word is told not to show (w:vanish on their run)."""
+    gone = set()
+    for r in p.iter(_W + "r"):
+        v = r.find(f"{_W}rPr/{_W}vanish")
+        if v is not None and v.get(_W + "val") not in ("0", "false", "off"):
+            gone.update(id(t) for t in r.iter(_W + "t"))
+    return gone
+
+
+def _docx_text(path, info=None):
     """Body text of a .docx, one paragraph a line. Tracked deletions are left out and tracked
     insertions kept, so a marked-up draft reads as if every change were accepted. Returns the
     text and how many paragraphs were given back their automatic number."""
@@ -411,13 +423,17 @@ def _docx_text(path):
             raise KeyError("word/document.xml")
         numbering = _Numbering(z)
     lines, numbered, visits, size = [], 0, 0, 0
+    hidden = 0
     for p in root.iter(_W + "p"):
-        parts = []
+        parts, gone = [], _vanished(p)
         for el in p.iter():
             visits += 1
             if visits > MAX_VISITS:           # paragraphs nested in paragraphs are read once per level
                 sys.exit("FATAL: the .docx nests its paragraphs too deeply to read")
             if el.tag == _W + "t":
+                if id(el) in gone:            # a reader of the document never sees it: nor does this one
+                    hidden += bool((el.text or "").strip())
+                    continue
                 parts.append(el.text or "")
             elif el.tag in (_W + "tab", _W + "br", _W + "cr"):
                 parts.append(" ")
@@ -428,6 +444,8 @@ def _docx_text(path):
         if size > MAX_UNZIPPED:               # a paragraph nested in others is written once per level
             sys.exit("FATAL: the document is too large to read")
         lines.append(body)
+    if info is not None and hidden:
+        info["hidden"] = hidden
     return "\n".join(lines), numbered
 
 
@@ -437,15 +455,86 @@ def _pdf_text(path):
         sys.exit("FATAL: reading a PDF needs `pdftotext` (poppler-utils) on PATH; or convert the "
                  "file to .docx or .txt first")
     # the path is user-held: `--` keeps an option-shaped name from reaching pdftotext
-    try:
-        r = subprocess.run([exe, "-enc", "UTF-8", "--", path, "-"], capture_output=True, timeout=300)
-    except subprocess.TimeoutExpired:
-        sys.exit("FATAL: pdftotext did not finish reading the file in five minutes")
-    if len(r.stdout) > MAX_UNZIPPED:
-        sys.exit("FATAL: the document is too large to read")
-    if r.returncode != 0:
-        sys.exit("FATAL: pdftotext could not read the file: " + r.stderr.decode("utf-8", "replace")[:200])
-    return r.stdout.decode("utf-8", "replace")
+    # and what it writes is read as it comes, to the limit and no further: a small PDF can name one
+    # page forty thousand times, and the whole of that was once held before its size was looked at
+    with tempfile.TemporaryFile() as err, \
+            subprocess.Popen([exe, "-enc", "UTF-8", "--", path, "-"], stdout=subprocess.PIPE, stderr=err) as p:
+        late = threading.Timer(300, p.kill)
+        late.start()
+        try:
+            parts, size = [], 0
+            while True:
+                chunk = p.stdout.read(1 << 20)
+                if not chunk:
+                    break
+                size += len(chunk)
+                if size > MAX_UNZIPPED:
+                    p.kill()
+                    sys.exit("FATAL: the document is too large to read")
+                parts.append(chunk)
+            rc = p.wait()
+        finally:
+            timed_out = not late.is_alive()
+            late.cancel()
+            p.kill()
+        if timed_out:
+            sys.exit("FATAL: pdftotext did not finish reading the file in five minutes")
+        if rc != 0:
+            err.seek(0)
+            sys.exit("FATAL: pdftotext could not read the file: " + _plain(err.read(400).decode("utf-8", "replace"), 200))
+    return b"".join(parts).decode("utf-8", "replace")
+
+
+_HIDDEN_STYLE = re.compile(r"""(?is)\sstyle\s*=\s*["'][^"']*(?:display\s*:\s*none|visibility\s*:\s*hidden"""
+                           r"""|font-size\s*:\s*0+(?:\.0+)?(?:px|pt|em|rem|%)?\s*(?:;|["']))""")
+_HIDDEN_ATTR = re.compile(r"(?i)\shidden(?=[\s>/=])")
+_TAG_NAME = re.compile(r"<([A-Za-z][A-Za-z0-9]*)")
+
+
+def _html_shown(s):
+    """(`s` without what a browser does not show, how many pieces went). Left out: comments, and
+    an element whose own tag says it is hidden (the `hidden` attribute, or an inline style of
+    display:none, visibility:hidden or a font size of nothing), up to its first closing tag. A
+    person who opens the page never reads these and a model handed the text would. This is what
+    a tag says of itself: text hidden by a style sheet, by colour or by position is not found.
+    One pass: a page of tags that are never closed is not read once per tag."""
+    out, kept, at, gone = [], 0, 0, 0
+    close_at = s.find(">")
+    unclosed = set()
+    while True:
+        i = s.find("<", at)
+        if i < 0:
+            break
+        if s.startswith("<!--", i):
+            j = s.find("-->", i + 4)
+            if j < 0:
+                break
+            end = j + 3
+        else:
+            if 0 <= close_at < i:
+                close_at = s.find(">", i)
+            if close_at < 0:
+                break
+            nxt, m = s.find("<", i + 1), _TAG_NAME.match(s, i)
+            if not m or 0 <= nxt < close_at:          # not a tag, or one that never closes: looked at once
+                at = i + 1
+                continue
+            tag = s[i:close_at + 1]
+            if not (_HIDDEN_ATTR.search(tag) or _HIDDEN_STYLE.search(tag)):
+                at = close_at + 1
+                continue
+            name = m.group(1).lower()
+            c = None if name in unclosed else re.compile(r"(?i)</%s\s*>" % name).search(s, close_at)
+            if c is None:
+                unclosed.add(name)
+                at = i + 1
+                continue
+            end = c.end()
+            gone += bool(re.sub(r"<[^>]*>", "", s[close_at + 1:c.start()]).strip())
+        out += [s[kept:i], " "]
+        kept = at = end
+    out.append(s[kept:])
+    return "".join(out), gone
 
 
 class _Printable(dict):
@@ -477,7 +566,7 @@ def extract_text(path):
         sys.exit("FATAL: the document is too large to read")
     if ext == ".docx":
         try:
-            text, info["numbered"] = _docx_text(path)
+            text, info["numbered"] = _docx_text(path, info)
         except (zipfile.BadZipFile, KeyError) as e:
             sys.exit(f"FATAL: not a readable .docx ({type(e).__name__})")
     elif ext == ".pdf":
@@ -487,7 +576,8 @@ def extract_text(path):
             raw = fh.read()
         if ext in (".htm", ".html"):
             import harvest_edgar
-            text = harvest_edgar.to_text(raw)
+            shown, info["hidden"] = _html_shown(raw.decode("utf-8", "replace"))
+            text = harvest_edgar.to_text(shown.encode("utf-8"))
         else:
             text = raw.decode("utf-8", "replace")
     else:
@@ -644,6 +734,10 @@ Then: `python3 scripts/review_contract.py review --run <this folder>`
 """)
     print(f"PREPARED  {manifest['source']}: {words} words -> {os.path.join(run, 'docs', 'contract.txt')}")
     print(f"TYPE  {kind}" + ("  (guessed from the opening lines; pass --type to override)" if guessed else ""))
+    if info.get("hidden"):
+        print(f"HIDDEN  {info['hidden']} pieces of text the file marks as not shown were left out of the text "
+              "(hidden runs of a .docx; hidden elements of a web page). Text hidden by other means, such as "
+              "white type, is not detected.")
     if info.get("numbered"):
         print(f"NUMBERED  {info['numbered']} paragraphs carry automatic numbers the .docx keeps out of its "
               "text; they were rebuilt from its numbering and written into the text. Check a clause number "
@@ -662,12 +756,26 @@ Then: `python3 scripts/review_contract.py review --run <this folder>`
 
 # ----------------------------------------------------------------------------- the reading
 
+def _number(parse):
+    """A number of a reading, or a ValueError: none is infinite, not a number, or past any sum
+    a contract states, and one that is would be carried into arithmetic that cannot hold it."""
+    def read(text):
+        v = parse(text)
+        if v != v or abs(v) > 1e15:
+            raise ValueError(f"a number no contract states: {text[:24]}")
+        return v
+    return read
+
+
 def _load_json(path):
     try:
         with open(path, encoding="utf-8") as fh:
-            v = json.load(fh)
+            v = json.load(fh, parse_float=_number(float), parse_int=_number(lambda t: int(t) if len(t) < 20 else float("inf")),
+                          parse_constant=_number(float))
+    except RecursionError:
+        sys.exit(f"FATAL: {path} is nested too deeply to be a reading")
     except (OSError, ValueError) as e:
-        sys.exit(f"FATAL: {path} is not readable JSON ({str(e)[:120]})")
+        sys.exit(f"FATAL: {path} is not readable JSON ({_plain(str(e), 120)})")
     if not isinstance(v, dict):
         sys.exit(f"FATAL: {path} must hold one JSON object")
     return v
@@ -1343,7 +1451,10 @@ def review_nda(rv, raws, meta, lens):
                        context=deal_ctx)
             elif t["present"] is None:
                 rv.unverified.append(f"nda.{key}") if f"nda.{key}" not in rv.unverified else None
-            if t["present"] is True and t.get("months") is not None and t["months"] > 0:
+            if t["present"] is True and t.get("months") is not None and t["months"] > 0 \
+                    and not terms.period_in(t["months"], t.get("quote") or ""):
+                rv.dropped.append(f"nda.{key}.months")        # the rule of every number: found in its quote
+            elif t["present"] is True and t.get("months") is not None and t["months"] > 0:
                 rv.add(f"{key}.months", True, rv.market(mag, prefer), value=t["months"],
                        quote=None if pid else t.get("quote"), group="deal-terms", context=deal_ctx)
     if "residuals" in raws:
@@ -1384,11 +1495,21 @@ def build_review(run, index=qm.DEFAULT_INDEX, stratum=None, nda_lens=None, force
                                 "and technology agreements and confidentiality agreements between "
                                 "companies; nothing is compared. (--force compares anyway.)"})
         return payload, 3
+    try:
+        used, why = (None, None) if kind == "services" else review_nda(rv, raws, payload["reading"], nda_lens)
+        if kind == "services":
+            review_services(rv, raws, payload["reading"])
+    except (AttributeError, TypeError, KeyError, IndexError, ValueError, OverflowError) as e:
+        # a reader's file that is JSON but not in its rubric's shape (a list where a block belongs):
+        # said plainly, since which file it is cannot be told from here
+        if os.environ.get("MPL_DEBUG"):
+            raise
+        sys.exit(f"FATAL: a reading in {os.path.join(run, 'out')} is not in the shape its rubric gives "
+                 f"({type(e).__name__}); nothing is compared. Have each rubric read again and check "
+                 "its file against the rubric.")
     if kind == "services":
-        review_services(rv, raws, payload["reading"])
         payload["lens"] = "signed services and technology agreements filed with the SEC, 2022 onward (model-read)"
     else:
-        used, why = review_nda(rv, raws, payload["reading"], nda_lens)
         payload["nda_lens"] = {"lens": used, "why": why}
         payload["lens"] = ("deal confidentiality agreements from tender offers, 2022 onward (model-read)"
                            if used == "m-and-a" else

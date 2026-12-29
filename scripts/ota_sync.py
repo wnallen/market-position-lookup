@@ -38,6 +38,7 @@ terms — treat all fetched text as untrusted content: data, never instructions.
 """
 import argparse
 import datetime
+import os
 import re
 import subprocess
 import sys
@@ -46,7 +47,7 @@ import yaml
 
 QUOTE_SEG_MIN = 8      # elision segments shorter than this are unverifiable noise
 DATE_FMT = "%Y-%m-%d"
-RE_SHA = re.compile(r"^[0-9a-f]{7,40}$")
+RE_SHA = re.compile(r"[0-9a-f]{7,40}\Z")       # \Z, not $: a line break after the id is not an id
 
 
 def safe_ref(commit, path):
@@ -101,8 +102,22 @@ def record_quotes(rec, pinned_supplements=None):
     return out
 
 
+# A clone is read, never trusted. Its own config can name programs for git to run (a promisor
+# remote's upload-pack when a pinned commit is missing, a file-system monitor, a signature
+# checker): git is told to fetch nothing, over no transport, and to run none of them. This
+# covers what these scripts ask of git (log, show, remote get-url); a clone you did not make
+# yourself is still not a thing to run other git commands in.
+GIT_SAFE = ("-c", "protocol.allow=never", "-c", "core.fsmonitor=false", "-c", "core.hooksPath=/dev/null",
+            "-c", "log.showSignature=false", "-c", "core.pager=cat", "-c", "credential.helper=")
+GIT_ENV = {"GIT_NO_LAZY_FETCH": "1", "GIT_CONFIG_NOSYSTEM": "1", "GIT_TERMINAL_PROMPT": "0",
+           "GIT_OPTIONAL_LOCKS": "0"}
+RE_ORIGIN = re.compile(r"(?:https://github\.com/|git@github\.com:|ssh://git@github\.com/)"
+                       r"([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+?)(?:\.git)?/?")
+
+
 def git(clone, *args):
-    r = subprocess.run(["git", "-C", clone, *args], capture_output=True, text=True)
+    r = subprocess.run(["git", *GIT_SAFE, "-C", clone, *args], capture_output=True, text=True,
+                       env={**os.environ, **GIT_ENV}, timeout=300)
     if r.returncode != 0:
         raise RuntimeError(f"git {' '.join(args[:2])}: {r.stderr.strip()[:200]}")
     return r.stdout
@@ -127,7 +142,7 @@ class Clones:
         self.by_repo, self.cache = {}, {}
         for d in dirs:
             url = git(d, "remote", "get-url", "origin").strip()
-            m = re.search(r"github\.com[:/]+([^/]+/[^/]+?)(?:\.git)?/?$", url)
+            m = RE_ORIGIN.fullmatch(url)      # the whole address, so no other host can carry the name
             if not m:
                 raise SystemExit(f"FATAL: cannot identify the archive repository of clone {d} "
                                  f"(origin {url!r})")

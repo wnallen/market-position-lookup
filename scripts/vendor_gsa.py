@@ -113,8 +113,9 @@ def fetch(store):
             sys.exit(f"{e['vendor']}: not a Carahsoft approved-agreement URL")
         path = _pdf(store, e)
         if not os.path.exists(path):
-            subprocess.run(["curl", "-sS", "--proto", "=https", "--max-redirs", "0", "--max-filesize",
-                            str(MAX_BYTES), "-m", "120", "-A", "Mozilla/5.0", "-o", path, e["url"]], check=True)
+            subprocess.run(["curl", "--globoff", "-sS", "--proto", "=https", "--max-redirs", "0", "--max-filesize",
+                            str(MAX_BYTES), "-m", "120", "-A", "Mozilla/5.0", "-o", path, "--", e["url"]], check=True,
+                           timeout=vsr.CURL_SECONDS)
         with open(path, "rb") as fh:
             got = hashlib.sha256(fh.read()).hexdigest()
         if got != e["sha256"]:
@@ -144,8 +145,8 @@ def survey(store, pause=1.0):
     os.makedirs(store, exist_ok=True)
     page_path = os.path.join(store, "approved-csas.html")
     if not os.path.exists(page_path):
-        subprocess.run(["curl", "-sS", "--proto", "=https", "-m", "120", "-A", "Mozilla/5.0",
-                        "-o", page_path, LIST], check=True)
+        subprocess.run(["curl", "--globoff", "-sS", "--proto", "=https", "-m", "120", "-A", "Mozilla/5.0",
+                        "-o", page_path, "--", LIST], check=True, timeout=vsr.CURL_SECONDS)
     with open(page_path, encoding="utf-8", errors="replace") as fh:
         rows = listed(fh.read())
     held = {e["url"] for e in load(MANIFEST)["vendors"]}
@@ -155,8 +156,9 @@ def survey(store, pause=1.0):
             continue
         path = os.path.join(store, url.rsplit("/", 1)[1] + ".pdf")
         if not os.path.exists(path):
-            r = subprocess.run(["curl", "-sS", "--proto", "=https", "--max-redirs", "0", "--max-filesize",
-                                str(MAX_BYTES), "-m", "120", "-A", "Mozilla/5.0", "-o", path, url])
+            r = subprocess.run(["curl", "--globoff", "-sS", "--proto", "=https", "--max-redirs", "0", "--max-filesize",
+                                str(MAX_BYTES), "-m", "120", "-A", "Mozilla/5.0", "-o", path, "--", url],
+                               timeout=vsr.CURL_SECONDS)
             time.sleep(pause)
             if r.returncode:
                 if os.path.exists(path):
@@ -169,10 +171,9 @@ def survey(store, pause=1.0):
         if raw[:5] != b"%PDF-":
             row["not_a_pdf"] = True
         else:
-            info = subprocess.run(["pdfinfo", path], capture_output=True).stdout.decode("utf-8", "replace")
+            info = vsr.tool_text(["pdfinfo", path])
             pages = [ln.split()[-1] for ln in info.splitlines() if ln.startswith("Pages:")]
-            text = subprocess.run(["pdftotext", "-layout", path, "-"],
-                                  capture_output=True).stdout.decode("utf-8", "replace")
+            text = vsr.tool_text(["pdftotext", "-layout", path, "-"])
             row["pages"] = int(pages[0]) if pages else None
             row["words"] = len(text.split())
             row["text_layer"] = row["words"] >= MIN_WORDS
@@ -200,22 +201,26 @@ def survey(store, pause=1.0):
     print(f"{CANDIDATES}: {len(out)} candidates, {len(readable)} with a text layer, {len(failed)} not downloaded")
 
 
+OCR_PAGES = 400
+
+
 def _ocr(pdf):
     """A scan: 300 dpi grey page images through tesseract, pages in order."""
     with tempfile.TemporaryDirectory() as d:
-        subprocess.run(["pdftoppm", "-r", "300", "-gray", "-png", pdf, os.path.join(d, "p")], check=True)
+        # a page is a 300 dpi image on disk: no agreement runs past OCR_PAGES of them
+        subprocess.run(["pdftoppm", "-r", "300", "-gray", "-png", "-l", str(OCR_PAGES), pdf, os.path.join(d, "p")],
+                       check=True, timeout=4 * vsr.TOOL_SECONDS)
         out = []
         for png in sorted(os.listdir(d)):
-            out.append(subprocess.run(["tesseract", os.path.join(d, png), "-"], check=True,
-                                      capture_output=True).stdout.decode("utf-8", "replace"))
+            out.append(vsr.tool_text(["tesseract", os.path.join(d, png), "-"], check=True))
     return "\n".join(out)
 
 
 def _text(store, e):
+    pdf = vsr.pinned(_pdf(store, e), e["sha256"], e["vendor"])
     if e.get("ocr"):
-        return _ocr(_pdf(store, e))
-    return subprocess.run(["pdftotext", "-layout", _pdf(store, e), "-"], check=True,
-                          capture_output=True).stdout.decode("utf-8", "replace")
+        return _ocr(pdf)
+    return vsr.tool_text(["pdftotext", "-layout", pdf, "-"], check=True)
 
 
 def prepare(store, run, new=False):

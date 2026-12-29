@@ -728,7 +728,9 @@ def render(data, fragment=False, docs=None):
     # carries free-text contract labels). It is embedded as JSON inside a non-executing
     # <script type="application/json"> block with every '<', '>' and '&' escaped, and the page
     # only ever inserts it with textContent — it cannot close the block or become markup.
-    page = tpl.replace(DATA_SLOT, _blob(data)).replace(DOCS_SLOT, _blob(docs or {"docs": [], "lists": {}}))
+    # one pass over the template: a string in the data that spells a slot's name is not a slot
+    blobs = {DATA_SLOT: _blob(data), DOCS_SLOT: _blob(docs or {"docs": [], "lists": {}})}
+    page = re.sub("|".join(map(re.escape, blobs)), lambda m: blobs[m.group(0)], tpl)
     if fragment:
         return page
     csp = policy(tpl)          # the script is the template's: the data sits in blocks of its own

@@ -689,6 +689,14 @@ class Workbench(unittest.TestCase):
         # nothing in the markup runs outside that script: no handler attribute, no javascript: address
         self.assertIsNone(re.search(r"""<[a-z][^>]*\son[a-z]+\s*=|javascript:""", page.replace(scripts[0], "")))
 
+    def test_a_framed_page_copies_what_it_cannot_save(self):
+        """Inside a frame a refused download is silent, so the page must not reach for one there."""
+        with open(bw.TEMPLATE, encoding="utf-8") as f:
+            tpl = f.read()
+        body = tpl.split("function download(name, mime, text) {", 1)[1]
+        self.assertTrue(body.lstrip().startswith("if (!CAN_SAVE) { copy(text); return; }"))
+        self.assertEqual(len(re.findall(r'!CAN_SAVE \? null : h\("button"', tpl)), 2)
+
     def test_the_shipped_page_has_its_published_checksum(self):
         """A copy that reached someone by another road is checked against this file."""
         with open(bw.DEFAULT_OUT, "rb") as f:

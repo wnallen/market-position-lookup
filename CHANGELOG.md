@@ -72,7 +72,10 @@ that were not published; the candidates table in `README.md` carries their concl
     - A supplement's name becomes a file name in the text store and must be lower-case words
       joined by hyphens: `../../x` wrote outside the store.
     - git reads a clone and runs nothing its config names (no lazy fetch, no transport, no
-      monitor, hooks or signature program), and a clone is identified by its whole origin
+      monitor, hooks or signature program). A blobless clone, the documented one, still
+      reads: a snapshot it does not hold is asked for over https from GitHub's raw host and
+      kept only if it hashes to the id the clone's own tree records (`ota_sync.show`). A
+      clone is identified by its whole origin
       address, which `https://evil.example/mirror/github.com/Owner/name` used to pass.
       `screen_absent_calls.py` now keys clones by owner and name, as the other scripts do.
     - An EDGAR address with `..` (plain or percent-encoded), a port or a user name is not one

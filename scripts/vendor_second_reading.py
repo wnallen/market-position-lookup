@@ -420,7 +420,7 @@ def texts(store, clone_dirs, only=None):
             elif pin and clones:
                 try:
                     sha, p = ota_sync.safe_ref(pin["commit"], pin["path"])
-                    text = ota_sync.git(clones.dir(pin["repo"]), "show", f"{sha}:{p}")
+                    text = ota_sync.show(clones.dir(pin["repo"]), pin["repo"], sha, p)
                     how = f"Open Terms Archive snapshot {pin['repo']}@{sha[:12]}"
                 except Exception as e:      # noqa: BLE001 - recorded, not hidden
                     how = f"pin unreadable ({str(e)[:60]})"

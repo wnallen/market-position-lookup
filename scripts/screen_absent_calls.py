@@ -20,7 +20,7 @@ import re
 
 import yaml
 
-from ota_sync import Clones, git, safe_ref
+from ota_sync import Clones, safe_ref, show
 
 PATTERNS = {
     "liability_cap": r"(aggregate|total|entire|maximum|cumulative)[^.]{0,80}liab[^.]{0,200}"
@@ -68,7 +68,7 @@ def main():
             print(f"SKIP {r.get('vendor')}: {e}")
             continue
         try:
-            text = git(clone, "show", f"{commit}:{path}")
+            text = show(clone, o.get("repo"), commit, path)
         except RuntimeError as e:
             print(f"SKIP {r.get('vendor')}: {e}")
             continue

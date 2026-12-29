@@ -348,6 +348,53 @@ class HostileInput(unittest.TestCase):
         with self.assertRaises(ValueError):
             ota_sync.safe_ref("abcdef1\n", "a.md")
 
+    def test_a_blobless_clone_is_read_without_git_fetching(self):
+        """The documented clone holds no file. git fetches nothing; the file comes over https and
+        is kept only if it is the one the clone's own tree names."""
+        import ota_sync
+        if not shutil.which("git"):
+            self.skipTest("git is not installed")
+        with tempfile.TemporaryDirectory() as d:
+            src, clone = os.path.join(d, "src"), os.path.join(d, "clone")
+            g = lambda where, *a: subprocess.run(["git", "-C", where, *a], capture_output=True, check=True, text=True)   # noqa: E731
+            subprocess.run(["git", "init", "-q", src], check=True, capture_output=True)
+            g(src, "config", "uploadpack.allowFilter", "true")
+            with open(os.path.join(src, "Terms of Service.md"), "w", encoding="utf-8") as fh:
+                fh.write("Liability is capped at fees paid.\n")
+            g(src, "add", ".")
+            g(src, "-c", "user.email=a@b.example", "-c", "user.name=x", "commit", "-q", "-m", "x")
+            head = g(src, "rev-parse", "HEAD").stdout.strip()
+            made = subprocess.run(["git", "clone", "-q", "--filter=blob:none", "--no-checkout", "file://" + src, clone],
+                                  capture_output=True)
+            if made.returncode:
+                self.skipTest("this git cannot make a partial clone of a local repository")
+            g(clone, "config", "remote.origin.url", "https://github.com/OpenTermsArchive/demo-versions.git")
+            asked = []
+
+            def served(body):
+                def fetch(repo, commit, path):
+                    asked.append((repo, commit, path))
+                    return body
+                return fetch
+            name, repo = "Terms of Service.md", "OpenTermsArchive/demo-versions"
+            with self.assertRaises(RuntimeError):          # git alone does not have it and does not fetch it
+                ota_sync.git(clone, "show", f"{head}:{name}")
+            with self.assertRaises(RuntimeError):          # another file under that name is not kept
+                ota_sync.show(clone, repo, head[:12], name, fetch=served(b"Liability is unlimited.\n"))
+            with self.assertRaises(RuntimeError):
+                ota_sync.git(clone, "show", f"{head}:{name}")
+            self.assertEqual(ota_sync.show(clone, repo, head[:12], name, fetch=served(b"Liability is capped at fees paid.\n")),
+                             "Liability is capped at fees paid.\n")
+            self.assertEqual(asked[-1], (repo, head, name))        # by the whole commit id
+            n = len(asked)
+            self.assertEqual(ota_sync.show(clone, repo, head, name, fetch=served(b"x")), "Liability is capped at fees paid.\n")
+            self.assertEqual(len(asked), n, "a file the clone now holds was asked for again")
+            with self.assertRaises(RuntimeError):          # a path or commit the clone does not record: not asked for
+                ota_sync.show(clone, repo, head, "absent.md", fetch=served(b"x"))
+            with self.assertRaises(RuntimeError):
+                ota_sync.show(clone, repo, "deadbeef" * 5, name, fetch=served(b"x"))
+            self.assertEqual(len(asked), n)
+
     def test_an_edgar_address_cannot_walk_out_of_the_archive(self):
         import edgar_client as ec
         good = "https://www.sec.gov/Archives/edgar/data/320193/000032019322000108/aapl-20220924.htm"

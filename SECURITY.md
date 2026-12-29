@@ -21,8 +21,13 @@ reproduce it, and what it affects.
 - The offline workbench page, `workbench/market-workbench.html`. It is meant to make no
   network requests, to run no script but its own, and to keep the deal sheet in the browser;
   anything that breaks one of those promises is a security problem. Its content security
-  policy forbids every request and names its one script by SHA-256, so a script that reached
-  the page some other way does not run. Known and accepted:
+  policy forbids every request the page could make for something to load (a script, an image,
+  a style sheet, a font, a frame, a fetch, a form) and names its one script by SHA-256, so a
+  script that reached the page some other way does not run. Known and accepted:
+  - A policy does not govern where a page may be taken or what may frame it, and one written
+    in the file cannot say `frame-ancestors`. Following a link is a navigation the reader
+    makes. If you host the page, send the same policy as a response header with
+    `frame-ancestors 'none'` added, so no other site can show it inside a frame.
   - The deal sheets, the last eight pages opened and the display choices are kept unencrypted
     in the browser's local storage until they are erased. Anyone with the browser profile can
     read them. So can any other page of the same origin: opened from disk, that is other HTML

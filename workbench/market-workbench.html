@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3dBuDjJu9qznT12mp3Km2iLCeJOhB4JgqA5tVLcpHO4='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DfSOX8mm/HNckvtZq+4EtQMJlBZE9pdUM/N9co1FW2U='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Market Workbench</title>
 <meta name="claude:search" content="Market Workbench is an offline research tool for contract negotiators: it shows how common a contract provision is, the typical number where there is one, and what can honestly be said about it across the table. Search a provision, browse by issue or deal type, read a vendor's public terms against the market, compare signed agreements, and build a deal sheet. A two-pane reference page with dot-and-interval charts on a 0 to 100 scale.">
@@ -2771,7 +2771,7 @@ function intakeRows() {   /* each pasted line, or each of its points where it ho
 }
 function renderIntake() {
   var out = h("div", { "aria-live": "polite" }), role = prefs.role || "";
-  var ta = h("textarea", { id: "intake-list", placeholder: "Vendor caps liability at fees paid in the prior 6 months\nAuto-renewal / 90 days notice\nNo termination for convenience for customer\nBreach notification: we want 48 hours\nGoverning law: New York", "aria-label": "Issues, one per line" });
+  var ta = h("textarea", { id: "intake-list", maxlength: "24000", placeholder: "Vendor caps liability at fees paid in the prior 6 months\nAuto-renewal / 90 days notice\nNo termination for convenience for customer\nBreach notification: we want 48 hours\nGoverning law: New York", "aria-label": "Issues, one per line" });
   ta.value = st.intake;
   function chosen() { var out = [], got = {}; intakeRows().forEach(function (r) { var k = st.pick[r.key]; if (!k) return;
     if (k.on && k.id && P[k.id]) { if (!got[k.id]) { got[k.id] = 1; out.push(k); } }

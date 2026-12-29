@@ -2766,7 +2766,7 @@ function intakeRows() {   /* each pasted line, or each of its points where it ho
 }
 function renderIntake() {
   var out = h("div", { "aria-live": "polite" }), role = prefs.role || "";
-  var ta = h("textarea", { id: "intake-list", placeholder: "Vendor caps liability at fees paid in the prior 6 months\nAuto-renewal / 90 days notice\nNo termination for convenience for customer\nBreach notification: we want 48 hours\nGoverning law: New York", "aria-label": "Issues, one per line" });
+  var ta = h("textarea", { id: "intake-list", maxlength: "24000", placeholder: "Vendor caps liability at fees paid in the prior 6 months\nAuto-renewal / 90 days notice\nNo termination for convenience for customer\nBreach notification: we want 48 hours\nGoverning law: New York", "aria-label": "Issues, one per line" });
   ta.value = st.intake;
   function chosen() { var out = [], got = {}; intakeRows().forEach(function (r) { var k = st.pick[r.key]; if (!k) return;
     if (k.on && k.id && P[k.id]) { if (!got[k.id]) { got[k.id] = 1; out.push(k); } }

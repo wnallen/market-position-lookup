@@ -400,6 +400,53 @@ class HostileInput(unittest.TestCase):
         self.assertEqual(len(blobs), 2)
         self.assertEqual([json.loads(b) for b in blobs], [data, {"docs": [], "lists": {}}])
 
+    def test_a_docx_of_more_elements_than_any_agreement_is_refused_before_a_tree_is_built(self):
+        old = rc.MAX_ELEMENTS, rc.MAX_XML_DEPTH
+        with tempfile.TemporaryDirectory() as d:
+            def docx(body):
+                path = os.path.join(d, "e.docx")
+                with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
+                    z.writestr("word/document.xml", f'<?xml version="1.0"?><w:document xmlns:w="{W}">'
+                                                    f"<w:body>{body}</w:body></w:document>")
+                return path
+            try:
+                rc.MAX_ELEMENTS, rc.MAX_XML_DEPTH = 5000, 50
+                for body in ("<w:p/>" * 6000, "<w:p>" * 60 + "</w:p>" * 60):
+                    with self.assertRaises(SystemExit) as stop:
+                        rc._docx_text(docx(body))
+                    self.assertIn("more elements", str(stop.exception))
+                text, _ = rc._docx_text(docx("<w:p><w:r><w:t>Kept.</w:t></w:r></w:p>" * 100))
+                self.assertEqual(text.count("Kept."), 100)
+            finally:
+                rc.MAX_ELEMENTS, rc.MAX_XML_DEPTH = old
+
+    def test_the_corpus_download_is_counted_stays_on_https_and_writes_plain_lines(self):
+        import io
+        import urllib.error
+        from unittest import mock
+        import fetch_raw_corpora as frc
+        with mock.patch.object(frc.urllib.request, "urlopen", lambda req, timeout=None: io.BytesIO(b"x" * 5000)), \
+                mock.patch.object(frc, "MAX_DOWNLOAD", 1000):
+            with self.assertRaises(SystemExit):
+                frc.get("https://example.invalid/a")
+        with mock.patch.object(frc.urllib.request, "urlopen", lambda req, timeout=None: io.BytesIO(b"x" * 500)), \
+                mock.patch.object(frc, "MAX_DOWNLOAD", 1000):
+            self.assertEqual(len(frc.get("https://example.invalid/a")), 500)
+        with self.assertRaises(urllib.error.URLError):
+            frc._HttpsOnly().redirect_request(None, None, 302, "Found", {}, "http://example.invalid/a")
+        pins = {"corpora": {"bad\nname": {"env": "MPL_X", "repository": "a/b", "ref": "main", "path": "x.zip"}}}
+        for corpora in (pins["corpora"], {"good": {"env": "MPL_X\nINJECTED=1", "repository": "a/b", "ref": "main",
+                                                  "path": "x.zip"}}):
+            with tempfile.TemporaryDirectory() as d:
+                path = os.path.join(d, "pins.yaml")
+                with open(path, "w") as fh:
+                    yaml.safe_dump({"corpora": corpora}, fh)
+                with mock.patch.object(frc, "PINS", path), mock.patch.object(sys, "argv", ["x", "--dir", d]), \
+                        mock.patch.object(frc, "get", lambda *a, **k: self.fail("fetched")):
+                    with self.assertRaises(SystemExit) as stop:
+                        frc.main()
+                self.assertIn("FATAL", str(stop.exception))
+
     def test_a_playbook_of_aliases_is_walked_once(self):
         lines = ["a0: &a0 {x: 1, y: 2}"]
         for i in range(1, 30):
@@ -489,6 +536,30 @@ class PrivateWork(unittest.TestCase):
                 self.assertFalse(os.path.exists(os.path.join(proj, "docs", "contract.txt")))
             finally:
                 os.umask(old)
+
+    def test_a_page_built_from_a_private_book_is_written_nowhere_in_the_repository(self):
+        py, scripts = sys.executable, os.path.join(ROOT, "scripts")
+        with tempfile.TemporaryDirectory() as d:
+            frag, joined = os.path.join(d, "estate-frag.yaml"), os.path.join(d, "joined.yaml")
+            code, out = run([py, os.path.join(scripts, "build_index_estate.py")], "--estate",
+                            os.path.join(ROOT, "references", "example-estate-index.yaml"), "--out", frag)
+            self.assertEqual(code, 0, out)
+            code, out = run([py, os.path.join(scripts, "merge_indexes.py")],
+                            os.path.join(ROOT, "data", "market-index.yaml"), frag, "--out", joined)
+            self.assertEqual(code, 0, out)
+            for inside in ("workbench/market-workbench.html", "workbench/other.html", "private-book.html",
+                           "data/x/book.html"):
+                target = os.path.join(ROOT, inside)
+                before = os.path.exists(target) and os.path.getmtime(target)
+                code, out = run([py, os.path.join(scripts, "build_workbench.py")], "--index", joined, "--out", target,
+                                timeout=300)
+                self.assertNotEqual(code, 0, inside)
+                self.assertIn("private", out, inside)
+                self.assertEqual(os.path.exists(target) and os.path.getmtime(target), before, inside)
+            self.assertFalse(os.path.exists(os.path.join(ROOT, "data", "x")))
+            code, out = run([py, os.path.join(scripts, "build_workbench.py")], "--index", joined, "--out",
+                            os.path.join(d, "book.html"), timeout=300)
+            self.assertEqual(code, 0, out)
 
     def test_the_repository_ignores_what_is_private(self):
         with open(os.path.join(ROOT, ".gitignore")) as fh:

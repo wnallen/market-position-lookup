@@ -5,6 +5,31 @@ figures that moved. The canonical current version is the one named in `SKILL.md`
 name two working files, `references/corpus-roadmap.md` and `references/corpus-candidates.md`,
 that were not published; the candidates table in `README.md` carries their conclusions.
 
+- **v0.48.7** (2026-12-29) — the audit's informational notes, which closes it. No count, gate or
+  call moved; the index is untouched. The workbench page is rebuilt.
+
+  - A private book is written nowhere in the repository. `build_workbench.py` refused an
+    estate-joined index only at the shipped page's own path, and `--out workbench/other.html`
+    wrote the user's book where `git add` would find it. Any `--out` inside the repository is
+    now refused for such an index.
+  - A .docx is counted before it is built. The pass that refuses XML entities now also counts
+    elements and their depth and refuses a part with more than 3,000,000 elements or nested
+    past 5,000, before a tree is made of it: 87 KB of .docx (sixty megabytes of empty
+    paragraphs) took 945 MB and now takes 110 MB to refuse.
+  - A quote's line is found against the text normalised once, not once for each quote (33
+    seconds for 19 quotes on a 57 MB text).
+  - `fetch_raw_corpora.py`: a download is read to 1 GB and no further, a redirect is followed
+    only to https, a corpus's name and its `env` must be plain words, and a path from inside an
+    archive that holds an unprintable character is not written to `$GITHUB_ENV` (a line break
+    there would set a second variable). All of it sat behind the pinned SHA-256 already.
+  - The workbench's issues box keeps at most 24,000 characters, which is the 60 lines of 400
+    characters the page reads; a longer paste froze the page for seconds.
+  - `SECURITY.md` said the page's policy "forbids every request". It forbids everything the
+    page could load; it does not govern navigation or framing, and a policy in the file cannot
+    say `frame-ancestors`. The text now says so, and what header to send if the page is hosted.
+  - Not checked, for want of access: that the commit each GitHub Action is pinned to is the
+    one its version comment names.
+
 - **v0.48.6** (2026-12-29) — the audit's low findings. No count, gate or call moved; the index
   is untouched. The workbench page is rebuilt (its script changed, so its policy's hash and
   the published checksum did too).

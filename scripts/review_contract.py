@@ -269,8 +269,23 @@ def _xml(z, name):
 
     def refuse(*_):
         sys.exit("FATAL: the .docx declares XML entities; not read")
+    # The same pass counts what the part holds. Sixty megabytes of empty paragraphs is ten million
+    # elements, and built into a tree they took a gigabyte; three million tags opened and never
+    # closed took more. A part with more elements than any agreement has, or nested past any
+    # document's depth, is refused here, before a tree is built.
+    seen = {"n": 0, "depth": 0}
+
+    def opened(*_):
+        seen["n"] += 1
+        seen["depth"] += 1
+        if seen["n"] > MAX_ELEMENTS or seen["depth"] > MAX_XML_DEPTH:
+            sys.exit("FATAL: the .docx holds more elements, or nests them deeper, than any agreement does; not read")
+
+    def closed(*_):
+        seen["depth"] -= 1
     probe = expat.ParserCreate()
     probe.StartDoctypeDeclHandler = refuse
+    probe.StartElementHandler, probe.EndElementHandler = opened, closed
     try:
         probe.Parse(raw, True)
     except expat.ExpatError:
@@ -284,6 +299,8 @@ def _val(el, tag):
 
 
 MAX_COUNT = 100_000        # no clause number is larger; a .docx can declare any start value
+MAX_ELEMENTS = 3_000_000   # XML elements in one part of a .docx; a 100,000-word agreement has about 300,000
+MAX_XML_DEPTH = 5_000      # and none nests its elements this deep (the paragraph test below is finer)
 MAX_LABEL = 64             # characters in one clause number: "Section 12.3.4(a)(iv)" is 21
 MAX_VISITS = 5_000_000     # elements looked at in one document: paragraphs nested in paragraphs multiply
 
@@ -907,6 +924,7 @@ class Review:
     def __init__(self, ix, text, stratum=None, page_starts=None):
         self.ix, self.text, self.stratum = ix, text, stratum
         self.lines = text.splitlines()
+        self._normed = None
         self.clauses = clause_of_lines(self.lines)
         self.page_starts = page_starts or []
         self.findings, self.unverified, self.dropped = [], [], []
@@ -1064,8 +1082,10 @@ class Review:
     def line_of(self, quote):
         """1-based line of docs/contract.txt where a verified quote starts."""
         head = terms._norm(quote)[:60]
-        for i, ln in enumerate(self.lines, 1):
-            if head[:40] in terms._norm(ln):
+        if self._normed is None:              # once for the text, not once for each quote
+            self._normed = [terms._norm(ln) for ln in self.lines]
+        for i, ln in enumerate(self._normed, 1):
+            if head[:40] in ln:
                 return i
         return None
 

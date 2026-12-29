@@ -564,10 +564,11 @@ installed, skip its note and say plainly that the neighbouring job is outside th
 
 ## Version
 
-Canonical version for this skill: **v0.48.6**. `CHANGELOG.md` is the record of every
+Canonical version for this skill: **v0.48.7**. `CHANGELOG.md` is the record of every
 release (what changed, and the figures that moved) and must not contradict this line; read it
 there when the history matters, not here.
 
+- **v0.48.7** — hardening, no figure moved: `build_workbench.py` refuses to write a page built from an estate (the user's own book) anywhere inside the repository, not only over the shipped page; a .docx part with more than 3,000,000 elements is refused before it is parsed into memory; the workbench's issues box keeps at most 24,000 characters
 - **v0.48.6** — hardening, no figure moved: `prepare` leaves out text a .docx or web page marks as hidden and says how many pieces (`HIDDEN`); an NDA period not found in its quote is dropped like any other number; a reading that is not in its rubric's shape ends in one `FATAL` line; the workbench links only to https sources (nine `http://` source links are now plain text), escapes brackets in the Markdown sheet, and keeps a deal named `__proto__`; the maintainer's fetchers turn off curl's address globbing, count what is downloaded, time-limit the converters, and git runs nothing a clone's config names; CI installs by hash
 - **v0.48.5** — hardening, no figure moved: an index, estate index, playbook or mapping whose YAML aliases stand for more than 2,000,000 values is refused (`FATAL: ... too large to read`); every string of an index or estate is printed as one printable line; a run folder is made mode 0700 with files 0600, is not written through a link, and a folder holding a `.gitignore` of its own is refused as a run folder; `gsa_links.py` and the headless browser fetch only public https addresses
 - **v0.48.4** — contract review hardening, no figure moved: a .docx part is inflated through a bounded read and a numbering pattern cannot multiply the text; `docs/contract.txt` keeps printable characters only (a run folder prepared from a file with control, bidi or tag characters must be prepared again); a quote in the report is one line of at most 400 characters and is escaped in `--md`; the type a reader wrote, a made-up carve-out category and the file's name are each printed as one bounded line

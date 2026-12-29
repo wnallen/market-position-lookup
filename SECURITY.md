@@ -9,17 +9,25 @@ reproduce it, and what it affects.
 ## What is in scope
 
 - The scripts in `scripts/`, including how they read index, estate and playbook files that a
-  user supplies.
+  user supplies. Such a file is refused when its YAML aliases stand for more values than any
+  real one holds, and what it says is printed one printable line at a time.
 - `scripts/review_contract.py`, which reads a contract nobody vouches for (.docx, .pdf, .html,
   .txt). A file that makes it hang, exhaust memory, read or write outside its run folder, or
-  carry text into the report as if it were an instruction is a security problem. What it reads
-  from a model's answer is echoed on one line, and only answers with a quote found in the text
-  are compared.
+  carry text into the report as if it were an instruction is a security problem. Only the
+  printable characters of the text are kept. What it reads from a model's answer is echoed on
+  one line, only answers with a quote found in the text are compared, and a quote is printed
+  on one line of at most 400 characters. The run folder is made for its user alone (mode 0700,
+  files 0600) and is never written through a link.
 - The offline workbench page, `workbench/market-workbench.html`. It is meant to make no
   network requests, to run no script but its own, and to keep the deal sheet in the browser;
   anything that breaks one of those promises is a security problem. Its content security
-  policy forbids every request and names its one script by SHA-256, so a script that reached
-  the page some other way does not run. Known and accepted:
+  policy forbids every request the page could make for something to load (a script, an image,
+  a style sheet, a font, a frame, a fetch, a form) and names its one script by SHA-256, so a
+  script that reached the page some other way does not run. Known and accepted:
+  - A policy does not govern where a page may be taken or what may frame it, and one written
+    in the file cannot say `frame-ancestors`. Following a link is a navigation the reader
+    makes. If you host the page, send the same policy as a response header with
+    `frame-ancestors 'none'` added, so no other site can show it inside a frame.
   - The deal sheets, the last eight pages opened and the display choices are kept unencrypted
     in the browser's local storage until they are erased. Anyone with the browser profile can
     read them. So can any other page of the same origin: opened from disk, that is other HTML

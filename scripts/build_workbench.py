@@ -728,7 +728,9 @@ def render(data, fragment=False, docs=None):
     # carries free-text contract labels). It is embedded as JSON inside a non-executing
     # <script type="application/json"> block with every '<', '>' and '&' escaped, and the page
     # only ever inserts it with textContent — it cannot close the block or become markup.
-    page = tpl.replace(DATA_SLOT, _blob(data)).replace(DOCS_SLOT, _blob(docs or {"docs": [], "lists": {}}))
+    # one pass over the template: a string in the data that spells a slot's name is not a slot
+    blobs = {DATA_SLOT: _blob(data), DOCS_SLOT: _blob(docs or {"docs": [], "lists": {}})}
+    page = re.sub("|".join(map(re.escape, blobs)), lambda m: blobs[m.group(0)], tpl)
     if fragment:
         return page
     csp = policy(tpl)          # the script is the template's: the data sits in blocks of its own
@@ -786,10 +788,11 @@ def main():
         return 0
     has_estate = any(c["census"] for c in data["corpora"].values())
     shipped = os.path.normpath(DEFAULT_OUT)
-    if has_estate and os.path.abspath(out) == os.path.abspath(shipped):
+    repo = os.path.realpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+    if has_estate and (os.path.realpath(out) + os.sep).startswith(repo + os.sep):
         sys.exit("FATAL: this index carries an estate (census) corpus — the user's private "
-                 "book. Refusing to write it into the shipped workbench; pass --out to a "
-                 "session-scoped path outside the repo.")
+                 "book. Refusing to write it anywhere inside this repository, where it could be "
+                 "committed; pass --out to a session-scoped path outside the repo.")
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     with open(out, "w", encoding="utf-8", newline="\n") as f:
         f.write(page)

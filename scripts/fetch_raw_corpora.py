@@ -41,6 +41,17 @@ RETRY_STATUS = {429, 500, 502, 503, 504}
 RETRY_WAITS = (5, 20, 60)      # seconds before the second, third and fourth attempt
 
 
+MAX_DOWNLOAD = 1024 ** 3       # the largest archive fetched is a small fraction of this
+
+
+class _HttpsOnly(urllib.request.HTTPRedirectHandler):
+    """GitHub redirects a raw file to another of its hosts; nothing is followed off https."""
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if not newurl.lower().startswith("https://"):
+            raise urllib.error.URLError(f"redirect off https refused: {newurl[:80]}")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
 def get(url, accept=None, waits=RETRY_WAITS, sleep=time.sleep):
     """The body at `url`. A host that is busy or unreachable is tried again after each wait;
     any other error (a 404, a refused request) is raised at once."""
@@ -48,7 +59,10 @@ def get(url, accept=None, waits=RETRY_WAITS, sleep=time.sleep):
     for wait in (*waits, None):
         try:
             with urllib.request.urlopen(req, timeout=300) as r:
-                return r.read()
+                body = r.read(MAX_DOWNLOAD + 1)
+            if len(body) > MAX_DOWNLOAD:       # held to its hash below, but not held in memory without end
+                raise SystemExit(f"FATAL: more than {MAX_DOWNLOAD} bytes at {url}")
+            return body
         except urllib.error.HTTPError as e:
             if wait is None or e.code not in RETRY_STATUS:
                 raise
@@ -97,11 +111,16 @@ def main():
     ap.add_argument("--report", action="store_true")
     ap.add_argument("--github-env", action="store_true")
     args = ap.parse_args()
+    urllib.request.install_opener(urllib.request.build_opener(_HttpsOnly))      # for every urlopen below
     with open(PINS, encoding="utf-8") as fh:
         corpora = yaml.safe_load(fh)["corpora"]
     os.makedirs(args.dir, exist_ok=True)
     env, bad = {}, []
     for name, c in corpora.items():
+        # the name becomes a file name here and `env` a line of $GITHUB_ENV: each a plain word
+        if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", str(name)) or not re.fullmatch(r"[A-Z][A-Z0-9_]*", str(c.get("env"))):
+            raise SystemExit(f"FATAL: {str(name)[:40]!r}: a corpus name is lower-case words joined by hyphens "
+                             "and its env an upper-case variable name")
         for key in ("repository", "ref", "path"):
             if not re.fullmatch(r"[A-Za-z0-9_.\-/]+", str(c[key])) or ".." in str(c[key]):
                 raise SystemExit(f"FATAL: {name}.{key} is not a plain path")
@@ -132,6 +151,10 @@ def main():
         env[c["env"]] = os.path.dirname(member) if c["use"] == "directory" else member
     for k, v in env.items():
         print(f"{k}={v}")
+    for k, v in env.items():
+        # a line break in a value would be a second variable of the workflow's choosing by the archive
+        if not str(v).isprintable():
+            raise SystemExit(f"FATAL: {k}: a path inside the archive holds a character that is not printable")
     if args.github_env and os.environ.get("GITHUB_ENV") and not bad:
         with open(os.environ["GITHUB_ENV"], "a") as fh:
             fh.writelines(f"{k}={v}\n" for k, v in env.items())

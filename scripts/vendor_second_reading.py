@@ -150,8 +150,11 @@ MIN_COMPARED = 15
 BATCH_DOCS, BATCH_WORDS = 3, 30000
 # The addresses come from the corpus file, and a page may redirect anywhere: curl is held to
 # https at every hop (no downgrade to http, no other scheme) and to a size no terms page reaches.
+# A `[1-9]` or `{a,b}` in an address is a list of addresses to curl unless it is told otherwise
+# (--globoff, in curl_bytes).
+FETCH_MAX = 50 * 1024 * 1024
 CURL = ("-sL", "--compressed", "-m", "90", "--proto", "=https", "--proto-redir", "=https",
-        "--max-redirs", "10", "--max-filesize", str(50 * 1024 * 1024))
+        "--max-redirs", "10", "--max-filesize", str(FETCH_MAX))
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
 
 PRESENCE = (list(biv.PRESENCE_FIELDS) + list(biv.V2_PRESENCE_FIELDS) + [biv.SLA_TERMINATION[0]])
@@ -240,6 +243,100 @@ def html_text(raw):
     return "\n".join(ln for ln in lines if ln)
 
 
+# The page rendered is a vendor's, and whatever it redirects to or embeds. The browser is held to
+# what curl is held to, and a little more:
+#   * Chromium's own sandbox is asked for (Playwright's default is --no-sandbox). Where it cannot
+#     start (run as root, or a container without user namespaces) the page is still rendered,
+#     and a WARNING says the sandbox was off.
+#   * Every request, and every hop of a redirect, must be https on the standard port to a named
+#     host: not http, not an address by number, not a name of this machine or its network. A
+#     route alone is not asked about the hops of a redirect, so the page's own requests are
+#     also paused through the browser's Fetch domain, which is.
+#   * Nothing is downloaded, no service worker is installed, and the text is cut at a length no
+#     terms page reaches.
+BROWSER_MAX_CHARS = 5_000_000
+BROWSER_JS = r"""
+const {chromium} = require('playwright');
+const ok = href => {
+  let u; try { u = new URL(href) } catch (e) { return false }
+  if (['data:', 'blob:', 'about:'].includes(u.protocol)) return true;
+  const h = u.hostname.replace(/\.$/, '');
+  return u.protocol === 'https:' && (u.port === '' || u.port === '443') && h.includes('.') &&
+    !/^[0-9.]+$/.test(h) && !h.startsWith('[') && !/\.(local|localhost|internal)$/i.test(h);
+};
+(async () => {
+  let b;
+  try { b = await chromium.launch({chromiumSandbox: true}) }
+  catch (e) {
+    process.stderr.write('WARNING: Chromium could not start inside its sandbox here; this page was rendered without it\n');
+    b = await chromium.launch();
+  }
+  const c = await b.newContext({userAgent: process.argv[2], acceptDownloads: false, serviceWorkers: 'block'});
+  await c.route('**/*', r => ok(r.request().url()) ? r.continue() : r.abort());
+  const p = await c.newPage();
+  const s = await c.newCDPSession(p);
+  await s.send('Fetch.enable', {patterns: [{urlPattern: '*'}]});
+  s.on('Fetch.requestPaused', e => (ok(e.request.url)
+    ? s.send('Fetch.continueRequest', {requestId: e.requestId})
+    : s.send('Fetch.failRequest', {requestId: e.requestId, errorReason: 'BlockedByClient'})).catch(() => {}));
+  await p.goto(process.argv[1], {waitUntil: 'networkidle', timeout: 90000}).catch(() => {});
+  await p.waitForTimeout(2500);
+  const t = await p.evaluate(() => document.body.innerText).catch(() => '');
+  process.stdout.write(t.slice(0, %d));
+  await b.close();
+})();
+""" % BROWSER_MAX_CHARS
+
+
+TOOL_SECONDS = 300          # for one converter on one downloaded file
+CURL_SECONDS = 600          # for one curl run, whatever its own limits say
+
+
+def tool_text(cmd, check=False, seconds=TOOL_SECONDS):
+    """What a converter (pdftotext, pdfinfo, pandoc, tesseract) prints for one downloaded file.
+    The file is whatever a site served, so the converter is given a time limit: past it, a run
+    that must succeed (`check`) ends the script, and any other reads as no text."""
+    try:
+        r = subprocess.run(cmd, capture_output=True, timeout=seconds)
+    except subprocess.TimeoutExpired:
+        if check:
+            sys.exit(f"FATAL: {cmd[0]} did not finish in {seconds} seconds on {cmd[-2] if cmd[-1] == '-' else cmd[-1]}")
+        return ""
+    if check and r.returncode:
+        raise subprocess.CalledProcessError(r.returncode, cmd, r.stdout, r.stderr)
+    return r.stdout.decode("utf-8", "replace")
+
+
+def pinned(path, sha256, what):
+    """`path`, once the file there is the one whose SHA-256 the manifest records; an exit if not.
+    A download that failed or was cut short leaves a file under the same name."""
+    with open(path, "rb") as fh:
+        got = hashlib.sha256(fh.read()).hexdigest()
+    if got != sha256:
+        sys.exit(f"FATAL: {what}: the stored file is not the one that was read "
+                 f"({got[:12]} for {sha256[:12]}); delete it and fetch again")
+    return path
+
+
+def curl_bytes(*args):
+    """The body one curl run prints, or b"" past FETCH_MAX bytes. --max-filesize counts what is
+    sent, and with --compressed a small body can inflate without limit: the count is kept here."""
+    with subprocess.Popen(["curl", "--globoff", *args], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL) as p:
+        try:
+            parts, size = [], 0
+            while True:
+                chunk = p.stdout.read(1 << 20)
+                if not chunk:
+                    break
+                size += len(chunk)
+                if size > FETCH_MAX:
+                    return b""
+                parts.append(chunk)
+            return b"".join(parts)
+        finally:
+            p.kill()
+
+
 def raw_url(url):
     """A github.com blob page -> its raw file."""
     m = re.match(r"https://github\.com/([^/]+/[^/]+)/blob/(.+)$", url)
@@ -263,26 +360,20 @@ def fetch(url, browser=False):
             if b"<" in raw[:4000] and re.search(rb"<(html|body|div|p)\b", raw[:40000], re.I):
                 return html_text(raw), "http, html"
             return raw.decode("utf-8", "replace"), "http, text"
-        r = subprocess.run(["curl", *CURL, "-A", UA, "--", url],
-                           capture_output=True)
-        text, how = read(r.stdout)
+        text, how = read(curl_bytes(*CURL, "-A", UA, "--", url))
         if len(text.split()) < 400:
             # Some hosts answer a client that names itself a browser but is not one with a
             # refusal (Adobe, Cisco, Zuora's PDFs) or an empty application shell (Google AI
             # Studio), and serve the document at the same address to curl under its own name.
-            r = subprocess.run(["curl", *CURL, "--", url],
-                               capture_output=True)
-            t2, h2 = read(r.stdout)
+            t2, h2 = read(curl_bytes(*CURL, "--", url))
             if len(t2.split()) > len(text.split()):
                 text, how = t2, h2
         return text, how
-    js = ("const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();"
-          "const p=await b.newPage({userAgent:process.argv[2]});"
-          "await p.goto(process.argv[1],{waitUntil:'networkidle',timeout:90000}).catch(()=>{});"
-          "await p.waitForTimeout(2500);process.stdout.write(await p.evaluate(()=>document.body.innerText));"
-          "await b.close()})()")
-    r = subprocess.run(["node", "-e", js, url, UA], capture_output=True, timeout=180)
-    return r.stdout.decode("utf-8", "replace"), "rendered in a browser"
+    r = subprocess.run(["node", "-e", BROWSER_JS, url, UA], capture_output=True, timeout=180)
+    for line in r.stderr.decode("utf-8", "replace").splitlines():
+        if line.startswith("WARNING"):
+            print(line, file=sys.stderr)
+    return r.stdout.decode("utf-8", "replace")[:BROWSER_MAX_CHARS], "rendered in a browser"
 
 
 def documents_of(rec):
@@ -294,6 +385,10 @@ def documents_of(rec):
     pins = {s["name"]: s for s in (ota.get("supplements") or [])} if ok else {}
     for s in rec.get("supplements") or []:
         p = pins.get(s.get("name"))
+        # the name becomes a file name in the text store: a word, not a path
+        if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", str(s.get("name") or "supplement")):
+            sys.exit(f"FATAL: {rec.get('vendor')}: a supplement's name must be lower-case words joined by "
+                     f"hyphens, not {str(s.get('name'))[:40]!r}")
         docs.append((s.get("name") or "supplement", s.get("document") or s.get("name"), s.get("url"),
                      {"repo": ota["repo"], "commit": p["commit"], "path": p["path"]} if p else None))
     return docs
@@ -325,7 +420,7 @@ def texts(store, clone_dirs, only=None):
             elif pin and clones:
                 try:
                     sha, p = ota_sync.safe_ref(pin["commit"], pin["path"])
-                    text = ota_sync.git(clones.dir(pin["repo"]), "show", f"{sha}:{p}")
+                    text = ota_sync.show(clones.dir(pin["repo"]), pin["repo"], sha, p)
                     how = f"Open Terms Archive snapshot {pin['repo']}@{sha[:12]}"
                 except Exception as e:      # noqa: BLE001 - recorded, not hidden
                     how = f"pin unreadable ({str(e)[:60]})"

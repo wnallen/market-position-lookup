@@ -171,9 +171,9 @@ def _measure(path):
     row = {"sha256": hashlib.sha256(raw).hexdigest(), "bytes": len(raw)}
     if raw[:5] != b"%PDF-":
         return row, "not-a-pdf"
-    info = subprocess.run(["pdfinfo", path], capture_output=True).stdout.decode("utf-8", "replace")
+    info = vsr.tool_text(["pdfinfo", path])
     pages = [ln.split()[-1] for ln in info.splitlines() if ln.startswith("Pages:")]
-    text = subprocess.run(["pdftotext", "-layout", path, "-"], capture_output=True).stdout.decode("utf-8", "replace")
+    text = vsr.tool_text(["pdftotext", "-layout", path, "-"])
     row["pages"] = int(pages[0]) if pages else None
     row["words"] = len(text.split())
     if row["words"] < MIN_WORDS:
@@ -212,8 +212,9 @@ def fetch(store, pause=1.0):
             continue
         row["url"] = url
         if not os.path.exists(pdf):
-            r = subprocess.run(["curl", "-sS", "--proto", "=https", "--max-redirs", "0", "--max-filesize",
-                                str(MAX_BYTES), "-m", "180", "-A", vsr.UA, "-o", pdf, url])
+            r = subprocess.run(["curl", "--globoff", "-sS", "--proto", "=https", "--max-redirs", "0", "--max-filesize",
+                                str(MAX_BYTES), "-m", "180", "-A", vsr.UA, "-o", pdf, "--", url],
+                               timeout=vsr.CURL_SECONDS)
             time.sleep(pause)
             if r.returncode:
                 if os.path.exists(pdf):
@@ -253,11 +254,7 @@ def twice():
 
 def _text(store, m):
     pdf = os.path.join(store, m["service_id"] + ".pdf")
-    with open(pdf, "rb") as fh:
-        if hashlib.sha256(fh.read()).hexdigest() != m["sha256"]:
-            sys.exit(f"{m['service_id']}: the stored PDF is not the one measured")
-    return subprocess.run(["pdftotext", "-layout", pdf, "-"], check=True,
-                          capture_output=True).stdout.decode("utf-8", "replace")
+    return vsr.tool_text(["pdftotext", "-layout", vsr.pinned(pdf, m["sha256"], m["service_id"]), "-"], check=True)
 
 
 def prepare(store, run, keys, second=False):

@@ -36,17 +36,22 @@ import argparse
 import datetime
 import hashlib
 import html
+import ipaddress
 import json
 import os
 import re
+import socket
 import sys
 import time
+import urllib.error
+import urllib.parse
 import urllib.request
 
 import yaml
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_index_gsa as g  # noqa: E402
+import harvest_edgar  # noqa: E402
 
 LINKS = os.path.join(g.DATA, "gsa-csa-linked-documents.yaml")
 ADDRESS = re.compile(r"https?://[^\s<>\"')\]]+|www\.[a-z0-9.-]+\.[a-z]{2,}/[^\s<>\"')\]]+", re.I)
@@ -89,12 +94,80 @@ REREAD_VALUES = ("sla_uptime_pct", "sla_max_credit_pct", "sla_plan_scope", "brea
 READ = os.path.join(g.DATA, "gsa-csa-linked-readings.yaml")
 
 
+MAX_BYTES = 20 * 1024 * 1024    # no terms page comes near it
+MAX_SECONDS = 120               # for one address, however slowly it is served
+_DROP = ("script", "style", "noscript", "svg", "nav", "header", "footer")
+_BREAK = re.compile(r"(?i)<(br|/p|/div|/li|/h\d|/tr)\s*/?>")
+_TAG = re.compile(r"<[^>]+>")
+
+
 def page_text(raw):
-    t = raw.decode("utf-8", "replace")
-    t = re.sub(r"(?is)<(script|style|noscript|svg|nav|header|footer)\b.*?</\1>", " ", t)
-    t = re.sub(r"(?i)<(br|/p|/div|/li|/h\d|/tr)\s*/?>", "\n", t)
-    t = html.unescape(re.sub(r"<[^>]+>", " ", t))
-    return re.sub(r"\n\s*\n+", "\n", re.sub(r"[ \t\r\f]+", " ", t)).strip()
+    # the page is whatever stands at an address a vendor's PDF printed: read in one pass, as the
+    # other readers are (harvest_edgar.drop_elements), not once per tag that is never closed
+    t = harvest_edgar.drop_elements(raw.decode("utf-8", "replace"), _DROP)
+    t = harvest_edgar.sub_tags(_TAG, " ", harvest_edgar.sub_tags(_BREAK, "\n", t))
+    return re.sub(r"\n\s*\n+", "\n", re.sub(r"[ \t\r\f]+", " ", html.unescape(t))).strip()
+
+
+def public(url):
+    """Why this address is not fetched, or None. The addresses are printed in suppliers' PDFs, so
+    each is a stranger's choice: only https, only the standard port, and only a named host that
+    resolves to public addresses and nothing else, which leaves out this machine, the network it
+    sits on and a cloud's metadata service."""
+    try:
+        u = urllib.parse.urlsplit(url)
+        host, port = u.hostname, u.port
+    except ValueError:
+        return "not an address"
+    if u.scheme != "https" or not host or u.username is not None or port not in (None, 443):
+        return "not a plain https address"
+    try:
+        ipaddress.ip_address(host)
+        return "an address by number, not by name"
+    except ValueError:
+        pass
+    if "." not in host.strip(".") or host.rstrip(".").lower().endswith((".local", ".localhost", ".internal")):
+        return "host is not on the public internet"
+    if urllib.request.getproxies().get("https") and not urllib.request.proxy_bypass(host):
+        return None            # the proxy looks the name up and makes the connection, not this machine
+    try:
+        found = {a[4][0] for a in socket.getaddrinfo(host, 443, type=socket.SOCK_STREAM)}
+    except (OSError, UnicodeError):
+        return "host not found"
+    if not found or not all(ipaddress.ip_address(a.split("%")[0]).is_global for a in found):
+        return "host is not on the public internet"
+    return None
+
+
+class _PublicRedirect(urllib.request.HTTPRedirectHandler):
+    """A redirect is followed only to an address this script would have fetched itself."""
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        why = public(newurl)
+        if why:
+            raise urllib.error.URLError(f"redirect refused ({why})")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+_opener = urllib.request.build_opener(_PublicRedirect)
+
+
+def get(url):
+    """(body, final address) of one https address, within MAX_BYTES and MAX_SECONDS."""
+    why = public(url)
+    if why:
+        raise urllib.error.URLError(why)
+    req = urllib.request.Request(url, headers={"User-Agent": AGENT})
+    until, parts, size = time.monotonic() + MAX_SECONDS, [], 0
+    with _opener.open(req, timeout=40) as resp:
+        while True:
+            chunk = resp.read(65536)
+            if not chunk:
+                break
+            size += len(chunk)
+            if size > MAX_BYTES or time.monotonic() > until:
+                raise urllib.error.URLError("too large or too slow")
+            parts.append(chunk)
+        return b"".join(parts), resp.geturl()
 
 
 def fetch(out):
@@ -103,15 +176,14 @@ def fetch(out):
     os.makedirs(out, exist_ok=True)
     for row in doc["rows"]:
         for x in row.get("links", []):
-            url = x["address"] if x["address"].startswith("http") else "https://" + x["address"]
+            # an address printed without a scheme, or as http, is asked for over https
+            url = "https://" + re.sub(r"(?i)^https?://", "", x["address"])
             name = hashlib.sha256(x["address"].encode()).hexdigest()[:16]
             x["fetched"] = datetime.date.today().isoformat()
             try:
-                req = urllib.request.Request(url.split("#")[0], headers={"User-Agent": AGENT})
-                with urllib.request.urlopen(req, timeout=40) as resp:
-                    raw, x["final_address"] = resp.read(), resp.geturl()
+                raw, x["final_address"] = get(url.split("#")[0])
             except Exception as e:                                     # refused, missing or unreachable
-                x["result"] = f"not fetched: {type(e).__name__} {getattr(e, 'code', '')}".strip()
+                x["result"] = f"not fetched: {type(e).__name__} {getattr(e, 'code', '') or getattr(e, 'reason', '')}".strip()
                 continue
             text = page_text(raw)
             x["sha256"], x["words"] = hashlib.sha256(raw).hexdigest(), len(text.split())

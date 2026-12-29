@@ -63,7 +63,6 @@ import datetime
 import json
 import os
 import random
-import subprocess
 import sys
 
 import yaml
@@ -141,8 +140,7 @@ def twice():
 
 def _text(store, m):
     pdf = os.path.join(store, m["url"].rsplit("/", 1)[1] + ".pdf")
-    return subprocess.run(["pdftotext", "-layout", pdf, "-"], check=True,
-                          capture_output=True).stdout.decode("utf-8", "replace")
+    return vsr.tool_text(["pdftotext", "-layout", vsr.pinned(pdf, m["sha256"], m["manufacturer"]), "-"], check=True)
 
 
 def prepare(store, run, keys, second=False, the_rest=False):

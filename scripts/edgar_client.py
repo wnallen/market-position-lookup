@@ -59,8 +59,15 @@ def user_agent():
 
 
 def allowed(url):
-    u = urllib.parse.urlparse(url)
-    if u.scheme != "https" or u.hostname not in HOSTS:
+    try:
+        u = urllib.parse.urlparse(url)
+        port = u.port
+    except ValueError:
+        return False
+    if u.scheme != "https" or u.hostname not in HOSTS or port not in (None, 443) or u.username is not None:
+        return False
+    # a path is held to its prefix below, and `..` (plain or percent-encoded) would walk out of it
+    if re.search(r"(?i)(^|/)(\.|%2e){1,2}(/|$)", u.path) or "\\" in u.path:
         return False
     if u.hostname == "efts.sec.gov":
         return u.path == "/LATEST/search-index"
@@ -174,6 +181,8 @@ def search(query, forms=None, start=None, end=None, max_pages=10, cache_dir=".ed
 def exhibit_url(cik, hit_id):
     """`hit_id` is '<accession>:<filename>' as the search returns it."""
     accession, filename = hit_id.split(":", 1)
+    if not re.fullmatch(r"[\d-]+", accession) or not re.fullmatch(r"[\w.-]+", filename) or filename.startswith("."):
+        raise ValueError(f"not a filing's exhibit: {hit_id[:80]!r}")
     return (f"https://www.sec.gov/Archives/edgar/data/{int(cik)}/"
             f"{accession.replace('-', '')}/{filename}")
 

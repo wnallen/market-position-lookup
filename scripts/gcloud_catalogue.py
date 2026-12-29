@@ -60,8 +60,8 @@ def parse(page):
 
 
 def get(url, path):
-    r = subprocess.run(["curl", "-sS", "--proto", "=https", "--max-redirs", "0", "-m", "120", "-A", vsr.UA,
-                        "-w", "%{http_code}", "-o", path, url], capture_output=True)
+    r = subprocess.run(["curl", "--globoff", "-sS", "--proto", "=https", "--max-redirs", "0", "-m", "120", "-A", vsr.UA,
+                        "-w", "%{http_code}", "-o", path, "--", url], capture_output=True, timeout=vsr.CURL_SECONDS)
     code = r.stdout.decode().strip()
     if r.returncode or code != "200":
         if os.path.exists(path):

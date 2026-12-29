@@ -104,8 +104,9 @@ def fetch(store):
             sys.exit(f"{e['vendor']}: not a Contracts Finder attachment")
         path = _file(store, e)
         if not os.path.exists(path):
-            subprocess.run(["curl", "-sS", "-L", "-A", vsr.UA, "--proto", "=https", "--proto-redir", "=https", "--max-filesize",
-                            str(MAX_BYTES), "-m", "180", "-o", path, e["url"]], check=True)
+            subprocess.run(["curl", "--globoff", "-sS", "-L", "-A", vsr.UA, "--proto", "=https", "--proto-redir", "=https",
+                            "--max-filesize", str(MAX_BYTES), "-m", "180", "-o", path, "--", e["url"]], check=True,
+                           timeout=vsr.CURL_SECONDS)
         with open(path, "rb") as fh:
             got = hashlib.sha256(fh.read()).hexdigest()
         if got != e["sha256"]:
@@ -114,9 +115,10 @@ def fetch(store):
 
 
 def _text(store, e):
-    cmd = (["pdftotext", "-layout", _file(store, e), "-"] if e["format"] == "pdf" else
-           ["pandoc", "-f", "docx", "-t", "plain", "--wrap=none", _file(store, e)])
-    return subprocess.run(cmd, check=True, capture_output=True).stdout.decode("utf-8", "replace")
+    path = vsr.pinned(_file(store, e), e["sha256"], e["vendor"])
+    cmd = (["pdftotext", "-layout", path, "-"] if e["format"] == "pdf" else
+           ["pandoc", "-f", "docx", "-t", "plain", "--wrap=none", path])
+    return vsr.tool_text(cmd, check=True)
 
 
 def prepare(store, run, new=False):

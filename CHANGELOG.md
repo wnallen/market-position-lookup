@@ -5,6 +5,163 @@ figures that moved. The canonical current version is the one named in `SKILL.md`
 name two working files, `references/corpus-roadmap.md` and `references/corpus-candidates.md`,
 that were not published; the candidates table in `README.md` carries their conclusions.
 
+- **v0.48.7** (2026-12-29) — the audit's informational notes, which closes it. No count, gate or
+  call moved; the index is untouched. The workbench page is rebuilt.
+
+  - A private book is written nowhere in the repository. `build_workbench.py` refused an
+    estate-joined index only at the shipped page's own path, and `--out workbench/other.html`
+    wrote the user's book where `git add` would find it. Any `--out` inside the repository is
+    now refused for such an index.
+  - A .docx is counted before it is built. The pass that refuses XML entities now also counts
+    elements and their depth and refuses a part with more than 3,000,000 elements or nested
+    past 5,000, before a tree is made of it: 87 KB of .docx (sixty megabytes of empty
+    paragraphs) took 945 MB and now takes 110 MB to refuse.
+  - A quote's line is found against the text normalised once, not once for each quote (33
+    seconds for 19 quotes on a 57 MB text).
+  - `fetch_raw_corpora.py`: a download is read to 1 GB and no further, a redirect is followed
+    only to https, a corpus's name and its `env` must be plain words, and a path from inside an
+    archive that holds an unprintable character is not written to `$GITHUB_ENV` (a line break
+    there would set a second variable). All of it sat behind the pinned SHA-256 already.
+  - The workbench's issues box keeps at most 24,000 characters, which is the 60 lines of 400
+    characters the page reads; a longer paste froze the page for seconds.
+  - `SECURITY.md` said the page's policy "forbids every request". It forbids everything the
+    page could load; it does not govern navigation or framing, and a policy in the file cannot
+    say `frame-ancestors`. The text now says so, and what header to send if the page is hosted.
+  - Not checked, for want of access: that the commit each GitHub Action is pinned to is the
+    one its version comment names.
+
+- **v0.48.6** (2026-12-29) — the audit's low findings. No count, gate or call moved; the index
+  is untouched. The workbench page is rebuilt (its script changed, so its policy's hash and
+  the published checksum did too).
+
+  - The contract review.
+    - Text a file marks as not shown is left out of `docs/contract.txt`, and `prepare` says how
+      many pieces (`HIDDEN`): runs of a .docx with `w:vanish`; in a web page, comments and an
+      element whose own tag hides it (`hidden`, or an inline `display:none`,
+      `visibility:hidden` or a font size of nothing). A person never reads these and the
+      reader model did. Not found: text hidden by a style sheet, a named Word style, colour or
+      position.
+    - An NDA's period (term, standstill, non-solicit) is now held to the rule every other number
+      is: not found in its quote, it is dropped and listed, where `months: 999` beside "five
+      years" was compared with the market.
+    - A reading with a number no contract states (infinite, not a number, past 10^15), nested
+      past reading, or not in its rubric's shape ends in one `FATAL` line, not a traceback.
+      (`MPL_DEBUG=1` keeps the traceback.)
+    - `pdftotext`'s output is read as it comes and stopped at the 60 MB limit: a 5.6 MB PDF
+      that names one page forty thousand times was held whole (831 MB) before its size was
+      looked at.
+  - The workbench.
+    - A source link is followed only over https. Nine source addresses in the index are
+      `http://` (ContractNLI's web-collected NDAs); they are now shown without a link.
+    - The Markdown sheet escapes `[`, `]` and `\` in every cell, line and flag: an issues list
+      pasted from a counterparty could carry `![x](https://…)`, which a Markdown viewer would
+      fetch.
+    - A deal can be named `__proto__` (renaming one to it used to empty the sheet): deals are
+      kept in a map with no prototype.
+    - `build_workbench.py` fills the template's two slots in one pass: a string in the data that
+      spelled a slot's name broke the page.
+  - The maintainer's fetchers.
+    - curl is told an address is one address (`--globoff`; `[1-40]` in a corpus address made
+      forty requests), every curl run has a time limit, and what the vendor fetch downloads is
+      counted as it arrives, since `--compressed` let a small body inflate past
+      `--max-filesize`.
+    - `pdfinfo`, `pdftotext`, `pandoc`, `pdftoppm` and `tesseract` each run under a time limit
+      (`vendor_second_reading.tool_text`); OCR stops at 400 pages.
+    - A stored file is checked against its pinned SHA-256 before it is read, in the four
+      `prepare` paths that did not (`vendor_second_reading.pinned`).
+    - A supplement's name becomes a file name in the text store and must be lower-case words
+      joined by hyphens: `../../x` wrote outside the store.
+    - git reads a clone and runs nothing its config names (no lazy fetch, no transport, no
+      monitor, hooks or signature program). A blobless clone, the documented one, still
+      reads: a snapshot it does not hold is asked for over https from GitHub's raw host and
+      kept only if it hashes to the id the clone's own tree records (`ota_sync.show`). A
+      clone is identified by its whole origin
+      address, which `https://evil.example/mirror/github.com/Owner/name` used to pass.
+      `screen_absent_calls.py` now keys clones by owner and name, as the other scripts do.
+    - An EDGAR address with `..` (plain or percent-encoded), a port or a user name is not one
+      this client fetches; an exhibit's file name from a search hit must be a file name. All
+      11,961 EDGAR addresses in the data still pass.
+  - CI installs from `requirements-ci.txt`: exact versions, every file held to its SHA-256
+    (`pip --require-hashes`), ruff included. `requirements.txt` is unchanged. The checkout
+    step no longer leaves its token in the work tree.
+  - Not done: a keyword test for the word "standstill" in a standstill's quote (real clauses
+    often do not use the word), and the audit's informational notes.
+
+- **v0.48.5** (2026-12-29) — the rest of the audit's medium findings: files a user was sent, the
+  run folder, and two of the maintainer's network clients. No count, gate or call moved; the
+  index is untouched.
+
+  - A file no larger than it looks. YAML lets one block be named many times, and twelve lines
+    of such names stand for billions of values: `stats` grew by 125 MB a second on one, and
+    `validate` called it valid. `query_market.bounded` counts a loaded file as it would be
+    written out, each block once, and refuses one past 2,000,000 values (the shipped index
+    holds 108,000), nested past 60 levels, or holding itself. Every index (`--index`), estate
+    index, playbook, mapping and fragment to merge passes through it; the shipped index's own
+    shared blocks are untouched.
+  - What an index says, on one line. An index or estate a user was sent is printed to whoever,
+    or whatever model, asked. `query_market.plain` makes every string in it one printable
+    line before anything is printed (in `query_market.py`, the review, and where an estate is
+    built into an index), so a counterparty's name cannot start a line of its own or carry
+    an escape sequence. In the shipped index this removes invisible marks from four quotes
+    as printed (zero-width spaces and direction marks their sources carry); the data file is
+    unchanged.
+  - The run folder is its user's alone. It and its parts are made mode 0700 and its files
+    0600 (they were readable by every user of the machine); a run folder or part that is a
+    link is refused and no file is written through one; and a folder that holds a
+    `.gitignore` of its own is somebody's working folder and is refused, where its
+    `.gitignore` used to be replaced.
+  - `gsa_links.py` fetched any address a supplier's PDF printed. It now asks only over https,
+    on the standard port, for a named host that resolves to public addresses, holds every
+    redirect to the same rule, and stops at 20 MB or two minutes; an address printed as
+    `http://` is asked for over https. Its page reader was the third copy of an expression
+    that reads a page of unclosed tags once per tag (97 seconds on 540 KB) and now uses the
+    one-pass reader the other two do.
+  - The headless browser (`vendor_second_reading.fetch`) asked for no sandbox, which is
+    Playwright's default, and followed a page wherever it redirected. It now asks for
+    Chromium's sandbox, falling back with a WARNING where one cannot start (as root, or in a
+    container without user namespaces); every request and every hop of a redirect must be
+    https to a named host; nothing is downloaded; the text is cut at 5,000,000 characters.
+    Not checked here: the sandboxed start itself, since this was run as root. Requests made
+    from inside a cross-site frame are checked when made but not at each hop of a redirect.
+  - A test of v0.48.4's own: in `--md`, the names under "numbers dropped" were escaped, which
+    put a backslash in `clauses.limitation_period` and failed
+    `test_markdown_carries_every_caveat_the_text_does`. A name that is a plain key is now
+    printed as it is.
+  - Still open from the audit: the branch ruleset on `main` is switched off (a repository
+    setting), and the low-severity items.
+
+- **v0.48.4** (2026-12-29) — the contract review: six hardening changes after a security audit
+  of the whole repository. No count, gate or call moved; the index is untouched. (v0.48.3 is
+  the workbench change open as its own pull request.)
+
+  - The audit. `review_contract.py` was given files built to break it. Three got through what
+    `SECURITY.md` promises of a contract nobody vouches for, and three fields a reader or a
+    sender writes could put a line of their own into the report. Each is now a test in
+    `tests/test_hardening.py` that fails on the old reader.
+  - A part that understates its size. The 60 MB limit trusted the size a .docx records for each
+    part, and the part was then inflated whole: a 3 MB file that said 1,000 bytes took 4 GB of
+    memory. A part is now inflated through a bounded read, so no more than the limit is held.
+  - A numbering pattern that multiplies. A list's pattern may name a level any number of times,
+    and the label is written on every paragraph: 904 bytes of .docx wrote 229 MB of text. A
+    pattern or a label longer than 64 characters, or one that names more than nine levels, is
+    given no label, and the text of a .docx is held to the same 60 MB as its parts.
+  - Only what is shown as written. The text kept of a contract dropped two characters and kept
+    the rest: a terminal's escape sequences, the marks that reorder text on screen, and the
+    Unicode tag characters nobody sees and a model reads. `docs/contract.txt` now holds
+    printable characters only (other kinds of space become a space), so a run folder prepared
+    from a file that held any of them holds another text and must be prepared again.
+  - A quote is a quote. A verified quote is printed on one line, printable, and no longer than
+    400 characters, so a reading cannot carry the whole document into the report; the lines of
+    an absence screen likewise. In `--md` a quote, a screen line, the file's name and what the
+    reader wrote of the parties are escaped, so `![x](https://…)` is shown and not fetched.
+  - Three fields that wrote their own lines. The type the first reading gives the document
+    (`status` printed it as written, line breaks and all), a carve-out category the rubric does
+    not have (listed under "numbers dropped" as written), and the contract's file name (in the
+    heading of every report). Each is now one printable line of bounded length; a type that is
+    not a word is no type.
+  - Still open from the same audit, in the order found: YAML written to exhaust memory in a
+    user's index, estate or playbook; a run folder readable by other users of the machine;
+    `gsa_links.py` fetching any address a vendor's PDF prints; the headless browser's sandbox.
 - **v0.48.3** (2026-12-28) — workbench: no false "Saved" inside a frame. No count, gate or
   call moved; the index is untouched.
 

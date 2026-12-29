@@ -91,8 +91,9 @@ def fetch(store):
             sys.exit(f"{e['vendor']}: not a Digital Marketplace asset URL")
         path = _pdf(store, e)
         if not os.path.exists(path):
-            subprocess.run(["curl", "-sS", "--proto", "=https", "--max-redirs", "0", "--max-filesize",
-                            str(MAX_BYTES), "-m", "120", "-o", path, e["url"]], check=True)
+            subprocess.run(["curl", "--globoff", "-sS", "--proto", "=https", "--max-redirs", "0", "--max-filesize",
+                            str(MAX_BYTES), "-m", "120", "-o", path, "--", e["url"]], check=True,
+                           timeout=vsr.CURL_SECONDS)
         with open(path, "rb") as fh:
             got = hashlib.sha256(fh.read()).hexdigest()
         if got != e["sha256"]:
@@ -101,8 +102,7 @@ def fetch(store):
 
 
 def _text(store, e):
-    return subprocess.run(["pdftotext", "-layout", _pdf(store, e), "-"], check=True,
-                          capture_output=True).stdout.decode("utf-8", "replace")
+    return vsr.tool_text(["pdftotext", "-layout", vsr.pinned(_pdf(store, e), e["sha256"], e["vendor"]), "-"], check=True)
 
 
 def prepare(store, run, new=False):

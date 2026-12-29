@@ -730,7 +730,7 @@ function add(el, c) {
 }
 function pct(x, d) { return (x * 100).toFixed(d == null ? 1 : d) + "%"; }
 function num(v) { return Number(v) === Math.round(v) ? String(Math.round(v)) : String(v); }
-function safeUrl(u) { return /^https?:\/\//i.test(String(u || "")) ? u : null; }
+function safeUrl(u) { return /^https:\/\/[a-z0-9]/i.test(String(u || "")) ? u : null; }   /* https only: a link is not followed in the clear */
 
 /* ---------- state ---------- */
 var st = { lens: "All", kind: "all", q: "", group: "issue", open: {}, pid: null, view: "home", stratum: "all", posture: "ask", value: "",
@@ -749,7 +749,9 @@ function applyTheme() { if (prefs.theme) document.documentElement.setAttribute("
 applyTheme();
 function isPhone() { return window.matchMedia("(max-width: 880px)").matches; }
 /* the deal sheet: several named deals, kept in this browser only. A v1 sheet becomes the first deal. */
-var FIRST_DEAL = "My deal", store = { cur: FIRST_DEAL, deals: {} };
+/* A deal's name is the user's to choose, and "__proto__" is a name: a map with no prototype holds it like any other. */
+function bag() { return Object.create(null); }
+var FIRST_DEAL = "My deal", store = { cur: FIRST_DEAL, deals: bag() };
 /* what storage holds is not trusted: every field is checked against what this page can show. An item is a
    position, or a "hole": a point of the user's own wording that the index has no figure for. */
 function cleanItem(it) {
@@ -769,7 +771,7 @@ try {
   var saved = JSON.parse(localStorage.getItem(LS_DEALS));
   if (saved && saved.deals) { Object.keys(saved.deals).forEach(function (k) { store.deals[k] = cleanItems(saved.deals[k]); }); store.cur = String(saved.cur); }
   else store.deals[FIRST_DEAL] = cleanItems(JSON.parse(localStorage.getItem(LS_KEY)));
-} catch (e) { store = { cur: FIRST_DEAL, deals: {} }; }
+} catch (e) { store = { cur: FIRST_DEAL, deals: bag() }; }
 if (!has(store.deals, store.cur)) store.cur = Object.keys(store.deals)[0] || FIRST_DEAL;
 if (!has(store.deals, store.cur)) store.deals[store.cur] = [];
 var sheet = store.deals[store.cur];
@@ -2220,14 +2222,15 @@ function sheetDoc(rows) {
     flags: sheetFlags(rows), disclaimer: T.disclaimer };
 }
 function sheetMarkdown(rows) {
-  var cellMd = function (t) { return String(t).replace(/\|/g, "/").replace(/\s*\n\s*/g, " "); };
+  /* a hole, a note or a deal's name may be text pasted from a counterparty: its brackets are escaped, so a Markdown viewer shows a link or an image as written and fetches nothing */
+  var cellMd = function (t) { return String(t).replace(/([\\\[\]])/g, "\\$1").replace(/\|/g, "/").replace(/\s*\n\s*/g, " "); };
   var d = sheetDoc(rows), L = ["# " + cellMd(d.title), "", "**" + d.warn + "**", "", d.meta];
   d.groups.forEach(function (g) {
     L.push("", "## " + g.name + " (" + g.rows.length + ")", "", "_" + g.blurb + "_", "", "| " + SHEET_HEAD.join(" | ") + " |", "|" + SHEET_HEAD.map(function () { return "---"; }).join("|") + "|");
     g.rows.forEach(function (c) { L.push("| " + c.map(cellMd).join(" | ") + " |"); });
   });
-  if (d.lines.length) { L.push("", "## Lines to say (framing only, no figures)", ""); d.lines.forEach(function (x) { L.push("- **" + cellMd(x[0]) + ":** " + x[1]); }); }
-  if (d.flags.length) { L.push("", "## Read before citing", ""); d.flags.forEach(function (f) { L.push("- " + f); }); }
+  if (d.lines.length) { L.push("", "## Lines to say (framing only, no figures)", ""); d.lines.forEach(function (x) { L.push("- **" + cellMd(x[0]) + ":** " + cellMd(x[1])); }); }
+  if (d.flags.length) { L.push("", "## Read before citing", ""); d.flags.forEach(function (f) { L.push("- " + cellMd(f)); }); }
   L.push("", "---", "", "_" + d.disclaimer + "_");
   return L.join("\n").replace(/</g, "&lt;");   /* a note or a deal's name is the user's text: a Markdown viewer must not read it as markup */
 }
@@ -2271,7 +2274,7 @@ function renderSheet() {
     var nn = nameIn.value.trim();
     if (!nn || nn === store.cur) { nameIn.value = store.cur; return; }
     if (has(store.deals, nn)) { nameIn.value = store.cur; toast("A deal already has that name"); return; }
-    var order = {}; names.forEach(function (k) { order[k === store.cur ? nn : k] = store.deals[k]; });
+    var order = bag(); names.forEach(function (k) { order[k === store.cur ? nn : k] = store.deals[k]; });
     store.deals = order; useDeal(nn);
   });
   var pick = names.length > 1 ? h("select", { "aria-label": "Switch deal" }, names.map(function (k) {
@@ -2284,7 +2287,7 @@ function renderSheet() {
     names.length > 1 ? h("button", { class: "btn quiet", type: "button", onclick: function () {
       var gone = store.cur, kept = store.deals[gone], order = Object.keys(store.deals);
       delete store.deals[gone]; useDeal(Object.keys(store.deals)[0]);
-      toast("Deleted “" + gone + "”", function () { var back = {}; order.forEach(function (k) { back[k] = k === gone ? kept : store.deals[k]; }); store.deals = back; useDeal(gone); });
+      toast("Deleted “" + gone + "”", function () { var back = bag(); order.forEach(function (k) { back[k] = k === gone ? kept : store.deals[k]; }); store.deals = back; useDeal(gone); });
     } }, "Delete this deal") : null));
   if (!sheet.length) {
     pane.appendChild(h("div", { class: "hero" }, h("p", { class: "read" }, "Nothing here yet. Open a position, set the slice and your side, and add it. Issues the data cannot support stay on the sheet as explicit holes."),
@@ -2763,7 +2766,7 @@ function intakeRows() {   /* each pasted line, or each of its points where it ho
 }
 function renderIntake() {
   var out = h("div", { "aria-live": "polite" }), role = prefs.role || "";
-  var ta = h("textarea", { id: "intake-list", placeholder: "Vendor caps liability at fees paid in the prior 6 months\nAuto-renewal / 90 days notice\nNo termination for convenience for customer\nBreach notification: we want 48 hours\nGoverning law: New York", "aria-label": "Issues, one per line" });
+  var ta = h("textarea", { id: "intake-list", maxlength: "24000", placeholder: "Vendor caps liability at fees paid in the prior 6 months\nAuto-renewal / 90 days notice\nNo termination for convenience for customer\nBreach notification: we want 48 hours\nGoverning law: New York", "aria-label": "Issues, one per line" });
   ta.value = st.intake;
   function chosen() { var out = [], got = {}; intakeRows().forEach(function (r) { var k = st.pick[r.key]; if (!k) return;
     if (k.on && k.id && P[k.id]) { if (!got[k.id]) { got[k.id] = 1; out.push(k); } }
@@ -3152,11 +3155,11 @@ document.getElementById("forget").addEventListener("click", function () { prefs.
 /* everything this page keeps, gone in one step; the sheets come back with Undo, for a few seconds, and then not at all */
 document.getElementById("erase").addEventListener("click", function () {
   var kept = JSON.stringify(store), n = Object.keys(store.deals).length;
-  store = { cur: FIRST_DEAL, deals: {} }; store.deals[FIRST_DEAL] = []; sheet = store.deals[FIRST_DEAL]; prefs.recent = [];
+  store = { cur: FIRST_DEAL, deals: bag() }; store.deals[FIRST_DEAL] = []; sheet = store.deals[FIRST_DEAL]; prefs.recent = [];
   try { localStorage.removeItem(LS_DEALS); localStorage.removeItem(LS_KEY); localStorage.removeItem(LS_PREFS); } catch (e) {}
   renderSheetCount(); renderPane();
   toast("Erased " + n + (n === 1 ? " deal sheet" : " deal sheets") + " and the pages opened", function () {
-    var back = JSON.parse(kept); store = { cur: back.cur, deals: {} }; Object.keys(back.deals).forEach(function (k) { store.deals[k] = cleanItems(back.deals[k]); });
+    var back = JSON.parse(kept); store = { cur: back.cur, deals: bag() }; Object.keys(back.deals).forEach(function (k) { store.deals[k] = cleanItems(back.deals[k]); });
     sheet = store.deals[store.cur]; saveSheet(); renderSheetCount(); renderPane(); });
 });
 function step(d) {

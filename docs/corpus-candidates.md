@@ -83,7 +83,8 @@ Still open or not usable:
 - Not read: IBM, Tableau (Salesforce's terms were read), LexisNexis Special Services (a
   different business from the corpus record), SAP NS2. GSA's clause text was not fetched.
 - GSA eLibrary: its `robots.txt` disallows everything under `/ElibMain/` but its home page, so
-  it is not a source for an automated client.
+  it is not a source for an automated client. One contractor page was fetched before the file
+  was read; nothing from it is kept.
 - Florida FACTS: a search form answered by postbacks, with no `robots.txt`. It would need a
   search by vendor name like Texas DIR's, not yet written.
 

@@ -1,7 +1,8 @@
 # Layout
 
-What is where. Individual files describe themselves: each data file opens with a `what:` line
-or a header comment, and each script with a docstring.
+What is where. Individual files describe themselves: each script opens with a docstring, and
+each data file with a `what:` line, a header comment, or the fields that place it (a reading
+names its `rubric:` and `reader:`, a manifest its `profile:` and `queries:`).
 
 [Back to the README](../README.md)
 

@@ -32,7 +32,7 @@ conditional positions (denominator = deals carrying that carve-out).
 
 ### 4. A vendor public-terms corpus
 
-124 SaaS and AI vendors: 56 enterprise agreements, 44 self-serve and 24 prosumer terms; 44 AI
+124 SaaS and AI vendors: 56 enterprise agreements, 44 self-serve and 24 prosumer terms; 48 AI
 providers. Model-extracted with mandatory evidentiary quotes (see the [harvest
 protocol](../references/vendor-harvest-protocol.md)), with document-segment and AI-provider strata
 and a second field set for AI-era terms (model training on customer content, output ownership and

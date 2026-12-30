@@ -100,96 +100,51 @@ withheld. Every "present" rests on a quote found verbatim in the filed text. Rea
 disagreements were not adjudicated, the two strata are half-samples and not a population mix, and
 a search year that hit EDGAR's 10,000-result limit is listed only to that limit.
 
-### 11. Payment terms in the signed services and technology agreements
+### 11-20. Later readings of the same services and technology agreements
 
-the 275 relationships of (7), every exhibit MODEL-READ again on 2026-12-19 under a rubric fixed
-beforehand: a payment period and its days, late-payment interest and its yearly rate, the
-customer's right to withhold disputed amounts, suspension for non-payment, taxes on the customer,
-withholding gross-up, and a stated mechanism for raising fees with whether it follows a published
-index. No expert label exists: a reader of a different model re-read a random thirty blind and
-every term reached 90% agreement, which is consistency, not accuracy. Payment terms often sit in
-an order form that was not filed; such relationships are unclear and left out of the figure.
+Ten more readings of the 275 relationships of (7), made between 2026-12-19 and 2026-12-22,
+each under a rubric fixed beforehand. The payment and indemnity readings read every exhibit;
+the rest SCREENED each exhibit for a fixed word list and MODEL-READ the passages found. The
+second reader is always a different model, reading blind: that measures consistency, not
+accuracy. Each audit file is `data/ex10-<name>-audit.json` and holds every rate per term.
 
-### 12. Indemnity terms and acceptance in the same agreements
+| # | Terms indexed | Against CUAD's experts | Second reader | Withheld | Audit |
+|---|---|---|---|---|---|
+| 11 | Payment period, late interest, withholding disputed amounts, suspension for non-payment, taxes, gross-up, fee increases | No expert label | 30 exhibits: every term 90% or more | None | `payment` |
+| 12 | Indemnities and their limits, baskets, claims procedure; acceptance and deemed acceptance | No expert label | 30 exhibits: every term 90% or more | None | `indemnity` |
+| 13 | Non-disparagement covenant, and whether it binds both | 87% on all 510, for CUAD's wider label | Every screened exhibit: 99% (92% positive) | The CUAD-scope figure | `nondisparagement` |
+| 14 | Early termination for convenience; change of control | 150 contracts: 92% and 94% | 60 exhibits: 98% and 92% | MFN (96% agreement, 71% sensitivity) | `coc-tfc-mfn` |
+| 15 | Transition assistance | Specificity 95% | 60 exhibits: 97% | Exclusive dealing (specificity 75%); uncapped liability (sensitivity 42%) | `excl-uncap-transition` |
+| 16 | Customer no-solicit; covenant not to sue; right of first refusal | All 510: 96%, 90%, 95% | 60 exhibits: 98% or more | Third-party beneficiary (89%) | `rare-clauses` |
+| 17 | Licence grant; perpetual or irrevocable; affiliate licensee | 250 contracts: 94%, 98%, 96% | 60 exhibits: 91% or more | Non-transferable licence (89%) | `licences` |
+| 18 | Renewal notice period and its days | All 510: 91%; days 93 of 95 exact | 60 exhibits: 97%, and every number both gave | None | `renewal-notice` |
+| 19 | Data residency; a named security standard; business continuity | No expert label | 60 exhibits: 92-100%; 20 read whole | Concrete security safeguards | `tech-gaps` |
+| 20 | Step-in rights; price benchmarking; a ban on publishing benchmarks; supplier IP non-infringement warranty | No expert label | Same checks as 19 | Change control | `tech-gaps-2` |
 
-the 275 relationships of (7), every exhibit MODEL-READ once more on 2026-12-19 under a rubric
-fixed beforehand: whether either party gives an indemnity and, of those that do, whether it has
-its own limit, sits under the general cap, or has a basket; notice of claims, the effect of late
-notice, control of the defence and consent to settle; and an acceptance procedure for deliverables
-with, of those that have one, deemed acceptance (and its days) and an exit after repeated failure.
-No expert label exists: a reader of a different model re-read a random thirty blind and every term
-reached 90% agreement (all but two 100%), which is consistency, not accuracy; the dependent terms
-rest on few doubly-read agreements.
+A withheld term fell under a gate fixed beforehand (90% agreement with CUAD's experts; for
+MFN, 80% sensitivity). Each audit file states its reading's rules.
 
-### 13. Non-disparagement in the same agreements
+What each reading does and does not count:
 
-the 275 relationships of (7), every exhibit SCREENED on 2026-12-21 for a fixed word list and the
-passages found MODEL-READ under a rubric fixed beforehand: a covenant not to make disparaging
-statements about the other party, and whether it binds both. Every screened exhibit was read again
-blind by a reader of a different model (99% agreement, 92% positive agreement). CUAD's own label
-is wider (marks-use and reputation-conduct clauses); the same screen and reader scored against it
-on all 510 CUAD contracts reached 87% agreement, under the 90% gate, so the CUAD-scope figure is
-withheld and only the narrower covenant is indexed.
-
-### 14. Early termination for convenience and change of control in the same agreements
-
-the 275 relationships of (7), SCREENED on 2026-12-21 for a fixed word list per term and the
-passages found MODEL-READ under a rubric fixed beforehand. Termination for convenience counts only
-an early exit without cause (at any time or on notice before the term ends), never a right not to
-renew. Against CUAD's experts on a random 150 contracts the screen and reader agreed on 92%
-(termination for convenience) and 94% (change of control); a blind second reader of a different
-model on 60 exhibits agreed on 98% and 92%. MFN, scored on all 510 CUAD contracts, reached 96%
-agreement but 71% sensitivity, under the 80% gate, and is withheld.
-
-### 15. Transition assistance in the same agreements
-
-the 275 relationships of (7), SCREENED on 2026-12-21 and MODEL-READ under a rubric fixed
-beforehand: services continued, or a handover to the customer or a successor, after termination or
-expiry. Narrower than CUAD's Post-Termination Services by design, so only its specificity against
-that label is gated (95%); a blind second reader of a different model on 60 exhibits agreed on
-97%. Exclusive dealing (CUAD specificity 75%) and uncapped liability (CUAD sensitivity 42%: CUAD
-also counts carve-outs from the consequential-damages exclusion, which the rubric excludes) failed
-gates fixed beforehand and are withheld.
-
-### 16. Customer no-solicit, covenant not to sue and rights of first refusal in the same agreements
-
-the 275 relationships of (7), SCREENED on 2026-12-21 for a fixed word list per term and MODEL-READ
-under a rubric fixed beforehand; every screened CUAD contract was read too, so each term is
-checked against CUAD's experts on all 510. Agreement 96% (no-solicit), 90% (covenant not to sue)
-and 95% (ROFR); a blind second reader of a different model on 60 exhibits agreed on 98% or more.
-Third-party beneficiary reached 89% against CUAD, under the 90% gate, and is withheld.
-
-### 17. Licence grants in the same agreements
-
-the 275 relationships of (7), SCREENED on 2026-12-22 for licence, permission-to-use, transfer,
-perpetual and affiliate words and MODEL-READ under a rubric fixed beforehand; a random 250 CUAD
-contracts read as a check. Licence grant 94% agreement with CUAD's experts, perpetual or
-irrevocable 98%, affiliate licensee 96%. A licence counts in either direction and the direction is
-not recorded, so no figure is the share in which the customer is licensed; a blind second reader
-of a different model on 60 exhibits agreed on 91% or more. Non-transferable licence reached 89%
-against CUAD, under the 90% gate, and is withheld.
-
-### 18. The renewal notice period in the same agreements
-
-the 275 relationships of (7), SCREENED on 2026-12-22 for renewal, expiry and continuation words
-and MODEL-READ under a rubric fixed beforehand; every screened CUAD contract was read too, so the
-term is checked against CUAD's experts on all 510 (91% agreement) and the days against the days
-parsed from CUAD's expert spans (93 of 95 exact). A blind second reader of a different model on 60
-exhibits agreed on 97%, and on every number both gave. Which party must give the notice is not
-recorded.
-
-### 19. Data residency, a named security standard (SOC 2, ISO 27001 and the like) and business continuity in the same agreements
-
-SCREENED and MODEL-READ on 2026-12-22 under a rubric fixed beforehand. NO EXPERT LABEL EXISTS for
-any of them: a blind second reader of a different model on 60 exhibits (92-100% agreement) and a
-whole-text reading of 20 random exhibits, to see what the screen misses, are the only checks, and
-they measure consistency, not accuracy. Concrete security safeguards were read too but withheld:
-the whole-text reading found 7 and the screened reading 4.
-
-### 20. Step-in rights, price benchmarking, a ban on publishing benchmarks and a supplier IP non-infringement warranty in the same agreements
-
-the same method and checks as (19), no expert label. Change control was read too but withheld: the
-whole-text reading found 8 and the screened reading 6.
+- **Payment (11).** Payment terms often sit in an order form that was not filed; such
+  relationships are unclear and left out of the figure.
+- **Indemnity (12).** The dependent terms (of those with an indemnity, of those with an
+  acceptance procedure) rest on few doubly-read agreements.
+- **Non-disparagement (13).** Only a covenant not to make disparaging statements about the
+  other party. CUAD's label is wider (marks-use and reputation-conduct clauses).
+- **Termination for convenience (14).** Only an early exit without cause, at any time or on
+  notice before the term ends. Never a right not to renew.
+- **Transition assistance (15).** Services continued, or a handover to the customer or a
+  successor, after termination or expiry. Narrower than CUAD's Post-Termination Services by
+  design, so only its specificity against that label is gated.
+- **Uncapped liability (15, withheld).** CUAD also counts carve-outs from the
+  consequential-damages exclusion, which the rubric excludes.
+- **Licence grants (17).** A licence counts in either direction and the direction is not
+  recorded, so no figure is the share in which the customer is licensed.
+- **Renewal notice (18).** Which party must give the notice is not recorded.
+- **19 and 20.** A whole-text reading of 20 random exhibits shows what the screen misses.
+  Security safeguards: the whole-text reading found 7 and the screened reading 4. Change
+  control: 8 and 6.
 
 ## Statistics
 
@@ -314,55 +269,41 @@ model-read figure (`review/spot-check-sheet.csv` is unfilled).
 
 ## Filed is not signed
 
-"2022 onward" is when an exhibit was filed. Of the 275 services and technology relationships 196
-are dated 2022 or later, 63 earlier (back to 2006) and 16 state no year; of the 242 licence and
-distribution relationships, 136 against 88 (18 undated). Every position of those fourteen corpora
-has the strata `signed-2022-plus` and `signed-pre-2022`. Five figures differ by 15 points or more
-between them: early termination for convenience (57% against 79%), assignment to an affiliate (60%
-| 45%), a customer indemnity in technology agreements (91% | 74%), and insurance (50% | 77%) and
-audit rights (66% | 82%) in licence and distribution agreements.
+"2022 onward" is when an exhibit was filed, not when the agreement was signed. Some of the
+services and technology agreements are dated back to 2006, and some state no year.
+
+Every position of those fourteen corpora has the strata `signed-2022-plus` and
+`signed-pre-2022`. `stats` gives the count in each, and `query` flags a figure that differs by
+15 points or more between them.
 
 ## Whose filing, and what was left out
 
-two covariates of a filed exhibit that no rubric reads split every position of the same fourteen
-corpora (`scripts/edgar_covariates.py`). `filer-is-customer` and `filer-is-supplier` say which
-party put the agreement on EDGAR, worked out from the names the readings hold by four fixed rules
-(the filer's name matches one party; its first distinctive word does; a former name or co-
-registrant on EDGAR's own record does; or the other party is a university or public body): 130
-against 68 of the 275 services and technology relationships (77 not placed) and 109 against 62 of
-the 242 licence and distribution relationships (71 not placed). A filer that is a parent under an
-unrelated name stays unplaced: nothing is placed from recall of who owns whom. It is the seat the
-sample was drawn from, not a reading of whose paper it is or whom a term favours.
+Four covariates of a filed exhibit that no rubric reads split every position of the same
+fourteen corpora (`scripts/edgar_covariates.py`). `stats` gives the count in each stratum and
+`query` prints the current split.
 
-`terms-omitted` and `filed-in-full` say whether the filer left terms out under Item
-601(b)(10)(iv): each of the 646 exhibits was fetched once and its omission marks and legend
-counted in the filed text (`data/edgar-exhibit-redaction.yaml`; marks hiding a contact detail are
-not counted). 149 of 275 and 137 of 242 relationships have terms omitted. Those are the longer
-agreements and carry more of many clauses (insurance in licence and distribution agreements 78%
-against 36%), so the split shows two populations, not an effect of omission; for a NUMBER it is a
-warning that the values on file are the ones filers chose to show. Early termination for
-convenience is 70% where the customer filed and 47% where the supplier did; late-payment interest
-58% against 34% (as measured on 2026-12-23, before the former-name rule placed 20 more exhibits;
-`query` prints the current split).
-
-`filer-industry-technology`, `filer-industry-life-sciences` and `filer-industry-other` split the
-same positions by the industry code EDGAR holds for the filer (`data/edgar-filer-profile.yaml`,
-one filing header a filer; 481 of 492 filers have a code): 70, 59 and 141 of the 275 services and
-technology relationships and 22, 130 and 85 of the 242 licence and distribution relationships. It
-is the filer's industry, not the agreement's subject. Twenty-two presence figures differ by 15
-points or more between two groups of 30 or more: IP ownership assignment is 81% where a life
-sciences company filed and 44% where a technology company did; insurance in licence and
-distribution agreements 79% against 40% elsewhere.
-
-`filer-size-large` and `filer-size-smaller` split them by the filer category EDGAR lists today
-(`category` in the same file, from EDGAR's submissions record; 446 of 492 filers have one): 39
-relationships filed by a large accelerated filer against 201 by a smaller reporting company, non-
-accelerated filer or emerging growth company, of 275 (35 in neither), and 23 against 183 of 242. A
-contract is material more easily to a small company, and the split shows it: five in six placed
-relationships come from the smaller group. Nineteen presence figures differ by 15 points or more
-between the two: a dispute escalation step 74% against 30%, audit rights 90% against 59%, a right
-to withhold disputed amounts 72% against 45%. It is today's category, not the filer's size at
-signing, and never the other party's.
+- **Who filed: `filer-is-customer`, `filer-is-supplier`.** Which party put the agreement on
+  EDGAR, worked out from the names the readings hold by four fixed rules: the filer's name
+  matches one party; its first distinctive word does; a former name or co-registrant on
+  EDGAR's own record does; or the other party is a university or public body. A filer that is
+  a parent under an unrelated name stays unplaced: nothing is placed from recall of who owns
+  whom. It is the seat the sample was drawn from, not a reading of whose paper it is or whom
+  a term favours.
+- **Omitted terms: `terms-omitted`, `filed-in-full`.** Whether the filer left terms out under
+  Item 601(b)(10)(iv). Each of the 646 exhibits was fetched once and its omission marks and
+  legend counted in the filed text (`data/edgar-exhibit-redaction.yaml`; marks hiding a
+  contact detail are not counted). Agreements with terms omitted are the longer ones and
+  carry more of many clauses, so the split shows two populations, not an effect of omission.
+  For a NUMBER it is a warning that the values on file are the ones filers chose to show.
+- **Filer industry: `filer-industry-technology`, `filer-industry-life-sciences`,
+  `filer-industry-other`.** The industry code EDGAR holds for the filer
+  (`data/edgar-filer-profile.yaml`, one filing header a filer). It is the filer's industry,
+  not the agreement's subject.
+- **Filer size: `filer-size-large`, `filer-size-smaller`.** The filer category EDGAR lists
+  today (`category` in the same file): a large accelerated filer against a smaller reporting
+  company, non-accelerated filer or emerging growth company. A contract is material more
+  easily to a small company, so most placed relationships come from the smaller group. It is
+  today's category, not the filer's size at signing, and never the other party's.
 
 ## Measurement kinds (schema 1.2)
 

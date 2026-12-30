@@ -9,28 +9,14 @@ detail.
 
 ## What is on the page
 
-- **Search.** One search box finds provisions, issues, vendors, signed agreements, sources and
-  the filers of the agreements read.
-- **Sources.** Every set of documents, with what it measures and what it looked for and
-  withheld.
-- **Documents behind a figure.** Where a figure's document list rebuilds the published count
-  (150 positions, 1,816 agreements), the provision page shows the documents behind it, each
-  quoted and linked to its filing. Each document has a page of everything read from it.
-- **Overview.** Maps every issue (each dot one provision in its own source) and lists where
-  two sources disagree.
-- **A provision page.** The figure with its interval first, what qualifies it directly
-  beneath, then a leverage call, a line you can say across the table (framing words only, no
-  figures), the same point in other sources side by side, a box to test a specific number,
-  and verbatim market language. Each figure shows how old its documents are.
-- **Counterparties.** A sortable table of the vendors with a page for each, up to four
-  vendors' paper side by side, and a button that turns one vendor's paper into a deal sheet.
-- **Signed deals.** A grid of the executed agreements, a page for each, a side-by-side
-  comparison of up to four, and every recorded difference between a signed agreement and the
-  same vendor's opening paper. The grid also carries the GSA-approved agreements and UK
-  contracts, tagged by source and filterable. A vendor's page lists them with the liability
-  row of each of its G-Cloud order forms.
-- **Quotes.** A quoted clause copies with its source. An SEC-filed exemplar names its filer
-  and filing date and links to the exhibit on sec.gov.
+Five sections (Overview, Provisions, Counterparties, Signed deals, Sources), one search box
+and a deal sheet. The [guide](../references/workbench-guide.md) walks through each. Beyond
+what it covers:
+
+- A provision page gives a leverage call and a line you can say across the table (framing
+  words only, no figures), and a box to test a specific number.
+- A quoted clause copies with its source. An SEC-filed exemplar names its filer and filing
+  date and links to the exhibit on sec.gov.
 
 ## Differences between signed and opening paper
 
@@ -54,15 +40,9 @@ The same cases are on the command line:
 
 ## Issues list
 
-Paste an issues list to match it to the index in one pass.
+Paste an issues list to match it to the index in one pass. A line may be a provision's name
+or a sentence from your notes, and may carry its own number ("Auto-renewal / 90 days notice").
 
-- A line may be a provision's name or a sentence from your notes ("Vendor may suspend service
-  without notice").
-- A line may carry its own number or formulation ("Auto-renewal / 90 days notice", "Governing
-  law: New York"), which goes to the provision that measures it as ours or theirs.
-- Say whether you are the customer or the supplier and each term starts as proposed or
-  resisted accordingly. That is a curated reading in `data/party-direction.yaml`, changeable
-  row by row.
 - A misspelling is put right and shown.
 - A line the index cannot answer (a known gap, or no match) goes on the sheet in your words
   with no figure beside it.
@@ -78,14 +58,10 @@ Paste an issues list to match it to the index in one pass.
 
 ## What the page keeps, and who can read it
 
-- The page makes no network requests (its content security policy forbids them) and the deal
-  sheet never leaves the browser. It runs one script, its own, named in its policy by SHA-256.
-- It keeps the deal sheets, the last eight pages opened and the display choices. A link in
-  the footer forgets the pages.
-- All of it is kept unencrypted in that browser's local storage until it is erased. Anyone who
-  uses that browser profile can read it. So can other HTML files opened from disk in the same
-  profile or, where the page is hosted, every other page at the same address (scheme, host
-  and port).
+- The page makes no network requests and the deal sheet never leaves the browser.
+- It keeps the deal sheets, the last eight pages opened and the display choices, unencrypted,
+  in that browser's local storage until they are erased. Anyone with that browser profile can
+  read them, and so can other pages of the same origin.
 - So host it only where nothing you do not trust is served beside it.
 - On a shared computer erase it when you finish: delete a deal on the sheet, press "Erase
   everything kept here" beside the sheet or in the footer, or clear the browser's site data.

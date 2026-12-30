@@ -116,7 +116,7 @@ market-position-lookup/
 └── tests/
 ```
 
-[docs/layout.md](docs/layout.md) lists every file.
+[docs/layout.md](docs/layout.md) explains what is in each folder.
 
 ## More
 

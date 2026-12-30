@@ -36,22 +36,13 @@ access. `python3 scripts/query_market.py --help` is the full reference.
 ```bash
 Q=scripts/query_market.py
 python3 $Q query "non-solicit"                       # ambiguous by design: lists each lens with its figure
-python3 $Q query nda-18 --stratum sec-filed          # the full market read
-python3 $Q query "audit rights" --context signed     # one kind of agreement: nda | vendor | signed | services | licence | ma | federal | uk-public
+python3 $Q query nda-18 --stratum sec-filed          # the full market read, one slice
 python3 $Q query cuad-most-favored-nation --posture resist   # read it from the resisting side
-python3 $Q check cuad-renewal-notice-magnitude "45 days"     # is THIS number market?
-python3 $Q check vendor-governing-law NY                     # or THIS formulation ("NY", "English law")
-python3 $Q query edgar-ex10-cap-on-liability --brief         # same figures and warnings, shorter lists
+python3 $Q check vendor-governing-law NY                     # a formulation ("NY", "English law") as well as a number
 python3 $Q query "change control"                    # KNOWN GAP: not measured, why, and the nearest positions
-python3 $Q gaps                                      # everything the index knows it does not measure
-python3 $Q vendor "Salesforce"                       # the paper across the table: where to push, what they signed
-python3 $Q moves                                     # signed deals beside the same vendor's opening paper
-python3 $Q supplier "Tyler"                          # what one supplier signed across buyers' master agreements
-python3 $Q brief --ask edgar-ex10-audit-rights --resist cuad-most-favored-nation \
-                 --ask "cuad-renewal-notice-magnitude=45"    # the whole issues list, ranked by leverage
-python3 $Q brief --context signed --ask "audit rights" --ask "renewal notice=90 days" \
-                 --resist "non-compete"              # plain words, read for one kind of agreement
 python3 $Q query "mutual cap"                        # whose liability a cap limits; "mutual indemnity" likewise
+python3 $Q brief --context signed --ask "audit rights" --ask "renewal notice=90 days" \
+                 --resist "non-compete"              # plain words, with your number, for one kind of agreement
 python3 -m unittest discover tests                   # the gates, pinned
 ```
 

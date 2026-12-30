@@ -556,8 +556,8 @@ installed, skip its note and say plainly that the neighbouring job is outside th
   the queryable, CI-bearing source of truth for those deal-point figures. Reviewing or
   redlining an M&A agreement stays with that skill; this skill answers only the empirical
   "what's market" side.
-- Everything on the original roadmap (P0-P8) has shipped; `README.md`'s Status table lists
-  what and when. Do not improvise unshipped features. `README.md`'s candidates table and
+- Everything on the original roadmap (P0-P8) has shipped; `CHANGELOG.md` lists
+  what and when. Do not improvise unshipped features. `docs/corpus-candidates.md` and
   `CHANGELOG.md` record evaluations, open items and declined sources — they are
   not shipped behaviour: never cite a figure or corpus from them as if it were in the index;
   only `validate` / `list` say what the index holds.

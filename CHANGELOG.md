@@ -3,7 +3,7 @@
 Every release of market-position-lookup (the repository and the skill share the name): what changed, and the
 figures that moved. The canonical current version is the one named in `SKILL.md`. Older entries
 name two working files, `references/corpus-roadmap.md` and `references/corpus-candidates.md`,
-that were not published; the candidates table in `README.md` carries their conclusions.
+that were not published; `docs/corpus-candidates.md` carries their conclusions.
 
 - **v0.48.7** (2026-12-29) — the audit's informational notes, which closes it. No count, gate or
   call moved; the index is untouched. The workbench page is rebuilt.

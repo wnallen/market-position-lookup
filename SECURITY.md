@@ -39,7 +39,7 @@ reproduce it, and what it affects.
     whoever can change the script can change the policy with it, and a rewritten copy opened
     from disk could read the sheets a genuine copy kept. The checksum is the defence. Each
     release publishes the page's SHA-256 in `workbench/market-workbench.html.sha256`; take
-    the checksum from this repository, never from whoever sent the file (README, "Checking a
+    the checksum from this repository, never from whoever sent the file (`docs/workbench.md`, "Checking a
     copy").
   - A page built with `--fragment` carries no policy: the page that hosts it sets its own.
   - Following a link to a source (sec.gov, a vendor's site) is a visit to that site like any

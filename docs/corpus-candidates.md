@@ -1,0 +1,264 @@
+# Corpus candidates and what is still open
+
+Sources considered for the index, and where each one stands. None of this is shipped
+behaviour: only `validate` and `list` say what the index holds.
+
+Which hosts a build session can reach depends on its network policy; a refusal recorded
+here means "not reachable from that session", not "gone".
+
+[Back to the README](../README.md)
+
+## CUAD, MAUD (deepening)
+
+**State:** Shipped v0.11.0
+
+## Open Terms Archive
+
+**State:** Shipped v0.13.0 (provenance), v0.15.0 (GenAI collection)
+
+Used as a pinned source and time layer, never swept as a population
+
+## LEDGAR
+
+**State:** Shipped v0.16.0 as declared prevalence
+
+Floor only; nine CUAD-twin concepts withheld (overlap with CUAD too small to size the gap)
+
+## ACORD
+
+**State:** Shipped v0.16.0 as drafting precedents
+
+No document denominator, so never prevalence
+
+## Common Paper, Bonterms forms
+
+**State:** Shipped v0.15.0 as reference forms
+
+One document each, never counted
+
+## Texas DIR, NASPO ValuePoint agreements
+
+**State:** Shipped v0.16.0 as signed agreements
+
+Named cases, never a rate
+
+## Texas DIR, the whole active list
+
+**State:** Shipped 2026-12-20: Cisco added; the source is exhausted for vendors' own paper
+
+All 930 active DIR contracts were listed on 2026-12-20 and the titles of their documents screened
+(916 carry documents). Almost all are resellers' contracts on the State's terms with no
+manufacturer agreement attached: corpus vendors appear as brands (Okta on 18 contracts, Microsoft
+17, AWS 14, Zoom 13, Cloudflare 12) but only AWS, Oracle and Cisco sign in their own name with
+their own agreement as an appendix. Cisco (DIR-CPO-5347) is now a signed case. IBM's contract
+attaches a services agreement template and was not read. Nine large outsourcing master agreements
+(Accenture, Atos, Capgemini, Deloitte, KPMG, SAIC, Tyler, Xerox, Fiserv) carry service levels,
+change control and continuity schedules: a possible source for those known gaps, not read
+
+## New York OGS, Virginia VITA, Sourcewell, Washington DES
+
+**State:** Shipped 2026-12-24 as five signed-agreement cases; each source is open beyond them
+
+Named cases, never a rate. **OGS**: the manufacturer umbrella contract (Award 22802, 182
+contractors listed) is published only as a form, so it is read as the form and no wording is
+counted across copies; the other OGS awards and the executed copies were not sought. **VITA**: 112
+contract pages of the public portal were listed before the listing was stopped; Microsoft's
+Enterprise Agreement and Everlaw's SaaS contract were read (scans, through OCR). Esri, Oracle
+through Mythics and the cloud resellers' contracts were seen and not read. **Sourcewell**: the 13
+contracts of the software solicitation (RFP 060624) only; the contract search runs on a host that
+was not opened, so other solicitations were not listed. **Washington DES**: the 13 participating
+addenda published under contract 12425; other DES master contracts were not listed
+
+## GSA Schedule supplier agreements
+
+**State:** Shipped. Named cases for 32 corpus vendors and nine outside it (2026-12-20); all 300 of
+the other listed agreements within the word limit read and counted (corpus `gsa-csa-2026`).
+
+Carahsoft publishes the Commercial Supplier Agreements GSA approved for its schedule (374
+manufacturers). The readings, checks and figures are in `CHANGELOG.md` and
+`data/gsa-csa-reader-audit.json`; `scripts/vendor_gsa.py show` prints the named cases.
+
+Still open or not usable:
+
+- Not read: IBM, Tableau (Salesforce's terms were read), LexisNexis Special Services (a
+  different business from the corpus record), SAP NS2. GSA's clause text was not fetched.
+- GSA eLibrary: its `robots.txt` disallows everything under `/ElibMain/` but its home page, so
+  it is not a source for an automated client. One contractor page was fetched before the file
+  was read; nothing from it is kept.
+- Florida FACTS: a search form answered by postbacks, with no `robots.txt`. It would need a
+  search by vendor name like Texas DIR's, not yet written.
+
+## UK contract registers (Contracts Finder, Find a Tender)
+
+**State:** Shipped 2026-12-20 as named cases: 19 signed contracts, and the liability row of 125
+G-Cloud order forms across 16 vendors. The rest of the register is open.
+
+Contracts Finder's API was searched for awards made to a vendor in its own name: 1,820 awards
+to 57 vendors, 396 notices with attachments (`data/vendor-uk-candidates.yaml`). Per vendor the
+most recent attachment passing a mechanical screen was read once
+(`scripts/vendor_uk.py show`). `CHANGELOG.md` has what each contract and order form shows.
+Named cases, never a rate.
+
+Still open or not usable:
+
+- Sixteen vendors' attachments failed the screen (scans, one-page notices).
+- The register refuses a plain client on attachment links; they were fetched with the repo's
+  browser-style client with the maintainer's leave.
+- Find a Tender's award feed carried no documents.
+
+## EDGAR EX-10 cloud agreements
+
+**State:** Shipped v0.18.0 (signed cases), v0.25.0 and v0.27.0 (negotiated-agreement lens)
+
+Exhibit downloads need a declared contact in the request header (`EDGAR_USER_AGENT`)
+
+## EDGAR EX-10 licence and distribution agreements
+
+**State:** Shipped 2026-12-20, read out 2026-12-21 (`edgar-licdist-2022`)
+
+All 271 screened exhibits but two over the word limit are read. More would need a wider download
+from the listing (1,652 licence hits were not drawn) or a new search frame. `"exclusive license
+agreement"` hit the search's 10,000-result limit in 2024, 2025 and 2026
+
+## EDGAR frames outside the `EX-10` commercial searches
+
+**State:** Harvested 2026-12-24 as manifests. One frame read and indexed (`edgar-rega-2022`,
+six positions; `edgar-rega-licence-2022`, eight). Two frames closed, one stopped.
+
+Four frames were set from hit counts before any exhibit was opened
+(`scripts/harvest_edgar.py`):
+
+| Frame | What it lists | Outcome |
+|---|---|---|
+| `rega` | Material contracts of Regulation A offerings (`EX1A-6` exhibits of Form 1-A) | Read and indexed as two corpora |
+| `baa` | `EX-10` exhibits naming a business associate agreement | Closed: under the floor of 30 for a rate, nothing read |
+| `aup` | `EX-10` exhibits naming an acceptable use policy | Closed: same reason, nothing read |
+| `fpi` | `EX-4` material contracts of Form 20-F | Not harvested |
+
+- `rega`: the counts, the fields that passed against CUAD and the second reading are in
+  `CHANGELOG.md`, `data/rega-reader-audit.json` and `data/rega-licence-reader-audit.json`. The
+  fields that failed the 90% rule stay unindexed though the two readers agree on them.
+- `baa` and `aup`: the screen is in `data/edgar-frame-screen.yaml`. No rubric is written.
+- `fpi`: the SEC answered 429 during the downloads and the run stopped, as the client
+  requires; there is no manifest. Its searches listed 392 to 2,555 documents a query.
+
+No known gap is closed by any of these.
+
+## Microsoft
+
+**State:** Shipped 2026-11-29 (Customer Agreement, DPA, SLA)
+
+Sample agreements are published as files on the licensing documents site
+
+## Stale-record refresh of 2026-12-04
+
+**State:** Shipped; one item open
+
+All sixteen queued records were re-harvested live. Automattic's DPA is accepted from account
+settings and its text is not published, so breach notification stays unclear there. The nine other
+records older than 90 days were re-harvested the same day: no record is now dated before
+2026-11-28. Tresorit's DPA is available only inside its application, so breach notification stays
+unclear there too
+
+## Vendors added on 2026-12-20
+
+**State:** Shipped; corpus 113 -> 124
+
+Five of the six vendors whose hosts had not been allowed (Gong, Klaviyo, Freshworks,
+RingCentral, Intercom), five legal-technology vendors never tried before (Ironclad, Clio,
+Legora, Thomson Reuters with its CoCounsel terms, LexisNexis), and Qualtrics. Each was read by
+two readers of different models working apart, every difference adjudicated twice
+(`data/vendor-tranche.yaml`; batches and agreement counts in `CHANGELOG.md`).
+
+These records are outside the seeded audits and carry no accuracy check; each vendor
+position's caveat says so.
+
+## Enterprise vendors tried on 2026-12-02 and not obtained
+
+**State:** Open
+
+A plain client was refused or got no document from Snowflake, ServiceNow, SAP, Notion (script-
+rendered), IBM, Box, Canva, SentinelOne, Wiz, JFrog, CircleCI, Sentry, Contentful, Five9
+(agreement page), GitHub Copilot terms. Snowflake and ServiceNow still refused a plain client on
+2026-12-19. G-Cloud 15 holds the terms of Snowflake, IBM and Box as named cases (row below).
+Qualtrics entered the corpus on 2026-12-20. Oracle and Adobe are in the corpus since 2026-12-02
+
+## Largest enterprise vendors still missing (Oracle public terms, Snowflake, SAP, ServiceNow, Adobe)
+
+**State:** Superseded 2026-12-02 by the row above
+
+Tried with a headless browser on 2026-11-29: Snowflake, Adobe and ServiceNow refuse automated
+clients (bot protection); SAP's index loads but its document downloads are refused; Oracle's
+agreement list is served by a search service that could not be read
+
+## Vendors' DPAs and SLAs
+
+**State:** Shipped 2026-11-29 (26 vendors), 2026-12-05 (DPA terms) and 2026-12-19 (SLA and DPA re-
+checks); eight DPAs open
+
+90 vendors' DPAs are read for their terms and 50 vendors carry an SLA (83 and 47 before ten
+vendors were added on 2026-12-20). The DPA re-check of 2026-12-19 (`data/vendor-dpa-recheck.yaml`)
+read nine more, Salesforce's among them; eight were not obtained (Automattic, whose DPA is not
+published; Zoom, Tresorit, Meta, xAI, DeepL, Intric, AI21 Labs) and Scribe's was read and not
+applied. Breach notification is still unclear for 10 records (Automattic, Tresorit, HackerOne,
+Intric, Meta, Scribe, AI21 Labs, Deepgram, DeepL, Elastic). The SLA re-check covered the
+enterprise records; the self-serve and prosumer records without an SLA were not re-checked
+
+## Kleister-NDA
+
+**State:** Used 2026-12-19 as a reader check, not bundled; `edgar-nda-governing-law` rests on it
+
+Human labels for NDA jurisdiction, date and term; no licence stated. The NDA reader's governing
+law (59/60) and agreement year (41/41) pass; its term does not, because Kleister labels the
+contract's length and the rubric the end of the confidentiality obligations (`data/nda-kleister-
+audit.json`)
+
+## G-Cloud 15 supplier terms (UK Digital Marketplace)
+
+**State:** Shipped 2026-12-19 as named cases for ten corpus vendors, and 2026-12-20 for six more
+suppliers; the SaaS lot listed and sampled 2026-12-27 (corpus `gcloud15-saas-2026`)
+
+Twelve corpus vendors are themselves suppliers there (Freshworks and Qualtrics from 2026-12-20);
+their terms are read beside their records (`scripts/vendor_gcloud.py show`), never counted. Four
+suppliers outside the corpus are read the same way with no record beside them: Snowflake, IBM and
+Box, whose public terms were not obtained, and Akamai, held only as signed agreements (its PDF is
+a two-page alignment statement and decides nothing). Not suppliers under their own name: Notion,
+Canva, SentinelOne, JFrog, CircleCI, Sentry, Contentful, Five9, RingCentral, Intercom, Gong,
+Klaviyo; ServiceNow and SAP unconfirmed. The SaaS lot was listed whole on 2026-12-27
+(`scripts/gcloud_catalogue.py`: 11,921 services, 2,108 suppliers) and a seeded sample of 120
+suppliers' terms read and counted under rules committed beforehand
+(`scripts/build_index_gcloud.py`, sixteen positions; 40 read twice). Open: the other 1,977
+suppliers of the lot, the rubric's numbers, and Lots 1a (hosting, 2,122 services), 2a
+(infrastructure software, 3,003) and 3 (support, 30,325), which were counted and not listed
+
+## SRS Acquiom deal terms study; Common Paper benchmark report
+
+**State:** Open, as citable context only
+
+Proprietary. The only outside figures for the private-deal lens and for signed SaaS terms; never
+blended into a figure
+
+## Columbia definitive M&A agreements corpus
+
+**State:** Open
+
+About 7,900 agreements, 2000-2020, machine-extracted provisions; host not reachable from the build
+session on 2026-12-19, licence unread
+
+## Stanford Material Contracts Corpus
+
+**State:** Declined
+
+CC BY-NC-SA: non-commercial
+
+## CLAUDETTE-ToS
+
+**State:** Declined
+
+Consumer population; "unfair" is a normative label
+
+## Proprietary deal-point studies
+
+**State:** Declined
+
+Citable context only, never bundleable

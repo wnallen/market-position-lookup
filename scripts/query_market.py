@@ -250,6 +250,43 @@ def resist_read(prev, contra_share=0.0, floor=False):
     return base
 
 
+# The read when the interval spans a framing line and the words step off the point estimate's
+# band (conservative_band). The plain read of the lower band would misstate the figure ("a
+# substantial minority-to-half" beside 63%), and the plain read of the point band would license
+# the very words the AVOID line forbids.
+EDGE_READS = {
+    ("ask", "common-not-universal"): (
+        "COMMON, BUT 'STANDARD' IS NOT ESTABLISHED — the interval reaches below the 60% line, so a "
+        "strong majority is not shown. Frame as a reasonable, commonly seen request grounded in your "
+        "context; do NOT claim it is 'market', 'standard' or 'customary'."),
+    ("ask", "genuine-ask"): (
+        "ASK ON THE MERITS — the interval reaches below the 25% line, so this may be a minority "
+        "position. Frame as a reasoned proposal with an operational or protective justification; "
+        "do not appeal to market practice."),
+    ("resist", "standard-ask"): (
+        "UPHILL — the interval reaches the 60% line, so the counterparty's 'it's standard' cannot be "
+        "ruled out. Do not call it unusual: narrow its scope or duration, or trade for it, rather "
+        "than refuse."),
+    ("resist", "common-not-universal"): (
+        "CONTESTABLE — the interval reaches the 25% line, so a minority position is not established. "
+        "Do not call it 'unusual' or 'off-market'. Resist on deal-specific grounds and expect to "
+        "trade."),
+}
+
+
+def framed_read(prev, ci, contra, posture, floor=False):
+    """The read for one side, from the same band as the leverage call and the SAY / AVOID
+    lines, so that no output both licenses and forbids the word 'standard'."""
+    plain = negotiation_read if posture == "ask" else resist_read
+    cband = conservative_band(prev, ci, posture, floor)
+    if cband == band_of(prev, floor):
+        return plain(prev, contra, floor)
+    if floor:
+        return _floor_reads(floor)[(posture, cband)]
+    # what the plain read appends when market drafts take the opposite position
+    return EDGE_READS[(posture, cband)] + plain(prev, contra)[len(plain(prev)):]
+
+
 # A position whose figure answers a wider or older question than the one usually asked
 # names, in `read_defers_to`, the closer-fit lenses on the same concept: CUAD's 510 contracts
 # are every contract type and mostly pre-2016 filings (and its "Cap On Liability" also counts
@@ -322,7 +359,7 @@ FRAMING = {
 
 def posture_block(prev, ci, contra, posture, conditional=False, floor=False, deferred=False):
     """Everything posture-dependent for one presence figure: the read, the leverage call,
-    and counterparty-safe framing. Framing and leverage use the conservative band. A
+    and counterparty-safe framing. All three use the conservative band. A
     deferred read (see DEFERRED_READS) makes no call at all."""
     if deferred:
         return {"read": DEFERRED_READS[posture], "leverage": LEVERAGE[(posture, DEFERRED_BAND)],
@@ -332,8 +369,7 @@ def posture_block(prev, ci, contra, posture, conditional=False, floor=False, def
     if conditional:
         f["say"] += (" [Conditional position: this describes agreements that already carry the "
                      "underlying provision — frame it that way.]")
-    return {"read": (negotiation_read(prev, contra, floor) if posture == "ask"
-                     else resist_read(prev, contra, floor)),
+    return {"read": framed_read(prev, ci, contra, posture, floor),
             "leverage": LEVERAGE[(posture, cband)], "framing_band": cband, "framing": f}
 
 
@@ -1636,7 +1672,7 @@ def build_query_payload(ix, pid, p, stratum):
                 payload["read_deferred_to"] = deferred
             payload["negotiation_band"] = DEFERRED_BAND if deferred else band_of(prev, floor)
             payload["negotiation_read"] = (DEFERRED_READS["ask"] if deferred
-                                           else negotiation_read(prev, contra, floor))
+                                           else framed_read(prev, ci, contra, "ask", floor))
             payload["contradiction_caution"] = contra >= 0.15
             edge = None if floor or deferred else band_edge_of(ci)
             if edge:

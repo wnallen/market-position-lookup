@@ -257,6 +257,35 @@ class Gates(unittest.TestCase):
         self.assertEqual(qm.conservative_band(0.58, [0.52, 0.64], "resist"), "standard-ask")
         self.assertEqual(qm.posture_block(0.62, [0.55, 0.69], 0, "ask")["leverage"], "contested")
 
+    def test_read_agrees_with_the_wording(self):
+        """The read never licenses a word that the AVOID line of the same output forbids."""
+        steps = 0
+        for pid, p in IX["positions"].items():
+            if p["kind"] not in ("presence", "presence-nli"):
+                continue
+            for sn in p["strata"]:
+                q, _ = qm.build_query_payload(IX, pid, p, sn)
+                if "postures" not in q:
+                    continue
+                self.assertEqual(q["negotiation_read"], q["postures"]["ask"]["read"], f"{pid}/{sn}")
+                for posture, pb in q["postures"].items():
+                    where = f"{pid}/{sn}/{posture}"
+                    steps += pb["framing_band"] != q["negotiation_band"]
+                    if posture == "ask":
+                        self.assertEqual("May honestly be described" in pb["read"],
+                                         pb["framing_band"] == "standard-ask", where)
+                    else:
+                        self.assertEqual("STRONG GROUND" in pb["read"],
+                                         pb["framing_band"] == "genuine-ask", where)
+                        if pb["framing_band"] == "standard-ask":   # SAY concedes it is commonly included
+                            self.assertNotIn("is not supported", pb["read"], where)
+                        else:
+                            self.assertNotIn("may honestly call it", pb["read"], where)
+        self.assertGreater(steps, 0)       # the index holds figures at a band edge
+        # the contradiction clause survives the step
+        self.assertIn("OPPOSITE", qm.framed_read(0.62, [0.55, 0.69], 0.2, "ask"))
+        self.assertNotIn("OPPOSITE", qm.framed_read(0.62, [0.55, 0.69], 0, "ask"))
+
     def test_counterparty_framing_has_no_figures(self):
         for f in qm.FRAMING.values():
             self.assertIsNone(re.search(r"\d|%|CUAD|MAUD|ContractNLI|corpus|Wilson", f["say"]), f["say"])
@@ -748,6 +777,54 @@ class Workbench(unittest.TestCase):
         self.assertEqual(seen["added"], res["positions"])
         self.assertEqual(seen["sheet_items"], res["positions"])
         self.assertEqual(seen["notes"], res["positions"])
+
+    def test_the_page_reads_as_the_engine_does(self):
+        """The page's own readText, run in headless Chrome over every slice and side of the
+        shipped page's data, gives the engine's read word for word; and a band's name is
+        marked wherever the interval spans a framing line."""
+        chrome = os.environ.get("CHROME_BIN") or next(
+            (p for p in map(shutil.which, ("google-chrome", "chromium", "chromium-browser", "chrome"))
+             if p), None)
+        if not chrome:
+            if os.environ.get("CI"):
+                self.fail("no Chrome found; the workbench read test must run in CI")
+            self.skipTest("no Chrome found (set CHROME_BIN)")
+        with open(bw.DEFAULT_OUT, encoding="utf-8") as f:
+            page = f.read()
+        data = json.loads(page.split('id="mpl-data">', 1)[1].split("</script>", 1)[0])
+        script = page.split('id="mpl-data">', 1)[1]
+        fns = [re.search(r"^function %s\(.*?^}$" % name, script, re.S | re.M) for name in ("bandLabel", "readText")]
+        self.assertTrue(all(fns), "the page no longer defines bandLabel and readText as plain functions")
+        keep = ("band", "band_edge", "floor_kind", "contra", "postures")
+        slices = {f"{p['id']}/{sn}": {k: s[k] for k in keep if k in s}
+                  for p in data["positions"] for sn, s in p["strata"].items() if "postures" in s}
+        doc = ("<!doctype html><meta charset=utf-8><pre id=out></pre><script>var T = %s, S = %s, out = {};\n%s\n"
+               "Object.keys(S).forEach(function (k) { out[k] = [readText(S[k], 'ask'), readText(S[k], 'resist'), "
+               "bandLabel(S[k])]; });\ndocument.getElementById('out').textContent = JSON.stringify(out);</script>"
+               ) % (json.dumps(data["texts"]).replace("</", "<\\/"), json.dumps(slices).replace("</", "<\\/"),
+                    "\n".join(m.group(0) for m in fns))
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "reads.html")
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(doc)
+            r = subprocess.run([chrome, "--headless=new", "--no-sandbox", "--disable-gpu",
+                                "--user-data-dir=" + os.path.join(tmp, "profile"),
+                                "--virtual-time-budget=20000", "--dump-dom", "file://" + path],
+                               capture_output=True, text=True, timeout=300)
+        m = re.search(r'<pre id="out">(.+?)</pre>', r.stdout, re.S)
+        self.assertIsNotNone(m, "the read page did not finish: " + r.stderr[-500:])
+        got = json.loads(html.unescape(m.group(1)))
+        self.assertEqual(set(got), set(slices))
+        edges = 0
+        for key, (ask, resist, label) in got.items():
+            pid, sn = key.split("/", 1)
+            q, _ = qm.build_query_payload(IX, pid, IX["positions"][pid], sn)
+            self.assertEqual(ask, q["postures"]["ask"]["read"], key)
+            self.assertEqual(resist, q["postures"]["resist"]["read"], key)
+            self.assertEqual(label, qm.BAND_LABELS[q["negotiation_band"]]
+                             + (" (band edge)" if q.get("band_edge") else ""), key)
+            edges += bool(q.get("band_edge"))
+        self.assertGreater(edges, 0)
 
     def test_search_keys_and_the_deal_sheet_work_in_a_browser(self):
         """Drive the shipped page: the ask-bar, J and K across the whole map, adding to the deal

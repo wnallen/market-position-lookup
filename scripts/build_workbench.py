@@ -508,6 +508,8 @@ def shared_texts():
         "vendor_call_order": list(qm.VENDOR_CALL_ORDER),
         "vendor_no_quote": list(qm.VENDOR_NO_QUOTE),
         "reads": reads, "contra": contra,
+        "edge_reads": {posture: {band: text for (po, band), text in qm.EDGE_READS.items() if po == posture}
+                       for posture in ("ask", "resist")},
         "screen_reads": {posture: {band: text for (po, band), text in qm.SCREEN_FLOOR_READS.items() if po == posture}
                          for posture in ("ask", "resist")}, "conditional_say": cond,
         "framing": {f"{po}|{band}": v for (po, band), v in qm.FRAMING.items()},

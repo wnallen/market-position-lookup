@@ -5,6 +5,25 @@ figures that moved. The canonical current version is the one named in `SKILL.md`
 name two working files, `references/corpus-roadmap.md` and `references/corpus-candidates.md`,
 that were not published; `docs/corpus-candidates.md` carries their conclusions.
 
+- **v0.48.8** (2026-12-30) — the read agrees with the wording. No count, interval, gate, leverage
+  call or SAY / AVOID line moved; the index is untouched. The workbench page is rebuilt.
+
+  - Where an interval spans a framing line (BAND EDGE), the leverage call and the SAY / AVOID
+    lines used the band that concedes more and the NEGOTIATION READ used the point estimate's.
+    `query "audit rights" --context signed` (63.3%, interval 57.4%-68.8%) said the provision "may
+    honestly be described" as standard and, three lines on, to avoid the word. The read now
+    comes from the same band, with wording of its own for a figure at an edge (`EDGE_READS`).
+    The same holds for a floor whose interval reaches below a line.
+  - Reads that change, over every slice that states a figure: 388 of 2,473 for the party asking
+    (174 of them had licensed 'standard') and 427 of 2,473 for the party resisting.
+  - `--json`: `negotiation_read` and `postures.*.read` change with it; `negotiation_band` is
+    still the point estimate's band and `postures.*.framing_band` the band the words use.
+  - The workbench marks a band's name where the interval spans a framing line: "Standard (band
+    edge)", on the position's page, in the lists and in the copied note. The name is still the
+    point estimate's band, as `negotiation_band` is in `--json`, where `band_edge` says the same.
+  - Tests hold the read to the wording for every position, slice and side, on both sides of the
+    table, and run the page's own read in a browser against the engine's for every slice.
+
 - **v0.48.7** (2026-12-29) — the audit's informational notes, which closes it. No count, gate or
   call moved; the index is untouched. The workbench page is rebuilt.
 

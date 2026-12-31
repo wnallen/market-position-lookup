@@ -844,7 +844,9 @@ function calm(t) {
   out.push(t.slice(i)); return out;
 }
 function readText(s, posture) {
-  var t = (s.floor_kind === "screened" && T.screen_reads[posture][s.band]) || T.reads[posture][s.band];
+  var band = s.postures[posture].framing_band;  /* the band the leverage and the wording use */
+  var t = (band !== s.band && T.edge_reads[posture][band]) ||
+    (s.floor_kind === "screened" && T.screen_reads[posture][band]) || T.reads[posture][band];
   return s.contra ? t + " " + T.contra[posture] : t;
 }
 function framing(s, posture, conditional) {
@@ -1492,7 +1494,7 @@ function presenceBody(p, c, s) {
     x.not_applicable + " documents lack the underlying provision and are excluded. Quote this as a share of documents that have it, never of all documents."));
   if (s.band_edge) hero.appendChild(h("div", { class: "callout" }, h("b", null, "Band edge"),
     "The interval spans the " + pct(s.band_edge.line, 0) + " framing line, so the sample cannot separate “" + T.band_labels[s.band_edge.upper_band].toLowerCase() +
-    "” from “" + T.band_labels[s.band_edge.lower_band].toLowerCase() + "”. Leverage and wording below use the band that concedes more to the other side."));
+    "” from “" + T.band_labels[s.band_edge.lower_band].toLowerCase() + "”. The read, the leverage and the wording below use the band that concedes more to the other side."));
   var po = s.postures[st.posture], rd = readText(s, st.posture);
   hero.appendChild(h("div", { class: "verdict" }, levChip(po.leverage),
     h("p", { class: "read" }, calm(rd)),

@@ -257,6 +257,30 @@ class Gates(unittest.TestCase):
         self.assertEqual(qm.conservative_band(0.58, [0.52, 0.64], "resist"), "standard-ask")
         self.assertEqual(qm.posture_block(0.62, [0.55, 0.69], 0, "ask")["leverage"], "contested")
 
+    def test_read_agrees_with_the_wording(self):
+        """The read never licenses a word that the AVOID line of the same output forbids."""
+        steps = 0
+        for pid, p in IX["positions"].items():
+            if p["kind"] not in ("presence", "presence-nli"):
+                continue
+            for sn in p["strata"]:
+                q, _ = qm.build_query_payload(IX, pid, p, sn)
+                if "postures" not in q:
+                    continue
+                self.assertEqual(q["negotiation_read"], q["postures"]["ask"]["read"], f"{pid}/{sn}")
+                for posture, pb in q["postures"].items():
+                    where = f"{pid}/{sn}/{posture}"
+                    steps += pb["framing_band"] != q["negotiation_band"]
+                    if posture == "ask":
+                        self.assertEqual("May honestly be described" in pb["read"],
+                                         pb["framing_band"] == "standard-ask", where)
+                    elif pb["framing_band"] != "genuine-ask":
+                        self.assertNotIn("STRONG GROUND", pb["read"], where)
+        self.assertGreater(steps, 0)       # the index holds figures at a band edge
+        # the contradiction clause survives the step
+        self.assertIn("OPPOSITE", qm.framed_read(0.62, [0.55, 0.69], 0.2, "ask"))
+        self.assertNotIn("OPPOSITE", qm.framed_read(0.62, [0.55, 0.69], 0, "ask"))
+
     def test_counterparty_framing_has_no_figures(self):
         for f in qm.FRAMING.values():
             self.assertIsNone(re.search(r"\d|%|CUAD|MAUD|ContractNLI|corpus|Wilson", f["say"]), f["say"])

@@ -843,6 +843,11 @@ function calm(t) {
   t.replace(CAPS, function (w, at) { out.push(t.slice(i, at), h("b", null, cased(w, at, t))); i = at + w.length; return w; });
   out.push(t.slice(i)); return out;
 }
+/* The band's name. At a band edge the point estimate's band is not established, and the name says so. */
+function bandLabel(s) {
+  var l = T.band_labels[s.band] || "";
+  return l && s.band_edge ? l + " (band edge)" : l;
+}
 function readText(s, posture) {
   var band = s.postures[posture].framing_band;  /* the band the leverage and the wording use */
   var t = (band !== s.band && T.edge_reads[posture][band]) ||
@@ -1112,7 +1117,7 @@ function topicsFor(raw) {
 function figShort(p) {
   var s = p.strata.all, c = corpus(p);
   if (!s || s.gate !== "OK") return ["", "insufficient evidence"];
-  if (isPresence(p)) return [pct(prevOf(p, s).prev, 0), c.census ? "your book" : s.floor ? "at least (a floor)" : T.band_labels[s.band] || ""];
+  if (isPresence(p)) return [pct(prevOf(p, s).prev, 0), c.census ? "your book" : s.floor ? "at least (a floor)" : bandLabel(s)];
   if (p.kind === "distribution") return s.stats.n_parsed ? [num(s.stats.p50) + " " + s.stats.unit, "median"] : ["", "no parsed values"];
   return s.modal ? [s.modal.value, "most common form"] : ["", ""];
 }
@@ -1452,7 +1457,7 @@ function noteFor(p, c, s) {
   if (s.gate !== "OK") L.push("INSUFFICIENT EVIDENCE in this stratum: no market position can be stated.");
   else if (isPresence(p)) {
     var v = prevOf(p, s);
-    L.push((s.floor ? (s.floor_kind === "screened" ? "Found by a keyword screen (a FLOOR, not an estimate) in at least " : "Declared (a FLOOR, not an estimate) in at least ") : "Present in ") + pct(v.prev) + " (" + v.k + "/" + v.n + "), Wilson 95% CI " + pct(v.ci[0]) + " to " + pct(v.ci[1]) + ". " + T.band_labels[s.band] + "." +
+    L.push((s.floor ? (s.floor_kind === "screened" ? "Found by a keyword screen (a FLOOR, not an estimate) in at least " : "Declared (a FLOOR, not an estimate) in at least ") : "Present in ") + pct(v.prev) + " (" + v.k + "/" + v.n + "), Wilson 95% CI " + pct(v.ci[0]) + " to " + pct(v.ci[1]) + ". " + bandLabel(s) + "." +
       (s.stats.not_applicable ? " Conditional denominator: " + s.stats.not_applicable + " documents lack the underlying provision and are excluded." : "") +
       (s.stats.not_assessed ? " Coverage: " + s.stats.not_assessed + " documents not assessed for this field and excluded." : ""));
     if (p.kind === "presence-nli") L.push("Opposite position taken in " + pct(s.stats.contradicted / v.n) + "; silent in " + s.stats.silent + "/" + v.n + ".");
@@ -1482,7 +1487,7 @@ function presenceBody(p, c, s) {
   var out = [], v = prevOf(p, s), x = s.stats;
   var hero = h("div", { class: "hero" },
     h("div", { class: "fig" }, h("div", { class: "big num" }, pct(v.prev), h("small", null, s.floor ? "at least (a floor)" : "present")),
-      h("div", { class: "meta num" }, h("b", null, T.band_labels[s.band]), " · 95% CI " + pct(v.ci[0]) + " to " + pct(v.ci[1]), h("br"),
+      h("div", { class: "meta num" }, h("b", null, bandLabel(s)), " · 95% CI " + pct(v.ci[0]) + " to " + pct(v.ci[1]), h("br"),
         v.k + " of " + v.n + " documents · " + s.confidence.toLowerCase() + " confidence", c.vintage ? [h("br"), vintLine(c)] : null)),
     h("div", null, track(v, true), zones()));
   var ra = x.reader_adjusted || x.reader_adjusted_entailed;
@@ -1758,7 +1763,7 @@ function lensRow(o, me) {
   var c = corpus(o), s = o.strata.all, mid, right;
   if (!s || s.gate !== "OK") { mid = track(null); right = h("span", { class: "xv" }, h("small", null, "insufficient evidence")); }
   else if (isPresence(o)) { var v = prevOf(o, s); mid = track(v);
-    right = h("span", { class: "xv num" }, h("b", null, pct(v.prev)), h("small", null, s.floor ? "at least (a floor)" : T.band_labels[s.band] || "")); }
+    right = h("span", { class: "xv num" }, h("b", null, pct(v.prev)), h("small", null, s.floor ? "at least (a floor)" : bandLabel(s))); }
   else if (o.kind === "distribution") { mid = h("span", { class: "xw num" }, "middle half " + bandText(s.stats) + " " + s.stats.unit);
     right = h("span", { class: "xv num" }, h("b", null, num(s.stats.p50)), h("small", null, "median")); }
   else { mid = h("span", { class: "xw num" }, s.modal ? pct(s.modal.share, 0) + " of " + s.stats.n : "");

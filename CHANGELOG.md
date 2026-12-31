@@ -18,7 +18,11 @@ that were not published; `docs/corpus-candidates.md` carries their conclusions.
     (174 of them had licensed 'standard') and 427 of 2,473 for the party resisting.
   - `--json`: `negotiation_read` and `postures.*.read` change with it; `negotiation_band` is
     still the point estimate's band and `postures.*.framing_band` the band the words use.
-  - A test holds the read to the wording for every position, slice and side.
+  - The workbench marks a band's name where the interval spans a framing line: "Standard (band
+    edge)", on the position's page, in the lists and in the copied note. The name is still the
+    point estimate's band, as `negotiation_band` is in `--json`, where `band_edge` says the same.
+  - Tests hold the read to the wording for every position, slice and side, on both sides of the
+    table, and run the page's own read in a browser against the engine's for every slice.
 
 - **v0.48.7** (2026-12-29) — the audit's informational notes, which closes it. No count, gate or
   call moved; the index is untouched. The workbench page is rebuilt.

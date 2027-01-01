@@ -62,3 +62,24 @@ that vendor:
   break may be written as a single space.
 - `data_retrieval_days` is given only when the text states the period; otherwise leave the key
   out.
+
+## Clarification of `usage_data_rights` (2027-01-01, after the first and second readings; fixed before the re-reading it governs)
+
+The rule in the table is unchanged. Both readings had taken some clauses to meet it that do not,
+so what its words include is spelled out here:
+
+- **The data.** It must be data about the customer's use of the service (usage, telemetry,
+  performance, log or interaction data, by whatever name), or data derived from customer data
+  or from that use that is aggregated, anonymised, de-identified or otherwise stripped of who it
+  is about. A right to use customer data or content AS IT IS, to improve or develop the service
+  or to train models, is not this field, however wide the purpose; the terms may hold both, so
+  look for the other clause before answering `absent`.
+- **The purpose.** At least one purpose must be the vendor's own (improving or developing its
+  products, analytics, benchmarking, marketing, "any lawful purpose"). Providing, securing,
+  supporting or billing the service alone is not enough.
+- **Ownership.** Terms that say the vendor owns such data count, without a separate licence:
+  an owner may use what it owns.
+- **Scope.** A right that reaches only beta, early-access, trial or free use, or only feedback,
+  does not count for the paid business customer.
+- **The quote** must show the right, or the definition that carries it, on its own words: not a
+  neighbouring sentence, a heading or a fragment.

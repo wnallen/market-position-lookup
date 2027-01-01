@@ -14,6 +14,15 @@ cases:
   - {term: source code escrow, gate: LENSES, is: [cuad-source-code-escrow, edgar-ex10-source-code-escrow]}
   - {term: AI training on customer data, gate: OK, is: [vendor-customer-data-training]}
   - {term: price increase cap, gate: OK, is: [vendor-renewal-price-increase-cap]}
+  # read from vendors' main terms on 2027-01-01 (were known gaps)
+  - {term: overage fees, gate: OK, is: [vendor-overage-fees]}
+  - {term: who owns customer data, gate: OK, is: [vendor-customer-data-ownership]}
+  - {term: aggregated data, gate: OK, is: [vendor-usage-data-rights]}
+  - {term: feedback license, gate: OK, is: [vendor-feedback-licence]}
+  - {term: acceptable use policy, gate: OK, is: [vendor-acceptable-use-policy]}
+  - {term: data portability, gate: OK, is: [vendor-data-export-at-exit]}
+  - {term: data retention, gate: KNOWN_GAP, gap: data-return-deletion}
+  - {term: true-up, gate: KNOWN_GAP, gap: usage-commercials}
   - {term: limitation period for claims, gate: OK, is: [edgar-ex10-limitation-period]}
   - {term: standstill period, gate: OK, is: [edgar-nda-standstill-magnitude]}
   - {term: net 30 payment terms, gate: OK, is: [edgar-ex10-payment-period-magnitude]}

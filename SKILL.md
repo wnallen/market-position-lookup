@@ -539,7 +539,7 @@ engine prints this caveat automatically — do not strip it when summarizing.
 Read `references/rebuild-recipe.md` and run it in order: the six fragment builders, the merge,
 the twenty-two `build --into` splices (the merge writes only the fragments it is given, so they
 are part of every re-merge), then `validate`, the workbench build, `rebuild_check.py` and the
-tests. Expect 419 positions across 28 corpora. Bump the Version section below (mirrored in
+tests. Expect 426 positions across 28 corpora. Bump the Version section below (mirrored in
 `CHANGELOG.md`) on any release that changes shipped data, positions or engine behaviour.
 
 ## Integration notes
@@ -564,10 +564,11 @@ installed, skip its note and say plainly that the neighbouring job is outside th
 
 ## Version
 
-Canonical version for this skill: **v0.48.8**. `CHANGELOG.md` is the record of every
+Canonical version for this skill: **v0.49.0**. `CHANGELOG.md` is the record of every
 release (what changed, and the figures that moved) and must not contradict this line; read it
 there when the history matters, not here.
 
+- **v0.49.0** — 419 -> 426 positions across 28 corpora; no existing figure moved. Seven vendor positions read on 2027-01-01 from 121 of the 124 vendors' main terms (three could not be fetched as the agreement and are `unclear`), under `references/vendor-data-use-rubric.md`, fixed before any text was read: customer keeps its data (89%, 107/120), vendor may use usage or aggregated data (88%, 90/102), feedback licence (91%, 109/120), overage fees (48%, 49/103; enterprise 64%), a separate acceptable use policy (63%, 76/121), data export after termination (39%, 43/109; enterprise 59%), and the days allowed (gated: 29 stated periods). A blind second reading of 36 by a different model passed all six presence fields (97%-100% on 26-36 compared calls; two calls corrected); the period has 6 compared calls and is not checked. The gap `data-ownership-usage` is closed and three others are narrowed
 - **v0.48.8** — correction, no figure moved: at a BAND EDGE the NEGOTIATION READ now comes from the same conservative band as the LEVERAGE call and the SAY / AVOID lines, so it no longer says a provision may be called 'standard' where AVOID forbids the word; `negotiation_band` in `--json` is still the point estimate's band, and the workbench marks that band's name "(band edge)" where the interval spans a line
 - **v0.48.7** — hardening, no figure moved: `build_workbench.py` refuses to write a page built from an estate (the user's own book) anywhere inside the repository, not only over the shipped page; a .docx part with more than 3,000,000 elements is refused before it is parsed into memory; the workbench's issues box keeps at most 24,000 characters
 - **v0.48.6** — hardening, no figure moved: `prepare` leaves out text a .docx or web page marks as hidden and says how many pieces (`HIDDEN`); an NDA period not found in its quote is dropped like any other number; a reading that is not in its rubric's shape ends in one `FATAL` line; the workbench links only to https sources (nine `http://` source links are now plain text), escapes brackets in the Markdown sheet, and keeps a deal named `__proto__`; the maintainer's fetchers turn off curl's address globbing, count what is downloaded, time-limit the converters, and git runs nothing a clone's config names; CI installs by hash

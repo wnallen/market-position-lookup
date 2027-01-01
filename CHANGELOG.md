@@ -5,6 +5,51 @@ figures that moved. The canonical current version is the one named in `SKILL.md`
 name two working files, `references/corpus-roadmap.md` and `references/corpus-candidates.md`,
 that were not published; `docs/corpus-candidates.md` carries their conclusions.
 
+- **v0.49.0** (2027-01-01) — data, feedback and usage terms in vendor paper. 419 -> 426
+  positions across 28 corpora; no existing count, interval, gate or call moved.
+
+  - Seven vendor positions, read from each vendor's main terms alone under
+    `references/vendor-data-use-rubric.md` (fixed before any text was read; rules in
+    `scripts/vendor_data_use_terms.py`). Shares are of the terms that speak to the matter; a
+    matter left to an order form, a pricing page or a DPA is `unclear` and outside the n.
+
+    | Position | Present | Share (95% interval) | Unclear | Enterprise / self-serve |
+    |---|---|---|---|---|
+    | `vendor-customer-data-ownership` | 107 of 120 | 89.2% (82.3-93.6) | 4 | 88% / 90% |
+    | `vendor-usage-data-rights` | 90 of 102 | 88.2% (80.5-93.1) | 22 | 86% / 88% |
+    | `vendor-feedback-licence` | 109 of 120 | 90.8% (84.3-94.8) | 4 | 91% / 93% |
+    | `vendor-overage-fees` | 49 of 103 | 47.6% (38.2-57.1) | 21 | 64% / 35% |
+    | `vendor-acceptable-use-policy` | 76 of 121 | 62.8% (53.9-70.9) | 3 | 54% / 74% |
+    | `vendor-data-export-at-exit` | 43 of 109 | 39.5% (30.8-48.8) | 15 | 59% / 22% |
+
+    `vendor-data-retrieval-magnitude` (days to retrieve data after termination) is gated on
+    every slice: 29 of the 43 export rights state a period, one short of the gate. The values
+    are listed by vendor (22 at 30 days, 4 at 60, range 14 to 90).
+  - Text. The main terms were fetched again on 2027-01-01 (the texts are not kept in the
+    repository). 121 of the 124 vendors' terms were read; OVHcloud, WP Engine and Clio could not
+    be fetched as the agreement and carry `unclear` on all six. For 74 of the 121 the text read
+    is not the one the rest of the record rests on (the page had changed, or an archived copy
+    was read): each record's `data_use_terms` block names its text by SHA-256, and each
+    position's caveat gives the count. `data/vendor-text-manifest.yaml` is unchanged.
+  - Second reading. 36 of the 121 (seed 20270101) were read again, blind, by a different
+    model. The two readings differed on 2 compared calls; two adjudicators, apart, found both
+    for the second reading, and both records are corrected (DeepSeek's acceptable use policy,
+    Intercom's export right and the 30 days beside it). First-reading accuracy: ownership 35 of
+    35, usage data 28 of 28, feedback 35 of 35, overage 26 of 26, acceptable use 35 of 36,
+    export 30 of 31; all six pass the 90% rule. The period has 6 compared calls and is
+    `not-checked`. Readers and adjudicators are models: agreement in error is not detected.
+  - A data-use field that fails its second reading builds no position
+    (`build_index_vendor.py`); none failed. A correction that moves a call away from `present`
+    takes the period beside it (`vendor_second_reading.py correct`).
+  - Gaps. `data-ownership-usage` is closed. `usage-commercials` keeps usage limits and true-ups;
+    `data-return-deletion` keeps retention during the term and export formats;
+    `feedback-open-source` keeps open-source terms, moral rights and trade-mark licences.
+    Aliases, sides (`vendor-view.yaml`) and workbench topics cover the new positions.
+  - Later readings. A re-harvest carries the group and its block unchanged
+    (`vendor_reharvest.py`, rule added 2027-01-01); a record a tranche adds carries the six
+    fields `unclear` until this reading is run for it.
+  - Not done. Subprocessor flow-down and liability (a DPA reading) and usage limits stay gaps.
+
 - **v0.48.8** (2026-12-30) — the read agrees with the wording. No count, interval, gate, leverage
   call or SAY / AVOID line moved; the index is untouched. The workbench page is rebuilt.
 

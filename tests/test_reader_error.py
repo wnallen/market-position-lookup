@@ -176,7 +176,9 @@ class VendorSecondReading(unittest.TestCase):
         supp = [s for s in second if s.get("supplement") == v.SUPPLEMENT]
         dpa = [s for s in second if s.get("supplement") == v.DPA_SUPPLEMENT]
         term = [s for s in second if s.get("supplement") == v.TERM_SUPPLEMENT]
-        self.assertEqual(len(supp) + len(dpa) + len(term), sum(1 for s in second if s.get("supplement")))
+        data = [s for s in second if s.get("supplement") == v.DATA_SUPPLEMENT]
+        self.assertEqual(len(supp) + len(dpa) + len(term) + len(data),
+                         sum(1 for s in second if s.get("supplement")))
         sampled = {s["vendor"] for s in second if not s.get("supplement")}
         self.assertTrue(supp)
         self.assertFalse(sampled & {s["vendor"] for s in supp})
@@ -197,9 +199,18 @@ class VendorSecondReading(unittest.TestCase):
             self.assertTrue(v.scored(s, "audit_reports"))
             self.assertFalse(v.scored(s, "sla_uptime_pct"))
             self.assertFalse(v.scored(s, "liability_cap"))
+        # the data, feedback and usage reading (2027-01-01) scores its six fields and nothing else
+        if data:
+            self.assertEqual(shipped["data_use_reading"]["drawn"], len(data))
+        for s in data:
+            self.assertEqual(s["documents_read"], ["main"])
+            self.assertTrue(v.scored(s, "feedback_licence"))
+            self.assertFalse(v.scored(s, "liability_cap"))
+            self.assertFalse(v.scored(s, "audit_reports"))
         for s in second:
             if not s.get("supplement"):
                 self.assertFalse(v.scored(s, "audit_reports"))
+                self.assertFalse(v.scored(s, "feedback_licence"))
                 self.assertFalse(v.scored(s, "customer_termination_for_cause"))
                 self.assertFalse(v.scored(s, "cure_period_days"))
         for key in v.DPA_FIELDS:
@@ -222,8 +233,14 @@ class VendorSecondReading(unittest.TestCase):
                                  shipped["fields"][key]["compared"], key)
             else:
                 self.assertNotIn(key, shipped["fields"], key)
+        for key in v.DATA_FIELDS:
+            if data:
+                self.assertEqual(shipped["fields"][key]["compared_in_data_use_reading"],
+                                 shipped["fields"][key]["compared"], key)
+            else:
+                self.assertNotIn(key, shipped["fields"], key)
         for key, f in shipped["fields"].items():
-            if key not in v.DPA_FIELDS + v.TERM_FIELDS:
+            if key not in v.DPA_FIELDS + v.TERM_FIELDS + v.DATA_FIELDS:
                 self.assertFalse([k for k in f if k.endswith("_reading")], key)
         for s in supp:
             self.assertTrue(v.scored(s, "sla_uptime_pct"))

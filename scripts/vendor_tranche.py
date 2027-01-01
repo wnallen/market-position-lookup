@@ -358,6 +358,10 @@ def build_record(name, a, b, calls, docs, texts):
     rec["notes"] = ((new.get("notes") or "") + f" (Added {DATE}: first reading, corrected where both adjudicators "
                     "found for the second; data/vendor-tranche.yaml. Outside the seeded audits.)").strip()
     rec["fields"] = copy.deepcopy(new["fields"])
+    # a staged group this protocol's readers are not asked for (build_index_vendor.STAGED): every v2-assessed
+    # record carries it, `unclear` until scripts/vendor_data_use_terms.py reads the vendor's main terms
+    for name in biv.staged_fields("data"):
+        rec["fields"].setdefault(name, {"status": "unclear"})
     if docs[1:]:
         rec["supplements"] = [{"name": d["role"], "document": d["document"], "url": d["url"], "source": d["source"],
                                "read": DATE} for d in docs[1:]]

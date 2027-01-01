@@ -27,6 +27,9 @@ Rules fixed on 2027-01-01, before any terms were read for these fields:
     document is named for are found in it. A page that no longer holds the agreement (a
     refusal, a navigation page) fails that and is not read. The reader is given that document
     and nothing else.
+    Two texts are taken the way their records took them, because the plain fetch does not
+    return the agreement: Microsoft's, a .docx file, converted with pandoc; Ironclad's, lines
+    25-100 of a page that holds every one of its legal documents.
   * RECORD. `present` needs a quote found in the text read; a `present` whose quote is not
     found is recorded `unclear` and listed. `data_retrieval_days` is kept only beside a present
     `data_export_at_exit` whose quote states it (digits or words; months at 30 days), 0 to 365.

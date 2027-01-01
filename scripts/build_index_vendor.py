@@ -80,6 +80,14 @@ V2_PRESENCE_FIELDS = {
     "refund_on_termination_for_cause": ("Refund of prepaid fees when the customer terminates for breach",
                                         "term"),
     "vendor_termination_for_convenience": ("Vendor may terminate without cause", "term"),
+    # Data, feedback and usage terms (added 2027-01-01): read from the vendor's main terms alone,
+    # under references/vendor-data-use-rubric.md. A STAGED group like the termination terms.
+    "customer_data_ownership": ("Customer owns or keeps its rights in customer data", "data"),
+    "usage_data_rights": ("Vendor may use usage, aggregated or anonymised data for its own purposes", "data"),
+    "feedback_licence": ("Vendor may use the customer's feedback freely", "data"),
+    "overage_fees": ("Use beyond the purchased quantity is charged (overage fees)", "data"),
+    "acceptable_use_policy": ("Customer bound to a separate acceptable use policy", "data"),
+    "data_export_at_exit": ("Customer may retrieve or export its data after termination", "data"),
 }
 # Position ids that do not follow vendor-<field>: the derived ids would put 'termination for
 # cause' or 'termination for convenience' into a second position's id and make those queries
@@ -113,13 +121,22 @@ TERM_NUMERIC = {
                          "not a shorter one for non-payment; a period in months is counted at 30 days a "
                          "month, and an opportunity to cure with no stated period does not parse"),
 }
+DATA_NUMERIC = {
+    "data_retrieval_days": ("vendor-data-retrieval-magnitude", "days",
+                            "Time to retrieve customer data after termination — magnitude (days)",
+                            "data_export_at_exit",
+                            "that let the customer retrieve or export its data after termination; a period "
+                            "in months is counted at 30 days a month, and a right with no stated period "
+                            "does not parse"),
+}
 # numbers read with a field group: group -> (table, what was read, largest value in days)
-NUMERIC_GROUPS = {"dpa": (DPA_NUMERIC, "DPAs", 3650), "term": (TERM_NUMERIC, "main terms", 365)}
+NUMERIC_GROUPS = {"dpa": (DPA_NUMERIC, "DPAs", 3650), "term": (TERM_NUMERIC, "main terms", 365),
+                  "data": (DATA_NUMERIC, "main terms", 365)}
 # Field groups read after the rest of the record, each recorded with its own block on the record.
 # A record carries a staged group whole or not at all; once one record carries it every
 # v2-assessed record must (read, or `unclear` where the text was not read), and only then does
 # the builder emit the group's positions. Records without it validate and build as before.
-STAGED = {"term": "termination_terms"}
+STAGED = {"term": "termination_terms", "data": "data_use_terms"}
 CONDITION_TEXT = {
     "ai": ("Of AI providers' public customer terms (vendors whose product is not an AI "
            "product are excluded as not applicable): "),
@@ -130,6 +147,9 @@ CONDITION_TEXT = {
             "own text. "),
     "term": ("Of vendors whose main terms were read for termination rights (a record whose main terms "
              "were not read is unclear): the main terms' own text. "),
+    "data": ("Of vendors whose main terms were read for data, feedback and usage terms (a record whose "
+             "main terms were not read is unclear; so is a matter the main terms leave to a document "
+             "that was not read): the main terms' own text. "),
 }
 # a field whose denominator is narrower than its group's (its hypothesis uses this text instead)
 FIELD_CONDITION_TEXT = {
@@ -314,6 +334,8 @@ def validate(records):
                              "customer_termination_for_cause (a termination-for-breach clause exists)")
                 elif na:
                     fail(f"{v}.{fname}: not-applicable is not a valid status for this field")
+            if cond == "data" and na:
+                fail(f"{v}.{fname}: not-applicable is not a valid status for this field")
             if cond is None and na:
                 fail(f"{v}.{fname}: not-applicable is not a valid status for this field")
         for table, _, most in NUMERIC_GROUPS.values():
@@ -564,6 +586,8 @@ OWN_READINGS = {
     "dpa": ("dpa_reading", "the vendor's DPA alone", "DPAs read", "dpas_read"),
     "termination": ("termination_reading", "the vendor's main terms alone, read for termination rights",
                     "main terms read for them", "main_terms_read"),
+    "data_use": ("data_use_reading", "the vendor's main terms alone, read for data, feedback and usage terms",
+                 "main terms read for them", "main_terms_read"),
 }
 
 
@@ -869,7 +893,8 @@ def build(corpus_path, out_path):
             sys.exit(f"FATAL: the second reading failed {audit['failed']}; a failed field is withheld "
                      "from rates (scripts/vendor_second_reading.py) and this builder does not yet "
                      "know how to withhold one")
-        field_of = {slug: fname for table in (NUMERIC_FIELDS, V2_NUMERIC, SLA_NUMERIC, DPA_NUMERIC, TERM_NUMERIC)
+        field_of = {slug: fname for table in (NUMERIC_FIELDS, V2_NUMERIC, SLA_NUMERIC, DPA_NUMERIC, TERM_NUMERIC,
+                                                  DATA_NUMERIC)
                     for fname, (slug, *_) in table.items()}
         field_of.update({pid: fname for fname, pid in POSITION_IDS.items()})
         for pid, p in positions.items():

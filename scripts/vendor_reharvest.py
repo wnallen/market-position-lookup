@@ -127,6 +127,16 @@ are unchanged:
     reported. Calls that move are listed under `refreshed` with the batch. A field the rules
     would move outside what may be written stops the apply. The ground is spent once used.
 
+Added on 2027-01-01 with the data, feedback and usage terms (scripts/vendor_data_use_terms.py),
+before any re-harvest ran with them on the record. The rules above are unchanged:
+
+  * A GROUP READ IN A PASS OF ITS OWN AFTER THESE RULES. The readers here are asked for the
+    fields listed under READERS and no others. The data, feedback and usage fields, the period
+    that hangs on them and the `data_use_terms` block are carried from the old record exactly as
+    they stand, with the block's own read date, text and SHA-256. They then rest on an earlier
+    text than the rest of the record: the block says which, and the index counts such records in
+    those positions' caveat. Reading them again is a run of scripts/vendor_data_use_terms.py.
+
     python3 scripts/vendor_reharvest.py prepare --store DIR --run DIR [--second] [--batch N]
     python3 scripts/vendor_reharvest.py collect --run DIR --model NAME [--second] [--batch N]
     python3 scripts/vendor_reharvest.py docket --store DIR --run DIR [--batch N]
@@ -179,6 +189,8 @@ DPA_NUMBERS, TERM_NUMBERS = dict(dpa.NUMBERS), dict(term.NUMBERS)
 GROUP_OF = {**{k: "dpa" for k in DPA_PRESENCE + list(DPA_NUMBERS)},
             **{k: "term" for k in TERM_PRESENCE + list(TERM_NUMBERS)}}
 BLOCK = {"dpa": "dpa_terms", "term": biv.STAGED["term"]}
+# staged groups read in a pass of their own after these rules were fixed: carried, never re-read here
+CARRIED_GROUPS = ("data",)
 ROLE_OF_GROUP = {"dpa": "dpa", "term": "main"}
 # base numbers: field -> (parent presence field, lowest, highest, whole number?)
 BASE_NUMBERS = {"renewal_notice_days": ("auto_renewal", 0, 3650, True),
@@ -1265,6 +1277,20 @@ def apply(store, corpus_path=None, manifest_path=None, path=None, batch=1):
                 if old.get(blk):
                     rec[blk]["replaces"] = copy.deepcopy(old[blk])
                     rec[blk]["replaces"].pop("replaces", None)
+        # a group the re-harvest's readers are not asked for stays as it was read, on its own date and text
+        for g in CARRIED_GROUPS:
+            blk = biv.STAGED[g]
+            keys = biv.staged_fields(g) + list(biv.NUMERIC_GROUPS[g][0])
+            for k in keys:
+                rec["fields"].pop(k, None)
+                if k in old["fields"]:
+                    rec["fields"][k] = copy.deepcopy(old["fields"][k])
+            rec.pop(blk, None)
+            if old.get(blk):
+                rec[blk] = copy.deepcopy(old[blk])
+                if not base_confirmed:
+                    note[f"{blk}_kept"] = (f"not read by the re-harvest: kept as read on {old[blk].get('read')} "
+                                           "from the text its block names")
         part = {"fields": rec["fields"], "ai_product": rec["ai_product"]}
         settle(part, list(sha), groups=tuple(g for g in ("dpa", "term") if ROLE_OF_GROUP[g] not in nf))
         if "main" not in sha:
@@ -1501,7 +1527,8 @@ def _compare_with(rec, a, b, keys=None):
 
 _ORDER = ["vendor", "document", "url", "source", "harvested", "first_harvested", "truncated", "document_date",
           "governing_law", "segment", "ai_product", "segment_reason", "v2_assessed", "v2_basis", "supplements",
-          "notes", "fields", "sla_document", "dpa_terms", "termination_terms", "corrected", "refreshed"]
+          "notes", "fields", "sla_document", "dpa_terms", "termination_terms", "data_use_terms", "corrected",
+          "refreshed"]
 
 
 def _order(rec):

@@ -224,6 +224,92 @@ class VendorCorpus(unittest.TestCase):
                 self.assertEqual(f["cure_period"]["status"], "present", n)
                 self.assertTrue(0 <= f["cure_period_days"] <= 365, n)
 
+    def test_data_use_group_is_staged(self):
+        """The data, feedback and usage terms (rules of 2027-01-01) are read from the main terms
+        alone, as fetched that day: every v2-assessed record carries the six fields or none does,
+        a record whose terms were not read is unclear throughout, the period stands only beside
+        a present export right, and the positions are in the index exactly when the fields are."""
+        sys.path.insert(0, SCRIPTS)
+        import build_index_vendor as biv
+        group = biv.staged_fields("data")
+        self.assertEqual(group, ["customer_data_ownership", "usage_data_rights", "feedback_licence",
+                                 "overage_fees", "acceptable_use_policy", "data_export_at_exit"])
+        with open(os.path.join(ROOT, "data", "vendor-reader-audit.json")) as f:
+            failed = set(json.load(f)["failed"])
+        carried = [v for v in self.recs if group[0] in v["fields"]]
+        self.assertIn(len(carried), (0, sum(1 for v in self.recs if v.get("v2_assessed"))))
+        for k in group:
+            self.assertEqual(biv.pid_of(k) in P, bool(carried) and k not in failed, k)
+        for num, spec in biv.DATA_NUMERIC.items():
+            self.assertEqual(spec[0] in P, bool(carried) and not {num, spec[3]} & failed, num)
+        for v in self.recs:
+            n, f = v["vendor"], v["fields"]
+            self.assertEqual({k in f for k in group}, {bool(carried)}, n)
+            block = v.get("data_use_terms")
+            if not carried:
+                self.assertIsNone(block, n)
+                self.assertNotIn("data_retrieval_days", f, n)
+                continue
+            if not block:                      # not read: unclear throughout, and no period
+                self.assertEqual({f[k]["status"] for k in group}, {"unclear"}, n)
+                self.assertNotIn("data_retrieval_days", f, n)
+                continue
+            self.assertRegex(block["sha256"], r"^[0-9a-f]{64}$", n)
+            self.assertTrue(block["read"] and block["reader"] and block["source"], n)
+            for k in group:
+                self.assertIn(f[k]["status"], ("present", "absent", "unclear"), f"{n}.{k}")
+                if f[k]["status"] == "present":
+                    self.assertEqual(f[k].get("quote_source"), "main", f"{n}.{k}")
+                    self.assertGreaterEqual(len(f[k]["quote"]), 40, f"{n}.{k}")
+            if "data_retrieval_days" in f:
+                self.assertEqual(f["data_export_at_exit"]["status"], "present", n)
+                self.assertTrue(0 <= f["data_retrieval_days"] <= 365, n)
+        if carried:
+            read = sum(1 for v in self.recs if v.get("data_use_terms"))
+            for k in group:
+                if biv.pid_of(k) in P:
+                    p = P[biv.pid_of(k)]
+                    self.assertIn(f"of the {read} read", p["caveat"], k)
+                    self.assertNotIn("added after the second reading was drawn", p["caveat"], k)
+                    a = p["strata"]["all"]
+                    self.assertEqual(a["n"] + a["unclear_excluded"], len(carried), k)
+
+    def test_a_failed_data_use_field_builds_no_position(self):
+        """A data, feedback or usage field that fails its second reading is withheld with the
+        period that hangs on it; every other figure stays; a failure anywhere else stops the build."""
+        import shutil
+        sys.path.insert(0, SCRIPTS)
+        import build_index_vendor as biv
+        if "data_export_at_exit" not in self.recs[0]["fields"]:
+            self.skipTest("the corpus does not carry the data-use fields")
+        with tempfile.TemporaryDirectory() as tmp:
+            for name in os.listdir(os.path.join(ROOT, "data")):
+                if name.startswith("vendor-"):
+                    shutil.copy(os.path.join(ROOT, "data", name), tmp)
+            apath = os.path.join(tmp, "vendor-reader-audit.json")
+            with open(apath) as f:
+                audit = json.load(f)
+            shipped = set(audit["failed"])
+
+            def built(failed):
+                audit["failed"] = sorted(failed)
+                with open(apath, "w") as f:
+                    json.dump(audit, f)
+                out = os.path.join(tmp, "v.yaml")
+                with contextlib.redirect_stdout(io.StringIO()):
+                    biv.build(os.path.join(tmp, "vendor-corpus.yaml"), out)
+                with open(out) as f:
+                    return yaml.safe_load(f)["positions"]
+            whole = built(shipped)
+            less = built(shipped | {"data_export_at_exit"})
+            self.assertEqual(set(whole) - set(less),
+                             {"vendor-data-export-at-exit", "vendor-data-retrieval-magnitude"} & set(whole))
+            self.assertTrue(set(whole) - set(less))
+            for pid, p in less.items():
+                self.assertEqual(p["strata"], whole[pid]["strata"], pid)
+            with self.assertRaises(SystemExit):
+                built(shipped | {"liability_cap"})
+
     def test_termination_positions_appear_with_the_fields(self):
         """On a copy of the corpus given the termination fields (invented answers), the builder
         adds the five positions and leaves every other figure as it was; a partial group, a

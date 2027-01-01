@@ -145,6 +145,8 @@ class VendorSecondReading(unittest.TestCase):
         for key in ("fields", "passed", "failed", "not_checked", "corrections", "unresolved"):
             self.assertEqual(again[key], shipped[key], key)
         self.assertEqual(shipped["failed"], [])
+        # failed on 2027-01-01 and passed a fresh check of the corrected records the same day
+        self.assertEqual(shipped["passed_on_fresh_check"], ["usage_data_rights"])
         for f in shipped["fields"].values():
             if f["status"] == "passed":
                 self.assertGreaterEqual(f["compared"], v.MIN_COMPARED)
@@ -163,7 +165,8 @@ class VendorSecondReading(unittest.TestCase):
             self.assertIn("MODEL-READ", p["caveat"], pid)
             if "reader_check" in p:
                 field = shipped["fields"]
-                self.assertIn(p["reader_check"]["status"], ("passed", "not-checked"), pid)
+                self.assertIn(p["reader_check"]["status"], ("passed-on-fresh-check",)
+                          if pid == "vendor-usage-data-rights" else ("passed", "not-checked"), pid)
                 self.assertTrue(any(f["compared"] == p["reader_check"]["compared"] for f in field.values()))
 
 
@@ -176,7 +179,9 @@ class VendorSecondReading(unittest.TestCase):
         supp = [s for s in second if s.get("supplement") == v.SUPPLEMENT]
         dpa = [s for s in second if s.get("supplement") == v.DPA_SUPPLEMENT]
         term = [s for s in second if s.get("supplement") == v.TERM_SUPPLEMENT]
-        self.assertEqual(len(supp) + len(dpa) + len(term), sum(1 for s in second if s.get("supplement")))
+        data = [s for s in second if s.get("supplement") == v.DATA_SUPPLEMENT]
+        self.assertEqual(len(supp) + len(dpa) + len(term) + len(data),
+                         sum(1 for s in second if s.get("supplement")))
         sampled = {s["vendor"] for s in second if not s.get("supplement")}
         self.assertTrue(supp)
         self.assertFalse(sampled & {s["vendor"] for s in supp})
@@ -197,9 +202,18 @@ class VendorSecondReading(unittest.TestCase):
             self.assertTrue(v.scored(s, "audit_reports"))
             self.assertFalse(v.scored(s, "sla_uptime_pct"))
             self.assertFalse(v.scored(s, "liability_cap"))
+        # the data, feedback and usage reading (2027-01-01) scores its six fields and nothing else
+        if data:
+            self.assertEqual(shipped["data_use_reading"]["drawn"], len(data))
+        for s in data:
+            self.assertEqual(s["documents_read"], ["main"])
+            self.assertTrue(v.scored(s, "feedback_licence"))
+            self.assertFalse(v.scored(s, "liability_cap"))
+            self.assertFalse(v.scored(s, "audit_reports"))
         for s in second:
             if not s.get("supplement"):
                 self.assertFalse(v.scored(s, "audit_reports"))
+                self.assertFalse(v.scored(s, "feedback_licence"))
                 self.assertFalse(v.scored(s, "customer_termination_for_cause"))
                 self.assertFalse(v.scored(s, "cure_period_days"))
         for key in v.DPA_FIELDS:
@@ -222,8 +236,14 @@ class VendorSecondReading(unittest.TestCase):
                                  shipped["fields"][key]["compared"], key)
             else:
                 self.assertNotIn(key, shipped["fields"], key)
+        for key in v.DATA_FIELDS:
+            if data:
+                self.assertEqual(shipped["fields"][key]["compared_in_data_use_reading"],
+                                 shipped["fields"][key]["compared"], key)
+            else:
+                self.assertNotIn(key, shipped["fields"], key)
         for key, f in shipped["fields"].items():
-            if key not in v.DPA_FIELDS + v.TERM_FIELDS:
+            if key not in v.DPA_FIELDS + v.TERM_FIELDS + v.DATA_FIELDS:
                 self.assertFalse([k for k in f if k.endswith("_reading")], key)
         for s in supp:
             self.assertTrue(v.scored(s, "sla_uptime_pct"))
@@ -237,6 +257,94 @@ class VendorSecondReading(unittest.TestCase):
         self.assertEqual(settled, {(u["vendor"], u["field"]) for u in shipped["unresolved"]
                                    if u.get("settled_for") == "second"})
         self.assertFalse(settled & {(c["vendor"], c["field"]) for c in shipped["corrections"]})
+    def test_a_call_both_readings_got_wrong_counts_against_the_field(self):
+        """Rule of 2027-01-01: a later reading corrects the record, and the call it found wrong
+        stays in the compared calls. Dropping it would raise the accuracy of the reading at fault."""
+        import vendor_second_reading as v
+        reread = v.load(v.ADJUDICATION)["rereadings"]
+        moved = {(c["vendor"], c["field"]): c for c in reread if c["corrected_to"] != c["first_reading_was"]}
+        records = {r["vendor"]: r for r in v.load(v.CORPUS)["vendors"]}
+        second = {s["vendor"]: s for s in v.load(v.SECOND)["readings"] if s.get("supplement") == "data-use"}
+        import vendor_usage_check as u
+        since = {c["vendor"] for c in u.corrections()}      # corrected again by the fresh check
+        for c in reread:
+            self.assertTrue(c["reason"], c["vendor"])
+            if c["vendor"] in since:
+                continue
+            self.assertEqual(records[c["vendor"]]["fields"][c["field"]]["status"], c["corrected_to"], c["vendor"])
+        for (vendor, field), c in moved.items():
+            if vendor in since:
+                continue
+            self.assertIn({"field": field, "was": c["first_reading_was"]},
+                          [{k: m[k] for k in ("field", "was")} for m in records[vendor]["corrected"]])
+        f = v.audit()["fields"]["usage_data_rights"]
+        wrong = [k for k in moved if k[0] in second
+                 and second[k[0]]["fields"][k[1]]["status"] == moved[k]["first_reading_was"]]
+        self.assertEqual((f["compared"], f["readings_agreed"], f["agreed_in_error"]), (28, 28, len(wrong)))
+        self.assertEqual(f["first_reading_accuracy"], round((28 - len(wrong)) / 28, 4))
+        self.assertLess(f["first_reading_accuracy"], v.PASS_ACCURACY)
+        self.assertEqual(f["status"], "passed-on-fresh-check")
+
+    def test_the_fresh_usage_data_check_follows_its_rules(self):
+        """scripts/vendor_usage_check.py: the seeded draw, every difference adjudicated twice, and
+        the score counts a present-or-absent call the reader found unclear."""
+        import vendor_usage_check as u
+        import vendor_second_reading as v
+        chk = v.load(u.CHECK)
+        replaced = {r["vendor"] for r in chk["replaced"]}
+        drawn = [n for n in u.order() if n not in replaced][:u.DRAWN]
+        self.assertEqual({c["vendor"] for c in chk["calls"]}, set(drawn))
+        records = {r["vendor"]: r for r in v.load(v.CORPUS)["vendors"]}
+        for c in chk["calls"]:
+            self.assertEqual(c["sha256"], records[c["vendor"]]["data_use_terms"]["sha256"], c["vendor"])
+            differs = c["reader"]["answer"] != c["record"]
+            self.assertEqual("a" in c and "b" in c, differs, c["vendor"])
+            now = c["a"]["answer"] if u.outcome(c) == "reader" else c["record"]
+            self.assertEqual(records[c["vendor"]]["fields"][u.FIELD]["status"], now, c["vendor"])
+        s = u.score()
+        self.assertEqual((s["scored"], s["status"]), (24, "passed"))
+        self.assertEqual(s["agreed"] + s["resolved_for_record"] + s["resolved_for_reader"] + s["unresolved"],
+                         s["scored"])
+        call = {"record": "present", "reader": {"answer": "unclear"}}
+        self.assertEqual(u.outcome(call), "unresolved")
+        self.assertEqual(u.outcome({**call, "a": {"answer": "unclear"}, "b": {"answer": "unclear"}}), "reader")
+        self.assertEqual(u.outcome({**call, "a": {"answer": "present"}, "b": {"answer": "present"}}), "record")
+        self.assertEqual(u.outcome({**call, "a": {"answer": "absent"}, "b": {"answer": "absent"}}), "unresolved")
+
+    def test_data_use_answers_are_checked_against_the_text(self):
+        """scripts/vendor_data_use_terms.py (rules of 2027-01-01): a quote must be in the text, a
+        quote copied from a markdown copy is matched by its link's words, the period must be
+        stated in its quote, and no status but present, absent or unclear is kept."""
+        import ota_sync
+        import vendor_data_use_terms as d
+        text = ("You retain all right, title and interest in Customer Data. You must comply with our "
+                "[Acceptable Use Policy](https://example.com/aup) at all times. For thirty (30) days after "
+                "termination we will make Customer Data available to you for export.")
+        nt = ota_sync.norm(text)
+        raw = {"fields": {
+            "customer_data_ownership": {"status": "present",
+                                        "quote": "You retain all right, title and interest in Customer Data"},
+            "usage_data_rights": {"status": "not-applicable"},
+            "feedback_licence": {"status": "absent"},
+            "overage_fees": {"status": "present", "quote": "a quote that is not in the text at all"},
+            "acceptable_use_policy": {"status": "present", "quote": "You must comply with our [Acceptable Use "
+                                      "Policy](https://example.com/aup) at all times"},
+            "data_export_at_exit": {"status": "present", "quote": "For thirty (30) days after termination we "
+                                    "will make Customer Data available to you for export"}},
+            "data_retrieval_days": 30}
+        raw["fields"]["data_retrieval_days"] = 30
+        out, bad = d.clean(raw, nt)
+        self.assertEqual(bad, ["usage_data_rights", "overage_fees"])
+        self.assertEqual(out["acceptable_use_policy"]["quote"],
+                         "You must comply with our Acceptable Use Policy at all times")
+        self.assertEqual((out["data_retrieval_days"], out["data_export_at_exit"]["quote_source"]), (30, "main"))
+        raw["fields"]["data_retrieval_days"] = 60               # not what the quote says
+        out, bad = d.clean(raw, nt)
+        self.assertNotIn("data_retrieval_days", out)
+        self.assertEqual(bad[-1], "data_retrieval_days")
+        raw["fields"]["data_export_at_exit"] = {"status": "absent"}
+        self.assertNotIn("data_retrieval_days", d.clean(raw, nt)[0])
+
     def test_termination_answers_are_checked_against_the_text(self):
         """scripts/vendor_termination_terms.py (rules of 2026-12-06): a quote must be in the text,
         the period must be stated in its quote, and the refund follows the cause right."""

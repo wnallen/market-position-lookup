@@ -107,6 +107,25 @@
    "claude-sonnet (Agent model \"sonnet\")"
   ]
  },
+ "data_use_reading": {
+  "what": "the data, feedback and usage terms (field set of 2027-01-01) are read from each vendor's main terms alone; a seeded draw of those texts was read a second time, blind, under references/vendor-data-use-rubric.md, and scores the fields listed and nothing else",
+  "vendors": 36,
+  "fields": [
+   "customer_data_ownership",
+   "usage_data_rights",
+   "feedback_licence",
+   "overage_fees",
+   "acceptable_use_policy",
+   "data_export_at_exit",
+   "data_retrieval_days"
+  ],
+  "seed": 20270101,
+  "drawn": 36,
+  "main_terms_read": 121,
+  "second_reader": [
+   "claude-sonnet (Agent model \"sonnet\")"
+  ]
+ },
  "pass_rule": "first-reading accuracy of at least 0.9 on at least 15 compared calls; unresolved differences count against; a failed field is withheld from rates",
  "limits": [
   "Not expert labels. Two model readings that agree in error are not detected, so accuracy is an upper bound.",
@@ -115,6 +134,7 @@
   "A page fetched for the check may differ from the page first read; vendors whose quotes were not found in the fetched text were replaced."
  ],
  "passed": [
+  "acceptable_use_policy",
   "ai_product",
   "arbitration",
   "audit_reports",
@@ -128,16 +148,20 @@
   "cure_period",
   "cure_period_days",
   "customer_audit_right",
+  "customer_data_ownership",
   "customer_data_training",
   "customer_termination_for_cause",
   "customer_tfc",
   "data_deletion_at_exit",
+  "data_export_at_exit",
   "dpa_available",
+  "feedback_licence",
   "liability_cap",
   "liability_supercap",
   "model_deprecation_notice",
   "output_ip_indemnity",
   "output_ownership",
+  "overage_fees",
   "publicity_rights",
   "refund_on_termination_for_cause",
   "renewal_notice_days",
@@ -160,7 +184,11 @@
  ],
  "failed": [],
  "not_checked": [
-  "data_deletion_days"
+  "data_deletion_days",
+  "data_retrieval_days"
+ ],
+ "passed_on_fresh_check": [
+  "usage_data_rights"
  ],
  "fields": {
   "liability_cap": {
@@ -783,6 +811,160 @@
    "compared_in_termination_reading": 36,
    "status": "passed"
   },
+  "customer_data_ownership": {
+   "compared": 35,
+   "readings_agreed": 35,
+   "agreement": 1.0,
+   "agreement_wilson95": [
+    0.9011,
+    1.0
+   ],
+   "resolved_for_first": 0,
+   "resolved_for_second": 0,
+   "unresolved": 0,
+   "first_reading_accuracy": 1.0,
+   "accuracy_wilson95": [
+    0.9011,
+    1.0
+   ],
+   "both_present": 30,
+   "both_absent": 5,
+   "not_compared_unclear_or_na": 1,
+   "compared_in_data_use_reading": 35,
+   "status": "passed"
+  },
+  "usage_data_rights": {
+   "compared": 28,
+   "readings_agreed": 28,
+   "agreement": 1.0,
+   "agreement_wilson95": [
+    0.8794,
+    1.0
+   ],
+   "resolved_for_first": 0,
+   "resolved_for_second": 0,
+   "unresolved": 0,
+   "agreed_in_error": 6,
+   "first_reading_accuracy": 0.7857,
+   "accuracy_wilson95": [
+    0.6046,
+    0.8979
+   ],
+   "both_present": 27,
+   "both_absent": 1,
+   "not_compared_unclear_or_na": 8,
+   "compared_in_data_use_reading": 28,
+   "status": "passed-on-fresh-check",
+   "fresh_check": {
+    "read": "2027-01-01",
+    "seed": 20270102,
+    "drawn": 36,
+    "scored": 24,
+    "agreed": 23,
+    "resolved_for_record": 0,
+    "resolved_for_reader": 1,
+    "unresolved": 0,
+    "accuracy": 0.9583,
+    "accuracy_wilson95": [
+     0.7976,
+     0.9926
+    ],
+    "record_unclear": 12,
+    "record_unclear_corrected": 1,
+    "record_unclear_unresolved": 0,
+    "second_reader": "claude-sonnet (Agent model \"sonnet\")",
+    "adjudicators": "claude-opus (Agent, default model)",
+    "status": "passed"
+   }
+  },
+  "feedback_licence": {
+   "compared": 35,
+   "readings_agreed": 35,
+   "agreement": 1.0,
+   "agreement_wilson95": [
+    0.9011,
+    1.0
+   ],
+   "resolved_for_first": 0,
+   "resolved_for_second": 0,
+   "unresolved": 0,
+   "first_reading_accuracy": 1.0,
+   "accuracy_wilson95": [
+    0.9011,
+    1.0
+   ],
+   "both_present": 31,
+   "both_absent": 4,
+   "not_compared_unclear_or_na": 1,
+   "compared_in_data_use_reading": 35,
+   "status": "passed"
+  },
+  "overage_fees": {
+   "compared": 26,
+   "readings_agreed": 26,
+   "agreement": 1.0,
+   "agreement_wilson95": [
+    0.8713,
+    1.0
+   ],
+   "resolved_for_first": 0,
+   "resolved_for_second": 0,
+   "unresolved": 0,
+   "first_reading_accuracy": 1.0,
+   "accuracy_wilson95": [
+    0.8713,
+    1.0
+   ],
+   "both_present": 12,
+   "both_absent": 14,
+   "not_compared_unclear_or_na": 10,
+   "compared_in_data_use_reading": 26,
+   "status": "passed"
+  },
+  "acceptable_use_policy": {
+   "compared": 36,
+   "readings_agreed": 35,
+   "agreement": 0.9722,
+   "agreement_wilson95": [
+    0.8583,
+    0.9951
+   ],
+   "resolved_for_first": 0,
+   "resolved_for_second": 1,
+   "unresolved": 0,
+   "first_reading_accuracy": 0.9722,
+   "accuracy_wilson95": [
+    0.8583,
+    0.9951
+   ],
+   "both_present": 23,
+   "both_absent": 12,
+   "not_compared_unclear_or_na": 0,
+   "compared_in_data_use_reading": 36,
+   "status": "passed"
+  },
+  "data_export_at_exit": {
+   "compared": 31,
+   "readings_agreed": 30,
+   "agreement": 0.9677,
+   "agreement_wilson95": [
+    0.8381,
+    0.9943
+   ],
+   "resolved_for_first": 0,
+   "resolved_for_second": 1,
+   "unresolved": 0,
+   "first_reading_accuracy": 0.9677,
+   "accuracy_wilson95": [
+    0.8381,
+    0.9943
+   ],
+   "both_present": 10,
+   "both_absent": 20,
+   "not_compared_unclear_or_na": 5,
+   "compared_in_data_use_reading": 31,
+   "status": "passed"
+  },
   "sla_termination_right": {
    "compared": 35,
    "readings_agreed": 35,
@@ -1050,6 +1232,25 @@
    ],
    "compared_in_termination_reading": 24,
    "status": "passed"
+  },
+  "data_retrieval_days": {
+   "compared": 6,
+   "readings_agreed": 6,
+   "agreement": 1.0,
+   "agreement_wilson95": [
+    0.6097,
+    1.0
+   ],
+   "resolved_for_first": 0,
+   "resolved_for_second": 0,
+   "unresolved": 0,
+   "first_reading_accuracy": 1.0,
+   "accuracy_wilson95": [
+    0.6097,
+    1.0
+   ],
+   "compared_in_data_use_reading": 6,
+   "status": "not-checked"
   }
  },
  "corrections": [
@@ -1080,6 +1281,18 @@
   {
    "vendor": "Runway",
    "field": "audit_reports",
+   "first_reading_was": "present",
+   "corrected_to": "absent"
+  },
+  {
+   "vendor": "DeepSeek",
+   "field": "acceptable_use_policy",
+   "first_reading_was": "present",
+   "corrected_to": "absent"
+  },
+  {
+   "vendor": "Intercom",
+   "field": "data_export_at_exit",
    "first_reading_was": "present",
    "corrected_to": "absent"
   },
@@ -1175,10 +1388,10 @@
   }
  ],
  "texts": {
-  "records": 113,
-  "text_verified": 113,
-  "quotes_found": 1273,
-  "quotes_checked": 1275
+  "records": 124,
+  "text_verified": 124,
+  "quotes_found": 1475,
+  "quotes_checked": 1477
  },
  "absent_screen": {
   "records": 104,

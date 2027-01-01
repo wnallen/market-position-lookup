@@ -952,7 +952,7 @@ class KnownGaps(unittest.TestCase):
 
     def test_registry_is_well_formed(self):
         gaps = qm.load_gaps()
-        self.assertGreaterEqual(len(gaps), 15)
+        self.assertGreaterEqual(len(gaps), 14)     # data ownership and usage data closed on 2027-01-01
         ids = [g["id"] for g in gaps]
         self.assertEqual(len(ids), len(set(ids)))
         phrases = [qm._norm(ph) for g in gaps for ph in g["phrases"]]
@@ -980,7 +980,8 @@ class KnownGaps(unittest.TestCase):
         self.assertIn("vendor-warranty-disclaimer", out)   # named as a neighbour only
         self.assertNotIn("%", out)
         self.assertNotIn("POSITION", out)
-        rc, out = run("query", "overage fees", "--json")
+        # whether overage is charged is read in vendor terms since 2027-01-01; the limit is still a gap
+        rc, out = run("query", "usage limits", "--json")
         d = json.loads(out)
         self.assertEqual((rc, d["gate"], d["known_gap"]["id"]), (2, "NO_MATCH", "usage-commercials"))
         self.assertFalse(FIGURE_KEYS & set(d))
@@ -1005,6 +1006,11 @@ class KnownGaps(unittest.TestCase):
         self.assertGreater(len(qm.resolve(IX, "indemnity")), 2)
         self.assertEqual(qm.resolve(IX, "indemnity cap amount"), [])
         self.assertEqual(qm.resolve(IX, "penetration test rights"), [])
+        # overage fees, data ownership and the feedback licence are read in vendor terms since 2027-01-01
+        self.assertEqual(qm.resolve(IX, "overage fees"), ["vendor-overage-fees"])
+        self.assertEqual(qm.resolve(IX, "data ownership"), ["vendor-customer-data-ownership"])
+        self.assertEqual(qm.resolve(IX, "feedback licence"), ["vendor-feedback-licence"])
+        self.assertEqual(qm.resolve(IX, "data retention"), [])
         # a customer's security audit right is read in vendor DPAs since 2026-12-05: no longer a gap
         self.assertEqual(qm.resolve(IX, "security audit rights"),
                          ["vendor-customer-audit-right", "edgar-tech-security-audit-right"])

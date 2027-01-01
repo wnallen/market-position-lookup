@@ -225,6 +225,30 @@ group. A seeded draw of 36 of the texts read (seed 20261206) is read a second ti
 different model and scored by `scripts/vendor_second_reading.py` on these fields and nothing
 else; a sample reading never scores them.
 
+### Data, feedback and usage terms (rules fixed 2027-01-01)
+
+Six status fields and one number, read from the vendor's main terms alone under
+`references/vendor-data-use-rubric.md`: `customer_data_ownership`, `usage_data_rights`,
+`feedback_licence`, `overage_fees`, `acceptable_use_policy`, `data_export_at_exit`, and
+`data_retrieval_days`. The group is staged like the termination group: no record carries it
+until `scripts/vendor_data_use_terms.py collect` has run, and from then on every `v2_assessed`
+record carries all six (`unclear` where the main terms were not read); none is ever
+`not-applicable`. A matter the main terms leave to another document (an order form, a pricing
+page, a DPA) is `unclear`, not `absent`. The period is kept only beside a `present`
+`data_export_at_exit` whose quote states it (months at 30 days, 0 to 365). The record's
+`data_use_terms` block says which text was read and when (source and SHA-256): the terms were
+fetched again on the day of the reading, so the block's text can be later than the text the
+rest of the record rests on, and each position's caveat counts the records where it is. A
+re-harvest carries the group and its block unchanged (`scripts/vendor_reharvest.py`); a record
+a tranche adds carries the six fields `unclear` until this reading is run for it. A seeded
+draw of 36 of the texts read (seed 20270101) is read a second time, blind, by a different
+model and scored by `scripts/vendor_second_reading.py` on these fields and nothing else. A
+field that fails that reading builds no position. `usage_data_rights` failed: 20 records whose
+quote did not show the right were re-read on 2027-01-01 under the rubric's clarification (`reread`),
+13 were corrected, and 6 of the 28 calls the two readings had agreed on were wrong. A fresh check of
+the corrected records (`scripts/vendor_usage_check.py`: 36 drawn, seed 20270102, 23 of 24 calls stood)
+passed, and the position is built.
+
 ### Second readings beyond the sample (2026-12-05)
 
 The 36-vendor sample left six fields with too few compared calls (`sla_uptime_pct`,

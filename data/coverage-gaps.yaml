@@ -19,14 +19,17 @@
 gaps:
   # --- money ---
   - id: usage-commercials
-    title: Usage limits, overages, true-ups and acceptable use
-    phrases: [usage limits, usage limit, overage, overage fees, true-up,
-      acceptable use, acceptable use policy, aup]
-    why: Not labelled by any bundled corpus.
-    related: [cuad-volume-restriction, cuad-minimum-commitment, vendor-suspension-right]
-    related_note: Volume restrictions and minimum commitments are CUAD's nearest labels (filed
-      commercial contracts, not SaaS usage tiers); the suspension right is the usual remedy
-      for an acceptable-use breach, not the policy itself.
+    title: Usage limits and true-ups
+    phrases: [usage limits, usage limit, true-up]
+    why: Vendors' published terms are read for whether use beyond the purchased quantity is
+      charged and whether the customer is bound to a separate acceptable use policy; those are
+      counted. No lens reads the limits themselves, the overage rate or how a true-up is run.
+    related: [vendor-overage-fees, vendor-acceptable-use-policy, cuad-volume-restriction,
+      cuad-minimum-commitment]
+    related_note: Whether overage is charged and whether a separate acceptable use policy binds
+      the customer, in vendors' published terms - not the limit, the rate or the true-up. Volume
+      restrictions and minimum commitments are CUAD's nearest labels (filed commercial contracts,
+      not SaaS usage tiers).
 
   # --- liability and indemnity ---
   - id: indemnity-cap-amount
@@ -79,27 +82,21 @@ gaps:
     related_note: Advance notice of a new subprocessor and the customer's right to object, in
       vendors' published DPAs.
   - id: data-return-deletion
-    title: Return, export and deletion of customer data
-    phrases: [data retention, data portability, data export, data retrieval]
-    why: The vendor DPA reading and the signed technology agreements record a duty to return
-      or delete the customer's data at exit; no lens reads export formats, retrieval windows
-      or retention during the term.
-    related: [vendor-data-deletion-at-exit, vendor-data-deletion-magnitude,
-      edgar-tech-data-return-deletion, edgar-tech-data-deletion-magnitude, nda-16, nda-20,
-      cuad-post-termination-services]
-    related_note: Deletion or return of data at exit in vendors' published DPAs and in signed
-      technology agreements. The
-      NDA positions concern confidential information exchanged under an NDA
-      (return or destroy; retained copies), not customer data in a hosted service;
-      post-termination services is transition assistance generally.
-  - id: data-ownership-usage
-    title: Ownership of customer data; usage, aggregated and anonymised data
-    phrases: [data ownership, ownership of data, usage data, aggregated data,
-      anonymized data, anonymised data, de-identified data, telemetry]
-    why: The vendor rubric records model training on customer content and ownership of AI
-      output, not ownership of customer data or the vendor's rights in usage data.
-    related: [vendor-customer-data-training, vendor-output-ownership]
-    related_note: Training on customer content and ownership of AI output only.
+    title: Data retention during the term and export formats
+    phrases: [data retention, data export format, export format]
+    why: The vendor DPA reading and the signed technology agreements record a duty to return or
+      delete the customer's data at exit, and vendors' main terms are read for a right to retrieve
+      or export it after termination and for how long; no lens reads export formats or
+      retention during the term.
+    related: [vendor-data-export-at-exit, vendor-data-retrieval-magnitude,
+      vendor-data-deletion-at-exit, vendor-data-deletion-magnitude,
+      edgar-tech-data-return-deletion, edgar-tech-data-deletion-magnitude, nda-16, nda-20]
+    related_note: Retrieval or export after termination in vendors' main terms, and deletion or
+      return at exit in their DPAs and in signed technology agreements - not the format, and
+      not retention while the agreement runs. The NDA positions concern confidential
+      information exchanged under an NDA (return or destroy; retained copies), not customer
+      data in a hosted service.
+
   - id: privacy-regimes
     title: Privacy terms under named regimes (HIPAA, personal data generally)
     phrases: [personal data, personal information, privacy, hipaa, baa,
@@ -144,12 +141,14 @@ gaps:
 
   # --- confidentiality and IP ---
   - id: feedback-open-source
-    title: Feedback licences, open-source terms, moral rights and trade-mark licences
-    phrases: [feedback, feedback license, feedback licence, open source, copyleft,
-      moral rights, trademark license, trademark licence, trade mark licence]
-    why: Not CUAD categories and not fields in the vendor rubric.
-    related: [cuad-license-grant, cuad-ip-ownership-assignment]
-    related_note: Licence grants and IP assignment generally.
+    title: Open-source terms, moral rights and trade-mark licences
+    phrases: [open source, copyleft, moral rights, trademark license, trademark licence,
+      trade mark licence]
+    why: Not CUAD categories and not fields in the vendor rubric. (A vendor's right to use the
+      customer's feedback is read and counted; see vendor-feedback-licence.)
+    related: [cuad-license-grant, cuad-ip-ownership-assignment, vendor-feedback-licence]
+    related_note: Licence grants and IP assignment generally; the feedback licence is the
+      vendor's right to use suggestions, not an open-source or trade-mark term.
 
   # --- compliance ---
   - id: compliance-regimes

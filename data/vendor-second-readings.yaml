@@ -12,6 +12,36 @@ vendors: 36
 status_values: present (quote found in the text read) / absent / unclear / not-applicable; null = marked present
   but the quote was not found, so not counted
 readings:
+- vendor: 37signals
+  read: '2027-01-01'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  documents_read:
+  - main
+  segment: null
+  ai_product: null
+  fields:
+    customer_data_ownership:
+      status: present
+      quote: You give us a limited license to use the content posted by you and your users in order to provide the
+        Services to you, but we claim no ownership rights over those materials. All materials you submit to the
+        Services remain yours.
+      quote_source: main
+    usage_data_rights:
+      status: unclear
+    feedback_licence:
+      status: absent
+    overage_fees:
+      status: absent
+    acceptable_use_policy:
+      status: absent
+    data_export_at_exit:
+      status: absent
+  quotes_not_found: []
+  supplement: data-use
+  texts_read:
+  - role: main
+    source: vendor page as it stood on 2027-01-01 (http, html)
+    sha256: 07e5895ba5ad7c891a660d1a49815cb8b11d6155b397fccf4b43823a4ea63d21
 - vendor: AI21 Labs
   read: '2026-12-06'
   reader_model: claude-sonnet (Agent model "sonnet")
@@ -403,6 +433,49 @@ readings:
     sla_uptime_pct: 99.9
   quotes_not_found: []
 - vendor: Asana
+  read: '2027-01-01'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  documents_read:
+  - main
+  segment: null
+  ai_product: null
+  fields:
+    customer_data_ownership:
+      status: present
+      quote: As between the parties, Customer and its licensors will retain all right, title, and interest in and
+        to all intellectual property rights in Customer Data.
+      quote_source: main
+    usage_data_rights:
+      status: present
+      quote: right to use, host, store, backup, transmit, and display Customer Data solely to (a) provide and support
+        the Services and (b) improve the Services as long as (i) such data is used in accordance with Section 6
+        (Confidentiality) of this Agreement
+      quote_source: main
+    feedback_licence:
+      status: present
+      quote: Asana may use such feedback for any purpose without any compensation or obligation to Customer provided
+        such use does not violate Section 6
+      quote_source: main
+    overage_fees:
+      status: present
+      quote: Asana reserves the right to invoice Customer for the excessive increments of End Users and other capacity
+        units on a pro rata basis for the remaining period in Customer’s then-current subscription.
+      quote_source: main
+    acceptable_use_policy:
+      status: absent
+    data_export_at_exit:
+      status: present
+      quote: Asana will make Customer Data available to Customer for export as long as Asana receives written notice
+        within thirty (30) days after the effective date of expiration or termination from Customer.
+      quote_source: main
+    data_retrieval_days: 30
+  quotes_not_found: []
+  supplement: data-use
+  texts_read:
+  - role: main
+    source: vendor page as it stood on 2027-01-01 (http, html)
+    sha256: 80bbfd425281c28d9134595e3a5ef39fa42f0138aa7b4fc6375b06194f521aad
+- vendor: Asana
   read: '2026-12-05'
   reader_model: claude-opus (Agent model "opus")
   documents_read:
@@ -757,6 +830,36 @@ readings:
     source: vendor page as it stood on 2026-12-05 (http, html)
     sha256: cfff8b8091f1f6faa22f776d89b98c17ed21a56b89090827ae2880f4d7da0369
 - vendor: Better Stack
+  read: '2027-01-01'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  documents_read:
+  - main
+  segment: null
+  ai_product: null
+  fields:
+    customer_data_ownership:
+      status: absent
+    usage_data_rights:
+      status: unclear
+    feedback_licence:
+      status: present
+      quote: If you give feedback on the Website, for example recommendations for improvements or features, such
+        feedback will be deemed non-confidential and non-proprietary, and implementation of that feedback is owned
+        by Better Stack
+      quote_source: main
+    overage_fees:
+      status: unclear
+    acceptable_use_policy:
+      status: absent
+    data_export_at_exit:
+      status: unclear
+  quotes_not_found: []
+  supplement: data-use
+  texts_read:
+  - role: main
+    source: Open Terms Archive snapshot OpenTermsArchive/contrib-versions@376e82b5c59f
+    sha256: f5ccb576461cdbd8c589aa650f5862d621f8038218ce5826c7ae9d81c61080a0
+- vendor: Better Stack
   read: '2026-12-05'
   reader_model: claude-opus (Agent model "opus")
   documents_read:
@@ -784,6 +887,32 @@ readings:
   - role: dpa
     source: vendor page as it stood on 2026-12-05 (http, html)
     sha256: b8024a48686ce08338c02f8be31103011d6ee490d58ac250ca8dd117aee276a0
+- vendor: Bitwarden
+  read: '2027-01-01'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  documents_read:
+  - main
+  segment: null
+  ai_product: null
+  fields:
+    customer_data_ownership:
+      status: absent
+    usage_data_rights:
+      status: unclear
+    feedback_licence:
+      status: absent
+    overage_fees:
+      status: absent
+    acceptable_use_policy:
+      status: absent
+    data_export_at_exit:
+      status: absent
+  quotes_not_found: []
+  supplement: data-use
+  texts_read:
+  - role: main
+    source: Open Terms Archive snapshot OpenTermsArchive/contrib-versions@9997fecf922a
+    sha256: f01d802425dd07b7dc5f321858f2053e9534a03906c6affc5bbcca671a347e82
 - vendor: Cerebras
   read: '2026-12-04'
   reader_model: claude-opus (Agent model "opus")
@@ -853,6 +982,43 @@ readings:
     cap_lookback_months: 12
   quotes_not_found: []
 - vendor: Cerebras
+  read: '2027-01-01'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  documents_read:
+  - main
+  segment: null
+  ai_product: null
+  fields:
+    customer_data_ownership:
+      status: present
+      quote: is governed by the Third-Party Model Terms, and as between you and Cerebras, Cerebras claims no ownership
+        rights over the User Content.
+      quote_source: main
+    usage_data_rights:
+      status: present
+      quote: We may use, maintain or process the Usage Data or any portion thereof for any lawful purpose, including
+        without limitation to (a) provide and maintain the Service; (b) improve our products and services (including
+        the Service);
+      quote_source: main
+    feedback_licence:
+      status: present
+      quote: We are free to use the Feedback and any ideas, know-how, concepts, techniques or other intellectual
+        property contained in the feedback, without providing any attribution or compensation to you or to any third
+        party, for any purpose whatsoever.
+      quote_source: main
+    overage_fees:
+      status: absent
+    acceptable_use_policy:
+      status: absent
+    data_export_at_exit:
+      status: absent
+  quotes_not_found: []
+  supplement: data-use
+  texts_read:
+  - role: main
+    source: vendor page as it stood on 2027-01-01 (http, html)
+    sha256: 0f649b34cfff02a7d59f9e9262c967df1747348585480ef1c29d0d2ea7a33660
+- vendor: Cerebras
   read: '2026-12-06'
   reader_model: claude-sonnet (Agent model "sonnet")
   documents_read:
@@ -918,6 +1084,44 @@ readings:
   - role: dpa
     source: vendor page as it stood on 2026-12-05 (http, html)
     sha256: c14c8d0fe1af36bd5e479a85d871855ae12570f9c07a4db289986698878c9e14
+- vendor: Cognition (Windsurf)
+  read: '2027-01-01'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  documents_read:
+  - main
+  segment: null
+  ai_product: null
+  fields:
+    customer_data_ownership:
+      status: present
+      quote: You own all right, title, and interest, including all intellectual property rights, in and to Customer
+        Data, including Outputs to the fullest extent permitted by applicable law.
+      quote_source: main
+    usage_data_rights:
+      status: present
+      quote: Cognition reserves the right to collect, analyze, and utilize Usage Data for operational, analytical,
+        and improvement purposes.
+      quote_source: main
+    feedback_licence:
+      status: present
+      quote: suggestions, or similar feedback (collectively with any error, problem or defect reports submitted
+        by you and Authorized Users in accordance herewith, “Feedback”), Cognition is free to use such Feedback
+      quote_source: main
+    overage_fees:
+      status: absent
+    acceptable_use_policy:
+      status: present
+      quote: Your use of the Services is subject to Cognition's Acceptable Use Policy (“AUP”), available at cognition.ai/aup
+        or such other URL as Cognition may designate.
+      quote_source: main
+    data_export_at_exit:
+      status: absent
+  quotes_not_found: []
+  supplement: data-use
+  texts_read:
+  - role: main
+    source: Open Terms Archive snapshot OpenTermsArchive/genai-versions@5d9dba2b6b73
+    sha256: 57ee48a1f2e3f1c42023d4042e2d40bfa9bca6031138c5f89c36eb5c501d9595
 - vendor: Cohere
   read: '2026-12-05'
   reader_model: claude-opus (Agent model "opus")
@@ -1132,6 +1336,43 @@ readings:
       value: not-addressed
     cap_basis: fees-paid
   quotes_not_found: []
+- vendor: Copy.ai
+  read: '2027-01-01'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  documents_read:
+  - main
+  segment: null
+  ai_product: null
+  fields:
+    customer_data_ownership:
+      status: present
+      quote: Copy.AI does not claim any ownership rights in any User Content and nothing in these Terms will be
+        deemed to restrict any rights that you
+      quote_source: main
+    usage_data_rights:
+      status: present
+      quote: publicly display, and publicly perform your User Content in connection with Copy.AI, its licensors,
+        and their affiliate providing, operating, securing, and improving their services.
+      quote_source: main
+    feedback_licence:
+      status: present
+      quote: If you choose to submit Feedback, you agree that we are free to use it without any restriction or compensation
+        to you.
+      quote_source: main
+    overage_fees:
+      status: absent
+    acceptable_use_policy:
+      status: present
+      quote: (including the use and sharing of Generated Content) by following the OpenAI API Usage Guidelines.
+      quote_source: main
+    data_export_at_exit:
+      status: absent
+  quotes_not_found: []
+  supplement: data-use
+  texts_read:
+  - role: main
+    source: Open Terms Archive snapshot OpenTermsArchive/genai-versions@5eee6f3b7757
+    sha256: 4868ddc3f94867cab6b450e8d843b9ea1f63ec875bc5fd401bf56870d0c4afc2
 - vendor: Copy.ai
   read: '2026-12-06'
   reader_model: claude-sonnet (Agent model "sonnet")
@@ -1404,6 +1645,44 @@ readings:
     cap_lookback_months: 12
     breach_notification_hours: 72
   quotes_not_found: []
+- vendor: Databricks
+  read: '2027-01-01'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  documents_read:
+  - main
+  segment: null
+  ai_product: null
+  fields:
+    customer_data_ownership:
+      status: present
+      quote: Ownership by Customer. As between Customer and Databricks, Customer retains all right, title and interest
+        in and to the Customer Content and Customer Materials.
+      quote_source: main
+    usage_data_rights:
+      status: present
+      quote: Notwithstanding anything to the contrary in the Agreement, Databricks may collect and use Usage Data
+        to develop, improve, operate, and support its products and services.
+      quote_source: main
+    feedback_licence:
+      status: present
+      quote: If Customer chooses to provide Feedback, Databricks may incorporate or otherwise use such Feedback
+        in connection with the Databricks products and services without restriction or obligation to Customer.
+      quote_source: main
+    overage_fees:
+      status: unclear
+    acceptable_use_policy:
+      status: present
+      quote: violate the Acceptable Use Policy or use the Databricks Services in violation of applicable laws and
+        government regulations;
+      quote_source: main
+    data_export_at_exit:
+      status: absent
+  quotes_not_found: []
+  supplement: data-use
+  texts_read:
+  - role: main
+    source: vendor page as it stood on 2027-01-01 (http, html)
+    sha256: a8efbb1f0b147f689c9a73bdc8da5b32306a91a9b9b83bee7bcfc8e587a9635f
 - vendor: Datadog
   read: '2026-12-04'
   reader_model: claude-opus (Agent model "opus")
@@ -1531,6 +1810,45 @@ readings:
     source: vendor page as it stood on 2026-12-05 (http, html)
     sha256: e7ab193b9cb347d5d4963b693059cd72e84b31945fabc160084220ec2a9f9d70
 - vendor: Deepgram
+  read: '2027-01-01'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  documents_read:
+  - main
+  segment: null
+  ai_product: null
+  fields:
+    customer_data_ownership:
+      status: present
+      quote: Customer owns and retains all right, title, and interest in and to the Content, Training Data, and
+        the Output
+      quote_source: main
+    usage_data_rights:
+      status: present
+      quote: “AI Data” means information and data created by means of Deepgram’s use of machine learning tools and
+        human resources to enhance the Software, create Trained Model(s), and develop and improve its products and
+        services.
+      quote_source: main
+    feedback_licence:
+      status: present
+      quote: Additionally, Deepgram owns any feedback or suggestions provided by Customer to Deepgram with respect
+        to the Software.
+      quote_source: main
+    overage_fees:
+      status: present
+      quote: the amount Committed Funds allocable to such period by more than 15%, then Deepgram may invoice Customer
+        for its actual usage of the Software during such period at the rates set forth on the rate tables
+      quote_source: main
+    acceptable_use_policy:
+      status: absent
+    data_export_at_exit:
+      status: absent
+  quotes_not_found: []
+  supplement: data-use
+  texts_read:
+  - role: main
+    source: vendor page as it stood on 2027-01-01 (http, pdf)
+    sha256: f413acdfbd659956cdea4b07d2018f05ed8dcf99331d7f44f012074ff61e3e83
+- vendor: Deepgram
   read: '2026-12-06'
   reader_model: claude-sonnet (Agent model "sonnet")
   documents_read:
@@ -1561,6 +1879,35 @@ readings:
   - role: main
     source: vendor page as it stood on 2026-12-05 (http, pdf)
     sha256: f413acdfbd659956cdea4b07d2018f05ed8dcf99331d7f44f012074ff61e3e83
+- vendor: DeepSeek
+  read: '2027-01-01'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  documents_read:
+  - main
+  segment: null
+  ai_product: null
+  fields:
+    customer_data_ownership:
+      status: present
+      quote: (1) You retain any rights, title, and interests—if any—in the Inputs you submit; (2) We assign any
+        rights, title, and interests—if any—in the Outputs of the Services to you;
+      quote_source: main
+    usage_data_rights:
+      status: unclear
+    feedback_licence:
+      status: absent
+    overage_fees:
+      status: absent
+    acceptable_use_policy:
+      status: absent
+    data_export_at_exit:
+      status: absent
+  quotes_not_found: []
+  supplement: data-use
+  texts_read:
+  - role: main
+    source: Open Terms Archive snapshot OpenTermsArchive/genai-versions@a916ac6b52d3
+    sha256: 3a99f46105587f31c6ae6264454efdf988bf3850744a64a049142dcfe6c45331
 - vendor: DocuSign
   read: '2026-12-04'
   reader_model: claude-opus (Agent model "opus")
@@ -2003,6 +2350,44 @@ readings:
     source: vendor page as it stood on 2026-12-05 (http, html)
     sha256: 94cefc23cdaf3217d25fc74393a1199effda40da766d26bbcd82b2568cc42794
 - vendor: Evernote
+  read: '2027-01-01'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  documents_read:
+  - main
+  segment: null
+  ai_product: null
+  fields:
+    customer_data_ownership:
+      status: present
+      quote: You retain copyright and any other rights you already held in your Content before you submitted, posted,
+        or displayed it on or through the Evernote Service.
+      quote_source: main
+    usage_data_rights:
+      status: present
+      quote: Any feedback and other information provided by you or derived by us in connection with the Early Access
+        Services may be used by us to improve or enhance the Evernote Service
+      quote_source: main
+    feedback_licence:
+      status: present
+      quote: we will be entitled to use or disclose (or choose not to use or disclose) such Contributions for any
+        purpose, in any way
+      quote_source: main
+    overage_fees:
+      status: unclear
+    acceptable_use_policy:
+      status: present
+      quote: to grant the rights granted to us under these Terms; and (2) your Content complies with our User Guidelines
+        and these Terms.
+      quote_source: main
+    data_export_at_exit:
+      status: absent
+  quotes_not_found: []
+  supplement: data-use
+  texts_read:
+  - role: main
+    source: Open Terms Archive snapshot OpenTermsArchive/contrib-versions@52e7584ae1ba
+    sha256: f849948870b6b6e991ba183c865b9b2c4e350d26c07dba589a325d6bd702a6a3
+- vendor: Evernote
   read: '2026-12-06'
   reader_model: claude-sonnet (Agent model "sonnet")
   documents_read:
@@ -2137,6 +2522,53 @@ readings:
   - role: dpa
     source: vendor page as it stood on 2026-12-05 (http, html)
     sha256: 8847388c7911f41d7ee594aebc7512cd98503b336d98103cb0539ef21968f1ca
+- vendor: GitHub
+  read: '2027-01-01'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  documents_read:
+  - main
+  segment: null
+  ai_product: null
+  fields:
+    customer_data_ownership:
+      status: present
+      quote: You own Your Content. If you post Content you did not create, you are responsible for ensuring you
+        have the right to post it and for complying with any applicable licenses.
+      quote_source: main
+    usage_data_rights:
+      status: present
+      quote: You grant GitHub and our Affiliates the right to store, host, archive, parse, display, and make copies
+        of Your Content as necessary to provide, develop, and improve the Service, including by training AI Features
+      quote_source: main
+    feedback_licence:
+      status: present
+      quote: GitHub will have a royalty-free, fully paid-up, worldwide, transferable, sub-licensable, irrevocable
+        and perpetual license to implement, use, modify, commercially exploit and/or incorporate the Feedback into
+        our products, services, and documentation.
+      quote_source: main
+    overage_fees:
+      status: present
+      quote: If you choose to use paid Service features beyond the quantity included in your plan, you pay for those
+        Service features based on your actual usage in the preceding month.
+      quote_source: main
+    acceptable_use_policy:
+      status: present
+      quote: You agree that you will not under any circumstances violate our Acceptable Use Policies or Community
+        Guidelines.
+      quote_source: main
+    data_export_at_exit:
+      status: present
+      quote: Upon request, we will make a reasonable effort to provide an Account owner with a copy of your lawful,
+        non-infringing Account contents after Account cancellation, termination, or downgrade. You must make this
+        request within 90 days of cancellation, termination, or downgrade.
+      quote_source: main
+    data_retrieval_days: 90
+  quotes_not_found: []
+  supplement: data-use
+  texts_read:
+  - role: main
+    source: Open Terms Archive snapshot OpenTermsArchive/contrib-versions@77a83311f3d9
+    sha256: 14b536828beda20fe63b445f113b740add2d9175171e06025bec2f9849646b6f
 - vendor: GitLab
   read: '2026-12-05'
   reader_model: claude-opus (Agent model "opus")
@@ -2247,6 +2679,35 @@ readings:
   - role: main
     source: vendor page as it stood on 2026-12-05 (http, html)
     sha256: 4d94beafd7bf3ee1da301c3bcd7e317ea53d95d7accc23cc0ed704a9599eafeb
+- vendor: Google (Gemini API)
+  read: '2027-01-01'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  documents_read:
+  - main
+  segment: null
+  ai_product: null
+  fields:
+    customer_data_ownership:
+      status: unclear
+    usage_data_rights:
+      status: unclear
+    feedback_licence:
+      status: unclear
+    overage_fees:
+      status: unclear
+    acceptable_use_policy:
+      status: present
+      quote: section in the API Terms, you must comply with our Prohibited Use Policy, which provides additional
+        details about appropriate conduct when using the Services.
+      quote_source: main
+    data_export_at_exit:
+      status: unclear
+  quotes_not_found: []
+  supplement: data-use
+  texts_read:
+  - role: main
+    source: vendor page as it stood on 2027-01-01 (http, text)
+    sha256: 497c234d42c4755bf06e3ced9c61b123e0643f4e8305bd43c4fde89f0b0a9dc7
 - vendor: Google (Gemini API)
   read: '2026-12-05'
   reader_model: claude-opus (Agent model "opus")
@@ -2736,6 +3197,89 @@ readings:
     cap_basis: fees-lookback
     cap_lookback_months: 12
   quotes_not_found: []
+- vendor: Hygraph
+  read: '2027-01-01'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  documents_read:
+  - main
+  segment: null
+  ai_product: null
+  fields:
+    customer_data_ownership:
+      status: present
+      quote: Hygraph claims no ownership or control over any Content or Application. You retain copyright and any
+        other rights you already hold in the Content and/or
+      quote_source: main
+    usage_data_rights:
+      status: unclear
+    feedback_licence:
+      status: present
+      quote: that we are free to use the Idea without any additional compensation to you, and/or to disclose the
+        Idea on
+      quote_source: main
+    overage_fees:
+      status: present
+      quote: the Hygraph Services are provided to you without charge up to certain limits. Usage over this limit
+        requires your purchase of
+      quote_source: main
+    acceptable_use_policy:
+      status: present
+      quote: You agree to comply with the Hygraph Acceptable Use Policy available at acceptable use policy (the
+        "Acceptable Use Policy") which is incorporated herein by
+      quote_source: main
+    data_export_at_exit:
+      status: present
+      quote: provided that if we terminate your account, we will provide you a reasonable opportunity to retrieve
+        your Content and Application(s).
+      quote_source: main
+  quotes_not_found: []
+  supplement: data-use
+  texts_read:
+  - role: main
+    source: Open Terms Archive snapshot OpenTermsArchive/contrib-versions@ca8f43a7a457
+    sha256: 0b7813e647d1bf89e9e2b1ec26bf9ca429f1359a0d20098c22a53029b439f51b
+- vendor: Intercom
+  read: '2027-01-01'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  documents_read:
+  - main
+  segment: null
+  ai_product: null
+  fields:
+    customer_data_ownership:
+      status: present
+      quote: As between the parties, Customer will retain all of Customer's Intellectual Property Rights in and
+        to the Customer Data.
+      quote_source: main
+    usage_data_rights:
+      status: present
+      quote: (“Anonymized Data”) to analyze, improve, support and operate our Services during and after the term
+        of this Agreement, and Customer agrees that Intercom is permitted to de-identify or anonymize Customer Data
+        to use for the aforementioned purposes.
+      quote_source: main
+    feedback_licence:
+      status: present
+      quote: Intercom may freely use or exploit Feedback in connection with the Intercom Technology.
+      quote_source: main
+    overage_fees:
+      status: present
+      quote: if Customer's actual usage exceeds Customer's contracted usage quantity (i.e., overages), Customer
+        will be charged for such additional amounts calculated based on published list pricing and/or applicable
+        unit price set forth in the Order Form
+      quote_source: main
+    acceptable_use_policy:
+      status: present
+      quote: “AUP” means Intercom's Acceptable Use Policy, available at https://intercom.com/acceptable-use-policy
+        or a successor URL, incorporated into these terms by this reference.
+      quote_source: main
+    data_export_at_exit:
+      status: absent
+  quotes_not_found: []
+  supplement: data-use
+  texts_read:
+  - role: main
+    source: vendor page as it stood on 2027-01-01 (http, html)
+    sha256: 4db7f07b4c00bde179e51fe9636e72ee4c6d858860139b11e2f7621355ee30c6
 - vendor: Intric
   read: '2026-12-04'
   reader_model: claude-opus (Agent model "opus")
@@ -2816,6 +3360,45 @@ readings:
     sla_uptime_pct: 99.5
     sla_max_credit_pct: 100
   quotes_not_found: []
+- vendor: Intric
+  read: '2027-01-01'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  documents_read:
+  - main
+  segment: null
+  ai_product: null
+  fields:
+    customer_data_ownership:
+      status: present
+      quote: The Customer retains all right, title, and interest in and to all Customer Data submitted to or generated
+        through the Services.
+      quote_source: main
+    usage_data_rights:
+      status: present
+      quote: Intric may use Metadata in an aggregated and anonymised form that does not allow identification of
+        the Customer, its End-Users or any other individual, for the purpose of improving and developing the Services.
+      quote_source: main
+    feedback_licence:
+      status: present
+      quote: Any feedback, comments, ideas, improvements or suggestions (Feedback) provided by the Customer or End-User
+        to Intric with respect to the Services shall remain the sole and exclusive property of Intric.
+      quote_source: main
+    overage_fees:
+      status: unclear
+    acceptable_use_policy:
+      status: absent
+    data_export_at_exit:
+      status: present
+      quote: the Customer shall within thirty (30) calendar days from the date of termination of the subscription
+        export or otherwise retrieve the Data stored in the Services.
+      quote_source: main
+    data_retrieval_days: 30
+  quotes_not_found: []
+  supplement: data-use
+  texts_read:
+  - role: main
+    source: Open Terms Archive snapshot OpenTermsArchive/genai-versions@03e06cc98955
+    sha256: 6884dd395cd8e80a552ee3f8de69556b3983ff46682938b7b588fbdccfc9f5fd
 - vendor: IPinfo
   read: '2026-12-06'
   reader_model: claude-sonnet (Agent model "sonnet")
@@ -2841,6 +3424,88 @@ readings:
   - role: main
     source: vendor page as it stood on 2026-12-05 (http, html)
     sha256: 4ed7c681470dce1f95d82855b25e83b746850c3c952dd16c06de65b397f025f6
+- vendor: Ironclad
+  read: '2027-01-01'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  documents_read:
+  - main
+  segment: null
+  ai_product: null
+  fields:
+    customer_data_ownership:
+      status: present
+      quote: 'Customer owns and retains: (i) the Customer Data; (ii) Customer’s name, logo and other trademarks;
+        and (iii) all Intellectual Property Rights in and to any of the foregoing.'
+      quote_source: main
+    usage_data_rights:
+      status: present
+      quote: Ironclad may use, process, collect and analyze Usage Data, including data and information relating
+        to Customer’s use and the performance of the Enterprise Services and related systems and technologies therefrom,
+        to improve and enhance the Enterprise Services, to market its products
+      quote_source: main
+    feedback_licence:
+      status: present
+      quote: Customer hereby assigns to Ironclad on Customer's behalf, and on behalf of its employees, contractors
+        and/or agents, all right, title, and interest in, and Ironclad is free to use, without any attribution or
+        compensation to any party, any ideas, know-how, concepts, techniques
+      quote_source: main
+    overage_fees:
+      status: present
+      quote: If Customer’s usage exceeds the applicable limits set forth in an Order Form, Ironclad will notify
+        Customer and may invoice Customer for the applicable overage fees at Ironclad’s then-current rates.
+      quote_source: main
+    acceptable_use_policy:
+      status: absent
+    data_export_at_exit:
+      status: present
+      quote: Customer shall also have a 28-day courtesy access period to its repository solely for the purpose of
+        retrieving Customer Data from the platform following the effective date of termination.
+      quote_source: main
+    data_retrieval_days: 28
+  quotes_not_found: []
+  supplement: data-use
+  texts_read:
+  - role: main
+    source: vendor page as it stood on 2027-01-01 (http, html; lines 25-100 of the page as extracted)
+    sha256: 565315b00dd2ab07589fd5848c02421c0e369fbfbcb5cdfe6c4d0edd23513756
+- vendor: Jasper
+  read: '2027-01-01'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  documents_read:
+  - main
+  segment: null
+  ai_product: null
+  fields:
+    customer_data_ownership:
+      status: present
+      quote: We claim no ownership rights over Customer Property. The Customer Property remains yours.
+      quote_source: main
+    usage_data_rights:
+      status: present
+      quote: Jasper uses Customer Property, including Input and Output, to provide, maintain, and improve the Services,
+        including for the purpose of developing and enhancing Jasper’s artificial intelligence models.
+      quote_source: main
+    feedback_licence:
+      status: present
+      quote: you agree that your disclosure is gratuitous, unsolicited and without restriction and will not place
+        Jasper under any fiduciary or other obligation, and that we are free to use the Feedback without any additional
+        compensation to you
+      quote_source: main
+    overage_fees:
+      status: unclear
+    acceptable_use_policy:
+      status: present
+      quote: You shall comply with Jasper's Usage Policies available at www.jasper.ai/legal/usage-policies and all
+        applicable laws, rules, and regulations.
+      quote_source: main
+    data_export_at_exit:
+      status: absent
+  quotes_not_found: []
+  supplement: data-use
+  texts_read:
+  - role: main
+    source: Open Terms Archive snapshot OpenTermsArchive/genai-versions@d8600c36f9a3
+    sha256: cd8fb421678435376e2799cd386785374c17d2657e6a989bc1a3cad1c8882534
 - vendor: Jasper
   read: '2026-12-05'
   reader_model: claude-opus (Agent model "opus")
@@ -2979,6 +3644,45 @@ readings:
     sla_max_credit_pct: 25
   quotes_not_found: []
 - vendor: LaunchDarkly
+  read: '2027-01-01'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  documents_read:
+  - main
+  segment: null
+  ai_product: null
+  fields:
+    customer_data_ownership:
+      status: absent
+    usage_data_rights:
+      status: present
+      quote: LaunchDarkly may collect, use, and disclose anonymized or aggregated data (“Anonymized Data”) for its
+        business purposes, including industry analysis, benchmarking, and analytics.
+      quote_source: main
+    feedback_licence:
+      status: present
+      quote: right and license to use, reproduce, perform, display, distribute, adapt, modify, create derivative
+        works of, and otherwise commercially exploit any suggestion, feedback or ideas Customer submits to LaunchDarkly
+      quote_source: main
+    overage_fees:
+      status: present
+      quote: Customer is unable or unwilling to abide by a contractual usage limit, Customer will execute an Order
+        for additional quantities of the applicable Services promptly upon LaunchDarkly’s request, and/or pay any
+        invoice for excess usage
+      quote_source: main
+    acceptable_use_policy:
+      status: present
+      quote: use the LaunchDarkly Service and Documentation only in accordance with this Agreement, the applicable
+        Order, Documentation, the Acceptable Use Policy at the
+      quote_source: main
+    data_export_at_exit:
+      status: absent
+  quotes_not_found: []
+  supplement: data-use
+  texts_read:
+  - role: main
+    source: vendor page as it stood on 2027-01-01 (http, html)
+    sha256: e57d382af16a5eb42ca3d7b5e3a9927f29bc5d986b799ec22d80c8c949d16b35
+- vendor: LaunchDarkly
   read: '2026-12-05'
   reader_model: claude-opus (Agent model "opus")
   documents_read:
@@ -3116,6 +3820,43 @@ readings:
     cap_lookback_months: 12
   quotes_not_found:
   - dpa_available
+- vendor: Lovable
+  read: '2027-01-01'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  documents_read:
+  - main
+  segment: null
+  ai_product: null
+  fields:
+    customer_data_ownership:
+      status: present
+      quote: As between us, you own your Customer Data, including the applications, websites, or other projects
+        you build using the Services.
+      quote_source: main
+    usage_data_rights:
+      status: present
+      quote: We may use Usage Data for any business purpose, including monitoring, analytics, benchmarking, improving
+        the Services, and developing new features or offerings.
+      quote_source: main
+    feedback_licence:
+      status: present
+      quote: you agree that we may use, copy, modify, distribute, publish, or otherwise exploit that Feedback for
+        any purpose, in any form, and through any medium, without restriction or compensation to you.
+      quote_source: main
+    overage_fees:
+      status: unclear
+    acceptable_use_policy:
+      status: present
+      quote: use the Services in violation of our Platform Rules or any acceptable use policy we publish;
+      quote_source: main
+    data_export_at_exit:
+      status: absent
+  quotes_not_found: []
+  supplement: data-use
+  texts_read:
+  - role: main
+    source: Open Terms Archive snapshot OpenTermsArchive/genai-versions@52d04643891e
+    sha256: bd05f1fd4e973d2209369604e9a60ae24c7a4a4443b15ed3507c0488c47942aa
 - vendor: Meta (Llama API)
   read: '2026-12-04'
   reader_model: claude-opus (Agent model "opus")
@@ -3490,6 +4231,48 @@ readings:
     source: vendor page as it stood on 2026-12-05 (http, html)
     sha256: a1215504247bb3d9db4d85cfe27c41f745de93623526ab84ff27cb62707e0f5d
 - vendor: New Relic
+  read: '2027-01-01'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  documents_read:
+  - main
+  segment: null
+  ai_product: null
+  fields:
+    customer_data_ownership:
+      status: present
+      quote: Except for New Relic’s use rights in this Agreement, as between the Parties, Customer retains all intellectual
+        property and other rights in Customer Data.
+      quote_source: main
+    usage_data_rights:
+      status: present
+      quote: New Relic may collect and process utilization statistics and other technical data (e.g. page load data)
+        regarding use, configuration, and deployment of the Service to operate, manage, improve, instrument, benchmark,
+        and support the Service
+      quote_source: main
+    feedback_licence:
+      status: present
+      quote: If you provide New Relic with feedback or suggestions regarding the Service or other New Relic offerings,
+        we may use the feedback or suggestions without restriction.
+      quote_source: main
+    overage_fees:
+      status: present
+      quote: If you exceed usage limits in an Order, you will pay overage fees in accordance with the Order, the
+        Usage Plan, or this Agreement.
+      quote_source: main
+    acceptable_use_policy:
+      status: present
+      quote: “Documentation” means the New Relic technical guides and documentation made available from the dedicated
+        ‘Documentation’ page of the New Relic website, including the Usage Plan and Acceptable Use Policy.
+      quote_source: main
+    data_export_at_exit:
+      status: absent
+  quotes_not_found: []
+  supplement: data-use
+  texts_read:
+  - role: main
+    source: vendor page as it stood on 2027-01-01 (http, html)
+    sha256: a8efd6e450a92676dca4701b50ad9dfb066c7ca50f62c6668924a3323fd2aafa
+- vendor: New Relic
   read: '2026-12-05'
   reader_model: claude-opus (Agent model "opus")
   documents_read:
@@ -3819,6 +4602,40 @@ readings:
     cap_lookback_months: 12
     breach_notification_hours: 72
   quotes_not_found: []
+- vendor: OpenRouter
+  read: '2027-01-01'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  documents_read:
+  - main
+  segment: null
+  ai_product: null
+  fields:
+    customer_data_ownership:
+      status: present
+      quote: You retain copyright and any other proprietary rights that you may hold in the Input.
+      quote_source: main
+    usage_data_rights:
+      status: present
+      quote: to use, host, reproduce, and prepare derivative works of, your Inputs in anonymized form, solely for
+        tracking and sharing user metrics on the Site
+      quote_source: main
+    feedback_licence:
+      status: present
+      quote: you hereby grant OpenRouter an unrestricted, perpetual, irrevocable, non-exclusive, fully-paid, royalty-free
+        right to exploit the Feedback in any manner and for any purpose
+      quote_source: main
+    overage_fees:
+      status: absent
+    acceptable_use_policy:
+      status: absent
+    data_export_at_exit:
+      status: unclear
+  quotes_not_found: []
+  supplement: data-use
+  texts_read:
+  - role: main
+    source: Open Terms Archive snapshot OpenTermsArchive/genai-versions@8c17a500950d
+    sha256: 783434ea0ca7988308444b40098bfd2df14d0b16610199ecd7b9d13cc72fb78a
 - vendor: OpenRouter
   read: '2026-12-05'
   reader_model: claude-opus (Agent model "opus")
@@ -4153,6 +4970,45 @@ readings:
   - role: dpa
     source: vendor page as it stood on 2026-12-05 (http, html)
     sha256: ee5995746765c0e85290d0dd613204cf3c7788d7de108e1d3f8c11d083085636
+- vendor: Perplexity
+  read: '2027-01-01'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  documents_read:
+  - main
+  segment: null
+  ai_product: null
+  fields:
+    customer_data_ownership:
+      status: present
+      quote: As between Perplexity and Customer, and to the extent permitted by applicable law, Customer (i) retains
+        all ownership rights in Input and (ii) owns all Output.
+      quote_source: main
+    usage_data_rights:
+      status: present
+      quote: Perplexity may use Usage Data for any lawful purpose (e.g., to assess the relative popularity of the
+        Services’ features or to improve categorization algorithms) without remuneration to Customer.
+      quote_source: main
+    feedback_licence:
+      status: present
+      quote: Perplexity shall be free to use, implement and exploit in any manner, and Customer hereby assigns to
+        Perplexity, all rights in and to any and all ideas, suggestions, recommendations and/or feedback from Customer
+        relating to the Perplexity IP
+      quote_source: main
+    overage_fees:
+      status: absent
+    acceptable_use_policy:
+      status: present
+      quote: directly or indirectly use the Services, Outputs or API Platform in a manner that violates Perplexity’s
+        Acceptable Use Policy (“AUP”), available at www.perplexity.ai/hub/legal/aup
+      quote_source: main
+    data_export_at_exit:
+      status: absent
+  quotes_not_found: []
+  supplement: data-use
+  texts_read:
+  - role: main
+    source: Open Terms Archive snapshot OpenTermsArchive/genai-versions@39a02032b9ae
+    sha256: 67b1600b12abbb7c71bf321141f6c29d77ef662f2b0177580224d9260c8e583e
 - vendor: Pinecone
   read: '2026-12-05'
   reader_model: claude-opus (Agent model "opus")
@@ -4254,6 +5110,42 @@ readings:
       value: not-addressed
     breach_notification_hours: 48
   quotes_not_found: []
+- vendor: Plausible Analytics
+  read: '2027-01-01'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  documents_read:
+  - main
+  segment: null
+  ai_product: null
+  fields:
+    customer_data_ownership:
+      status: present
+      quote: You retain full ownership and control of your website data. We do not sell your data and only share
+        it with trusted service providers where necessary to operate and provide the service.
+      quote_source: main
+    usage_data_rights:
+      status: unclear
+    feedback_licence:
+      status: present
+      quote: You may provide feedback and suggestions about the service. You agree that we may use and incorporate
+        your feedback without restriction or compensation.
+      quote_source: main
+    overage_fees:
+      status: absent
+    acceptable_use_policy:
+      status: absent
+    data_export_at_exit:
+      status: present
+      quote: or your paid subscription lapses, we will stop collecting new stats and eventually permanently delete
+        the affected team’s dashboards and all their stats unless you subscribe or resubscribe. We will notify you
+        before deletion so you have time to subscribe, resubscribe or export your stats.
+      quote_source: main
+  quotes_not_found: []
+  supplement: data-use
+  texts_read:
+  - role: main
+    source: vendor page as it stood on 2027-01-01 (http, html)
+    sha256: 71282516c6ef3e3c68fa66e8fef68d050713159d2a8516a5ff3b3b03d410f49e
 - vendor: Plausible Analytics
   read: '2026-12-06'
   reader_model: claude-sonnet (Agent model "sonnet")
@@ -4573,6 +5465,40 @@ readings:
     sla_max_credit_pct: 50
   quotes_not_found: []
 - vendor: Sinch Email (Mailjet/Mailgun)
+  read: '2027-01-01'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  documents_read:
+  - main
+  segment: null
+  ai_product: null
+  fields:
+    customer_data_ownership:
+      status: present
+      quote: Customer Data is, and at all times shall remain, your exclusive property.
+      quote_source: main
+    usage_data_rights:
+      status: present
+      quote: You agree that Sinch Email may use this information for our general business purposes and may disclose
+        the information to third parties in aggregate statistical form
+      quote_source: main
+    feedback_licence:
+      status: absent
+    overage_fees:
+      status: unclear
+    acceptable_use_policy:
+      status: present
+      quote: You agree that your use of any Customer Configuration provided by Sinch Email will comply with the
+        Acceptable Use Policy (the “AUP”) at https://www.mailgun.com/legal/aup/.
+      quote_source: main
+    data_export_at_exit:
+      status: unclear
+  quotes_not_found: []
+  supplement: data-use
+  texts_read:
+  - role: main
+    source: vendor page as it stood on 2027-01-01 (http, html)
+    sha256: 65503ee6cd70e67ef280dd17b618370969b484216137d385f194f02a94091266
+- vendor: Sinch Email (Mailjet/Mailgun)
   read: '2026-12-05'
   reader_model: claude-opus (Agent model "opus")
   documents_read:
@@ -4679,6 +5605,42 @@ readings:
   - role: main
     source: vendor page as it stood on 2026-12-05 (http, html)
     sha256: da195120a73ce6a4641b380cdb138fda39ea0b7f6296e37dc36e617a49943184
+- vendor: Sourcegraph
+  read: '2027-01-01'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  documents_read:
+  - main
+  segment: null
+  ai_product: null
+  fields:
+    customer_data_ownership:
+      status: present
+      quote: As between the Parties, You retain all right, title, and interest in and to User Content, including
+        any Outputs adopted by You.
+      quote_source: main
+    usage_data_rights:
+      status: present
+      quote: We collect Usage Data derived from your use of the Services to develop, improve, support, and operate
+        our products.
+      quote_source: main
+    feedback_licence:
+      status: present
+      quote: we are free to use the comment or idea without any additional compensation to you.
+      quote_source: main
+    overage_fees:
+      status: unclear
+    acceptable_use_policy:
+      status: present
+      quote: You may not use the Services in violation of any Acceptable Use Policy.
+      quote_source: main
+    data_export_at_exit:
+      status: absent
+  quotes_not_found: []
+  supplement: data-use
+  texts_read:
+  - role: main
+    source: vendor page as it stood on 2027-01-01 (http, html)
+    sha256: 3c33298b55c46d6c819d384dbfbceb4a9c41699c35eb1efb10f388eaf83c6525
 - vendor: Sourcegraph
   read: '2026-12-05'
   reader_model: claude-opus (Agent model "opus")
@@ -4914,6 +5876,46 @@ readings:
     source: vendor page as it stood on 2026-12-05 (http, html)
     sha256: fbb433c1c4ca998c447d9d47734584b4e172009d321777022f9d6d4afcba6cfd
 - vendor: Stripe
+  read: '2027-01-01'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  documents_read:
+  - main
+  segment: null
+  ai_product: null
+  fields:
+    customer_data_ownership:
+      status: absent
+    usage_data_rights:
+      status: present
+      quote: irrevocable, royalty-free license to use the Content to develop, improve, and provide Services and
+        Stripe Technology and for Stripe’s internal business purposes.
+      quote_source: main
+    feedback_licence:
+      status: present
+      quote: During the Term, User may provide Feedback to Stripe and its Affiliates, which Stripe may use without
+        restriction or obligation.
+      quote_source: main
+    overage_fees:
+      status: present
+      quote: If User exceeds the entitlement scope in the Subscription Plan, then except as stated otherwise in
+        the Subscription Plan or agreed in writing between the parties, Stripe will charge User for the increased
+        scope of use
+      quote_source: main
+    acceptable_use_policy:
+      status: present
+      quote: “Prohibited or Restricted Business” means any category of business or business practice for which a
+        Service cannot be used or its use is limited (as applicable), as identified in Stripe's Prohibited and Restricted
+        Businesses List.
+      quote_source: main
+    data_export_at_exit:
+      status: absent
+  quotes_not_found: []
+  supplement: data-use
+  texts_read:
+  - role: main
+    source: vendor page as it stood on 2027-01-01 (http, html)
+    sha256: bfacba05faa2b6d453195142debfedec14470c86d8e56af7a116ca0bec8c1170
+- vendor: Stripe
   read: '2026-12-06'
   reader_model: claude-sonnet (Agent model "sonnet")
   documents_read:
@@ -5122,6 +6124,45 @@ readings:
     renewal_notice_days: 30
   quotes_not_found: []
 - vendor: Superhuman (formerly Grammarly)
+  read: '2027-01-01'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  documents_read:
+  - main
+  segment: null
+  ai_product: null
+  fields:
+    customer_data_ownership:
+      status: present
+      quote: As between the Parties, (a) Customer owns all Intellectual Property Rights in Customer Data;
+      quote_source: main
+    usage_data_rights:
+      status: present
+      quote: Superhuman will collect, use, analyze, and process System Data internally for its business purposes,
+        including providing, maintaining, developing, and improving the Services.
+      quote_source: main
+    feedback_licence:
+      status: present
+      quote: Superhuman may use that feedback without restriction or obligation to Customer, and Customer hereby
+        assigns all rights, title, and interest in such feedback to Superhuman.
+      quote_source: main
+    overage_fees:
+      status: absent
+    acceptable_use_policy:
+      status: present
+      quote: Customer agrees to comply with the Superhuman Acceptable Use Policy set forth at
+      quote_source: main
+    data_export_at_exit:
+      status: present
+      quote: Upon termination or expiry of this Agreement, Superhuman will, at the choice and written request of
+        Customer, return to Customer and/or securely destroy all Customer Data in its possession or control
+      quote_source: main
+  quotes_not_found: []
+  supplement: data-use
+  texts_read:
+  - role: main
+    source: Open Terms Archive snapshot OpenTermsArchive/contrib-versions@80f9c56fc943
+    sha256: 0c72e0371b841573518315e4fe468166932501af61f5f2867fa81a417f1798a7
+- vendor: Superhuman (formerly Grammarly)
   read: '2026-12-06'
   reader_model: claude-sonnet (Agent model "sonnet")
   documents_read:
@@ -5269,6 +6310,49 @@ readings:
     renewal_notice_days: 30
   quotes_not_found: []
 - vendor: Synthesia
+  read: '2027-01-01'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  documents_read:
+  - main
+  segment: null
+  ai_product: null
+  fields:
+    customer_data_ownership:
+      status: present
+      quote: Customer and its Authorized Users on the other, Customer will own all Customer Data, but excluding
+        the components of the Services and Synthesia Content.
+      quote_source: main
+    usage_data_rights:
+      status: present
+      quote: we may generate, collect and analyze data and information relating to such use and interaction, and
+        to the performance and quality of the Services resulting therefrom (collectively, “Usage Information”) for
+        the purposes of improving the Services.
+      quote_source: main
+    feedback_licence:
+      status: present
+      quote: Customer grants us (for itself and all of its Authorized Users and other Customer personnel) an unlimited,
+        irrevocable, perpetual, sublicensable, transferable, royalty-free license to use any such feedback or suggestions
+        for any purpose
+      quote_source: main
+    overage_fees:
+      status: present
+      quote: Unless the Order Form says otherwise, Customer may invite additional Authorized Users at the price
+        stated in the Order Form and all will terminate on the same date.
+      quote_source: main
+    acceptable_use_policy:
+      status: present
+      quote: Customer, including its Authorized Users, must at all times comply with the Contract and the Acceptable
+        Use Policy.
+      quote_source: main
+    data_export_at_exit:
+      status: absent
+  quotes_not_found: []
+  supplement: data-use
+  texts_read:
+  - role: main
+    source: vendor page as it stood on 2027-01-01 (http, html)
+    sha256: 6d3fe08d4d200de01505db5a495c98e0deb56b436f74bf224771b2501cb843bd
+- vendor: Synthesia
   read: '2026-12-05'
   reader_model: claude-opus (Agent model "opus")
   documents_read:
@@ -5310,6 +6394,41 @@ readings:
     source: vendor page as it stood on 2026-12-05 (http, pdf)
     sha256: 226548d3889f3615348dcc297c74135d302973f344e32a5198db45c0cf7bb149
 - vendor: Together AI
+  read: '2027-01-01'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  documents_read:
+  - main
+  segment: null
+  ai_product: null
+  fields:
+    customer_data_ownership:
+      status: present
+      quote: As between you and Company, you exclusively own all right, title, and interest in Your Content and
+        Output.
+      quote_source: main
+    usage_data_rights:
+      status: present
+      quote: We may use the Usage Data for purposes including improving, maintaining, and securing the Services,
+        developing new features or services, monitoring for abuse, and conducting analytics.
+      quote_source: main
+    feedback_licence:
+      status: present
+      quote: If you share feedback with the Company, you grant us a perpetual, worldwide, irrevocable, royalty-free
+        license to use it without restriction.
+      quote_source: main
+    overage_fees:
+      status: absent
+    acceptable_use_policy:
+      status: absent
+    data_export_at_exit:
+      status: absent
+  quotes_not_found: []
+  supplement: data-use
+  texts_read:
+  - role: main
+    source: Open Terms Archive snapshot OpenTermsArchive/genai-versions@3f8926477d06
+    sha256: 063cbfa1dbfc9eea69951720b4be8e26e8ce8dfe9bf7cfb0532a02d498560552
+- vendor: Together AI
   read: '2026-12-06'
   reader_model: claude-sonnet (Agent model "sonnet")
   documents_read:
@@ -5331,6 +6450,83 @@ readings:
   - role: main
     source: vendor page as it stood on 2026-12-05 (http, html)
     sha256: 6995b16b67e811c6a9dc1b5458a7ae3936e259a9d61cd1e835194be90c15d2f2
+- vendor: Tresorit
+  read: '2027-01-01'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  documents_read:
+  - main
+  segment: null
+  ai_product: null
+  fields:
+    customer_data_ownership:
+      status: present
+      quote: You acknowledge that Customer Files are owned by Customer and this Agreement provides Customer with
+        many choices and control over Customer Files uploaded and/or shared within the Services
+      quote_source: main
+    usage_data_rights:
+      status: unclear
+    feedback_licence:
+      status: present
+      quote: Tresorit may use any feedback, ideas, comments, enhancement requests, recommendations or suggestions
+        ("Suggestions") that you send or share with Tresorit without any obligation to you.
+      quote_source: main
+    overage_fees:
+      status: absent
+    acceptable_use_policy:
+      status: present
+      quote: You agree to abide by Acceptable Use Policy and not to use the Services in any manner not expressly
+        permitted by this Agreement or the Acceptable Use Policy.
+      quote_source: main
+    data_export_at_exit:
+      status: present
+      quote: Customer may, prior to termination, request reasonable additional time to export its Customer Files,
+        provided that Tresorit can charge Customer for such extended access based on Tresorit's then-current standard
+        fees
+      quote_source: main
+  quotes_not_found: []
+  supplement: data-use
+  texts_read:
+  - role: main
+    source: Open Terms Archive snapshot OpenTermsArchive/contrib-versions@eb231db193b1
+    sha256: 43c2fd9c366882607763c92d1d5fc12921d199640db6fa5c61a37e687db8b0c4
+- vendor: Twilio
+  read: '2027-01-01'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  documents_read:
+  - main
+  segment: null
+  ai_product: null
+  fields:
+    customer_data_ownership:
+      status: present
+      quote: As between the parties, you exclusively own and reserve all right, title, and interest in and to the
+        Customer Services, your Confidential Information, and Customer Data
+      quote_source: main
+    usage_data_rights:
+      status: present
+      quote: “Twilio Data” means any data that is (a) derived or generated from the use or provision of the Services
+        that does not identify you, your End Users, or any natural person or is anonymized, de-identified, and/or
+        aggregated
+      quote_source: main
+    feedback_licence:
+      status: present
+      quote: Twilio Data, as well as any feedback or suggestions you or your End Users provide regarding the Services.
+      quote_source: main
+    overage_fees:
+      status: absent
+    acceptable_use_policy:
+      status: present
+      quote: use the Services only in accordance with this Agreement, the Twilio Acceptable Use Policy, the applicable
+        Documentation, any applicable Order Form(s), and applicable law or regulation
+      quote_source: main
+    data_export_at_exit:
+      status: unclear
+  quotes_not_found: []
+  supplement: data-use
+  texts_read:
+  - role: main
+    source: vendor page as it stood on 2027-01-01 (http, html)
+    sha256: a867c4ad91f5887fe1cea7430eb248e8f41f3a2af69db8b59e73f58c8e179d64
 - vendor: Twilio
   read: '2026-12-05'
   reader_model: claude-opus (Agent model "opus")
@@ -5599,6 +6795,41 @@ readings:
     sla_max_credit_pct: 20
   quotes_not_found: []
 - vendor: Weights & Biases
+  read: '2027-01-01'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  documents_read:
+  - main
+  segment: null
+  ai_product: null
+  fields:
+    customer_data_ownership:
+      status: absent
+    usage_data_rights:
+      status: present
+      quote: W&B may collect and analyze Usage Data to develop, improve and support the W&B Assets.
+      quote_source: main
+    feedback_licence:
+      status: present
+      quote: If Customer provides any comments, suggestions or recommendations to W&B with respect to the W&B Assets
+        (“Feedback”), W&B may use such Feedback without any restriction or obligation.
+      quote_source: main
+    overage_fees:
+      status: present
+      quote: exceeds the limits set forth in their applicable plan, or uses the Academic License for commercial
+        purposes, as determined by W&B in its sole discretion, W&B will bill Customer at W&B’s then-current standard
+        prices.
+      quote_source: main
+    acceptable_use_policy:
+      status: absent
+    data_export_at_exit:
+      status: absent
+  quotes_not_found: []
+  supplement: data-use
+  texts_read:
+  - role: main
+    source: vendor page as it stood on 2027-01-01 (http, html)
+    sha256: 54943d682d1cb61a6456a557d48d238a782ea4163dc41b3f8977835cc005cc77
+- vendor: Weights & Biases
   read: '2026-12-05'
   reader_model: claude-opus (Agent model "opus")
   documents_read:
@@ -5709,6 +6940,44 @@ readings:
   - role: dpa
     source: vendor page as it stood on 2026-12-05 (http, pdf)
     sha256: 5247a0ad670c09da5aca421d7858db724d78e379b501e3e68c97a07fcc0ab337
+- vendor: Workday
+  read: '2027-01-01'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  documents_read:
+  - main
+  segment: null
+  ai_product: null
+  fields:
+    customer_data_ownership:
+      status: present
+      quote: As between Workday and Customer, Customer owns all right, title and interest to its Customer Content.
+      quote_source: main
+    usage_data_rights:
+      status: absent
+    feedback_licence:
+      status: present
+      quote: Customer hereby grants Workday a royalty-free, worldwide, transferable, sub-licensable, irrevocable,
+        perpetual license to use or incorporate into its services any Customer Input.
+      quote_source: main
+    overage_fees:
+      status: absent
+    acceptable_use_policy:
+      status: present
+      quote: ensuring compliance with this Agreement and the AUP by its Affiliates and Authorized Parties, and any
+        breach by its Affiliates or Authorized
+      quote_source: main
+    data_export_at_exit:
+      status: present
+      quote: Workday will give Customer limited access to the Service for a period of up to 60 days, at no additional
+        cost, solely for purposes of retrieving Customer Content
+      quote_source: main
+    data_retrieval_days: 60
+  quotes_not_found: []
+  supplement: data-use
+  texts_read:
+  - role: main
+    source: vendor page as it stood on 2027-01-01 (http, pdf)
+    sha256: 96f5b25301e52d2a6d85230c98828fdc5c595f8e6e3545ded3a300f651affc0c
 - vendor: Workday
   read: '2026-12-05'
   reader_model: claude-opus (Agent model "opus")
@@ -5983,6 +7252,88 @@ readings:
     cap_lookback_months: 12
   quotes_not_found:
   - dpa_available
+- vendor: xAI
+  read: '2027-01-01'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  documents_read:
+  - main
+  segment: null
+  ai_product: null
+  fields:
+    customer_data_ownership:
+      status: present
+      quote: As between the parties, Customer shall (a) retain all right, title and interest (including any and
+        all intellectual property rights) in and to the Input, and (b) own the Output.
+      quote_source: main
+    usage_data_rights:
+      status: present
+      quote: xAI may use De-Identified Data for any lawful purpose, including maintaining or improving the Services,
+        developing new features or products, conducting research, benchmarking, and other business purposes.
+      quote_source: main
+    feedback_licence:
+      status: present
+      quote: Customer hereby assigns and shall cause all Permitted Users to assign to xAI all right, title and interest
+        in and to such Feedback, including all intellectual property rights therein
+      quote_source: main
+    overage_fees:
+      status: absent
+    acceptable_use_policy:
+      status: present
+      quote: Customer shall comply with xAI’s Acceptable Use Policy (as it may be updated from time to time) (the
+        **“AUP”**).
+      quote_source: main
+    data_export_at_exit:
+      status: absent
+  quotes_not_found: []
+  supplement: data-use
+  texts_read:
+  - role: main
+    source: Open Terms Archive snapshot OpenTermsArchive/genai-versions@1fa3409381a5
+    sha256: b3d7c900ed3a97677b79de6a3bb585ee12b8498a6f4c8961a42b89bac2401a8c
+- vendor: Zendesk
+  read: '2027-01-01'
+  reader_model: claude-sonnet (Agent model "sonnet")
+  documents_read:
+  - main
+  segment: null
+  ai_product: null
+  fields:
+    customer_data_ownership:
+      status: present
+      quote: As between the parties, Customer retains ownership of all Service Data.
+      quote_source: main
+    usage_data_rights:
+      status: present
+      quote: Customer instructs Zendesk to use Service Data to provide, secure, and improve Zendesk’s products and
+        services.
+      quote_source: main
+    feedback_licence:
+      status: present
+      quote: If Customer provides Zendesk with feedback or suggestions regarding the Services, Zendesk may use the
+        feedback or suggestions without restriction or obligation.
+      quote_source: main
+    overage_fees:
+      status: present
+      quote: Additional fees will apply if Customer exceeds applicable pricing metrics in the Order Form or the
+        limits in the Storage Limits Policy.
+      quote_source: main
+    acceptable_use_policy:
+      status: present
+      quote: 'Customer will: (i) comply with the terms of this Agreement; (ii) comply with the User Content and
+        Conduct Policy;'
+      quote_source: main
+    data_export_at_exit:
+      status: present
+      quote: 'During and 30 days after the Subscription Term, Customer may export Service Data, except for Service
+        Data that: (i) has been deleted according to the Documentation'
+      quote_source: main
+    data_retrieval_days: 30
+  quotes_not_found: []
+  supplement: data-use
+  texts_read:
+  - role: main
+    source: vendor page as it stood on 2027-01-01 (http, html)
+    sha256: 1162b39207f924af420464f0ca9879cf8aad5f82777f31301b110d244d813973
 - vendor: Zendesk
   read: '2026-12-05'
   reader_model: claude-opus (Agent model "opus")
@@ -6283,3 +7634,7 @@ termination_reading:
   seed: 20261206
   drawn: 36
   main_terms_read: 100
+data_use_reading:
+  seed: 20270101
+  drawn: 36
+  main_terms_read: 121

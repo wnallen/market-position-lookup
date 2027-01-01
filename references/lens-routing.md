@@ -321,6 +321,22 @@ which slice you are quoting, and check the `segment-*` and `ai-provider` strata 
 INSUFFICIENT until it reaches n=30: `segment-enterprise`, `segment-self-serve` and `ai-provider`
 report on most positions, `segment-prosumer` on none).
 
+Data, feedback and usage questions ("who owns the data", "can the vendor use our usage data", "is a
+feedback licence market", "are overage fees usual", "is an AUP standard", "can we get our data out
+at exit") route to six positions read on 2027-01-01 from each vendor's MAIN TERMS ALONE:
+`vendor-customer-data-ownership`, `vendor-usage-data-rights`, `vendor-feedback-licence`,
+`vendor-overage-fees`, `vendor-acceptable-use-policy`, `vendor-data-export-at-exit` (and
+`vendor-data-retrieval-magnitude`, the days allowed, which reports on no slice yet: 29 stated
+periods, one short of the gate - answer by the named vendors). Three things to say with them: (a) a
+matter the main terms leave to an order form, a pricing page or a DPA is `unclear` and outside the
+n - for overage fees and usage data that is about one vendor in six, so the share is of terms that
+speak to it; (b) the terms were fetched again that day, and the caveat says for how many vendors
+that text is later than the one the rest of the record rests on; (c) export at exit in the main
+terms is not the DPA's return-or-delete duty (`vendor-data-deletion-at-exit`): give both when the
+question is about getting data back; (d) usage data rights failed its first check and passed a fresh one
+after correction, and a licence over customer content as it is does not count there: for that, see
+`vendor-customer-data-training`. Overage and export differ sharply by segment - quote the slice.
+
 ## The blocks printed beside a vendor figure: reference forms, signed agreements, vendors, SLA detail, drafting precedents
 
 A REFERENCE FORMS block lists what the Common Paper and Bonterms standard forms do on the same

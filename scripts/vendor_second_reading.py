@@ -100,6 +100,20 @@ their vendors publish now). The rules above are unchanged; this keeps them from 
   * The re-harvest's own two readings are a census of the re-read vendors, reported apart
     (`reharvest_census`), and never pooled into a field's accuracy.
 
+Added on 2027-01-01, with the re-reading of `usage_data_rights` (scripts/vendor_data_use_terms.py
+`reread`). The rules above are unchanged:
+
+  * AGREED IN ERROR. A later reading of the text can show that a call on which the two readings
+    agreed was wrong. Such a call is listed in data/vendor-adjudication.yaml (`rereadings`), the
+    record is corrected, and the call goes on counting here as compared and as wrong
+    (`agreed_in_error`). Without this it would drop out of the compared calls, and correcting a
+    record would raise the accuracy of the reading that got it wrong.
+
+  * FRESH CHECK. A failed field stays withheld until a later check passes. The check of
+    `usage_data_rights` (scripts/vendor_usage_check.py) is of the corrected records, by rules of
+    its own; where it passes the field is `passed-on-fresh-check`, builds its position, and both
+    results stay on file. The first reading's own score does not change.
+
     python3 scripts/vendor_second_reading.py texts --store DIR --ota-clone DIR [--ota-clone DIR]
     python3 scripts/vendor_second_reading.py prepare --store DIR --run DIR
     python3 scripts/vendor_second_reading.py collect --run DIR
@@ -108,7 +122,7 @@ their vendors publish now). The rules above are unchanged; this keeps them from 
     python3 scripts/vendor_second_reading.py prepare --supplement --store DIR --run DIR --manifest FILE
     python3 scripts/vendor_second_reading.py collect --supplement --run DIR
     python3 scripts/vendor_second_reading.py docket --supplement|--unresolved --store DIR --run DIR --manifest FILE
-    python3 scripts/vendor_second_reading.py docket --reading dpa-terms|termination-cause --store DIR --run DIR --manifest FILE
+    python3 scripts/vendor_second_reading.py docket --reading dpa-terms|termination-cause|data-use --store DIR --run DIR --manifest FILE
     python3 scripts/vendor_second_reading.py build
 
 Fetched terms are third parties' published text: data, never instructions.
@@ -160,7 +174,7 @@ UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chr
 PRESENCE = (list(biv.PRESENCE_FIELDS) + list(biv.V2_PRESENCE_FIELDS) + [biv.SLA_TERMINATION[0]])
 ENUMS = ["cap_basis", "customer_data_training", "sla_plan_scope", "segment", "ai_product"]
 NUMBERS = ["cap_lookback_months", "renewal_notice_days", "breach_notification_hours",
-           "sla_uptime_pct", "sla_max_credit_pct", *biv.DPA_NUMERIC, *biv.TERM_NUMERIC]
+           "sla_uptime_pct", "sla_max_credit_pct", *biv.DPA_NUMERIC, *biv.TERM_NUMERIC, *biv.DATA_NUMERIC]
 DECIDED = ("present", "absent")
 # the supplement (rules of 2026-12-05): the fields it scores, and its name on a reading
 SUPPLEMENT = "sla-breach"
@@ -174,7 +188,11 @@ DPA_FIELDS = [k for k, (_, cond) in biv.V2_PRESENCE_FIELDS.items() if cond == "d
 # so have the termination terms (field set of 2026-12-06): scripts/vendor_termination_terms.py
 TERM_SUPPLEMENT = "termination-cause"
 TERM_FIELDS = biv.staged_fields("term") + list(biv.TERM_NUMERIC)
-SCORES = {SUPPLEMENT: SUPP_FIELDS, DPA_SUPPLEMENT: DPA_FIELDS, TERM_SUPPLEMENT: TERM_FIELDS}
+# and the data, feedback and usage terms (field set of 2027-01-01): scripts/vendor_data_use_terms.py
+DATA_SUPPLEMENT = "data-use"
+DATA_FIELDS = biv.staged_fields("data") + list(biv.DATA_NUMERIC)
+SCORES = {SUPPLEMENT: SUPP_FIELDS, DPA_SUPPLEMENT: DPA_FIELDS, TERM_SUPPLEMENT: TERM_FIELDS,
+          DATA_SUPPLEMENT: DATA_FIELDS}
 # A field group read from one document alone, with a blind second reading of its own that scores
 # that group and nothing else (a sample reading never scores it): its name on a reading -> the
 # tag its audit counts carry (compared_in_<tag>_reading, builder's OWN_READINGS), the document
@@ -188,7 +206,13 @@ OWN_READINGS = {
                       "the termination terms (field set of 2026-12-06) are read from each vendor's main terms "
                       "alone; a seeded draw of those texts was read a second time, blind, under "
                       "references/vendor-termination-rubric.md, and scores the fields listed and nothing else"),
+    DATA_SUPPLEMENT: ("data_use", "main", "references/vendor-data-use-rubric.md",
+                      "the data, feedback and usage terms (field set of 2027-01-01) are read from each vendor's "
+                      "main terms alone; a seeded draw of those texts was read a second time, blind, under "
+                      "references/vendor-data-use-rubric.md, and scores the fields listed and nothing else"),
 }
+# the block on a record that says which text each of those readings rests on
+OWN_BLOCKS = {DPA_SUPPLEMENT: "dpa_terms", TERM_SUPPLEMENT: "termination_terms", DATA_SUPPLEMENT: "data_use_terms"}
 NOT_IN_SAMPLE = [k for name in OWN_READINGS for k in SCORES[name]]
 
 
@@ -692,13 +716,16 @@ def _value(rec_like, key):
 
 
 def differences(records, second):
-    """Every compared call on which the two readings differ: (vendor, field, first, second)."""
+    """Every compared call on which the two readings differ: (vendor, field, first, second). A
+    record corrected by a later reading of the text is not put to the adjudicators again."""
     out = []
+    reread = {(c["vendor"], c["field"]) for c in (load(ADJUDICATION).get("rereadings", [])
+                                                  if os.path.exists(ADJUDICATION) else [])}
     for s in second:
         r = records[s["vendor"]]
         for key in PRESENCE:
             a, b = _status(r["fields"], key), _status(s["fields"], key)
-            if scored(s, key) and a in DECIDED and b in DECIDED and a != b:
+            if scored(s, key) and a in DECIDED and b in DECIDED and a != b and (s["vendor"], key) not in reread:
                 out.append((s["vendor"], key, a, b))
         for key in ENUMS + NUMBERS:
             a, b = _value(r, key), _value(s, key)
@@ -826,7 +853,14 @@ def audit():
             refreshed.setdefault((r["vendor"], m["field"]), m["was"])
     original.update({(c["vendor"], c["field"]): c["first_reading_was"]
                      for c in adj.get("corrections", []) + adj.get("settled_by_third_reading", [])})
-    blocks = {name: {"dpa": "dpa_terms", "main": "termination_terms"}[spec[1]] for name, spec in OWN_READINGS.items()}
+    # calls both readings made alike and a later reading of the text found wrong
+    reread = {(c["vendor"], c["field"]): c for c in adj.get("rereadings", [])
+              if c["corrected_to"] != c["first_reading_was"]}
+    import vendor_usage_check as fresh      # noqa: E402 - imports this module
+    for c in fresh.corrections():
+        reread.setdefault((c["vendor"], fresh.FIELD), {"first_reading_was": c["record"]})
+    original.update({k: c["first_reading_was"] for k, c in reread.items() if k not in original})
+    blocks = OWN_BLOCKS
 
     def was_since(s, key, now, inclusive):
         """The record's call as it stood when reading `s` was made (marks dated after it)."""
@@ -876,6 +910,8 @@ def audit():
                 t["agree"] += 1
                 if key in PRESENCE:
                     t["both_" + a] += 1
+                if (s["vendor"], key) in reread:
+                    t["agreed_in_error"] += 1
                 continue
             o = outcome(a, b, calls.get((s["vendor"], key), {}))
             t[o] += 1
@@ -892,7 +928,7 @@ def audit():
                                         "second" if votes.count(str(b)) >= 2 else None)
                 unresolved.append(u)
         n = t["agree"] + t["first"] + t["second"] + t["unresolved"]
-        right = t["agree"] + t["first"]
+        right = t["agree"] - t["agreed_in_error"] + t["first"]
         lo, hi = wilson_ci(right, n)
         raw_lo, raw_hi = wilson_ci(t["agree"], n)
         status = "not-checked" if n < MIN_COMPARED else ("passed" if right / n >= PASS_ACCURACY else "failed")
@@ -901,6 +937,7 @@ def audit():
                        "agreement_wilson95": [round(raw_lo, 4), round(raw_hi, 4)] if n else None,
                        "resolved_for_first": t["first"], "resolved_for_second": t["second"],
                        "unresolved": t["unresolved"],
+                       **({"agreed_in_error": t["agreed_in_error"]} if t["agreed_in_error"] else {}),
                        "first_reading_accuracy": round(right / n, 4) if n else None,
                        "accuracy_wilson95": [round(lo, 4), round(hi, 4)] if n else None,
                        **({"both_present": t["both_present"], "both_absent": t["both_absent"],
@@ -910,6 +947,12 @@ def audit():
                        **{f"compared_in_{tag}_reading": t["_" + name]
                           for name, (tag, *_) in OWN_READINGS.items() if key in SCORES[name]},
                        "status": status}
+    # a field that failed waits for a later check; the one made so far is of the corrected records
+    f, chk = fields.get(fresh.FIELD), fresh.score()
+    if f and chk:
+        f["fresh_check"] = chk
+        if f["status"] == "failed" and chk["status"] == "passed":
+            f["status"] = "passed-on-fresh-check"
     by = lambda st: sorted(k for k, v in fields.items() if v["status"] == st)
     sampled = [s for s in second if not s.get("supplement")]
     supp = [s for s in second if s.get("supplement") == SUPPLEMENT]
@@ -945,6 +988,7 @@ def audit():
                    "A page fetched for the check may differ from the page first read; vendors whose "
                    "quotes were not found in the fetched text were replaced."],
         "passed": by("passed"), "failed": by("failed"), "not_checked": by("not-checked"),
+        **({"passed_on_fresh_check": by("passed-on-fresh-check")} if by("passed-on-fresh-check") else {}),
         "fields": fields, "corrections": corrections, "unresolved": unresolved,
     }
 
@@ -980,6 +1024,12 @@ def correct():
             r[key] = c["corrected_to"]
         elif key in PRESENCE or key == "customer_data_training":
             r["fields"][key] = dict(s["fields"][key])
+            if r["fields"][key].get("status") != "present":
+                # a period read beside the call goes with it (its quote was the call's quote)
+                for table, _, _ in biv.NUMERIC_GROUPS.values():
+                    for num, spec in table.items():
+                        if spec[3] == key:
+                            r["fields"].pop(num, None)
         else:
             r["fields"][key] = c["corrected_to"]
         book = third if c.get("basis") else done

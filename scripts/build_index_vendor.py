@@ -80,6 +80,14 @@ V2_PRESENCE_FIELDS = {
     "refund_on_termination_for_cause": ("Refund of prepaid fees when the customer terminates for breach",
                                         "term"),
     "vendor_termination_for_convenience": ("Vendor may terminate without cause", "term"),
+    # Data, feedback and usage terms (added 2027-01-01): read from the vendor's main terms alone,
+    # under references/vendor-data-use-rubric.md. A STAGED group like the termination terms.
+    "customer_data_ownership": ("Customer owns or keeps its rights in customer data", "data"),
+    "usage_data_rights": ("Vendor may use usage, aggregated or anonymised data for its own purposes", "data"),
+    "feedback_licence": ("Vendor may use the customer's feedback freely", "data"),
+    "overage_fees": ("Use beyond the purchased quantity is charged (overage fees)", "data"),
+    "acceptable_use_policy": ("Customer bound to a separate acceptable use policy", "data"),
+    "data_export_at_exit": ("Customer may retrieve or export its data after termination", "data"),
 }
 # Position ids that do not follow vendor-<field>: the derived ids would put 'termination for
 # cause' or 'termination for convenience' into a second position's id and make those queries
@@ -113,13 +121,22 @@ TERM_NUMERIC = {
                          "not a shorter one for non-payment; a period in months is counted at 30 days a "
                          "month, and an opportunity to cure with no stated period does not parse"),
 }
+DATA_NUMERIC = {
+    "data_retrieval_days": ("vendor-data-retrieval-magnitude", "days",
+                            "Time to retrieve customer data after termination — magnitude (days)",
+                            "data_export_at_exit",
+                            "that let the customer retrieve or export its data after termination; a period "
+                            "in months is counted at 30 days a month, and a right with no stated period "
+                            "does not parse"),
+}
 # numbers read with a field group: group -> (table, what was read, largest value in days)
-NUMERIC_GROUPS = {"dpa": (DPA_NUMERIC, "DPAs", 3650), "term": (TERM_NUMERIC, "main terms", 365)}
+NUMERIC_GROUPS = {"dpa": (DPA_NUMERIC, "DPAs", 3650), "term": (TERM_NUMERIC, "main terms", 365),
+                  "data": (DATA_NUMERIC, "main terms", 365)}
 # Field groups read after the rest of the record, each recorded with its own block on the record.
 # A record carries a staged group whole or not at all; once one record carries it every
 # v2-assessed record must (read, or `unclear` where the text was not read), and only then does
 # the builder emit the group's positions. Records without it validate and build as before.
-STAGED = {"term": "termination_terms"}
+STAGED = {"term": "termination_terms", "data": "data_use_terms"}
 CONDITION_TEXT = {
     "ai": ("Of AI providers' public customer terms (vendors whose product is not an AI "
            "product are excluded as not applicable): "),
@@ -130,6 +147,9 @@ CONDITION_TEXT = {
             "own text. "),
     "term": ("Of vendors whose main terms were read for termination rights (a record whose main terms "
              "were not read is unclear): the main terms' own text. "),
+    "data": ("Of vendors whose main terms were read for data, feedback and usage terms (a record whose "
+             "main terms were not read is unclear; so is a matter the main terms leave to a document "
+             "that was not read): the main terms' own text. "),
 }
 # a field whose denominator is narrower than its group's (its hypothesis uses this text instead)
 FIELD_CONDITION_TEXT = {
@@ -314,6 +334,8 @@ def validate(records):
                              "customer_termination_for_cause (a termination-for-breach clause exists)")
                 elif na:
                     fail(f"{v}.{fname}: not-applicable is not a valid status for this field")
+            if cond == "data" and na:
+                fail(f"{v}.{fname}: not-applicable is not a valid status for this field")
             if cond is None and na:
                 fail(f"{v}.{fname}: not-applicable is not a valid status for this field")
         for table, _, most in NUMERIC_GROUPS.values():
@@ -564,6 +586,8 @@ OWN_READINGS = {
     "dpa": ("dpa_reading", "the vendor's DPA alone", "DPAs read", "dpas_read"),
     "termination": ("termination_reading", "the vendor's main terms alone, read for termination rights",
                     "main terms read for them", "main_terms_read"),
+    "data_use": ("data_use_reading", "the vendor's main terms alone, read for data, feedback and usage terms",
+                 "main terms read for them", "main_terms_read"),
 }
 
 
@@ -605,6 +629,19 @@ def second_reading_note(a, field):
         head = (f"MODEL-READ. {n_v} sampled vendors were read a second time, blind, under the same "
                 f"protocol; on this term the two readings agreed on {f['readings_agreed']} of "
                 f"{f['compared']} compared calls")
+    fresh = f.get("fresh_check")
+    if f["status"] == "passed-on-fresh-check":
+        lo, hi = fresh["accuracy_wilson95"]
+        check["fresh_check"] = {k: fresh[k] for k in ("drawn", "scored", "accuracy", "accuracy_wilson95", "status")}
+        right = fresh["agreed"] + fresh["resolved_for_record"]
+        return (f"MODEL-READ from {read_from}. The first reading FAILED its check on this term: "
+                f"{f['agreed_in_error'] + f['resolved_for_second'] + f['unresolved']} of {f['compared']} audited "
+                "calls were wrong, mostly a licence over customer content taken for a right in usage data. The "
+                "rule was spelled out, every record whose quote did not show the right was re-read and "
+                f"corrected, and the corrected records were checked afresh: {fresh['drawn']} drawn and read "
+                f"blind by a different model, {right} of the {fresh['scored']} present-or-absent calls stood, "
+                f"{_pc(fresh['accuracy'])} (95% interval {_pc(lo)}-{_pc(hi)}), against a pass rule of 90%. {tail}",
+                check)
     diff = f["compared"] - f["readings_agreed"]
     if diff:
         head += (f", and of the {diff} that differed two adjudicators, apart, found "
@@ -865,11 +902,21 @@ def build(corpus_path, out_path):
     if os.path.exists(audit_path):
         with open(audit_path) as f:
             audit = json.load(f)
-        if audit["failed"]:
+        # A field that fails its second reading is withheld: it builds no position. Only the data,
+        # feedback and usage group can be (rules of 2027-01-01); a number goes with the presence
+        # field it hangs on.
+        data_fields = set(staged_fields("data")) | set(DATA_NUMERIC)
+        if set(audit["failed"]) - data_fields:
             sys.exit(f"FATAL: the second reading failed {audit['failed']}; a failed field is withheld "
-                     "from rates (scripts/vendor_second_reading.py) and this builder does not yet "
-                     "know how to withhold one")
-        field_of = {slug: fname for table in (NUMERIC_FIELDS, V2_NUMERIC, SLA_NUMERIC, DPA_NUMERIC, TERM_NUMERIC)
+                     "from rates (scripts/vendor_second_reading.py) and this builder can withhold only "
+                     f"{sorted(data_fields)}")
+        for fname in audit["failed"]:
+            positions.pop(DATA_NUMERIC[fname][0] if fname in DATA_NUMERIC else pid_of(fname), None)
+            for num, spec in DATA_NUMERIC.items():
+                if spec[3] == fname:
+                    positions.pop(spec[0], None)
+        field_of = {slug: fname for table in (NUMERIC_FIELDS, V2_NUMERIC, SLA_NUMERIC, DPA_NUMERIC, TERM_NUMERIC,
+                                                  DATA_NUMERIC)
                     for fname, (slug, *_) in table.items()}
         field_of.update({pid: fname for fname, pid in POSITION_IDS.items()})
         for pid, p in positions.items():
@@ -890,11 +937,32 @@ def build(corpus_path, out_path):
         # vendors added after the audits were drawn (scripts/vendor_tranche.py) are outside every seeded draw
         added = sum(1 for r in records if r.get("tranche"))
         if added:
-            for p in positions.values():
+            for pid, p in positions.items():
+                if field_of.get(pid, pid[len("vendor-"):].replace("-", "_")) in data_fields:
+                    continue        # read on 2027-01-01 with every other record, and inside that draw
                 p["caveat"] += (
                     f" {added} of the records were added after the second reading was drawn, each read by two "
                     "readers of different models working apart with every difference adjudicated twice; they are "
                     "outside the audit above and have no accuracy check.")
+        # the data, feedback and usage terms were read from the main terms as fetched on a later day
+        blocks = [r[STAGED["data"]] for r in records if r.get(STAGED["data"])]
+        if blocks:
+            man_path = os.path.join(os.path.dirname(os.path.abspath(corpus_path)), "vendor-text-manifest.yaml")
+            rests_on = {}
+            if os.path.exists(man_path):
+                with open(man_path) as f:
+                    rests_on = {e["vendor"]: next((d["sha256"] for d in e["documents"] if d["role"] == "main"), None)
+                                for e in yaml.safe_load(f)["vendors"]}
+            later = sum(1 for r in records if r.get(STAGED["data"])
+                        and r[STAGED["data"]]["sha256"] != rests_on.get(r["vendor"]))
+            day = max(str(b["read"]) for b in blocks)
+            for pid, p in positions.items():
+                if field_of.get(pid, pid[len("vendor-"):].replace("-", "_")) in data_fields:
+                    p["caveat"] += (
+                        f" Read on {day} from each vendor's main terms as fetched that day: for {later} of the "
+                        f"{len(blocks)} read, that text is not the one the rest of the record rests on (the page "
+                        "had changed, or an archived copy was read). A matter the main terms leave to another "
+                        "document (a DPA, an order form, a separate policy) is unclear, not absent.")
         rescore_path = os.path.join(os.path.dirname(os.path.abspath(corpus_path)), "vendor-sla-rescore.yaml")
         if os.path.exists(rescore_path):
             with open(rescore_path) as f:
@@ -950,7 +1018,7 @@ def build(corpus_path, out_path):
                 "Model-extracted, not expert-labeled: present-fields carry verbatim quotes for audit; 'unclear' records are excluded from denominators and their count is shown per position.",
                 f"Point-in-time: oldest record harvested {oldest}; vendor terms change without notice.",
                 "This corpus grows by harvest tranches; small-n gates apply until it crosses the reporting thresholds.",
-                *([f"Second reading ({audit['sample']['vendors']} vendors, half of them AI products, read again blind; every difference adjudicated twice against the text; rules fixed before the sample was drawn): {len(audit['passed'])} terms pass at 90% first-reading accuracy, {len(audit['not_checked'])} had fewer than 15 compared calls and are not checked, none failed. {len(audit['corrections'])} calls were corrected and {len(audit['unresolved'])} stay unresolved{(' (a third reading settled ' + str(sum(1 for u in audit['unresolved'] if u.get('settled_for'))) + ' of them and the records follow it: they still count against the first reading)') if any(u.get('settled_for') for u in audit['unresolved']) else ''}.{(' The SLA details and the breach-notification deadline were checked on ' + str(audit['supplement']['vendors']) + ' further vendors that carry them.') if audit.get('supplement') else ''} The segment and AI-product labels the strata rest on were re-read too (segment {_pc(audit['fields']['segment']['first_reading_accuracy'])}, AI product {_pc(audit['fields']['ai_product']['first_reading_accuracy'])}). The second reader and the adjudicators are models, not experts: this bounds accuracy from above. Per-term figures: data/vendor-reader-audit.json."] if audit else []),
+                *([f"Second reading ({audit['sample']['vendors']} vendors, half of them AI products, read again blind; every difference adjudicated twice against the text; rules fixed before the sample was drawn): {len(audit['passed'])} terms pass at 90% first-reading accuracy, {len(audit['not_checked'])} had fewer than 15 compared calls and are not checked, {('none failed' if not audit['failed'] else str(len(audit['failed'])) + ' failed and build no position (' + ', '.join(audit['failed']) + ')')}.{(' One more failed, and passed a fresh check once its records were corrected (' + ', '.join(audit['passed_on_fresh_check']) + ').') if audit.get('passed_on_fresh_check') else ''} {len(audit['corrections'])} calls were corrected and {len(audit['unresolved'])} stay unresolved{(' (a third reading settled ' + str(sum(1 for u in audit['unresolved'] if u.get('settled_for'))) + ' of them and the records follow it: they still count against the first reading)') if any(u.get('settled_for') for u in audit['unresolved']) else ''}.{(' The SLA details and the breach-notification deadline were checked on ' + str(audit['supplement']['vendors']) + ' further vendors that carry them.') if audit.get('supplement') else ''} The segment and AI-product labels the strata rest on were re-read too (segment {_pc(audit['fields']['segment']['first_reading_accuracy'])}, AI product {_pc(audit['fields']['ai_product']['first_reading_accuracy'])}). The second reader and the adjudicators are models, not experts: this bounds accuracy from above. Per-term figures: data/vendor-reader-audit.json."] if audit else []),
                 f"Field set v2 (AI-era and operational terms) is assessed on {n_v2} of {n_vendors} records; the rest are 'not assessed', excluded from those denominators and counted per position. AI-only positions and the SLA sole-remedy position are conditional: their denominator is the applicable subset.",
                 "The sample is not balanced across segments or product types: AI providers and self-serve terms are over-represented relative to the enterprise SaaS market, and the largest enterprise vendors' agreements are mostly absent. Read the segment and ai-provider strata before treating 'all' as one market.",
                 "Segment and AI-product labels classify the harvested DOCUMENT by a written rubric (harvest protocol), not the company; they are curated judgments, not vendor self-descriptions.",

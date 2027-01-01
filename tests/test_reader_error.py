@@ -237,6 +237,40 @@ class VendorSecondReading(unittest.TestCase):
         self.assertEqual(settled, {(u["vendor"], u["field"]) for u in shipped["unresolved"]
                                    if u.get("settled_for") == "second"})
         self.assertFalse(settled & {(c["vendor"], c["field"]) for c in shipped["corrections"]})
+    def test_data_use_answers_are_checked_against_the_text(self):
+        """scripts/vendor_data_use_terms.py (rules of 2027-01-01): a quote must be in the text, a
+        quote copied from a markdown copy is matched by its link's words, the period must be
+        stated in its quote, and no status but present, absent or unclear is kept."""
+        import ota_sync
+        import vendor_data_use_terms as d
+        text = ("You retain all right, title and interest in Customer Data. You must comply with our "
+                "[Acceptable Use Policy](https://example.com/aup) at all times. For thirty (30) days after "
+                "termination we will make Customer Data available to you for export.")
+        nt = ota_sync.norm(text)
+        raw = {"fields": {
+            "customer_data_ownership": {"status": "present",
+                                        "quote": "You retain all right, title and interest in Customer Data"},
+            "usage_data_rights": {"status": "not-applicable"},
+            "feedback_licence": {"status": "absent"},
+            "overage_fees": {"status": "present", "quote": "a quote that is not in the text at all"},
+            "acceptable_use_policy": {"status": "present", "quote": "You must comply with our [Acceptable Use "
+                                      "Policy](https://example.com/aup) at all times"},
+            "data_export_at_exit": {"status": "present", "quote": "For thirty (30) days after termination we "
+                                    "will make Customer Data available to you for export"}},
+            "data_retrieval_days": 30}
+        raw["fields"]["data_retrieval_days"] = 30
+        out, bad = d.clean(raw, nt)
+        self.assertEqual(bad, ["usage_data_rights", "overage_fees"])
+        self.assertEqual(out["acceptable_use_policy"]["quote"],
+                         "You must comply with our Acceptable Use Policy at all times")
+        self.assertEqual((out["data_retrieval_days"], out["data_export_at_exit"]["quote_source"]), (30, "main"))
+        raw["fields"]["data_retrieval_days"] = 60               # not what the quote says
+        out, bad = d.clean(raw, nt)
+        self.assertNotIn("data_retrieval_days", out)
+        self.assertEqual(bad[-1], "data_retrieval_days")
+        raw["fields"]["data_export_at_exit"] = {"status": "absent"}
+        self.assertNotIn("data_retrieval_days", d.clean(raw, nt)[0])
+
     def test_termination_answers_are_checked_against_the_text(self):
         """scripts/vendor_termination_terms.py (rules of 2026-12-06): a quote must be in the text,
         the period must be stated in its quote, and the refund follows the cause right."""

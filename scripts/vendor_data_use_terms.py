@@ -126,6 +126,9 @@ def prepare(store, manifest, run, second):
     print(f"{len(keymap)} main terms in {batch} batches, {sum(k['words'] for k in keymap.values())} words")
 
 
+_MD_LINK = re.compile(r"\[([^\]]*)\]\([^)]*\)")
+
+
 def clean(raw, ntext):
     """A reader's JSON -> fields, with a `present` whose quote is not in the text listed, and a
     period that its quote does not state dropped and listed."""
@@ -135,8 +138,12 @@ def clean(raw, ntext):
         val = f.get(key) if isinstance(f.get(key), dict) else {}
         st = val.get("status")
         if st == "present":
-            if v._found(val.get("quote"), ntext):
-                out[key] = {"status": "present", "quote": re.sub(r"\s+", " ", val["quote"]).strip(),
+            # An archived copy is markdown: a quote copied from it carries its links as
+            # [words](address). The matcher reads [..] as an editor's insertion, so the link is
+            # reduced to its words first, as the text itself is when it is matched.
+            quote = _MD_LINK.sub(r"\1", str(val.get("quote") or ""))
+            if v._found(quote, ntext):
+                out[key] = {"status": "present", "quote": re.sub(r"\s+", " ", quote).strip(),
                             "quote_source": ROLE}
             else:
                 out[key] = {"status": None}

@@ -889,10 +889,19 @@ def build(corpus_path, out_path):
     if os.path.exists(audit_path):
         with open(audit_path) as f:
             audit = json.load(f)
-        if audit["failed"]:
+        # A field that fails its second reading is withheld: it builds no position. Only the data,
+        # feedback and usage group can be (rules of 2027-01-01); a number goes with the presence
+        # field it hangs on.
+        data_fields = set(staged_fields("data")) | set(DATA_NUMERIC)
+        if set(audit["failed"]) - data_fields:
             sys.exit(f"FATAL: the second reading failed {audit['failed']}; a failed field is withheld "
-                     "from rates (scripts/vendor_second_reading.py) and this builder does not yet "
-                     "know how to withhold one")
+                     "from rates (scripts/vendor_second_reading.py) and this builder can withhold only "
+                     f"{sorted(data_fields)}")
+        for fname in audit["failed"]:
+            positions.pop(DATA_NUMERIC[fname][0] if fname in DATA_NUMERIC else pid_of(fname), None)
+            for num, spec in DATA_NUMERIC.items():
+                if spec[3] == fname:
+                    positions.pop(spec[0], None)
         field_of = {slug: fname for table in (NUMERIC_FIELDS, V2_NUMERIC, SLA_NUMERIC, DPA_NUMERIC, TERM_NUMERIC,
                                                   DATA_NUMERIC)
                     for fname, (slug, *_) in table.items()}
@@ -915,11 +924,32 @@ def build(corpus_path, out_path):
         # vendors added after the audits were drawn (scripts/vendor_tranche.py) are outside every seeded draw
         added = sum(1 for r in records if r.get("tranche"))
         if added:
-            for p in positions.values():
+            for pid, p in positions.items():
+                if field_of.get(pid, pid[len("vendor-"):].replace("-", "_")) in data_fields:
+                    continue        # read on 2027-01-01 with every other record, and inside that draw
                 p["caveat"] += (
                     f" {added} of the records were added after the second reading was drawn, each read by two "
                     "readers of different models working apart with every difference adjudicated twice; they are "
                     "outside the audit above and have no accuracy check.")
+        # the data, feedback and usage terms were read from the main terms as fetched on a later day
+        blocks = [r[STAGED["data"]] for r in records if r.get(STAGED["data"])]
+        if blocks:
+            man_path = os.path.join(os.path.dirname(os.path.abspath(corpus_path)), "vendor-text-manifest.yaml")
+            rests_on = {}
+            if os.path.exists(man_path):
+                with open(man_path) as f:
+                    rests_on = {e["vendor"]: next((d["sha256"] for d in e["documents"] if d["role"] == "main"), None)
+                                for e in yaml.safe_load(f)["vendors"]}
+            later = sum(1 for r in records if r.get(STAGED["data"])
+                        and r[STAGED["data"]]["sha256"] != rests_on.get(r["vendor"]))
+            day = max(str(b["read"]) for b in blocks)
+            for pid, p in positions.items():
+                if field_of.get(pid, pid[len("vendor-"):].replace("-", "_")) in data_fields:
+                    p["caveat"] += (
+                        f" Read on {day} from each vendor's main terms as fetched that day: for {later} of the "
+                        f"{len(blocks)} read, that text is not the one the rest of the record rests on (the page "
+                        "had changed, or an archived copy was read). A matter the main terms leave to another "
+                        "document (a DPA, an order form, a separate policy) is unclear, not absent.")
         rescore_path = os.path.join(os.path.dirname(os.path.abspath(corpus_path)), "vendor-sla-rescore.yaml")
         if os.path.exists(rescore_path):
             with open(rescore_path) as f:
@@ -975,7 +1005,7 @@ def build(corpus_path, out_path):
                 "Model-extracted, not expert-labeled: present-fields carry verbatim quotes for audit; 'unclear' records are excluded from denominators and their count is shown per position.",
                 f"Point-in-time: oldest record harvested {oldest}; vendor terms change without notice.",
                 "This corpus grows by harvest tranches; small-n gates apply until it crosses the reporting thresholds.",
-                *([f"Second reading ({audit['sample']['vendors']} vendors, half of them AI products, read again blind; every difference adjudicated twice against the text; rules fixed before the sample was drawn): {len(audit['passed'])} terms pass at 90% first-reading accuracy, {len(audit['not_checked'])} had fewer than 15 compared calls and are not checked, none failed. {len(audit['corrections'])} calls were corrected and {len(audit['unresolved'])} stay unresolved{(' (a third reading settled ' + str(sum(1 for u in audit['unresolved'] if u.get('settled_for'))) + ' of them and the records follow it: they still count against the first reading)') if any(u.get('settled_for') for u in audit['unresolved']) else ''}.{(' The SLA details and the breach-notification deadline were checked on ' + str(audit['supplement']['vendors']) + ' further vendors that carry them.') if audit.get('supplement') else ''} The segment and AI-product labels the strata rest on were re-read too (segment {_pc(audit['fields']['segment']['first_reading_accuracy'])}, AI product {_pc(audit['fields']['ai_product']['first_reading_accuracy'])}). The second reader and the adjudicators are models, not experts: this bounds accuracy from above. Per-term figures: data/vendor-reader-audit.json."] if audit else []),
+                *([f"Second reading ({audit['sample']['vendors']} vendors, half of them AI products, read again blind; every difference adjudicated twice against the text; rules fixed before the sample was drawn): {len(audit['passed'])} terms pass at 90% first-reading accuracy, {len(audit['not_checked'])} had fewer than 15 compared calls and are not checked, {('none failed' if not audit['failed'] else str(len(audit['failed'])) + ' failed and build no position (' + ', '.join(audit['failed']) + ')')}. {len(audit['corrections'])} calls were corrected and {len(audit['unresolved'])} stay unresolved{(' (a third reading settled ' + str(sum(1 for u in audit['unresolved'] if u.get('settled_for'))) + ' of them and the records follow it: they still count against the first reading)') if any(u.get('settled_for') for u in audit['unresolved']) else ''}.{(' The SLA details and the breach-notification deadline were checked on ' + str(audit['supplement']['vendors']) + ' further vendors that carry them.') if audit.get('supplement') else ''} The segment and AI-product labels the strata rest on were re-read too (segment {_pc(audit['fields']['segment']['first_reading_accuracy'])}, AI product {_pc(audit['fields']['ai_product']['first_reading_accuracy'])}). The second reader and the adjudicators are models, not experts: this bounds accuracy from above. Per-term figures: data/vendor-reader-audit.json."] if audit else []),
                 f"Field set v2 (AI-era and operational terms) is assessed on {n_v2} of {n_vendors} records; the rest are 'not assessed', excluded from those denominators and counted per position. AI-only positions and the SLA sole-remedy position are conditional: their denominator is the applicable subset.",
                 "The sample is not balanced across segments or product types: AI providers and self-serve terms are over-represented relative to the enterprise SaaS market, and the largest enterprise vendors' agreements are mostly absent. Read the segment and ai-provider strata before treating 'all' as one market.",
                 "Segment and AI-product labels classify the harvested DOCUMENT by a written rubric (harvest protocol), not the company; they are curated judgments, not vendor self-descriptions.",

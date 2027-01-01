@@ -109,6 +109,11 @@ Added on 2027-01-01, with the re-reading of `usage_data_rights` (scripts/vendor_
     (`agreed_in_error`). Without this it would drop out of the compared calls, and correcting a
     record would raise the accuracy of the reading that got it wrong.
 
+  * FRESH CHECK. A failed field stays withheld until a later check passes. The check of
+    `usage_data_rights` (scripts/vendor_usage_check.py) is of the corrected records, by rules of
+    its own; where it passes the field is `passed-on-fresh-check`, builds its position, and both
+    results stay on file. The first reading's own score does not change.
+
     python3 scripts/vendor_second_reading.py texts --store DIR --ota-clone DIR [--ota-clone DIR]
     python3 scripts/vendor_second_reading.py prepare --store DIR --run DIR
     python3 scripts/vendor_second_reading.py collect --run DIR
@@ -851,6 +856,9 @@ def audit():
     # calls both readings made alike and a later reading of the text found wrong
     reread = {(c["vendor"], c["field"]): c for c in adj.get("rereadings", [])
               if c["corrected_to"] != c["first_reading_was"]}
+    import vendor_usage_check as fresh      # noqa: E402 - imports this module
+    for c in fresh.corrections():
+        reread.setdefault((c["vendor"], fresh.FIELD), {"first_reading_was": c["record"]})
     original.update({k: c["first_reading_was"] for k, c in reread.items() if k not in original})
     blocks = OWN_BLOCKS
 
@@ -939,6 +947,12 @@ def audit():
                        **{f"compared_in_{tag}_reading": t["_" + name]
                           for name, (tag, *_) in OWN_READINGS.items() if key in SCORES[name]},
                        "status": status}
+    # a field that failed waits for a later check; the one made so far is of the corrected records
+    f, chk = fields.get(fresh.FIELD), fresh.score()
+    if f and chk:
+        f["fresh_check"] = chk
+        if f["status"] == "failed" and chk["status"] == "passed":
+            f["status"] = "passed-on-fresh-check"
     by = lambda st: sorted(k for k, v in fields.items() if v["status"] == st)
     sampled = [s for s in second if not s.get("supplement")]
     supp = [s for s in second if s.get("supplement") == SUPPLEMENT]
@@ -974,6 +988,7 @@ def audit():
                    "A page fetched for the check may differ from the page first read; vendors whose "
                    "quotes were not found in the fetched text were replaced."],
         "passed": by("passed"), "failed": by("failed"), "not_checked": by("not-checked"),
+        **({"passed_on_fresh_check": by("passed-on-fresh-check")} if by("passed-on-fresh-check") else {}),
         "fields": fields, "corrections": corrections, "unresolved": unresolved,
     }
 

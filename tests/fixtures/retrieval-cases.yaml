@@ -17,7 +17,7 @@ cases:
   # read from vendors' main terms on 2027-01-01 (were known gaps)
   - {term: overage fees, gate: OK, is: [vendor-overage-fees]}
   - {term: who owns customer data, gate: OK, is: [vendor-customer-data-ownership]}
-  - {term: aggregated data, gate: KNOWN_GAP, gap: usage-data-rights}
+  - {term: aggregated data, gate: OK, is: [vendor-usage-data-rights]}
   - {term: feedback license, gate: OK, is: [vendor-feedback-licence]}
   - {term: acceptable use policy, gate: OK, is: [vendor-acceptable-use-policy]}
   - {term: data portability, gate: OK, is: [vendor-data-export-at-exit]}

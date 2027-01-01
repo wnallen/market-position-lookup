@@ -558,7 +558,7 @@ vendors:
       quote: As between the parties, Customer retains ownership of all Service Data.
       quote_source: main
     usage_data_rights:
-      status: unclear
+      status: absent
     feedback_licence:
       status: present
       quote: If Customer provides Zendesk with feedback or suggestions regarding the Services, Zendesk may use the feedback
@@ -633,9 +633,9 @@ vendors:
     sha256: 1162b39207f924af420464f0ca9879cf8aad5f82777f31301b110d244d813973
   corrected:
   - field: usage_data_rights
-    was: present
+    was: unclear
     'on': '2027-01-01'
-    basis: re-reading of the text (data/vendor-adjudication.yaml, rereadings)
+    basis: fresh check, both adjudicators (data/vendor-usage-check.yaml)
 - vendor: GitLab
   document: GitLab Subscription Agreement (v8 web)
   url: https://handbook.gitlab.com/handbook/legal/subscription-agreement/
@@ -12226,7 +12226,10 @@ vendors:
       quote: As between Okta and Customer, Customer retains ownership of its rights in and to its Customer Data.
       quote_source: main
     usage_data_rights:
-      status: absent
+      status: present
+      quote: Okta owns the usage data derived from the operation of the Service and the Free Trial Service, including data
+        regarding
+      quote_source: main
     feedback_licence:
       status: present
       quote: Okta shall have a royalty-free, worldwide, transferable, sublicensable, irrevocable, perpetual license to use,
@@ -12268,6 +12271,10 @@ vendors:
     was: absent
     'on': '2026-12-04'
     basis: absent keyword screen, hit read against the text (data/vendor-absent-screen.yaml)
+  - field: usage_data_rights
+    was: absent
+    'on': '2027-01-01'
+    basis: fresh check, both adjudicators (data/vendor-usage-check.yaml)
   dpa_terms:
     read: '2026-12-05'
     reader: claude-fable-5-2

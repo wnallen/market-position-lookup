@@ -5,10 +5,10 @@ figures that moved. The canonical current version is the one named in `SKILL.md`
 name two working files, `references/corpus-roadmap.md` and `references/corpus-candidates.md`,
 that were not published; `docs/corpus-candidates.md` carries their conclusions.
 
-- **v0.49.0** (2027-01-01) — data, feedback and usage terms in vendor paper. 419 -> 425
+- **v0.49.0** (2027-01-01) — data, feedback and usage terms in vendor paper. 419 -> 426
   positions across 28 corpora; no existing count, interval, gate or call moved.
 
-  - Six vendor positions, read from each vendor's main terms alone under
+  - Seven vendor positions, read from each vendor's main terms alone under
     `references/vendor-data-use-rubric.md` (fixed before any text was read; rules in
     `scripts/vendor_data_use_terms.py`). Shares are of the terms that speak to the matter; a
     matter left to an order form, a pricing page or a DPA is `unclear` and outside the n.
@@ -16,6 +16,7 @@ that were not published; `docs/corpus-candidates.md` carries their conclusions.
     | Position | Present | Share (95% interval) | Unclear | Enterprise / self-serve |
     |---|---|---|---|---|
     | `vendor-customer-data-ownership` | 107 of 120 | 89.2% (82.3-93.6) | 4 | 88% / 90% |
+    | `vendor-usage-data-rights` | 78 of 92 | 84.8% (76.1-90.7) | 32 | 83% / 84% |
     | `vendor-feedback-licence` | 109 of 120 | 90.8% (84.3-94.8) | 4 | 91% / 93% |
     | `vendor-overage-fees` | 49 of 103 | 47.6% (38.2-57.1) | 21 | 64% / 35% |
     | `vendor-acceptable-use-policy` | 76 of 121 | 62.8% (53.9-70.9) | 3 | 54% / 74% |
@@ -37,22 +38,25 @@ that were not published; `docs/corpus-candidates.md` carries their conclusions.
     35, feedback 35 of 35, overage 26 of 26, acceptable use 35 of 36,
     export 30 of 31; these five pass the 90% rule. The period has 6 compared calls and is
     `not-checked`. Readers and adjudicators are models: agreement in error is not detected.
-  - WITHHELD: the vendor's rights in usage, aggregated or anonymised data. Both readings had
-    agreed on all 28 compared calls, and both took a licence over customer content as it is
-    ("use Customer Data to improve the Services") for a right in usage data, which the rubric
-    does not. The rule is now spelled out in the rubric, and the 20 records whose quote did not
-    show the right were read again in full, blind: 7 stand (4 with a better quote), 2 are
-    `absent` and 11 `unclear`. Six of the 28 audited calls were wrong: 22 of 28, 79%, under the
-    90% rule. The corrected records read 77 of 91; that is not published as a position until a
-    fresh blind check passes. Fastly's page had changed since the first reading; its call
-    stands. Each outcome, with its reason, is in `data/vendor-adjudication.yaml` (`rereadings`).
+  - Usage data failed that reading and passed a later one. Both readings had agreed on all 28
+    compared calls, and both took a licence over customer content as it is ("use Customer Data
+    to improve the Services") for a right in usage data, which the rubric does not. The rule is
+    now spelled out in the rubric, and the 20 records whose quote did not show the right were
+    read again in full, blind: 7 stood (4 with a better quote), 2 became `absent` and 11
+    `unclear`. Six of the 28 audited calls were wrong: 22 of 28, 79%, under the 90% rule. Each
+    outcome, with its reason, is in `data/vendor-adjudication.yaml` (`rereadings`).
+  - The fresh check (`scripts/vendor_usage_check.py`, rules fixed before the draw): 36 of the
+    corrected records (seed 20270102; Fastly and Grafana Labs replaced, their pages had changed)
+    read blind by a different model, `unclear` compared like any other answer. 34 of 36 agreed.
+    Two adjudicators, apart, found for the reader on both others: Okta is `present`, Zendesk
+    `absent`, and the records follow. Of the 24 calls the figure is made of, 23 stood: 96%
+    (80-99), a pass. The position's caveat gives both results. `data/vendor-usage-check.yaml`.
   - The audit counts a call that both readings got wrong (`agreed_in_error`): without that, a
     correction would have dropped the call from the count and raised the score.
   - A data-use field that fails its second reading builds no position
-    (`build_index_vendor.py`): `usage_data_rights` is the one that did. A correction that moves a call away from `present`
+    (`build_index_vendor.py`) until a later check passes. A correction that moves a call away from `present`
     takes the period beside it (`vendor_second_reading.py correct`).
-  - Gaps. `data-ownership-usage` becomes `usage-data-rights`: ownership is read, usage data is
-    not published. `usage-commercials` keeps usage limits and true-ups;
+  - Gaps. `data-ownership-usage` is closed. `usage-commercials` keeps usage limits and true-ups;
     `data-return-deletion` keeps retention during the term and export formats;
     `feedback-open-source` keeps open-source terms, moral rights and trade-mark licences.
     Aliases, sides (`vendor-view.yaml`) and workbench topics cover the new positions.

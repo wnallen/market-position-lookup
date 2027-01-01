@@ -144,8 +144,9 @@ class VendorSecondReading(unittest.TestCase):
         again = json.loads(json.dumps(v.audit()))
         for key in ("fields", "passed", "failed", "not_checked", "corrections", "unresolved"):
             self.assertEqual(again[key], shipped[key], key)
-        # withheld on 2027-01-01 (data/vendor-adjudication.yaml, rereadings): any other failure is news
-        self.assertEqual(shipped["failed"], ["usage_data_rights"])
+        self.assertEqual(shipped["failed"], [])
+        # failed on 2027-01-01 and passed a fresh check of the corrected records the same day
+        self.assertEqual(shipped["passed_on_fresh_check"], ["usage_data_rights"])
         for f in shipped["fields"].values():
             if f["status"] == "passed":
                 self.assertGreaterEqual(f["compared"], v.MIN_COMPARED)
@@ -164,7 +165,8 @@ class VendorSecondReading(unittest.TestCase):
             self.assertIn("MODEL-READ", p["caveat"], pid)
             if "reader_check" in p:
                 field = shipped["fields"]
-                self.assertIn(p["reader_check"]["status"], ("passed", "not-checked"), pid)
+                self.assertIn(p["reader_check"]["status"], ("passed-on-fresh-check",)
+                          if pid == "vendor-usage-data-rights" else ("passed", "not-checked"), pid)
                 self.assertTrue(any(f["compared"] == p["reader_check"]["compared"] for f in field.values()))
 
 
@@ -263,10 +265,16 @@ class VendorSecondReading(unittest.TestCase):
         moved = {(c["vendor"], c["field"]): c for c in reread if c["corrected_to"] != c["first_reading_was"]}
         records = {r["vendor"]: r for r in v.load(v.CORPUS)["vendors"]}
         second = {s["vendor"]: s for s in v.load(v.SECOND)["readings"] if s.get("supplement") == "data-use"}
+        import vendor_usage_check as u
+        since = {c["vendor"] for c in u.corrections()}      # corrected again by the fresh check
         for c in reread:
             self.assertTrue(c["reason"], c["vendor"])
+            if c["vendor"] in since:
+                continue
             self.assertEqual(records[c["vendor"]]["fields"][c["field"]]["status"], c["corrected_to"], c["vendor"])
         for (vendor, field), c in moved.items():
+            if vendor in since:
+                continue
             self.assertIn({"field": field, "was": c["first_reading_was"]},
                           [{k: m[k] for k in ("field", "was")} for m in records[vendor]["corrected"]])
         f = v.audit()["fields"]["usage_data_rights"]
@@ -274,7 +282,34 @@ class VendorSecondReading(unittest.TestCase):
                  and second[k[0]]["fields"][k[1]]["status"] == moved[k]["first_reading_was"]]
         self.assertEqual((f["compared"], f["readings_agreed"], f["agreed_in_error"]), (28, 28, len(wrong)))
         self.assertEqual(f["first_reading_accuracy"], round((28 - len(wrong)) / 28, 4))
-        self.assertEqual(f["status"], "failed")
+        self.assertLess(f["first_reading_accuracy"], v.PASS_ACCURACY)
+        self.assertEqual(f["status"], "passed-on-fresh-check")
+
+    def test_the_fresh_usage_data_check_follows_its_rules(self):
+        """scripts/vendor_usage_check.py: the seeded draw, every difference adjudicated twice, and
+        the score counts a present-or-absent call the reader found unclear."""
+        import vendor_usage_check as u
+        import vendor_second_reading as v
+        chk = v.load(u.CHECK)
+        replaced = {r["vendor"] for r in chk["replaced"]}
+        drawn = [n for n in u.order() if n not in replaced][:u.DRAWN]
+        self.assertEqual({c["vendor"] for c in chk["calls"]}, set(drawn))
+        records = {r["vendor"]: r for r in v.load(v.CORPUS)["vendors"]}
+        for c in chk["calls"]:
+            self.assertEqual(c["sha256"], records[c["vendor"]]["data_use_terms"]["sha256"], c["vendor"])
+            differs = c["reader"]["answer"] != c["record"]
+            self.assertEqual("a" in c and "b" in c, differs, c["vendor"])
+            now = c["a"]["answer"] if u.outcome(c) == "reader" else c["record"]
+            self.assertEqual(records[c["vendor"]]["fields"][u.FIELD]["status"], now, c["vendor"])
+        s = u.score()
+        self.assertEqual((s["scored"], s["status"]), (24, "passed"))
+        self.assertEqual(s["agreed"] + s["resolved_for_record"] + s["resolved_for_reader"] + s["unresolved"],
+                         s["scored"])
+        call = {"record": "present", "reader": {"answer": "unclear"}}
+        self.assertEqual(u.outcome(call), "unresolved")
+        self.assertEqual(u.outcome({**call, "a": {"answer": "unclear"}, "b": {"answer": "unclear"}}), "reader")
+        self.assertEqual(u.outcome({**call, "a": {"answer": "present"}, "b": {"answer": "present"}}), "record")
+        self.assertEqual(u.outcome({**call, "a": {"answer": "absent"}, "b": {"answer": "absent"}}), "unresolved")
 
     def test_data_use_answers_are_checked_against_the_text(self):
         """scripts/vendor_data_use_terms.py (rules of 2027-01-01): a quote must be in the text, a

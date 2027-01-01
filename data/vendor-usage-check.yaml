@@ -1,0 +1,355 @@
+what: usage_data_rights on the corrected vendor records, against a blind reading of a new draw
+rules: scripts/vendor_usage_check.py (docstring), fixed 2027-01-01 before the draw
+seed: 20270102
+drawn: 36
+read: '2027-01-01'
+reader_model: claude-sonnet (Agent model "sonnet")
+replaced:
+- vendor: Fastly
+  reason: the text fetched is not the one the record was read from
+- vendor: Grafana Labs
+  reason: the text fetched is not the one the record was read from
+calls:
+- vendor: 37signals
+  sha256: 07e5895ba5ad7c891a660d1a49815cb8b11d6155b397fccf4b43823a4ea63d21
+  record: unclear
+  reader:
+    answer: unclear
+    reason: 'Closest is ''Uptime, Security, and Privacy'': data is processed ''as described in our Privacy Policy
+      and for no other purpose'', a bare reference to a policy not in the file; the log/metadata access there is
+      only for security, and the CCPA paragraph bars other commercial purposes without permission but does not settle
+      usage or aggregated data.'
+- vendor: AI21 Labs
+  sha256: e836372e6d872c6b519ce3fa22e81e332cbe886f5253952eed5406d5c6501dd5
+  record: present
+  reader:
+    answer: present
+    quote: own and retain all right, title, and interest, including all Intellectual Property Rights, in and to
+      the Services, the AI Systems, the underlying software, models, and technology, the Documentation, all Content
+      made available by AI21 (excluding Customer Data and Output), Usage Data
+    reason: Section 8.1 makes AI21 owner of Usage Data, which Section 1 defines to include telemetry, aggregated
+      usage statistics and derived analytics and benchmarks.
+- vendor: Amazon Web Services
+  sha256: c78f3aca2b24788c6229af617f3525f8d1a569f64786224398e80d953441b538
+  record: unclear
+  reader:
+    answer: unclear
+    reason: 'Closest is Section 1.4: ''We will only use your Account Information in accordance with the Privacy
+      Notice'', a bare reference to a document not in the file, though Account Information is registration and billing
+      data rather than usage data. Nothing else grants an own-purpose right over usage or de-identified data (1.4
+      and 6.1 limit Your Content to providing the Services; 6.5 covers only Suggestions).'
+- vendor: Asana
+  sha256: 80bbfd425281c28d9134595e3a5ef39fa42f0138aa7b4fc6375b06194f521aad
+  record: absent
+  reader:
+    answer: absent
+    reason: Closest is Section 7.2(b), which lets Asana use Customer Data itself to improve the Services (with no
+      one publicly identified); that is not usage or de-identified data, and Section 7.3 covers only feedback. No
+      usage-data or aggregated-data clause appears.
+- vendor: Berget AI
+  sha256: 8dde626a3d20dd6566da892c3ddd7d25119dd6455c33ebfc7c6cee8203025fa4
+  record: present
+  reader:
+    answer: present
+    quote: For the provisioning of services as well as improving our service offering, optimize our performance
+      and charge correctly for our service - we might collect data such as * Detailed service logs * API request
+      metadata (HTTP Calls, status codes, time stamps)
+    reason: Section 7 lets Berget collect service logs and API metadata for improving its offering and optimising
+      performance; Section 19.1 also allows collecting aggregated, anonymised data derived from use.
+- vendor: Better Stack
+  sha256: f5ccb576461cdbd8c589aa650f5862d621f8038218ce5826c7ae9d81c61080a0
+  record: unclear
+  reader:
+    answer: unclear
+    reason: The Agreement incorporates Better Stack's Privacy Policy (preamble) and DPA (Miscellaneous), neither
+      in the file, and states no usage-data right itself; the Content licence in Intellectual Property is limited
+      to operating the Website and the feedback clause covers only feedback.
+- vendor: Braze
+  sha256: 0f0c90f9f2635cd9e2e59d1e0f9ff8e089732212baf42ef9e129106f0cc6f622
+  record: absent
+  reader:
+    answer: absent
+    reason: Section 2.6 limits Braze's use of Customer Data to providing and supporting the Services, and Section
+      4.3 covers only Feedback. No usage or aggregated-data right appears; the 'Braze Innovation Statement' is only
+      named within the Documentation definition (Section 1), with nothing said about what it covers.
+- vendor: Cisco
+  sha256: b78f9b80b755fc1bb045e87990a880f4cac578aa1b3e1de183b1bd06e18fc36b
+  record: unclear
+  reader:
+    answer: unclear
+    reason: 'Closest is section 7.1: Your Data is used as set out in the General Terms, Offer Descriptions, Service
+      Descriptions, Disclosure Documents and as law allows, and those documents are not in the file; section 8.2
+      covers only feedback.'
+- vendor: Coupa
+  sha256: 344e3c0e57130613725aa436600fa9e3967cf2543491c83623f2dbff115e4e4a
+  record: present
+  reader:
+    answer: present
+    quote: Coupa may use, disclose and retain data derived from the use of the Hosted Applications, that has been
+      aggregated and anonymized in compliance with applicable data privacy
+    reason: Section 5.3 (Aggregate Data) lets Coupa use and retain aggregated, anonymised usage-derived data for
+      service improvements, industry analysis, benchmarking and analytics.
+- vendor: Cursor (Anysphere)
+  sha256: 5d9b4dcfc38ff2cb45d5ff69381b3df0bb3113e07dd724b6c89f1caae31f2e31
+  record: present
+  reader:
+    answer: present
+    quote: 'Anysphere may: (i) collect, analyze, and otherwise process Usage Data internally for its business purposes,
+      including for security and analytics, to enhance the Service, and for other development and corrective purposes;'
+    reason: Section 5.4 lets Anysphere use Usage Data for its own business purposes, including analytics and development.
+- vendor: Deepgram
+  sha256: f413acdfbd659956cdea4b07d2018f05ed8dcf99331d7f44f012074ff61e3e83
+  record: unclear
+  reader:
+    answer: unclear
+    reason: The closest clause is the 'AI Data' definition with §§3.1 and 8.1 (Deepgram creates and owns data used
+      to improve its products), but it is not usage data and is not said to be aggregated or de-identified. §3.3
+      sends processing of Content to a Privacy Policy that is not in the file.
+- vendor: Figma
+  sha256: e86098dd8373ee6a6091a805f2f9a0a17d03f17af31d6107fcfaef0d57cc3cf3
+  record: present
+  reader:
+    answer: present
+    quote: (“Usage Data”) and Figma will be free (during and after the Order Term) to use Usage Data in de-identified
+      and aggregated form to maintain, improve, and enhance Figma’s products or services.
+    reason: §2.6 lets Figma use de-identified and aggregated usage data to improve and enhance its own products.
+- vendor: GitHub
+  sha256: 14b536828beda20fe63b445f113b740add2d9175171e06025bec2f9849646b6f
+  record: unclear
+  reader:
+    answer: unclear
+    reason: 'No clause on usage, telemetry or de-identified data: D.4 and J.3 (the latter for individual licences)
+      license content/inputs as they are, which is outside this field. The Agreement incorporates the GitHub Privacy
+      Statement (§A.2, also §H), which is not in the file.'
+- vendor: Glean
+  sha256: f563755849ea7d697dfcfd0219f128df3ab9334b608df0d1470bc762f0a93d4e
+  record: present
+  reader:
+    answer: present
+    quote: improvements to any of the foregoing, and anonymized and make any commitments of any kind on behalf of
+      Glean. aggregated information about all Glean’s customers’ use and
+    reason: Section 4.1 says Glean and its licensors retain title to anonymized and aggregated information about
+      customers' use of the Service; the quote spans the file's two-column layout, so right-column text is interleaved.
+- vendor: Gong
+  sha256: bf655418e8a58a2f6e5e6cd9cfef29ebc2f4b9cf6727bf79b1b92cc493402083
+  record: absent
+  reader:
+    answer: absent
+    reason: Section 2.2 licenses Customer Data only to provide and ensure proper operation of the Services, including
+      insights for the Customer's own use, and Section 2.3 covers only feedback. The Privacy Policy mention in Section
+      8.1 is addressed to third-party users.
+- vendor: Groq
+  sha256: 13925e6315c3eadb3833c6bb676e83f0d7efcd9059c6c5920410460606ba0e6e
+  record: absent
+  reader:
+    answer: absent
+    reason: Closest is Section 4.1, which lets Groq share non-Customer-Data information about use of a third-party
+      AI model with that model's developer, but states no Groq purpose and grants no use for improvement, analytics
+      or the like. Section 4.2 (Inputs/Outputs) is limited to service, instruction, law, reliability and AUP purposes;
+      Section 8.3 reaches only Feedback.
+- vendor: HubSpot
+  sha256: 3695fa465574d6fc483a1886788b969d1b5dbeaf0ff44abcf894a0c6185997f2
+  record: unclear
+  reader:
+    answer: unclear
+    reason: Closest is §5.3.2 (Website Data collected by the tracking code used to develop HubSpot's dataset), but
+      that is data collected via the service (Customer Data) used as it is, and §5.3.1 likewise. §5.3.3 points to
+      the Privacy Policy for these practices, and it and the Product Specific Terms are not in the file.
+- vendor: Hugging Face
+  sha256: e948dd4094959d128fe4eeca0fcb39118840d41f2964e516bd26f9991dc25b1b
+  record: present
+  reader:
+    answer: present
+    quote: In addition and subject to our Privacy Policy, we may **aggregate**, anonymize, or otherwise learn from
+      data relating to your use of the Services, and use the foregoing to improve those Services.
+    reason: The Intellectual Property section lets Hugging Face aggregate and anonymize use data to improve its
+      Services.
+- vendor: Hygraph
+  sha256: 0b7813e647d1bf89e9e2b1ec26bf9ca429f1359a0d20098c22a53029b439f51b
+  record: unclear
+  reader:
+    answer: unclear
+    reason: Section 3.2 only says the services are subject to Hygraph's privacy policy and that the customer agrees
+      to data use under it, and that policy is not in the file. Section 8 licenses Content solely to provide the
+      services and covers Ideas (feedback) separately.
+- vendor: Ironclad
+  sha256: 565315b00dd2ab07589fd5848c02421c0e369fbfbcb5cdfe6c4d0edd23513756
+  record: present
+  reader:
+    answer: present
+    quote: Ironclad may use, process, collect and analyze Usage Data, including data and information relating to
+      Customer’s use and the performance of the Enterprise Services and related systems and technologies therefrom,
+      to improve and enhance the Enterprise Services, to market its products,
+    reason: The Usage Data clause (Section 2.g) lets Ironclad use anonymised, aggregated usage data to improve the
+      services and market its products, and says Ironclad owns it.
+- vendor: Lovable
+  sha256: bd05f1fd4e973d2209369604e9a60ae24c7a4a4443b15ed3507c0488c47942aa
+  record: present
+  reader:
+    answer: present
+    quote: We own all Usage Data generated by or in connection with your use of the Services. We may use Usage Data
+      for any business purpose, including monitoring, analytics, benchmarking, improving the Services, and developing
+      new features or offerings.
+    reason: The Ownership section gives Lovable ownership of Usage Data and use for any business purpose.
+- vendor: Okta
+  sha256: 903f267b0117d4861edc264bf01632bd92b379962cffe625cc0118e6d1ba571d
+  record: absent
+  reader:
+    answer: present
+    quote: Okta owns the usage data derived from the operation of the Service and the Free Trial Service, including
+      data regarding web applications utilized in connection with the Service and the Free Trial Service, configurations,
+      log data, and the performance results
+    reason: §5.4 states Okta owns the usage data, and ownership counts under the rubric even though the following
+      sentence mentions use for providing the Service.
+  a:
+    answer: present
+    quote: Okta owns the usage data derived from the operation of the Service and the Free Trial Service, including
+      data regarding
+    reason: Section 5.4 says Okta owns Usage Data (log data, configurations, performance results) from the paid
+      Service as well as the Free Trial Service, and the rubric counts ownership without a separate licence. The
+      following sentence on use to provide the Service is a non-prohibition clause with a de-identification proviso,
+      not an express limit on what Okta may do with data it owns.
+  b:
+    answer: present
+    quote: Okta owns the usage data derived from the operation of the Service and the Free Trial Service, including
+      data regarding web applications utilized in connection with the Service and the Free Trial Service, configurations,
+      log data, and the performance results
+    reason: Section 5.4 says Okta owns Usage Data from the paid Service, and the rubric counts ownership without
+      a separate licence. The following 'nothing herein shall be construed as prohibiting' sentence on use to provide
+      the Service is a saving clause, not an express limit on what Okta may do with data it owns.
+- vendor: Perplexity
+  sha256: 67b1600b12abbb7c71bf321141f6c29d77ef662f2b0177580224d9260c8e583e
+  record: present
+  reader:
+    answer: present
+    quote: As between Customer and Perplexity, Perplexity retains all right, title, and interest in and to such
+      Usage Data. Perplexity may use Usage Data for any lawful purpose
+    reason: Section 3.3 gives Perplexity ownership of Usage Data and use for any lawful purpose.
+- vendor: Pinecone
+  sha256: 096abe6d3a5bbd3ed8a78b5a7e7ac1f02b7d56ebfa481c8dae6487baa8713ebd
+  record: present
+  reader:
+    answer: present
+    quote: Pinecone may collect and use Usage Data to develop, provide, maintain, market, operate, improve and support
+      present and future Pinecone products and services
+    reason: The Usage Data clause (Data Use and Feedback) grants use for developing, marketing and improving Pinecone's
+      products.
+- vendor: Qualtrics
+  sha256: 582dec552d2af87fe2da115bf6d5195aff899ef0696c05085aa100df13279be6
+  record: present
+  reader:
+    answer: present
+    quote: 'Qualtrics will anonymize and aggregate information included in Analyses, and Analyses will not include
+      any personal data. (b) Analyses may be used for the following purposes: (1) product improvement'
+    reason: §3.5 lets Qualtrics build anonymised, aggregated Analyses from Customer Data and use information, for
+      product development, benchmarking and other own purposes.
+- vendor: RingCentral
+  sha256: 17670d9e1f18c48d4506bb1bfcca50ac19e9744f1211e609930c8347f5e7a1c6
+  record: unclear
+  reader:
+    answer: unclear
+    reason: Closest is §9.A, which limits use of information provided by Customer or collected in providing the
+      Services (cf. Account Data logs, Attachment A) to what the RingCentral DPA allows. The DPA is not in the file,
+      and no clause here grants or excludes own-purpose use of usage data.
+- vendor: Salesforce
+  sha256: 695d01ecb1270fbda4e31a1860182d3f162315a1cda512f6b186c84b38589274
+  record: absent
+  reader:
+    answer: absent
+    reason: Closest are §6.2, a licence over Customer Data only as appropriate to provide and ensure proper operation
+      of the Services, and §6.3, which covers only feedback; no clause gives a right over usage or de-identified
+      data for SFDC's own purposes.
+- vendor: Scribe
+  sha256: aa0dd813eea22eeefcfc5d0e436ca87aefc1f02faeb3499ed6f77ea3482e9e5c
+  record: present
+  reader:
+    answer: present
+    quote: and de-identifying User Content, and using and disclosing such de-identified data for legally permissible
+      purposes and to make derivative works therefrom. You acknowledge and agree that any such de-identified data
+      is the property of Company.
+    reason: §4.2 lets Scribe de-identify User Content, use it for any legally permissible purpose, and own the de-identified
+      data.
+- vendor: Sinch Email (Mailjet/Mailgun)
+  sha256: 65503ee6cd70e67ef280dd17b618370969b484216137d385f194f02a94091266
+  record: present
+  reader:
+    answer: present
+    quote: Sinch Email collects and stores information related to your use of the Services, such as use of the Website,
+      API, SMTP and filtering choices and usage. You agree that Sinch Email may use this information for our general
+      business purposes
+    reason: Section 8.3 lets Sinch use service usage information for its general business purposes; Section 8.2
+      does the same for message routing data, including product development.
+- vendor: Splunk
+  sha256: 5a687c06967d800fca2d5369984c2dac75d1a60b72bb46c47b165d9176b7162f
+  record: unclear
+  reader:
+    answer: unclear
+    reason: Section 10 (Usage Data) says Splunk collects and processes Usage Data as set forth in an Offer Disclosure
+      that is not in the file, and that it is kept confidential; no own-purpose use is stated in these terms.
+- vendor: Stripe
+  sha256: bfacba05faa2b6d453195142debfedec14470c86d8e56af7a116ca0bec8c1170
+  record: present
+  reader:
+    answer: present
+    quote: As between the parties, Stripe, its Affiliates, and its third party licensors own all IP Rights in the
+      Services, the Stripe Technology, Stripe Data, the Stripe Marks, the Documentation, and the Stripe Website.
+    reason: Section 5.1(a) gives Stripe ownership of Stripe Data, which Section 12 defines to include API interaction
+      information and all aggregated information Stripe generates from the Services.
+- vendor: Thomson Reuters (CoCounsel)
+  sha256: ebab837cd926cd42de518f15814f616f25ef41aaa3c59fea3ce5869a373b22b6
+  record: present
+  reader:
+    answer: present
+    quote: Thomson Reuters may collect and use Usage Information. Usage Information is used for purposes such as
+      technical and customer support, billing and account administration, analytics, benchmarking, and enhancing
+      the design, functionality, and performance of the Services.
+    reason: Section 6.2 allows use of Usage Information for analytics, benchmarking and enhancing the Services,
+      and Thomson Reuters owns it.
+- vendor: Tresorit
+  sha256: 43c2fd9c366882607763c92d1d5fc12921d199640db6fa5c61a37e687db8b0c4
+  record: unclear
+  reader:
+    answer: unclear
+    reason: 'Closest is §4.1: Service Data is collected to operate and provide the Services, with further collection
+      and use referred to the Tresorit Privacy Policy (part of the Agreement per §1.1) and DPA, neither in the file.
+      §3.1''s limited rights to provide the Services do not settle other uses.'
+- vendor: Twilio
+  sha256: a867c4ad91f5887fe1cea7430eb248e8f41f3a2af69db8b59e73f58c8e179d64
+  record: present
+  reader:
+    answer: present
+    quote: As between the parties, Twilio exclusively owns and reserves all right, title, and interest in and to
+      the Services, the Documentation, Twilio's Confidential Information (as defined in Section 4.3.1 (Definition)),
+      Twilio Data,
+    reason: Section 4.1 gives Twilio ownership of Twilio Data, which Section 1 defines as data derived from use
+      of the Services and anonymised, de-identified or aggregated data, including Customer Data so treated.
+- vendor: Vercel
+  sha256: df91cdb2d6710176b65d70afd37a8562ce51f04e163fdfd5fab69ff3cf2198cc
+  record: present
+  reader:
+    answer: present
+    quote: usage statistics, or aggregations or analyses thereof (in all cases, excluding Your Content) ("System
+      Data"), and may use System Data for purposes of providing, maintaining, developing, and improving the Services.
+    reason: 'Section 12 System Data: Vercel owns usage statistics, logs and aggregations (excluding Your Content)
+      and may use them to develop and improve the Services.'
+- vendor: Zendesk
+  sha256: 1162b39207f924af420464f0ca9879cf8aad5f82777f31301b110d244d813973
+  record: unclear
+  reader:
+    answer: absent
+    reason: Closest is section 3.1, which lets Zendesk use Service Data to improve its products, but that is customer-submitted
+      data as it is (see the Service Data definition, section 12), not usage or de-identified data; account information
+      is merely left to the Privacy Notice, and sections 6 and 12 add no usage-data right (6.2 is feedback only).
+  a:
+    answer: absent
+    reason: Section 3.1 lets Zendesk use Service Data to improve its products, but that is customer data as it is
+      (Section 12 definition), with no aggregated, de-identified or usage-data right there or in Sections 5, 6 or
+      12. The Privacy Notice references (Sections 2.1(iv) and 12, 'Service Data') concern Agent rights and account
+      information, not usage data, so the matter is not sent elsewhere.
+  b:
+    answer: absent
+    reason: Section 3.1 lets Zendesk use Service Data to improve its products, but that is customer content as it
+      is, and no clause in Sections 3, 5, 6 or 12 covers usage, aggregated or de-identified data. The Section 12
+      reference to the Privacy Notice covers only Customer and Agent account information, not data about use, so
+      it does not send this matter elsewhere.
+adjudicator_model: claude-opus (Agent, default model)

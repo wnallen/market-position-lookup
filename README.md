@@ -61,7 +61,7 @@ Three ways in:
 
 ## What the index holds
 
-425 positions across 28 corpora, as built on 2027-01-01. `python3 scripts/query_market.py
+426 positions across 28 corpora, as built on 2027-01-01. `python3 scripts/query_market.py
 stats` prints the current list.
 
 | Agreements | Source | Size | How it was read |

@@ -223,6 +223,11 @@ def outcome(c):
     return "reader" if len(got) == 1 and got == {c["reader"]["answer"]} else "unresolved"
 
 
+def corrections():
+    """The calls of the check on which the record was found wrong."""
+    return [c for c in v.load(CHECK)["calls"] if outcome(c) == "reader"] if os.path.exists(CHECK) else []
+
+
 def score(path=CHECK):
     """The check's result from its committed file, or None if it has not been run."""
     if not os.path.exists(path):

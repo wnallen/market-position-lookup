@@ -952,7 +952,7 @@ class KnownGaps(unittest.TestCase):
 
     def test_registry_is_well_formed(self):
         gaps = qm.load_gaps()
-        self.assertGreaterEqual(len(gaps), 15)     # data ownership closed on 2027-01-01; usage data was withheld
+        self.assertGreaterEqual(len(gaps), 14)     # data ownership and usage data closed on 2027-01-01
         ids = [g["id"] for g in gaps]
         self.assertEqual(len(ids), len(set(ids)))
         phrases = [qm._norm(ph) for g in gaps for ph in g["phrases"]]
@@ -1011,8 +1011,6 @@ class KnownGaps(unittest.TestCase):
         self.assertEqual(qm.resolve(IX, "data ownership"), ["vendor-customer-data-ownership"])
         self.assertEqual(qm.resolve(IX, "feedback licence"), ["vendor-feedback-licence"])
         self.assertEqual(qm.resolve(IX, "data retention"), [])
-        # the usage-data reading failed its check: withheld, so still a gap
-        self.assertEqual(qm.resolve(IX, "usage data"), [])
         # a customer's security audit right is read in vendor DPAs since 2026-12-05: no longer a gap
         self.assertEqual(qm.resolve(IX, "security audit rights"),
                          ["vendor-customer-audit-right", "edgar-tech-security-audit-right"])

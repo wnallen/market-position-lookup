@@ -182,12 +182,13 @@
   "vendor_termination_for_convenience",
   "warranty_disclaimer"
  ],
- "failed": [
-  "usage_data_rights"
- ],
+ "failed": [],
  "not_checked": [
   "data_deletion_days",
   "data_retrieval_days"
+ ],
+ "passed_on_fresh_check": [
+  "usage_data_rights"
  ],
  "fields": {
   "liability_cap": {
@@ -853,7 +854,28 @@
    "both_absent": 1,
    "not_compared_unclear_or_na": 8,
    "compared_in_data_use_reading": 28,
-   "status": "failed"
+   "status": "passed-on-fresh-check",
+   "fresh_check": {
+    "read": "2027-01-01",
+    "seed": 20270102,
+    "drawn": 36,
+    "scored": 24,
+    "agreed": 23,
+    "resolved_for_record": 0,
+    "resolved_for_reader": 1,
+    "unresolved": 0,
+    "accuracy": 0.9583,
+    "accuracy_wilson95": [
+     0.7976,
+     0.9926
+    ],
+    "record_unclear": 12,
+    "record_unclear_corrected": 1,
+    "record_unclear_unresolved": 0,
+    "second_reader": "claude-sonnet (Agent model \"sonnet\")",
+    "adjudicators": "claude-opus (Agent, default model)",
+    "status": "passed"
+   }
   },
   "feedback_licence": {
    "compared": 35,

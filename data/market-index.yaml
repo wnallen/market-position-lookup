@@ -154,12 +154,12 @@ corpora:
     - This corpus grows by harvest tranches; small-n gates apply until it crosses the reporting thresholds.
     - 'Second reading (36 vendors, half of them AI products, read again blind; every difference adjudicated twice
       against the text; rules fixed before the sample was drawn): 47 terms pass at 90% first-reading accuracy, 2
-      had fewer than 15 compared calls and are not checked, 1 failed and build no position (usage_data_rights).
-      13 calls were corrected and 7 stay unresolved (a third reading settled 5 of them and the records follow it:
-      they still count against the first reading). The SLA details and the breach-notification deadline were checked
-      on 33 further vendors that carry them. The segment and AI-product labels the strata rest on were re-read too
-      (segment 92%, AI product 100%). The second reader and the adjudicators are models, not experts: this bounds
-      accuracy from above. Per-term figures: data/vendor-reader-audit.json.'
+      had fewer than 15 compared calls and are not checked, none failed. One more failed, and passed a fresh check
+      once its records were corrected (usage_data_rights). 13 calls were corrected and 7 stay unresolved (a third
+      reading settled 5 of them and the records follow it: they still count against the first reading). The SLA
+      details and the breach-notification deadline were checked on 33 further vendors that carry them. The segment
+      and AI-product labels the strata rest on were re-read too (segment 92%, AI product 100%). The second reader
+      and the adjudicators are models, not experts: this bounds accuracy from above. Per-term figures: data/vendor-reader-audit.json.'
     - 'Field set v2 (AI-era and operational terms) is assessed on 124 of 124 records; the rest are ''not assessed'',
       excluded from those denominators and counted per position. AI-only positions and the SLA sole-remedy position
       are conditional: their denominator is the applicable subset.'
@@ -27579,6 +27579,583 @@ positions:
       unresolved: 0
       status: passed
       data_use_second_readings: 36
+  vendor-usage-data-rights:
+    corpus: vendor-terms-v1
+    kind: presence
+    short_description: Vendor may use usage, aggregated or anonymised data for its own purposes
+    hypothesis: 'Of vendors whose main terms were read for data, feedback and usage terms (a record whose main terms
+      were not read is unclear; so is a matter the main terms leave to a document that was not read): the main terms''
+      own text. The vendor''s public customer terms contain: Vendor may use usage, aggregated or anonymised data
+      for its own purposes.'
+    strata:
+      all:
+        n: 92
+        present: 78
+        absent: 14
+        unclear_excluded: 32
+        prevalence: 0.8478
+        wilson95:
+        - 0.7606
+        - 0.9071
+        vendors:
+          unclear:
+          - 37signals
+          - Amazon Web Services
+          - Atlassian
+          - Bardeen
+          - Better Stack
+          - Bitwarden
+          - Bolt.new (StackBlitz)
+          - Cisco
+          - Clio
+          - Copy.ai
+          - Deepgram
+          - DeepSeek
+          - Elastic
+          - Evernote
+          - GitHub
+          - Google (Gemini API)
+          - HackerOne
+          - HubSpot
+          - Hygraph
+          - IPinfo
+          - LexisNexis
+          - Microsoft
+          - Mistral AI
+          - OVHcloud
+          - Plausible Analytics
+          - RingCentral
+          - Splunk
+          - Stability AI
+          - Tresorit
+          - Vimeo
+          - WeTransfer
+          - WP Engine
+          present:
+          - Adobe
+          - AI21 Labs
+          - Airtable
+          - Amplitude
+          - AssemblyAI
+          - Automattic (WordPress.com)
+          - Baseten
+          - Berget AI
+          - Brevo
+          - Cerebras
+          - Cloudflare
+          - Cognition (Windsurf)
+          - Cohere
+          - Coupa
+          - CrowdStrike
+          - Cursor (Anysphere)
+          - Databricks
+          - Datadog
+          - DeepL
+          - DocuSign
+          - Dropbox
+          - Dynatrace
+          - ElevenLabs
+          - fal
+          - Fastly
+          - Figma
+          - Fireworks AI
+          - Freshworks
+          - GitLab
+          - Glean
+          - Harvey
+          - Hugging Face
+          - Intercom
+          - Intric
+          - Ironclad
+          - Jasper
+          - Klaviyo
+          - LaunchDarkly
+          - Legora
+          - Linear
+          - Lovable
+          - Meta (Llama API)
+          - Miro
+          - Modal
+          - monday.com
+          - New Relic
+          - Okta
+          - OpenRouter
+          - Oracle
+          - Overleaf
+          - PagerDuty
+          - Perplexity
+          - Pinecone
+          - Qualtrics
+          - Replicate
+          - Runway
+          - Sana
+          - Scale AI
+          - Scribe
+          - Sinch Email (Mailjet/Mailgun)
+          - Smartsheet
+          - Sourcegraph
+          - Stripe
+          - Supabase
+          - Superhuman (formerly Grammarly)
+          - SurveyMonkey
+          - Synthesia
+          - Thomson Reuters (CoCounsel)
+          - Together AI
+          - Twilio
+          - Vercel
+          - Weights & Biases
+          - Writer
+          - xAI
+          - Zoom
+          - ZoomInfo
+          - Zscaler
+          - Zuora
+          absent:
+          - Anthropic
+          - Asana
+          - Braze
+          - Confluent
+          - Gong
+          - Google Cloud Platform
+          - Grafana Labs
+          - Groq
+          - MongoDB
+          - OpenAI
+          - Salesforce
+          - sourcehut
+          - Workday
+          - Zendesk
+      segment-enterprise:
+        n: 48
+        present: 40
+        absent: 8
+        unclear_excluded: 8
+        prevalence: 0.8333
+        wilson95:
+        - 0.7042
+        - 0.913
+        vendors:
+          present:
+          - Adobe
+          - Airtable
+          - Amplitude
+          - Baseten
+          - Cohere
+          - Coupa
+          - CrowdStrike
+          - Databricks
+          - Datadog
+          - DeepL
+          - DocuSign
+          - Dropbox
+          - Dynatrace
+          - Figma
+          - Freshworks
+          - GitLab
+          - Glean
+          - Harvey
+          - Intric
+          - Ironclad
+          - LaunchDarkly
+          - Legora
+          - Modal
+          - New Relic
+          - Okta
+          - Oracle
+          - PagerDuty
+          - Qualtrics
+          - Runway
+          - Sana
+          - Scale AI
+          - Smartsheet
+          - Superhuman (formerly Grammarly)
+          - Thomson Reuters (CoCounsel)
+          - Vercel
+          - Weights & Biases
+          - Writer
+          - ZoomInfo
+          - Zscaler
+          - Zuora
+          absent:
+          - Asana
+          - Braze
+          - Gong
+          - Grafana Labs
+          - OpenAI
+          - Salesforce
+          - Workday
+          - Zendesk
+          unclear:
+          - Atlassian
+          - Cisco
+          - Deepgram
+          - Elastic
+          - HackerOne
+          - LexisNexis
+          - Microsoft
+          - Splunk
+      segment-self-serve:
+        n: 32
+        present: 27
+        absent: 5
+        unclear_excluded: 12
+        prevalence: 0.8438
+        wilson95:
+        - 0.6825
+        - 0.9314
+        vendors:
+          present:
+          - AI21 Labs
+          - AssemblyAI
+          - Berget AI
+          - Brevo
+          - Cloudflare
+          - Cognition (Windsurf)
+          - Cursor (Anysphere)
+          - fal
+          - Fastly
+          - Intercom
+          - Klaviyo
+          - Linear
+          - Meta (Llama API)
+          - Miro
+          - monday.com
+          - Perplexity
+          - Pinecone
+          - Scribe
+          - Sinch Email (Mailjet/Mailgun)
+          - Sourcegraph
+          - Stripe
+          - Supabase
+          - SurveyMonkey
+          - Synthesia
+          - Together AI
+          - Twilio
+          - xAI
+          unclear:
+          - Amazon Web Services
+          - Better Stack
+          - Clio
+          - DeepSeek
+          - Google (Gemini API)
+          - HubSpot
+          - Hygraph
+          - IPinfo
+          - Mistral AI
+          - Plausible Analytics
+          - RingCentral
+          - WP Engine
+          absent:
+          - Anthropic
+          - Confluent
+          - Google Cloud Platform
+          - Groq
+          - MongoDB
+      segment-prosumer:
+        n: 12
+        present: 11
+        absent: 1
+        unclear_excluded: 12
+        prevalence: 0.9167
+        wilson95:
+        - 0.6461
+        - 0.9851
+        vendors:
+          unclear:
+          - 37signals
+          - Bardeen
+          - Bitwarden
+          - Bolt.new (StackBlitz)
+          - Copy.ai
+          - Evernote
+          - GitHub
+          - OVHcloud
+          - Stability AI
+          - Tresorit
+          - Vimeo
+          - WeTransfer
+          present:
+          - Automattic (WordPress.com)
+          - Cerebras
+          - ElevenLabs
+          - Fireworks AI
+          - Hugging Face
+          - Jasper
+          - Lovable
+          - OpenRouter
+          - Overleaf
+          - Replicate
+          - Zoom
+          absent:
+          - sourcehut
+      ai-provider:
+        n: 40
+        present: 36
+        absent: 4
+        unclear_excluded: 8
+        prevalence: 0.9
+        wilson95:
+        - 0.7695
+        - 0.9604
+        vendors:
+          present:
+          - AI21 Labs
+          - AssemblyAI
+          - Baseten
+          - Berget AI
+          - Cerebras
+          - Cognition (Windsurf)
+          - Cohere
+          - Cursor (Anysphere)
+          - DeepL
+          - ElevenLabs
+          - fal
+          - Fireworks AI
+          - Glean
+          - Harvey
+          - Hugging Face
+          - Intercom
+          - Intric
+          - Jasper
+          - Legora
+          - Lovable
+          - Meta (Llama API)
+          - Modal
+          - OpenRouter
+          - Perplexity
+          - Replicate
+          - Runway
+          - Sana
+          - Scale AI
+          - Sourcegraph
+          - Superhuman (formerly Grammarly)
+          - Synthesia
+          - Thomson Reuters (CoCounsel)
+          - Together AI
+          - Weights & Biases
+          - Writer
+          - xAI
+          absent:
+          - Anthropic
+          - Gong
+          - Groq
+          - OpenAI
+          unclear:
+          - Bardeen
+          - Bolt.new (StackBlitz)
+          - Copy.ai
+          - Deepgram
+          - DeepSeek
+          - Google (Gemini API)
+          - Mistral AI
+          - Stability AI
+    vendor_quotes:
+      Adobe: Adobe may develop, modify, improve, support, customize, and operate its products and services based
+        on information that Adobe collects on Users’ interactions with the Products and Services.
+      AI21 Labs: own and retain all right, title, and interest, including all Intellectual Property Rights, in and
+        to the Services, the AI Systems, the underlying software, models, and technology, the Documentation, all
+        Content made available by AI21 (excluding Customer Data and Output), Usage Data
+      Airtable: 'Airtable shall be free (during and after expiration of this Agreement) to use Account Information
+        and Usage Data for its business purposes, such as: analytics; quality assurance; product and service development,
+        optimization, or improvement'
+      Amplitude: Amplitude may use, modify, and display System Data, provided, however, that Amplitude will not
+        publicly disclose or distribute System Data unless it is aggregated in a manner that does not permit the
+        identification of Customer.
+      AssemblyAI: AssemblyAI shall own all right, title and interest in and to Usage Data, and may use, modify disclose,
+        and otherwise exploit such Usage Data for any of its business purposes.
+      Automattic (WordPress.com): You agree that we may scan your website and compile aggregated/anonymized statistics
+        for our internal use (such as to optimize Jetpack’s performance).
+      Baseten: latency, throughput, error rates, utilization, and feature usage data) ("Usage Information"), and
+        may use Usage Information to operate, maintain, secure, and improve the Services.
+      Berget AI: Berget has the right to collect and process aggregated, anonymised data that is derived from and/or
+        created through the use of the Service by the Customer and/or its Users, provided that the data does not
+        identify the Customer or any natural person.
+      Brevo: We may, from time to time, anonymize the personal data (“Anonymized Data”) that We collect directly
+        from You and combine it with others’ Anonymized Data in order to generate statistics, reports and studies.
+      Cerebras: We may use, maintain or process the Usage Data or any portion thereof for any lawful purpose, including
+        without limitation to (a) provide and maintain the Service; (b) improve our products and services (including
+        the Service)
+      Cloudflare: and shall have the right to use Network Data for purposes of providing, maintaining, developing,
+        and improving its Services.
+      Cognition (Windsurf): Cognition reserves the right to collect, analyze, and utilize Usage Data for operational,
+        analytical, and improvement purposes.
+      Cohere: Cohere may collect, use and retain Usage Data relating to Customer's access to Routed Models through
+        an AI Model Routing Platform, including information in usage reports exchanged with the AI Model Routing
+        Platform, to provide, maintain, secure, bill for, analyze and improve Cohere Products
+      Coupa: Coupa may use, disclose and retain data derived from the use of the Hosted Applications, that has been
+        aggregated and anonymized in compliance with applicable data privacy and confidentiality obligations
+      CrowdStrike: 'CrowdStrike uses the data to: (i) analyze, characterize, attribute, warn of, and/or respond
+        to threats against Customer and other customer, (ii) analyze trends and performance, (iii) improve the functionality
+        of, and develop, CrowdStrike’s products and services, and enhance cybersecurity'
+      Cursor (Anysphere): 'Anysphere may: (i) collect, analyze, and otherwise process Usage Data internally for
+        its business purposes, including for security and analytics, to enhance the Service, and for other development
+        and corrective purposes;'
+      Databricks: Databricks may collect and use Usage Data to develop, improve, operate, and support its products
+        and services.
+      Datadog: Customer agrees that Datadog may use aggregated or anonymized Customer Data and Usage Data for any
+        business purpose during or after the term of this Agreement, including without limitation to develop and
+        improve Datadog products and services
+      DeepL: DeepL shall be entitled to create and retain access logs for billing, security and statistical purposes.
+      DocuSign: Docusign may collect and use data, information, or insights generated or derived from the use of
+        the Docusign Services (“Usage Data”) for its business purposes, including industry analysis, benchmarking,
+        analytics, marketing, and developing, training and improving its products and services.
+      Dropbox: Dropbox may use this data for its business purposes during or after the term of this Agreement (including
+        without limitation to develop and improve Dropbox’s products and services and to create and distribute reports
+        and other materials).
+      Dynatrace: monitor and collect Usage Data to improve Dynatrace’s current and future offerings, and if aggregated
+        and not identifying Customer or any individual, for industry analysis, benchmarking, and analytics.
+      ElevenLabs: You acknowledge that ElevenLabs may process personal data relating to the operation, support,
+        or use of our Services for our own business purposes, such as billing, account management, data analysis,
+        benchmarking, technical support, product development,
+      fal: use Usage Data to perform data analytics; to monitor, improve, and support the Services; to design, develop,
+        and offer Company products, services, and AI models; and for any other lawful purposes.
+      Fastly: Fastly and Fastly’s licensors reserve all right, title, and interest in and to the Services, the Documentation,
+        and the Data Insights, including all related intellectual property rights.
+      Figma: Figma will be free (during and after the Order Term) to use Usage Data in de-identified and aggregated
+        form to maintain, improve, and enhance Figma’s products or services.
+      Fireworks AI: 'we may use, maintain, and/or process the Usage Data or any portion thereof for any lawful purpose,
+        including, without limitation: (a) to provide and maintain the Service; (b) to improve our products and
+        services (including the Service), and to develop new products, services, and/or features;'
+      Freshworks: Freshworks may collect and use any data gathered in or derived from the use of the Services (“Usage
+        Data”) to develop, improve, support, and operate its products and services.
+      GitLab: GitLab may collect data with respect to, and report on the aggregate response rate and other de-identified
+        measures of, the Software performance and Customer’s usage of the Software.
+      Glean: aggregated information about all Glean’s customers’ use and
+      Harvey: Harvey may collect and use Usage Data to develop, improve, support, and operate the Service.
+      Hugging Face: we may **aggregate**, anonymize, or otherwise learn from data relating to your use of the Services,
+        and use the foregoing to improve those Services.
+      Intercom: which is de-identified or anonymized to remove any personal data of People (“Anonymized Data”) to
+        analyze, improve, support and operate our Services during and after the term of this Agreement
+      Intric: Intric may use Metadata in an aggregated and anonymised form that does not allow identification of
+        the Customer, its End-Users or any other individual, for the purpose of improving and developing the Services.
+      Ironclad: Ironclad may use, process, collect and analyze Usage Data, including data and information relating
+        to Customer’s use and the performance of the Enterprise Services and related systems and technologies therefrom,
+        to improve and enhance the Enterprise Services, to market its products,
+      Jasper: You agree that Jasper may (i) make Aggregated Statistics publicly available in compliance with applicable
+        law, and (ii) use Aggregated Statistics to the extent and in the manner permitted under applicable law
+      Klaviyo: use and disclose such Klaviyo Derived Data for Klaviyo’s legitimate business purposes, which may
+        include but is not limited to Services improvement, service and product development, research and marketing.
+      LaunchDarkly: Customer agrees that LaunchDarkly may collect, use, and disclose anonymized or aggregated data
+        (“Anonymized Data”) for its business purposes, including industry analysis, benchmarking, and analytics.
+      Legora: Furthermore, Legora may collect Usage Data to develop, improve, support and operate its Services.
+      Linear: provided that the Service Data is aggregated and anonymized, and no User Information, User Submissions,
+        or any other personal identifying information of Customer is revealed to any third party, the parties agree
+        that Linear is free to use the Service Data in any manner.
+      Lovable: We may use Usage Data for any business purpose, including monitoring, analytics, benchmarking, improving
+        the Services, and developing new features or offerings.
+      Meta (Llama API): Meta may use Usage Data to test, support, develop, evaluate, and improve the Meta Model
+        API and other technologies, products and services.
+      Miro: Miro may generate and use Usage Data to operate, improve, analyze and support the Service and for other
+        lawful business purposes.
+      Modal: Customer acknowledges and agrees that Modal may collect and use Service Metrics for its own business
+        purposes during the term of this Agreement and thereafter.
+      monday.com: we may collect, use and publish Anonymous Information (defined below) relating to, or generated
+        by your use of the Services and/or Sites, and disclose it for the purpose of providing, operating, improving
+        and publicizing our products and services
+      New Relic: New Relic may collect and process utilization statistics and other technical data (e.g. page load
+        data) regarding use, configuration, and deployment of the Service to operate, manage, improve, instrument,
+        benchmark, and support the Service
+      Okta: Okta owns the usage data derived from the operation of the Service and the Free Trial Service, including
+        data regarding
+      OpenRouter: your Inputs in anonymized form, solely for tracking and sharing user metrics on the Site, such
+        as for example, on our Rankings Page, on an ongoing basis.
+      Oracle: use data from the Services in aggregated form for security and operations management, to create statistical
+        analyses, and for research and development purposes
+      Overleaf: These include rights to store and reformat and to analyze for aggregate reporting and analysis purposes
+      PagerDuty: metadata, for industry analysis, benchmarking, analytics, marketing, promotional purposes, and
+        to improve or enhance the Services
+      Perplexity: Perplexity may use Usage Data for any lawful purpose (e.g., to assess the relative popularity
+        of the Services’ features or to improve categorization algorithms) without remuneration to Customer.
+      Pinecone: Pinecone may collect and use Usage Data to develop, provide, maintain, market, operate, improve
+        and support present and future Pinecone products and services;
+      Qualtrics: Qualtrics or Qualtrics’ Affiliates may create analyses using, in part, Customer Data and information
+        derived from Customer’s use of the Cloud Service and Professional Services, as set forth below (“Analyses”).
+      Replicate: (i) use such Resultant Data to improve and enhance the Services and additional Replicate products
+        (in whole or in part) and for other development, diagnostic and corrective purposes in connection with the
+        Services
+      Runway: Runway compiles usage and operations data in connection with the Customer’s use of the Services such
+        as clicks or other interactions with the Services (“Usage Data”) to support, operate, and improve its Services.
+      Sana: Sana may collect, use and analyze any aggregated and anonymized Interaction Data derived from Users’
+        use of the Services to improve the performance, functionality, and overall user experience of the Services
+      Scale AI: Scale may use the Scale Data (a) to provide, analyze, support, and improve Scale's products and
+        services, and (b) create and distribute reports and materials about Scale's products and services.
+      Scribe: and de-identifying User Content, and using and disclosing such de-identified data for legally permissible
+        purposes and to make derivative works therefrom.
+      Sinch Email (Mailjet/Mailgun): You agree that Sinch Email may use this information for our general business
+        purposes and may disclose the information to third parties in aggregate statistical form, provided that
+        Sinch Email does not include any information that could be used to identify you.
+      Smartsheet: Smartsheet may use System Data or Account Information for any lawful business purpose, including
+        but not limited to developing, improving, training, operating, and commercializing Smartsheet's Services
+        offered to other customers.
+      Sourcegraph: We collect Usage Data derived from your use of the Services to develop, improve, support, and
+        operate our products.
+      Stripe: “Stripe Data” means data that User obtains via the Services, including (a) information relating to
+        the Stripe API interactions via the Stripe Technology; (b) information Stripe uses for security or fraud
+        prevention; and (c) all aggregated information Stripe generates from the Services.
+      Supabase: Customer agrees that Supabase may (i) make Aggregated Data available to third parties including
+        its other customers in compliance with applicable law, and (ii) use Aggregated Data to the extent and in
+        the manner permitted under applicable law.
+      Superhuman (formerly Grammarly): Superhuman will collect, use, analyze, and process System Data internally
+        for its business purposes, including providing, maintaining, developing, and improving the Services.
+      SurveyMonkey: this license for such limited purposes continues even after you stop using our Services, with
+        respect to aggregate and de-identified data derived from your Content
+      Synthesia: we may generate, collect and analyze data and information relating to such use and interaction,
+        and to the performance and quality of the Services resulting therefrom (collectively, “Usage Information”)
+        for the purposes of improving the Services.
+      Thomson Reuters (CoCounsel): Usage Information is used for purposes such as technical and customer support,
+        billing and account administration, analytics, benchmarking, and enhancing the design, functionality, and
+        performance of the Services.
+      Together AI: We may use the Usage Data for purposes including improving, maintaining, and securing the Services,
+        developing new features or services, monitoring for abuse, and conducting analytics.
+      Twilio: “Twilio Data” means any data that is (a) derived or generated from the use or provision of the Services
+        that does not identify you, your End Users, or any natural person or is anonymized, de-identified, and/or
+        aggregated such that it can no longer identify you, your End Users, or any natural person
+      Vercel: and may use System Data for purposes of providing, maintaining, developing, and improving the Services.
+      Weights & Biases: W&B may collect and analyze Usage Data to develop, improve and support the W&B Assets.
+      Writer: Customer acknowledges that Writer may aggregate and/or de-identify Platform Metadata and use such
+        aggregated and/or de-identified data for any purpose, including to improve the Platform and understand how
+        the Platform is being used.
+      xAI: xAI may use De-Identified Data for any lawful purpose, including maintaining or improving the Services,
+        developing new features or products, conducting research, benchmarking, and other business purposes.
+      Zoom: Zoom may use the Aggregated Anonymous Data in accordance with applicable Law, including to analyze,
+        develop, improve, support, and operate the Services and Software provided to you or other unrelated customers,
+        during and after the term of this Agreement
+      ZoomInfo: Licensee grants ZoomInfo and ZoomInfo affiliates the perpetual right to use Related Information
+        for purposes such as to test, develop, improve, and enhance ZoomInfo’s products and services
+      Zscaler: “Zscaler Materials” means all Zscaler proprietary materials, including but not limited to Systems
+        Data and Threat Data
+      Zuora: and analyze use of the Service, and to develop, improve and enhance the Service and
+    caveat: 'MODEL-READ from the vendor''s main terms alone, read for data, feedback and usage terms. The first
+      reading FAILED its check on this term: 6 of 28 audited calls were wrong, mostly a licence over customer content
+      taken for a right in usage data. The rule was spelled out, every record whose quote did not show the right
+      was re-read and corrected, and the corrected records were checked afresh: 36 drawn and read blind by a different
+      model, 23 of the 24 present-or-absent calls stood, 96% (95% interval 80%-99%), against a pass rule of 90%.
+      Both readings and the adjudicators are models, not experts: two readings that agree in error are not detected,
+      so this is an upper bound on accuracy. The interval on the figure is sampling error only. Read on 2027-01-01
+      from each vendor''s main terms as fetched that day: for 74 of the 121 read, that text is not the one the rest
+      of the record rests on (the page had changed, or an archived copy was read). A matter the main terms leave
+      to another document (a DPA, an order form, a separate policy) is unclear, not absent.'
+    reader_check:
+      kind: second-reader
+      sampled_vendors: 36
+      compared: 28
+      agreement: 1.0
+      first_reading_accuracy: 0.7857
+      accuracy_wilson95:
+      - 0.6046
+      - 0.8979
+      corrected: 0
+      unresolved: 0
+      status: passed-on-fresh-check
+      data_use_second_readings: 36
+      fresh_check:
+        drawn: 36
+        scored: 24
+        accuracy: 0.9583
+        accuracy_wilson95:
+        - 0.7976
+        - 0.9926
+        status: passed
   vendor-feedback-licence:
     corpus: vendor-terms-v1
     kind: presence

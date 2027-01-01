@@ -990,6 +990,12 @@ def correct():
             r[key] = c["corrected_to"]
         elif key in PRESENCE or key == "customer_data_training":
             r["fields"][key] = dict(s["fields"][key])
+            if r["fields"][key].get("status") != "present":
+                # a period read beside the call goes with it (its quote was the call's quote)
+                for table, _, _ in biv.NUMERIC_GROUPS.values():
+                    for num, spec in table.items():
+                        if spec[3] == key:
+                            r["fields"].pop(num, None)
         else:
             r["fields"][key] = c["corrected_to"]
         book = third if c.get("basis") else done

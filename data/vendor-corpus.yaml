@@ -8155,10 +8155,7 @@ vendors:
     overage_fees:
       status: absent
     acceptable_use_policy:
-      status: present
-      quote: you should procure that both of you and your end users comply with the requirements of the "DeepSeek Terms of
-        Use" (especially regarding user conduct norms)
-      quote_source: main
+      status: absent
     data_export_at_exit:
       status: absent
   notes: 'This document is a ''Specific Agreement'' under the DeepSeek Terms of Use, which (with the DeepSeek Privacy Policy)
@@ -8194,6 +8191,11 @@ vendors:
     url: https://cdn.deepseek.com/policies/en-US/deepseek-open-platform-terms-of-service.html
     source: Open Terms Archive snapshot OpenTermsArchive/genai-versions@a916ac6b52d3
     sha256: 3a99f46105587f31c6ae6264454efdf988bf3850744a64a049142dcfe6c45331
+  corrected:
+  - field: acceptable_use_policy
+    was: present
+    'on': '2027-01-01'
+    basis: second reading, both adjudicators (data/vendor-adjudication.yaml)
 - vendor: fal
   document: Terms of Service
   url: https://fal.ai/terms
@@ -24214,11 +24216,7 @@ vendors:
         URL, incorporated into these terms by this reference.
       quote_source: main
     data_export_at_exit:
-      status: present
-      quote: Customer acknowledges that thirty (30) days following termination, it will have no further access to any Customer
-        Data input into any Service
-      quote_source: main
-    data_retrieval_days: 30
+      status: absent
   sla_document: Intercom Service Level Agreement (Effective July 11, 2025), Core Platform and AI Agent (Fin) both 99.8%
   dpa_terms:
     read: '2026-12-20'
@@ -24246,6 +24244,11 @@ vendors:
     url: https://www.intercom.com/legal/terms-and-policies
     source: vendor page as it stood on 2027-01-01 (http, html)
     sha256: 4db7f07b4c00bde179e51fe9636e72ee4c6d858860139b11e2f7621355ee30c6
+  corrected:
+  - field: data_export_at_exit
+    was: present
+    'on': '2027-01-01'
+    basis: second reading, both adjudicators (data/vendor-adjudication.yaml)
 - vendor: Ironclad
   document: Ironclad Enterprise Services Agreement (Version 2.2)
   url: https://legal.ironcladapp.com/

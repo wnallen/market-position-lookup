@@ -53,6 +53,16 @@ calls:
       days
     reason: The process starts 30 days after termination and deletes production data within 90 days of that, so
       completion is due 120 days after termination; backups (180 days) are the longer period and are not used.
+- vendor: DeepSeek
+  field: acceptable_use_policy
+  a:
+    answer: absent
+    reason: The only conduct reference is to the parent DeepSeek Terms of Use (its user conduct norms) and unnamed
+      supplementary policies; no separately named acceptable use or conduct policy is incorporated.
+  b:
+    answer: absent
+    reason: The only named document imposing conduct norms is DeepSeek's general Terms of Use, the parent agreement
+      these Terms supplement, not a separate acceptable use or equivalent conduct policy; other policies are unnamed.
 - vendor: Fastly
   field: suspension_right
   a:
@@ -63,6 +73,17 @@ calls:
     answer: absent
     reason: For paid accounts, suspension follows a Service Notice and failure to comply, or 10 days' notice for
       non-payment; only free accounts can be suspended at any time, so the paid position is absent.
+- vendor: Intercom
+  field: data_export_at_exit
+  a:
+    answer: absent
+    reason: Section 8.3 requires immediate cessation of access and only has Customer acknowledge no access after
+      thirty days, with deletion permitted at any time; 3.3 disclaims post-termination storage, so no retrieval
+      or return commitment exists.
+  b:
+    answer: absent
+    reason: Section 8.3 requires Customer to cease all access immediately and lets Intercom delete data at any time;
+      the thirty-day mention only marks when access ends, granting no retrieval period or return obligation.
 - vendor: Intric
   field: beta_carveout
   a:
@@ -280,11 +301,21 @@ corrections:
   first_reading_was: 90
   corrected_to: 120
   applied: '2026-12-05'
+- vendor: DeepSeek
+  field: acceptable_use_policy
+  first_reading_was: present
+  corrected_to: absent
+  applied: '2027-01-01'
 - vendor: Fastly
   field: suspension_right
   first_reading_was: present
   corrected_to: absent
   applied: '2026-12-04'
+- vendor: Intercom
+  field: data_export_at_exit
+  first_reading_was: present
+  corrected_to: absent
+  applied: '2027-01-01'
 - vendor: Intric
   field: beta_carveout
   first_reading_was: absent

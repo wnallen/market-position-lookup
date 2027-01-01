@@ -178,12 +178,13 @@
   "subprocessor_objection",
   "suspension_right",
   "unilateral_amendment",
-  "usage_data_rights",
   "vendor_ip_indemnity",
   "vendor_termination_for_convenience",
   "warranty_disclaimer"
  ],
- "failed": [],
+ "failed": [
+  "usage_data_rights"
+ ],
  "not_checked": [
   "data_deletion_days",
   "data_retrieval_days"
@@ -842,16 +843,17 @@
    "resolved_for_first": 0,
    "resolved_for_second": 0,
    "unresolved": 0,
-   "first_reading_accuracy": 1.0,
+   "agreed_in_error": 6,
+   "first_reading_accuracy": 0.7857,
    "accuracy_wilson95": [
-    0.8794,
-    1.0
+    0.6046,
+    0.8979
    ],
    "both_present": 27,
    "both_absent": 1,
    "not_compared_unclear_or_na": 8,
    "compared_in_data_use_reading": 28,
-   "status": "passed"
+   "status": "failed"
   },
   "feedback_licence": {
    "compared": 35,

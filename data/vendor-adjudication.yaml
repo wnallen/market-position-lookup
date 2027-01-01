@@ -392,3 +392,202 @@ settled_by_third_reading:
   corrected_to: present
   basis: 'third reading: two of three adjudicators'
   applied: '2026-12-05'
+rereadings:
+- vendor: AI21 Labs
+  field: usage_data_rights
+  first_reading_was: present
+  corrected_to: present
+  quote_was: 'reproduce, de-identify, and modify (for formatting and operational purposes) your Customer Data and
+    Output solely to: (a) provide, secure, maintain, develop, and improve the Services;'
+  reason: Section 8.1 makes AI21 the owner of Usage Data, which Section 1 defines as non-identifying operational
+    data on use of the Services, including log data, telemetry, aggregated usage statistics and derived analytics
+    and benchmarks. Ownership counts without a separate licence.
+  reader: claude-opus (Agent, default model)
+  applied: '2027-01-01'
+- vendor: Asana
+  field: usage_data_rights
+  first_reading_was: present
+  corrected_to: absent
+  reason: Closest is 7.2(b), which lets Asana use Customer Data to improve the Services; that is customer data as
+    it is, and the condition that Customer not be "publicly identified" limits disclosure rather than describing
+    de-identified data. No clause covers usage, telemetry or aggregated data, and 7.3 reaches feedback only.
+  reader: claude-opus (Agent, default model)
+  applied: '2027-01-01'
+- vendor: Bardeen
+  field: usage_data_rights
+  first_reading_was: present
+  corrected_to: unclear
+  reason: 'Section 2 sends how Bardeen collects, uses and shares information to a Privacy Policy that is not in
+    the file. Closest clauses: 7.2 licenses User Content as it is for improving and training (excluded), and 7.5
+    says generative features may work from aggregated usage data or trends, which describes how a feature generates
+    output and does not clearly give Bardeen a right to use that data for its own purposes.'
+  reader: claude-opus (Agent, default model)
+  applied: '2027-01-01'
+- vendor: Copy.ai
+  field: usage_data_rights
+  first_reading_was: present
+  corrected_to: unclear
+  reason: Section 2 sends how the vendor collects, uses and shares the customer's information to a separate Privacy
+    Notice and says nothing itself about usage or aggregated data. The closest clause, Section 7(b), licenses User
+    Content as it is for "improving their services", and Section 8(a) covers only information requested about safety
+    efforts, so neither is a usage or de-identified data right.
+  reader: claude-opus (Agent, default model)
+  applied: '2027-01-01'
+- vendor: Deepgram
+  field: usage_data_rights
+  first_reading_was: present
+  corrected_to: unclear
+  reason: Closest is "AI Data" (Section 1), data created by Deepgram's machine learning tools and human resources
+    to improve its products, made using Content (3.1) and owned by Deepgram (8.1). The purpose and ownership fit,
+    but the terms never say AI Data is usage data or is aggregated or de-identified, so the data test cannot be
+    confirmed; 3.3 otherwise only points to the Privacy Policy.
+  reader: claude-opus (Agent, default model)
+  applied: '2027-01-01'
+- vendor: DeepL
+  field: usage_data_rights
+  first_reading_was: present
+  corrected_to: present
+  reason: 'Section 3.1.2 lets DeepL keep access logs (including API request metadata, excluding Content) for "statistical
+    purposes", a purpose of its own separate from billing and security. Borderline: the statistical purpose is not
+    elaborated, and no clause expressly mentions product improvement.'
+  reader: claude-opus (Agent, default model)
+  applied: '2027-01-01'
+- vendor: Evernote
+  field: usage_data_rights
+  first_reading_was: present
+  corrected_to: unclear
+  reason: The terms leave use of Content and personal information to the Privacy Policy ("What are the Terms of
+    Service?"), which is not in the file, and state no usage or aggregated data right themselves. The closest right,
+    under "Early Access Services", covers information derived from early-access features only, so it does not count.
+  reader: claude-opus (Agent, default model)
+  applied: '2027-01-01'
+- vendor: Fastly
+  field: usage_data_rights
+  first_reading_was: present
+  corrected_to: present
+  reason: Section 9.4 makes Data Insights Fastly's proprietary information and reserves all rights in them; Section
+    3.4(c) defines them as data collected by Fastly on the functional performance of the Services or anomalous activity
+    detected by them. Ownership of such data counts without a separate licence, and Section 3.6 limits only disclosure
+    that identifies Subscriber.
+  reader: claude-opus (Agent, default model)
+  applied: '2027-01-01'
+  text: the vendor's page had changed since the first reading
+- vendor: GitHub
+  field: usage_data_rights
+  first_reading_was: present
+  corrected_to: unclear
+  reason: The terms give no right over usage, telemetry or aggregated data; Section A.2 brings in the separate GitHub
+    Privacy Statement, which is not in the file. The closest clauses, Sections D.4 and J.3, let GitHub use Your
+    Content, Inputs and Outputs as they are to improve the Service and train models, which is not this field.
+  reader: claude-opus (Agent, default model)
+  applied: '2027-01-01'
+- vendor: Glean
+  field: usage_data_rights
+  first_reading_was: present
+  corrected_to: present
+  reason: Section 4.1 (Title by Glean), read down its own column, says Glean and its licensors retain all right,
+    title and interest in 'anonymized and aggregated information about all Glean’s customers’ use and interaction
+    with the Service', and ownership counts. The quote is short because the file's two-column layout interleaves
+    Section 5.4 and 6 text with the clause, so no longer clean passage is contiguous.
+  reader: claude-opus (Agent, default model)
+  applied: '2027-01-01'
+- vendor: HackerOne
+  field: usage_data_rights
+  first_reading_was: present
+  corrected_to: unclear
+  reason: Closest is A.7.2, which licenses Customer Data as it is for "providing and improving the Services", so
+    it is not this field. No usage or aggregated data clause appears, but A.1.1 and A.2.1 incorporate the General
+    Terms (which hold definitions) and the Customer AI Terms, and A.7.1 reserves "HackerOne Property", undefined
+    here; none of those documents is in the file.
+  reader: claude-opus (Agent, default model)
+  applied: '2027-01-01'
+- vendor: HubSpot
+  field: usage_data_rights
+  first_reading_was: present
+  corrected_to: unclear
+  reason: 'Section 5.3.3 sends HubSpot''s data practices to a Privacy Policy that is not in the file, and no clause
+    covers service-usage data or aggregated or de-identified data. Closest clauses: 5.3.1 uses Customer Data as
+    it is for AI development (excluded), and 5.3.2 uses identifiable visitor data from the tracking code on Customer
+    Websites to develop HubSpot''s dataset, which is neither data about the customer''s use of the service nor de-identified.'
+  reader: claude-opus (Agent, default model)
+  applied: '2027-01-01'
+- vendor: Mistral AI
+  field: usage_data_rights
+  first_reading_was: present
+  corrected_to: unclear
+  reason: 'No clause gives Mistral a right in usage data or in aggregated or de-identified data: Section 4.1 (optimizing
+    the products) and Section 4.2 (training) cover Customer Data and Outputs as they are, and Section 2.4 covers
+    only Feedback and its associated data. Section 12.2 has Mistral process Customer''s Personal Data as controller
+    under its privacy policy, which is not in the file, so the matter is left to that policy.'
+  reader: claude-opus (Agent, default model)
+  applied: '2027-01-01'
+- vendor: MongoDB
+  field: usage_data_rights
+  first_reading_was: present
+  corrected_to: absent
+  reason: 'Sections 4 (Your Data) and 7 (Intellectual Property Rights and Ownership), where the right would sit,
+    give no right over usage, aggregated or de-identified data. Closest clauses: 4(d) implies model training on
+    AI Features input as it is unless the customer opts out (excluded), and 7(c) covers feedback only.'
+  reader: claude-opus (Agent, default model)
+  applied: '2027-01-01'
+- vendor: Stability AI
+  field: usage_data_rights
+  first_reading_was: present
+  corrected_to: unclear
+  reason: The terms say nothing themselves about usage or aggregated data; the introduction sends the processing
+    of personal data to a separate Privacy Policy that is not in the file. The closest clause, Section 4(c), allows
+    use of Content (inputs, outputs, comments) as it is to improve and develop the Services, which is not this field.
+  reader: claude-opus (Agent, default model)
+  applied: '2027-01-01'
+- vendor: Stripe
+  field: usage_data_rights
+  first_reading_was: present
+  corrected_to: present
+  quote_was: irrevocable, royalty-free license to use the Content to develop, improve, and provide Services and
+    Stripe Technology and for Stripe’s internal business purposes.
+  reason: Section 12 defines Stripe Data to include API interaction information and all aggregated information Stripe
+    generates from the Services, and Section 5.1(a) says Stripe owns all IP Rights in Stripe Data. Ownership of
+    such data counts without a separate licence; the Content licence in Section 5.1(c) is a different right, over
+    content as it is.
+  reader: claude-opus (Agent, default model)
+  applied: '2027-01-01'
+- vendor: Twilio
+  field: usage_data_rights
+  first_reading_was: present
+  corrected_to: present
+  quote_was: Twilio exclusively owns and reserves all right, title, and interest in and to the Services, the Documentation,
+    Twilio's Confidential Information (as defined in Section 4.3.1 (Definition)), Twilio Data, as well as any feedback
+  reason: The Section 1 definition covers de-identified usage data and, in limb (b), anonymised or aggregated Customer
+    Data. Section 4.1 says Twilio exclusively owns Twilio Data, and ownership counts.
+  reader: claude-opus (Agent, default model)
+  applied: '2027-01-01'
+- vendor: WeTransfer
+  field: usage_data_rights
+  first_reading_was: present
+  corrected_to: unclear
+  reason: Section 6.3 (both US and non-US terms) licenses Content as it is to develop and improve the Service, not
+    usage or de-identified data. Sections 1.5 (US) and 1.4 (non-US), and Section 17.3.2 (non-US) on retaining data
+    collected through the Service, leave the purposes to the Privacy & Cookie Policy, which is not in the file.
+  reader: claude-opus (Agent, default model)
+  applied: '2027-01-01'
+- vendor: Zendesk
+  field: usage_data_rights
+  first_reading_was: present
+  corrected_to: unclear
+  reason: Section 3.1 lets Zendesk use Service Data to improve its products, but that is customer data as it is,
+    with no clause on usage, aggregated or de-identified data. The Section 12 definition of Service Data leaves
+    Customer and Agent account information to the Privacy Notice, which is not in the file, so this is only a bare
+    reference to a privacy policy.
+  reader: claude-opus (Agent, default model)
+  applied: '2027-01-01'
+- vendor: Zscaler
+  field: usage_data_rights
+  first_reading_was: present
+  corrected_to: present
+  quote_was: “Systems Data” means the machine-generated data or metadata collected, generated, or discovered by
+    Zscaler while providing, maintaining, improving, developing, and/or analyzing the Products.
+  reason: Section 1 makes Systems Data (machine-generated data such as network telemetry and product usage data,
+    excluding data that identifies the Customer) part of Zscaler Materials, and Section 4.3.1 says all rights in
+    Zscaler Materials belong exclusively to Zscaler. Ownership counts without a separate licence.
+  reader: claude-opus (Agent, default model)
+  applied: '2027-01-01'

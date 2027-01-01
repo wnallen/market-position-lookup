@@ -100,6 +100,15 @@ their vendors publish now). The rules above are unchanged; this keeps them from 
   * The re-harvest's own two readings are a census of the re-read vendors, reported apart
     (`reharvest_census`), and never pooled into a field's accuracy.
 
+Added on 2027-01-01, with the re-reading of `usage_data_rights` (scripts/vendor_data_use_terms.py
+`reread`). The rules above are unchanged:
+
+  * AGREED IN ERROR. A later reading of the text can show that a call on which the two readings
+    agreed was wrong. Such a call is listed in data/vendor-adjudication.yaml (`rereadings`), the
+    record is corrected, and the call goes on counting here as compared and as wrong
+    (`agreed_in_error`). Without this it would drop out of the compared calls, and correcting a
+    record would raise the accuracy of the reading that got it wrong.
+
     python3 scripts/vendor_second_reading.py texts --store DIR --ota-clone DIR [--ota-clone DIR]
     python3 scripts/vendor_second_reading.py prepare --store DIR --run DIR
     python3 scripts/vendor_second_reading.py collect --run DIR
@@ -702,13 +711,16 @@ def _value(rec_like, key):
 
 
 def differences(records, second):
-    """Every compared call on which the two readings differ: (vendor, field, first, second)."""
+    """Every compared call on which the two readings differ: (vendor, field, first, second). A
+    record corrected by a later reading of the text is not put to the adjudicators again."""
     out = []
+    reread = {(c["vendor"], c["field"]) for c in (load(ADJUDICATION).get("rereadings", [])
+                                                  if os.path.exists(ADJUDICATION) else [])}
     for s in second:
         r = records[s["vendor"]]
         for key in PRESENCE:
             a, b = _status(r["fields"], key), _status(s["fields"], key)
-            if scored(s, key) and a in DECIDED and b in DECIDED and a != b:
+            if scored(s, key) and a in DECIDED and b in DECIDED and a != b and (s["vendor"], key) not in reread:
                 out.append((s["vendor"], key, a, b))
         for key in ENUMS + NUMBERS:
             a, b = _value(r, key), _value(s, key)
@@ -836,6 +848,10 @@ def audit():
             refreshed.setdefault((r["vendor"], m["field"]), m["was"])
     original.update({(c["vendor"], c["field"]): c["first_reading_was"]
                      for c in adj.get("corrections", []) + adj.get("settled_by_third_reading", [])})
+    # calls both readings made alike and a later reading of the text found wrong
+    reread = {(c["vendor"], c["field"]): c for c in adj.get("rereadings", [])
+              if c["corrected_to"] != c["first_reading_was"]}
+    original.update({k: c["first_reading_was"] for k, c in reread.items() if k not in original})
     blocks = OWN_BLOCKS
 
     def was_since(s, key, now, inclusive):
@@ -886,6 +902,8 @@ def audit():
                 t["agree"] += 1
                 if key in PRESENCE:
                     t["both_" + a] += 1
+                if (s["vendor"], key) in reread:
+                    t["agreed_in_error"] += 1
                 continue
             o = outcome(a, b, calls.get((s["vendor"], key), {}))
             t[o] += 1
@@ -902,7 +920,7 @@ def audit():
                                         "second" if votes.count(str(b)) >= 2 else None)
                 unresolved.append(u)
         n = t["agree"] + t["first"] + t["second"] + t["unresolved"]
-        right = t["agree"] + t["first"]
+        right = t["agree"] - t["agreed_in_error"] + t["first"]
         lo, hi = wilson_ci(right, n)
         raw_lo, raw_hi = wilson_ci(t["agree"], n)
         status = "not-checked" if n < MIN_COMPARED else ("passed" if right / n >= PASS_ACCURACY else "failed")
@@ -911,6 +929,7 @@ def audit():
                        "agreement_wilson95": [round(raw_lo, 4), round(raw_hi, 4)] if n else None,
                        "resolved_for_first": t["first"], "resolved_for_second": t["second"],
                        "unresolved": t["unresolved"],
+                       **({"agreed_in_error": t["agreed_in_error"]} if t["agreed_in_error"] else {}),
                        "first_reading_accuracy": round(right / n, 4) if n else None,
                        "accuracy_wilson95": [round(lo, 4), round(hi, 4)] if n else None,
                        **({"both_present": t["both_present"], "both_absent": t["both_absent"],

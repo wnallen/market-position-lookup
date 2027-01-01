@@ -144,7 +144,8 @@ class VendorSecondReading(unittest.TestCase):
         again = json.loads(json.dumps(v.audit()))
         for key in ("fields", "passed", "failed", "not_checked", "corrections", "unresolved"):
             self.assertEqual(again[key], shipped[key], key)
-        self.assertEqual(shipped["failed"], [])
+        # withheld on 2027-01-01 (data/vendor-adjudication.yaml, rereadings): any other failure is news
+        self.assertEqual(shipped["failed"], ["usage_data_rights"])
         for f in shipped["fields"].values():
             if f["status"] == "passed":
                 self.assertGreaterEqual(f["compared"], v.MIN_COMPARED)
@@ -254,6 +255,27 @@ class VendorSecondReading(unittest.TestCase):
         self.assertEqual(settled, {(u["vendor"], u["field"]) for u in shipped["unresolved"]
                                    if u.get("settled_for") == "second"})
         self.assertFalse(settled & {(c["vendor"], c["field"]) for c in shipped["corrections"]})
+    def test_a_call_both_readings_got_wrong_counts_against_the_field(self):
+        """Rule of 2027-01-01: a later reading corrects the record, and the call it found wrong
+        stays in the compared calls. Dropping it would raise the accuracy of the reading at fault."""
+        import vendor_second_reading as v
+        reread = v.load(v.ADJUDICATION)["rereadings"]
+        moved = {(c["vendor"], c["field"]): c for c in reread if c["corrected_to"] != c["first_reading_was"]}
+        records = {r["vendor"]: r for r in v.load(v.CORPUS)["vendors"]}
+        second = {s["vendor"]: s for s in v.load(v.SECOND)["readings"] if s.get("supplement") == "data-use"}
+        for c in reread:
+            self.assertTrue(c["reason"], c["vendor"])
+            self.assertEqual(records[c["vendor"]]["fields"][c["field"]]["status"], c["corrected_to"], c["vendor"])
+        for (vendor, field), c in moved.items():
+            self.assertIn({"field": field, "was": c["first_reading_was"]},
+                          [{k: m[k] for k in ("field", "was")} for m in records[vendor]["corrected"]])
+        f = v.audit()["fields"]["usage_data_rights"]
+        wrong = [k for k in moved if k[0] in second
+                 and second[k[0]]["fields"][k[1]]["status"] == moved[k]["first_reading_was"]]
+        self.assertEqual((f["compared"], f["readings_agreed"], f["agreed_in_error"]), (28, 28, len(wrong)))
+        self.assertEqual(f["first_reading_accuracy"], round((28 - len(wrong)) / 28, 4))
+        self.assertEqual(f["status"], "failed")
+
     def test_data_use_answers_are_checked_against_the_text(self):
         """scripts/vendor_data_use_terms.py (rules of 2027-01-01): a quote must be in the text, a
         quote copied from a markdown copy is matched by its link's words, the period must be

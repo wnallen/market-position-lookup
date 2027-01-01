@@ -39,7 +39,7 @@ python3 scripts/build_index_rega_edgar.py build --into data/market-index.yaml   
 python3 scripts/build_index_rega_edgar.py build --set licence --into data/market-index.yaml
 python3 scripts/build_index_gsa.py build --into data/market-index.yaml             # not EDGAR: the GSA frame; its see_also names vendor positions
 python3 scripts/build_index_gcloud.py build --into data/market-index.yaml          # not EDGAR: the G-Cloud 15 sample; its see_also names vendor positions
-python3 scripts/query_market.py validate    # expect 426 positions across 28 corpora (124 vendors; 275 EX-10 relationships)
+python3 scripts/query_market.py validate    # expect 425 positions across 28 corpora (124 vendors; 275 EX-10 relationships)
 python3 scripts/build_exemplars_acord.py --acord-dir "ACORD Dataset & ReadMe (external)"
 python3 scripts/build_workbench.py          # the shipped workbench must follow the index
 python3 scripts/rebuild_check.py            # the whole recipe in a scratch copy, compared with what is shipped

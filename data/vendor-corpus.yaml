@@ -355,9 +355,7 @@ vendors:
       quote: You own and retain all rights to the Customer Materials and Customer Data.
       quote_source: main
     usage_data_rights:
-      status: present
-      quote: We may use Customer Data to develop, support, and improve HubSpot AI features and functionality.
-      quote_source: main
+      status: unclear
     feedback_licence:
       status: present
       quote: You agree that all such comments and suggestions will be non-confidential and that we own all rights to use and
@@ -435,6 +433,11 @@ vendors:
     url: https://legal.hubspot.com/terms-of-service
     source: vendor page as it stood on 2027-01-01 (http, html)
     sha256: 3695fa465574d6fc483a1886788b969d1b5dbeaf0ff44abcf894a0c6185997f2
+  corrected:
+  - field: usage_data_rights
+    was: present
+    'on': '2027-01-01'
+    basis: re-reading of the text (data/vendor-adjudication.yaml, rereadings)
 - vendor: Zendesk
   document: Zendesk Customer Agreement
   url: https://www.zendesk.com/company/agreements-and-terms/zendesk-customer-agreement/
@@ -555,9 +558,7 @@ vendors:
       quote: As between the parties, Customer retains ownership of all Service Data.
       quote_source: main
     usage_data_rights:
-      status: present
-      quote: Customer instructs Zendesk to use Service Data to provide, secure, and improve Zendesk’s products and services.
-      quote_source: main
+      status: unclear
     feedback_licence:
       status: present
       quote: If Customer provides Zendesk with feedback or suggestions regarding the Services, Zendesk may use the feedback
@@ -630,6 +631,11 @@ vendors:
     url: https://www.zendesk.com/company/agreements-and-terms/zendesk-customer-agreement/
     source: vendor page as it stood on 2027-01-01 (http, html)
     sha256: 1162b39207f924af420464f0ca9879cf8aad5f82777f31301b110d244d813973
+  corrected:
+  - field: usage_data_rights
+    was: present
+    'on': '2027-01-01'
+    basis: re-reading of the text (data/vendor-adjudication.yaml, rereadings)
 - vendor: GitLab
   document: GitLab Subscription Agreement (v8 web)
   url: https://handbook.gitlab.com/handbook/legal/subscription-agreement/
@@ -1521,11 +1527,7 @@ vendors:
         to post it
       quote_source: main
     usage_data_rights:
-      status: present
-      quote: make copies of Your Content as necessary to provide, develop, and improve the Service, including by training
-        AI Features, and for the purpose of training, developing, and improving artificial intelligence and machine learning
-        models and technologies of our Affiliates.
-      quote_source: main
+      status: unclear
     feedback_licence:
       status: present
       quote: GitHub will have a royalty-free, fully paid-up, worldwide, transferable, sub-licensable, irrevocable and perpetual
@@ -1595,6 +1597,11 @@ vendors:
     url: https://docs.github.com/en/site-policy/github-terms/github-terms-of-service
     source: Open Terms Archive snapshot OpenTermsArchive/contrib-versions@77a83311f3d9
     sha256: 14b536828beda20fe63b445f113b740add2d9175171e06025bec2f9849646b6f
+  corrected:
+  - field: usage_data_rights
+    was: present
+    'on': '2027-01-01'
+    basis: re-reading of the text (data/vendor-adjudication.yaml, rereadings)
 - vendor: Automattic (WordPress.com)
   document: WordPress.com Terms of Service
   url: https://automattic.com/tos/
@@ -5484,10 +5491,7 @@ vendors:
       quote: HackerOne does not claim any ownership rights in any Program Material or Community Member Submissions
       quote_source: main
     usage_data_rights:
-      status: present
-      quote: license to use, copy, reproduce, display, modify, adapt, transmit, and distribute copies of such Customer Data
-        for the purpose of providing and improving the Services.
-      quote_source: main
+      status: unclear
     feedback_licence:
       status: absent
     overage_fees:
@@ -5559,6 +5563,11 @@ vendors:
     url: https://www.hackerone.com/terms
     source: vendor page as it stood on 2027-01-01 (http, html)
     sha256: e22faefdac14e5ce880a2e7795b1c15ef9e652b4cd3b766bdc15e2f75a79d364
+  corrected:
+  - field: usage_data_rights
+    was: present
+    'on': '2027-01-01'
+    basis: re-reading of the text (data/vendor-adjudication.yaml, rereadings)
 - vendor: Overleaf
   document: Terms of Service
   url: https://www.overleaf.com/legal
@@ -6368,10 +6377,7 @@ vendors:
         it on or through the Evernote Service.
       quote_source: main
     usage_data_rights:
-      status: present
-      quote: Any feedback and other information provided by you or derived by us in connection with the Early Access Services
-        may be used by us to improve or enhance the Evernote Service
-      quote_source: main
+      status: unclear
     feedback_licence:
       status: present
       quote: we will be entitled to use or disclose (or choose not to use or disclose) such Contributions for any purpose,
@@ -6431,6 +6437,11 @@ vendors:
     url: https://evernote.com/legal/terms-of-service
     source: Open Terms Archive snapshot OpenTermsArchive/contrib-versions@52e7584ae1ba
     sha256: f849948870b6b6e991ba183c865b9b2c4e350d26c07dba589a325d6bd702a6a3
+  corrected:
+  - field: usage_data_rights
+    was: present
+    'on': '2027-01-01'
+    basis: re-reading of the text (data/vendor-adjudication.yaml, rereadings)
 - vendor: WeTransfer
   document: Terms of Service (US version; regional version in same document)
   url: https://wetransfer.com/explore/legal/terms
@@ -6546,10 +6557,7 @@ vendors:
         interest, including all intellectual property rights, in and to the Content.
       quote_source: main
     usage_data_rights:
-      status: present
-      quote: You hereby grant us a royalty-free license to use your Content for the purposes of operating, developing, and
-        improving the Service
-      quote_source: main
+      status: unclear
     feedback_licence:
       status: present
       quote: assign to us your entire right, title, and interest (including any intellectual property rights) in and to Feedback.
@@ -6630,6 +6638,11 @@ vendors:
     url: https://wetransfer.com/explore/legal/terms
     source: Open Terms Archive snapshot OpenTermsArchive/contrib-versions@95977b9f7a57
     sha256: ba9f1a1c4241d3ab51b8cd1664bbc4e15c06343309dc8de75190e55da31427d4
+  corrected:
+  - field: usage_data_rights
+    was: present
+    'on': '2027-01-01'
+    basis: re-reading of the text (data/vendor-adjudication.yaml, rereadings)
 - vendor: sourcehut
   document: Terms of Service (sr.ht)
   url: https://man.sr.ht/terms.md
@@ -7053,11 +7066,7 @@ vendors:
         restrict any rights that you may have to your User Content.
       quote_source: main
     usage_data_rights:
-      status: present
-      quote: use, copy, modify, create derivative works based upon, distribute, publicly display, and publicly perform your
-        User Content in connection with operating, improving (including for training, optimizing, and developing), and providing
-        the Services and any other Bardeen products or services.
-      quote_source: main
+      status: unclear
     feedback_licence:
       status: present
       quote: If you choose to submit Feedback, you agree that we are free to use it without any restriction or compensation
@@ -7099,6 +7108,11 @@ vendors:
     url: https://www.bardeen.ai/terms-of-service
     source: Open Terms Archive snapshot OpenTermsArchive/genai-versions@bd76a4d2eda0
     sha256: 53c40f89dd4e810754c8c2b9908673c3f1bfac56c400e29cc4bf2af6ea2ca894
+  corrected:
+  - field: usage_data_rights
+    was: present
+    'on': '2027-01-01'
+    basis: re-reading of the text (data/vendor-adjudication.yaml, rereadings)
 - vendor: Berget AI
   document: Terms of Service
   url: https://berget.ai/terms
@@ -7819,10 +7833,7 @@ vendors:
         restrict any rights that you may have to your User Content.
       quote_source: main
     usage_data_rights:
-      status: present
-      quote: publicly display, and publicly perform your User Content in connection with Copy.AI, its licensors, and their
-        affiliate providing, operating, securing, and improving their services.
-      quote_source: main
+      status: unclear
     feedback_licence:
       status: present
       quote: If you choose to submit Feedback, you agree that we are free to use it without any restriction or compensation
@@ -7867,6 +7878,11 @@ vendors:
     url: https://www.copy.ai/terms-of-service
     source: Open Terms Archive snapshot OpenTermsArchive/genai-versions@5eee6f3b7757
     sha256: 4868ddc3f94867cab6b450e8d843b9ea1f63ec875bc5fd401bf56870d0c4afc2
+  corrected:
+  - field: usage_data_rights
+    was: present
+    'on': '2027-01-01'
+    basis: re-reading of the text (data/vendor-adjudication.yaml, rereadings)
 - vendor: Cursor (Anysphere)
   document: Terms of Service
   url: https://cursor.com/terms-of-service
@@ -9536,11 +9552,7 @@ vendors:
         owns all Output.
       quote_source: main
     usage_data_rights:
-      status: present
-      quote: to use Customer Data and Outputs for the purposes of (a) providing, maintaining, and optimizing the Mistral AI
-        Products, which includes debugging, assessing, reviewing, and correcting the performance of the Mistral AI Products
-        but excludes model training
-      quote_source: main
+      status: unclear
     feedback_licence:
       status: present
       quote: Customer acknowledges and agrees that Mistral AI may use, copy, disclose, license, distribute, and exploit such
@@ -9652,6 +9664,11 @@ vendors:
     url: https://legal.mistral.ai/terms/commercial-terms-of-service
     source: vendor page as it stood on 2027-01-01 (http, html)
     sha256: 77fe0cb665c407b7e52fbf73029ddaca0f30a29264efebf0608aa7cc0237b18e
+  corrected:
+  - field: usage_data_rights
+    was: present
+    'on': '2027-01-01'
+    basis: re-reading of the text (data/vendor-adjudication.yaml, rereadings)
 - vendor: OpenAI
   document: OpenAI Services Agreement
   url: https://openai.com/policies/services-agreement/
@@ -10928,10 +10945,7 @@ vendors:
         in the Content that you submit.
       quote_source: main
     usage_data_rights:
-      status: present
-      quote: we may use Content to improve and develop our Services (but you can opt-out to prevent us from using your Inputs
-        and Outputs to train our models
-      quote_source: main
+      status: unclear
     feedback_licence:
       status: present
       quote: If you choose to provide us feedback, you agree that we may use the feedback without any obligation or payment
@@ -10977,6 +10991,11 @@ vendors:
     url: https://stability.ai/terms-of-service
     source: Open Terms Archive snapshot OpenTermsArchive/genai-versions@dc67a017c629
     sha256: 062c80451bb34073f38e8873b3be9ab8ebb5bb8f9f0a568a70e12bb1cf0c4c66
+  corrected:
+  - field: usage_data_rights
+    was: present
+    'on': '2027-01-01'
+    basis: re-reading of the text (data/vendor-adjudication.yaml, rereadings)
 - vendor: Together AI
   document: Terms of Service
   url: https://www.together.ai/terms-of-service
@@ -12012,10 +12031,7 @@ vendors:
         out.
       quote_source: main
     usage_data_rights:
-      status: present
-      quote: we will not use that data to train any model if you opt out. You may opt out through your account settings if
-        you have a payment method on file.
-      quote_source: main
+      status: absent
     feedback_licence:
       status: present
       quote: You are not obligated to provide us with any suggestions or other feedback about the Cloud Services or otherwise,
@@ -12080,6 +12096,11 @@ vendors:
     url: https://www.mongodb.com/legal/terms-and-conditions/cloud
     source: vendor page as it stood on 2027-01-01 (http, html)
     sha256: ae009c18988200a1b5bd68225d9db0cb9d30d1bf0515979b3dc11852d3f49e8d
+  corrected:
+  - field: usage_data_rights
+    was: present
+    'on': '2027-01-01'
+    basis: re-reading of the text (data/vendor-adjudication.yaml, rereadings)
 - vendor: Okta
   document: MASTER SUBSCRIPTION AGREEMENT
   url: https://www.okta.com/content/dam/okta---digital/en_us/legal/msa-q1fy26-online-terms-2025-02.pdf
@@ -12620,8 +12641,9 @@ vendors:
       status: absent
     usage_data_rights:
       status: present
-      quote: irrevocable, royalty-free license to use the Content to develop, improve, and provide Services and Stripe Technology
-        and for Stripe’s internal business purposes.
+      quote: “Stripe Data” means data that User obtains via the Services, including (a) information relating to the Stripe
+        API interactions via the Stripe Technology; (b) information Stripe uses for security or fraud prevention; and (c)
+        all aggregated information Stripe generates from the Services.
       quote_source: main
     feedback_licence:
       status: present
@@ -12833,8 +12855,9 @@ vendors:
       quote_source: main
     usage_data_rights:
       status: present
-      quote: Twilio exclusively owns and reserves all right, title, and interest in and to the Services, the Documentation,
-        Twilio's Confidential Information (as defined in Section 4.3.1 (Definition)), Twilio Data, as well as any feedback
+      quote: “Twilio Data” means any data that is (a) derived or generated from the use or provision of the Services that
+        does not identify you, your End Users, or any natural person or is anonymized, de-identified, and/or aggregated such
+        that it can no longer identify you, your End Users, or any natural person
       quote_source: main
     feedback_licence:
       status: present
@@ -13773,8 +13796,9 @@ vendors:
       quote_source: main
     usage_data_rights:
       status: present
-      quote: 'reproduce, de-identify, and modify (for formatting and operational purposes) your Customer Data and Output solely
-        to: (a) provide, secure, maintain, develop, and improve the Services;'
+      quote: own and retain all right, title, and interest, including all Intellectual Property Rights, in and to the Services,
+        the AI Systems, the underlying software, models, and technology, the Documentation, all Content made available by
+        AI21 (excluding Customer Data and Output), Usage Data
       quote_source: main
     feedback_licence:
       status: present
@@ -14417,11 +14441,7 @@ vendors:
         property rights in Customer Data.
       quote_source: main
     usage_data_rights:
-      status: present
-      quote: display Customer Data solely to (a) provide and support the Services and (b) improve the Services as long as
-        (i) such data is used in accordance with Section 6 (Confidentiality) of this Agreement and (ii) neither Customer nor
-        its End Users are publicly identified.
-      quote_source: main
+      status: absent
     feedback_licence:
       status: present
       quote: Asana may use such feedback for any purpose without any compensation or obligation to Customer provided such
@@ -14498,6 +14518,11 @@ vendors:
     url: https://asana.com/terms/subscriber-terms
     source: vendor page as it stood on 2027-01-01 (http, html)
     sha256: 80bbfd425281c28d9134595e3a5ef39fa42f0138aa7b4fc6375b06194f521aad
+  corrected:
+  - field: usage_data_rights
+    was: present
+    'on': '2027-01-01'
+    basis: re-reading of the text (data/vendor-adjudication.yaml, rereadings)
 - vendor: AssemblyAI
   document: AssemblyAI Terms of Service
   url: https://www.assemblyai.com/legal/terms-of-service
@@ -16604,10 +16629,7 @@ vendors:
       quote: Customer owns and retains all right, title, and interest in and to the Content, Training Data, and the Output
       quote_source: main
     usage_data_rights:
-      status: present
-      quote: Deepgram uses Content to provide the Software and related services, including the creation of AI Data, and to
-        generate the Output.
-      quote_source: main
+      status: unclear
     feedback_licence:
       status: present
       quote: Deepgram owns any feedback or suggestions provided by Customer to Deepgram with respect to the Software.
@@ -16654,6 +16676,11 @@ vendors:
     url: https://static.deepgram.com/business/MSA_20240315.pdf
     source: vendor page as it stood on 2027-01-01 (http, pdf)
     sha256: f413acdfbd659956cdea4b07d2018f05ed8dcf99331d7f44f012074ff61e3e83
+  corrected:
+  - field: usage_data_rights
+    was: present
+    'on': '2027-01-01'
+    basis: re-reading of the text (data/vendor-adjudication.yaml, rereadings)
 - vendor: DeepL
   document: DeepL Pro - B2B Terms and Conditions (US Law Version) / Terms and Conditions for Enterprise (NA)
   url: https://www.deepl.com/en/pro-license-enterprise-na
@@ -23092,8 +23119,8 @@ vendors:
       quote_source: main
     usage_data_rights:
       status: present
-      quote: “Systems Data” means the machine-generated data or metadata collected, generated, or discovered by Zscaler while
-        providing, maintaining, improving, developing, and/or analyzing the Products.
+      quote: “Zscaler Materials” means all Zscaler proprietary materials, including but not limited to Systems Data and Threat
+        Data
       quote_source: main
     feedback_licence:
       status: present

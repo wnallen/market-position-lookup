@@ -96,7 +96,16 @@ gaps:
       not retention while the agreement runs. The NDA positions concern confidential
       information exchanged under an NDA (return or destroy; retained copies), not customer
       data in a hosted service.
-
+  - id: usage-data-rights
+    title: The vendor's rights in usage, aggregated and anonymised data
+    phrases: [usage data, aggregated data, aggregate data, anonymized data, anonymised data,
+      de-identified data, telemetry]
+    why: Vendors' main terms were read for it on 2027-01-01, and the reading failed its check (6 of
+      28 calls were wrong, mostly a licence over customer content taken for a right in usage
+      data). The records are corrected, but no figure is given until a fresh check passes.
+    related: [vendor-customer-data-training, vendor-customer-data-ownership]
+    related_note: Training on customer content, and who owns customer data - not what the vendor
+      may do with data about use of the service or with aggregated or anonymised data.
   - id: privacy-regimes
     title: Privacy terms under named regimes (HIPAA, personal data generally)
     phrases: [personal data, personal information, privacy, hipaa, baa,

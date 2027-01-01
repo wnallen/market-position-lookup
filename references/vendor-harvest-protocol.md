@@ -243,7 +243,9 @@ re-harvest carries the group and its block unchanged (`scripts/vendor_reharvest.
 a tranche adds carries the six fields `unclear` until this reading is run for it. A seeded
 draw of 36 of the texts read (seed 20270101) is read a second time, blind, by a different
 model and scored by `scripts/vendor_second_reading.py` on these fields and nothing else. A
-field that fails that reading builds no position.
+field that fails that reading builds no position. `usage_data_rights` failed: 20 records whose
+quote did not show the right were re-read on 2027-01-01 under the rubric's clarification (`reread`),
+13 were corrected, and 6 of the 28 calls the two readings had agreed on were wrong.
 
 ### Second readings beyond the sample (2026-12-05)
 

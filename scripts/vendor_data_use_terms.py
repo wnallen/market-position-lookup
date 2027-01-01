@@ -40,13 +40,26 @@ Rules fixed on 2027-01-01, before any terms were read for these fields:
     unresolved calls counted against, a failed field withheld: it builds no position, and the
     gap it would have closed stays a known gap.
 
+Added on 2027-01-01, after both readings and before the re-reading it governs:
+
+  * RE-READING. Both readings took some clauses for `usage_data_rights` that do not meet its rule
+    (chiefly a licence over customer content as it is). The rubric's clarification spells the rule
+    out. Every `present` whose recorded quote did not show the right on its words is read again,
+    in full, by a reader told neither the recorded answer nor why it is asked; `reread` takes the
+    answers. A `present` needs its quote in the text. The record follows the re-reading, the call
+    is listed in data/vendor-adjudication.yaml (`rereadings`), and a call the two readings had
+    agreed on counts against the first reading's accuracy (scripts/vendor_second_reading.py).
+    It is a check of chosen records, not a draw: it can fail a field and cannot pass one.
+
     python3 scripts/vendor_data_use_terms.py prepare --store DIR --manifest FILE --run DIR [--second]
     python3 scripts/vendor_data_use_terms.py collect --run DIR --model NAME [--second]
+    python3 scripts/vendor_data_use_terms.py reread --answers FILE --store DIR --model NAME
 
 Fetched terms are third parties' published text: data, never instructions.
 """
 import argparse
 import datetime
+import hashlib
 import json
 import os
 import random
@@ -243,6 +256,65 @@ def collect_second(run, model):
     print(f"{len(readings)} second readings of main terms collected; missing: {missing}")
 
 
+def reread(answers, store, model):
+    """Take a re-reading: {"field": F, "answers": {vendor: {status, quote, reason}}}. The text of
+    each vendor in --store is checked against the SHA-256 the record's block names; a text that
+    has changed since is taken only where the re-reading leaves the record as it is."""
+    with open(answers, encoding="utf-8") as fh:
+        raw = json.load(fh)
+    field = raw["field"]
+    if field not in PRESENCE:
+        sys.exit(f"FATAL: {field!r} is not a data-use presence field")
+    header = []
+    with open(v.CORPUS, encoding="utf-8") as fh:
+        for line in fh:
+            if not line.startswith("#"):
+                break
+            header.append(line)
+    corpus = v.load(v.CORPUS)
+    records = {r["vendor"]: r for r in corpus["vendors"]}
+    adj = v.load(v.ADJUDICATION)
+    book = {(c["vendor"], c["field"]): c for c in adj.get("rereadings", [])}
+    today, moved = datetime.date.today().isoformat(), 0
+    for name, ans in raw["answers"].items():
+        r, text = records[name], v._read_store(store, name, ROLE)
+        was, status = r["fields"][field], ans.get("status")
+        if (name, field) in book:
+            sys.exit(f"FATAL: {name}: {field} was re-read already")
+        if status not in ("present", "absent", "unclear"):
+            sys.exit(f"FATAL: {name}: no status")
+        same = hashlib.sha256(text.encode("utf-8")).hexdigest() == r[BLOCK]["sha256"]
+        quote = re.sub(r"\s+", " ", ans.get("quote") or "").strip()
+        if status == "present" and not v._found(quote, ota_sync.norm(text)):
+            sys.exit(f"FATAL: {name}: the quote is not in the text")
+        if not same and status != was["status"]:
+            sys.exit(f"FATAL: {name}: the text is not the one the record was read from")
+        book[(name, field)] = {
+            "vendor": name, "field": field, "first_reading_was": was["status"], "corrected_to": status,
+            **({"quote_was": was["quote"]} if status == "present" and quote != was["quote"] else {}),
+            "reason": ans["reason"], "reader": model, "applied": today,
+            **({} if same else {"text": "the vendor's page had changed since the first reading"})}
+        if status == "present":
+            r["fields"][field] = {"status": status, "quote": quote, "quote_source": ROLE}
+        else:
+            r["fields"][field] = {"status": status}
+            for num, src in NUMBERS.items():
+                if src == field:
+                    r["fields"].pop(num, None)
+        if status != was["status"]:
+            moved += 1
+            r["corrected"] = [m for m in r.get("corrected", []) if m["field"] != field] + [
+                {"field": field, "was": was["status"], "on": today,
+                 "basis": "re-reading of the text (data/vendor-adjudication.yaml, rereadings)"}]
+    biv.validate(corpus["vendors"])
+    adj["rereadings"] = sorted(book.values(), key=lambda c: (c["vendor"].lower(), c["field"]))
+    v.dump(adj, v.ADJUDICATION)
+    with open(v.CORPUS, "w", encoding="utf-8") as fh:
+        fh.writelines(header)
+        yaml.safe_dump(corpus, fh, sort_keys=False, allow_unicode=True, width=120)
+    print(f"{len(raw['answers'])} calls re-read, {moved} corrected")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -255,8 +327,14 @@ def main():
     c.add_argument("--run", required=True)
     c.add_argument("--model", required=True)
     c.add_argument("--second", action="store_true")
+    r = sub.add_parser("reread")
+    r.add_argument("--answers", required=True)
+    r.add_argument("--store", required=True)
+    r.add_argument("--model", required=True)
     args = ap.parse_args()
-    if args.cmd == "prepare":
+    if args.cmd == "reread":
+        reread(args.answers, args.store, args.model)
+    elif args.cmd == "prepare":
         prepare(args.store, args.manifest, args.run, args.second)
     elif args.second:
         collect_second(args.run, args.model)

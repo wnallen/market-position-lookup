@@ -163,12 +163,16 @@ PASS_ACCURACY = 0.90
 MIN_COMPARED = 15
 BATCH_DOCS, BATCH_WORDS = 3, 30000
 # The addresses come from the corpus file, and a page may redirect anywhere: curl is held to
-# https at every hop (no downgrade to http, no other scheme) and to a size no terms page reaches.
+# https (no other scheme) and to a size no terms page reaches, and it follows no redirect
+# itself. curl_follow takes each hop in turn, and asks of each what gsa_links.public asks of an
+# address a stranger chose: a named public host on the standard port, not an address by number,
+# this machine, its network or a cloud's metadata service.
 # A `[1-9]` or `{a,b}` in an address is a list of addresses to curl unless it is told otherwise
 # (--globoff, in curl_bytes).
 FETCH_MAX = 50 * 1024 * 1024
-CURL = ("-sL", "--compressed", "-m", "90", "--proto", "=https", "--proto-redir", "=https",
-        "--max-redirs", "10", "--max-filesize", str(FETCH_MAX))
+MAX_HOPS = 10
+CURL = ("-s", "--compressed", "-m", "90", "--proto", "=https", "--proto-redir", "=https",
+        "--max-redirs", "0", "--max-filesize", str(FETCH_MAX))
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
 
 PRESENCE = (list(biv.PRESENCE_FIELDS) + list(biv.V2_PRESENCE_FIELDS) + [biv.SLA_TERMINATION[0]])
@@ -342,10 +346,8 @@ def pinned(path, sha256, what):
     return path
 
 
-def curl_bytes(*args):
-    """The body one curl run prints, or b"" past FETCH_MAX bytes. --max-filesize counts what is
-    sent, and with --compressed a small body can inflate without limit: the count is kept here."""
-    with subprocess.Popen(["curl", "--globoff", *args], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL) as p:
+def _curl(args, stderr):
+    with subprocess.Popen(["curl", "--globoff", *args], stdout=subprocess.PIPE, stderr=stderr) as p:
         try:
             parts, size = [], 0
             while True:
@@ -359,6 +361,36 @@ def curl_bytes(*args):
             return b"".join(parts)
         finally:
             p.kill()
+
+
+def curl_bytes(*args):
+    """The body one curl run prints, or b"" past FETCH_MAX bytes. --max-filesize counts what is
+    sent, and with --compressed a small body can inflate without limit: the count is kept here."""
+    return _curl(args, subprocess.DEVNULL)
+
+
+def curl_hop(*args):
+    """(body, where the answer redirects to or "") for one curl run that follows nothing."""
+    import tempfile
+    with tempfile.TemporaryFile() as err:
+        body = _curl(("-w", "%{stderr}%{redirect_url}", *args), err)
+        err.seek(0)
+        return body, err.read(8192).decode("utf-8", "replace").strip()
+
+
+def curl_follow(args, url, hop=curl_hop):
+    """(body, why not) of `url`, each redirect followed only to an address this script would
+    have fetched itself, and no more than MAX_HOPS of them."""
+    import gsa_links
+    for _ in range(MAX_HOPS + 1):
+        why = gsa_links.public(url)
+        if why:
+            return b"", why
+        body, onward = hop(*args, "--", url)
+        if not onward:
+            return body, None
+        url = onward
+    return b"", "too many redirects"
 
 
 def raw_url(url):
@@ -384,12 +416,15 @@ def fetch(url, browser=False):
             if b"<" in raw[:4000] and re.search(rb"<(html|body|div|p)\b", raw[:40000], re.I):
                 return html_text(raw), "http, html"
             return raw.decode("utf-8", "replace"), "http, text"
-        text, how = read(curl_bytes(*CURL, "-A", UA, "--", url))
+        raw, why = curl_follow((*CURL, "-A", UA), url)
+        if why:
+            return "", f"not fetched: {why}"
+        text, how = read(raw)
         if len(text.split()) < 400:
             # Some hosts answer a client that names itself a browser but is not one with a
             # refusal (Adobe, Cisco, Zuora's PDFs) or an empty application shell (Google AI
             # Studio), and serve the document at the same address to curl under its own name.
-            t2, h2 = read(curl_bytes(*CURL, "--", url))
+            t2, h2 = read(curl_follow(CURL, url)[0])
             if len(t2.split()) > len(text.split()):
                 text, how = t2, h2
         return text, how

@@ -98,26 +98,58 @@ def validation_of(ix, p):
     return "unchecked"
 
 
-def confidence_of(ix, p, n):
-    """(tier, capped): the sample-size tier, held to MODERATE where the reading has no expert
-    anchor. INSUFFICIENT is never changed: the gate is about n alone."""
-    t = tier(n)
-    if t == "HIGH" and validation_of(ix, p) in UNANCHORED:
-        return "MODERATE", True
-    return t, False
+# An expert benchmark anchors a figure only if the reader passed it. Under these rates the check
+# exists and the reader did not meet it: agreement with the experts under the 90% pass rule the
+# second readings use, or a measured sensitivity or specificity under MIN_RECALL.
+MIN_EXPERT_AGREEMENT = 0.90
+
+
+def failed_benchmark(ix, p):
+    """Why an expert-benchmarked reading does not anchor its figure, or None. None too for any
+    other validation grade: those are capped, or not, on their own terms."""
+    if validation_of(ix, p) != "expert-benchmarked":
+        return None
+    rc = p.get("reader_check") or {}
+    low = []
+    a = rc.get("agreement")
+    if isinstance(a, (int, float)) and a < MIN_EXPERT_AGREEMENT:
+        low.append(f"agreement {a:.0%}")
+    for key in ("sensitivity", "specificity"):
+        v = rc.get(key)
+        if isinstance(v, (int, float)) and v < MIN_RECALL:
+            low.append(f"{key} {v:.0%}")
+    return ", ".join(low) or None
 
 
 CAP_NOTE = "HIGH by sample size, held to MODERATE: the reader was not checked against expert labels"
 
 
+def confidence_of(ix, p, n):
+    """(tier, note): the sample-size tier, held to MODERATE where the reading has no expert
+    anchor or its reader fell short of the expert check; `note` says why, and is None where
+    nothing was held down. INSUFFICIENT is never changed: the gate is about n alone."""
+    t = tier(n)
+    if t != "HIGH":
+        return t, None
+    if validation_of(ix, p) in UNANCHORED:
+        return "MODERATE", CAP_NOTE
+    low = failed_benchmark(ix, p)
+    if low:
+        return "MODERATE", ("HIGH by sample size, held to MODERATE: against expert labels the reader "
+                            f"scored {low}")
+    return t, None
+
+
 def confidence_text(ix, p, n, inside):
     """The CONFIDENCE line: `inside` is what the brackets already say about n."""
-    t, capped = confidence_of(ix, p, n)
-    return f"CONFIDENCE  {t} ({inside}{'; ' + CAP_NOTE if capped else ''})"
+    t, note = confidence_of(ix, p, n)
+    return f"CONFIDENCE  {t} ({inside}{'; ' + note if note else ''})"
 
 
 def print_validation(ix, p):
-    print(f"VALIDATION  {VALIDATION_LABELS[validation_of(ix, p)]}")
+    low = failed_benchmark(ix, p)
+    print(f"VALIDATION  {VALIDATION_LABELS[validation_of(ix, p)]}"
+          + (f" THE READER FELL SHORT OF THAT CHECK ({low}): the figure is not anchored by it." if low else ""))
 
 
 # Measurement kinds whose figures are FLOORS (a lower bound on presence), not estimates: a
@@ -1230,7 +1262,56 @@ def resolve(ix, term, context=None, lenses=True):
                     whole.append(pid)
         if whole:
             hits = whole
-    return _without_details(positions, hits, t, al)
+    return _without_details(positions, _with_concept_lenses(ix, positions, hits, tn, al), t, al)
+
+
+def _names(positions, pid, al):
+    """What a position is called outright: its description without the parenthesis, and its aliases."""
+    desc = re.sub(r"\([^)]*\)", " ", str(positions[pid].get("short_description", "")))
+    return {_norm(desc)} | {_norm(a) for a in (al.get(pid) or []) if isinstance(al.get(pid), list)}
+
+
+def _with_concept_lenses(ix, positions, hits, tn, al):
+    """Several candidates, one of them named outright by the term: the other lenses on that
+    provision (data/concepts.yaml) come with it, whether or not their own descriptions or
+    aliases happen to carry this phrasing. 'LoL' is an alias of two of the three liability-cap
+    lenses; without this the third is reached by 'limitation of liability' and not by 'LoL',
+    and the same question gets a different set of figures by how it was worded. A term with one
+    candidate is left alone: its full read lists the other lenses itself (CROSS-CORPUS)."""
+    if len(hits) < 2:
+        return hits
+    out = list(hits)
+    for h in hits:
+        if tn in _names(positions, h, al):
+            out += [o for o in concept_siblings(ix, h) if o in positions and o not in out]
+    return out
+
+
+def held_contexts(ix, term, context=None):
+    """[(context, positions)] for the corpora kept behind their own words (OWN_WORDS) that also
+    measure `term`: a question that did not name them is not answered from them, and is told
+    they are there."""
+    if context or term in ix["positions"]:
+        return []
+    said = set(re.findall(r"[a-z0-9]+", term.lower()))
+    out = []
+    for name, (_what, corpora) in CONTEXTS.items():
+        held = [c for c in corpora if c in OWN_WORDS and not said & set(OWN_WORDS[c])]
+        if not held or len(held) != len(corpora):
+            continue
+        pids = [h for h in resolve(ix, term, name) if in_context(ix, h, name)]
+        if pids:
+            out.append((name, pids))
+    return out
+
+
+def held_line(ix, term, context=None):
+    found = held_contexts(ix, term, context)
+    if not found:
+        return None
+    return ("ALSO MEASURED  " + "; ".join(f"--context {name} ({len(pids)} position{'s' if len(pids) != 1 else ''})"
+                                           for name, pids in found)
+            + " — kept out of this answer because the question did not name that market; its figures can differ widely.")
 
 
 def _without_details(positions, hits, t, al):
@@ -1627,6 +1708,8 @@ def build_query_payload(ix, pid, p, stratum):
         payload["floor_kind"] = floor
     if not census:
         payload["validation"] = validation_of(ix, p)
+        if failed_benchmark(ix, p):
+            payload["validation_fell_short"] = failed_benchmark(ix, p)
     w = staleness_flag(ix)
     if w:
         payload["staleness_warning"] = w
@@ -1665,7 +1748,7 @@ def build_query_payload(ix, pid, p, stratum):
             payload["gate"] = "OK"
             payload["confidence"], capped = confidence_of(ix, p, n)
             if capped:
-                payload["confidence_capped"] = CAP_NOTE
+                payload["confidence_capped"] = capped
             payload["stats"] = s
             deferred = read_deferred_to(ix, pid, p, s)
             if deferred:
@@ -1716,7 +1799,7 @@ def build_query_payload(ix, pid, p, stratum):
             payload["gate"] = "OK"
             payload["confidence"], capped = confidence_of(ix, p, n_parsed)
             if capped:
-                payload["confidence_capped"] = CAP_NOTE
+                payload["confidence_capped"] = capped
             payload["stats"] = s
             cov = s.get("coverage")
             payload["missingness_caution"] = bool(cov is not None and cov < LOW_COVERAGE)
@@ -1739,7 +1822,7 @@ def build_query_payload(ix, pid, p, stratum):
             payload["gate"] = "OK"
             payload["confidence"], capped = confidence_of(ix, p, n)
             if capped:
-                payload["confidence_capped"] = CAP_NOTE
+                payload["confidence_capped"] = capped
             payload["stats"] = s
             k, v = max(s["counts"].items(), key=lambda kv: kv[1])
             payload["modal"] = {"value": k, "count": v, "share": round(v / n, 4)}
@@ -1791,10 +1874,7 @@ def named_outright(ix, hits, term):
     if len(hits) < 2 or shared_concept(ix, hits):
         return [], hits
     tn, al = _norm(term), load_aliases()
-    def names(pid):
-        desc = re.sub(r"\([^)]*\)", " ", str(ix["positions"][pid].get("short_description", "")))
-        return {_norm(desc)} | {_norm(a) for a in (al.get(pid) or []) if isinstance(al.get(pid), list)}
-    named = [h for h in hits if tn in names(h)]
+    named = [h for h in hits if tn in _names(ix["positions"], h, al)]
     if not named or len(named) == len(hits):
         return [], hits
     if len(named) > 1 and not shared_concept(ix, named):
@@ -1859,6 +1939,8 @@ def cmd_query(ix, term, stratum, as_json=False, posture="ask", context=None):
                 out["context_note"] = context_note
             if itself:
                 out["named_outright"] = itself
+            if held_contexts(ix, term, context):
+                out["also_measured_with_context"] = dict(held_contexts(ix, term, context))
             emit_json(out)
             return 0 if concept else 3
         if context_note:
@@ -1908,6 +1990,8 @@ def cmd_query(ix, term, stratum, as_json=False, posture="ask", context=None):
         payload, rc = build_query_payload(ix, pid, p, stratum)
         if context:
             payload["context"] = context
+        if held_contexts(ix, term, context):
+            payload["also_measured_with_context"] = dict(held_contexts(ix, term, context))
         if context_note:
             payload["context_note"] = context_note
         emit_json(payload)
@@ -4125,8 +4209,12 @@ def _dispatch(ix, args):
                          "json" if args.json else "md" if args.md else "text", context=args.context)
     if args.command == "check":
         return cmd_check(ix, args.term, args.value, args.stratum, as_json=args.json)
-    return cmd_query(ix, args.term, args.stratum, as_json=args.json, posture=args.posture,
-                     context=args.context)
+    rc = cmd_query(ix, args.term, args.stratum, as_json=args.json, posture=args.posture,
+                   context=args.context)
+    also = None if args.json or rc not in (0, 3) else held_line(ix, args.term, args.context)
+    if also:
+        print(also)
+    return rc
 
 
 if __name__ == "__main__":

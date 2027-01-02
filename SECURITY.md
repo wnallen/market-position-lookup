@@ -48,7 +48,8 @@ reproduce it, and what it affects.
   behind `verify_signed_quotes.py`); `scripts/fetch_raw_corpora.py` (GitHub);
   `scripts/vendor_second_reading.py`, whose `fetch` serves `vendor_tranche.py`,
   `vendor_reharvest.py` and the re-check scripts (vendors' own sites, by curl and by a headless
-  browser); `scripts/vendor_gcloud.py`, `scripts/vendor_gsa.py` and `scripts/vendor_uk.py`
+  browser; each address, and each redirect in turn, must be https on the standard port to a
+  named public host); `scripts/vendor_gcloud.py`, `scripts/vendor_gsa.py` and `scripts/vendor_uk.py`
   (public procurement sites); `scripts/ota_sync.py` and `scripts/screen_absent_calls.py` (git,
   against a clone of the Open Terms Archive). They are run by the maintainer to build the data,
   not by a user asking a question: queries, the review and the workbench need no network.

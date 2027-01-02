@@ -234,7 +234,9 @@ Report in this order, compact prose or a short table, mobile-readable:
    months), and "p50=90" undersells that 30 days is the single most common value.
 3. **Confidence and validation** — the CONFIDENCE tier and the VALIDATION line, as printed.
    CONFIDENCE is HIGH only when the sample is 200 or more AND the reading has an expert anchor
-   (expert-annotated, or a reader scored against expert labels). A figure checked only by a
+   (expert-annotated, or a reader scored against expert labels that met the check: 90%
+   agreement, and 80% sensitivity and specificity where measured; one that fell short is held
+   to MODERATE and the VALIDATION line says so). A figure checked only by a
    second model reader, or not checked, is held to MODERATE whatever its n: say "model-read,
    agreement between model readers only" (or "no accuracy check") beside the number, and never
    upgrade it in prose.
@@ -564,10 +566,13 @@ installed, skip its note and say plainly that the neighbouring job is outside th
 
 ## Version
 
-Canonical version for this skill: **v0.49.2**. `CHANGELOG.md` is the record of every
+Canonical version for this skill: **v0.51.0**. `CHANGELOG.md` is the record of every
 release (what changed, and the figures that moved) and must not contradict this line; read it
 there when the history matters, not here.
 
+- **v0.51.0** — 426 positions, unchanged, and no figure moved; signed-agreement cases 49 -> 76: every Michigan and Indiana software and systems contract that states a value of $25M or more and whose published file holds its terms (26 and 1), named cases and never a rate.
+- **v0.50.0** — 426 positions, unchanged, and no figure moved; signed-agreement cases 45 -> 49 (Michigan DTMB × LexisNexis VitalChek, × LexisNexis Coplogic and × SurveyMonkey; Indiana Office of Technology × Microsoft), named cases and never a rate. One protocol for every public buyer's contracts (`references/state-contracts-protocol.md`), with `scripts/state_contracts.py` to fetch each record's documents and find every quote in them.
+- **v0.49.3** — no figure moved and no position added: a reader that fell short of its expert benchmark no longer prints HIGH (one position, `edgar-ex10-transition-assistance`, now MODERATE); every wording of a provision named outright reaches all of its lenses; `ALSO MEASURED` points to the federal and UK public-sector lenses a question did not name; the vendor fetch checks each redirect against the public-host rule.
 - **v0.49.2** — no figure moved and no position added: the State of Indiana's Office of Technology contracts are listed (137 active) and read for the contractor's cap on liability and what stands outside it (of 37 read in scope: 20 capped, 2 capped for a named service, 15 uncapped by silence). Named cases for one buying office at one date in `docs/corpus-candidates.md`, not in the index: do not cite them as a market figure.
 - **v0.49.1** — no figure moved and no position added: the State of Michigan's contracts are listed (3,266 from its Contract List, 493 MiDEAL documents) and the contractor's cap on liability is read across the 302 software and systems contracts with a document (in scope: 121 capped, 110 uncapped), with what 121 caps take out of themselves (16 take nothing out). Named cases for one buyer at one date in `docs/corpus-candidates.md`, not in the index: do not cite them as a market figure.
 - **v0.49.0** — 419 -> 426 positions across 28 corpora; no existing figure moved. Seven vendor positions read on 2027-01-01 from 121 of the 124 vendors' main terms (three could not be fetched as the agreement and are `unclear`), under `references/vendor-data-use-rubric.md`, fixed before any text was read: customer keeps its data (89%, 107/120), vendor may use usage or aggregated data (85%, 78/92), feedback licence (91%, 109/120), overage fees (48%, 49/103; enterprise 64%), a separate acceptable use policy (63%, 76/121), data export after termination (39%, 43/109; enterprise 59%), and the days allowed (gated: 29 stated periods). A blind second reading of 36 by a different model passed five of the six presence fields; the period has 6 compared calls and is not checked. The sixth, usage data, failed it (22 of 28: a licence over customer content had been taken for a right in usage data); 20 records were re-read, 13 corrected, and a fresh blind check of 36 passed (23 of 24, two more records corrected). The gap `data-ownership-usage` is closed and three others are narrowed

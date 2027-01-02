@@ -39,6 +39,7 @@ python3 $Q query "non-solicit"                       # ambiguous by design: list
 python3 $Q query nda-18 --stratum sec-filed          # the full market read, one slice
 python3 $Q query cuad-most-favored-nation --posture resist   # read it from the resisting side
 python3 $Q check vendor-governing-law NY                     # a formulation ("NY", "English law") as well as a number
+python3 $Q query "auto renewal"                      # ends ALSO MEASURED: the federal and UK lenses it did not name
 python3 $Q query "change control"                    # KNOWN GAP: not measured, why, and the nearest positions
 python3 $Q query "mutual cap"                        # whose liability a cap limits; "mutual indemnity" likewise
 python3 $Q brief --context signed --ask "audit rights" --ask "renewal notice=90 days" \

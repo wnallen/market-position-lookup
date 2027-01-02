@@ -87,6 +87,7 @@ The remaining scripts are readers, screens and audits used by the builders.
 | `workbench-guide.md` | What each view of the workbench holds |
 | `rebuild-recipe.md` | The whole rebuild, in order |
 | `vendor-harvest-protocol.md` | The per-vendor harvest and extraction rubric |
+| `state-contracts-protocol.md` | The one way a public buyer's contracts are listed, chosen, read, checked and recorded |
 | `playbook-writeback-guide.md` | The write-back workflow, block schema and citation rules |
 | `*-rubric.md` | The fixed rubric a reader followed, one per reading |
 | `example-estate-index.yaml` | A synthetic fixture for the estate join |

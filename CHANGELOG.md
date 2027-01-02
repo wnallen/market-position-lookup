@@ -5,6 +5,63 @@ figures that moved. The canonical current version is the one named in `SKILL.md`
 name two working files, `references/corpus-roadmap.md` and `references/corpus-candidates.md`,
 that were not published; `docs/corpus-candidates.md` carries their conclusions.
 
+- **v0.51.0** (2027-01-02) — Michigan's and Indiana's largest software and systems contracts. 426
+  positions, unchanged; no count or interval moved; signed-agreement cases 49 -> 76.
+
+  - Rule, fixed before any was opened for its terms: every in-scope contract that states its own
+    value as $25M or more. `scripts/state_contract_values.py` takes the values mechanically
+    (`data/state-contract-values.yaml`; 250 of 312 contracts state one).
+  - Records. 27 of the 30 chosen: 26 Michigan, one Indiana, all on the State's paper. 21 cap the
+    contractor and 6 do not. Oracle, EMC and Accenture are not recorded: their published files
+    hold no text of the governing terms (`docs/corpus-candidates.md`).
+  - Scoring. Calls on which readers differed were settled one way and written into
+    `references/state-contracts-protocol.md`. Two calls on Michigan × LexisNexis Coplogic change
+    with them: `dpa_available` to present, `customer_data_training` to not-addressed.
+  - Check. All 844 quotes in the state procurement records are in their files.
+
+- **v0.50.0** (2027-01-02) — one way in for a public buyer's contracts. 426 positions, unchanged;
+  no count or interval moved; signed-agreement cases 45 -> 49.
+
+  - Protocol. `references/state-contracts-protocol.md`: list the catalogue, choose by a rule
+    written before reading, read whole under the signed-agreement fields, pin each file and find
+    every quote in it, record in `data/signed-agreements.yaml`. Texas, New York and Virginia were
+    already done this way; Michigan and Indiana had only a one-question survey of the liability
+    cap, which nothing in the engine or the workbench could show.
+  - Records. Michigan DTMB × LexisNexis VitalChek (State's paper, contractor uncapped), ×
+    LexisNexis Coplogic (State's paper, fixed cap) and × SurveyMonkey (vendor's paper, 12-month
+    fees, doubled for security and confidentiality); Indiana Office of Technology × Microsoft
+    (vendor's paper under a State addendum). 85 quotes, all found in the pinned files. They print
+    on 18 vendor positions and in the workbench. Michigan × Oracle was selected and is not
+    recorded: the published file lacks the master agreement (`docs/corpus-candidates.md`).
+  - Check. `scripts/state_contracts.py fetch|check` is the first mechanical check the procurement
+    records have had. Every quote in the six older Texas, New York and Virginia records is in its
+    file. Five were first reported missing and were not: the check now also reads a PDF in reading
+    order (New York's Appendix A is set in two columns) and takes a scanned nought for the letter
+    o; two Virginia × Everlaw quotes were shortened by a word or two the scan misreads.
+  - Tests: `tests/test_state_contracts.py`; the vendor fragment test now compares the corpus entry
+    (which lists the signed agreements) as well as the positions.
+
+- **v0.49.3** (2027-01-02) — three fixes from an audit. No position is added and no count or
+  interval moved; one confidence tier changed.
+
+  - Confidence. `CONFIDENCE HIGH` asked only that an expert check exist, not that the reader
+    met it. An `expert-benchmarked` reading whose reader scored under 90% agreement with the
+    experts, or under 80% sensitivity or specificity where those are measured, is now held to
+    MODERATE, and its `VALIDATION` line says the reader fell short
+    (`failed_benchmark` in `scripts/query_market.py`). One position moves:
+    `edgar-ex10-transition-assistance` (agreement 67%, sensitivity 25% against CUAD), HIGH to
+    MODERATE. The other 47 expert-benchmarked positions that print HIGH keep it.
+  - Retrieval. Where a term names one lens of a provision outright and has other candidates,
+    the provision's other lenses (`data/concepts.yaml`) now come with it: "LoL" reached two of
+    the three liability-cap lenses and "limitation of liability" all three. Aliases added so
+    "cap on liability" and "liability limit" name the same three. A query that did not name
+    the federal (GSA) or UK public-sector (G-Cloud) market ends with `ALSO MEASURED` where
+    those lenses measure the term too (`also_measured_with_context` in `--json`).
+  - Fetching. `fetch` in `scripts/vendor_second_reading.py` let curl follow up to ten
+    redirects to any https host, an address by number or an internal name included. curl now
+    follows nothing; each hop is held to `gsa_links.public` before it is asked for.
+  - The workbench is rebuilt (the confidence tier and the aliases are in it).
+
 - **v0.49.2** (2027-01-02) — the State of Indiana's Office of Technology contracts, listed and
   read for the same term as Michigan's. No position is added and no count, interval, gate or
   call moved; the index and the workbench are untouched. The write-up is in

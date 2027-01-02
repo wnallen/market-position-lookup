@@ -429,9 +429,12 @@ class VendorCorpus(unittest.TestCase):
             build("build_index_vendor.py", "--corpus",
                   os.path.join(ROOT, "data", "vendor-corpus.yaml"), "--out", out)
             with open(out) as f:
-                frag = yaml.safe_load(f)["positions"]
+                built = yaml.safe_load(f)
+        frag = built["positions"]
         shipped = {k: v for k, v in P.items() if v["corpus"] == "vendor-terms-v1"}
         self.assertEqual(frag, shipped)
+        # the corpus entry too: it lists the signed agreements and reference forms attached
+        self.assertEqual(built["corpora"]["vendor-terms-v1"], IX["corpora"]["vendor-terms-v1"])
 
 
 RAW = {k: os.environ.get(k) for k in ("MPL_CNLI_DIR", "MPL_CUAD_JSON", "MPL_MAUD_CSV")}

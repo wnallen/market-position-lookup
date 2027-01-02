@@ -12,6 +12,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
@@ -944,6 +945,53 @@ class Fetchers(unittest.TestCase):
             self.assertEqual(vsr.CURL[vsr.CURL.index(flag) + 1], value)
         self.assertIn("--max-filesize", vsr.CURL)
         self.assertEqual(vsr.fetch("http://example.com/terms"), ("", "not an https url"))
+        # curl follows nothing itself: each hop is asked about first
+        self.assertEqual(vsr.CURL[vsr.CURL.index("--max-redirs") + 1], "0")
+        self.assertFalse(any(a.startswith("-") and not a.startswith("--") and "L" in a for a in vsr.CURL))
+
+    def test_a_market_kept_behind_its_own_words_is_pointed_to(self):
+        # the GSA and G-Cloud lenses answer only a question that names them; one that does not is told they exist
+        self.assertEqual([c for c, _ in qm.held_contexts(IX, "auto renewal")], ["federal", "uk-public"])
+        self.assertEqual(qm.held_contexts(IX, "auto renewal", "federal"), [])
+        self.assertEqual(qm.held_contexts(IX, "gsa auto renewal"), [])      # it named its market
+        self.assertEqual(qm.held_contexts(IX, "matching rights"), [])
+        _rc, out = run("query", "auto renewal")
+        self.assertIn("ALSO MEASURED  --context federal (1 position); --context uk-public (1 position)", out)
+        _rc, out = run("query", "auto renewal", "--json")
+        self.assertEqual(json.loads(out)["also_measured_with_context"],
+                         {"federal": ["gsa-csa-auto-renewal"], "uk-public": ["gcloud15-auto-renewal"]})
+        _rc, out = run("query", "auto renewal", "--context", "federal")
+        self.assertNotIn("ALSO MEASURED", out)
+
+    def test_a_vendor_page_and_each_redirect_is_fetched_only_from_the_public_web(self):
+        import vendor_second_reading as vsr
+        asked = []
+
+        def hop_to(*chain):
+            left = list(chain)
+
+            def hop(*args):
+                asked.append(args[-1])
+                return (b"", left.pop(0)) if left else (b"body", "")
+            return hop
+        for url in ("https://127.0.0.1/terms", "https://169.254.169.254/latest/meta-data/", "https://localhost/terms",
+                    "https://db.internal/terms", "https://intranet/terms", "https://example.com:8443/terms"):
+            text, how = vsr.fetch(url)
+            self.assertEqual(text, "", url)
+            self.assertTrue(how.startswith("not "), (url, how))
+        with mock.patch.dict(os.environ, {"https_proxy": "http://proxy.invalid:1", "no_proxy": ""}):
+            start = "https://vendor.example.com/terms"
+            self.assertEqual(vsr.curl_follow((), start, hop_to("https://www.example.com/legal")), (b"body", None))
+            self.assertEqual(asked, [start, "https://www.example.com/legal"])
+            for bad in ("https://169.254.169.254/latest", "http://vendor.example.com/terms", "https://[::1]/x",
+                        "https://printer.local/x", "file:///etc/passwd"):
+                del asked[:]
+                body, why = vsr.curl_follow((), start, hop_to(bad))
+                self.assertEqual(body, b"", bad)
+                self.assertTrue(why, bad)
+                self.assertEqual(asked, [start], bad)            # the bad hop was never asked for
+            loop = hop_to(*["https://vendor.example.com/again"] * 50)
+            self.assertEqual(vsr.curl_follow((), start, loop), (b"", "too many redirects"))
 
 
 class KnownGaps(unittest.TestCase):
@@ -1349,12 +1397,33 @@ class EvidenceGrade(unittest.TestCase):
                     self.assertEqual(d["confidence"], "MODERATE", f"{pid}/{stratum}")
                 capped += "confidence_capped" in d
                 if "confidence_capped" in d:
-                    self.assertIn(d["validation"], qm.UNANCHORED)
+                    # held down for want of an expert anchor, or because the reader fell short of one
+                    self.assertTrue(d["validation"] in qm.UNANCHORED or d.get("validation_fell_short"), pid)
+                if d.get("validation_fell_short"):
+                    self.assertNotEqual(d["confidence"], "HIGH", f"{pid}/{stratum}")
         self.assertGreater(capped, 0)
         # an expert-benchmarked reading keeps the tier its sample earns
         d, _rc = qm.build_query_payload(IX, "edgar-ex10-cap-on-liability",
                                         IX["positions"]["edgar-ex10-cap-on-liability"], "all")
         self.assertEqual((d["confidence"], d["validation"]), ("HIGH", "expert-benchmarked"))
+        # ... unless the reader fell short of the benchmark: the check exists and was not met
+        p = IX["positions"]["edgar-ex10-transition-assistance"]
+        self.assertLess(p["reader_check"]["sensitivity"], qm.MIN_RECALL)
+        d, _rc = qm.build_query_payload(IX, "edgar-ex10-transition-assistance", p, "all")
+        self.assertEqual((d["confidence"], d["validation"]), ("MODERATE", "expert-benchmarked"))
+        self.assertIn("sensitivity 25%", d["confidence_capped"])
+        _rc, out = run("query", "edgar-ex10-transition-assistance")
+        self.assertIn("THE READER FELL SHORT OF THAT CHECK", out)
+        self.assertNotIn("CONFIDENCE  HIGH", out)
+        made = {"corpora": {"c": {"measurement": "model-extracted"}}}
+        for rc, short in (({"agreement": 0.95, "false_yes": 1, "false_no": 1}, None),
+                          ({"agreement": 0.89, "false_yes": 1, "false_no": 1}, "agreement 89%"),
+                          ({"agreement": 0.95, "false_yes": 1, "false_no": 1, "specificity": 0.7}, "specificity 70%"),
+                          ({"kind": "second-reader", "agreement": 0.5}, None)):
+            q = {"corpus": "c", "reader_check": rc}
+            self.assertEqual(qm.failed_benchmark(made, q), short, rc)
+            self.assertEqual(qm.confidence_of(made, q, 500)[0], "HIGH" if rc["agreement"] == 0.95 and not short else "MODERATE")
+            self.assertEqual(qm.confidence_of(made, q, 20)[0], "INSUFFICIENT")
         _rc, out = run("query", "edgar-ex10-security-standard")
         self.assertIn("CONFIDENCE  MODERATE (n=275; HIGH by sample size, held to MODERATE", out)
         self.assertIn("VALIDATION  MODEL AGREEMENT ONLY", out)

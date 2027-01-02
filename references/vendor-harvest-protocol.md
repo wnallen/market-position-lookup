@@ -354,6 +354,9 @@ opening paper has one"). Rules:
 
 ## Signed agreements (negotiated outcomes)
 
+A public buyer's contracts follow `references/state-contracts-protocol.md`: the steps there, the
+fields and rules here.
+
 `data/signed-agreements.yaml` records executed public-sector cloud agreements, published as
 procurement records. They answer a question the corpus cannot: what was actually agreed.
 

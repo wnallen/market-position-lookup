@@ -264,7 +264,10 @@ the figure was checked. Every read prints a `VALIDATION` line with one of five g
 annotated` (114 positions), `expert-benchmarked` (61: a model or pattern reader scored against
 expert labels), `model-agreement` (137: a second model reader only), `unchecked` (18: quote-
 audited, no accuracy rate recorded) and `declared` (25). The last three never print HIGH: a large
-sample narrows the interval, it does not make the reading right. No person has yet checked a
+sample narrows the interval, it does not make the reading right. Nor does an `expert-benchmarked`
+reading whose reader fell short of the check (agreement with the experts under 90%, or a measured
+sensitivity or specificity under 80%): it is held to MODERATE and the `VALIDATION` line says so.
+No person has yet checked a
 model-read figure (`review/spot-check-sheet.csv` is unfilled).
 
 ## Filed is not signed
@@ -362,6 +365,13 @@ forms.yaml` at pinned commits and printed beside vendor figures as REFERENCE FOR
 default to compare the market against, never a record and never in a denominator.
 
 ## Signed agreements
+
+A public buyer's contracts enter one way, whichever state they come from
+(`references/state-contracts-protocol.md`): listed from the buyer's catalogue, chosen by a rule
+written before reading, read whole under the fields below, each file pinned by SHA-256 and every
+quote found in it by `scripts/state_contracts.py check`. Michigan (29 contracts) and Indiana
+(two) were added this way in v0.50.0 and v0.51.0; their earlier one-question surveys of the liability cap
+stay in `docs/corpus-candidates.md` as background and are not shown in the product.
 
 `data/signed-agreements.yaml` holds executed agreements from two sources: public procurement
 records (Texas DIR with AWS, Oracle and Cisco; the NASPO ValuePoint master agreements signed by 24

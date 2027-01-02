@@ -86,3 +86,16 @@ cases:
   - {term: vendor lock-in, gate: AMBIGUOUS,
      has: [edgar-ex10-transition-assistance, vendor-data-deletion-at-exit, vendor-renewal-price-increase-cap]}
   - {term: price lock, gate: OK, is: [vendor-renewal-price-increase-cap]}
+  # every wording of the liability cap reaches the same three lenses: a lens is not lost because
+  # its own aliases lack the abbreviation (data/concepts.yaml completes the set)
+  - {term: LoL, gate: LENSES, is: [cuad-cap-on-liability, vendor-liability-cap, edgar-ex10-cap-on-liability]}
+  - {term: limit of liability, gate: LENSES,
+     is: [cuad-cap-on-liability, vendor-liability-cap, edgar-ex10-cap-on-liability]}
+  - {term: liability cap, gate: AMBIGUOUS,
+     has: [cuad-cap-on-liability, vendor-liability-cap, edgar-ex10-cap-on-liability]}
+  - {term: cap on liability, gate: AMBIGUOUS,
+     has: [cuad-cap-on-liability, vendor-liability-cap, edgar-ex10-cap-on-liability]}
+  - {term: limitation of liability, gate: AMBIGUOUS,
+     has: [cuad-cap-on-liability, vendor-liability-cap, edgar-ex10-cap-on-liability]}
+  - {term: liability limit, gate: AMBIGUOUS,
+     has: [cuad-cap-on-liability, vendor-liability-cap, edgar-ex10-cap-on-liability]}

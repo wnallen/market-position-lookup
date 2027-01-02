@@ -233,6 +233,34 @@ suppliers of the lot, the rubric's numbers, and Lots 1a (hosting, 2,122 services
 
 ## State of Michigan contracts (DTMB Contract Connect, MiDEAL)
 
+**Standard protocol (v0.50.0).** Michigan's contracts now enter the product the way Texas's do
+(`references/state-contracts-protocol.md`). Rule, fixed before reading: a software contract whose
+vendor has a record in `data/vendor-corpus.yaml`. Name matching found four: LexisNexis VitalChek
+(190000000305), LexisNexis Coplogic (190000001014), SurveyMonkey (210000000403) and Oracle America
+(071B4300149). Three are recorded in `data/signed-agreements.yaml`, read whole, files pinned, 63
+quotes found in them. **Oracle is not recorded:** the State's published file (936 pages) holds
+Change Notices 10 to 17 and their appendices only and says the earlier notices "have been
+deleted" for size; the 2014 master agreement and its liability, termination and dispute terms
+are not in it, so 14 of the 22 fields could not be settled. Two name matches were false
+(Coherentrx is not Cohere; Metalink is not Meta). The cap survey below stays as background and
+is not shown in the engine or the workbench.
+
+**Second rule, fixed 2027-01-02 before any of these was opened for its terms.** Every in-scope
+contract of `data/michigan-cap-frame.yaml` or `data/indiana-cap-frame.yaml` that states its own
+value as $25,000,000 or more (`data/state-contract-values.yaml`, taken mechanically;
+`scripts/state_contract_values.py select`). It picks 30: 29 in Michigan, one in Indiana. 62 of the
+312 contracts state no value and the rule cannot reach them; 34 of those are Indiana's, many of
+them quantity-purchase agreements that set no ceiling.
+
+**Read.** 27 of the 30 are recorded in `data/signed-agreements.yaml`, 26 in Michigan and one in
+Indiana (Indiana Interactive, 59725), all on the State's own paper, 613 quotes found in the pinned
+files. Whether the contractor is capped was compared with the earlier cap survey, a separate
+reading: 26 agreed, and the other (Advanced Technologies Group, a limit in a low-ranking licence
+schedule only) was settled as the survey has it. Three are not recorded, because the published
+file holds no text of the governing terms: Oracle America (071B4300149; earlier notices deleted by
+the State), EMC (071B7700099; the base contract, pages 46-109, is a scan) and Accenture
+(071B7700075; pages 91-236 are a scan).
+
 **State:** Listed 2027-01-02, twice over (`data/michigan-contract-list.yaml`,
 `data/michigan-mideal-catalogue.yaml`); thirty contracts read in a pilot
 (`data/michigan-pilot-readings.yaml`), then the contractor's cap on liability read across the
@@ -377,6 +405,14 @@ The exceptions are read in the clause that holds the quoted cap and nowhere else
   indemnity of several; injury only where grossly negligent); the notes say which.
 
 ## State of Indiana contracts (Office of Technology, Public Contract Search)
+
+**Standard protocol (v0.50.0).** Indiana's contracts now enter the product the way Texas's do
+(`references/state-contracts-protocol.md`), under the same rule: a contract whose vendor has a
+record in `data/vendor-corpus.yaml`. One matched, Microsoft (contract 91247), recorded in
+`data/signed-agreements.yaml`: read whole, file pinned, 22 quotes found in it; 33 of its 105
+pages are scans without text (order forms, the discount disclosure, five pricing and reference
+amendments) and four fields are `unclear` for that reason. The cap survey below stays as
+background and is not shown in the engine or the workbench.
 
 **State:** Listed 2027-01-02 (`data/indiana-iot-contracts.yaml`); twenty originals read in a pilot
 (`data/indiana-pilot-sample.yaml`); then the contractor's cap on liability and what stands outside

@@ -953,7 +953,7 @@ class Fetchers(unittest.TestCase):
         # the GSA and G-Cloud lenses answer only a question that names them; one that does not is told they exist
         self.assertEqual([c for c, _ in qm.held_contexts(IX, "auto renewal")], ["federal", "uk-public"])
         self.assertEqual(qm.held_contexts(IX, "auto renewal", "federal"), [])
-        self.assertEqual([c for c, _ in qm.held_contexts(IX, "gsa auto renewal")], ["uk-public"])
+        self.assertEqual(qm.held_contexts(IX, "gsa auto renewal"), [])      # it named its market
         self.assertEqual(qm.held_contexts(IX, "matching rights"), [])
         _rc, out = run("query", "auto renewal")
         self.assertIn("ALSO MEASURED  --context federal (1 position); --context uk-public (1 position)", out)

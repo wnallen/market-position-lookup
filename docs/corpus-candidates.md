@@ -231,6 +231,151 @@ suppliers' terms read and counted under rules committed beforehand
 suppliers of the lot, the rubric's numbers, and Lots 1a (hosting, 2,122 services), 2a
 (infrastructure software, 3,003) and 3 (support, 30,325), which were counted and not listed
 
+## State of Michigan contracts (DTMB Contract Connect, MiDEAL)
+
+**State:** Listed 2027-01-02, twice over (`data/michigan-contract-list.yaml`,
+`data/michigan-mideal-catalogue.yaml`); thirty contracts read in a pilot
+(`data/michigan-pilot-readings.yaml`), then the contractor's cap on liability read across the
+302 software and systems contracts (`data/michigan-cap-readings.yaml`) and the exceptions to it
+in the 129 capped ones (`data/michigan-carveout-readings.yaml`); no figure moved
+
+The State's Contract List is a Power BI report in a frame (`app.powerbigov.us`), so a plain client
+finds no contract in the page. The State publishes the report to the web with no sign-in, and
+`scripts/michigan_catalogue.py contract-list` asks the report's service for the table the report
+shows, under the report's own three page filters: 3,342 active contracts. 3,266 are listed, from
+1,529 vendors, and 1,479 carry a document's address (1,478 distinct); 76 whose contractor reads as
+a person under their own name are counted and not listed, and the buyer's name and e-mail address,
+which the table shows, are not asked for. About 350 descriptions name software, cloud, data or
+systems work, 302 of them with a document. This is the interface the report's own page uses, not a
+documented one; the command stops if the report's table, filters or model change.
+
+The MiDEAL contract search beside it is ordinary HTML, one page a
+category, and was listed whole (`scripts/michigan_catalogue.py`): 232 pages, none refused, 497
+rows, 493 contract documents, 441 vendors; 31 linked documents that are price schedules, guides
+or forms are counted and not listed. About 110 documents sit under software, cloud, data or
+telecommunications categories. The site's `robots.txt` disallowed none of these paths.
+
+Twelve documents were opened to see what the source holds, none read for terms. Six contracts
+found by a web search are on the State's own software, hosted-software and SaaS forms (service
+levels, change control and disaster recovery in each). Three from the catalogue are vendors'
+paper under a State cover: Amazon Web Services (230000000198, an amended AWS Enterprise
+Agreement), Google (230000000200, the Google Cloud Master Agreement) and Oracle America
+(071B4300149). All twelve have a text layer.
+
+Still open or not usable:
+
+- The two lists overlap and neither holds the other: 391 of MiDEAL's 493 documents are at an
+  address the Contract List also gives, and 102 are not (expired or differently filed contracts,
+  not looked into). Together they name about 1,580 documents.
+- 1,787 listed contracts carry no document's address in the report.
+- The person check is a pattern on the name (a common given name first, no mark of an
+  organisation); the unmarked names of this listing were also read by eye. A later listing needs
+  the same look.
+- The pages are written by hand: two spellings of a vendor are two vendors, and 29 rows state no
+  expiry date.
+- No rubric is set for a rate. A reading for one would need it fixed before any further
+  document is opened; as named cases these would be `buyer-paper` or `vendor-negotiated`.
+
+**Pilot, 2027-01-02.** The question was which terms differ from one contract on the State's form
+to the next, and whether they can be found mechanically. `scripts/michigan_pilot.py draw` took
+the 302 contracts with a document whose description matches a fixed word list (266 vendors),
+walked them in a seeded order, one a vendor, and stopped at thirty with a text layer: 34 walked,
+4 scans. The thirty run to 1.7 million words; the longest is 1,050 pages.
+
+- **The contractor's cap on liability differs, and is the term worth a reading.** The current
+  form caps only the State. Fifteen of the thirty leave the contractor uncapped; fifteen cap it,
+  on eleven different bases (fees of the preceding twelve months, twice the fees or the contract
+  value, a fixed sum from $50,000 to $5,000,000, the greater of two of these). Each was read, and
+  each rests on a quotation `michigan_pilot.py check` holds to its document.
+- **Recovery objectives and availability differ where they are stated.** Twelve state a recovery
+  point and time objective (24 hours in most; from 1 to 13 hours in the rest) and twelve an
+  availability percentage (99.98 in five; from 97 to 99.95 in the rest). Found by pattern, unread.
+- **The time to report a compromise of State data does not differ:** 24 hours in all 21 that
+  state it (one also says 48 hours elsewhere in the file). Nothing to read there.
+- What the pilot cannot say: thirty contracts of one buyer give no rate. Two files hold both an
+  older and a newer cap and which governs was not determined; a file is often a contract and its
+  change notices bound together. Two of the thirty are not software (a crash cushion, T-shirts):
+  the word list reads a one-line description. One is on the vendor's paper (SAP).
+
+**The contractor's cap, read across the frame, 2027-01-02.** Rubric
+`references/michigan-cap-rubric.md` and frame `data/michigan-cap-frame.yaml` were fixed and
+committed before any document beyond the pilot's was opened: 302 contracts, 258 in scope and 44
+out on the State's description alone. 282 files had a text layer, 17 were scans and 3 were not
+obtained. The wording that stands first in a file governs, a file being bound latest first.
+
+- **In scope, 232 contracts have a limitation of liability: the contractor is capped in 121 and
+  uncapped in 110**, and capped for one head of loss only in 1. Nine more have no wording on a
+  cap and 17 were not read. By vendor: 106 capped in every contract read, 94 uncapped in every
+  one, 3 both ways.
+- **The contract's number goes with the cap; the number is not the form.** Of the 47 on the old
+  contract numbering (071B…), 42 are capped and 5 are not. Of the 184 numbered from 2018 on, 79
+  are capped and 105 are not. But only 11 of the 42 stand in the older form's own sentence, which
+  capped the contractor itself (commonly at twice the contract value or $500,000): 16 stand in
+  the current form's sentence and 15 in other wording. Of the 79, 59 stand in the current form's
+  sentence, 3 in the older form's and 17 in other wording.
+- **What contractors obtained against the current form** is therefore not the 79 alone. That
+  form caps only the State: 110 contracts leave its sentence as it is and are uncapped, and 75
+  (the 59 and the 16) carry a cap on the contractor written into it. `form` is read from the
+  exact words, so a variant of the older sentence is `other` (Agile Fleet's "shall be limited
+  to"): the 14 on the older form, in scope, are a floor.
+- **What a cap rests on** (121): the fees or value of the whole contract or a statement of
+  work, 49; the greater of two measures, 25; the fees of a period, 24 (twelve months in 23); a
+  fixed sum, 17 (from $50,000 to $10,000,000, median $2,000,000); something else, 6. The
+  multiple of fees is one in 93, two in 21, three or more in 5. The same wording caps both
+  parties in 56.
+- Out of scope, for comparison: 32 uncapped and 8 capped of 40 with a clause.
+- **How it was read.** Patterns classed 131 contracts, all `uncapped`, the only class the rubric
+  lets them give; a model reader classed the other 151 from the passages the script prints and
+  from the file where those did not settle it. Every class rests on a quotation, and
+  `scripts/michigan_cap.py check` holds all 272 to their files. On the pilot's thirty the two
+  readings agree. One reading; no second reader.
+- **What it cannot say.** One buyer, one date: named cases and a count, not a rate for the
+  market. Carve-outs from a cap were not read in this pass; the block below reads them. Three contracts classed `uncapped` on the State's form bind a
+  licence later in the file that caps the licensor (Advanced Technologies Group, AASHTO, and
+  third parties' licences in JEM Computers'); the rubric's rule was kept and each is noted. In
+  two older contracts the clause excludes consequential damages and caps neither party, and in
+  a third the section is marked Reserved; the rubric counts them `no-clause`, though the
+  contractor is in effect uncapped. The year in a
+  contract number is read from the number, not from the document.
+
+**What stands outside the cap, 2027-01-02.** Rubric `references/michigan-carveout-rubric.md`
+was fixed and committed before any clause was read for its exceptions; readings
+`data/michigan-carveout-readings.yaml`. The frame is the 129 capped contracts, 121 in scope.
+The exceptions are read in the clause that holds the quoted cap and nowhere else.
+
+- **A cap that reaches everything is rare: 16 of the 121.** 104 take at least one liability
+  out; in 1 the clause is not legible.
+- **Liabilities the 121 take out of the cap** (no cap at all / a separate cap of their own):
+
+  | Head | No cap | Own cap | Not named |
+  |---|---|---|---|
+  | Indemnities generally | 59 | 11 | 51 |
+  | Gross negligence, wilful misconduct, fraud | 55 | 1 | 65 |
+  | Infringement of intellectual property | 47 | 4 | 70 |
+  | State data, confidentiality, security | 31 | 28 | 62 |
+  | Injury and property damage | 31 | 0 | 90 |
+  | Anything else (liquidated damages, insured losses, costs) | 40 | 0 | 81 |
+
+- **Data is where the bargaining shows.** On the current form (75 capped contracts) data has
+  no cap in 24, its own cap in 24 and is not named in 27. The own caps run from $2 million to
+  $150 million, or a multiple of the general cap or of fees (two, three, six times). The older
+  form (14) never names data. All 14 take out infringement, injury or property damage caused
+  by gross negligence or wilful misconduct, and court costs and attorney's fees awarded by a
+  court; 11 also take out liquidated damages, and 1 the indemnities.
+- **In 64 of the 121, data or the indemnities have no cap at all**, so the cap governs what is
+  left, chiefly the contractor's own failure to perform. In 40 neither is outside the cap: the
+  16 with no exception and 24 whose exceptions name other heads only.
+- Out of scope, for comparison: 7 of 8 take something out.
+- **How it was read.** The script prints each clause and proposes heads; a model reader read
+  all 129 and decided each. `scripts/michigan_carveout.py check` holds the 111 quotations to
+  their clauses. One reading; no second reader.
+- **What it cannot say.** One buyer, one date: named cases and a count, not a rate. An
+  exception that stands outside the cap's clause (in a data schedule, say) is not found, so
+  "not named" is a floor for what is outside the cap, not a finding that the cap covers it.
+  Where the indemnities are out, third-party claims over a data breach are out with them even
+  if data is not named. A head is counted whole where the clause takes out one limb of it (one
+  indemnity of several; injury only where grossly negligent); the notes say which.
+
 ## SRS Acquiom deal terms study; Common Paper benchmark report
 
 **State:** Open, as citable context only

@@ -1,0 +1,3154 @@
+what: 'the contractor''s cap on liability in the software and systems contracts of Michigan''s Contract List, read under
+  the fixed rubric: the counted reading of one buyer''s contracts at one date. Not a rate for the market, and no figure
+  in the index moves'
+rubric: references/michigan-cap-rubric.md
+frame: data/michigan-cap-frame.yaml
+read: '2027-01-02'
+readers: 'one reading: patterns for the contracts the rubric lets them class, a model reader for the rest; no second reader'
+counts:
+  contracts: 302
+  in_scope:
+    capped: 121
+    uncapped: 110
+    capped-in-part: 1
+    no-clause: 9
+    not-read: 17
+  out_of_scope:
+    capped: 8
+    uncapped: 32
+    no-clause: 1
+    not-read: 3
+  in_scope_with_a_liability_clause: 232
+  capped_by_basis:
+    fees-period: 24
+    fees-whole: 49
+    fixed-sum: 17
+    greater-of: 25
+    other: 6
+  capped_mutual: 56
+  capped_by_form:
+    current: 75
+    older: 14
+    other: 32
+  read_by_pattern: 131
+  read_by_reader: 151
+contracts:
+- contract: MA071B0200097C
+  vendor: DATAWORKS PLUS, LLC
+  scope: in
+  class: uncapped
+  read_by: reader
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+  note: a later place in the file holds the older form's cap on the contractor
+- contract: MA071B1300065C
+  vendor: STARLIMS CORPORATION
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-whole
+  multiple: 1
+  mutual: false
+  form: older
+  several: false
+  quote: liability for damages to the State is limited to the value of the Contract.
+- contract: MA071B1300067C
+  vendor: CENTURION CARES INC
+  scope: in
+  class: capped
+  read_by: reader
+  basis: greater-of
+  multiple: 1
+  months: 12
+  sum: 1000000
+  mutual: true
+  form: current
+  several: true
+  quote: IN NO EVENT WILL EITHER PARTY’S AGGREGATE LIABILITY TO THE OTHER PARTY UNDER THIS CONTRACT, REGARDLESS OF THE FORM
+    OF ACTION, WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED
+    TO OR ARISING UNDER THIS CONTRACT, EXCEED THE GREATER OF (I) THE TOTAL AMOUNTS ACTUALLY PAID TO CONTRACTOR BY STATE
+    FOR THE APPLICABLE SERVICES DURING THE TWELVE (12) MONTHS PRECEDING THE EVENT GIVING RISE TO THE CLAIM, OR (II) ONE
+    MILLION AND NO/100 DOLLARS ($1,000,000.
+- contract: MA071B1300071C
+  vendor: IBM CORPORATION
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-whole
+  multiple: 1
+  mutual: false
+  form: older
+  several: false
+  quote: liability for damages to the State is limited to direct damages not to exceed the total contract value of the applicable
+    SSSO.
+- contract: MA071B1300080C
+  vendor: Precisely Software Incorporated
+  scope: in
+  class: capped
+  read_by: reader
+  basis: greater-of
+  multiple: 2
+  sum: 500000
+  mutual: false
+  form: older
+  several: false
+  quote: liability for damages to the State is limited to two times the value of the Contract or $500,000 which ever is
+    higher.
+- contract: MA071B1300107C
+  vendor: SYBASE INC
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-period
+  multiple: 1
+  months: 12
+  mutual: false
+  form: other
+  several: false
+  quote: is limited to the Support Fees paid
+  note: the vendor's support agreement; two columns of text are run together in the file
+- contract: MA071B1300109C
+  vendor: OPTUM GOVERNMENT SOLUTIONS, INC.
+  scope: in
+  class: not-read
+  read_by: none
+  note: not-obtained
+- contract: MA071B1300128C
+  vendor: Cotiviti, Inc
+  scope: in
+  class: capped
+  read_by: reader
+  basis: greater-of
+  multiple: 2
+  sum: 500000
+  mutual: false
+  form: older
+  several: false
+  quote: liability for damages to the State is limited to two times the value of the Contract or $500,000 which ever is
+    higher.
+- contract: MA071B1300154C
+  vendor: The Computer Solution Company of Virgini
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-period
+  multiple: 4
+  months: 12
+  mutual: false
+  form: current
+  several: true
+  quote: IN NO EVENT WILL CONTRACTOR’S AGGREGATE LIABILITY TO THE STATE UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED FOUR (4) TIMES THE AGGREGATE FEES PAID DURING THE TWELVE MONTH PERIOD PRECEDING THE EVENT.
+- contract: MA071B1300170C
+  vendor: SAP PUBLIC SERVICES, INC
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-whole
+  multiple: 1
+  mutual: true
+  form: other
+  several: true
+  quote: ANYTHING TO THE CONTRARY HEREIN NOTWITHSTANDING, EXCEPT FOR DAMAGES RESULTING FROM UNAUTHORIZED USE OR DISCLOSURE
+    OF PROPRIETARY INFORMATION, UNDER NO CIRCUMSTANCES SHALL SAP, ITS LICENSORS OR LICENSEE BE LIABLE TO EACH OTHER OR ANY
+    OTHER PERSON OR ENTITY FOR AN AMOUNT OF DAMAGES IN EXCESS OF THE PAID LICENSE FEES OR BE LIABLE IN ANY AMOUNT FOR SPECIAL,
+    INCIDENTAL, CONSEQUENTIAL, OR INDIRECT DAMAGES, LOSS OF GOOD WILL OR BUSINESS PROFITS, WORK STOPPAGE, DATA LOSS, COMPUTER
+    FAILURE OR MALFUNCTION, OR EXEMPLARY OR PUNITIVE DAMAGES.
+  note: the vendor's licence agreement
+- contract: MA071B1300355C
+  vendor: FIRST DATABANK, INC.
+  scope: in
+  class: capped
+  read_by: reader
+  basis: other
+  multiple: 1
+  mutual: false
+  form: other
+  several: false
+  quote: IN NO EVENT SHALL FIRST DATABANK’S LIABILITY EXCEED THE AMOUNT PAID TO IT BY LICENSEE FOR THE CURRENT FEE TERM
+    OF THIS LICENSE AGREEMENT
+  note: the vendor's licence agreement; fees of the current fee term, whose length is not stated in the passage
+- contract: MA071B1300367C
+  vendor: FAST ENTERPRISES LLC
+  scope: in
+  class: capped
+  read_by: reader
+  basis: greater-of
+  multiple: 1
+  sum: 500000
+  mutual: false
+  form: older
+  several: true
+  quote: liability for damages to the State is limited to one time the value of the Contract during that period or $500,000
+    whichever is higher.
+- contract: MA071B2200046C
+  vendor: Datix USA Inc
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-period
+  multiple: 1
+  months: 12
+  mutual: false
+  form: other
+  several: true
+  quote: The cumulative liability of Licensor to Licensee for all claims relating to any support or software provided and
+    any services rendered under this Maintenance Agreement, in contract, tort, or otherwise, shall not exceed the total
+    amount of all maintenance fees paid to Licensor within the prior year (other than for indemnification obligations provided
+    in this Agreement).
+  note: the vendor's maintenance agreement; the cap that stands before it is for one change notice's services
+- contract: MA071B2200100C
+  vendor: EMPHASYS COMPUTER SOLUTIONS, INC.
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fixed-sum
+  multiple: 1
+  sum: 1250000
+  mutual: false
+  form: older
+  several: false
+  quote: liability for damages to the State is limited to $1,250,000.
+- contract: MA071B2200116C
+  vendor: IDENTISYS INCORPORATED
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-whole
+  multiple: 1
+  mutual: true
+  form: other
+  several: false
+  quote: '7 Limitation of Liability is changed to read: Neither the Contractor nor the State is liable to each other, regardless
+    of the form of action, for consequential, incidental, indirect, or special damages, and neither party’s liability to
+    each other, regardless of the form of action, shall exceed the budget ceiling of this Contract.'
+- contract: MA071B2200137C
+  vendor: MATSCH FINANCIAL SYSTEMS LTD
+  scope: in
+  class: no-clause
+  read_by: reader
+  note: the limitation of liability section is marked Reserved
+- contract: MA071B2200257C
+  vendor: UNISYS CORPORATION
+  scope: in
+  class: capped
+  read_by: reader
+  basis: greater-of
+  multiple: 2
+  months: 12
+  sum: 500000
+  mutual: false
+  form: other
+  several: false
+  quote: Unless further limited elsewhere in this Contract, the Contractor’s liability for damages to the State from any
+    cause, regardless of the form of action, is limited to two times the value of the amounts paid to Unisys under the Contract
+    during the twelve (12) month period immediately prior to the date Unisys receives notice of the claim for the specific
+    products or services supplied by Unisys that are the subject matter of the claim or $500,000, whichever is higher.
+- contract: MA071B2200299C
+  vendor: CUSTOMER EXPRESSIONS CORP.
+  scope: in
+  class: capped
+  read_by: reader
+  basis: greater-of
+  multiple: 1
+  sum: 500000
+  mutual: false
+  form: older
+  several: false
+  quote: liability for damages to the State is limited to the value of the Contract or $500,000 which ever is higher.
+- contract: MA071B3200034C
+  vendor: NICE inContact
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fixed-sum
+  multiple: 1
+  sum: 1000000
+  mutual: true
+  form: other
+  several: false
+  quote: DIRECT DAMAGES IN EXCESS OF THE AMOUNTS OF ONE MILLION DOLLARS ($1,000,000) PER OCCURRANCE
+  note: a sum for each occurrence
+- contract: MA071B3200042C
+  vendor: ACCELA COM
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-period
+  multiple: 1
+  months: 12
+  mutual: true
+  form: current
+  several: true
+  quote: IN NO EVENT WILL EITHER PARTY’S AGGREGATE LIABILITY TO THE OTHER PARTY UNDER THIS CONTRACT, REGARDLESS OF THE FORM
+    OF ACTION, WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED
+    TO OR ARISING UNDER THIS CONTRACT, EXCEED THE FEES PAID (OR PAYABLE) BY THE STATE TO THE CONTRACTOR DURING THE TWELVE
+    (12) MONTH PERIOD IMMEDIATELY PRECEDING THE EVENT GIVING RISE TO SUCH CLAIM.
+- contract: MA071B3200052C
+  vendor: NETSMART TECHNOLOGIES, INC.
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-whole
+  multiple: 1
+  mutual: false
+  form: older
+  several: false
+  quote: liability for damages to the State is limited to one times the value of the Contract.
+- contract: MA071B3200068C
+  vendor: COMPUTER PROJECTS OF ILLINOIS, INC.
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-whole
+  multiple: 1
+  mutual: false
+  form: current
+  several: true
+  quote: IN NO EVENT WILL THE CONTRACTOR’S AGGREGATE LIABILITY UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION, WHETHER
+    IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING UNDER
+    THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA071B3200099C
+  vendor: MEASUREMENT INCORPORATED
+  scope: in
+  class: no-clause
+  read_by: reader
+  note: the file's limitation clause excludes consequential damages and puts no cap on either party
+- contract: MA071B3200106C
+  vendor: WESTERN TEL-COM
+  scope: out
+  class: uncapped
+  read_by: reader
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+  note: a later place in the file holds the older form's cap on the contractor
+- contract: MA071B4300065C
+  vendor: ACCUITY
+  scope: in
+  class: capped
+  read_by: reader
+  basis: greater-of
+  multiple: 2
+  sum: 500000
+  mutual: false
+  form: older
+  several: false
+  quote: liability for damages to the State is limited to two times the value of the Contract or $500,000 whichever is higher.
+- contract: MA071B4300073C
+  vendor: IMAGETREND LLC
+  scope: in
+  class: no-clause
+  read_by: reader
+  note: the file's limitation clause excludes consequential damages and puts no cap on either party
+- contract: MA071B4300127C
+  vendor: DXC Technology Services LLC
+  scope: in
+  class: capped
+  read_by: reader
+  basis: greater-of
+  multiple: 1
+  sum: 500000
+  mutual: false
+  form: older
+  several: false
+  quote: liability for damages to the State is limited to one times the value of the Contract or $500,000 whichever is higher.
+- contract: MA071B4300137C
+  vendor: CGI TECHNOLOGIES AND SOLUTIONS INC
+  scope: in
+  class: capped
+  read_by: reader
+  basis: greater-of
+  multiple: 2
+  months: 12
+  sum: 9000000
+  mutual: false
+  form: older
+  several: true
+  quote: liability for damages to the State is limited to the greater of $9,000,000.00 or two times fees paid by the State
+    to Contractor pursuant to this Agreement during the twelve (12) month period preceding the event giving rise to the
+    claim
+  note: third parties' licences and a cap for one change notice stand before it
+- contract: MA071B4300141C
+  vendor: THERMO ELECTRON CORPORATION
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fixed-sum
+  multiple: 1
+  sum: 500000
+  mutual: true
+  form: other
+  several: false
+  quote: 'NOTWITHSTANDING ANYTHING ELSE TO THE CONTRARY HEREIN THE LIABILITY OF EITHER PARTY, ITS AFFILIATES, AND ITS REPRESENTATIVES
+    UNDER THIS AGREEMENT (WHETHER BY REASON OF BREACH OF CONTRACT, TORT OR OTHERWISE, INCLUDING LIABILITY UNDER INDEMNIFICATION
+    24 CONTRACT #071B4300141 PROVISIONS), SHALL BE LIMITED TO THE AMOUNT OF FIVE HUNDRED THOUSAND DOLLARS ($500,000).'
+- contract: MA071B4300149C
+  vendor: ORACLE AMERICA INC
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-whole
+  multiple: 1
+  mutual: false
+  form: other
+  several: false
+  quote: ORACLE’S MAXIMUM LIABILITY FOR ANY DAMAGES ARISING OUT OF OR RELATED TO YOUR ORDER, WHETHER IN CONTRACT OR TORT,
+    OR OTHERWISE, SHALL BE LIMITED TO THE AMOUNT OF THE FEES YOU PAID ORACLE UNDER YOUR ORDER, AND IF SUCH DAMAGES RESULT
+    FROM YOUR USE OF TECHNICAL SUPPORT SERVICES, SUCH LIABILITY SHALL BE LIMITED TO THE FEES YOU PAID ORACLE FOR THE DEFICIENT
+    TECHNICAL SUPPORT SERVICES GIVING RISE TO THE LIABILITY.
+  note: the vendor's paper
+- contract: MA071B5500011C
+  vendor: AT&T Enterprises, LLC
+  scope: in
+  class: capped
+  read_by: reader
+  basis: greater-of
+  multiple: 1
+  months: 12
+  sum: 15000000
+  mutual: true
+  form: other
+  several: false
+  quote: 'THE LIABILITY OF ONE PARTY TO THE OTHER FOR ANY REASON AND UPON ANY CAUSE OF ACTION SHALL BE LIMITED, DURING ANY
+    TWELVE MONTH PERIOD, TO PROVEN DIRECT DAMAGES EQUAL TO THE GREATER OF: (i) $15,000,000.00'
+- contract: MA071B5500056C
+  vendor: CORNERSTONE ON DEMAND INC
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-period
+  multiple: 1
+  months: 12
+  mutual: true
+  form: current
+  several: false
+  quote: IN NO EVENT WILL EITHER PARTY’S AGGREGATE LIABILITY UNDER THIS AGREEMENT, REGARDLESS OF THE FORM OF ACTION, WHETHER
+    IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING UNDER
+    THIS AGREEMENT, EXCEED THE FEES PAID OR PAYABLE IN THE TWELVE MONTHS PRECEDING THE DATE THE CAUSE OF ACTION AROSE.
+- contract: MA071B5500090C
+  vendor: WellSky Corporation
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fixed-sum
+  multiple: 1
+  sum: 1450000
+  mutual: false
+  form: other
+  several: false
+  quote: Contractor’s maximum liability arising from the services performed under this Contract shall not exceed $1,450,000.
+- contract: MA071B5500113C
+  vendor: DELOITTE CONSULTING LLP
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-whole
+  multiple: 1
+  mutual: true
+  form: current
+  several: false
+  quote: IN NO EVENT WILL EITHER PARTY’S AGGREGATE LIABILITY TO THE OTHER PARTY UNDER THIS CONTRACT OR A STATEMENT OF WORK
+    HEREUNDER, REGARDLESS OF THE FORM OF ACTION, WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR
+    OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING UNDER THIS CONTRACT OR A STATEMENT OF WORK, EXCEED THE MAXIMUM AMOUNT
+    OF FEES SPECIFIED IN THE APPLICABLE STATEMENT OF WORK.
+- contract: MA071B6200168C
+  vendor: Acentra Health, LLC
+  scope: in
+  class: not-read
+  read_by: none
+  note: not-obtained
+- contract: MA071B6600003C
+  vendor: Convergent Technology Partners
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA071B6600011C
+  vendor: TYLER TECHNOLOGIES INC
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-period
+  multiple: 1
+  months: 12
+  mutual: true
+  form: current
+  several: false
+  quote: In no event will either party’s aggregate liability to Contractor under this contract, regardless of the form of
+    action, whether in contract, tort, negligence, strict liability or by statute or otherwise, for any claim related to
+    or arising under this contract, exceed the amount of fees paid by the State in the 12 months preceding the action giving
+    rise to the claim (c) The limitations and exclusions to Contractor’s liability set forth in Sections 14(a) and 14(b)
+    shall not apply to Contractor’s indemnification obligations under Section 13.
+- contract: MA071B6600047C
+  vendor: CORE TECHNOLOGY CORPORATION
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA071B6600068C
+  vendor: MIDWESTERN SOFTWARE SOLUTIONS, LLC
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: 'IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS AGREEMENT, REGARDLESS OF THE FORM OF
+    ACTION, WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO
+    OR 26 CONTRACT #071B6600068 ARISING UNDER THIS AGREEMENT, EXCEED THE MAXIMUM AMOUNT OF FEES SPECIFIED IN THE STATEMENT
+    OF WORK.'
+- contract: MA071B6600080C
+  vendor: SWITCH, LTD
+  scope: in
+  class: capped
+  read_by: reader
+  basis: greater-of
+  multiple: 1
+  months: 12
+  sum: 4000000
+  mutual: true
+  form: other
+  several: false
+  quote: '3, each Party’s liability in damages to the other under the Contract, whether in contract or in tort (including
+    for breach of warranty, negligence and strict liability in tort), will be subject to a cap (the “Damages Cap”) in an
+    amount equal to whichever of the following is greater: (i) the total amount of Contractor’s fees for proper performance
+    of the Services under the Contract for the 12-month period preceding the month in which the most recent event giving
+    rise to liability occurred; or (ii) up to four (4) million dollars for the direct and verifiable costs of relocation
+    (i.'
+- contract: MA071B6600108C
+  vendor: CARAHSOFT TECHNOLOGY CORP.
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-period
+  multiple: 1
+  months: 12
+  mutual: true
+  form: other
+  several: false
+  quote: Excluding breaches of intellectual property rights and indemnification obligations, neither party's total liability
+    to the other party shall exceed one times contract value of services for the twelve-month subscription period immediately
+    preceding the event.
+- contract: MA071B6600132C
+  vendor: Bamboo Health, Inc.
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES SPECIFIED IN THE STATEMENT OF WORK.
+- contract: MA071B7700010C
+  vendor: JUPITER ALUMINUM CORPORATION
+  scope: out
+  class: no-clause
+  read_by: reader
+  note: the clause says only that the State is not liable for consequential damages
+- contract: MA071B7700011C
+  vendor: GROUND WATER PROTECTION COUNCIL
+  scope: in
+  class: no-clause
+  read_by: reader
+  note: the file is change notices alone
+- contract: MA071B7700014C
+  vendor: NORTHPOINTE, INC.
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-period
+  multiple: 1
+  months: 12
+  mutual: true
+  form: current
+  several: false
+  quote: IN NO EVENT WILL EITHER PARTY’S AGGREGATE LIABILITY TO THE OTHER UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF
+    ACTION, WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO
+    OR ARISING UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAID BY THE STATE FOR THE SPECIFIC SERVICE(S) GIVING
+    RISE TO SUCH CLAIM DURING THE PRIOR TWELVE MONTH PERIOD.
+- contract: MA071B7700075C
+  vendor: ACCENTURE LLP
+  scope: in
+  class: not-read
+  read_by: none
+  note: no-text-layer
+- contract: MA071B7700099C
+  vendor: EMC CORPORATION
+  scope: in
+  class: no-clause
+  read_by: reader
+- contract: MA071B7700117C
+  vendor: Liberty Vote USA Inc.
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-whole
+  multiple: 1
+  mutual: true
+  form: current
+  several: false
+  quote: IN NO EVENT WILL THE STATE’S OR THE CONTRACTOR’S AGGREGATE LIABILITY TO THE OTHER OR TO ANY AUTHORIZED USER UNDER
+    THIS CONTRACT EXCEED THE MAXIMUM AMOUNT OF FEES SPECIFIED IN THE STATEMENT OF WORK WITH RESPECT TO THE STATE OR THE
+    MAXIMUM AMOUNT OF FEES SPECIFIED IN THE APPLICABLE PURCHASE ORDER FOR SUCH AUTHORIZED USER.
+- contract: MA071B7700120C
+  vendor: ELECTION SYSTEMS & SOFTWARE INC
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-whole
+  multiple: 1
+  mutual: true
+  form: current
+  several: false
+  quote: 'IN NO EVENT WILL THE STATE’S OR THE CONTRACTOR’S AGGREGATE LIABILITY TO THE OTHER OR TO ANY AUTHORIZED USER UNDER
+    THIS CONTRACT EXCEED THE MAXIMUM AMOUNT OF FEES SPECIFIED IN THE STATEMENT OF WORK WITH RESPECT TO THE STATE OR THE
+    15 CONTRACT #071B7700120 MAXIMUM AMOUNT OF FEES SPECIFIED IN THE APPLICABLE PURCHASE ORDER FOR SUCH AUTHORIZED USER.'
+- contract: MA071B7700121C
+  vendor: FAST ENTERPRISES LLC
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-whole
+  multiple: 1
+  mutual: true
+  form: current
+  several: false
+  quote: 'IN NO EVENT WILL EITHER PARTY’S AGGREGATE LIABILITY TO THE 22 CONTRACT #071B7700121 OTHER UNDER THIS CONTRACT,
+    REGARDLESS OF THE FORM OF ACTION, WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE,
+    FOR ANY CLAIM RELATED TO OR ARISING UNDER THIS CONTRACT, EXCEED THE AGGREGATE VALUE OF THE CONTRACT.'
+- contract: MA071B7700122C
+  vendor: Idemia Identity & Security USA LLC
+  scope: in
+  class: capped
+  read_by: reader
+  basis: greater-of
+  multiple: 1
+  months: 12
+  sum: 5000000
+  mutual: true
+  form: current
+  several: false
+  quote: IN NO EVENT WILL EITHER PARTY’S AGGREGATE LIABILITY TO THE OTHER UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF
+    ACTION, WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO
+    OR ARISING UNDER THIS CONTRACT, EXCEED GREATER OF (I) $5,000,000.
+  note: a cap for the costs of a data breach stands before it
+- contract: MA071B7700128C
+  vendor: HART INTERCIVIC, INC.
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-whole
+  multiple: 1
+  mutual: true
+  form: current
+  several: false
+  quote: IN NO EVENT WILL THE STATE’S OR THE CONTRACTOR’S AGGREGATE LIABILITY TO THE OTHER OR TO ANY AUTHORIZED USER UNDER
+    THIS CONTRACT EXCEED THE MAXIMUM AMOUNT OF FEES SPECIFIED IN THE STATEMENT OF WORK WITH RESPECT TO THE STATE OR THE
+    MAXIMUM AMOUNT OF FEES SPECIFIED IN THE APPLICABLE PURCHASE ORDER FOR SUCH AUTHORIZED USER.
+- contract: MA071B7700141C
+  vendor: CONDUENT STATE & LOCAL SOLUTIONS, INC.
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-period
+  multiple: 3
+  months: 12
+  mutual: false
+  form: current
+  several: false
+  quote: IN NO EVENT WILL CONTRACTOR’S TOTAL AGGREGATE LIABILITY TO THE STATE FOR ANY AND ALL CLAIMS RELATED TO OR ARISING
+    UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION, WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR OTHERWISE,
+    EXCEED AN AMOUNT EQUAL TO THREE TIMES THE ANNUAL FEES PAID TO CONTRACTOR BY THE STATE UNDER THIS CONTRACT.
+- contract: MA071B7700175C
+  vendor: FAST ENTERPRISES LLC
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-whole
+  multiple: 1
+  mutual: true
+  form: current
+  several: false
+  quote: IN NO EVENT WILL EITHER PARTY’S AGGREGATE LIABILITY TO THE OTHER UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF
+    ACTION, WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO
+    OR ARISING UNDER THIS CONTRACT, EXCEED THE AGGREGATE VALUE OF THE CONTRACT.
+- contract: MA071B7700201C
+  vendor: FLEXERA SOFTWARE LLC
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-period
+  multiple: 1
+  months: 12
+  mutual: true
+  form: other
+  several: false
+  quote: EACH PARTY’S ENTIRE LIABILITY TO THE OTHER PARTY SHALL NOT EXCEED THE AMOUNT ACTUALLY PAID BY LICENSEE
+  note: the vendor's licence agreement
+- contract: MA071B7700208C
+  vendor: KELMAR ASSOCIATES, LLC
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-whole
+  multiple: 2
+  mutual: false
+  form: current
+  several: true
+  quote: IN NO EVENT WILL THE CONTRACTOR’S AGGREGATE LIABILITY TO THE STATE UNDER THIS CONTRACT REGARDLESS OF THE FORM OF
+    ACTION, WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO
+    OR ARISING UNDER THIS CONTRACT, EXCEED DOUBLE THE MAXIMUM VALUE OF THE CONTRACT.
+- contract: MA071B9200170C
+  vendor: AGILE FLEET, INC.
+  scope: in
+  class: capped
+  read_by: reader
+  basis: greater-of
+  multiple: 2
+  sum: 200000
+  mutual: false
+  form: other
+  several: false
+  quote: 201 Limits of Liability The Contractor’s liability for damages to the State shall be limited to two times the value
+    of the Contract or $200,000, which ever is higher.
+- contract: MA180000000010
+  vendor: ACRO SERVICE CORP
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-whole
+  multiple: 1
+  mutual: true
+  form: current
+  several: false
+  quote: IN NO EVENT WILL EITHER PARTY’S AGGREGATE LIABILITY TO THE OTHER PARTY UNDER THIS CONTRACT, REGARDLESS OF THE FORM
+    OF ACTION, WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED
+    TO OR ARISING UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA180000000163
+  vendor: JP MORGAN CHASE BANK NA
+  scope: out
+  class: capped
+  read_by: reader
+  basis: greater-of
+  multiple: 1
+  months: 12
+  sum: 10000000
+  mutual: true
+  form: other
+  several: false
+  quote: Either party’s liability under this Contract is limited to the greater of (i) one time the average annual amount
+    paid to the Contractor under the Contract; or (ii) $10,000,000.
+- contract: MA180000000238
+  vendor: REVVITY HEALTH SCIENCES INC
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-whole
+  multiple: 1
+  mutual: false
+  form: older
+  several: false
+  quote: liability for damages to the State is limited to the value of the Contract .
+- contract: MA180000000255
+  vendor: EMPHASYS COMPUTER SOLUTIONS, INC.
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-whole
+  multiple: 2
+  mutual: false
+  form: other
+  several: false
+  quote: 201 Limits of Liability The Contractor’s liability for Damages, or any other claims, costs or losses to the State
+    shall be limited to two times the value of the software license fees paid by the State under this Contract.
+- contract: MA180000000322
+  vendor: KEPS TECHNOLOGIES
+  scope: in
+  class: not-read
+  read_by: none
+  note: no-text-layer
+- contract: MA180000000323
+  vendor: DMT SOLUTIONS GLOBAL CORPORATION
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-whole
+  multiple: 1
+  mutual: true
+  form: current
+  several: false
+  quote: IN NO EVENT WILL EITHER PARTY’S AGGREGATE LIABILITY UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION, WHETHER
+    IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING UNDER
+    THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA180000000463
+  vendor: GRAYBAR ELECTRIC CO INC
+  scope: out
+  class: capped
+  read_by: reader
+  basis: fixed-sum
+  multiple: 1
+  sum: 3000000
+  mutual: false
+  form: other
+  several: false
+  quote: Notwithstanding any provision in this Contract to the contrary, in no event shall Contractor’s liability exceed
+    $3,000,000.
+- contract: MA180000000497
+  vendor: Nokia of America Corporation
+  scope: in
+  class: no-clause
+  read_by: reader
+  note: no wording on a cap was found in a file of 180,000 words
+- contract: MA180000000501
+  vendor: R F TECHNOLOGIES INC
+  scope: out
+  class: not-read
+  read_by: none
+  note: no-text-layer
+- contract: MA180000000550
+  vendor: Gainwell Acquisition Corp
+  scope: in
+  class: not-read
+  read_by: none
+  note: no-text-layer
+- contract: MA180000000558
+  vendor: ADVANCED TECHNOLOGIES GROUP, LLC
+  scope: in
+  class: uncapped
+  read_by: reader
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+  note: a licence agreement later in the file caps the contractor's liability under that licence
+- contract: MA180000000572
+  vendor: SAS INSTITUTE INC
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fixed-sum
+  multiple: 1
+  sum: 5000000
+  mutual: false
+  form: current
+  several: true
+  quote: IN NO EVENT WILL CONTRACTOR’S AGGREGATE LIABILITY TO THE STATE UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ALL CLAIMS RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED FIVE MILLION DOLLARS ($5,000,000).
+- contract: MA180000000650
+  vendor: Granicus LLC
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-period
+  multiple: 2
+  months: 12
+  mutual: false
+  form: other
+  several: false
+  quote: CONTRACTOR’S LIABILITY IS LIMITED TO TWO (2) TIMES THE AMOUNT OF FEES PAID BY THE STATE TO CONTRACTOR 29 DURING
+    THE 12-MONTH PERIOD IMMEDIATELY PRECEEDING THE EVENT GIVING RISE TO SUCH LIABILITY.
+- contract: MA180000000667
+  vendor: IMAGINE LEARNING, INC
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES SPECIFIED IN THE STATEMENT OF WORK.
+- contract: MA180000000802
+  vendor: Clinisys, Inc.
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-period
+  multiple: 1
+  months: 24
+  mutual: true
+  form: current
+  several: false
+  quote: IN NO EVENT WILL ONE PARTY’S AGGREGATE LIABILITY TO THE OTHER PARTY UNDER THIS CONTRACT, REGARDLESS OF THE FORM
+    OF ACTION, WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED
+    TO OR ARISING UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT IN THE TWENTY-FOUR
+    (24) MONTH PERIOD IMMEDIATELY PRECEDING THE EVENT GIVING RISE TO SUCH LIABILITY EXCEPT FOR INFRINGEMENT INDEMNIFICATION
+    OBLIGATIONS, FOR WHICH THE MAXIMUM LIABILITY SHALL BE FIVE HUNDRED THOUSAND DOLLARS ($500,000.
+- contract: MA180000000806
+  vendor: Rego Consulting Corporation
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-whole
+  multiple: 2
+  mutual: true
+  form: current
+  several: false
+  quote: IN NO EVENT WILL A PARTY’S AGGREGATE LIABILITY UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION, WHETHER IN
+    CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING UNDER THIS
+    CONTRACT, EXCEED THE MAXIMUM AMOUNT OF TWO TIMES THE AGGREGATE TOTAL AMOUNT OF THE AGGREGATE CONTRACT PRICE.
+- contract: MA180000000821
+  vendor: VelocityEHS
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES SPECIFIED IN THE STATEMENT OF WORK.
+- contract: MA180000001122
+  vendor: EMPHASYS COMPUTER SOLUTIONS, INC.
+  scope: in
+  class: capped
+  read_by: reader
+  basis: greater-of
+  multiple: 1
+  sum: 5000000
+  mutual: false
+  form: current
+  several: false
+  quote: IN NO EVENT WILL CONTRACTOR’S AGGREGATE LIABILITY TO THE STATE UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE GREATER OF (i) $5,000,000 or (ii) THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA180000001130
+  vendor: JEM COMPUTERS INC
+  scope: out
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT EXCEED THE MAXIMUM AMOUNT OF
+    FEES SPECIFIED IN THE APPLICABLE STATEMENT OF WORK.
+- contract: MA180000001133
+  vendor: HEDRICK ASSOCIATES
+  scope: out
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT EXCEED THE MAXIMUM AMOUNT OF
+    FEES SPECIFIED IN THE APPLICABLE STATEMENT OF WORK.
+- contract: MA180000001143
+  vendor: Granicus, LLC
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-period
+  multiple: 1
+  months: 12
+  mutual: true
+  form: other
+  several: false
+  quote: the maximum aggregate liability of each party to the other party and its owners, personnel, affiliates, licensors,
+    suppliers and subcontractors in connection with the subject matter of the Agreement or any Order shall not in the aggregate
+    exceed the total amount of fees paid or payable by Purchaser to CSDC for the twelve months immediately preceding the
+    event(s) that gave rise to the claim
+- contract: MA180000001211
+  vendor: KUNZ LEIGH & ASSOCIATES INC
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA180000001275
+  vendor: Sovereign Sportsman Solutions LLC
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA180000001293
+  vendor: HOV SERVICES INC
+  scope: out
+  class: capped
+  read_by: reader
+  basis: greater-of
+  multiple: 2
+  sum: 500000
+  mutual: false
+  form: older
+  several: false
+  quote: liability for damages to the State is limited to two times the value of the Contract or $500,000 whichever is higher.
+- contract: MA180000001301
+  vendor: KUNZ LEIGH & ASSOCIATES INC
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES SPECIFIED IN THE STATEMENT OF WORK.
+- contract: MA190000000099
+  vendor: TRINTECH INC
+  scope: in
+  class: not-read
+  read_by: none
+  note: no-text-layer
+- contract: MA190000000242
+  vendor: ALTARUM INSTITUTE
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES SPECIFIED IN THE STATEMENT OF WORK.
+- contract: MA190000000305
+  vendor: LexisNexis VitalChek Network Inc
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA190000000318
+  vendor: Mason, Bruce & Girard, Inc.
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-whole
+  multiple: 1
+  mutual: true
+  form: current
+  several: false
+  quote: IN NO EVENT WILL EITHER PARTY'S AGGREGATE LIABILITY TO THE OTHER PARTY UNDER THIS CONTRACT, REGARDLESS OF THE FORM
+    OF ACTION, WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED
+    TO OR ARISING UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA190000000393
+  vendor: AXON ENTERPRISE INC
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fixed-sum
+  multiple: 1
+  sum: 5000000
+  mutual: true
+  form: current
+  several: true
+  quote: IN NO EVENT WILL EITHER PARTY’S AGGREGATE LIABILITY TO THE OTHER PARTY UNDER THIS CONTRACT, REGARDLESS OF THE FORM
+    OF ACTION, Michigan.gov/MiProcurement WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE,
+    FOR ANY CLAIM RELATED TO OR ARISING UNDER THIS CONTRACT, EXCEED $5,000,000.
+- contract: MA190000000426
+  vendor: PowerSchool Corporation
+  scope: in
+  class: not-read
+  read_by: none
+  note: no-text-layer
+- contract: MA190000000540
+  vendor: PSI SERVICES LLC
+  scope: out
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA190000000697
+  vendor: YoungWilliams, Inc.
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-whole
+  multiple: 2
+  mutual: false
+  form: other
+  several: false
+  quote: 3 Contractor’s liability for damages to the State shall not exceed an amount equal to two times the Aggregate Contract
+    Price.
+- contract: MA190000000897
+  vendor: KUNZ LEIGH & ASSOCIATES INC
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA190000000901
+  vendor: SS & C TECHNOLOGIES INC
+  scope: in
+  class: not-read
+  read_by: none
+  note: no-text-layer
+- contract: MA190000000986
+  vendor: KUNZ LEIGH & ASSOCIATES INC
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA190000001002
+  vendor: Rightpoint Consulting, LLC
+  scope: in
+  class: no-clause
+  read_by: reader
+- contract: MA190000001014
+  vendor: LexisNexis Coplogic Solutions
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fixed-sum
+  multiple: 1
+  sum: 3800000
+  mutual: false
+  form: other
+  several: true
+  quote: To the extent permitted by applicable law, Contractor’s liability to the State under this Contract, regardless
+    of the form of action, whether in contract, tort, negligence, strict liability or by statute or otherwise, for any claim,
+    including negligence claims, under this Contract shall not exceed THREE MILLION EIGHT HUNDRED THOUSAND DOLLARS ($3,800,000.
+- contract: MA190000001294
+  vendor: PRESERVICA INC
+  scope: in
+  class: not-read
+  read_by: none
+  note: no-text-layer
+- contract: MA190000001415
+  vendor: GCR INC
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-whole
+  multiple: 2
+  mutual: true
+  form: current
+  several: false
+  quote: IN NO EVENT WILL EITHER PARTY’S AGGREGATE LIABILITY TO THE OTHER PARTY CONTRACTOR UNDER THIS CONTRACT, REGARDLESS
+    OF THE FORM OF ACTION, WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM
+    RELATED TO OR ARISING UNDER THIS CONTRACT, EXCEED TWO TIMES THE MAXIMUM AGGREGATE CONTRACT PRICE.
+- contract: MA190000001424
+  vendor: Xcalibur, Inc.
+  scope: in
+  class: no-clause
+  read_by: reader
+- contract: MA190000001496
+  vendor: KUNZ LEIGH & ASSOCIATES INC
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA190000001522
+  vendor: Econolite Systems, Inc.
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA190000001544
+  vendor: MOTOROLA SOLUTIONS INC
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-whole
+  multiple: 1.5
+  mutual: true
+  form: current
+  several: false
+  quote: IN NO EVENT WILL EITHER PARTY’S AGGREGATE LIABILITY TO THE OTHER PARTY UNDER THIS CONTRACT, REGARDLESS OF THE FORM
+    OF ACTION, WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED
+    TO OR ARISING UNDER THIS CONTRACT, EXCEED ONE AND ONE HALF (1.5) TIMES THE MAXIMUM THE AGGREGATE CONTRACT PRICE
+  note: a third party's licence terms stand before it
+- contract: MA200000000009
+  vendor: Peraton Inc.
+  scope: in
+  class: capped
+  read_by: reader
+  basis: greater-of
+  multiple: 2
+  sum: 500000
+  mutual: false
+  form: older
+  several: false
+  quote: liability for damages to the State is limited to two times the value of the Contract or $500,000 whichever is higher.
+- contract: MA200000000040
+  vendor: MICHIGAN ASSOCIATION OF INTERMEDIATE SCHOOL ADMIN
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-whole
+  multiple: 1
+  mutual: true
+  form: current
+  several: false
+  quote: IN NO EVENT WILL EITHER PARTY’S AGGREGATE LIABILITY TO THE OTHER PARTY UNDER THIS CONTRACT, REGARDLESS OF THE FORM
+    OF ACTION, WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED
+    TO OR ARISING UNDER THIS CONTRACT, EXCEED THE MAXIMUM AGGREGATE CONTRACT PRICE.
+- contract: MA200000000304
+  vendor: KUNZ LEIGH & ASSOCIATES INC
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA200000000358
+  vendor: AMI Strategies, Inc.
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA200000000775
+  vendor: STACS DNA INC.
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA200000000799
+  vendor: BS&A Intermediate LLC
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-whole
+  multiple: 1
+  mutual: false
+  form: current
+  several: false
+  quote: IN NO EVENT WILL THE CONTRACTOR’S AGGREGATE LIABILITY TO THE STATE UNDER THIS CONTRACT, REGARDLESS OF THE FORM
+    OF ACTION, WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED
+    TO OR ARISING UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES SPECIFIED IN THE STATEMENT OF WORK.
+- contract: MA200000000824
+  vendor: SERGEANTS SEPTIC & EXCAVATING LLC
+  scope: out
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA200000000971
+  vendor: 1SPATIAL INC.
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA200000001031
+  vendor: PROFESSIONAL TECHNICAL DEVELOPMENT INC
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA200000001391
+  vendor: MICHIGAN HEALTH INFORMATION TECHNOLOGY NETWORK SHA
+  scope: in
+  class: not-read
+  read_by: none
+  note: no-text-layer
+- contract: MA200000002065
+  vendor: FORAY TECHNOLOGIES LLC
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA200000002077
+  vendor: LIBERA INC
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA210000000030
+  vendor: UNIVERSITY OF CINCINNATI RESEARCH INSTITUTE
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE'S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA210000000128
+  vendor: A J BOGGS & COMPANY
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-whole
+  multiple: 2
+  mutual: false
+  form: current
+  several: false
+  quote: IN NO EVENT WILL CONTRACTOR’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF
+    ACTION, WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO
+    OR ARISING UNDER THIS CONTRACT, EXCEED (2) TIMES THE AGGREGATE CONTRACT PRICE UNDER THIS CONTRACT.
+- contract: MA210000000187
+  vendor: KUNZ LEIGH & ASSOCIATES INC
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES SPECIFIED IN THE STATEMENT OF WORK.
+- contract: MA210000000223
+  vendor: CENTER FOR INFORMATION MANAGEMENT INC
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES SPECIFIED IN THE STATEMENT OF WORK.
+- contract: MA210000000300
+  vendor: Sequris Group, LLC
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA210000000301
+  vendor: DEWPOINT INC
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA210000000303
+  vendor: MERIT NETWORK INC
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA210000000304
+  vendor: OPTECH, LLC
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA210000000305
+  vendor: THE REHMANN GROUP
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA210000000306
+  vendor: RSI Systems, Inc.
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA210000000307
+  vendor: SECURELY YOURS LLC
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA210000000308
+  vendor: UHY LLP
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA210000000322
+  vendor: GuideSoft, Inc
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT 20.
+- contract: MA210000000403
+  vendor: SURVEYMONKEY INC
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-period
+  multiple: 1
+  months: 12
+  mutual: true
+  form: other
+  several: true
+  quote: TO THE EXTENT PERMITTED BY APPLICABLE LAW, AND NOTWITHSTANDING ANYTHING TO THE CONTRARY IN THIS AGREEMENT, EACH
+    PARTY'S TOTAL AGGREGATE LIABILITY ARISING OUT OF OR IN CONNECTION WITH THIS AGREEMENT FOR ALL CLAIMS OF ANY KIND WILL
+    NOT EXCEED THE AMOUNTS PAID OR PAYABLE BY CUSTOMER TO SURVEYMONKEY UNDER THIS AGREEMENT DURING THE TWELVE (12) MONTHS
+    PRIOR TO THE EVENT GIVING RISE TO THE LIABILITY ("GENERAL CAP").
+  note: the vendor's paper
+- contract: MA210000000511
+  vendor: DELOITTE CONSULTING LLP
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-whole
+  multiple: 2
+  mutual: true
+  form: current
+  several: false
+  quote: IN NO EVENT WILL EITHER PARTY’S AGGREGATE LIABILITY TO THE OTHER PARTY UNDER THIS CONTRACT, REGARDLESS OF THE FORM
+    OF ACTION, WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED
+    TO OR ARISING UNDER THIS CONTRACT, EXCEED TWO TIMES THE MAXIMUM AGGREGATE CONTRACT PRICE.
+- contract: MA210000000604
+  vendor: DELOITTE CONSULTING LLP
+  scope: in
+  class: capped
+  read_by: reader
+  basis: other
+  multiple: 1
+  mutual: true
+  form: current
+  several: false
+  quote: IN NO EVENT WILL EITHER PARTY’S AGGREGATE LIABILITY TO THE OTHER PARTY UNDER THIS CONTRACT OR A STATEMENT OF WORK,
+    REGARDLESS OF THE FORM OF ACTION, WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE,
+    FOR ANY CLAIM RELATED TO OR ARISING UNDER THIS CONTRACT, EXCEED IN THE AGGREGATE
+  note: the measure differs by kind of statement of work; for recurring fees, the fees of the preceding twelve months
+- contract: MA210000000680
+  vendor: T-Mobile USA, Inc.
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-whole
+  multiple: 1
+  mutual: true
+  form: current
+  several: false
+  quote: IN NO EVENT WILL THE STATE’S OR CONTRACTOR’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS
+    OF THE FORM OF ACTION, WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM
+    RELATED TO OR ARISING UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA210000000686
+  vendor: RECDIVIZ INC
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-period
+  multiple: 1
+  months: 12
+  mutual: true
+  form: current
+  several: false
+  quote: IN NO EVENT WILL EITHER PARTY’S AGGREGATE LIABILITY TO THE OTHER PARTY UNDER THIS CONTRACT, REGARDLESS OF THE FORM
+    OF ACTION, WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED
+    TO OR ARISING UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAID UNDER THIS CONTRACT DURING THE TWELVE (12)
+    MONTH PERIOD IMMEDIATELY PRIOR TO THE EVENT GIVING RISE TO SUCH LIABILITY.
+- contract: MA210000000687
+  vendor: New Horizons Learning, LLC
+  scope: out
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES SPECIFIED IN THE STATEMENT OF WORK.
+- contract: MA210000000696
+  vendor: Yes LMS LLC
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA210000000877
+  vendor: Global Environmental Consulting, Inc.
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES SPECIFIED IN THE STATEMENT OF WORK.
+- contract: MA210000000896
+  vendor: E F JOHNSON COMPANY
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-whole
+  multiple: 1
+  mutual: true
+  form: current
+  several: false
+  quote: IN NO EVENT WILL EITHER PARTY’S AGGREGATE LIABILITY TO THE OTHER PARTY UNDER THIS CONTRACT, REGARDLESS OF THE FORM
+    OF ACTION, Version 5 (1/2019) 12 WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE,
+    FOR ANY CLAIM RELATED TO OR ARISING UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA210000000897
+  vendor: L3Harris Technologies, Inc.
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-whole
+  multiple: 1
+  mutual: true
+  form: current
+  several: false
+  quote: IN NO EVENT WILL EITHER PARTY’S AGGREGATE LIABILITY TO THE OTHER PARTY UNDER THIS CONTRACT, REGARDLESS OF THE FORM
+    OF ACTION, WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED
+    TO OR ARISING UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA210000000899
+  vendor: Kinetech Cloud, LLC
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA210000001002
+  vendor: HTC GLOBAL SERVICES INC
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-period
+  multiple: 1
+  months: 12
+  mutual: true
+  form: current
+  several: false
+  quote: IN NO EVENT WILL THE A PARTY’S AGGREGATE LIABILITY TO THE OTHER UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF
+    ACTION, WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO
+    OR ARISING UNDER THIS CONTRACT, EXCEED, IN ANY CALENDAR YEAR, THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT
+    DURING SUCH CALENDAR YEAR c.
+- contract: MA210000001068
+  vendor: Parsons Transportation Group Inc.
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA210000001083
+  vendor: THE SANBORN MAP COMPANY, INC.
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA210000001140
+  vendor: IDEMIA Civil Identity NA LLC
+  scope: in
+  class: not-read
+  read_by: none
+  note: no-text-layer
+- contract: MA210000001333
+  vendor: CISCO SYSTEMS INC
+  scope: in
+  class: capped
+  read_by: reader
+  basis: greater-of
+  multiple: 1
+  months: 12
+  sum: 3000000
+  mutual: true
+  form: current
+  several: false
+  quote: IN NO EVENT WILL EITHER PARTY’S AGGREGATE LIABILITY TO THE OTHER PARTY UNDER THIS CONTRACT, REGARDLESS OF THE FORM
+    OF ACTION, WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED
+    TO OR ARISING UNDER THIS CONTRACT, EXCEED THE GREATER OF (I) THREE MILLION DOLLARS ($3,000,000.
+  note: a cap for infringement claims stands before it
+- contract: MA210000001348
+  vendor: WINDSOR SOLUTIONS INC
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA210000001393
+  vendor: ERNST & YOUNG LLP
+  scope: out
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA210000001443
+  vendor: KUNZ LEIGH & ASSOCIATES INC
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES SPECIFIED IN THE STATEMENT OF WORK.
+- contract: MA210000001444
+  vendor: KUNZ LEIGH & ASSOCIATES INC
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES SPECIFIED IN THE STATEMENT OF WORK.
+- contract: MA210000001450
+  vendor: Origami Risk LLC
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-period
+  multiple: 1
+  months: 12
+  mutual: false
+  form: other
+  several: false
+  quote: Contractor’s liability for damages under this Contract shall not exceed an amount equal to the payments actually
+    made to Contractor hereunder during the 12 months preceding the date on which any claim is made against Contractor.
+- contract: MA210000001451
+  vendor: ALTARUM INSTITUTE
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES SPECIFIED IN THE STATEMENT OF WORK.
+- contract: MA210000001499
+  vendor: MIOVISION TECHNOLOGIES INCORPORATED
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-whole
+  multiple: 1
+  mutual: false
+  form: other
+  several: false
+  quote: CONTRACTOR’S LIABILITY FOR ANY CLAIM, LOSS OR DAMAGE ARISING FROM THIS CONTRACT SHALL AT ALL TIMES BE LIMITED TO
+    ACTUAL DIRECT DAMAGES AND SHALL UNDER NO CIRCUMSTANCES EXCEED THE FEES PAID BY THE STATE TO CONTRACTOR FOR THE PRODUCTS
+    OR SERVICES GIVING RISE TO THE CLAIM.
+- contract: MA210000001583
+  vendor: Pyramid Network Services, LLC
+  scope: out
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA210000001588
+  vendor: NATIONAL INDUSTRIAL MAINTENANCE INC
+  scope: out
+  class: uncapped
+  read_by: reader
+  quote: EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT. The State is not liable for consequential
+- contract: MA210000001592
+  vendor: PUBLIC CONSULTING GROUP LLC
+  scope: out
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA210000001620
+  vendor: NV5 Geospatial, Inc.
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA220000000043
+  vendor: HAWORTH INC
+  scope: out
+  class: capped
+  read_by: reader
+  basis: greater-of
+  multiple: 1
+  sum: 7000000
+  mutual: true
+  form: current
+  several: false
+  quote: IN NO EVENT WILL EITHER PARTY’S AGGREGATE LIABILITY TO THE OTHER UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF
+    ACTION, WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO
+    OR ARISING UNDER THIS CONTRACT, EXCEED THE GREATER OF $7 MILLION OR THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA220000000203
+  vendor: Resultant LLC
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA220000000331
+  vendor: Gibraltar Global LLC
+  scope: out
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA220000000401
+  vendor: Omnibond Systems LLC
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fixed-sum
+  multiple: 1
+  sum: 2000000
+  mutual: false
+  form: other
+  several: false
+  quote: THE CONTRACTOR’S AGGREGATE LIABILITY TO STATE UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION, WHETHER IN
+    CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING UNDER THIS
+    CONTRACT, EXCEED TWO MILLION U.
+- contract: MA220000000618
+  vendor: CAMIS USA INC
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA220000000637
+  vendor: Olaes Enterprises, Inc
+  scope: out
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA220000000685
+  vendor: MicroMain Corporation
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA220000001042
+  vendor: KUNZ LEIGH & ASSOCIATES INC
+  scope: in
+  class: not-read
+  read_by: none
+  note: no-text-layer
+- contract: MA220000001056
+  vendor: INFORMATIX INCORPORATED
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-whole
+  multiple: 1
+  mutual: true
+  form: current
+  several: false
+  quote: IN NO EVENT WILL EITHER PARTY’S AGGREGATE LIABILITY TO THE OTHER PARTY UNDER THIS CONTRACT, REGARDLESS OF THE FORM
+    OF ACTION, WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED
+    TO OR ARISING UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA220000001065
+  vendor: IBM CORPORATION
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-period
+  multiple: 1
+  months: 12
+  mutual: true
+  form: other
+  several: true
+  quote: Each Party's entire liability for all claims related to the Agreement will not exceed the amount of any actual
+    direct damages incurred by the other party up to the amounts paid (if recurring charges, up to 12 months' charges apply)
+    for the service that is the subject of the claim, regardless of the basis of the claim.
+  note: the vendor's paper
+- contract: MA220000001083
+  vendor: TECHFULCRUM, LLC
+  scope: out
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA220000001139
+  vendor: REGIONAL ECONOMIC MODELS INC
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: 'IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, Revision Date: 4/11/2022 Michigan.gov/MiProcurement
+    REGARDLESS OF THE FORM OF ACTION, WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE,
+    FOR ANY CLAIM RELATED TO OR ARISING UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.'
+- contract: MA220000001151
+  vendor: Escape Velocity Holdings, Inc
+  scope: in
+  class: not-read
+  read_by: none
+  note: no-text-layer
+- contract: MA220000001161
+  vendor: ACCENTURE LLP
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fixed-sum
+  multiple: 1
+  sum: 10000000
+  mutual: true
+  form: current
+  several: false
+  quote: IN NO EVENT WILL EITHER PARTY’S AGGREGATE LIABILITY TO THE OTHER PARTY UNDER THIS CONTRACT, REGARDLESS OF THE FORM
+    OF ACTION, WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED
+    TO OR ARISING UNDER THIS CONTRACT, EXCEED $10,000,000.
+- contract: MA220000001209
+  vendor: STATE OF RHODE ISLAND
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-whole
+  multiple: 1
+  mutual: false
+  form: current
+  several: false
+  quote: IN NO EVENT WILL RHODE ISLAND’S AGGREGATE LIABILITY UNDER THIS CONTRACT
+  note: the contractor is another state; each state's liability is capped in its own sentence
+- contract: MA220000001254
+  vendor: FIRST DATA GOVERNMENT SOLUTIONS LP
+  scope: in
+  class: capped-in-part
+  read_by: reader
+  quote: NOTWITHSTANDING ANYTHING CONTAINED HEREIN, IN THE EVENT OF A BREACH OF THE CONTRACTOR’S SYSTEM WHERE CARDHOLDER
+    DATA HAS BEEN COMPROMISED, THE CONTRACTOR’S AGGREGATE LIABILITY FOR ANY AND ALL COSTS INCURRED BY THE STATE ASSOCIATED
+    WITH THE BREACH SHALL NOT EXCEED TWENTY MILLION DOLLARS ($20,000,000).
+  note: the current form caps the State alone; the contractor is capped only for the costs of a breach of cardholder data
+- contract: MA220000001260
+  vendor: CSST Holdings Inc
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY 31 CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA220000001341
+  vendor: EBP US, Inc
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA220000001422
+  vendor: KUNZ LEIGH & ASSOCIATES INC
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT 20.
+- contract: MA220000001424
+  vendor: MICHIGAN PUBLIC HEALTH INSTITUTE
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT 20.
+- contract: MA220000001445
+  vendor: eScholar LLC
+  scope: in
+  class: capped
+  read_by: reader
+  basis: other
+  multiple: 1
+  sum: 2000000
+  mutual: true
+  form: current
+  several: false
+  quote: 'N NO EVENT WILL EITHER PARTY’S AGGREGATE LIABILITY TO THE OTHER PARTY UNDER THIS CONTRACT, REGARDLESS OF THE FORM
+    OF ACTION, WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED
+    TO OR ARISING UNDER THIS CONTRACT, EXCEED IN THE AGGREGATE THE FOLLOWING AMOUNTS: (a) AS OF THE EFFECTIVE DATE: $2 MILLION;
+    (b) THEREAFTER, EXCEPT FOR THE INITIAL AMOUNTS PAID UNDER THIS AGREEMENT WHICH ARE SUBJECT TO THE FIRST INVOICE, THE
+    AMOUNT OF THE LIMITATION OF LIABILITY WILL CONTINUE TO INCREASE CUMULATIVELY BASED ON THE VALUE OF THE NEXT YEAR PAYMENT
+    REQUIRE'
+  note: a sum at the start that grows with the fees paid
+- contract: MA220000001505
+  vendor: ALTARUM INSTITUTE
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT 20.
+- contract: MA230000000003
+  vendor: Escape Velocity Holdings, Inc
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-whole
+  multiple: 2.5
+  mutual: false
+  form: other
+  several: false
+  quote: IN NO EVENT WILL CONTRACTOR’S LIABILITY TO THE STATE EXCEED TWO AND A HALF TIMES (2.
+- contract: MA230000000005
+  vendor: LCPTRACKER, INC.
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-period
+  multiple: 2
+  months: 12
+  mutual: true
+  form: current
+  several: true
+  quote: IN NO EVENT WILL EITHER PARTY’S AGGREGATE LIABILITY TO THE OTHER PARTY UNDER THIS CONTRACT, REGARDLESS OF THE FORM
+    OF ACTION, WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED
+    TO OR ARISING UNDER THIS CONTRACT, EXCEED TWO TIMES THE FEES PAID FOR THE MOST RECENT SINGLE YEAR OF SERVICES UNDER
+    THIS CONTRACT (REFERRED TO HEREIN AS “YEARLY CONTRACT PRICE”).
+- contract: MA230000000055
+  vendor: Coherentrx, Inc
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA230000000071
+  vendor: RE-SOURCE PARTNERS ASSET MANAGEMENT, INC.
+  scope: out
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA230000000093
+  vendor: GARTNER, INC
+  scope: out
+  class: capped
+  read_by: reader
+  basis: fees-whole
+  multiple: 1
+  mutual: false
+  form: other
+  several: false
+  quote: Except as provided herein with respect to any indemnity provision for third party claims, breach of confidentiality,
+    breach of security, death, bodily injury, damage to property, gross negligence, willful misconduct or as otherwise prohibited
+    by applicable law or regulation the aggregate total liability of the Contractor arising from or related to the engagement
+    of the Contractor, whether in contract, breach of warranty, tort, or otherwise, shall not exceed the maximum amount
+    of fees payable under this Contract.
+- contract: MA230000000094
+  vendor: Info-Tech Research Group Inc.
+  scope: out
+  class: capped
+  read_by: reader
+  basis: fees-whole
+  multiple: 1
+  mutual: false
+  form: other
+  several: false
+  quote: Except as provided herein with respect to any indemnity provision, breach of confidentiality, breach of security,
+    death, bodily injury, damage to property, gross negligence, willful misconduct or as otherwise prohibited by applicable
+    law or regulation the aggregate total liability of the Contractor arising from or related to the engagement of the Contractor,
+    whether in contract, breach of warranty, tort, or otherwise, shall not exceed the maximum amount of fees payable under
+    this Contract.
+- contract: MA230000000095
+  vendor: INTERNATIONAL CONSULTING ACQUISITION CORP
+  scope: out
+  class: capped
+  read_by: reader
+  basis: fees-whole
+  multiple: 1
+  mutual: false
+  form: other
+  several: false
+  quote: Except as provided herein with respect to any indemnity provision, breach of confidentiality, breach of security,
+    death, bodily injury, damage to property, gross negligence, willful misconduct or as otherwise prohibited by applicable
+    law or regulation, the aggregate total liability of the Contractor arising from or related to the engagement of the
+    Contractor, whether in contract, breach of warranty, tort, or otherwise, shall not exceed the maximum amount of fees
+    payable under this Contract.
+- contract: MA230000000146
+  vendor: LEGAL FILES SOFTWARE INC
+  scope: in
+  class: capped
+  read_by: reader
+  basis: greater-of
+  multiple: 1
+  months: 12
+  sum: 300000
+  mutual: true
+  form: current
+  several: false
+  quote: IN NO EVENT WILL EITHER PARTY’S AGGREGATE LIABILITY TO THE OTHER PARTY UNDER THIS CONTRACT, REGARDLESS OF THE FORM
+    OF ACTION, WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY AND ALL CLAIMS
+    RELATED TO OR ARISING UNDER THIS CONTRACT, EXCEED, IN THE AGGREGATE, THE AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT
+    IN RESPECT OF THE TWELVE (12) MONTH PERIOD PRIOR TO THE ACCRUAL OF THE FIRST SUCH CLAIM OR THREE HUNDRED THOUSAND U.S.
+- contract: MA230000000191
+  vendor: J D POWER AND ASSOCIATES
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA230000000245
+  vendor: NAVEX GLOBAL, INC
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA230000000251
+  vendor: Catalis Regulatory & Compliance
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-period
+  multiple: 1
+  months: 12
+  mutual: true
+  form: current
+  several: true
+  quote: IN NO EVENT WILL EITHER PARTY’S AGGREGATE LIABILITY TO THE OTHER PARTY UNDER THIS CONTRACT, REGARDLESS OF THE FORM
+    OF ACTION, WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED
+    TO OR ARISING UNDER THIS CONTRACT, EXCEED THE AMOUNT OF FEES PAID OR PAYABLE UNDER THIS CONTRACT FOR THE TWELVE MONTHS
+    PRIOR TO THE ACCRUAL OF THE CLAIM.
+- contract: MA230000000396
+  vendor: PARSONS TRANSPORTATION GROUP INC OF MICHIGAN
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-whole
+  multiple: 1
+  mutual: false
+  form: current
+  several: false
+  quote: IN NO EVENT WILL THE CONTRACTOR’S AGGREGATE LIABILITY TO STATE UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA230000000484
+  vendor: MHA Keystone Center
+  scope: in
+  class: not-read
+  read_by: none
+  note: no-text-layer
+- contract: MA230000000572
+  vendor: InVeris Training Solutions, Inc.
+  scope: out
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA230000000574
+  vendor: NATIONAL STUDENT CLEARINGHOUSE
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-whole
+  multiple: 1
+  mutual: false
+  form: other
+  several: false
+  quote: CONTRACTOR’S LIABILITY ARISING OUT OF OR RELATED TO THIS CONTRACT WILL NOT EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE
+    TO CONTRACTOR UNDER THIS CONTRACT.
+- contract: MA230000000642
+  vendor: Homecare Software Solutions LLC
+  scope: in
+  class: not-read
+  read_by: none
+  note: no-text-layer
+- contract: MA230000000648
+  vendor: GIVE EM A BRAKE SAFETY
+  scope: out
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA230000000666
+  vendor: Go Grants, LLC
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-whole
+  multiple: 1
+  mutual: false
+  form: current
+  several: false
+  quote: IN NO EVENT WILL THE CONTRACTOR’S AGGREGATE LIABILITY TO STATE UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT NOTWITHSTANDING ANYTHING ELSE SET
+    FORTH HEREIN, THE LIMITATIONS OF CONTRACTOR LIABILITY SET FORTH IN THIS SUBSECTION 19(c) DO NOT APPLY TO CONTRACTOR’S
+    CONTRACTUAL OBLIGATIONS RELATED TO STATE DATA, INFRINGEMENT, AND/OR INDEMNIFICATION; NOR WILL ANY SUCH LIMITATION OF
+    LIABILITY
+- contract: MA230000000726
+  vendor: Tecuity, Inc.
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA230000000732
+  vendor: BENTLEY SYSTEMS INCORPORATED
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-whole
+  multiple: 1
+  mutual: false
+  form: other
+  several: false
+  quote: Total liability of the State is limited to the terms and conditions of this Contract.
+- contract: MA230000000845
+  vendor: MICHIGAN INTERACTIVE LLC
+  scope: in
+  class: capped
+  read_by: reader
+  basis: greater-of
+  multiple: 1
+  months: 12
+  sum: 1000000
+  mutual: false
+  form: current
+  several: true
+  quote: IN NO EVENT WILL THE CONTRACTOR’S AGGREGATE LIABILITY TO STATE UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE GREATER OF (A) $1 MILLION DOLLARS OR (B) PREVIOUS 12 MONTHS OF FEES PAID (SUCH GREATER
+    AMOUNT, THE “ORDINARY LIABILITY CAP”); PROVIDED, HOWEVER, CONTRACTOR’S AGGREGATE LIABILITY TO THE STATE FOR CLAIMS RELATED
+    TO CONTRACTOR’S OBLIGATIONS REGARDING STATE DATA UNDER SECTION 21 (INCLUDING INDEMNIFICATION UNDER 21.
+- contract: MA230000000919
+  vendor: Kaseware, Inc.
+  scope: in
+  class: not-read
+  read_by: none
+  note: not-obtained
+- contract: MA230000000988
+  vendor: AGATE SOFTWARE INC
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA230000001003
+  vendor: ASKREPLY, INC.
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA230000001132
+  vendor: Info Tech Operating, LLC
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE Revised 5/03/2016 UNDER THIS CONTRACT.
+- contract: MA230000001239
+  vendor: Quest Analytics L.L.C.
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-whole
+  multiple: 1
+  mutual: true
+  form: current
+  several: false
+  quote: IN NO EVENT WILL THE EITHER PARTY’S AGGREGATE LIABILITY TO THE OTHER PARTY UNDER THIS CONTRACT, REGARDLESS OF THE
+    FORM OF ACTION, WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED
+    TO OR ARISING UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA230000001291
+  vendor: Kapsch TrafficCom USA, Inc.
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-whole
+  multiple: 1
+  mutual: false
+  form: current
+  several: false
+  quote: IN NO EVENT WILL CONTRACTOR’S AGGREGATE LIABILITY TO STATE UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA230000001336
+  vendor: Total Venture LLC
+  scope: out
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA230000001416
+  vendor: STG Magenta Aggregator LP
+  scope: in
+  class: capped
+  read_by: reader
+  basis: greater-of
+  multiple: 2
+  sum: 500000
+  mutual: false
+  form: older
+  several: false
+  quote: 3 THE CONTRACTOR’S LIABILITY FOR DAMAGES TO THE STATE IS LIMITED TO TWO TIMES THE VALUE OF THE CONTRACT OR $500,000,
+    WHICHEVER IS HIGHER.
+- contract: MA230000001419
+  vendor: DBT TRANSPORTATION SERVICES LLC
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA230000001430
+  vendor: JEM COMPUTERS INC
+  scope: in
+  class: uncapped
+  read_by: reader
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+  note: third parties' licences later in the file cap their licensors
+- contract: MA230000001467
+  vendor: DANLAW INCORPORATED
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA230000001575
+  vendor: THE REGENTS OF THE UNIVERSITY OF MICHIGAN
+  scope: out
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA230000001589
+  vendor: Dynamic Lifecycle Innovations, Inc.
+  scope: out
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA230000001678
+  vendor: KISM LLC
+  scope: in
+  class: capped
+  read_by: reader
+  basis: other
+  multiple: 1
+  mutual: false
+  form: other
+  several: false
+  quote: Contractor’s liability, in any event, shall not exceed the limits of its general liability insurance coverage as
+    specified in Section 6.
+  note: the limits of the contractor's general liability insurance
+- contract: MA230000001705
+  vendor: Leeds Precision Instruments, Inc.
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fixed-sum
+  multiple: 1
+  sum: 50000
+  mutual: false
+  form: other
+  several: false
+  quote: Notwithstanding, anything contained in this contract to the contrary, Contractor’s total liability for all defaults,
+    or failures to perform, arising under this contract, shall be limited to an aggregate total of $50,000, excluding the
+    amount of any liability arising under section 17.
+- contract: MA230000001706
+  vendor: Information Services Corporation
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-whole
+  multiple: 2
+  mutual: false
+  form: current
+  several: false
+  quote: IN NO EVENT WILL THE CONTRACTOR’S AGGREGATE LIABILITY TO THE STATE UNDER THIS CONTRACT, REGARDLESS OF THE FORM
+    OF ACTION, WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED
+    TO OR ARISING UNDER THIS CONTRACT, EXCEED THE AMOUNT OF 200% OF THE FEES PAYABLE BY THE STATE TO THE CONTRACTOR UNDER
+    THIS CONTRACT.
+- contract: MA240000000036
+  vendor: CenturyLink Communications, LLC
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-whole
+  multiple: 2
+  mutual: false
+  form: current
+  several: true
+  quote: EXCEPT AS SET FORTH EXPRESSLY, IN THIS SUBSECTION 30(b), IN NO EVENT WILL THE CONTRACTOR’S AGGREGATE LIABILITY
+    TO STATE UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION, WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY
+    OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING UNDER THIS CONTRACT, EXCEED THE TWICE THE MAXIMUM AMOUNT
+    OF FEES PAYABLE UNDER THIS CONTRACT THE LIMITATIONS OF LIABILITY SET FORTH IN THIS SUBSECTION 30(B) DO NOT APPLY TO
+    CONTRACTOR’S CONTRACTUAL OBLIGATIONS RELATED TO INTELLECTUAL PROPERTY INFRINGEMENT INDEMNIFICATION, AND/OR GENERAL INDEMNIFICATION
+    F
+- contract: MA240000000136
+  vendor: TextBehind, Inc.
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA240000000194
+  vendor: KENDALL/HUNT PUBLISHING CO
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA240000000206
+  vendor: KUNZ LEIGH & ASSOCIATES INC
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT 20.
+- contract: MA240000000311
+  vendor: Resultant LLC
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA240000000431
+  vendor: The Weather Company Aviation LLC
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA240000000472
+  vendor: TAPLIN GROUP, LLC
+  scope: out
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA240000000551
+  vendor: Escape Velocity Holdings, Inc
+  scope: in
+  class: not-read
+  read_by: none
+  note: no-text-layer
+- contract: MA240000000565
+  vendor: PRIORITY HEALTH
+  scope: out
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED $500,000.
+- contract: MA240000000568
+  vendor: HEALTH ALLIANCE PLAN
+  scope: out
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED $500,000.
+- contract: MA240000000577
+  vendor: TRU GREEN LIMITED PARTNERSHIP
+  scope: out
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA240000000645
+  vendor: SecurityScorecard, Inc.
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fixed-sum
+  multiple: 1
+  sum: 5000000
+  mutual: false
+  form: current
+  several: false
+  quote: IN NO EVENT WILL THE CONTRACTOR’S AGGREGATE LIABILITY TO STATE UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED FIVE (5) MILLION DOLLARS ($5,000,000.
+- contract: MA240000000646
+  vendor: EarthSoft Inc.
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fixed-sum
+  multiple: 1
+  sum: 2000000
+  mutual: false
+  form: current
+  several: false
+  quote: IN NO EVENT WILL THE CONTRACTOR’S AGGREGATE LIABILITY TO STATE UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, 33 Michigan.gov/MiProcurement STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR
+    ANY CLAIM RELATED TO OR ARISING UNDER THIS CONTRACT, EXCEED TWO MILLION DOLLARS ($2,000,000.
+- contract: MA240000000752
+  vendor: Metrc LLC
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA240000000805
+  vendor: RICOH USA INC
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA240000000826
+  vendor: NATIONAL INDUSTRIAL MAINTENANCE INC
+  scope: out
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA240000000832
+  vendor: i3-ImageSoft, LLC
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA240000000907
+  vendor: RICEFW Technologies Inc
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA240000001058
+  vendor: lexum informatique juridique inc
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA240000001101
+  vendor: Coast Third Films LLC
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA240000001157
+  vendor: Fast LP
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-period
+  multiple: 1
+  months: 12
+  mutual: false
+  form: current
+  several: true
+  quote: IN NO EVENT WILL CONTRACTOR’S AGGREGATE LIABILITY TO THE STATE UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    Michigan.gov/MiProcurement UNDER THIS CONTRACT, EXCEED THE VALUE OF THE CONTRACT FOR THE IMMEDIATE TWELVE MONTHS PRECEEDING
+    THE ACCRUAL OF THE CLAIM.
+- contract: MA240000001244
+  vendor: FIRE ALARM SERVICE TEAM, LLC
+  scope: out
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA240000001257
+  vendor: CHESS Mobile Health, Inc.
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY 29 Michigan.gov/MiProcurement
+    CLAIM RELATED TO OR ARISING UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA240000001321
+  vendor: Twenty Labs, LLC
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA240000001416
+  vendor: STChealth LLC
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA250000000009
+  vendor: CourtAlert.com, Inc.
+  scope: in
+  class: capped
+  read_by: reader
+  basis: greater-of
+  multiple: 1
+  sum: 500000
+  mutual: false
+  form: current
+  several: false
+  quote: IN NO EVENT WILL CONTRACTOR’S AGGREGATE LIABILITY UNDER THIS CONTRACT TO STATE, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE GREATER OF (A) THE AMOUNT OF SUCH DAMAGES ACTUALLY COVERED UNDER CONTRACTOR’S INSURANCE
+    POLICIES AND(B) FIVE HUNDRED THOUSAND DOLLARS ($500,000.
+  note: the greater of what the contractor's insurance covers and a fixed sum
+- contract: MA250000000015
+  vendor: TYLER TECHNOLOGIES INC
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-period
+  multiple: 3
+  months: 12
+  mutual: true
+  form: current
+  several: false
+  quote: IN NO EVENT WILL EITHER THE STATE’S OR CONTRACTOR’S AGGREGATE LIABILITY TO ONE ANOTHER UNDER THIS CONTRACT, REGARDLESS
+    OF THE FORM OF ACTION, WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM
+    RELATED TO OR ARISING UNDER THIS CONTRACT, EXCEED THREE TIMES THE ANNUAL SAAS FEES PAYABLE UNDER THIS CONTRACT AT THE
+    RATE PAYABLE DURING THE ANNUAL TERM IN WHICH THE CLAIM AROSE.
+- contract: MA250000000088
+  vendor: PYRAMID SOLUTIONS INC
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-whole
+  multiple: 1
+  mutual: false
+  form: current
+  several: false
+  quote: IN NO EVENT WILL THE CONTRACTOR’S AGGREGATE LIABILITY TO THE STATE UNDER THIS CONTRACT, REGARDLESS OF THE FORM
+    OF ACTION, WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED
+    TO OR ARISING UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES RECEIVED BY THE CONTRACTOR UNDER THIS CONTRACT.
+- contract: MA250000000111
+  vendor: Enhanced Voting LLC
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA250000000113
+  vendor: Cityzen Solutions, Inc
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA250000000156
+  vendor: EVERBRIDGE, INC.
+  scope: in
+  class: capped
+  read_by: reader
+  basis: greater-of
+  multiple: 5
+  months: 12
+  sum: 1000000
+  mutual: false
+  form: other
+  several: false
+  quote: in no event shall Contractor’s aggregate liability, regardless of whether any action or claim is based on warranty,
+    contract, tort or otherwise, exceed the greater of $1,000,000.00 or five times the last annual fees paid under this
+    Contract
+- contract: MA250000000201
+  vendor: IMAGETREND LLC
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY 29 Michigan.gov/MiProcurement
+    CLAIM RELATED TO OR ARISING UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA250000000236
+  vendor: MACKINAC SOFTWARE, LLC
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA250000000254
+  vendor: NZero, Inc.
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA250000000304
+  vendor: PRESORT SERVICES, INC.
+  scope: out
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA250000000330
+  vendor: TRANSPORTATION RESEARCH CENTER INC
+  scope: out
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA250000000590
+  vendor: Forensic Technology Inc.
+  scope: in
+  class: no-clause
+  read_by: reader
+  note: the text layer drops lines; only the State's exclusion of consequential damages is legible
+- contract: MA250000000603
+  vendor: Healthcare Documentation and Development
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA250000000616
+  vendor: KEYSTONE SYSTEMS, INC
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA250000000642
+  vendor: Acclaim Systems Inc.
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA250000000656
+  vendor: AMERICAN ASSOC OF STATE HIGHWAY & TRANS OFFICIALS
+  scope: in
+  class: uncapped
+  read_by: reader
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+  note: the contractor's own licence agreement later in the file caps its liability under that licence
+- contract: MA250000000719
+  vendor: Electric Edge Systems Group Inc.
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA250000000723
+  vendor: ACCENTURE LLP
+  scope: out
+  class: capped
+  read_by: reader
+  basis: fixed-sum
+  multiple: 1
+  sum: 2000000
+  mutual: false
+  form: current
+  several: false
+  quote: IN NO EVENT WILL THE CONTRACTOR’S AGGREGATE LIABILITY TO STATE UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF TWO MILLION DOLLARS ($2,000,000.
+- contract: MA250000000795
+  vendor: Chmura Economics & Analytics, LLC
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA250000000817
+  vendor: TECHNOLOGY PARTNERSHIP GROUP
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA250000000832
+  vendor: Flock Group Inc
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA250000000943
+  vendor: AMERICAN ASSOC OF MOTOR VEHICLE ADM
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fixed-sum
+  multiple: 1
+  sum: 1000000
+  mutual: true
+  form: current
+  several: true
+  quote: IN NO EVENT WILL EITHER PARTY’S AGGREGATE LIABILITY TO THE OTHER PARTY UNDER THIS CONTRACT, REGARDLESS OF THE FORM
+    OF ACTION, WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED
+    TO OR ARISING UNDER THIS CONTRACT, EXCEED $1,000.000.00
+  note: the sum is printed $1,000.000.00
+- contract: MA250000000977
+  vendor: HTC GLOBAL SERVICES INC
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA250000000992
+  vendor: LearningMate Solutions Inc
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: 'IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF
+    ACTION, WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO
+    OR ARISING UNDER THIS CONTRACT, EXCEED THE LESSER OF: (A) ONE MILLION DOLLARS; OR (B) THE MAXIMUM AMOUNT OF FEES PAYABLE
+    UNDER THIS CONTRACT.'
+- contract: MA250000001207
+  vendor: HTC GLOBAL SERVICES INC
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-whole
+  multiple: 1
+  mutual: true
+  form: current
+  several: false
+  quote: IN NO EVENT WILL A PARTY’S AGGREGATE LIABILITY TO THE OTHER UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA250000001227
+  vendor: Catalis Regulatory & Compliance, LLC
+  scope: in
+  class: capped
+  read_by: reader
+  basis: greater-of
+  multiple: 1
+  sum: 1500000
+  mutual: false
+  form: current
+  several: false
+  quote: EITHER PARTY’S AGGREGATE LIABILITY TO THE OTHER UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION, WHETHER
+    IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING UNDER
+    THIS CONTRACT, EXCEED$1.5 MILLION FOR THE STATE OR, WITH RESPECT TO CONTRACTOR ONLY, $1.5 MILLION OR CONTRACTOR’S INSURANCE
+    CAP, WHICHEVER IS GREATER
+  note: for the contractor, the greater of a fixed sum and its insurance cap
+- contract: MA250000001260
+  vendor: TRACY, INC
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-whole
+  multiple: 1
+  mutual: true
+  form: current
+  several: false
+  quote: IN NO EVENT WILL EITHER PARTY’S AGGREGATE LIABILITY TO THE OTHER PARTY UNDER THIS CONTRACT, REGARDLESS OF THE FORM
+    OF ACTION, WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED
+    TO OR ARISING UNDER THIS CONTRACT, EXCEED THE AGGREGATE CONTRACT PRICE.
+- contract: MA250000001313
+  vendor: IDSI INTERNATIONAL INC
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA250000001321
+  vendor: Kyra Solutions, Inc.
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fixed-sum
+  multiple: 1
+  sum: 5000000
+  mutual: false
+  form: current
+  several: false
+  quote: IN NO EVENT WILL THE CONTRACTOR’S AGGREGATE LIABILITY TO STATE UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED $5,000,000.
+- contract: MA250000001357
+  vendor: BlueVector AI LLC
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-whole
+  multiple: 1
+  mutual: false
+  form: current
+  several: false
+  quote: In no event, notwithstanding any provision in this Contract to the contrary, to the extent permitted by applicable
+    law, will the Contractor’s aggregate liability, regardless of the form of action, whether in contract, warranty, tort,
+    negligence, strict liability or by statute or otherwise, for any claim related to or arising under this contract, exceed
+    the maximum amount of fees paid or payable under this Contract.
+- contract: MA250000001371
+  vendor: WESTON SOLUTIONS, INC.
+  scope: out
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA250000001374
+  vendor: Summit Technologies LLC
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA250000001409
+  vendor: MICHIGAN 211 INC.
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: 'IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF
+    ACTION, WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO
+    OR ARISING UNDER THIS CONTRACT, EXCEED THE LESSER OF: (A) ONE MILLION DOLLARS; OR (B) THE MAXIMUM AMOUNT OF FEES PAYABLE
+    UNDER THIS CONTRACT.'
+- contract: MA260000000048
+  vendor: Reason Consulting Corporation
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA260000000123
+  vendor: ID NETWORKS, INC
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: 'IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF
+    ACTION, WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO
+    OR ARISING UNDER THIS CONTRACT, EXCEED THE LESSER OF: (A) ONE MILLION DOLLARS; OR (B) THE MAXIMUM AMOUNT OF FEES PAYABLE
+    UNDER THIS CONTRACT.'
+- contract: MA260000000220
+  vendor: IVIX Tech Inc.
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA260000000240
+  vendor: COMMTECH DESIGN
+  scope: out
+  class: not-read
+  read_by: none
+  note: no-text-layer
+- contract: MA260000000308
+  vendor: Ardoq Inc
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-period
+  multiple: 1
+  months: 12
+  mutual: true
+  form: current
+  several: false
+  quote: IN NO EVENT WILL A PARTY’S AGGREGATE LIABILITY TO THE OTHER UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE OR PAID IN THE 12 MONTHS PREVIOUS TO THE EVENT GIVING
+    RISE TO LIABILITY UNDER THIS CONTRACT.
+- contract: MA260000000358
+  vendor: The Library Corporation
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA260000000376
+  vendor: DELOITTE CONSULTING LLP
+  scope: in
+  class: capped
+  read_by: reader
+  basis: other
+  multiple: 1
+  mutual: true
+  form: other
+  several: false
+  quote: NEITHER PARTY’S AGGREGATE LIABILITY TO THE OTHER PARTY UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION, WHETHER
+    IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING UNDER
+    THIS CONTRACT, EXCEED THE MAXIMUM AGGREGATE AMOUNT OF
+  note: the measure differs by phase of the work
+- contract: MA260000000460
+  vendor: Tech Rudder LLC
+  scope: in
+  class: uncapped
+  read_by: reader
+  quote: THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION, WHETHER IN
+    CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING UNDER THIS
+    CONTRACT, WILL NOT EXCEED THE LESSER OF $1,000,000 OR THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA260000000519
+  vendor: Accelerate Holdings LLC
+  scope: out
+  class: uncapped
+  read_by: pattern
+  quote: 'IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF
+    ACTION, WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO
+    OR ARISING UNDER THIS CONTRACT, EXCEED THE LESSER OF: (A) ONE MILLION DOLLARS; OR (B) THE MAXIMUM AMOUNT OF FEES PAYABLE
+    UNDER THIS CONTRACT.'
+- contract: MA260000000597
+  vendor: Rogue Industrial Services, LLC
+  scope: out
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA260000000600
+  vendor: eCIFM Solutions Inc.
+  scope: in
+  class: capped
+  read_by: reader
+  basis: greater-of
+  multiple: 1
+  sum: 2000000
+  mutual: true
+  form: current
+  several: true
+  quote: IN NO EVENT WILL EITHER PARTY’S AGGREGATE LIABILITY TO THE OTHER PARTY UNDER THIS CONTRACT, REGARDLESS OF THE FORM
+    OF ACTION, WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED
+    TO OR ARISING UNDER THIS CONTRACT, EXCEED THE GREATER OF (A) $2 MILLION DOLLARS OR (B) THE MAXIMUM AMOUNT OF FEES PAYABLE
+    TO CONTRACTOR UNDER THIS CONTRACT.
+- contract: MA260000000623
+  vendor: Systematic Solutions, Inc.
+  scope: out
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA260000000676
+  vendor: RSM US LLP
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-whole
+  multiple: 1
+  mutual: true
+  form: current
+  several: false
+  quote: IN NO EVENT WILL ANY OF THE COVERED PARTIES AGGREGATE LIABILITY UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF
+    ACTION, WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO
+    OR ARISING UNDER THIS CONTRACT, EXCEED THE AGGREGATE CONTRACT PRICE.
+  note: the cap is on 'any of the covered parties'
+- contract: MA260000000697
+  vendor: Merative US L.P.
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: 'IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF
+    ACTION, WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO
+    OR ARISING UNDER THIS CONTRACT, EXCEED THE LESSER OF: (A) ONE MILLION DOLLARS; OR (B) THE MAXIMUM AMOUNT OF FEES PAYABLE
+    UNDER THIS CONTRACT.'
+- contract: MA260000000728
+  vendor: Kyra Solutions, Inc.
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fixed-sum
+  multiple: 1
+  sum: 5000000
+  mutual: false
+  form: current
+  several: false
+  quote: IN NO EVENT WILL THE CONTRACTOR’S 18 Michigan.gov/MiProcurement AGGREGATE LIABILITY TO STATE UNDER THIS CONTRACT,
+    REGARDLESS OF THE FORM OF ACTION, WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE,
+    FOR ANY CLAIM RELATED TO OR ARISING UNDER THIS CONTRACT, EXCEED $5,000,000.
+- contract: MA260000000889
+  vendor: Infosys Public Services, Inc.
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-whole
+  multiple: 2
+  mutual: false
+  form: current
+  several: false
+  quote: IN NO EVENT WILL CONTRACTOR’S AGGREGATE LIABILITY TO THE STATE UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS 2025-5 16 Michigan.gov/MiProcurement CONTRACT, EXCEED TWO TIMES THE AGGREGATE CONTRACT VALUE.
+- contract: MA260000000965
+  vendor: Armedia, LLC
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-whole
+  multiple: 2
+  mutual: false
+  form: current
+  several: false
+  quote: IN NO EVENT WILL THE CONTRACTOR’S AGGREGATE LIABILITY UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION, WHETHER
+    IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING UNDER
+    THIS CONTRACT, EXCEED TWO TIMES THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA260000001047
+  vendor: GLOBAL TEL LINK CORPORATION
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR 29 OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA260000001076
+  vendor: Bridgecare Finance, Inc.
+  scope: in
+  class: uncapped
+  read_by: reader
+  quote: 20.2 The State’s Limitation of Liability. THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT
+- contract: MA260000001081
+  vendor: EyeMed Vision Care
+  scope: out
+  class: uncapped
+  read_by: pattern
+  quote: 'IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF
+    ACTION, WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO
+    OR ARISING UNDER THIS CONTRACT, EXCEED THE LESSER OF: (A) ONE MILLION DOLLARS; OR (B) THE MAXIMUM AMOUNT OF FEES PAYABLE
+    UNDER THIS CONTRACT.'
+- contract: MA260000001086
+  vendor: ASSETWORKS USA, INC.
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fees-period
+  multiple: 1
+  months: 12
+  mutual: false
+  form: current
+  several: true
+  quote: 3, THE CONTRACTOR’S AGGREGATE LIABILITY TO THE STATE UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION, WHETHER
+    IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ALL CLAIMS RELATED TO OR ARISING UNDER
+    THIS CONTRACT, WILL NOT EXCEED THE MAXIMUM AMOUNT OF FEES PAID UNDER TWELVE (12) MONTHS OF THIS CONTRACT.
+- contract: MA260000001137
+  vendor: Applied Enterprise Management Corporation
+  scope: in
+  class: uncapped
+  read_by: reader
+  quote: THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION, WHETHER IN
+    CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING UNDER THIS
+    CONTRACT, WILL NOT EXCEED THE LESSER OF $1,000,000 OR THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA260000001163
+  vendor: DELOITTE & TOUCHE LLP
+  scope: in
+  class: capped
+  read_by: reader
+  basis: greater-of
+  multiple: 1
+  months: 12
+  sum: 4000000
+  mutual: true
+  form: current
+  several: true
+  quote: IN NO EVENT WILL EITHER PARTY’S AGGREGATE LIABILITY TO THE OTHER PARTY UNDER THIS CONTRACT, REGARDLESS OF THE FORM
+    OF ACTION, WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED
+    TO OR ARISING UNDER THIS CONTRACT, EXCEED THE AGGREGATE MAXIMUM AMOUNT EQUAL TO THE GREATER OF $4 MILLION DOLLARS OR
+    THE FEES PAID BY STATE TO CONTRACTOR OVER THE PRECEDING TWELVE (12) MONTHS UNDER THIS CONTRACT.
+- contract: MA260000001174
+  vendor: Kyra Solutions, Inc.
+  scope: in
+  class: uncapped
+  read_by: reader
+  quote: THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION, WHETHER IN
+    CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING UNDER THIS
+    CONTRACT, WILL NOT EXCEED THE LESSER OF $1,000,000 OR THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA260000001207
+  vendor: TPA North America Inc.
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA260000001227
+  vendor: CDW GOVERNMENT INC
+  scope: in
+  class: uncapped
+  read_by: pattern
+  quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THE STATEMENT OF WORK GIVING RISE TO THE CLAIM
+    AT ISSUE.
+- contract: MA260000001236
+  vendor: Eduloka Limited
+  scope: in
+  class: uncapped
+  read_by: reader
+  quote: THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION, WHETHER IN
+    CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING UNDER THIS
+    CONTRACT, WILL NOT EXCEED THE LESSER OF $1,000,000 OR THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+- contract: MA260000001426
+  vendor: NICE inContact
+  scope: in
+  class: capped
+  read_by: reader
+  basis: greater-of
+  multiple: 3
+  months: 12
+  sum: 10000000
+  mutual: false
+  form: current
+  several: true
+  quote: IN NO EVENT WILL THE CONTRACTOR’S AGGREGATE LIABILITY TO STATE UNDER THIS CONTRACT, 23 REGARDLESS OF THE FORM OF
+    ACTION, WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO
+    OR ARISING UNDER THIS CONTRACT, EXCEED THE GREATER OF THREE (3) TIMES THE AMOUNT PAID BY THE STATE IN THE PREVIOUS TWELVE
+    (12) MONTHS UNDER THE ORDER OR STATEMENT OF WORK UNDER WHICH SUCH LIABILITY AROSE, OR TEN MILLION DOLLARS ($10,000,000).
+- contract: MA270000000129
+  vendor: Messagepoint Corp.
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fixed-sum
+  multiple: 1
+  sum: 6000000
+  mutual: false
+  form: current
+  several: false
+  quote: IN NO EVENT WILL CONTRACTOR’S AGGREGATE LIABILITY UNDER THIS CONTRACT TO STATE, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED SIX MILLION U.S.
+- contract: MA270000000173
+  vendor: RICEFW Technologies Inc
+  scope: in
+  class: capped
+  read_by: reader
+  basis: fixed-sum
+  multiple: 1
+  sum: 2000000
+  mutual: false
+  form: current
+  several: true
+  quote: IN NO EVENT WILL CONTRACTOR’S AGGREGATE LIABILITY TO THE STATE UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION,
+    WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING
+    UNDER THIS CONTRACT, EXCEED $2,000,000; (THE “ORDINARY LIABILITY CAP”).
+- contract: MA270000000197
+  vendor: Integrated Bank Technology, Inc.
+  scope: in
+  class: capped
+  read_by: reader
+  basis: other
+  multiple: 1
+  sum: 1000000
+  mutual: false
+  form: current
+  several: false
+  quote: CONTRACTOR’S AGGREGATE LIABILITY TO THE STATE UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION, WHETHER IN
+    CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING UNDER THIS
+    CONTRACT, WILL NOT EXCEED THE SUM OF ONE MILLION DOLLARS ($1,000,000), PLUS ANY AMOUNTS ACTUALLY PAID BY CONTRACTOR’S
+    INSURANCE WITH RESPECT TO THE CLAIM.
+  note: a fixed sum and whatever the contractor's insurance pays on the claim
+- contract: MA472B4300052C
+  vendor: MORSE WATCHMANS INC
+  scope: out
+  class: not-read
+  read_by: none
+  note: no-text-layer

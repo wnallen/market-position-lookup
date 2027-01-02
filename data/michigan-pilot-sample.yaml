@@ -1,0 +1,391 @@
+what: 'the software and systems contracts of Michigan''s Contract List walked in a seeded order, one a vendor, until 30
+  documents had a text layer, with what each document is: fetched and measured mechanically. No term is called here'
+frame: data/michigan-contract-list.yaml
+frame_rule: a row with a document whose description matches the word list TECH in scripts/michigan_pilot.py, fixed before
+  any document was fetched
+fetched: '2027-01-02'
+seed: 20270102
+frame_contracts: 302
+frame_vendors: 266
+walked: 34
+outcomes:
+  no-text-layer: 4
+  read: 30
+qualifies_rule: a PDF in which pdftotext -layout yields at least 100 words a page
+words_total: 1738553
+contracts:
+- order: 1
+  contract: MA240000000311
+  vendor: Resultant LLC
+  agency: DTMB
+  description: Collaborative Research Environment (Data Analytics Solution)
+  url: https://www.michigan.gov/dtmb/-/media/Project/Websites/dtmb/Procurement/Contracts/MiDEAL/001/240000000311.pdf
+  sha256: 4f42ab6d50583393e2b1039386bd9d27339806fa202fe37f4f839632ac6b02a1
+  bytes: 4780565
+  pages: 162
+  words: 45265
+  outcome: read
+- order: 2
+  contract: MA200000001391
+  vendor: MICHIGAN HEALTH INFORMATION TECHNOLOGY NETWORK SHA
+  agency: MDHHS
+  description: MDHHS - Surveillance of real-time cardiovascular health data
+  url: https://www.michigan.gov/mdhhs/-/media/Project/Websites/mdhhs/Doing-Business-with-MDHHS/Contract-and-Subrecipient-Resources/DTMB-Delegated-Contracts/MA200000001391.pdf
+  sha256: 00488c5809d64031193fae373297d68118ebe733826ebb04d75290df547541e9
+  bytes: 9162188
+  pages: 61
+  words: 0
+  outcome: no-text-layer
+- order: 3
+  contract: MA210000001002
+  vendor: HTC GLOBAL SERVICES INC
+  agency: DTMB
+  description: Adult Services Automated Payment (ASAP) System Maintenance & Support and Enhancements
+  url: https://www.michigan.gov/dtmb/-/media/Project/Websites/dtmb/Procurement/Contracts/013/210000001002.pdf
+  sha256: 35f912fdfdb1adec24ab4e839f56d2c58f0f2cc3e64baec5922caf853a6c3498
+  bytes: 3861918
+  pages: 220
+  words: 58667
+  outcome: read
+- order: 4
+  contract: MA200000000009
+  vendor: Peraton Inc.
+  agency: DTMB
+  description: MCOLES INFORMATION AND TRACKING NETWORK MAINTENANCE AND SUPPORT
+  url: https://www.michigan.gov/dtmb/-/media/Project/Websites/dtmb/Procurement/Contracts/012/200000000009.pdf
+  sha256: e3e375490c0466dfc49d88943d15fa979684f97d9559684545817cf2b9ffed50
+  bytes: 3071369
+  pages: 115
+  words: 36516
+  outcome: read
+- order: 5
+  contract: MA250000000113
+  vendor: Cityzen Solutions, Inc
+  agency: DTMB
+  description: MDOT – Virtual Public Involvement System
+  url: https://www.michigan.gov/dtmb/-/media/Project/Websites/dtmb/Procurement/Contracts/MiDEAL/001/250000000113.pdf
+  sha256: 5f9ce57bc7f0620151e2eca1f247b5acd647304cbe983e55a64d75038b00d0a6
+  bytes: 1117797
+  pages: 163
+  words: 43532
+  outcome: read
+- order: 6
+  contract: MA260000001227
+  vendor: CDW GOVERNMENT INC
+  agency: DTMB
+  description: Michigan Disease Surveillance System Phase II
+  url: https://www.michigan.gov/dtmb/-/media/Project/Websites/dtmb/Procurement/Contracts/022/260000001227.pdf
+  sha256: cd1a8f2112c7bb59767f94f00d9a08fee3403903d8d8f70a70903f2ad82033af
+  bytes: 1745443
+  pages: 147
+  words: 44113
+  outcome: read
+- order: 7
+  contract: MA190000000901
+  vendor: SS & C TECHNOLOGIES INC
+  agency: DTMB
+  description: Treasury - DBC Debt Management System Maintenance and Support
+  url: https://www.michigan.gov/dtmb/-/media/Project/Websites/dtmb/Procurement/Contracts/001/190000000901.pdf
+  sha256: a748e1bdeaec69707f40f107464c222574aa9f17f2d079868e8cde47f6b93d0b
+  bytes: 2742951
+  pages: 31
+  words: 0
+  outcome: no-text-layer
+- order: 8
+  contract: MA260000000123
+  vendor: ID NETWORKS, INC
+  agency: DTMB
+  description: LiveScan Biometric Hardware and Related Software, Support & Preventative Maintenance for MSP, MDOC and MGCB.
+  url: https://www.michigan.gov/dtmb/-/media/Project/Websites/dtmb/Procurement/Contracts/MiDEAL/002/260000000123.pdf
+  sha256: 667e90d791da5a68195ae366d256b297b5bd1cc3d59b19e71aa7b60871116a0a
+  bytes: 968187
+  pages: 81
+  words: 31508
+  outcome: read
+- order: 9
+  contract: MA250000000009
+  vendor: CourtAlert.com, Inc.
+  agency: DTMB
+  description: Legal Case Management System & Maintenance & Support
+  url: https://www.michigan.gov/dtmb/-/media/Project/Websites/dtmb/Procurement/Contracts/MiDEAL/001/250000000009.pdf
+  sha256: 5f02d8039b2d9a6c5839801c73c6607c7d880e7792bb630cd8bbb806022183c9
+  bytes: 1459327
+  pages: 141
+  words: 35713
+  outcome: read
+- order: 10
+  contract: MA230000001705
+  vendor: Leeds Precision Instruments, Inc.
+  agency: DTMB
+  description: Ballistics Information System
+  url: https://www.michigan.gov/dtmb/-/media/Project/Websites/dtmb/Procurement/Contracts/018/230000001705.pdf
+  sha256: 80bbb7ceb4529545081d63c2b76893495903ec6d3e9937a428996c4b89dcb213
+  bytes: 861457
+  pages: 87
+  words: 28368
+  outcome: read
+- order: 11
+  contract: MA190000001294
+  vendor: PRESERVICA INC
+  agency: DTMB
+  description: SaaS Solution to preserve digital info
+  url: https://www.michigan.gov/dtmb/-/media/Project/Websites/dtmb/Procurement/Contracts/012/190000001294.pdf
+  sha256: 9662b375065c801f128dd1e86fa9e1a4c79f55cf744996c6f61442ea7e6cfa77
+  bytes: 6623572
+  pages: 68
+  words: 334
+  outcome: no-text-layer
+- order: 12
+  contract: MA071B6600132C
+  vendor: Bamboo Health, Inc.
+  agency: DTMB
+  description: Prescription System for electronic monitoring and reporting
+  url: https://www.michigan.gov/dtmb/-/media/Project/Websites/dtmb/Procurement/Contracts/016/071B6600132.pdf
+  sha256: 3fdbba3537a763e11f604cc96745b962fc877c2322b2f5ef7e1438574aa63c6e
+  bytes: 14878332
+  pages: 337
+  words: 98559
+  outcome: read
+- order: 13
+  contract: MA180000000322
+  vendor: KEPS TECHNOLOGIES
+  agency: DNR
+  description: Wireless Guest Services and Network Security
+  url: https://www.michigan.gov/documents/dtmb/751180000000322_627929_7.pdf
+  sha256: 2f7402abedd3dbe062479f833e29aaae1f68f7925cce3d82670dc7e909d328f7
+  bytes: 839011
+  pages: 22
+  words: 0
+  outcome: no-text-layer
+- order: 14
+  contract: MA071B2200257C
+  vendor: UNISYS CORPORATION
+  agency: DTMB
+  description: Unisys Mainframe Computing System and Unisys Legacy Environment licenses, hardware, maintenance and support.
+  url: https://www.michigan.gov/dtmb/-/media/Project/Websites/dtmb/Procurement/Contracts/MiDEAL-Media/008/071b2200257.pdf
+  sha256: 78c15ce4dcce38585da7e3df159f4f89c367fafc1c75c832bd19fed67fa5f174
+  bytes: 2424004
+  pages: 193
+  words: 77315
+  outcome: read
+- order: 15
+  contract: MA230000000005
+  vendor: LCPTRACKER, INC.
+  agency: DTMB
+  description: Federal Prevailing Wage & Labor Compliance Software
+  url: https://www.michigan.gov/dtmb/-/media/Project/Websites/dtmb/Procurement/Contracts/MiDEAL-Media/002/230000000005.pdf
+  sha256: ad37afa32bc903c188f5b400d6ead28071f24217cafecc4b0976e245d9850ecb
+  bytes: 1338936
+  pages: 91
+  words: 34107
+  outcome: read
+- order: 16
+  contract: MA260000000728
+  vendor: Kyra Solutions, Inc.
+  agency: DTMB
+  description: Licensing Inspections and Public Licensing Portal
+  url: https://www.michigan.gov/dtmb/-/media/Project/Websites/dtmb/Procurement/Contracts/022/260000000728.pdf
+  sha256: b0cf6aa78a1a4901a4717ec0d3613440f4b8489628f82744f4f0e6493fcc3b50
+  bytes: 1541523
+  pages: 152
+  words: 53124
+  outcome: read
+- order: 17
+  contract: MA071B1300170C
+  vendor: SAP PUBLIC SERVICES, INC
+  agency: DTMB
+  description: SAP software licenses
+  url: https://www.michigan.gov/dtmb/-/media/Project/Websites/dtmb/Procurement/Contracts/011/1300170.pdf
+  sha256: d5f792db3663f828761551b01e48a83a3d8c459b8eecb9fe3b8b129fd758f36c
+  bytes: 19923122
+  pages: 255
+  words: 106029
+  outcome: read
+- order: 18
+  contract: MA210000000030
+  vendor: UNIVERSITY OF CINCINNATI RESEARCH INSTITUTE
+  agency: DTMB
+  description: Michigan Juvenile Justice Assessment System (MJJAS)
+  url: https://www.michigan.gov/dtmb/-/media/Project/Websites/dtmb/Procurement/Contracts/FS/001/210000000030.pdf
+  sha256: f743576f8753d72a301d162ee0a40b14896754889b51a8f20b155268cdad9a65
+  bytes: 24343919
+  pages: 82
+  words: 32288
+  outcome: read
+- order: 19
+  contract: MA200000000304
+  vendor: KUNZ LEIGH & ASSOCIATES INC
+  agency: DTMB
+  description: MDARD MAEAP Verification System
+  url: https://www.michigan.gov/dtmb/-/media/Project/Websites/dtmb/Procurement/Contracts/013/200000000304.pdf
+  sha256: 366eeb6e08b5ee860fceed692678ef174bb84e63efe5efce34197c4a9d0e7350
+  bytes: 2821466
+  pages: 225
+  words: 68295
+  outcome: read
+- order: 20
+  contract: MA190000000242
+  vendor: ALTARUM INSTITUTE
+  agency: DTMB
+  description: Michigan Disease Surveillance System (MDSS)
+  url: https://www.michigan.gov/dtmb/-/media/Project/Websites/dtmb/Procurement/Contracts/008/190000000242.pdf
+  sha256: 8b6bd21f61a7ad4e56e3ea7bd0f6b5d772b5a9df6b901477ce11f6fe738f785e
+  bytes: 4065392
+  pages: 273
+  words: 63621
+  outcome: read
+- order: 21
+  contract: MA071B3200042C
+  vendor: ACCELA COM
+  agency: DTMB
+  description: Construction Code Software
+  url: https://www.michigan.gov/dtmb/-/media/Project/Websites/dtmb/Procurement/Contracts/MiDEAL-Media/004/071B3200042.pdf
+  sha256: 62b10fed2a1d8efdcda7a1549085ac0dc494ed273fcdb916420641abfdec3531
+  bytes: 25118076
+  pages: 1050
+  words: 282782
+  outcome: read
+- order: 22
+  contract: MA210000001620
+  vendor: NV5 Geospatial, Inc.
+  agency: DTMB
+  description: CONFLATION OF ATTRIBUTES FROM EXISTING NHD DATA TO THE NEW ELEVATION DERIVED HYDROGRAPHY FEATURES
+  url: https://www.michigan.gov/dtmb/-/media/Project/Websites/dtmb/Procurement/Contracts/MiDEAL-Media/002/210000001620.pdf
+  sha256: 264b72df65d9b567463ea770e584e9ee1c9a1a0c85e90011fae0471eabd512ab
+  bytes: 3786703
+  pages: 85
+  words: 33604
+  outcome: read
+- order: 23
+  contract: MA250000000616
+  vendor: KEYSTONE SYSTEMS, INC
+  agency: DTMB
+  description: Braille and Talking Book Library Management Software
+  url: https://www.michigan.gov/dtmb/-/media/Project/Websites/dtmb/Procurement/Contracts/021/250000000616.pdf
+  sha256: d1a344c84d7d539cdc4e0c53c1c778af846036119419a374dd750b3ac962aefa
+  bytes: 1860151
+  pages: 121
+  words: 39639
+  outcome: read
+- order: 24
+  contract: MA260000000889
+  vendor: Infosys Public Services, Inc.
+  agency: DTMB
+  description: Prevailing Wage System
+  url: https://www.michigan.gov/dtmb/-/media/Project/Websites/dtmb/Procurement/Contracts/MiDEAL/002/260000000889.pdf
+  sha256: f709ea883dd9c5cfb1aab6bf1d366f325167256b0c50e9f3a0442f21692fe73c
+  bytes: 955353
+  pages: 105
+  words: 32522
+  outcome: read
+- order: 25
+  contract: MA071B5500090C
+  vendor: WellSky Corporation
+  agency: DTMB
+  description: Electronic Medical Records (EMR) system,
+  url: https://www.michigan.gov/dtmb/-/media/Project/Websites/dtmb/Procurement/Contracts/MiDEAL-Media/006/5500090.pdf
+  sha256: aa84082fb734b7203cdd82630bcfa27f68bade4b41b6445fa8b88efd396378f1
+  bytes: 3748814
+  pages: 321
+  words: 93133
+  outcome: read
+- order: 26
+  contract: MA250000000201
+  vendor: IMAGETREND LLC
+  agency: DTMB
+  description: EMS Repository & Systems of Care Registry
+  url: https://www.michigan.gov/dtmb/-/media/Project/Websites/dtmb/Procurement/Contracts/020/250000000201.pdf
+  sha256: 05f580a5cfef35723cc56b70624f8d0c96e204bbe995994468531afc2b539776
+  bytes: 1172496
+  pages: 143
+  words: 41941
+  outcome: read
+- order: 27
+  contract: MA240000000805
+  vendor: RICOH USA INC
+  agency: DTMB
+  description: File Analytics Software
+  url: https://www.michigan.gov/dtmb/-/media/Project/Websites/dtmb/Procurement/Contracts/020/240000000805.pdf
+  sha256: 0e03387c0ab5d64f08ffc6d0842537c479894a2d9187192b7af0fc398834ba0c
+  bytes: 2163224
+  pages: 106
+  words: 29281
+  outcome: read
+- order: 28
+  contract: MA230000000648
+  vendor: GIVE EM A BRAKE SAFETY
+  agency: MDOT
+  description: Crash Cushion System, SLED TL-3
+  url: https://www.michigan.gov/mdot/-/media/Project/Websites/MDOT/Business/Contracts/2023/230000000648.pdf
+  sha256: ea0d37627137ea0ac54148684b2830a51e83c28b2840874ebe5c9f85f9cd0321
+  bytes: 1184280
+  pages: 29
+  words: 9454
+  outcome: read
+- order: 29
+  contract: MA220000001341
+  vendor: EBP US, Inc
+  agency: DTMB
+  description: MULTI-MODAL ECONOMIC BENEFIT ANALYSIS SOFTWARE
+  url: https://www.michigan.gov/dtmb/-/media/Project/Websites/dtmb/Procurement/Contracts/014/220000001341.pdf
+  sha256: 4b33b03d8201e1436012d9a97370477c94cd64d6f2e38d11f45d6f9d40a989b0
+  bytes: 2088992
+  pages: 146
+  words: 52269
+  outcome: read
+- order: 30
+  contract: MA260000000965
+  vendor: Armedia, LLC
+  agency: DTMB
+  description: Enterprise FOIA System
+  url: https://www.michigan.gov/dtmb/-/media/Project/Websites/dtmb/Procurement/Contracts/MiDEAL/002/260000000965.pdf
+  sha256: 54cefc24a299336c5d48a503e39863923397946bf682ebd099be7fa9abecc276
+  bytes: 3244096
+  pages: 137
+  words: 49855
+  outcome: read
+- order: 31
+  contract: MA260000000308
+  vendor: Ardoq Inc
+  agency: DTMB
+  description: Enterprise Architecture Tool Software
+  url: https://www.michigan.gov/dtmb/-/media/Project/Websites/dtmb/Procurement/Contracts/FS/001/260000000308.pdf
+  sha256: c0416aeebc8181a22737f043159bd9b9d1e14cab5b59a72f1d4da83861c204f9
+  bytes: 763587
+  pages: 79
+  words: 30272
+  outcome: read
+- order: 32
+  contract: MA071B7700117C
+  vendor: Liberty Vote USA Inc.
+  agency: DTMB
+  description: Voting System Hardware, Firmware, Software and Ser
+  url: https://www.michigan.gov/dtmb/-/media/Project/Websites/dtmb/Procurement/Contracts/MiDEAL-Media/008/7700117.pdf
+  sha256: 7f7682be3cf03bc62514d4520d08417587c00ef51efca042f5313284cc1d2913
+  bytes: 15696093
+  pages: 329
+  words: 103156
+  outcome: read
+- order: 33
+  contract: MA071B1300067C
+  vendor: CENTURION CARES INC
+  agency: DTMB
+  description: Michigan Automated Response Voice Interactive Network (MARVIN) and Interactive Voice Response (IVR) System
+    Maintenance and Support
+  url: https://www.michigan.gov/dtmb/-/media/Project/Websites/dtmb/Procurement/Contracts/010/1300067.pdf
+  sha256: c22c1adc710f4499996a0c51a83f3e64af1c6c53c7a4d605a0b119d6c5c04343
+  bytes: 7426584
+  pages: 219
+  words: 70569
+  outcome: read
+- order: 34
+  contract: MA220000000637
+  vendor: Olaes Enterprises, Inc
+  agency: DNR
+  description: Bob Ross, Inc. Licensed Image T-Shirts
+  url: https://www.michigan.gov/dtmb/-/media/Project/Websites/dtmb/Procurement/Contracts/012/220000000637.pdf
+  sha256: f2926ea20a5becb832fcdd71846910c3d427acbb629b3fa17b8b312102d3b2a2
+  bytes: 531752
+  pages: 35
+  words: 13056
+  outcome: read

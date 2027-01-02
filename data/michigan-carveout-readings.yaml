@@ -1,0 +1,1604 @@
+what: 'the liabilities Michigan''s capped software and systems contracts take out of the contractor''s cap, read under the
+  fixed rubric: named cases and a count for one buyer at one date. Not a rate for the market, and no figure in the index
+  moves'
+rubric: references/michigan-carveout-rubric.md
+frame: the contracts data/michigan-cap-readings.yaml classes capped
+read: '2027-01-02'
+readers: one reading by a model reader of the clause the script prints; no second reader
+counts:
+  contracts: 129
+  in_scope:
+    contracts: 121
+    'yes': 104
+    'no': 16
+    not-found: 1
+    out:
+      ip: 47
+      indemnity: 59
+      injury-property: 31
+      data: 31
+      misconduct: 55
+      other: 40
+    own_cap:
+      ip: 4
+      indemnity: 11
+      injury-property: 0
+      data: 28
+      misconduct: 1
+      other: 0
+  out_of_scope:
+    contracts: 8
+    'yes': 7
+    'no': 1
+    not-found: 0
+    out:
+      ip: 3
+      indemnity: 5
+      injury-property: 5
+      data: 4
+      misconduct: 4
+      other: 2
+    own_cap:
+      ip: 0
+      indemnity: 0
+      injury-property: 0
+      data: 0
+      misconduct: 0
+      other: 0
+contracts:
+- contract: MA071B1300065C
+  vendor: STARLIMS CORPORATION
+  scope: in
+  exceptions: 'yes'
+  heads:
+    ip: out
+    injury-property: out
+    other: out
+  quote: The foregoing limitation of liability does not apply to claims for infringement of United States patent, copyright,
+    trademarks or trade secrets; to claims for personal injury or damage to property caused by the gross negligence or willful
+    misconduct of the Contractor; to claims covered by other specific provisions of this Contract calling for liquidated
+    damages; or to court costs or attorney’s fees awarded by a court in addition to damages after litigation based on this
+    Contract.
+  note: 'other: liquidated damages, court costs and attorney''s fees; injury and property damage only where caused by gross
+    negligence or wilful misconduct'
+- contract: MA071B1300067C
+  vendor: CENTURION CARES INC
+  scope: in
+  exceptions: 'yes'
+  heads:
+    misconduct: out
+  quote: 19.3 Exceptions. Subsections (a) (Disclaimer of Damages) and (b) (Limitation of Liability) above, will not apply
+    to damages arising from either party’s recklessness, bad faith, or intentional misconduct.
+- contract: MA071B1300071C
+  vendor: IBM CORPORATION
+  scope: in
+  exceptions: 'yes'
+  heads:
+    ip: out
+    injury-property: out
+    other: out
+  quote: The foregoing limitation of liability does not apply to claims for infringement of United States patent, copyright,
+    trademarks or trade secrets; to claims for personal injury or damage to property caused by the gross negligence or willful
+    misconduct of the Contractor; to claims covered by other specific provisions of this Contract calling for liquidated
+    damages; or to court costs or attorney’s fees awarded by a court in addition to damages after litigation based on this
+    Contract.
+  note: 'other: liquidated damages, court costs and attorney''s fees; injury and property damage only where caused by gross
+    negligence or wilful misconduct'
+- contract: MA071B1300080C
+  vendor: Precisely Software Incorporated
+  scope: in
+  exceptions: 'yes'
+  heads:
+    ip: out
+    injury-property: out
+    other: out
+  quote: The foregoing limitation of liability does not apply to claims for infringement of United States patent, copyright,
+    trademarks or trade secrets; to claims for personal injury or damage to property caused by the gross negligence or willful
+    misconduct of the Contractor; to claims covered by other specific provisions of this Contract calling for liquidated
+    damages; or to court costs or attorney’s fees awarded by a court in addition to damages after litigation based on this
+    Contract.
+  note: 'other: liquidated damages, court costs and attorney''s fees; injury and property damage only where caused by gross
+    negligence or wilful misconduct'
+- contract: MA071B1300107C
+  vendor: SYBASE INC
+  scope: in
+  exceptions: not-found
+  note: two columns of text are run together in the file
+- contract: MA071B1300128C
+  vendor: Cotiviti, Inc
+  scope: in
+  exceptions: 'yes'
+  heads:
+    ip: out
+    injury-property: out
+    other: out
+  quote: The foregoing limitation of liability does not apply to claims for infringement of United States patent, copyright,
+    trademarks or trade secrets; to claims for personal injury or damage to property caused by the gross negligence or willful
+    misconduct of the Contractor; to claims covered by other specific provisions of this Contract calling for liquidated
+    damages; or to court costs or attorney’s fees awarded by a court in addition to damages after litigation based on this
+    Contract.
+  note: 'other: liquidated damages, court costs and attorney''s fees; injury and property damage only where caused by gross
+    negligence or wilful misconduct'
+- contract: MA071B1300154C
+  vendor: The Computer Solution Company of Virgini
+  scope: in
+  exceptions: 'yes'
+  heads:
+    ip: out
+    data: out
+    misconduct: out
+  quote: '(a) Exceptions. Section 18.3 (Contractor’s Limitation of Liability) above, will not apply to: (i) Contractor’s
+    obligation to indemnify under Section 16.1(b) of this Contract (Intellectual Property Right indemnification); and (ii)
+    any loss or claim related to the loss of corruption of the State’s data caused by the Software or access to the State’s
+    system by Contractor; and (iii) damages arising from Contractor’s recklessness, bad faith, or intentional misconduct.'
+- contract: MA071B1300170C
+  vendor: SAP PUBLIC SERVICES, INC
+  scope: in
+  exceptions: 'yes'
+  heads:
+    data: out
+  quote: EXCEPT FOR DAMAGES RESULTING FROM UNAUTHORIZED USE OR DISCLOSURE OF PROPRIETARY INFORMATION
+- contract: MA071B1300355C
+  vendor: FIRST DATABANK, INC.
+  scope: in
+  exceptions: 'yes'
+  heads:
+    indemnity: out
+  quote: EXCEPT FOR FIRST DATABANK’S INDEMNIFICATION OBLIGATIONS SET FORTH IN SECTION 8 OF THIS AGREEMENT
+- contract: MA071B1300367C
+  vendor: FAST ENTERPRISES LLC
+  scope: in
+  exceptions: 'yes'
+  heads:
+    ip: out
+    injury-property: out
+    other: out
+  quote: The foregoing limitation of liability does not apply to claims for infringement of United States patent, copyright,
+    trademarks or trade secrets; to claims for personal injury or damage to property caused by the gross negligence or willful
+    misconduct of the Contractor; to claims covered by other specific provisions of this Contract calling for liquidated
+    damages; or to court costs or attorney’s fees awarded by a court in addition to damages after litigation based on this
+    Contract.
+  note: 'other: liquidated damages, court costs and attorney''s fees; injury and property damage only where caused by gross
+    negligence or wilful misconduct'
+- contract: MA071B2200046C
+  vendor: Datix USA Inc
+  scope: in
+  exceptions: 'yes'
+  heads:
+    indemnity: out
+  quote: (other than for indemnification obligations provided in this Agreement)
+- contract: MA071B2200100C
+  vendor: EMPHASYS COMPUTER SOLUTIONS, INC.
+  scope: in
+  exceptions: 'yes'
+  heads:
+    ip: out
+    injury-property: out
+    other: out
+  quote: The foregoing limitation of liability does not apply to claims for infringement of United States patent, copyright,
+    trademarks or trade secrets; to claims for personal injury or damage to property caused by the gross negligence or willful
+    misconduct of the Contractor; to claims covered by other specific provisions of this Contract calling for liquidated
+    damages; or to court costs or attorney’s fees awarded by a court in addition to damages after litigation based on this
+    Contract.
+  note: 'other: liquidated damages, court costs and attorney''s fees; injury and property damage only where caused by gross
+    negligence or wilful misconduct'
+- contract: MA071B2200116C
+  vendor: IDENTISYS INCORPORATED
+  scope: in
+  exceptions: 'yes'
+  heads:
+    ip: out
+    injury-property: out
+    other: out
+  quote: This limitation of liability does not apply to claims for infringement of United States patent, copyright, trademark
+    or trade secrets; to claims for personal injury or damage to property caused by the gross negligence or willful misconduct
+    of the Contractor; to claims covered by other specific provisions of this Contract calling for liquidated damages; or
+    to court costs or attorneys’ fees awarded by a court in addition to damages after litigation based on this Contract.
+  note: 'other: liquidated damages, court costs and attorney''s fees; injury and property damage only where caused by gross
+    negligence or wilful misconduct'
+- contract: MA071B2200257C
+  vendor: UNISYS CORPORATION
+  scope: in
+  exceptions: 'yes'
+  heads:
+    ip: out
+    injury-property: out
+    other: out
+  quote: 'The foregoing limitation of liability does not apply to (i)except as expressly provided otherwise in the indemnification
+    provisions, amounts for which Unisys indemnifies the State pursuant to its Unisys indemnification obligations under
+    this Contract for claims for: (a) infringement of United States patent, copyright, trademarks or trade secrets; or (b)
+    claims for personal injury or damage to tangible property caused by the gross negligence or willful misconduct a party
+    ; (ii) to claims covered by other specific provisions of this Contract calling for liquidated damages; or (iii) to court
+    costs or attorney’s fees awarded by a court in addition to damages after litigation based on this Contract.'
+  note: 'other: liquidated damages, court costs and attorney''s fees; injury and property damage only where caused by gross
+    negligence or wilful misconduct'
+- contract: MA071B2200299C
+  vendor: CUSTOMER EXPRESSIONS CORP.
+  scope: in
+  exceptions: 'yes'
+  heads:
+    ip: out
+    injury-property: out
+    other: out
+  quote: The foregoing limitation of liability does not apply to claims for infringement of United States patent, copyright,
+    trademarks or trade secrets; to claims for personal injury or damage to property caused by the gross negligence or willful
+    misconduct of the Contractor; to claims covered by other specific provisions of this Contract calling for liquidated
+    damages; or to court costs or attorney’s fees awarded by a court in addition to damages after litigation based on this
+    Contract.
+  note: 'other: liquidated damages, court costs and attorney''s fees; injury and property damage only where caused by gross
+    negligence or wilful misconduct'
+- contract: MA071B3200034C
+  vendor: NICE inContact
+  scope: in
+  exceptions: 'yes'
+  heads:
+    ip: out
+    injury-property: out
+    data: out
+  quote: 2.221.2 THIS LIMITATION IN SECTION 2.221.1 SHALL NOT APPLY TO A) THE CONTRACTOR’S INDEMNIFICATION OBLIGATIONS UNDER
+    SECTION 2.144 ABOVE, RELATING TO THIRD PARTY CLAIMS FOR INFRINGEMENT OF UNITED STATES PATENT, COPYRIGHT, TRADEMARK OR
+    TRADE SECRETS; B) TO THE CONTRACTOR’S INDEMNIFICATION OBLIGATIONS UNDER SECTION 2.141 ABOVE RELATING TO THIRD PARTY
+    CLAIMS FOR PERSONAL INJURY OR DAMAGE TO REAL OR TANGIBLE PROPERTY CAUSED BY THE NEGLIGENCE OR TORTIOUS ACTS OF THE CONTRACTOR;
+    OR C) FOR DAMAGES OCCASIONED BY THE BREACH BY EITHER PARTY, OF ITS OBLIGATIONS OF CONFIDENTIALITY UNDER SECTION 2.100
+    ABOVE.
+  note: injury and property damage as the indemnity for third-party claims; data is either party's breach of confidentiality
+- contract: MA071B3200042C
+  vendor: ACCELA COM
+  scope: in
+  exceptions: 'yes'
+  heads:
+    ip: out
+    misconduct: out
+    injury-property: out
+    data: own-cap
+  quote: '(c) Exceptions. Subsections 14(c) (Limitation of Liability) above, will not apply to: (i) Fees awarded to or settled
+    with a claimant under Section 13.2 for violations of IP and their attorney fees; (ii) Damages arising from either party’s
+    recklessness, bad faith or intentional misconduct; (iii) death or personal injury resulting from the negligent acts
+    or omissions by Contractor, and (iv) Contractor’s obligations under Section 9 of this Contract (Loss or Compromise of
+    State Data, provided that any such liability under the subclause 14(c)(iv) in the aggregate shall be limited to $20,000,000.'
+  note: 'data: $20,000,000 in the aggregate'
+- contract: MA071B3200052C
+  vendor: NETSMART TECHNOLOGIES, INC.
+  scope: in
+  exceptions: 'yes'
+  heads:
+    ip: out
+    injury-property: out
+    other: out
+  quote: 'The foregoing limitation of liability does not apply to claims for infringement of United States patent, copyright,
+    trademarks or trade secrets; to claims for personal injury or damage to property caused by the gross 149 CONTRACT #071B3200052
+    negligence or willful misconduct of the Contractor; or to court costs or reasonable attorney’s fees awarded by a court
+    in addition to damages after litigation based on this Contract.'
+  note: 'other: court costs and attorney''s fees; injury and property damage only where caused by gross negligence or wilful
+    misconduct'
+- contract: MA071B3200068C
+  vendor: COMPUTER PROJECTS OF ILLINOIS, INC.
+  scope: in
+  exceptions: 'yes'
+  heads:
+    indemnity: out
+    ip: out
+    data: out
+  quote: EXCEPT FOR CONTRACTOR’S INDEMNIFICATION, INFRINGEMENT AND STATE DATA OBLIGATIONS
+- contract: MA071B4300065C
+  vendor: ACCUITY
+  scope: in
+  exceptions: 'yes'
+  heads:
+    ip: out
+    injury-property: out
+    other: out
+  quote: The foregoing limitation of liability does not apply to claims for infringement of United States patent, copyright,
+    trademarks or trade secrets; to claims for personal injury or damage to property caused by the gross negligence or willful
+    misconduct of the Contractor; to claims covered by other specific provisions of this Contract calling for liquidated
+    damages; or to court costs or attorneys' fees awarded by a court in addition to damages after litigation based on this
+    Contract.
+  note: 'other: liquidated damages, court costs and attorney''s fees; injury and property damage only where caused by gross
+    negligence or wilful misconduct'
+- contract: MA071B4300127C
+  vendor: DXC Technology Services LLC
+  scope: in
+  exceptions: 'yes'
+  heads:
+    ip: out
+    injury-property: out
+    other: out
+  quote: The foregoing limitation of liability does not apply to claims for infringement of United States patent, copyright,
+    trademarks or trade secrets; to claims for personal injury or damage to property caused by the gross negligence or willful
+    misconduct of the Contractor; to claims covered by other specific provisions of this Contract calling for liquidated
+    damages; or to court costs or attorney’s fees awarded by a court in addition to damages after litigation based on this
+    Contract.
+  note: 'other: liquidated damages, court costs and attorney''s fees; injury and property damage only where caused by gross
+    negligence or wilful misconduct'
+- contract: MA071B4300137C
+  vendor: CGI TECHNOLOGIES AND SOLUTIONS INC
+  scope: in
+  exceptions: 'yes'
+  heads:
+    ip: out
+    injury-property: out
+    other: out
+  quote: The foregoing limitation of liability does not apply to Contractor’s indemnification obligations under Section
+    2.144 with regard to claims for infringement of United States patent, copyright, trademarks or trade secrets; Contractor’s
+    indemnification obligations under Section 2.141 with respect to claims for personal injury or damage to tangible property
+    caused by the gross negligence or willful misconduct of the Contractor; or to court costs or attorneys' fees awarded
+    by a court in addition to damages after litigation based on this Agreement.
+  note: 'other: court costs and attorney''s fees; injury and property damage only where caused by gross negligence or wilful
+    misconduct'
+- contract: MA071B4300141C
+  vendor: THERMO ELECTRON CORPORATION
+  scope: in
+  exceptions: 'no'
+- contract: MA071B4300149C
+  vendor: ORACLE AMERICA INC
+  scope: in
+  exceptions: 'no'
+- contract: MA071B5500011C
+  vendor: AT&T Enterprises, LLC
+  scope: in
+  exceptions: 'yes'
+  heads:
+    indemnity: out
+    injury-property: out
+  quote: 'NOTWITHSTANDING ANYTHING TO THE CONTRARY CONTAINED HEREIN, THE EXCLUSIONS AND LIMITATIONS OF LIABILITY CONTAINED
+    IN THIS SECTION SHALL NOT APPLY TO: (i) THE STATE’S FAILURE TO PAY FEES DUE AND OWING HEREUNDER; (ii) CONTRACTOR’S INDEMNIFICATION
+    OBLIGATIONS UNDER THIS CONTRACT; OR (iii) PERSONAL INJURY, INCLUDING DEATH, AND DAMAGE TO TANGIBLE PERSONAL PROPERTY
+    CAUSED BY THE WILFUL OR INTENTIONAL ACTS OF A PARTY OR ITS EMPLOYEES OR SUBCONTRACTORS.'
+  note: injury and property damage only where caused by wilful or intentional acts
+- contract: MA071B5500056C
+  vendor: CORNERSTONE ON DEMAND INC
+  scope: in
+  exceptions: 'no'
+- contract: MA071B5500090C
+  vendor: WellSky Corporation
+  scope: in
+  exceptions: 'yes'
+  heads:
+    ip: out
+    injury-property: out
+    other: out
+  quote: This limitation of liability does not apply to claims for infringement of United States patent, copyright, trademark
+    or trade secrets; to claims for personal injury or damage to property caused by the gross negligence or willful misconduct
+    of the Contractor; or to court costs or attorneys' fees awarded by a court in addition to damages after litigation based
+    on this Contract.
+  note: 'other: court costs and attorney''s fees; injury and property damage only where caused by gross negligence or wilful
+    misconduct'
+- contract: MA071B5500113C
+  vendor: DELOITTE CONSULTING LLP
+  scope: in
+  exceptions: 'yes'
+  heads:
+    indemnity: out
+    data: own-cap
+    misconduct: out
+  quote: 'Exceptions. Subsections (a) (Disclaimer of Damages) and (b) (Limitation of Liability) above, shall not apply to:
+    (i) Contractor’s obligation to indemnify under Section 18.1 of this Contract; (ii) Contractor’s obligations under Section
+    21.5 of this Contract (Compromise of State Data), subject to the Security Breach Indemnity Cap; and (iii) damages arising
+    from either party’s recklessness, bad faith, or intentional misconduct.'
+  note: 'data: ''the Security Breach Indemnity Cap'', set elsewhere in the contract'
+- contract: MA071B6600011C
+  vendor: TYLER TECHNOLOGIES INC
+  scope: in
+  exceptions: 'yes'
+  heads:
+    indemnity: out
+  quote: Sections 14(a) and 14(b) shall not apply to Contractor’s indemnification obligations under Section 13.
+- contract: MA071B6600080C
+  vendor: SWITCH, LTD
+  scope: in
+  exceptions: 'yes'
+  heads:
+    indemnity: out
+    misconduct: out
+    data: out
+    ip: out
+    other: out
+  quote: '18.3 Exceptions to Exclusions and Limitations of Liability. The exclusions and limitations of liability set forth
+    in Sections 18.1 and 18.2 will not apply with respect to Claims or Losses that are the subject of any indemnification
+    obligations under the Contract or to exclude or limit the recovery of any direct damages attributable to any of the
+    following: (i) intentional torts, willful misconduct (including intentional breach of contract), unlawful conduct, or
+    gross negligence of or by a Party (or an entity or person for whom a Party is responsible); (ii) a breach of a Party’s
+    material obligations under the Contract’s confidentiality and data security and protection provisions; (iii) a Party’s
+    intentional misappropriation or intentional infringement of the other Party’s Intellectual Property Rights; (iv) a Party’s
+    violation of applicable Law; or (v) Contractor’s cessation or abandonment of any Services without providing Disengagement
+    Assistance substantially in accordance with the Contract.'
+  note: 'ip only where intentional; other: violation of law, and abandoning the services without disengagement assistance'
+- contract: MA071B6600108C
+  vendor: CARAHSOFT TECHNOLOGY CORP.
+  scope: in
+  exceptions: 'yes'
+  heads:
+    ip: out
+    indemnity: out
+  quote: Excluding breaches of intellectual property rights and indemnification obligations
+- contract: MA071B7700014C
+  vendor: NORTHPOINTE, INC.
+  scope: in
+  exceptions: 'yes'
+  heads:
+    indemnity: own-cap
+    data: own-cap
+  quote: '(c) Sections 9 (a) and 9 (b), above, shall not apply to: (i) Contractor’s indemnification obligations under Section
+    8 of this Contract, which shall be capped at $5 million; or to (ii) Contractor’s State Data obligations, which shall
+    be subject to the cap outlined in Section 6.5.'
+  note: 'indemnity: $5 million; data: the cap of another section'
+- contract: MA071B7700117C
+  vendor: Liberty Vote USA Inc.
+  scope: in
+  exceptions: 'no'
+- contract: MA071B7700120C
+  vendor: ELECTION SYSTEMS & SOFTWARE INC
+  scope: in
+  exceptions: 'no'
+- contract: MA071B7700121C
+  vendor: FAST ENTERPRISES LLC
+  scope: in
+  exceptions: 'no'
+- contract: MA071B7700122C
+  vendor: Idemia Identity & Security USA LLC
+  scope: in
+  exceptions: 'no'
+- contract: MA071B7700128C
+  vendor: HART INTERCIVIC, INC.
+  scope: in
+  exceptions: 'no'
+- contract: MA071B7700141C
+  vendor: CONDUENT STATE & LOCAL SOLUTIONS, INC.
+  scope: in
+  exceptions: 'no'
+- contract: MA071B7700175C
+  vendor: FAST ENTERPRISES LLC
+  scope: in
+  exceptions: 'no'
+- contract: MA071B7700201C
+  vendor: FLEXERA SOFTWARE LLC
+  scope: in
+  exceptions: 'yes'
+  heads:
+    indemnity: own-cap
+    ip: own-cap
+  quote: DAMAGES AND EXPENSES ARISING PURSUANT TO ITS INDEMNIFICATION OBLIGATIONS UNDER THIS AGREEMENT AND ANY CLAIMS OF
+    INFRINGEMENT ARISING HEREUNDER SHALL NOT EXCEED THREE MILLION DOLLARS ($3,000,000) 10.2.2. EXCEPT AS SET FORTH IN SECTION
+    10.2.1 ABOVE
+  note: 'indemnity and ip: $3,000,000'
+- contract: MA071B7700208C
+  vendor: KELMAR ASSOCIATES, LLC
+  scope: in
+  exceptions: 'yes'
+  heads:
+    ip: out
+  quote: EXCEPT FOR ANY INFRINGEMENT, MISAPPROPRIATION, OR OTHER VIOLATION OF ANY INTELLECTUAL PROPERTY RIGHT OR OTHER RIGHT
+    OF ANY THIRD PARTY
+- contract: MA071B9200170C
+  vendor: AGILE FLEET, INC.
+  scope: in
+  exceptions: 'yes'
+  heads:
+    ip: out
+    injury-property: out
+    other: out
+  quote: The foregoing limitation of liability shall not apply to claims for infringement of United States patent, copyright,
+    trademarks or trade secrets; to claims for personal injury or damage to property caused by the gross negligence or willful
+    misconduct of the Contractor; to claims covered by other specific provisions of this Contract calling for liquidated
+    damages; or to court costs or attorney’s fees awarded by a court in addition to damages after litigation based on this
+    Contract.
+  note: 'other: liquidated damages, court costs and attorney''s fees; injury and property damage only where caused by gross
+    negligence or wilful misconduct'
+- contract: MA180000000010
+  vendor: ACRO SERVICE CORP
+  scope: in
+  exceptions: 'yes'
+  heads:
+    indemnity: out
+    data: own-cap
+    misconduct: out
+  quote: '(c) Exceptions. Subsections 21(a) (Disclaimer of Damages) and 21(b) (Limitation of Liability) above, shall not
+    apply to: (i) Contractor’s obligation to indemnify under Section 19.1 (b) and (c) of this Contract; (ii) Contractor’s
+    obligations under Section 22.3 of this Contract (Loss or Compromise of State Data) in respect of which liability shall
+    not exceed $2 million; and (iii) damages to the extent caused by either party’s recklessness, bad faith, or intentional
+    misconduct.'
+  note: 'data: $2 million; the indemnity is two limbs of it'
+- contract: MA180000000163
+  vendor: JP MORGAN CHASE BANK NA
+  scope: out
+  exceptions: 'yes'
+  heads:
+    injury-property: out
+    ip: out
+    other: out
+  quote: The foregoing limitation of liability for failure to exercise ordinary care under this Contract does not apply
+    to claims for personal injury or damage to property caused by the gross negligence or willful misconduct of the Contractor;
+    to claims covered by other specific provisions of this Contract calling for liquidated damages; Contractor’s obligations
+    related to infringement; court costs or attorney’s fees awarded by a court in addition to damages after litigation based
+    on this Contract; or to returns, overdrafts fees, dishonored items or charge backs incurred by the Contractor as a result
+    of the State’s failure to comply with applicable law, rules of clearinghouse networks, or funds transfer systems.
+  note: 'other: liquidated damages, court costs and attorney''s fees, and bank charges the State causes; injury and property
+    damage only where caused by gross negligence or wilful misconduct'
+- contract: MA180000000238
+  vendor: REVVITY HEALTH SCIENCES INC
+  scope: in
+  exceptions: 'yes'
+  heads:
+    ip: out
+    injury-property: out
+    other: out
+  quote: This limitation of liability does not apply to claims for infringement of United States patent, copyright, trademark
+    or trade secrets; to claims for personal injury or damage to property caused by the gross negligence or willful misconduct
+    of the Contractor; or to court costs or attorney’s fees awarded by a court in addition to damages after litigation based
+    on this Contract.
+  note: 'other: court costs and attorney''s fees; injury and property damage only where caused by gross negligence or wilful
+    misconduct'
+- contract: MA180000000255
+  vendor: EMPHASYS COMPUTER SOLUTIONS, INC.
+  scope: in
+  exceptions: 'yes'
+  heads:
+    ip: out
+    injury-property: out
+    other: out
+  quote: The foregoing limitation of liability shall not apply to claims for infringement of United States patent, copyright,
+    trademarks or trade secrets; to claims for personal injury or damage to property caused by the gross negligence or willful
+    misconduct of the Contractor; to claims covered by other specific provisions of this Contract calling for liquidated
+    damages; or to court costs or attorney’s fees awarded by a court in addition to damages after litigation based on this
+    Contract.
+  note: 'other: liquidated damages, court costs and attorney''s fees; injury and property damage only where caused by gross
+    negligence or wilful misconduct'
+- contract: MA180000000323
+  vendor: DMT SOLUTIONS GLOBAL CORPORATION
+  scope: in
+  exceptions: 'yes'
+  heads:
+    data: out
+    indemnity: out
+  quote: THE FOREGOING MAXIMUM LIABILITY SET FORTH IN SECTION 24.2 DOES NOT APPLY TO STATE’S BREACH OF SECTION 2 (USE OF
+    LICENSED PRODUCTS) OF SCHEDULE C, SECTION 5 (GENERAL USE RESTRICTIONS) OF SCHEDULE C, OR CONTRACTOR’S OBLIGATIONS IN
+    SECTION 17.2 WITH RESPECT TO STATE DATA OR CONTRACTOR’S INDEMNIFICATION OBLIGATIONS SET FORTH IN THIS CONTRACT.
+- contract: MA180000000463
+  vendor: GRAYBAR ELECTRIC CO INC
+  scope: out
+  exceptions: 'no'
+- contract: MA180000000572
+  vendor: SAS INSTITUTE INC
+  scope: in
+  exceptions: 'yes'
+  heads:
+    misconduct: out
+    indemnity: out
+    data: own-cap
+  quote: '(ii) Exception: Contractor’s Limitation of Liability shall not apply to Contractor’s obligations with respect
+    to damages arising from Contractor’s recklessness, bad faith, or intentional misconduct. (iii) Exception: Contractor’s
+    Limitation of Liability shall not apply to Contractor’s indemnification obligations set forth in Section 9.1(b). (iv)
+    Solely with respect to a breach of Contractor’s obligations with respect to the loss of State Data contemplated by Section
+    5.4, Contractor’s aggregate liability to the State, regardless of the form of action, whether in contract, tort, negligence,
+    strict liability, or by statute or otherwise, for all claims shall not exceed Seven Million Five Hundred Thousand Dollars
+    ($7,500,000).'
+  note: 'data: $7,500,000'
+- contract: MA180000000650
+  vendor: Granicus LLC
+  scope: in
+  exceptions: 'yes'
+  heads:
+    ip: out
+    data: out
+    misconduct: out
+  quote: '26.3 Exceptions. Subsections (26.1) (Disclaimer of Damages) and (26.2) (Limitation of Liability) above, shall
+    not apply to: (i) Contractor’s obligation to indemnify for infringement under Section 24 of this Contract; (ii) Contractor’s
+    obligations under Section 17.3 of this Contract (Compromise of State Data); and (iii) damages arising from either party’s
+    recklessness, bad faith, or intentional misconduct.'
+- contract: MA180000000802
+  vendor: Clinisys, Inc.
+  scope: in
+  exceptions: 'yes'
+  heads:
+    ip: own-cap
+  quote: EXCEPT FOR INFRINGEMENT INDEMNIFICATION OBLIGATIONS, FOR WHICH THE MAXIMUM LIABILITY SHALL BE FIVE HUNDRED THOUSAND
+    DOLLARS
+  note: 'ip: $500,000, which may be less than the general cap'
+- contract: MA180000000806
+  vendor: Rego Consulting Corporation
+  scope: in
+  exceptions: 'yes'
+  heads:
+    indemnity: out
+    misconduct: out
+    other: out
+  quote: '(c) Exceptions. Subsections (a) (Disclaimer of Damages) and (b) (Limitation of Liability) above, shall not apply
+    to: (i) Contractor’s obligation to indemnify under Section 13.1 of this Contract; (ii) any loss or claim to the extent
+    the loss or claim is covered by a policy of insurance maintained, or required by this Contract to be maintained, by
+    Contractor; and (iii) damages arising from either party’s recklessness, bad faith, or intentional misconduct.'
+  note: 'other: losses covered by insurance the contractor keeps or must keep'
+- contract: MA180000001122
+  vendor: EMPHASYS COMPUTER SOLUTIONS, INC.
+  scope: in
+  exceptions: 'yes'
+  heads:
+    ip: out
+  quote: (b) Contractor’s limitation of liability set forth in Subsection (a) above shall not apply to Contractor’s indemnification
+    obligations with respect to claims of infringement of Intellectual Property Rights.
+- contract: MA180000001143
+  vendor: Granicus, LLC
+  scope: in
+  exceptions: 'yes'
+  heads:
+    injury-property: out
+    misconduct: out
+    indemnity: own-cap
+  quote: 'Except for liability arising from: (i) death or personal injury caused by negligence, (ii) willful misconduct,
+    (iii) misrepresentation, (iv) fees due for CSDC’s indemnification obligations in Section 18, or (v) fees due for Services
+    provided, the maximum aggregate liability of each party to the other party and its owners, personnel, affiliates, licensors,
+    suppliers and subcontractors in connection with the subject matter of the Agreement or any Order shall not in the aggregate
+    exceed the total amount of fees paid or payable by Purchaser to CSDC for the twelve months immediately preceding the
+    event(s) that gave rise to the claim. CSDC’s entire liability to Purchaser arising from CSDC’s indemnification obligations
+    in Section 18 shall not exceed two (2) times fees paid or payable during the initial term of the Agreement.'
+  note: 'indemnity: twice the fees of the initial term; misconduct includes misrepresentation; injury only where caused
+    by negligence'
+- contract: MA180000001293
+  vendor: HOV SERVICES INC
+  scope: out
+  exceptions: 'yes'
+  heads:
+    ip: out
+    injury-property: out
+    other: out
+  quote: The foregoing limitation of liability does not apply to claims for infringement of United States patent, copyright,
+    trademarks or trade secrets; to claims for personal injury or damage to property caused by the gross negligence or willful
+    misconduct of the Contractor; to claims covered by other specific provisions of this Contract calling for liquidated
+    damages; or to court costs or attorney’s fees awarded by a court in addition to damages after litigation based on this
+    Contract.
+  note: 'other: liquidated damages, court costs and attorney''s fees; injury and property damage only where caused by gross
+    negligence or wilful misconduct'
+- contract: MA190000000318
+  vendor: Mason, Bruce & Girard, Inc.
+  scope: in
+  exceptions: 'yes'
+  heads:
+    indemnity: out
+    data: out
+  quote: EXCEPT FOR CONTRACTOR'S INDEMNIFICATION OBLIGATIONS UNDER SECTION 26.1(b) AND OBLIGATIONS RELATED TO THE LOSS OF
+    STATE DATA IN SECTION 19.3
+  note: the indemnity is one limb of it
+- contract: MA190000000393
+  vendor: AXON ENTERPRISE INC
+  scope: in
+  exceptions: 'yes'
+  heads:
+    indemnity: own-cap
+    data: own-cap
+  quote: (C) NOTWITHSTANDING ANYTHING TO THE CONTRARY, CONTRACTOR’S CUMULATIVE LIABILITY FOR DAMAGES SET FORTH UNDER SECTION
+    9.5 (LOSS OR COMPROMISE OF DATA) AND SECTION 13.1 (GENERAL INDEMNIFICATION) SHALL NOT EXCEED $10,000,000, (D) SUBSECTIONS
+    14(A),(B), AND (C), ABOVE, WILL NOT APPLY TO CONTRACTOR’S OBLIGATIONS TO INDEMNIFY THE STATE UNDER SECTIONS 13.2 AND
+    13.3.
+  note: 'data and the general indemnity: $10,000,000 together; two other indemnities have no cap'
+- contract: MA190000000697
+  vendor: YoungWilliams, Inc.
+  scope: in
+  exceptions: 'yes'
+  heads:
+    injury-property: out
+    misconduct: out
+    indemnity: out
+    other: out
+  quote: 'The foregoing limitation shall not apply to: (a) claims for physical damage to real or tangible property, (b)
+    claims arising from reckless or intentional misconduct, (c) amounts due or obligations under a clause (regardless of
+    how named) providing for liquidated damages, or if such a clause is ruled unenforceable as a penalty, (d) amounts due
+    or obligations under Indemnification clauses, or (e) amounts due or obligations under a clause imposing a duty to defend
+    or indemnify.'
+  note: 'other: liquidated damages; property damage only, not injury'
+- contract: MA190000001014
+  vendor: LexisNexis Coplogic Solutions
+  scope: in
+  exceptions: 'yes'
+  heads:
+    injury-property: out
+    misconduct: out
+  quote: The foregoing limitations of liability shall not apply to Contractor’s indemnification obligation for third party
+    claims arising out of any bodily injury, death, or damage to real or tangible personal property occurring wholly or
+    in part due to action or inaction by Contractor as set forth in subsection 27.1(e) or any claims, actions, damages,
+    liabilities or fines relating to or arising from Contractor’s gross negligence or willful misconduct.
+  note: injury and property damage as the indemnity for third-party claims
+- contract: MA190000001415
+  vendor: GCR INC
+  scope: in
+  exceptions: 'yes'
+  heads:
+    indemnity: out
+    data: out
+    misconduct: out
+    other: out
+  quote: '(c) Exceptions. Subsections (a) (Disclaimer of Damages) and (b) (Limitation of Liability) above, will not apply
+    to: (i) Contractor’s obligation to indemnify under Section 14.1 and Section 14.2 of this Contract; (ii) Contractor’s
+    obligations under Section 10.5 of this Contract (Compromise of State Data); (iii) any loss or claim to the extent the
+    loss or claim is covered by a policy of insurance maintained, or required by this Contract to be maintained, by Contractor;
+    and (iv) damages arising from either party’s recklessness, bad faith, or intentional misconduct.'
+  note: 'other: losses covered by insurance the contractor keeps or must keep'
+- contract: MA190000001544
+  vendor: MOTOROLA SOLUTIONS INC
+  scope: in
+  exceptions: 'yes'
+  heads:
+    indemnity: out
+    misconduct: out
+    other: out
+  quote: '(c) Exceptions. Subsections (a) (Disclaimer of Damages) and (b) (Limitation of Liability) above, will not apply
+    to: (i) Contractor’s obligation to indemnify under Sections 33 and 34 of this Contract; (ii) any loss or claim to the
+    extent the loss or claim is covered by a policy of insurance maintained, or required by this Contract to be maintained,
+    by Contractor; and (iii) damages arising from either party’s recklessness, bad faith, or intentional misconduct.'
+  note: 'other: losses covered by insurance the contractor keeps or must keep'
+- contract: MA200000000009
+  vendor: Peraton Inc.
+  scope: in
+  exceptions: 'yes'
+  heads:
+    ip: out
+    injury-property: out
+    other: out
+  quote: The foregoing limitation of liability does not apply to 20 claims for infringement of United States patent, copyright,
+    trademarks or trade secrets; to claims for personal injury or damage to property caused by the gross negligence or willful
+    misconduct of the Contractor; to claims covered by other specific provisions of this Contract calling for liquidated
+    damages; or to court costs or attorney’s fees awarded by a court in addition to damages after litigation based on this
+    Contract.
+  note: 'other: liquidated damages, court costs and attorney''s fees; injury and property damage only where caused by gross
+    negligence or wilful misconduct'
+- contract: MA200000000040
+  vendor: MICHIGAN ASSOCIATION OF INTERMEDIATE SCHOOL ADMIN
+  scope: in
+  exceptions: 'yes'
+  heads:
+    indemnity: own-cap
+  quote: '(c) Exceptions. Subsections (a) (Disclaimer of Damages) and (b) (Limitation of Liability) above, will not apply
+    to: (i) Contractor’s obligation to indemnify under Section 20 of this Contract; provided, however, that Contractor’s
+    total aggregate liability under Section 20 for indemnity shall not exceed $3,000,000.'
+  note: 'indemnity: $3,000,000'
+- contract: MA200000000799
+  vendor: BS&A Intermediate LLC
+  scope: in
+  exceptions: 'yes'
+  heads:
+    indemnity: own-cap
+  quote: EXCEPT FOR CONTRACTOR’S INDEMNIFICATION OBLIGATIONS, IN NO EVENT WILL THE CONTRACTOR’S AGGREGATE LIABILITY TO THE
+    STATE UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION, WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY
+    OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES
+    SPECIFIED IN THE STATEMENT OF WORK. CONTRACTOR’S INDEMNIFICATION OBLIGATIONS UNDER THIS CONTRACT WILL NOT EXCEED 1.5
+    TIMES THE MAXIMUM AMOUNT OF FEES SPECIFIED IN THE STATEMENT OF WORK.
+  note: 'indemnity: 1.5 times the fees of the statement of work'
+- contract: MA210000000128
+  vendor: A J BOGGS & COMPANY
+  scope: in
+  exceptions: 'yes'
+  heads:
+    ip: out
+    data: out
+    misconduct: out
+    other: out
+  quote: '(a) Exceptions. Section 28.3 (Contractor’s Limitation of Liability) above, will not apply to: (i) Contractor’s
+    obligation to indemnify under Section 26.1(b) of this Contract (Intellectual Property Right indemnification); (ii) Contractor’s
+    obligations under Section 19.3 (Loss or Compromise of Data) except to the extent such loss or compromise of State Data
+    was caused by the Microsoft Great Plains software; (iii) any loss or claim to the extent the loss or claim is covered
+    by a policy of insurance maintained, or required by this Contract to be maintained, by Contractor; and (iv) damages
+    arising from Contractor’s recklessness, bad faith, or intentional misconduct.'
+  note: 'other: losses covered by insurance the contractor keeps or must keep; data except where a named third party''s
+    software caused the loss'
+- contract: MA210000000403
+  vendor: SURVEYMONKEY INC
+  scope: in
+  exceptions: 'yes'
+  heads:
+    data: own-cap
+    misconduct: out
+    injury-property: out
+    ip: out
+    other: out
+  quote: NOTWITHSTANDING THE FOREGOING, EACH PARTY'S TOTAL AGGREGATE LIABILITY ARISING OUT OF OR IN CONNECTION WITH THIS
+    AGREEMENT FOR ALL CLAIMS RELATED TO A PARTY'S BREACH OF ITS OBLIGATIONS UNDER SECTION 7 ("SECURITY AND PRIVACY") AND
+    SECTION 9 ("CONFIDENTIALITY") ABOVE SHALL NOT EXCEED TWO (2) TIMES THE AMOUNT OF FEES ACTUALLY PAID BY THE CUSTOMER
+    UNDER THIS AGREEMENT DURING SurveyMonkey Master Services Agreement Page6 THE TWELVE (12) MONTHS PRIOR TO THE EVENT GIVING
+    RISE TO THE LIABILITY ("ENHANCED CAP"). THE GENERAL CAP AND ENHANCED CAP WILL NOT APPLY TO LIABILITY FOR (A) FRAUD OR
+    WILFUL MISCONDUCT, (B) DEATH OR PERSONAL INJURY, (C) INFRINGEMENT OF A THIRD PARTY'S INTELLECTUAL PROPERTY RIGHTS, (D)
+    CUSTOMER'S OBLIGATION TO PAY ANY UNDISPUTED FEES OR INVOICES UNDER THIS AGREEMENT, OR (E) CLAIMS UNDER SECTION 11.2.
+  note: 'data: twice the fees of twelve months; other: claims under a section the clause cites by number'
+- contract: MA210000000511
+  vendor: DELOITTE CONSULTING LLP
+  scope: in
+  exceptions: 'yes'
+  heads:
+    indemnity: out
+    data: own-cap
+    misconduct: out
+  quote: '1.3 Exceptions. Subsections (a) (Disclaimer of Damages) and (b) (Limitation of Liability) above, will not apply
+    to: (i) Contractor’s obligation to indemnify under Section 17 of this Contract; (ii) Contractor’s obligations under
+    Section 19(c) of this Contract (Loss or Compromise of State Data), provided however that liability for violations of
+    Section 19(c) shall be subject to a separate Security Breach Indemnification Cap set forth below, which limitation shall
+    be excluded from any calculation of the amount specified in Section 18(b) above; and (iii) damages arising from either
+    party’s recklessness, bad faith, or intentional misconduct.'
+  note: 'data: ''a separate Security Breach Indemnification Cap'', set below the clause'
+- contract: MA210000000604
+  vendor: DELOITTE CONSULTING LLP
+  scope: in
+  exceptions: 'no'
+- contract: MA210000000680
+  vendor: T-Mobile USA, Inc.
+  scope: in
+  exceptions: 'yes'
+  heads:
+    indemnity: out
+  quote: Exceptions. Subsections (a) (Disclaimer of Damages) and (b) (Limitation of Liability) above shall not apply to
+    Contractor’s obligation to indemnify under this Contract.
+- contract: MA210000000686
+  vendor: RECDIVIZ INC
+  scope: in
+  exceptions: 'no'
+- contract: MA210000000896
+  vendor: E F JOHNSON COMPANY
+  scope: in
+  exceptions: 'yes'
+  heads:
+    indemnity: out
+  quote: EXCEPT FOR CONTRACTOR’S INDEMNIFICATION OBLIGATIONS,
+- contract: MA210000000897
+  vendor: L3Harris Technologies, Inc.
+  scope: in
+  exceptions: 'yes'
+  heads:
+    indemnity: out
+  quote: EXCEPT FOR CONTRACTOR’S INDEMNIFICATION OBLIGATIONS,
+- contract: MA210000001002
+  vendor: HTC GLOBAL SERVICES INC
+  scope: in
+  exceptions: 'yes'
+  heads:
+    indemnity: out
+    data: out
+    misconduct: out
+    other: out
+  quote: 'Exceptions. Subsections (a) (Disclaimer of Damages) and (b) (Limitation of Liability) above, will not apply to:
+    (i) Contractor’s obligation to indemnify under Section 17 of this Contract; (ii) Contractor’s obligations under Section
+    20 of this Contract (Loss or Compromise of State Data); (iii) any loss or claim to the extent the loss or claim is covered
+    by a policy of insurance to the limit that is required by this Contract; and (iv) damages arising from either party’s
+    recklessness or intentional misconduct.'
+  note: 'other: losses covered by insurance the contractor keeps or must keep'
+- contract: MA210000001333
+  vendor: CISCO SYSTEMS INC
+  scope: in
+  exceptions: 'yes'
+  heads:
+    indemnity: out
+    data: own-cap
+  quote: 'c. Exceptions. Subsections (a) (Disclaimer of Damages) and (b) (Limitation of Liability) above shall not apply
+    to: i. Contractor’s obligations under Section 26 of this Contract; and ii. The parties agree that for claims related
+    to Contractor’s obligations under Section 29(d) of this Agreement, Contractor agrees to a per incident cap on liability
+    of $5,000,000.00 (five million dollars). The cumulative aggregate cap on liability for all claims arising under Section
+    29(d) under this Agreement shall not exceed $15,000,000.00 (fifteen million dollars) during the term of the Agreement.'
+  note: 'data: $5,000,000 an incident and $15,000,000 in all'
+- contract: MA210000001450
+  vendor: Origami Risk LLC
+  scope: in
+  exceptions: 'yes'
+  heads:
+    data: own-cap
+    indemnity: out
+    misconduct: out
+  quote: 'Notwithstanding the foregoing, Contractor’s liability for breaches of Sections 10.5 (Loss or Compromise of Data),
+    11 (Confidentiality), or 12 (Security) shall not exceed an amount equal to three times the payments actually made to
+    Contractor during the 12 months preceding the date on which any claim is made against Contractor. (d) Exceptions. Subsections
+    (a) (Disclaimer of Damages), (b) (State’s Limitation of Liability) and (c) (Contractor’s Limitation of Liability) above,
+    will not apply to: (i) Contractor’s obligation to indemnify under Section 14 of this Contract; and (ii) damages arising
+    from either party’s recklessness, bad faith, or intentional misconduct.'
+  note: 'data: three times the payments of twelve months'
+- contract: MA210000001499
+  vendor: MIOVISION TECHNOLOGIES INCORPORATED
+  scope: in
+  exceptions: 'no'
+- contract: MA220000000043
+  vendor: HAWORTH INC
+  scope: out
+  exceptions: 'yes'
+  heads:
+    indemnity: out
+  quote: a. Exceptions. Limitation of Liability and Disclaimer of Damages, above, shall not apply to Contractor’s obligation
+    to indemnify the State as provided in Section 32 General Indemnification.
+- contract: MA220000000401
+  vendor: Omnibond Systems LLC
+  scope: in
+  exceptions: 'yes'
+  heads:
+    data: out
+    indemnity: out
+    misconduct: out
+  quote: THE LIMITATIONS OF LIABILITY SET FORTH IN THIS SECTION 19.3 DO NOT APPLY TO ANY LIABILITY OF CONTRACTOR ARISING
+    OUT OF OR RELATED TO CONTRACTOR’S OBLIGATIONS RELATED TO STATE DATA, INDEMNIFICATION OF THE STATE; AND/OR ANY ACTS OF
+    GROSS NEGLIGENCE OR WILLFUL MISCONDUCT OF CONTRACTOR (TO INCLUDE ANY EMPLOYEE, SUBCONTRACTOR OR AGENT THEREOF).
+- contract: MA220000001056
+  vendor: INFORMATIX INCORPORATED
+  scope: in
+  exceptions: 'yes'
+  heads:
+    indemnity: out
+    data: out
+    misconduct: out
+  quote: 'c. Exceptions. Sections 34(a) (Disclaimer of Damages) and 34(b) (Limitation of Liability) above will not apply
+    to: (i) Contractor’s obligation to indemnify under the terms of this Contract; (ii) Contractor’s obligations related
+    to the loss or compromise of State Data under the terms of this Contract; and (iii) damages arising from Contractor’s
+    recklessness, bad faith, or intentional misconduct.'
+- contract: MA220000001065
+  vendor: IBM CORPORATION
+  scope: in
+  exceptions: 'yes'
+  heads:
+    indemnity: out
+    data: own-cap
+    ip: out
+  quote: 'b. The following amounts are not subject to the above cap: i) third party payments and the cost to defend referred
+    to in the paragraph below; ii) IBM’s obligations under Sections 3(e)(c) and 3(e)(d) of this CSA (Loss of Compromise
+    of Data) which instead shall be governed by Section 8(e) below; ii) damages that cannot be limited under applicable
+    law; iii) either party’s infringement of the other party’s intellectual property rights; iv) charges owed to IBM under
+    the Agreement; v) damages arising out of either party’s breach of a third party’s intellectual property rights.'
+  note: 'data: governed by another section; the indemnity is third-party payments and the cost to defend'
+- contract: MA220000001161
+  vendor: ACCENTURE LLP
+  scope: in
+  exceptions: 'yes'
+  heads:
+    indemnity: out
+    misconduct: out
+  quote: '19.3 Exceptions. Subsections (a) (Disclaimer of Damages) and (b) (Limitation of Liability) above, will not apply
+    to: (i) Contractor’s obligation to indemnify under this Contract; and (ii) damages arising from either party’s recklessness,
+    bad faith, or intentional misconduct.'
+- contract: MA220000001209
+  vendor: STATE OF RHODE ISLAND
+  scope: in
+  exceptions: 'yes'
+  heads:
+    data: out
+    ip: out
+    indemnity: out
+    misconduct: out
+  quote: THE LIMITATIONS OF RHODE ISLAND’S LIABILITY SET FORTH IN THIS SECTION DO NOT APPLY TO RHODE ISLAND’S, OR RHODE
+    ISLAND CONTRACTOR’S, CONTRACTUAL OBLIGATIONS 21 RELATED TO MICHIGAN DATA, INFRINGEMENT, AND/OR INDEMNIFICATION; NOR
+    WILL ANY SUCH LIMITATION OF LIABILITY APPLY TO ANY ACTS OF GROSS NEGLIGENCE, AND/OR WILLFUL MISCONDUCT OF RHODE ISLAND
+    OR RHODE ISLAND CONTRACTOR (TO INCLUDE ANY EMPLOYEE, SUBCONTRACTOR OR AGENT THEREOF).
+- contract: MA220000001445
+  vendor: eScholar LLC
+  scope: in
+  exceptions: 'yes'
+  heads:
+    indemnity: out
+    misconduct: out
+    data: own-cap
+  quote: '19.5 Section 19.3 shall not apply to: (i) Contractor’s obligations to indemnify under sections 17.1 (b), (c),
+    and (d) of this Contract; and (ii) Damages arising from Contractor’s gross negligence or intentional misconduct. 19.6
+    In relation to Contractor’s obligations related to Section 21.5 of this Contract (Loss or Compromise of State Data),
+    the limitation of liability under clause 19.3 (a) shall be $10 million instead of $2 million.'
+  note: 'data: $10 million'
+- contract: MA230000000003
+  vendor: Escape Velocity Holdings, Inc
+  scope: in
+  exceptions: 'yes'
+  heads:
+    indemnity: out
+    ip: out
+    injury-property: out
+    data: out
+  quote: THE FOREGOING LIMITATION SHALL NOT APPLY TO CONTRACTOR’S INDEMNIFICATION OBLIGATIONS UNDER THE CONTRACT OR TO CLAIMS
+    FOR INFRINGEMENT OF A U.S. PATENT, COPYRIGHT, TRADEMARK OR TRADE SECRET OR TO CLAIMS FOR DEATH, BODILY INJURY OR TANGIBLE
+    PROPERTY DAMAGE CAUSED BY THE GROSSLY NEGLIGENT OR MORE CULPABLE ACT OR OMISSION OF CONTRACTOR, OR TO CONTRACTOR’S STATE
+    DATA OBLIGATIONS UNDER THE CONTRACT.
+  note: injury and property damage only where caused by gross negligence or worse
+- contract: MA230000000005
+  vendor: LCPTRACKER, INC.
+  scope: in
+  exceptions: 'yes'
+  heads:
+    data: own-cap
+    misconduct: out
+    indemnity: own-cap
+  quote: '19.3 Exceptions. Subsections (19.2) (Limitation of Liability) above, will not apply to: (i) Contractor’s obligations
+    under this Contract (Loss or Compromise of State Data); and (iii) damages arising from either party’s gross negligence
+    or intentional misconduct. 19.4 In the event of a Loss of State Data, Contractor’s aggregate total Liability will be
+    limited to $3,000,000 per data breach event. In the case of an indemnification claim as described in Section 18.2, Contractors
+    total aggregate Liability will be limited to $2,000,000.'
+  note: 'data: $3,000,000 a breach; indemnity: $2,000,000'
+- contract: MA230000000093
+  vendor: GARTNER, INC
+  scope: out
+  exceptions: 'yes'
+  heads:
+    indemnity: out
+    data: out
+    injury-property: out
+    misconduct: out
+  quote: Except as provided herein with respect to any indemnity provision for third party claims, breach of confidentiality,
+    breach of security, death, bodily injury, damage to property, gross negligence, willful misconduct or as otherwise prohibited
+    by applicable law or regulation
+- contract: MA230000000094
+  vendor: Info-Tech Research Group Inc.
+  scope: out
+  exceptions: 'yes'
+  heads:
+    indemnity: out
+    data: out
+    injury-property: out
+    misconduct: out
+  quote: Except as provided herein with respect to any indemnity provision, breach of confidentiality, breach of security,
+    death, bodily injury, damage to property, gross negligence, willful misconduct or as otherwise prohibited by applicable
+    law or regulation
+- contract: MA230000000095
+  vendor: INTERNATIONAL CONSULTING ACQUISITION CORP
+  scope: out
+  exceptions: 'yes'
+  heads:
+    indemnity: out
+    data: out
+    injury-property: out
+    misconduct: out
+  quote: Except as provided herein with respect to any indemnity provision, breach of confidentiality, breach of security,
+    death, bodily injury, damage to property, gross negligence, willful misconduct or as otherwise prohibited by applicable
+    law or regulation
+- contract: MA230000000146
+  vendor: LEGAL FILES SOFTWARE INC
+  scope: in
+  exceptions: 'no'
+- contract: MA230000000251
+  vendor: Catalis Regulatory & Compliance
+  scope: in
+  exceptions: 'yes'
+  heads:
+    data: own-cap
+    ip: own-cap
+    indemnity: own-cap
+    misconduct: own-cap
+  quote: 19.4 THE LIMITATIONS OF LIABILITY SET FORTH IN SECTIONS 19.2 and 19.3 DO NOT APPLY TO CONTRACTOR’S CONTRACTUAL
+    OBLIGATIONS RELATED TO STATE DATA, INFRINGEMENT, AND/OR INDEMNIFICATION; NOR WILL ANY SUCH LIMITATION OF LIABILITY APPLY
+    TO ANY ACTS OF GROSS NEGLIGENCE, AND/OR WILLFUL MISCONDUCT OF CONTRACTOR (TO INCLUDE ANY EMPLOYEE, SUBCONTRACTOR OR
+    AGENT THEREOF EXCEPT THAT CONTRACTOR’S AGGREGATE LIABILITY TO THE STATE FOR THESE CLAIMS WILL NOT EXCEED THE ACTUAL
+    COST OF ANY CREDIT MONITORING SERVICES REQUIRED UNDER THE TERMS OF THIS CONTRACT OR $5, 000,000.00, WHICHEVER AMOUNT
+    IS HIGHER.
+  note: 'all four: the greater of the cost of credit monitoring and $5,000,000'
+- contract: MA230000000396
+  vendor: PARSONS TRANSPORTATION GROUP INC OF MICHIGAN
+  scope: in
+  exceptions: 'yes'
+  heads:
+    data: out
+    ip: out
+    indemnity: out
+    misconduct: out
+  quote: THE LIMITATIONS OF LIABILITY SET FORTH IN THIS SECTION DO NOT APPLY TO CONTRACTOR’S CONTRACTUAL OBLIGATIONS RELATED
+    TO STATE DATA, INFRINGEMENT, AND/OR INDEMNIFICATION; NOR WILL ANY SUCH LIMITATION OF LIABILITY APPLY TO ANY ACTS OF
+    GROSS NEGLIGENCE, AND/OR WILLFUL MISCONDUCT OF CONTRACTOR (TO INCLUDE ANY EMPLOYEE, SUBCONTRACTOR OR AGENT THEREOF).
+- contract: MA230000000574
+  vendor: NATIONAL STUDENT CLEARINGHOUSE
+  scope: in
+  exceptions: 'yes'
+  heads:
+    data: out
+    ip: out
+    indemnity: out
+    misconduct: out
+  quote: THE CONTRACTOR’S LIMITATIONS OF LIABILITY SET FORTH IN THIS SECTION DO NOT APPLY TO CONTRACTOR’S CONTRACTUAL OBLIGATIONS
+    RELATED TO STATE DATA, INFRINGEMENT, AND/OR INDEMNIFICATION; NOR WILL ANY SUCH LIMITATION OF LIABILITY APPLY TO ANY
+    ACTS OF GROSS NEGLIGENCE, AND/OR WILLFUL MISCONDUCT OF CONTRACTOR (TO INCLUDE ANY EMPLOYEE, SUBCONTRACTOR OR AGENT THEREOF).
+- contract: MA230000000666
+  vendor: Go Grants, LLC
+  scope: in
+  exceptions: 'yes'
+  heads:
+    data: out
+    ip: out
+    indemnity: out
+    misconduct: out
+  quote: NOTWITHSTANDING ANYTHING ELSE SET FORTH HEREIN, THE LIMITATIONS OF CONTRACTOR LIABILITY SET FORTH IN THIS SUBSECTION
+    19(c) DO NOT APPLY TO CONTRACTOR’S CONTRACTUAL OBLIGATIONS RELATED TO STATE DATA, INFRINGEMENT, AND/OR INDEMNIFICATION;
+    NOR WILL ANY SUCH LIMITATION OF LIABILITY APPLY TO ANY ACTS OF GROSS NEGLIGENCE, AND/OR WILLFUL MISCONDUCT OF CONTRACTOR
+    (TO INCLUDE ANY EMPLOYEE, SUBCONTRACTOR, SERVICE PROVIDER, OR AGENT THEREOF PROVIDING SERVICES UNDER THE TERMS OF THIS
+    CONTRACT).
+- contract: MA230000000732
+  vendor: BENTLEY SYSTEMS INCORPORATED
+  scope: in
+  exceptions: 'no'
+- contract: MA230000000845
+  vendor: MICHIGAN INTERACTIVE LLC
+  scope: in
+  exceptions: 'yes'
+  heads:
+    data: own-cap
+    ip: out
+    indemnity: out
+    misconduct: out
+    other: out
+  quote: 'PROVIDED, HOWEVER, CONTRACTOR’S AGGREGATE LIABILITY TO THE STATE FOR CLAIMS RELATED TO CONTRACTOR’S OBLIGATIONS
+    REGARDING STATE DATA UNDER SECTION 21 (INCLUDING INDEMNIFICATION UNDER 21.5) SHALL NOT EXCEED TWO TIMES THE ORDINARY
+    LIABILITY CAP (THE “SECURITY SUPER CAP”). 19.4 Contractor’s Limitation of Liability in Section 19.3 shall not apply
+    to: 19.4.1 Contractor’s obligations related to intellectual property indemnification in Section 17.1(b) and intellectual
+    property infringement under this Contract; 19.4.2 Contractor’s obligation of indemnification set forth in Section 17.1(c);
+    19.4.3 any loss or claim to the extent the loss or claim is covered by a policy of insurance required by this Contract
+    to be maintained by Contractor; and 19.4.4 damages arising from Contractor’s (to include any of its employees, agents,
+    or subcontractors) fraud or intentional misconduct.'
+  note: 'data: twice the general cap; other: losses covered by insurance the contractor keeps or must keep; the indemnity
+    is one limb of it'
+- contract: MA230000001239
+  vendor: Quest Analytics L.L.C.
+  scope: in
+  exceptions: 'yes'
+  heads:
+    indemnity: out
+    data: out
+    misconduct: out
+  quote: '19.3 Exceptions. 19.1 (Disclaimer of Damages) and 19.2 (Limitation of Liability) above, will not apply to: (i)
+    Contractor’s obligation to indemnify under Section 17_of this Contract; (ii) Contractor’s obligations under Section
+    21.5 of this Contract (Loss or Compromise of State Data); and (iii) damages arising from either party’s recklessness,
+    bad faith, or intentional misconduct.'
+- contract: MA230000001291
+  vendor: Kapsch TrafficCom USA, Inc.
+  scope: in
+  exceptions: 'yes'
+  heads:
+    data: out
+    ip: out
+    indemnity: out
+    misconduct: out
+  quote: THE LIMITATIONS OF LIABILITY SET FORTH IN THIS SECTION DO NOT APPLY TO CONTRACTOR’S CONTRACTUAL OBLIGATIONS RELATED
+    TO, STATE DATA, INFRINGEMENT, AND/OR INDEMNIFICATION; NOR WILL ANY SUCH LIMITATION OF LIABILITY APPLY TOANY ACTS OF
+    GROSS NEGLIGENCE, AND/OR WILLFUL MISCONDUCT OF CONTRACTOR (TO INCLUDE ANY EMPLOYEE, SUBCONTRACTOR OR AGENT THEREOF).
+- contract: MA230000001416
+  vendor: STG Magenta Aggregator LP
+  scope: in
+  exceptions: 'yes'
+  heads:
+    ip: out
+    injury-property: out
+    indemnity: out
+    other: out
+  quote: THE FOREGOING LIMITATION OF LIABILITY DOES NOT APPLY TO CLAIMS FOR INFRINGEMENT OF UNITED STATES PATENT, COPYRIGHT,
+    TRADEMARK OR TRADE SECRETS; TO CLAIMS FOR BODILY PERSONAL INJURY OR TANGIBLE PROPERTY DAMAGE CAUSED BY GROSS NEGLIGENCE
+    OR WILFULL MISCONDUCT OF THE CONTRACTOR; TO CLAIMS COVERED BY OTHER SPECIFIC PROVISIONS OF THIS CONTRACT CALLING FOR
+    LIQUIDATED DAMAGES; OR TO INDEMNIFICATION OBLIGATIONS, COURT COSTS OR ATTORNEY’ FEES AWARDED BY A COURT IN ADDITION
+    TO DAMAGES AFTER LITIGATION BASED ON THIS CONTRACT.
+  note: 'other: liquidated damages, court costs and attorney''s fees; injury and property damage only where caused by gross
+    negligence or wilful misconduct'
+- contract: MA230000001678
+  vendor: KISM LLC
+  scope: in
+  exceptions: 'no'
+- contract: MA230000001705
+  vendor: Leeds Precision Instruments, Inc.
+  scope: in
+  exceptions: 'yes'
+  heads:
+    indemnity: out
+  quote: excluding the amount of any liability arising under section 17.
+  note: section 17 is the indemnity
+- contract: MA230000001706
+  vendor: Information Services Corporation
+  scope: in
+  exceptions: 'yes'
+  heads:
+    indemnity: out
+    data: out
+    misconduct: out
+    other: out
+  quote: 19.4 The limitation of liability set forth in subsection 19.3 does not apply to (i) Contractor’s obligation to
+    indemnify under this Contract; (ii) Contractor’s obligations under this Contract pertaining to Loss or Compromise of
+    State Data, (iii) any loss or claim to the extent the loss or claim is covered by a policy of insurance maintained,
+    or required by this Contract to be maintained, by Contractor; and (iv) damages arising from Contractor’s gross negligence
+    or intentional misconduct.
+  note: 'other: losses covered by insurance the contractor keeps or must keep'
+- contract: MA240000000036
+  vendor: CenturyLink Communications, LLC
+  scope: in
+  exceptions: 'yes'
+  heads:
+    ip: out
+    injury-property: out
+    misconduct: out
+    data: own-cap
+  quote: 'THE LIMITATIONS OF LIABILITY SET FORTH IN THIS SUBSECTION 30(B) DO NOT APPLY TO CONTRACTOR’S CONTRACTUAL OBLIGATIONS
+    RELATED TO INTELLECTUAL PROPERTY INFRINGEMENT INDEMNIFICATION, AND/OR GENERAL INDEMNIFICATION FOR PERSONAL INJURY, DEATH,
+    OR TANGIBLE PROPERTY DAMAGE; NOR WILL ANY SUCH LIMITATIONS OF LIABILITY APPLY TO ANY ACTS OF GROSS NEGLIGENCE, AND/OR
+    WILLFUL MISCONDUCT OF CONTRACTOR (TO INCLUDE ANY EMPLOYEE, SUBCONTRACTOR OR AGENT THEREOF). HOWEVER, NOTWITHSTANDING
+    THE FOREGOING, CONTRACTOR’S LIABILITY TO THE STATE FOR ANY CLAIMS OR LIABILITIES BASED ON ANY OF CONTRACTOR’S CONTRACTUAL
+    OBLIGATIONS RELATED TO STATE DATA WILL NOT EXCEED THE LESSER OF: 1) AN AMOUNT EQUAL TO 10 TIMES THE AMOUNT PAID BY STATE
+    UNDER THE CONTRACT, OR 2) $150M.'
+  note: 'data: the lesser of ten times the amount paid and $150 million; injury and property damage as the general indemnity
+    for them'
+- contract: MA240000000645
+  vendor: SecurityScorecard, Inc.
+  scope: in
+  exceptions: 'yes'
+  heads:
+    data: out
+    ip: out
+    indemnity: out
+    misconduct: out
+  quote: THE LIMITATIONS OF LIABILITY SET FORTH IN THIS SECTION 19 DO NOT APPLY TO CONTRACTOR’S CONTRACTUAL OBLIGATIONS
+    RELATED TO STATE DATA, INFRINGEMENT, AND/OR INDEMNIFICATION; NOR WILL ANY SUCH LIMITATION OF LIABILITY APPLY TO ANY
+    ACTS OF GROSS NEGLIGENCE, AND/OR WILLFUL MISCONDUCT OF CONTRACTOR (TO INCLUDE ANY EMPLOYEE, SUBCONTRACTOR OR AGENT THEREOF).
+- contract: MA240000000646
+  vendor: EarthSoft Inc.
+  scope: in
+  exceptions: 'yes'
+  heads:
+    data: out
+    ip: out
+    indemnity: out
+    misconduct: out
+  quote: THE LIMITATIONS OF LIABILITY SET FORTH IN THIS SECTION 19.3 DO NOT APPLY TO CONTRACTOR’S CONTRACTUAL OBLIGATIONS
+    RELATED TO STATE DATA, INFRINGEMENT, AND/OR INDEMNIFICATION; NOR WILL ANY SUCH LIMITATION OF LIABILITY APPLY TO ANY
+    ACTS OF GROSS NEGLIGENCE, AND/OR WILLFUL MISCONDUCT OF CONTRACTOR (TO INCLUDE ANY EMPLOYEE, SUBCONTRACTOR OR AGENT THEREOF).
+- contract: MA240000001157
+  vendor: Fast LP
+  scope: in
+  exceptions: 'yes'
+  heads:
+    indemnity: out
+    data: out
+    misconduct: out
+  quote: '19.4 Exceptions. Section 19, Subsections (a) 19.1 (Disclaimer of Damages) and (b) 19.3 (Contractor’s Limitation
+    of Liability) above, will not apply to: (i) Contractor’s obligation to indemnify under Sections 17, 18, or 46 of this
+    Contract; (ii) Contractor’s obligations under Section 21 of this Contract (Loss or Compromise of State Data); or (iii)
+    damages arising from either party’s recklessness, bad faith, or intentional misconduct.'
+- contract: MA250000000009
+  vendor: CourtAlert.com, Inc.
+  scope: in
+  exceptions: 'yes'
+  heads:
+    indemnity: out
+  quote: THE LIMITATIONS OF LIABILITY SET FORTH IN THIS SECTION 19.3 DO NOT APPLY TO CONTRACTOR’S INDEMNIFICATION OBLIGATION
+    UNDER SECTION 17.1(b).
+  note: one limb of the indemnity
+- contract: MA250000000015
+  vendor: TYLER TECHNOLOGIES INC
+  scope: in
+  exceptions: 'yes'
+  heads:
+    data: own-cap
+    indemnity: out
+    misconduct: out
+    other: out
+  quote: 'HOWEVER, NOTWITHSTANDING THE FOREGOING, CONTRACTOR’S LIABILITY TO STATE FOR ANY CLAIMS OR LIABILITIES BASED ON
+    CONTRACTOR’S BREACH OF SECTION 21.5, LOSS OR COMPROMISE OF STATE DATA, WILL NOT EXCEED SIX TIMES THE ANNUAL SAAS FEES
+    PAYABLE UNDER THIS CONTRACT AT THE RATE PAYABLE DURING THE ANNUAL TERM IN WHICH THE CLAIM AROSE. 19.3 Exceptions. Subsections
+    (a) (Disclaimer of Damages) and (b) (Limitation of Liability) above, will not apply to: (i) Contractor’s obligation
+    to indemnify under this Contract; (ii) damages arising from either party’s bad faith or intentional misconduct; and
+    (iii) amounts due or obligations under this Contract (regardless of how named) providing for liquidated damages.'
+  note: 'data: six times the annual fees; other: liquidated damages'
+- contract: MA250000000088
+  vendor: PYRAMID SOLUTIONS INC
+  scope: in
+  exceptions: 'yes'
+  heads:
+    indemnity: out
+    data: out
+  quote: '19.4 Exceptions. The above Limitation of Liability and Disclaimer of Damages above, will not apply to: (i) Contractor’s
+    obligation to indemnify under this Contract; and (ii) Contractor’s obligations under Section 21 of this Contract (Loss
+    or Compromise of State Data).'
+- contract: MA250000000156
+  vendor: EVERBRIDGE, INC.
+  scope: in
+  exceptions: 'yes'
+  heads:
+    indemnity: out
+  quote: Except for its indemnification obligations under Section 17
+- contract: MA250000000723
+  vendor: ACCENTURE LLP
+  scope: out
+  exceptions: 'yes'
+  heads:
+    data: out
+    ip: out
+    indemnity: out
+    misconduct: out
+  quote: CONTRACTOR’S CONTRACTUAL OBLIGATIONS RELATED TO STATE DATA, INFRINGEMENT, AND/OR INDEMNIFICATION; NOR WILL ANY
+    SUCH LIMITATION OF LIABILITY APPLY TO ANY ACTS OF GROSS NEGLIGENCE, AND/OR WILLFUL MISCONDUCT OF CONTRACTOR (TO INCLUDE
+    ANY EMPLOYEE, SUBCONTRACTOR OR AGENT THEREOF).
+  note: 'the sentence opens just before the passage: ''the limitations of liability set forth in this subsection do not
+    apply to'''
+- contract: MA250000000943
+  vendor: AMERICAN ASSOC OF MOTOR VEHICLE ADM
+  scope: in
+  exceptions: 'yes'
+  heads:
+    data: own-cap
+    ip: own-cap
+    misconduct: out
+  quote: 'a. Exceptions. The Limitation of Liability and Disclaimer of Damages above, shall not apply to the following (collectively
+    “Super Cap Claims”): 1. Contractor’s obligations under Sections 37 (Non-disclosure of conﬁdential information) and 36
+    of this Contract (Loss or Compromise of State Data); 2. Misappropriation of the intellectual property of the other party;
+    and 3. Contractor’s obligations to defend or indemnify for claims relating to or arising out of intellectual property
+    infringement, misappropriation or violations under Section 31(b) of this Contract. NEITHER PARTY’S LIABILITY TO THE
+    OTHER PARTY UNDER THIS CONRACT, REGARDLESS OF THE FORM OF ACTION, WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY
+    OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING OUT OF THE SUPER CAP CLAIMS SHALL EXCEED $5,000,000.00.
+    b. Notwithstanding anything set forth above in this Section 33, the limitations of liability and disclaimer of damages
+    in this Section 33, including the limit on the Super Cap Claims, shall not apply to damages arising from either party’s
+    recklessness, bad faith, intentional misconduct, gross negligence'
+  note: 'data and ip: $5,000,000 together'
+- contract: MA250000001207
+  vendor: HTC GLOBAL SERVICES INC
+  scope: in
+  exceptions: 'yes'
+  heads:
+    indemnity: out
+    data: out
+    misconduct: out
+  quote: 'c. Exceptions. Subsections (a) (Disclaimer of Damages) and (b) (Limitation of Liability) above, will not apply
+    to: (i) Contractor’s obligation to indemnify the State against third party claims under Section 17 of this Contract;
+    (ii) Contractor’s obligations under Section 20(d) of this Contract (Loss or Compromise of State Data); and (iii) damages
+    arising from Contractor’s gross negligence or intentional misconduct.'
+- contract: MA250000001227
+  vendor: Catalis Regulatory & Compliance, LLC
+  scope: in
+  exceptions: 'yes'
+  heads:
+    indemnity: own-cap
+    data: own-cap
+    misconduct: out
+    other: out
+  quote: '19.3 Exceptions. Subsections 19.1 and 19.2 above, will not apply to: (i) Contractor’s obligation to indemnify
+    under Sections 17.1(b) and 18 of this Contract; (ii) Contractor’s 25 Michigan.gov/MiProcurement obligations under Section
+    21 of this Contract (Loss or Compromise of State Data), which is otherwise subject to the Super Liability Cap set forth
+    in Section 19.4; (iii) any loss or claim to the extent the loss or claim is covered by a policy of insurance maintained,
+    or required by this Contract to be maintained, by Contractor; and (iv) damages arising from either party’s gross negligence
+    or intentional misconduct. 19.4 Super Liability Cap. In the event of Indemnification under Section 17(a), (c), or (d),
+    of this Contract, or the loss of State Data as set forth in Section 21.5, Contractor’s liability under Sections 17(a),
+    (c), and (d) or 21.5 shall not exceed $5,000,000, or Contractor’s Liability cap, whichever is greater.'
+  note: 'data and three limbs of the indemnity: the greater of $5,000,000 and the general cap; two other indemnities have
+    no cap; other: losses covered by insurance the contractor keeps or must keep'
+- contract: MA250000001260
+  vendor: TRACY, INC
+  scope: in
+  exceptions: 'yes'
+  heads:
+    indemnity: out
+    data: own-cap
+    misconduct: out
+    other: out
+  quote: '19.3 Exceptions. Subsections 19.1 (Disclaimer of Damages) and 19.2 (Limitation of Liability) above, will not apply
+    to: (i) Contractor’s obligation to indemnify under Sections 17 and 18 of this Contract; (ii) Contractor’s obligations
+    under Section 21of this Contract (Loss or Compromise of State Data), subject to the Security Breach Indemnity Cap; (iii)
+    any loss or claim to the extent the loss or claim is covered by a policy of insurance maintained, or required by this
+    Contract to be maintained, by Contractor; and (iv) damages arising from Contractor’s recklessness, bad faith, or intentional
+    misconduct. 19.4 Security Breach Indemnity Cap. In the event of a loss of State Data resulting from Contractor’s Solution
+    as set forth in Section 21.3, Contractor’s liability under Section 21.3 shall not exceed the greater of One Million
+    Dollars ($1,000,000,00) or the Aggregate Contract Price.'
+  note: 'data: the greater of $1,000,000 and the contract price; other: losses covered by insurance the contractor keeps
+    or must keep'
+- contract: MA250000001321
+  vendor: Kyra Solutions, Inc.
+  scope: in
+  exceptions: 'yes'
+  heads:
+    indemnity: out
+    data: out
+    ip: out
+    misconduct: out
+  quote: 'The limitations of liability set forth in this Section 19.3 will not apply to: (a) Contractor’s obligations to
+    Indemnify the State; (b) Contractor’s obligations related to the Loss or Compromise of State Data; (c) Claims related
+    to the infringement of intellectual property; or (d) Any acts of gross negligence, or willful misconduct attributable
+    to Contractor.'
+- contract: MA250000001357
+  vendor: BlueVector AI LLC
+  scope: in
+  exceptions: 'yes'
+  heads:
+    misconduct: out
+    indemnity: out
+    data: own-cap
+    other: out
+  quote: '19.4 Exceptions. Subsection 19.3 (The Contractor’s Limitation of Liability) will not apply to: (a) claims arising
+    from reckless or intentional misconduct, (b) amounts due or obligations under a clause (regardless of how named) providing
+    for liquidated damages, or if such a clause is ruled unenforceable as a penalty, (c) amounts due or obligations under
+    Indemnification clauses, (d) Contractor’s obligations under Section 21 of this Contract (Loss or Compromise of State
+    Data), (e) amounts due or obligations under a clause imposing a duty to defend or indemnify, (f) and any loss or claim
+    to the extent the loss or claim is covered by a policy of insurance maintained, or required by this Contract to be maintained,
+    by Contractor. Contractor’s obligations under Section 21.5 of this Contract (Loss or Compromise of State Data), is subject
+    to a limitation of liability of $12,000,000.'
+  note: 'data: $12,000,000; other: liquidated damages, and losses covered by insurance'
+- contract: MA260000000308
+  vendor: Ardoq Inc
+  scope: in
+  exceptions: 'yes'
+  heads:
+    indemnity: out
+  quote: 19.3 Exceptions. Subsections 19.1 (Disclaimer of Damages) and 19.2 (Limitation of Liability) above, will not apply
+    to Contractor’s obligation to indemnify under this Contract.
+- contract: MA260000000376
+  vendor: DELOITTE CONSULTING LLP
+  scope: in
+  exceptions: 'yes'
+  heads:
+    indemnity: out
+    data: own-cap
+    misconduct: out
+    other: out
+  quote: 'c. Exceptions. Subsection 19(b) Limitation of Liability above, will not apply to (i) Contractor’s obligations
+    to defend or indemnify under Section 17 of this Contract; (ii) Contractor’s obligations under Section 20 of this Contract
+    (State Data) which is subject to the State Data Loss Cap in Section 19.d below; (iii) amounts due or obligations under
+    a clause (regardless of how named) providing for liquidated damages as identified in Schedule D which is subject to
+    the cap in Section 49.d below and (iv) damages arising from Contractor’s recklessness, bad faith, or intentional misconduct.
+    d. State Data Loss Cap. Notwithstanding anything to the contrary set forth in this Section or any other provision of
+    this Contract, the aggregate liability of the Contractor’s damages under Section 20 of this Contract (State Data): (1)
+    in the case of causes of action accruing during the design, development and implementation phase of the services hereunder,
+    shall not exceed $20 million dollars and (2) in the case of causes of action accruing during the operations and maintenance
+    phase of the services , shall not exceed $10 million dollars.'
+  note: 'data: $20 million while the system is built and $10 million once it runs; other: liquidated damages, under their
+    own cap'
+- contract: MA260000000600
+  vendor: eCIFM Solutions Inc.
+  scope: in
+  exceptions: 'yes'
+  heads:
+    indemnity: out
+    data: own-cap
+    misconduct: out
+  quote: '(b) The foregoing limitation shall not apply to: (i) Contractor’s obligation to indemnify under this Contract;
+    (ii) Contractor’s obligations under Section 21 of this Contract (State Data) which is subject to the State Data Loss
+    Cap in Section 19.2(c) below; and (iii) damages arising from either party’s recklessness, bad faith, or intentional
+    misconduct. (c) State Data Loss Cap. Notwithstanding the foregoing, Contractor’s aggregate liability to the State relating
+    to its obligations under Section 21 of this Contract, shall not exceed $15 million dollars.'
+  note: 'data: $15 million'
+- contract: MA260000000676
+  vendor: RSM US LLP
+  scope: in
+  exceptions: 'yes'
+  heads:
+    indemnity: out
+    data: out
+    misconduct: out
+  quote: '20.3 Exceptions. Subsections 20.1 (Disclaimer of Damages) and 20.2 (Limitation of Liability) above, will not apply
+    to: (i) Contractor’s obligation to indemnify under Sections 17 and 18 of this Contract; (ii) Contractor’s obligations
+    under Section 22.4 of this Contract (Loss or Compromise of State Data); and (iii) damages arising from Contractor’s
+    gross negligence or intentional misconduct.'
+- contract: MA260000000728
+  vendor: Kyra Solutions, Inc.
+  scope: in
+  exceptions: 'yes'
+  heads:
+    indemnity: out
+    data: out
+    ip: out
+    misconduct: out
+  quote: 'The limitations of liability set forth in this Section 20.3 will not apply to: (a) Contractor’s obligations to
+    Indemnify the State; (b) Contractor’s obligations related to the Loss or Compromise of State Data; (c) Claims related
+    to the infringement of intellectual property; or (d) Any acts of gross negligence, or willful misconduct attributable
+    to Contractor.'
+- contract: MA260000000889
+  vendor: Infosys Public Services, Inc.
+  scope: in
+  exceptions: 'yes'
+  heads:
+    indemnity: out
+    data: own-cap
+    misconduct: out
+    other: out
+  quote: '20.4 Exceptions. Section 20.3, Contractor’s Limitation of Liability, above, will not apply to: (i) Contractor’s
+    obligation to indemnify under Sections 17 and 18 of this Contract; (ii) Contractor’s obligations under Section 22 of
+    this Contract (Loss or Compromise of State Data) subject to the Security Breach Indemnity Cap found in 20.5; (iii) any
+    loss or claim to the extent the loss or claim is covered by a policy of insurance maintained, or required by this Contract
+    to be maintained, by Contractor; and (iv) damages arising from either party’s recklessness, bad faith, or intentional
+    misconduct. 20.5 Security Breach Indemnity Cap. Contractor’s obligations under Section 22 of this Contract will not
+    exceed three times the Aggregate Contract Value per incident.'
+  note: 'data: three times the contract value an incident; other: losses covered by insurance the contractor keeps or must
+    keep'
+- contract: MA260000000965
+  vendor: Armedia, LLC
+  scope: in
+  exceptions: 'yes'
+  heads:
+    indemnity: out
+    data: out
+    misconduct: out
+    other: out
+  quote: '19.3 Exceptions. Subsections 19.1 (Disclaimer of Damages) and 19.2 (Limitation of Liability) above, will not apply
+    to: (i) Contractor’s obligation to indemnify under this Contract; (ii) Contractor’s obligations under this Contract
+    regarding Loss or Compromise of State Data; (iii) Contractor’s obligations or amounts due under a clause (regardless
+    of how named) providing for liquidated damages; (iv) any loss or claim to the extent the loss or claim is covered by
+    a policy of insurance maintained, or required by this Contract to be maintained, by Contractor; and (v) damages arising
+    from either party’s recklessness, bad faith, or intentional misconduct.'
+  note: 'other: liquidated damages, and losses covered by insurance'
+- contract: MA260000001086
+  vendor: ASSETWORKS USA, INC.
+  scope: in
+  exceptions: 'yes'
+  heads:
+    indemnity: own-cap
+    data: own-cap
+    ip: out
+    misconduct: out
+    other: out
+  quote: 'THE LIMITATIONS OF LIABILITY SET FORTH IN THIS SECTION 20.3 WILL NOT APPLY TO: (A) CONTRACTOR’S OBLIGATIONS TO
+    INDEMNIFY UNDER THE TERMS OF THE CONTRACT; (B) CONTRACTOR’S OBLIGATIONS UNDER THE TERMS OF THE CONTRACT RELATED TO THE
+    LOSS OR COMPROMISE OF STATE DATA; (C) CLAIMS RELATED TO THE INFRINGEMENT OF INTELLECTUAL PROPERTY, AS PROVIDED UNDER
+    THE TERMS OF THE CONTRACT; (D) AMOUNTS PAID OUT FOR ANY LOSS OR CLAIM TO THE EXTENT THAT SUCH A CLAIM IS COVERED BY
+    A POLICY OF INSURANCE MAINTAINED OR WHICH IS REQUIRED TO BE MAINTAINED UNDER THE TERMS OF THE CONTRACT; OR ANY ACTS
+    OF GROSS NEGLIGENCE, OR WILLFUL MISCONDUCT ATTRIBUTABLE TO CONTRACTOR. (E) CONTRACTOR’S AGGREGATE LIABILITY OR OTHER
+    OBLIGATION UNDER THE ABOVE EXCLUSION (A) (GENERAL INDEMNIFICIATION) AND (B) (LOSS OF STATE DATA) WILL NOT EXCEED $2,500,000.00.'
+  note: 'data and the general indemnity: $2,500,000; other: losses covered by insurance the contractor keeps or must keep'
+- contract: MA260000001163
+  vendor: DELOITTE & TOUCHE LLP
+  scope: in
+  exceptions: 'yes'
+  heads:
+    misconduct: out
+    data: own-cap
+    indemnity: out
+    ip: out
+    injury-property: out
+    other: out
+  quote: '17.3 Exceptions. Subsection 17.2 (Limitation of Liability), set forth above, will not apply to: (a) claims arising
+    from either party’s fraud, bad faith, recklessness or willful misconduct; (b) amounts due or obligations under a clause
+    (regardless of how named) providing for liquidated damages as outlined in Schedule D, in which the maximum amount is
+    outlined in Schedule D, Section 3.1; (c) Contractor’s obligations under Section 19 of this Contract (State Data), in
+    which the limitation of liability is outlined in Section 17.4, below; (d) Contractor’s obligations under Sections 15
+    (Indemnification) and 16 (Infringement Remedies) of this Contract; (e) 18 Michigan.gov/MiProcurement claims for bodily
+    injury, death, or damage to real or tangible personal property occurring due to the negligence of Contractor (or any
+    of Contractor’s employees, or subcontractors). 17.4 Section 19 Limitation of Liability: The aggregate liability of Contractor
+    for damages under Section 19 shall not exceed ($10,000,000.00).'
+  note: 'data: $10,000,000; other: liquidated damages, under their own maximum; injury and property damage where caused
+    by negligence'
+- contract: MA260000001426
+  vendor: NICE inContact
+  scope: in
+  exceptions: 'yes'
+  heads:
+    data: own-cap
+    indemnity: own-cap
+    misconduct: out
+  quote: '19.4 NOTWITHSTANDING ANYTHING TO THE CONTRARY THE FOREGOING AGGREGATE LIMITATION OF LIABILITY SHALL NOT APPLY
+    WITH RESPECT TO THE FOLLOWING CLAIMS, AND THE AGGREGATE LIABILITY OF CONTRACTOR ARISING OUT OF OR RELATED TO SUCH EVENTS
+    SHALL NOT EXCEED SEVENTY MILLION DOLLARS ($70,000,000): (A) DAMAGES RESULTING FROM THE UNAUTHORIZED ACCESS OR DISCLOSURE
+    OF STATE DATA ON A HOSTED SERVICE TO THE EXTENT CAUSED BY CONTRACTOR’S (OR CONTRACTOR’S REPRESENTATIVES’) FAILURE TO
+    MEET ITS SECURITY OBLIGATIONS UNDER SECTION 21 (“STATE DATA”) OR SCHEDULE E (“DATA SECURITY REQUIREMENTS”); (B) CONTRACTOR’S
+    INDEMNIFICATION OBLIGATIONS PURSUANT TO SECTION 17.1(a) and (d) OF THIS AGREEMENT RESULTING FROM: (i) THE UNAUTHORIZED
+    ACCESS OR DISCLOSURE OF STATE DATA ON A HOSTED SERVICE TO THE EXTENT CAUSED BY CONTRACTOR’S (OR CONTRACTOR’S REPRESENTATIVES’)
+    FAILURE TO MEET ITS SECURITY OBLIGATIONS UNDER SECTION 21 (STATE DATA) OR SCHEDULE E (“DATA SECURITY REQUIREMENTS”);
+    (ii) VIOLATION OF LAWS APPLICABLE TO CONTRACTOR’S (OR CONTRACTOR’S REPRESENTATIVES’) PROVISION OF THE SERVICES HEREUNDER
+    . 19.5 The limitations of liability set forth in this section 19.3 and 19,4 above do not apply to: (A) damages occasioned
+    from the unauthorized access or disclosure of State Confidential Information to the extent caused by Contractor’s (or
+    Contractor’s Representative’s) breach of its obligations of confidentiality under Section 22 below; (B) Contractor’s
+    indemnification obligations under Section 17.1 (b) and (c) of this Agreement; (C) any acts of gross negligence or intentional
+    or willful misconduct of Contractor (to include any employee, subcontractor or agent thereof).'
+  note: 'data and the indemnities for a data breach: $70,000,000; breach of confidentiality and two other indemnities have
+    no cap'
+- contract: MA270000000129
+  vendor: Messagepoint Corp.
+  scope: in
+  exceptions: 'yes'
+  heads:
+    indemnity: out
+    data: out
+    ip: out
+    misconduct: out
+  quote: 'THE LIMITATIONS OF LIABILITY SET FORTH IN THIS SECTION 19.3 WILL NOT APPLY TO: (A) CONTRACTOR’S OBLIGATIONS TO
+    INDEMNIFY UNDER THE TERMS OF THE CONTRACT; (B) CONTRACTOR’S OBLIGATIONS UNDER THE TERMS OF THE CONTRACT RELATED TO THE
+    LOSS OR COMPROMISE OF STATE DATA; (C) CLAIMS RELATED TO THE INFRINGEMENT OF INTELLECTUAL PROPERTY, AS PROVIDED UNDER
+    THE TERMS OF THE CONTRACT; OR (D) ANY ACTS OF GROSS NEGLIGENCE OR WILLFUL MISCONDUCT ATTRIBUTABLE TO CONTRACTOR.'
+- contract: MA270000000173
+  vendor: RICEFW Technologies Inc
+  scope: in
+  exceptions: 'yes'
+  heads:
+    data: own-cap
+    ip: out
+    injury-property: out
+    misconduct: out
+    other: out
+  quote: 'CONTRACTOR’S AGGREGATE LIABILITY FOR CLAIMS ARISING FROM CONTRACTOR’S OBLIGATIONS REGARDING STATE DATA UNDER SECTION
+    21 WILL NOT EXCEED TWO TIMES THE ORDINARY LIABILITY CAP. 19.4 Exceptions. The limitations in Section 19.3 will not apply
+    to: (a) Contractor’s obligations related to intellectual-property indemnification under Section 17.1(b) and infringement
+    remedies under Section 18; (b) Contractor’s indemnification obligations for bodily injury, death, or damage to real
+    or tangible personal property under Section 17.1(c); (c) a loss or claim to the extent covered by a policy of insurance
+    required to be maintained by Contractor under this Contract; or (d) damages arising from Contractor’s fraud or intentional
+    misconduct.'
+  note: 'data: twice the general cap; other: losses covered by insurance the contractor keeps or must keep; injury and property
+    damage as the indemnity for them'
+- contract: MA270000000197
+  vendor: Integrated Bank Technology, Inc.
+  scope: in
+  exceptions: 'yes'
+  heads:
+    misconduct: out
+    injury-property: out
+    other: out
+  quote: '20.4 Exceptions. Subsection 20.3, set forth above, will not apply to: (a) claims arising from fraud, recklessness
+    or willful misconduct; (b) claims for bodily injury, death, or damage to real or tangible property; (c) claims relating
+    to or arising from Contractor’s collateralization of the Software.'
+  note: 'other: claims from the contractor''s pledging the software as collateral'

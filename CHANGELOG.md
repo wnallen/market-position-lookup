@@ -5,6 +5,34 @@ figures that moved. The canonical current version is the one named in `SKILL.md`
 name two working files, `references/corpus-roadmap.md` and `references/corpus-candidates.md`,
 that were not published; `docs/corpus-candidates.md` carries their conclusions.
 
+- **v0.49.1** (2027-01-02) — the State of Michigan's contracts, listed and read for one term.
+  No position is added and no count, interval, gate or call moved; the index and the workbench
+  are untouched. The write-up is in `docs/corpus-candidates.md`: named cases and counts for one
+  buyer at one date, not a rate for the market.
+
+  - Listed. The State's Contract List (a published Power BI report): 3,266 contracts from 1,529
+    vendors, 1,479 with a document's address (`data/michigan-contract-list.yaml`); 76 whose
+    contractor reads as a person are counted and not listed. The MiDEAL contract search: 493
+    documents, 441 vendors (`data/michigan-mideal-catalogue.yaml`). Both by
+    `scripts/michigan_catalogue.py`.
+  - Pilot. Thirty of the 302 software and systems contracts with a document, drawn in a seeded
+    walk (`scripts/michigan_pilot.py`, `data/michigan-pilot-readings.yaml`): the contractor's
+    cap on liability is the term that differs from one contract to the next.
+  - The contractor's cap, read across the 302 under `references/michigan-cap-rubric.md`, fixed
+    after the pilot and before any other document was opened. Of 258 in scope, 232 have a
+    limitation of liability: the contractor is capped in 121, uncapped in 110 and capped for
+    one head of loss in 1; 9 have no wording on a cap and 17 were not read. 75 of the caps are
+    written into the current form's sentence, which caps only the State. Patterns classed 131
+    contracts, a model reader the other 151; `scripts/michigan_cap.py check` holds the 272
+    quotations to their files (`data/michigan-cap-readings.yaml`).
+  - What stands outside the cap, read in the 129 capped contracts (121 in scope) under
+    `references/michigan-carveout-rubric.md`: 16 caps take nothing out, 104 take at least one
+    liability out and 1 clause is not legible. Data or the indemnities have no cap at all in 64
+    (`data/michigan-carveout-readings.yaml`, 111 quotations held to their clauses).
+  - Limits. One reading, no second reader. The wording standing first in a file is taken to
+    govern. Exceptions are read only in the clause that holds the cap, so "not named" is a
+    floor for what is outside it.
+
 - **v0.49.0** (2027-01-01) — data, feedback and usage terms in vendor paper. 419 -> 426
   positions across 28 corpora; no existing count, interval, gate or call moved.
 

@@ -1,0 +1,376 @@
+what: 'a pilot reading of the thirty Michigan contracts in data/michigan-pilot-sample.yaml, to learn which terms differ
+  from one contract on the State''s form to the next. Not a rate: thirty contracts of one buyer, read once, and no figure
+  in the index moves'
+read: '2027-01-02'
+how: the cap on each party's liability was read in each contract and is given with the words it rests on; the recovery objectives,
+  availability and hours to report a compromise are what fixed patterns in scripts/michigan_pilot.py found, unread. A value
+  that is a list is every distinct value the pattern found in the file. `michigan_pilot.py check` holds every quotation
+  to its document
+contracts_read: 30
+contractor_capped: 15
+contractor_uncapped: 15
+with_recovery_objectives: 12
+with_an_availability_percent: 12
+with_hours_to_report_a_compromise: 21
+contracts:
+- order: 1
+  contract: MA240000000311
+  vendor: Resultant LLC
+  contractor_cap: uncapped
+  basis: only the State is capped
+  report_a_compromise_within: 24 hours
+  quotes:
+  - THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION, WHETHER IN CONTRACT,
+    TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING UNDER THIS CONTRACT,
+    EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT
+- order: 3
+  contract: MA210000001002
+  vendor: HTC GLOBAL SERVICES INC
+  contractor_cap: capped
+  basis: fees payable in the calendar year
+  report_a_compromise_within: twenty-four (24) hours
+  quotes:
+  - THE A PARTY’S AGGREGATE LIABILITY TO THE OTHER UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION, WHETHER IN CONTRACT,
+    TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING UNDER THIS CONTRACT,
+    EXCEED, IN ANY CALENDAR YEAR, THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT DURING SUCH CALENDAR YEAR c
+- order: 4
+  contract: MA200000000009
+  vendor: Peraton Inc.
+  contractor_cap: capped
+  basis: the greater of twice the contract value and a fixed sum
+  quotes:
+  - The Contractor’s liability for damages to the State is limited to two times the value of the Contract or $500,000 whichever
+    is higher
+- order: 5
+  contract: MA250000000113
+  vendor: Cityzen Solutions, Inc
+  contractor_cap: uncapped
+  basis: only the State is capped
+  rpo: 24 hours
+  rto: 24 hours
+  availability_percent: '99.98'
+  report_a_compromise_within: 24 hours
+  quotes:
+  - THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION, WHETHER IN CONTRACT,
+    TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING UNDER THIS CONTRACT,
+    EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT
+  - Recovery Point Objective (RPO) of 24 hours
+  - Recovery Time Objective (RTO) of 24 hours
+- order: 6
+  contract: MA260000001227
+  vendor: CDW GOVERNMENT INC
+  contractor_cap: uncapped
+  basis: only the State is capped
+  report_a_compromise_within: 24 hours
+  quotes:
+  - THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION, WHETHER IN CONTRACT,
+    TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING UNDER THIS CONTRACT,
+    EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THE STATEMENT OF WORK GIVING RISE TO THE CLAIM AT ISSUE
+- order: 8
+  contract: MA260000000123
+  vendor: ID NETWORKS, INC
+  contractor_cap: uncapped
+  basis: only the State is capped
+  rpo: 24 hours
+  rto: 24 hours
+  availability_percent: '99.98'
+  report_a_compromise_within: 24 hours
+  quotes:
+  - 'THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION, WHETHER IN CONTRACT,
+    TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING UNDER THIS CONTRACT,
+    EXCEED THE LESSER OF: (A) ONE MILLION DOLLARS; OR (B) THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT'
+  - Recovery Point Objective (RPO) of 24 hours
+  - Recovery Time Objective (RTO) of 24 hours
+- order: 9
+  contract: MA250000000009
+  vendor: CourtAlert.com, Inc.
+  contractor_cap: capped
+  basis: the greater of insurance cover and a fixed sum
+  rpo: 24 hours
+  rto: 24 hours
+  availability_percent: '99.98'
+  quotes:
+  - CONTRACTOR’S AGGREGATE LIABILITY UNDER THIS CONTRACT TO STATE, REGARDLESS OF THE FORM OF ACTION, WHETHER IN CONTRACT,
+    TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING UNDER THIS CONTRACT,
+    EXCEED THE GREATER OF (A) THE AMOUNT OF SUCH DAMAGES ACTUALLY COVERED UNDER CONTRACTOR’S INSURANCE POLICIES AND(B) FIVE
+    HUNDRED THOUSAND DOLLARS ($500,000
+  - Recovery Point Objective (RPO) of 24 hours
+  - Recovery Time Objective (RTO) of 24 hours
+- order: 10
+  contract: MA230000001705
+  vendor: Leeds Precision Instruments, Inc.
+  contractor_cap: capped
+  basis: a fixed sum
+  quotes:
+  - Contractor’s total liability for all defaults, or failures to perform, arising under this contract, shall be limited
+    to an aggregate total of $50,000
+- order: 12
+  contract: MA071B6600132C
+  vendor: Bamboo Health, Inc.
+  contractor_cap: uncapped
+  basis: only the State is capped
+  rpo: 1) hours
+  rto: 24 hours
+  availability_percent:
+  - '99.9'
+  - '99.95'
+  report_a_compromise_within:
+  - 24 hours
+  - forty-eight (48) hours
+  quotes:
+  - THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION, WHETHER IN CONTRACT,
+    TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING UNDER THIS CONTRACT,
+    EXCEED THE MAXIMUM AMOUNT OF FEES SPECIFIED IN THE STATEMENT OF WORK
+  - Recovery Point Objective (RPO) of (1) hours
+  - Recovery Time Objective (RTO) of (24 hours
+- order: 14
+  contract: MA071B2200257C
+  vendor: UNISYS CORPORATION
+  contractor_cap: capped
+  basis: the greater of fees of the preceding twelve months and a fixed sum
+  quotes:
+  - the value of the amounts paid to Unisys under the Contract during the twelve (12) month period immediately prior to
+    the date Unisys receives notice of the claim for the specific products or services supplied by Unisys that are the subject
+    matter of the claim or $500,000, whichever is higher
+- order: 15
+  contract: MA230000000005
+  vendor: LCPTRACKER, INC.
+  contractor_cap: capped
+  basis: twice the fees of the latest year
+  rpo: 24 hours
+  rto: 8 hours
+  report_a_compromise_within: 24 hours
+  quotes:
+  - EITHER PARTY’S AGGREGATE LIABILITY TO THE OTHER PARTY UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION, WHETHER
+    IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING UNDER
+    THIS CONTRACT, EXCEED TWO TIMES THE FEES PAID FOR THE MOST RECENT SINGLE YEAR OF SERVICES UNDER THIS CONTRACT (REFERRED
+    TO HEREIN AS “YEARLY CONTRACT PRICE”)
+  - Recovery Point Objective (RPO) of 24 hours
+  - Recovery Time Objective (RTO) of 8 hours
+- order: 16
+  contract: MA260000000728
+  vendor: Kyra Solutions, Inc.
+  contractor_cap: capped
+  basis: a fixed sum
+  report_a_compromise_within: 24 hours
+  quotes:
+  - THE CONTRACTOR’S 18 Michigan.gov/MiProcurement AGGREGATE LIABILITY TO STATE UNDER THIS CONTRACT, REGARDLESS OF THE FORM
+    OF ACTION, WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED
+    TO OR ARISING UNDER THIS CONTRACT, EXCEED $5,000,000
+- order: 17
+  contract: MA071B1300170C
+  vendor: SAP PUBLIC SERVICES, INC
+  contractor_cap: capped
+  basis: fees paid (vendor paper)
+  quotes:
+  - UNDER NO CIRCUMSTANCES SHALL SAP, ITS LICENSORS OR LICENSEE BE LIABLE TO EACH OTHER OR ANY OTHER PERSON OR ENTITY FOR
+    AN AMOUNT OF DAMAGES IN EXCESS OF THE PAID LICENSE FEES
+- order: 18
+  contract: MA210000000030
+  vendor: UNIVERSITY OF CINCINNATI RESEARCH INSTITUTE
+  contractor_cap: uncapped
+  basis: only the State is capped
+  rpo: 13 Hours
+  rto: 10 Hours
+  availability_percent: '97'
+  report_a_compromise_within: twenty-four (24) hours
+  quotes:
+  - THE STATE'S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION, WHETHER IN CONTRACT,
+    TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING UNDER THIS CONTRACT,
+    EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT
+  - Recovery Point Objective (RPO) of 13 Hours
+  - Recovery Time Objective (RTO) of 10 Hours
+- order: 19
+  contract: MA200000000304
+  vendor: KUNZ LEIGH & ASSOCIATES INC
+  contractor_cap: uncapped
+  basis: only the State is capped
+  report_a_compromise_within: twenty-four (24) hours
+  quotes:
+  - THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION, WHETHER IN CONTRACT,
+    TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING UNDER THIS CONTRACT,
+    EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT
+- order: 20
+  contract: MA190000000242
+  vendor: ALTARUM INSTITUTE
+  contractor_cap: uncapped
+  basis: only the State is capped
+  report_a_compromise_within: twenty-four (24) hours
+  quotes:
+  - THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION, WHETHER IN CONTRACT,
+    TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING UNDER THIS CONTRACT,
+    EXCEED THE MAXIMUM AMOUNT OF FEES SPECIFIED IN THE STATEMENT OF WORK
+- order: 21
+  contract: MA071B3200042C
+  vendor: ACCELA COM
+  contractor_cap: capped
+  basis: fees of the preceding twelve months
+  note: the file also holds the older form's cap on the contractor; which wording governs was not determined
+  rpo: four (4) hours
+  rto: twenty four (24) hours
+  availability_percent:
+  - '99.8'
+  - '99.9'
+  report_a_compromise_within: twenty-four (24) hours
+  quotes:
+  - EITHER PARTY’S AGGREGATE LIABILITY TO THE OTHER PARTY UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION, WHETHER
+    IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING UNDER
+    THIS CONTRACT, EXCEED THE FEES PAID (OR PAYABLE) BY THE STATE TO THE CONTRACTOR DURING THE TWELVE (12) MONTH PERIOD
+    IMMEDIATELY PRECEDING THE EVENT GIVING RISE TO SUCH CLAIM
+  - liability for damages to the State is limited to two times the value of the Contract or $500,000 whichever is higher
+  - Recovery Point Objective (RPO) of four (4) hours
+  - Recovery Time Objective (RTO) of twenty four (24) hours
+- order: 22
+  contract: MA210000001620
+  vendor: NV5 Geospatial, Inc.
+  contractor_cap: uncapped
+  basis: only the State is capped
+  report_a_compromise_within: twenty-four (24) hours
+  quotes:
+  - THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION, WHETHER IN CONTRACT,
+    TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING UNDER THIS CONTRACT,
+    EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT
+- order: 23
+  contract: MA250000000616
+  vendor: KEYSTONE SYSTEMS, INC
+  contractor_cap: uncapped
+  basis: only the State is capped
+  rpo: 24 hours
+  rto: 24 hours
+  availability_percent: '99.98'
+  report_a_compromise_within: 24 hours
+  quotes:
+  - THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION, WHETHER IN CONTRACT,
+    TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING UNDER THIS CONTRACT,
+    EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT
+  - Recovery Point Objective (RPO) of 24 hours
+  - Recovery Time Objective (RTO) of 24 hours
+- order: 24
+  contract: MA260000000889
+  vendor: Infosys Public Services, Inc.
+  contractor_cap: capped
+  basis: twice the contract value
+  report_a_compromise_within: 24 hours
+  quotes:
+  - CONTRACTOR’S AGGREGATE LIABILITY TO THE STATE UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION, WHETHER IN CONTRACT,
+    TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING UNDER THIS 2025-5
+    16 Michigan.gov/MiProcurement CONTRACT, EXCEED TWO TIMES THE AGGREGATE CONTRACT VALUE
+- order: 25
+  contract: MA071B5500090C
+  vendor: WellSky Corporation
+  contractor_cap: capped
+  basis: a fixed sum
+  quotes:
+  - Contractor’s maximum liability arising from the services performed under this Contract shall not exceed $1,450,000.00
+- order: 26
+  contract: MA250000000201
+  vendor: IMAGETREND LLC
+  contractor_cap: uncapped
+  basis: only the State is capped
+  availability_percent: '99'
+  report_a_compromise_within: 24 hours
+  quotes:
+  - THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION, WHETHER IN CONTRACT,
+    TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY 29 Michigan.gov/MiProcurement CLAIM RELATED TO
+    OR ARISING UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT
+- order: 27
+  contract: MA240000000805
+  vendor: RICOH USA INC
+  contractor_cap: uncapped
+  basis: only the State is capped
+  report_a_compromise_within: 24 hours
+  quotes:
+  - THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION, WHETHER IN CONTRACT,
+    TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING UNDER THIS CONTRACT,
+    EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT
+- order: 28
+  contract: MA230000000648
+  vendor: GIVE EM A BRAKE SAFETY
+  contractor_cap: uncapped
+  basis: only the State is capped
+  quotes:
+  - THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION, WHETHER IN CONTRACT,
+    TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING UNDER THIS CONTRACT,
+    EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT
+- order: 29
+  contract: MA220000001341
+  vendor: EBP US, Inc
+  contractor_cap: uncapped
+  basis: only the State is capped
+  rpo: 24-hours
+  rto: 24 -hours
+  availability_percent: '98'
+  report_a_compromise_within: twenty-four (24) hours
+  quotes:
+  - THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION, WHETHER IN CONTRACT,
+    TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING UNDER THIS CONTRACT,
+    EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT
+  - Recovery Point Objective (RPO) of 24-hours
+  - Recovery Time Objective (RTO) of 24 -hours
+- order: 30
+  contract: MA260000000965
+  vendor: Armedia, LLC
+  contractor_cap: capped
+  basis: twice the fees payable
+  rpo: 24 hours
+  rto: 8 hours
+  availability_percent: '99.98'
+  report_a_compromise_within: 24 hours
+  quotes:
+  - THE CONTRACTOR’S AGGREGATE LIABILITY UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION, WHETHER IN CONTRACT, TORT,
+    NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING UNDER THIS CONTRACT, EXCEED
+    TWO TIMES THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT
+  - Recovery Point Objective (RPO) of 24 hours
+  - Recovery Time Objective (RTO) of 8 hours
+- order: 31
+  contract: MA260000000308
+  vendor: Ardoq Inc
+  contractor_cap: capped
+  basis: fees of the preceding twelve months
+  rpo: 24 hours
+  rto: 24 hours
+  availability_percent: '99.5'
+  report_a_compromise_within: 24 hours
+  quotes:
+  - A PARTY’S AGGREGATE LIABILITY TO THE OTHER UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION, WHETHER IN CONTRACT,
+    TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING UNDER THIS CONTRACT,
+    EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE OR PAID IN THE 12 MONTHS PREVIOUS TO THE EVENT GIVING RISE TO LIABILITY UNDER
+    THIS CONTRACT
+  - Recovery Point Objective (RPO) of 24 hours
+  - Recovery Time Objective (RTO) of 24 hours
+- order: 32
+  contract: MA071B7700117C
+  vendor: Liberty Vote USA Inc.
+  contractor_cap: capped
+  basis: fees in the statement of work or purchase order
+  quotes:
+  - THE STATE’S OR THE CONTRACTOR’S AGGREGATE LIABILITY TO THE OTHER OR TO ANY AUTHORIZED USER UNDER THIS CONTRACT EXCEED
+    THE MAXIMUM AMOUNT OF FEES SPECIFIED IN THE STATEMENT OF WORK WITH RESPECT TO THE STATE OR THE MAXIMUM AMOUNT OF FEES
+    SPECIFIED IN THE APPLICABLE PURCHASE ORDER FOR SUCH AUTHORIZED USER
+- order: 33
+  contract: MA071B1300067C
+  vendor: CENTURION CARES INC
+  contractor_cap: capped
+  basis: the greater of fees of the preceding twelve months and a fixed sum
+  note: the file also holds the older form's cap on the contractor; which wording governs was not determined
+  rpo: 2 hours
+  rto: 4 hours
+  availability_percent: '99.95'
+  report_a_compromise_within: twenty-four (24) hours
+  quotes:
+  - EITHER PARTY’S AGGREGATE LIABILITY TO THE OTHER PARTY UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION, WHETHER
+    IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING UNDER
+    THIS CONTRACT, EXCEED THE GREATER OF (I) THE TOTAL AMOUNTS ACTUALLY PAID TO CONTRACTOR BY STATE FOR THE APPLICABLE SERVICES
+    DURING THE TWELVE (12) MONTHS PRECEDING THE EVENT GIVING RISE TO THE CLAIM, OR (II) ONE MILLION AND NO/100 DOLLARS ($1,000,000
+  - liability for damages to the State is limited to two times the value of the Contract or $500,000 which ever is higher
+  - Recovery Point Objective (RPO) of 2 hours
+  - Recovery Time Objective (RTO) of 4 hours
+- order: 34
+  contract: MA220000000637
+  vendor: Olaes Enterprises, Inc
+  contractor_cap: uncapped
+  basis: only the State is capped
+  quotes:
+  - THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF ACTION, WHETHER IN CONTRACT,
+    TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED TO OR ARISING UNDER THIS CONTRACT,
+    EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT

@@ -234,7 +234,8 @@ suppliers of the lot, the rubric's numbers, and Lots 1a (hosting, 2,122 services
 ## State of Michigan contracts (DTMB Contract Connect, MiDEAL)
 
 **State:** Listed 2027-01-02, twice over (`data/michigan-contract-list.yaml`,
-`data/michigan-mideal-catalogue.yaml`); nothing read, no figure moved
+`data/michigan-mideal-catalogue.yaml`); thirty contracts read in a pilot
+(`data/michigan-pilot-readings.yaml`); no figure moved
 
 The State's Contract List is a Power BI report in a frame (`app.powerbigov.us`), so a plain client
 finds no contract in the page. The State publishes the report to the web with no sign-in, and
@@ -270,8 +271,29 @@ Still open or not usable:
   the same look.
 - The pages are written by hand: two spellings of a vendor are two vendors, and 29 rows state no
   expiry date.
-- No rubric, frame or sample is set. A reading for a rate would need one fixed before any
+- No rubric is set for a rate. A reading for one would need it fixed before any further
   document is opened; as named cases these would be `buyer-paper` or `vendor-negotiated`.
+
+**Pilot, 2027-01-02.** The question was which terms differ from one contract on the State's form
+to the next, and whether they can be found mechanically. `scripts/michigan_pilot.py draw` took
+the 302 contracts with a document whose description matches a fixed word list (266 vendors),
+walked them in a seeded order, one a vendor, and stopped at thirty with a text layer: 34 walked,
+4 scans. The thirty run to 1.7 million words; the longest is 1,050 pages.
+
+- **The contractor's cap on liability differs, and is the term worth a reading.** The current
+  form caps only the State. Fifteen of the thirty leave the contractor uncapped; fifteen cap it,
+  on eleven different bases (fees of the preceding twelve months, twice the fees or the contract
+  value, a fixed sum from $50,000 to $5,000,000, the greater of two of these). Each was read, and
+  each rests on a quotation `michigan_pilot.py check` holds to its document.
+- **Recovery objectives and availability differ where they are stated.** Twelve state a recovery
+  point and time objective (24 hours in most; from 1 to 13 hours in the rest) and twelve an
+  availability percentage (99.98 in five; from 97 to 99.95 in the rest). Found by pattern, unread.
+- **The time to report a compromise of State data does not differ:** 24 hours in all 21 that
+  state it (one also says 48 hours elsewhere in the file). Nothing to read there.
+- What the pilot cannot say: thirty contracts of one buyer give no rate. Two files hold both an
+  older and a newer cap and which governs was not determined; a file is often a contract and its
+  change notices bound together. Two of the thirty are not software (a crash cushion, T-shirts):
+  the word list reads a one-line description. One is on the vendor's paper (SAP).
 
 ## SRS Acquiom deal terms study; Common Paper benchmark report
 

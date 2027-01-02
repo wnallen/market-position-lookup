@@ -5,6 +5,30 @@ figures that moved. The canonical current version is the one named in `SKILL.md`
 name two working files, `references/corpus-roadmap.md` and `references/corpus-candidates.md`,
 that were not published; `docs/corpus-candidates.md` carries their conclusions.
 
+- **v0.49.2** (2027-01-02) — the State of Indiana's Office of Technology contracts, listed and
+  read for the same term as Michigan's. No position is added and no count, interval, gate or
+  call moved; the index and the workbench are untouched. The write-up is in
+  `docs/corpus-candidates.md`: named cases and counts for one buying office at one date, not a
+  rate for the market, and not added to Michigan's.
+
+  - Listed. Indiana's Public Contract Search gives no description of what is bought, so the
+    frame is a buying office: 137 active contracts of the Office of Technology, 106 vendors, 320
+    documents (`scripts/indiana_catalogue.py`, `data/indiana-iot-contracts.yaml`).
+  - Pilot of twenty originals (`data/indiana-pilot-sample.yaml`): Indiana's own form has no
+    limitation of liability; a cap stands in the contractor's form contract behind the State's
+    addendum, which does not delete it.
+  - The cap and what stands outside it, under `references/indiana-cap-rubric.md`, fixed for
+    both questions after the pilot and before any other document was opened. 54 contracts in
+    scope, 83 out (grants, memoranda, governmental bodies). Of 37 read in scope: 20 capped, 2
+    capped for a named service only, 15 uncapped by silence; 17 not read. The cap is on the
+    contractor's paper in 13, a cooperative master agreement in 4 and the State's own terms in 3.
+    11 of the 20 take a liability out of the cap, 7 take nothing out, 2 cannot be read through
+    (`scripts/indiana_cap.py`, `data/indiana-cap-readings.yaml`, 34 quotations held to their
+    files).
+  - Limits. One reading, no second reader. In 4 of the 15 silent contracts a third or more of
+    the pages have no text, so silence there is the text layer's; 10 are read whole and silent.
+    Two departures from the rubric are recorded in the readings file.
+
 - **v0.49.1** (2027-01-02) — the State of Michigan's contracts, listed and read for one term.
   No position is added and no count, interval, gate or call moved; the index and the workbench
   are untouched. The write-up is in `docs/corpus-candidates.md`: named cases and counts for one

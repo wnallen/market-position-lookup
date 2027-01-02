@@ -359,8 +359,9 @@ The exceptions are read in the clause that holds the quoted cap and nowhere else
 - **Data is where the bargaining shows.** On the current form (75 capped contracts) data has
   no cap in 24, its own cap in 24 and is not named in 27. The own caps run from $2 million to
   $150 million, or a multiple of the general cap or of fees (two, three, six times). The older
-  form (14) never names data: it takes out infringement, and injury or property damage caused
-  by gross negligence, and nothing more.
+  form (14) never names data. All 14 take out infringement, injury or property damage caused
+  by gross negligence or wilful misconduct, and court costs and attorney's fees awarded by a
+  court; 11 also take out liquidated damages, and 1 the indemnities.
 - **In 64 of the 121, data or the indemnities have no cap at all**, so the cap governs what is
   left, chiefly the contractor's own failure to perform. In 40 neither is outside the cap: the
   16 with no exception and 24 whose exceptions name other heads only.

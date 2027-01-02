@@ -245,6 +245,13 @@ are not in it, so 14 of the 22 fields could not be settled. Two name matches wer
 (Coherentrx is not Cohere; Metalink is not Meta). The cap survey below stays as background and
 is not shown in the engine or the workbench.
 
+**Second rule, fixed 2027-01-02 before any of these was opened for its terms.** Every in-scope
+contract of `data/michigan-cap-frame.yaml` or `data/indiana-cap-frame.yaml` that states its own
+value as $25,000,000 or more (`data/state-contract-values.yaml`, taken mechanically;
+`scripts/state_contract_values.py select`). It picks 30: 29 in Michigan, one in Indiana. 62 of the
+312 contracts state no value and the rule cannot reach them; 34 of those are Indiana's, many of
+them quantity-purchase agreements that set no ceiling.
+
 **State:** Listed 2027-01-02, twice over (`data/michigan-contract-list.yaml`,
 `data/michigan-mideal-catalogue.yaml`); thirty contracts read in a pilot
 (`data/michigan-pilot-readings.yaml`), then the contractor's cap on liability read across the

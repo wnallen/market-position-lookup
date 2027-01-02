@@ -4,7 +4,7 @@
 """What each in-scope Michigan and Indiana contract is worth, as its own papers state it.
 
     python3 scripts/state_contract_values.py list --michigan-cache <dir> --indiana-cache <dir>
-    python3 scripts/state_contract_values.py select [--at-least 10000000]
+    python3 scripts/state_contract_values.py select [--at-least 25000000]
 
 Neither State's catalogue gives a value, and the rule that chooses contracts to read whole
 (references/state-contracts-protocol.md) needs one fixed before a term is read. `list` takes
@@ -112,7 +112,7 @@ def main():
     c.add_argument("--michigan-cache", required=True)
     c.add_argument("--indiana-cache", required=True)
     c = sub.add_parser("select")
-    c.add_argument("--at-least", type=float, default=10_000_000)
+    c.add_argument("--at-least", type=float, default=25_000_000)
     a = ap.parse_args()
     if a.cmd == "list":
         rows = build(a.michigan_cache, a.indiana_cache)

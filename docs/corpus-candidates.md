@@ -235,7 +235,8 @@ suppliers of the lot, the rubric's numbers, and Lots 1a (hosting, 2,122 services
 
 **State:** Listed 2027-01-02, twice over (`data/michigan-contract-list.yaml`,
 `data/michigan-mideal-catalogue.yaml`); thirty contracts read in a pilot
-(`data/michigan-pilot-readings.yaml`); no figure moved
+(`data/michigan-pilot-readings.yaml`), then the contractor's cap on liability read across the
+302 software and systems contracts (`data/michigan-cap-readings.yaml`); no figure moved
 
 The State's Contract List is a Power BI report in a frame (`app.powerbigov.us`), so a plain client
 finds no contract in the page. The State publishes the report to the web with no sign-in, and
@@ -294,6 +295,41 @@ walked them in a seeded order, one a vendor, and stopped at thirty with a text l
   older and a newer cap and which governs was not determined; a file is often a contract and its
   change notices bound together. Two of the thirty are not software (a crash cushion, T-shirts):
   the word list reads a one-line description. One is on the vendor's paper (SAP).
+
+**The contractor's cap, read across the frame, 2027-01-02.** Rubric
+`references/michigan-cap-rubric.md` and frame `data/michigan-cap-frame.yaml` were fixed and
+committed before any document beyond the pilot's was opened: 302 contracts, 258 in scope and 44
+out on the State's description alone. 282 files had a text layer, 17 were scans and 3 were not
+obtained. The wording that stands first in a file governs, a file being bound latest first.
+
+- **In scope, 232 contracts have a limitation of liability: the contractor is capped in 121 and
+  uncapped in 110**, and capped for one head of loss only in 1. Nine more have no wording on a
+  cap and 17 were not read. By vendor: 106 capped in every contract read, 94 uncapped in every
+  one, 3 both ways.
+- **The form decides most of it.** Of the 47 on the old contract numbering (071B…), 42 are
+  capped: the older form capped the contractor itself, commonly at twice the contract value or
+  $500,000. Of the 184 numbered from 2018 on, where the form caps only the State, 79 are capped
+  and 105 are not. That second count is the one that shows what contractors obtain.
+- **What a cap rests on** (121): the fees or value of the whole contract or a statement of
+  work, 49; the greater of two measures, 25; the fees of a period, 24 (twelve months in 23); a
+  fixed sum, 17 (from $50,000 to $10,000,000, median $2,000,000); something else, 6. The
+  multiple of fees is one in 93, two in 21, three or more in 5. The same wording caps both
+  parties in 56.
+- Out of scope, for comparison: 32 uncapped and 8 capped of 40 with a clause.
+- **How it was read.** Patterns classed 131 contracts, all `uncapped`, the only class the rubric
+  lets them give; a model reader classed the other 151 from the passages the script prints and
+  from the file where those did not settle it. Every class rests on a quotation, and
+  `scripts/michigan_cap.py check` holds all 272 to their files. On the pilot's thirty the two
+  readings agree. One reading; no second reader.
+- **What it cannot say.** One buyer, one date: named cases and a count, not a rate for the
+  market. Carve-outs from a cap were not read, so a "capped" contractor may still be uncapped for
+  data loss or indemnities. Three contracts classed `uncapped` on the State's form bind a
+  licence later in the file that caps the licensor (Advanced Technologies Group, AASHTO, and
+  third parties' licences in JEM Computers'); the rubric's rule was kept and each is noted. In
+  two older contracts the clause excludes consequential damages and caps neither party, and in
+  a third the section is marked Reserved; the rubric counts them `no-clause`, though the
+  contractor is in effect uncapped. The year in a
+  contract number is read from the number, not from the document.
 
 ## SRS Acquiom deal terms study; Common Paper benchmark report
 

@@ -42,6 +42,9 @@ OLDER = re.compile(r"liability for damages to the (State|Contractor) is limited 
 STATE_ONLY = re.compile(r"(?:THE )?STATE[’']S")
 SENTENCE = re.compile(r"[^.]{0,500}\bliab[^.]{0,500}\.", re.I)
 LIMIT = re.compile(r"(?<!not )(?<!not be )limited to|not exceed|in excess of|\bexceed\b|maximum (?:aggregate )?liability|\bcap\b|capped", re.I)
+NAMELESS = re.compile(r"liabilit\w+[^.]{0,120}(?:limited to|not exceed|in excess of)|(?:limited to|not exceed)[^.]{0,80}liabilit",
+                      re.I)          # a limit on a liability that names its party some other way
+INSURED = re.compile(r"insurance|coverage|policy", re.I)
 SUPPLIER = r"contractor|vendor|licensor|supplier|provider|either party|each party|a party|neither party|parties"
 
 
@@ -67,7 +70,7 @@ def passages(text, vendor=""):
         s = m.group(0)
         if any(a < m.end() and m.start() < b for a, b in taken) or not LIMIT.search(s):
             continue
-        if who.search(s):
+        if who.search(s) or (NAMELESS.search(s) and not INSURED.search(s)):
             out.append((m.start(), "other", "?", s.strip()))
     out.sort()
     return [(100 * at // max(len(text), 1), kind, whose, words) for at, kind, whose, words in out]

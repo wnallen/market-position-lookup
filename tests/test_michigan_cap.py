@@ -27,6 +27,7 @@ class Patterns(unittest.TestCase):
                      "IN NO EVENT WILL EITHER PARTY’S AGGREGATE LIABILITY TO THE OTHER EXCEED THE FEES PAID. ",
                      "The Contractor's liability for damages to the State is limited to the value of the Contract. ",
                      "Contractor’s total liability for all defaults shall be limited to an aggregate total of $50,000. ",
+                     "IN ANY CASE, AASHTO’S ENTIRE LIABILITY SHALL BE LIMITED TO THE AMOUNT ACTUALLY PAID BY THE LICENSEE. ",
                      "UNDER NO CIRCUMSTANCES SHALL ACME BE LIABLE FOR DAMAGES IN EXCESS OF THE PAID LICENSE FEES. "):
             found = m.passages(STATE + more + "20. Next.", "Acme Software Inc")
             self.assertGreater(len(found), 1, more)

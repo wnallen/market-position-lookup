@@ -50,7 +50,9 @@ reproduce it, and what it affects.
   `vendor_reharvest.py` and the re-check scripts (vendors' own sites, by curl and by a headless
   browser; each address, and each redirect in turn, must be https on the standard port to a
   named public host); `scripts/vendor_gcloud.py`, `scripts/vendor_gsa.py` and `scripts/vendor_uk.py`
-  (public procurement sites); `scripts/ota_sync.py` and `scripts/screen_absent_calls.py` (git,
+  (public procurement sites); `scripts/state_contracts.py` (the documents named in the procurement
+  records of `data/signed-agreements.yaml`, under the same address rule, into a cache directory the
+  caller names); `scripts/ota_sync.py` and `scripts/screen_absent_calls.py` (git,
   against a clone of the Open Terms Archive). They are run by the maintainer to build the data,
   not by a user asking a question: queries, the review and the workbench need no network.
 

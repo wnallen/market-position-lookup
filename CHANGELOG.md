@@ -5,6 +5,26 @@ figures that moved. The canonical current version is the one named in `SKILL.md`
 name two working files, `references/corpus-roadmap.md` and `references/corpus-candidates.md`,
 that were not published; `docs/corpus-candidates.md` carries their conclusions.
 
+- **v0.50.0** (2027-01-02) — one way in for a public buyer's contracts. 426 positions, unchanged;
+  no count or interval moved; signed-agreement cases 45 -> 49.
+
+  - Protocol. `references/state-contracts-protocol.md`: list the catalogue, choose by a rule
+    written before reading, read whole under the signed-agreement fields, pin each file and find
+    every quote in it, record in `data/signed-agreements.yaml`. Texas, New York and Virginia were
+    already done this way; Michigan and Indiana had only a one-question survey of the liability
+    cap, which nothing in the engine or the workbench could show.
+  - Records. Michigan DTMB × LexisNexis VitalChek (State's paper, contractor uncapped), ×
+    LexisNexis Coplogic (State's paper, fixed cap) and × SurveyMonkey (vendor's paper, 12-month
+    fees, doubled for security and confidentiality); Indiana Office of Technology × Microsoft
+    (vendor's paper under a State addendum). 85 quotes, all found in the pinned files. They print
+    on 18 vendor positions and in the workbench. Michigan × Oracle was selected and is not
+    recorded: the published file lacks the master agreement (`docs/corpus-candidates.md`).
+  - Check. `scripts/state_contracts.py fetch|check` is the first mechanical check the procurement
+    records have had. Of 146 quotes in the six older Texas, New York and Virginia records, 141
+    are found; five are not (one in New York OGS Appendix A, four in the scanned Virginia ×
+    Everlaw contract) and are left as recorded, for a person to settle against the file.
+  - Tests: `tests/test_state_contracts.py`.
+
 - **v0.49.3** (2027-01-02) — three fixes from an audit. No position is added and no count or
   interval moved; one confidence tier changed.
 

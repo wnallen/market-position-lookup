@@ -25665,3 +25665,775 @@ agreements:
     what: The duty to repair or replace non-conforming source code at no charge applies only where the product is software.
     quote: If Product is software, Contractor shall repair or replace any aspect or functionality of the Product source code
     also_in_other_copies: 0
+- agreement: Michigan DTMB × LexisNexis VitalChek (Vital Event Registration Application software contract, 190000000305)
+  kind: buyer-paper
+  buyer: State of Michigan, Department of Technology, Management and Budget
+  vendor: LexisNexis VitalChek Network
+  contract_id: '190000000305'
+  contract_page: https://www.michigan.gov/dtmb/procurement/contractconnect/contract-list
+  retrieved: '2027-01-02'
+  documents:
+  - name: contract
+    title: 190000000305.pdf
+    url: https://www.michigan.gov/dtmb/-/media/Project/Websites/dtmb/Procurement/Contracts/008/190000000305.pdf
+    sha256: 6315f7284d732cb5008644e7c384bbccdefb498cbd1788358d1a5de0a0ff35c2
+    pages: 404
+    pages_without_text: 8
+  license: public procurement record (State of Michigan); brief excerpts for audit
+  document_date: effective January 28, 2019; amended by Change Notices 1 to 17 (latest effective October 18, 2026)
+  governing_law: Michigan
+  order_of_precedence:
+    statement: The body of the Software Contract controls, then the Statement of Work as of the Effective Date, then the
+      Exhibits and Schedules. Contractor invoice, website and click-through terms are rejected outright.
+    quote: 'the following order of precedence governs: (a) first, this Contract, excluding its Exhibits and Schedules, and
+      the Statement of Work; and (b) second, the Statement of Work as of the Effective Date; and (c) third, the Exhibits
+      and Schedules to this Contract as of the Effective Date.'
+    quote_source: contract
+  fields:
+    liability_cap:
+      status: absent
+    auto_renewal:
+      status: absent
+      contra_quote: Renewal must be by written notice from the State, processed as a formal Change Notice, and will automatically
+        extend the Term of this Contract.
+      contra_source: contract
+    customer_tfc:
+      status: present
+      quote: The State may immediately terminate this Contract in whole or in part, without penalty and for any reason,
+        including but not limited to, appropriation or budget shortfalls.
+      quote_source: contract
+    unilateral_amendment:
+      status: absent
+      contra_quote: No amendment to or modification of this Contract is effective unless it is in writing, identified as
+        an amendment to this Contract and signed by both parties Contract Administrator.
+      contra_source: contract
+    arbitration:
+      status: absent
+      contra_quote: Any dispute arising from this Contract must be resolved in the Michigan Court of Claims.
+      contra_source: contract
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: (b) any infringement, misappropriation, or other violation of any Intellectual Property Right or other right
+        of any Third Party;
+      quote_source: contract
+    warranty_disclaimer:
+      status: present
+      quote: EXCEPT FOR THE EXPRESS WARRANTIES SET FORTH IN THIS AGREEMENT, CONTRACTOR HEREBY DISCLAIMS ALL WARRANTIES,
+        WHETHER EXPRESS, IMPLIED, STATUTORY, OR OTHERWISE, WITH RESPECT TO THIS CONTRACT.
+      quote_source: contract
+    dpa_available:
+      status: absent
+    publicity_rights:
+      status: absent
+      contra_quote: News releases (including promotional literature and commercial advertisements) pertaining to this Contract
+        or project to which it relates must not be made without the prior written approval of the State
+      contra_source: contract
+    customer_data_training:
+      value: not-addressed
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: absent
+    sla_credits_sole_remedy:
+      status: not-applicable
+    breach_notification:
+      status: present
+      quote: notify the State as soon as practicable but no later than twenty-four (24) hours of becoming aware of such
+        occurrence;
+      quote_source: contract
+    breach_notification_hours: 24
+    suspension_right:
+      status: absent
+    renewal_price_increase_cap:
+      status: present
+      quote: All Pricing set forth in this Contract is firm and will not be increased, except as otherwise expressly provided
+        in this Section 15.4.
+      quote_source: contract
+    model_deprecation_notice:
+      status: not-applicable
+    beta_carveout:
+      status: absent
+  notable_terms:
+  - topic: No cap on the contractor's liability; only the State is capped
+    what: Section 27 disclaims consequential damages and caps aggregate liability for the State alone, at the maximum fees
+      payable. Nothing in the contract or the 17 change notices limits the contractor's liability or excludes its consequential
+      damages.
+    quote: IN NO EVENT WILL THE STATE’S AGGREGATE LIABILITY TO CONTRACTOR UNDER THIS CONTRACT, REGARDLESS OF THE FORM OF
+      ACTION, WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY OR BY STATUTE OR OTHERWISE, FOR ANY CLAIM RELATED
+      TO OR ARISING UNDER THIS CONTRACT, EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+    quote_source: contract
+  - topic: General indemnity is uncapped and covers any breach
+    what: The contractor indemnifies the State "without limitation" for any breach of the contract, third-party IP infringement,
+      and injury or property damage. The State may control the defence, and counsel needs Attorney General approval.
+    quote: harmless, without limitation, from and against any and all actions, claims, losses, liabilities, damages, costs,
+      attorney fees, and expenses
+    quote_source: contract
+  - topic: Data-compromise costs fall on the contractor
+    what: On any compromise or suspected compromise of State Data caused by the contractor, it must notify within 24 hours,
+      notify individuals or reimburse the State, pay all costs of the occurrence, indemnify the State and recreate lost
+      data; credit monitoring runs at least 24 months.
+    quote: provide third-party credit and identity monitoring services to each of the affected individuals who comprise
+      the PII for the period required to comply with applicable law, or, in the absence of any legally required monitoring
+      services, for no less than twenty-four (24) months following the date of notification to such individuals
+    quote_source: contract
+  - topic: State Data may be used only to provide the Services
+    what: The contractor holds a limited licence to State Data and may not use it for its own purposes without prior written
+      consent. The clause does not mention model training, so customer_data_training is recorded as not-addressed.
+    quote: not use, sell, rent, transfer, distribute, or otherwise disclose or make available State Data for Contractor’s
+      own purposes or for the benefit of anyone other than the State without the State’s prior written consent
+    quote_source: contract
+  - topic: Termination runs one way
+    what: The State may terminate immediately for convenience, paying only State-approved transition costs to the extent
+      funds are available, and may terminate immediately for security deficiencies. The contract gives the contractor no
+      termination right, and it must provide up to 90 days of transition assistance.
+    quote: If the State terminates this Contract for convenience, the State will pay all reasonable costs, as determined
+      by the State, for State approved Transition Responsibilities to the extent the funds are available.
+    quote_source: contract
+  - topic: Support SLA is response and resolution times, with credits that are not exclusive
+    what: The State hosts the software, so there is no availability percentage. Change Notice 1 adds a Maintenance and Support
+      schedule (confirmed as governing by Change Notice 16) with a 30-minute response and 4-hour resolution for critical
+      errors, credits of 5% of the monthly support fee per hour of delay, and termination for cause on repeated failure.
+    quote: Without limiting the State's right to receive Service Credits under this Section 4, the State may terminate this
+      Schedule for cause in accordance with terms of the Contract.
+    quote_source: contract
+  - topic: Prices are firm, with support fees scheduled through 2033
+    what: All pricing is firm. The licence fee cannot rise except for added licences, and the pricing schedule fixes monthly
+      support fees for each of 15 years including the option years (about 3% a year). Optional-module maintenance is 22%
+      of licence cost with a 3% annual increase.
+    quote: The License Fee will not be increased at any time except for the addition of additional licenses, the fees for
+      which licenses will also remain firm in accordance with the Pricing set forth in the Pricing Schedule.
+    quote_source: contract
+  - topic: Vendor online and click-through terms rejected
+    what: No invoice, website, shrink-wrap or click-through terms bind the State, even where use requires accepting them.
+    quote: ALL SUCH OTHER TERMS AND CONDITIONS HAVE NO FORCE AND EFFECT AND ARE DEEMED REJECTED BY THE STATE AND THE AUTHORIZED
+      USER, EVEN IF ACCESS TO OR USE OF SUCH SERVICE OR DOCUMENTATION REQUIRES AFFIRMATIVE ACCEPTANCE OF SUCH TERMS AND
+      CONDITIONS.
+    quote_source: contract
+  - topic: Renewal only by State change notice
+    what: Up to ten one-year options, each exercised by the State through a formal Change Notice; the term is extended automatically
+      only through a post-termination transition period. Change Notices 6, 13, 15 and 17 exercised options, taking expiry
+      to December 31, 2027.
+    quote: This Contract may be renewed for up to ten additional one-year periods.
+    quote_source: contract
+  - topic: Venue and dispute process
+    what: Michigan law, Michigan Court of Claims, and an escalation procedure that must run before litigation. No arbitration.
+    quote: Litigation to resolve the dispute will not be instituted until after the dispute has been elevated to the parties’
+      Contract Administrators, and either Contract Administrator concludes that resolution is unlikely, or fails to respond
+      within fifteen (15) Business Days.
+    quote_source: contract
+  notes: 'Buyer paper: the State of Michigan''s "Software Contract" form for licensed software that the State hosts in its
+    own environment, so cloud-style terms (uptime SLA, vendor suspension) do not arise. Read from one 404-page PDF that
+    stacks Change Notices 17 to 1 in front of the base contract, Schedule A (Statement of Work) and Schedule B (Pricing).
+    Terms were read as amended: the change notices add statements of work, funds, option years, key personnel, a Federal
+    Provisions Addendum (Change Notice 2), a Maintenance and Support schedule with service levels (Change Notice 1) and
+    a WCAG 2.1 accessibility clause (Change Notice 15); none changes the liability, indemnity, termination, data or dispute
+    terms, and each states that all other terms remain the same. liability_cap is absent: the only cap and the only consequential-damages
+    disclaimer protect the State (Section 27), and the whole text was searched for any limit on the contractor. cap_basis
+    is null because no cap exists. sla_commitment is absent because the schedule commits to response and resolution times,
+    not an availability percentage; its service credits are expressly not the only remedy. dpa_available is absent: Section
+    20 requires a HIPAA business associate agreement "if reasonably necessary" but none is attached or linked. customer_data_training
+    is not-addressed because no clause mentions training, though Section 18.2 bars any use of State Data for the contractor''s
+    own purposes. renewal_price_increase_cap is scored present on the firm-pricing clause; Section 15.4 as printed has only
+    a sub-clause (a) for the licence fee, and support fees follow a fixed yearly schedule rather than a percentage cap.
+    AI-only fields are not-applicable (a vital-records registration system; one statement of work line item is named "Doc
+    AI Load" but no AI terms appear). Not read because not in the file: the State IT policies and Acceptable Use Policy
+    incorporated by web link in Section 7, any business associate agreement, any source-code escrow agreement, and original
+    signed change notices said to be held in the State''s SIGMA system. Seven pages of the PDF have no text layer (pages
+    167, 175, 181, 183, 203, 304 and 400 of the PDF) and about ten more carry only a few words; these fall within statement-of-work
+    attachments or are blank separators as far as the surrounding text shows, but their content was not read. Table 4 of
+    the pricing schedule lost its header row in text extraction. corpus_vendor is not set: the contract is on the State''s
+    paper with a LexisNexis subsidiary, not on the LexisNexis terms the vendor corpus holds.'
+- agreement: Michigan DTMB × LexisNexis Coplogic (Sex Offender Registry COTS software contract, 190000001014)
+  kind: buyer-paper
+  buyer: State of Michigan, Department of Technology, Management and Budget
+  vendor: LexisNexis Coplogic Solutions
+  contract_id: '190000001014'
+  contract_page: https://www.michigan.gov/dtmb/procurement/contractconnect/contract-list
+  retrieved: '2027-01-02'
+  documents:
+  - name: contract
+    title: 190000001014.pdf
+    url: https://www.michigan.gov/dtmb/-/media/Project/Websites/dtmb/Procurement/Contracts/011/190000001014.pdf
+    sha256: 8d1558d8b13965a2bc684b5e08e60479bc8e8925223433be2f7d12ae494d1c2c
+    pages: 127
+    pages_without_text: 1
+  license: public procurement record (State of Michigan); brief excerpts for audit
+  document_date: effective November 18, 2019; as amended through Change Notice No. 5, effective 1/20/2026
+  governing_law: Michigan
+  order_of_precedence:
+    statement: The body of the State's contract controls, then the Statement of Work, then the Exhibits and Schedules (the
+      vendor's licence schedule, the SLA and the data security schedule among them); click-wrap and other non-negotiated
+      vendor terms are rejected outright.
+    quote: 'the following order of precedence governs: (a) first, this Contract, excluding its Exhibits and Schedules, and
+      the Statement of Work; and (b) second, the Statement of Work as of the Effective Date; and (c) third, the Exhibits
+      and Schedules to this Contract as of the Effective Date.'
+    quote_source: contract
+  fields:
+    liability_cap:
+      status: present
+      quote: under this Contract shall not exceed THREE MILLION EIGHT HUNDRED THOUSAND DOLLARS ($3,800,000.00) per occurrence.
+      quote_source: contract
+    cap_basis: fixed
+    auto_renewal:
+      status: absent
+      contra_quote: Renewal must be by written notice from the State and will automatically extend the Term of this Contract.
+      contra_source: contract
+    customer_tfc:
+      status: present
+      quote: The State may terminate this Contract in whole or in part, without penalty and for any reason by providing
+        notice to Contractor of such intent, thirty (30) days prior to the termination effective date.
+      quote_source: contract
+    unilateral_amendment:
+      status: absent
+      contra_quote: No amendment to or modification of this Contract is effective unless it is in writing, identified as
+        an amendment to this Contract and signed by both parties Contract Administrator.
+      contra_source: contract
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: infringement, misappropriation, or other violation of any U.S. Intellectual Property Right or other right of
+        any Third Party
+      quote_source: contract
+    warranty_disclaimer:
+      status: present
+      quote: CONTRACTOR HEREBY DISCLAIMS ALL WARRANTIES, WHETHER EXPRESS, IMPLIED, STATUTORY, OR OTHERWISE, WITH RESPECT
+        TO THIS CONTRACT.
+      quote_source: contract
+    dpa_available:
+      status: absent
+    publicity_rights:
+      status: absent
+      contra_quote: News releases (including promotional literature and commercial advertisements) pertaining to this Contract
+        or project to which it relates must not be made without the prior written approval of the State
+      contra_source: contract
+    customer_data_training:
+      value: unclear
+      quote: not use, sell, rent, transfer, distribute, or otherwise disclose or make available State Data for Contractor’s
+        own purposes or for the benefit of anyone other than the State without the State’s prior written consent
+      quote_source: contract
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: present
+      quote: at least 99.9% of the time, excluding only the time the Hosted Services are not Available solely as a result
+        of one or more Exceptions
+      quote_source: contract
+    sla_credits_sole_remedy:
+      status: absent
+      contra_quote: then, in addition to all other remedies available to the State, the State may terminate the Contract
+        on written notice to Contractor with no liability, obligation or penalty to the State by reason of such termination.
+      contra_source: contract
+    breach_notification:
+      status: present
+      quote: promptly notify State and investigate the situation
+      quote_source: contract
+    suspension_right:
+      status: absent
+    renewal_price_increase_cap:
+      status: present
+      quote: All Pricing set forth in this Contract is firm and will not be increased, except as otherwise expressly provided
+        in this Section 16.4.
+      quote_source: contract
+    model_deprecation_notice:
+      status: not-applicable
+    beta_carveout:
+      status: absent
+  notable_terms:
+  - topic: Fixed-dollar cap in two tiers
+    what: 'The vendor''s liability is capped at a stated sum, not a multiple of fees: $3.8 million per occurrence and $9,999,999.99
+      in aggregate over the term. The contract was worth $1.9 million at signing and about $5.2 million after Change Notice
+      5; no change notice touches the cap.'
+    quote: CONTRACTOR’S MAXIMUM LIABILITY TO THE STATE UNDER THIS CONTRACT SHALL NOT EXCEED NINE MILLION NINE HUNDRED NINETY-NINE
+      THOUSAND NINE HUNDRED NINETY-NINE DOLLARS AND NINETY-NINE CENTS ($9,999,999.99) IN THE AGGREGATE OVER THE TERM OF
+      THE CONTRACT.
+    quote_source: contract
+  - topic: Narrow cap carve-outs; data and IP indemnities stay inside the cap
+    what: Only the indemnity for bodily injury, death and tangible property damage, and gross negligence or wilful misconduct,
+      sit outside the cap. The indemnities for IP infringement, security and breach-notification failures and confidentiality
+      are not carved out, although section 27.1 describes the indemnity as given without limitation. The vendor's exclusion
+      of indirect and consequential damages has no carve-out at all.
+    quote: The foregoing limitations of liability shall not apply to Contractor’s indemnification obligation for third party
+      claims arising out of any bodily injury, death, or damage to real or tangible personal property
+    quote_source: contract
+  - topic: State's own liability capped at fees
+    what: A separate clause caps the State's liability to the vendor at the maximum fees payable and excludes consequential
+      damages against the State; this is a cap on the buyer, not the cap scored under liability_cap.
+    quote: EXCEED THE MAXIMUM AMOUNT OF FEES PAYABLE UNDER THIS CONTRACT.
+    quote_source: contract
+  - topic: Breach costs fall on the vendor, but notice is triggered only by a confirmed disclosure
+    what: The duty to notify arises when the vendor confirms that PII was disclosed to an unauthorized party, with no deadline
+      beyond 'promptly' (48 hours applies to cardholder data only). Where the compromise results from the vendor's breach
+      of its security obligations or an intentional disclosure by an authorized employee, the vendor bears litigation costs,
+      credit monitoring and reimbursement claims.
+    quote: be responsible for the legal obligations and any associated costs in connection with a compromise of PII
+    quote_source: contract
+  - topic: Immediate termination for a security failure, with refund
+    what: Any failure to meet the data security schedule is a material breach allowing termination without notice or cure
+      and a pro-rated refund of prepaid fees; section 8.6 gives a similar right for data privacy programme deficiencies.
+    quote: may terminate the Contract immediately upon written notice to Contractor without any notice or cure period, and
+      Contractor must promptly reimburse to the State any Fees prepaid by the State prorated to the date of such termination.
+    quote_source: contract
+  - topic: Termination rights run one way
+    what: The State may terminate for cause, for convenience on 30 days' notice, and immediately for appropriation or budget
+      shortfalls; the contract gives the vendor no termination right, and the vendor must keep performing during payment
+      disputes and provide up to 90 days of transition assistance.
+    quote: However, the State may immediately terminate this Contract in whole or in part, without penalty for appropriation
+      or budget shortfalls.
+    quote_source: contract
+  - topic: State owns its data; vendor keeps its core framework
+    what: State Data (including PII and criminal justice data) and State-specific work product belong to the State; the
+      vendor retains its pre-existing 'Core Framework' and licenses it to the State. The vendor may use State Data only
+      to provide the Services.
+    quote: State Data is and will remain the sole and exclusive property of the State and all right, title, and interest
+      in the same is reserved by the State.
+    quote_source: contract
+  - topic: Non-negotiated vendor terms rejected
+    what: Click-wrap, browse-wrap, invoice and website terms are declared to have no force even if use of the service requires
+      accepting them.
+    quote: ALL SUCH OTHER TERMS AND CONDITIONS HAVE NO FORCE AND EFFECT AND ARE DEEMED REJECTED BY THE STATE AND THE AUTHORIZED
+      USER
+    quote_source: contract
+  - topic: Flat price through a five-year extension
+    what: Pricing is firm; the base years and both option years were each $380,000, and Change Notice 5 extends the contract
+      five more years to 2031 at the same $380,000 a year. The State also gets the immediate benefit of any price reduction
+      for new purchases.
+    quote: the parties extend the contract to 11/17/2031, add $1,900,000.00 for ongoing maintenance and support, and modify
+      the Contract Terms per the attached documentation.
+    quote_source: contract
+  - topic: AI model-card and work-product warranties added in 2026
+    what: 'Change Notice 5 adds the State''s artificial intelligence clause: a model card for every AI or machine-learning
+      model integrated into the deliverables or services, kept current and open to State audit, plus a warranty that no
+      third-party IP is incorporated into work product or User Data generated by non-human means.'
+    quote: Contractor will provide a comprehensive Model Card for each artificial intelligence or machine learning model
+      integrated into Deliverables or Services.
+    quote_source: contract
+  notes: 'The State of Michigan''s "COTS Software Contract" form (DTMB), negotiated with and signed by LexisNexis Coplogic
+    Solutions for an externally hosted sex offender registry; fields are read as what the contractor agreed to. One file
+    was read: the State''s 127-page published PDF (text layer via pdftotext), which stacks Change Notices 5 to 1 in front
+    of the 101-page base contract. The contract terms (pages 3-40), Schedule C (licence), Schedule E (SLA), Schedule F (data
+    security) and Exhibit C (pricing) were read in full; Schedule A (statement of work), Exhibit A (business specifications)
+    and Schedule H (FBI CJIS Security Addendum) were searched for the scored terms, not read line by line. Change notices:
+    only No. 5 (effective 1/20/2026) alters contract terms (ADA, nondiscrimination, unfair labor practice, and new sections
+    26.5, 32.23, 32.24 and 32.25 on AI); none alters a scored field. Nos. 1 to 4 change schedule, scope, funding and term.
+    Not in the file: page 2 of 101 has no text (no signature page was read); Schedule B (maintenance and support), Schedule
+    D (pricing schedule) and Schedule G (disaster recovery plan) are referenced but not attached, and Exhibit C appears
+    to serve as the pricing schedule; the State IT policies, FBI CJIS Security Policy and Michigan Addendum incorporated
+    by link were not read. The contract''s internal cross-references are off by one in places (termination is section 24
+    but is cited as 23; indemnity is 27 but cited as 26). liability_cap: a fixed sum, $3.8 million per occurrence and $9,999,999.99
+    aggregate. liability_supercap: absent; the aggregate figure is an overall ceiling, not a higher cap for a class of claim,
+    and the carve-outs are uncapped. auto_renewal: absent; only the State may renew, by written notice (both option years
+    were exercised by Change Notice 4, and Change Notice 5 extends to 11/17/2031). unilateral_amendment: absent; the only
+    one-sided change right is the State''s, over its own security policies. dpa_available: absent; there is no data processing
+    agreement, and data terms sit in sections 8 and 19 and in Schedule F, all of which were read. customer_data_training:
+    unclear; the contract never mentions model training, but limits the contractor''s use of State Data to providing the
+    Services and bars use for its own purposes. ai_product is false (a registry application), so the AI-only fields are
+    not-applicable, although Change Notice 5 adds AI model-card duties. sla_commitment: 99.9% monthly availability, plus
+    a two-second response time for 98% of transactions and response and resolution times for support requests. sla_credits_sole_remedy:
+    absent; credits of 7.5% to 50% of hosting fees sit beside a termination right, and support credits convert to development
+    hours subject to caps in a table whose text layer is interleaved and was not quoted. breach_notification: present with
+    no general deadline (promptly, on confirmed disclosure of PII); the 48-hour deadline covers cardholder data only, so
+    no hours are recorded; Schedule F also requires a CJIS-016 incident report. suspension_right: absent; the contractor
+    has no right to suspend, and the licence schedule only requires the State to prevent unauthorized use. renewal_price_increase_cap:
+    present as a price lock (all pricing firm; flat $380,000 a year in every period). beta_carveout, arbitration, class_action_waiver:
+    searched for and not found; disputes go through an escalation procedure and then litigation, with no venue clause. corpus_vendor
+    is not set: the contract is on the State''s paper with a LexisNexis subsidiary, not on the LexisNexis terms the vendor
+    corpus holds.'
+- agreement: Michigan DTMB × SurveyMonkey (Master Services Agreement, 210000000403)
+  kind: vendor-negotiated
+  buyer: State of Michigan, Department of Technology, Management and Budget
+  vendor: SurveyMonkey
+  contract_id: '210000000403'
+  contract_page: https://www.michigan.gov/dtmb/procurement/contractconnect/contract-list
+  retrieved: '2027-01-02'
+  documents:
+  - name: contract
+    title: 210000000403.pdf
+    url: https://www.michigan.gov/dtmb/-/media/Project/Websites/dtmb/Procurement/Contracts/014/210000000403.pdf
+    sha256: 0f1baa7fa215bf8abce7bd023db4884b75757602676bcdda5c8184363351823e
+    pages: 33
+    pages_without_text: 0
+  license: public procurement record (State of Michigan); brief excerpts for audit
+  document_date: Master Services Agreement signed February 11, 2020; revised Master Services Agreement incorporated by Change
+    Notice 4, effective April 6, 2023; latest change notice (No. 5) effective March 26, 2024
+  governing_law: Michigan
+  order_of_precedence:
+    statement: 'SurveyMonkey''s Master Services Agreement sets the only precedence rule: the Order Form controls, then the
+      Agreement, then SurveyMonkey''s online service-specific terms; ''Special Terms'' in any of them override the rest
+      of that document. The State''s Notice of Contract and change notices carry no precedence clause and no State standard
+      terms; Change Notice 4 incorporates the revised Agreement.'
+    quote: 'the order of precedence will be: (1) the applicable Order Form, (2) this Agreement, and (3) the applicable SSTs.'
+    quote_source: contract
+  fields:
+    liability_cap:
+      status: present
+      quote: EACH PARTY'S TOTAL AGGREGATE LIABILITY ARISING OUT OF OR IN CONNECTION WITH THIS AGREEMENT FOR ALL CLAIMS OF
+        ANY KIND WILL NOT EXCEED THE AMOUNTS PAID OR PAYABLE BY CUSTOMER TO SURVEYMONKEY UNDER THIS AGREEMENT DURING THE
+        TWELVE (12) MONTHS PRIOR TO THE EVENT GIVING RISE TO THE LIABILITY
+      quote_source: contract
+    cap_basis: fees-lookback
+    cap_lookback_months: 12
+    auto_renewal:
+      status: present
+      quote: Subscriptions will automatically renew at the end of each subscription term for additional periods equal to
+        one year, unless either party gives the other written notice of non-renewal at least 30 days before the end of the
+        then-current subscription term.
+      quote_source: contract
+    renewal_notice_days: 30
+    customer_tfc:
+      status: unclear
+    unilateral_amendment:
+      status: absent
+      contra_quote: This Agreement may only be amended if authorized representatives of each party agree in a signed writing.
+      contra_source: contract
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: arising out of a third party claim that the SurveyMonkey technology used to provide the Services to Customer
+        infringes any copyright, U.S. patent, trademark or trade secrets of such third party.
+      quote_source: contract
+    warranty_disclaimer:
+      status: present
+      quote: SURVEYMONKEY MAKES NO REPRESENTATION OR WARRANTY ABOUT THE SERVICES.
+      quote_source: contract
+    dpa_available:
+      status: present
+      quote: 'Where SurveyMonkey is processing Personal Data for Customer, SurveyMonkey will:'
+      quote_source: contract
+    publicity_rights:
+      status: absent
+    customer_data_training:
+      value: not-addressed
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    liability_supercap:
+      status: present
+      quote: SHALL NOT EXCEED TWO (2) TIMES THE AMOUNT OF FEES ACTUALLY PAID BY THE CUSTOMER UNDER THIS AGREEMENT
+      quote_source: contract
+    sla_commitment:
+      status: absent
+    sla_credits_sole_remedy:
+      status: not-applicable
+    breach_notification:
+      status: present
+      quote: SurveyMonkey will promptly, and in any event, as soon as reasonably practicable, notify Customer without undue
+        delay.
+      quote_source: contract
+    suspension_right:
+      status: present
+      quote: There may be some situations, such as security emergencies, where it is not practicable for SurveyMonkey to
+        give such advance notice.
+      quote_source: contract
+    renewal_price_increase_cap:
+      status: absent
+    model_deprecation_notice:
+      status: not-applicable
+    beta_carveout:
+      status: absent
+  departures:
+  - topic: Liability cap and security super-cap
+    what: 'SurveyMonkey''s published Terms of Use cap liability at the lesser of 12 months'' fees and US$200. The signed
+      agreement is mutual: 12 months'' fees paid or payable, rising to two times 12 months'' fees paid for breach of the
+      security/privacy and confidentiality sections, with fraud, wilful misconduct, death or personal injury and third-party
+      IP infringement outside both caps.'
+    quote: THE GENERAL CAP AND ENHANCED CAP WILL NOT APPLY TO LIABILITY FOR (A) FRAUD OR WILFUL MISCONDUCT, (B) DEATH OR
+      PERSONAL INJURY, (C) INFRINGEMENT OF A THIRD PARTY'S INTELLECTUAL PROPERTY RIGHTS
+    quote_source: contract
+  - topic: Vendor IP indemnity; customer indemnity removed
+    what: The published Terms of Use give no vendor IP indemnity. The signed agreement has one (outside the cap), and the
+      2023 revision deletes the 2020 clause making the Customer responsible for losses from Customer Data and acceptable-use
+      breaches (quoted here from the superseded 2020 text). State counsel in an indemnified claim must be a Special Assistant
+      Attorney General.
+    quote: 'By Customer. Customer will be responsible for all Loss arising out of a direct claim regarding or in connection
+      with: (a) Customer Data'
+    quote_source: contract
+  - topic: Publicity right deleted
+    what: The published terms and the 2020 signed agreement let SurveyMonkey name the customer and use its logo (quoted
+      from the superseded 2020 text); the revised agreement incorporated in 2023 has no such clause.
+    quote: SurveyMonkey may identify Customer by name and logo as a SurveyMonkey customer on SurveyMonkey’s website and
+      on other promotional materials.
+    quote_source: contract
+  - topic: No unilateral amendment
+    what: The published Terms of Use may be changed by SurveyMonkey at any time; the signed agreement can be amended only
+      by a writing signed by both parties. The service-specific terms and acceptable uses policy are still incorporated
+      by URL, with nothing said about which version applies.
+    quote: This Agreement may only be amended if authorized representatives of each party agree in a signed writing.
+    quote_source: contract
+  - topic: Termination for non-appropriation
+    what: 'Added in the 2023 revision: the State may end the Agreement or an Order Form for non-appropriation or negative
+      appropriation without owing the outstanding subscription fee. Any other termination of an Order Form (other than for
+      cause) leaves the full fee payable.'
+    quote: Customer may terminate this Agreement or an Order Form at any time and without penalty or incurring any additional
+      fees or costs in the event of non- appropriation or negative appropriation.
+    quote_source: contract
+  - topic: Freedom of Information Act
+    what: The 2023 revision removes the terms of the Agreement from SurveyMonkey's Confidential Information and lets the
+      State answer FOIA requests without advance notice to the vendor.
+    quote: the State of Michigan may at all times respond to FOIA requests in accordance with statutory requirements without
+      providing SurveyMonkey with advance notice of either the request or the State’s response
+    quote_source: contract
+  - topic: Use of Customer Data to improve the Services
+    what: The licence to use Customer Data for improving the Services survives, but the 2023 revision conditions it on privacy-minimisation
+      techniques.
+    quote: provided that, in using Customer Data to improve the Services to Customer, Momentive uses privacy minimization
+      techniques such as aggregation, de-identification and pseudonymization.
+    quote_source: contract
+  - topic: Late payment
+    what: The 2020 agreement's 1.5% monthly interest on overdue amounts is replaced by the State's prompt-payment statute;
+      SurveyMonkey keeps the right to limit or suspend the Services when an amount is 30 days or more overdue.
+    quote: All payments by the State are subject the Payments to Private Enterprises Act, MCL 17.51 et seq..
+    quote_source: contract
+  - topic: State audit right
+    what: 'Added in the 2023 revision, alongside the vendor''s own once-a-year, one-month-notice data-protection audit clause:
+      a statutory State audit right running three years past termination.'
+    quote: Customer may audit Contracting Entity to verify compliance with this Agreement in accordance with MCL 18.1470
+      during the term of this Agreement and for a period of three years after the termination of this Agreement.
+    quote_source: contract
+  - topic: Overage fees waived
+    what: 'Amendment No. 1 (2021) adds a special term to the Order Form made February 5, 2021: no overage fees during that
+      Order Form''s term. Later order forms do not repeat it, and the 2024 order form says user overages are charged at
+      list price.'
+    quote: During the Term of this Order Form, Customer will not owe Fees for Overages under Section 5.6 of the Agreement.
+    quote_source: contract
+  notes: 'One 33-page PDF was read in full as text: five change notices (newest first) with their order forms and quotes,
+    the revised Master Services Agreement incorporated by Change Notice 4 (April 2023), Amendment No. 1 (2021), the Notice
+    of Contract, and the original Master Services Agreement (version November 21, 2019, signed February 11, 2020) with its
+    order form. This is SurveyMonkey''s own enterprise agreement with State edits; the State''s documents are cover sheets
+    only and attach no State standard terms. Fields are scored on the revised agreement, and quotes are taken from it except
+    where a departure says the superseded 2020 text is quoted. The corpus record for SurveyMonkey is its self-serve Terms
+    of Use, not its enterprise agreement, so some departures reflect the enterprise form and not only negotiation; the changes
+    between the 2020 and 2023 signed versions are the State''s. Not read (linked, not in the file): the service-specific
+    terms, the acceptable uses policy, the description of the Services, and the state-government amendment to the terms
+    of use that section 16.1(b) applies to non-federal US governmental entities; that amendment could alter any field. Text
+    quality: the revised agreement appears to be a scan read through OCR; its cover page is garbled, section 15.4 breaks
+    off mid-sentence, and section 17 (California Consumer Privacy Act) is a heading with no text, though the 2020 version
+    has the text. The change notice between Nos. 2 and 4 has no legible number or description (a two-month bridge quote
+    to April 6, 2023 is attached). The revised agreement''s signature page shows the February 2020 signatures; no new signature
+    for the revision is legible. In the revised agreement the cap exclusion ''(E) CLAIMS UNDER SECTION 11.2'' now points
+    at the potential-infringement clause, because the customer-responsibility clause it pointed at in 2020 was deleted and
+    the sections renumbered. governing_law: ''Michigan'' is typed into the vendor''s contracting-entity table in both versions;
+    no venue or forum clause was found. auto_renewal: present in the agreement (30 days'' notice), although in practice
+    the State extended each year by change notice exercising a one-year option. customer_tfc: unclear. Either party may
+    terminate the Agreement on 30 days'' notice, but Order Forms in effect continue; no clause gives the Customer a right
+    to terminate an Order Form for convenience, while section 13.5(a) assumes an Order Form can be terminated other than
+    for cause and leaves the full subscription fee payable. Non-appropriation is the only express no-fee exit. dpa_available:
+    present because the data-processing terms (processor instructions, sub-processors, security incident, audit) are written
+    into section 7 of the agreement itself; no separate DPA is linked. customer_data_training: not-addressed; nothing speaks
+    of training models. The agreement licenses use of Customer Data for improving the Services, subject to the privacy-minimisation
+    proviso. liability_supercap: the elevated cap is two times fees actually paid in the 12 months before the event. breach_notification:
+    no hour figure. suspension_right: also on 30 days'' overdue payment. sla_commitment, beta_carveout, arbitration, class_action_waiver,
+    renewal_price_increase_cap: the whole text was searched for these and their synonyms and nothing was found; prices are
+    set per order form and changed year to year. AI-only fields are not-applicable: the product is a survey platform. corpus_vendor
+    is not set: the vendor corpus holds SurveyMonkey''s self-serve Terms of Use, a different paper from this enterprise
+    agreement.'
+- agreement: Indiana Office of Technology × Microsoft (Enterprise Agreement with State addendum, contract 91247)
+  kind: vendor-negotiated
+  buyer: State of Indiana, Indiana Office of Technology
+  vendor: Microsoft
+  corpus_vendor: Microsoft
+  contract_id: '91247'
+  contract_page: https://secure.in.gov/apps/idoa/contractsearch/
+  retrieved: '2027-01-02'
+  documents:
+  - name: contract
+    title: 0000000000000000000091247-000.pdf
+    url: https://contracts.idoa.in.gov/idoacontractsweb/PUBLIC/0000000000000000000091247-000.pdf
+    sha256: 9530888b03f12aad222e5a8e6cfd6208cc6e99518d0de3070deb625ae9ea4d04
+    pages: 105
+    pages_without_text: 33
+  license: public procurement record (State of Indiana); brief excerpts for audit
+  document_date: signed 3/25/2025 by both parties; the addendum sets the Effective Date at March 1, 2025 and ends new or
+    renewal Enrollments on February 28, 2030
+  governing_law: Indiana
+  order_of_precedence:
+    statement: The State of Indiana Addendum (signed as Microsoft's custom-terms amendment) controls over Microsoft's form
+      contract. Inside the form, Microsoft's order is the Enterprise Agreement, then any Enrollment, the Product Terms,
+      orders and other documents, with an amendment controlling over the document it amends. The attached Data Protection
+      Addendum says its own terms prevail over the rest of the customer's agreement on a conflict.
+    quote: Any inconsistency or ambiguity between this Addendum and the Form Contract shall be resolved by giving precedence
+      to this Addendum.
+    quote_source: contract
+  fields:
+    liability_cap:
+      status: present
+      quote: limited to direct damages finally awarded in an amount not to exceed the amounts Enrolled Affiliate paid for
+        the applicable Products during the term of this Agreement
+      quote_source: contract
+    cap_basis: fees-paid
+    auto_renewal:
+      status: absent
+      contra_quote: Any provision providing for automatic renewal. The parties agree that there is no automatic renewal.
+      contra_source: contract
+    customer_tfc:
+      status: present
+      quote: Either party may terminate this Agreement, without cause, upon
+      quote_source: contract
+    unilateral_amendment:
+      status: present
+      quote: except that Microsoft may change the Product Terms and the Use Rights from time to time in accordance with
+        the terms of this Agreement
+      quote_source: contract
+    arbitration:
+      status: absent
+    class_action_waiver:
+      status: absent
+    vendor_ip_indemnity:
+      status: present
+      quote: misappropriates a trade secret or directly infringes a patent, copyright, trademark or other proprietary right
+        of a third party
+      quote_source: contract
+    warranty_disclaimer:
+      status: present
+      quote: Microsoft provides no other warranties or conditions and disclaims any other express, implied, or statutory
+        warranties, including warranties of quality, title, non-infringement, merchantability, and fitness for a particular
+        purpose.
+      quote_source: contract
+    dpa_available:
+      status: present
+      quote: in accordance with Exhibit A, the Microsoft Products and Services Data Protection Addendum, attached hereto
+        and incorporated herein
+      quote_source: contract
+    publicity_rights:
+      status: unclear
+    customer_data_training:
+      value: unclear
+    output_ownership:
+      status: not-applicable
+    output_ip_indemnity:
+      status: not-applicable
+    liability_supercap:
+      status: absent
+    sla_commitment:
+      status: present
+      quote: Microsoft warrants that each Online Service will perform in accordance with the applicable SLA during the Enterprise
+      quote_source: contract
+    sla_credits_sole_remedy:
+      status: present
+      quote: sole remedies for breach of the warranties in this section
+      quote_source: contract
+    breach_notification:
+      status: present
+      quote: Microsoft will promptly and without undue delay (1) notify Customer of the Security Incident
+      quote_source: contract
+    breach_notification_hours: 72
+    suspension_right:
+      status: unclear
+    renewal_price_increase_cap:
+      status: unclear
+    model_deprecation_notice:
+      status: not-applicable
+    beta_carveout:
+      status: present
+      quote: These warranties do not apply to free, trial, pre-release, or beta products
+      quote_source: contract
+  departures:
+  - topic: Indiana law and Indiana courts
+    what: The addendum deletes any clause choosing another law or forum and any contractual dispute resolution clause, and
+      requires suit in Indiana. Microsoft's government form already takes the customer's state law; the forum requirement
+      and the deletion of dispute resolution clauses are the State's.
+    quote: This Contract shall be governed, construed, and enforced in accordance with the laws of the State of Indiana,
+      without regard to its conflict of laws rules. Suit, if any, must be brought in the State of Indiana.
+    quote_source: contract
+  - topic: The State's indemnity replaced by fault-based responsibility
+    what: Where Microsoft's use rights would have the State indemnify Microsoft, the State is only responsible for costs
+      and damages it agrees to pay or that are proved to arise from its own breach, negligence or intentional wrongdoing.
+    quote: the State of Indiana will only be responsible for any cost and damages which the State of Indiana agrees to pay
+      or are proved to arise from the State of Indiana’s breach, negligence, or intentionally wrongful acts with respect
+      to any such provision
+    quote_source: contract
+  - topic: Contractual claim deadlines struck
+    what: The addendum deletes any clause that shortens the Indiana statute of limitations or sets a time within which a
+      claim must be made. Microsoft's form says the customer waives warranty claims not made during the warranty period.
+    quote: Any provision relating to the time within which a claim must be made.
+    quote_source: contract
+  - topic: No penalties, interest or attorney's fees beyond statute
+    what: The State does not agree to pay penalties, liquidated damages, interest or attorney's fees except as Indiana law
+      permits.
+    quote: does not agree to pay any penalties, liquidated damages, interest or attorney's fees, except as permitted by
+      Indiana law
+    quote_source: contract
+  - topic: The contract is a public record
+    what: Clauses limiting disclosure of the contract are deleted; the State will not treat the contract as confidential
+      and posts it on its transparency portal.
+    quote: The Contractor acknowledges that the State will not treat this Contract as containing confidential information,
+      and the State will post this Contract on the transparency portal
+    quote_source: contract
+  - topic: Funding cancellation under Indiana's statute
+    what: The contract is cancelled when the State Budget Agency director determines funds are not appropriated or available,
+      and that determination is final; the consequences are those of Microsoft's own non-appropriation and early termination
+      sections.
+    quote: A determination by the Director of State Budget Agency that funds are not appropriated or otherwise available
+      to support continuation of performance shall be final and conclusive.
+    quote_source: contract
+  - topic: Immediate termination for ethics violations
+    what: The State keeps a right Microsoft's form does not give, to end the contract at once on notice if Microsoft or
+      its agents violate the State's ethics rules.
+    quote: If the Contractor or its agents violate any applicable ethical standards, the State may, in its sole discretion,
+      terminate this Contract immediately upon notice to the Contractor.
+    quote_source: contract
+  notable_terms:
+  - topic: The State gave up its own termination, indemnity and insurance clauses
+    what: Most of Indiana's standard contract clauses are marked deleted. Termination for convenience and for default follow
+      Microsoft's Enterprise Agreement, and the State's indemnification, insurance, force majeure, disputes and access-to-records
+      clauses are removed outright.
+    quote: Termination for Convenience. [Deleted. The Form Contract (Section 6 of the
+    quote_source: contract
+  - topic: Security incident notice within 72 hours
+    what: The attached Data Protection Addendum promises notice promptly and without undue delay; its security measures
+      appendix adds an outer limit of 72 hours.
+    quote: will be made without undue delay and, in any event, within 72 hours
+    quote_source: contract
+  - topic: Customer Data stays inside the cap, with a twelve-month per-incident limit for online services
+    what: Confidentiality, defence obligations and IP violations are uncapped, but liability related to Customer Data is
+      kept within the cap, and for an online service the cap per incident is the fees paid for that service in the prior
+      twelve months.
+    quote: will not exceed the amount Enrolled Affiliate paid for the Online Service during the 12 months before the incident
+    quote_source: contract
+  notes: 'Signed bundle read = one 105-page PDF: the State of Indiana Addendum (11 pages, executed as Microsoft''s custom-terms
+    amendment CTM), Exhibit A the Microsoft Products and Services Data Protection Addendum (January 2, 2024 version, with
+    appendices and GDPR attachment), a program signature form, the Enterprise Agreement State and Local (form EA2024 Agr
+    Gov (US) SLG, Oct 2023), the Enterprise Enrollment (indirect, 36-month term), and a second signature form with the Server
+    and Cloud Enrollment. Every quote is tagged contract because all of these are in the one file; the breach notification
+    and 72-hour quotes come from the attached DPA, the cap, warranty, indemnity, termination, SLA and amendment quotes from
+    the Enterprise Agreement, and the departures from the State''s addendum. The text layer drops most of Microsoft''s defined
+    terms in quotation marks and some possessives, so quotes were cut to spans the text layer carries whole. Pages with
+    no text layer (35 pages, rendered at low resolution only to identify them, not scored): about pp. 58-59 Enterprise Enrollment
+    product selection form; pp. 60-72 discount transparency disclosure form (year-by-year maximum prices); pp. 73-81 Enterprise
+    amendments M426 (five-year enrollment), M130 (multi-tenant), M667 (special ramped pricing), M18 (non-program funding)
+    and M529 (reference activities for a regulated customer); pp. 97-101 Server and Cloud Enrollment amendments M130 and
+    M423; pp. 102-105 Server and Cloud Enrollment product selection form. The Product Terms, Use Rights and SLA are incorporated
+    by reference from Microsoft''s site and were not read. auto_renewal: the addendum states there is none; enrollments
+    renew only by a renewal form and order, and an online-service extended term must be requested. customer_tfc: either
+    party may end the Enterprise Agreement without cause on 60 days'' notice, which stops new enrollments while existing
+    ones run to term; the State''s own termination for convenience clause was deleted in favour of that section. cap_basis:
+    fees paid for the product in the claim over the whole term, with the twelve-month per-incident limit for online services
+    and US$5,000 for free products. liability_supercap: absent; the exceptions leave classes uncapped, which is not a higher
+    cap. sla_commitment: present because Microsoft warrants performance to the incorporated SLA; the percentage is in the
+    unread SLA, and the remedies are said to be in the SLA and to be the sole remedies for the warranty. publicity_rights:
+    unclear; nothing in the text layer grants name or logo use, but amendment M529 on reference activities is among the
+    textless pages. customer_data_training: unclear; the attached DPA bars use of customer data for profiling, advertising
+    and market research and says nothing of training or models, and it defers to product-specific terms in the unread Product
+    Terms. suspension_right: unclear; suspension of online services sits in the unread Product Terms, and the enrollments''
+    sentence on misuse of Government Community Cloud Services is broken in the text layer. renewal_price_increase_cap: unclear;
+    the enrollment text fixes prices to resellers during a term and re-establishes them at renewal, and extended-term online
+    services are billed at the published price at expiration plus a 3% administrative fee for up to a year, but the pricing
+    amendments and price forms are textless and the State pays a reseller. arbitration and class_action_waiver: searched,
+    not found; the addendum also deletes any contractual dispute resolution clause. AI-only fields are not-applicable, following
+    the Virginia record for the same vendor.'

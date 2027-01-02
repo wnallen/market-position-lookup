@@ -10,6 +10,7 @@ contract numbers and the contract documents. This lists those pages mechanically
 reading can be drawn from them. No document is fetched, no term is called and no figure moves.
 
     python3 scripts/michigan_catalogue.py list --cache <dir> [--pause 1.0]    # needs the network
+    python3 scripts/michigan_catalogue.py contract-list --cache <dir>         # needs the network
 
 MiDEAL is the part of the State's contracts that local governments may also buy from. It is
 not the whole Contract List, and how much of it is not known from here.
@@ -24,11 +25,23 @@ a pause, and a page already in the cache is not fetched again.
 The pages are written by hand, so the vendor is taken as the last bold text before the
 document's link. Where there is none the vendor is left empty and the page is listed under
 `contracts_without_vendor` for a person to look at.
+
+`contract-list` lists the whole Contract List from the report itself. The State publishes the
+report to the web with no sign-in; the page names the report's key, the report's own page names
+the service that answers for it, and that service gives the report's definition and answers the
+query its table makes. The query sent is the table's, cut down: the contract number, vendor,
+contracting agency, description, expiry date and document address, under the filters the
+report's page itself applies (read from the definition, never written here). The buyer's name
+and e-mail address, which the table also shows, are not asked for. Nothing the report does not
+show is asked for. This is the interface the report's own page uses, not a documented one: if
+the report's table or its model changes, the command stops and says what it found.
 """
 import argparse
 import datetime
 import hashlib
+import base64
 import html
+import json
 import os
 import re
 import subprocess
@@ -206,14 +219,257 @@ def catalogue(cache, pause):
           f"{len(doc['contracts_without_vendor'])} pages with a contract and no vendor")
 
 
+# ---- the whole Contract List, from the report the State publishes to the web ----
+
+CONTRACT_LIST = os.path.join(DATA, "michigan-contract-list.yaml")
+LIST_PAGE = SITE + "/dtmb/procurement/contractconnect/contract-list"
+FRAME = re.compile(r'<iframe[^>]*src="(https://app\.powerbigov\.us/view\?r=([A-Za-z0-9_=-]+))"')
+CLUSTER = re.compile(r"resolvedClusterUri\s*=\s*'(https://[a-z0-9-]+)-redirect(\.analysis\.usgovcloudapi\.net)/'")
+TABLE, CONTRACT = "tblSIGMAContract", "tblContract"
+# what is asked for, as (entity, column, our key); the table shows these and the buyer, who is left out
+COLUMNS = [(TABLE, "FullContractNum", "contract"), (TABLE, "VendorName", "vendor"),
+           (TABLE, "OwnAgencyAcro", "agency"), (TABLE, "ContractDescription", "description"),
+           (TABLE, "ExpDate", "expires"), (CONTRACT, "PathToContract", "document")]
+ALIAS = {TABLE: "s", CONTRACT: "c"}
+WINDOW = 10000
+# A contractor may be a person under their own name. Company names identify the documents and
+# stay; a person's name adds nothing to a market read, so such a row is counted and not listed.
+# A pattern check, not name recognition: two to four words, a common given name first, and no
+# word or mark of an organisation. A person with an uncommon given name passes, so a new
+# listing still needs its unmarked names read by eye.
+ORGANISATION = re.compile(
+    r"\b(inc|incorporated|llc|l\.l\.c|corp|corporation|co|company|ltd|limited|lp|llp|pllc|plc|pc|group|services?"
+    r"|associates|university|college|county|city|foundation|institute|systems?|solutions|technolog\w*|center"
+    r"|association|department|partners\w*|consult\w*|enterprises?|trust|bank|authority|council|district|society"
+    r"|network|dba|and|of|the|for|by|supply|sales|products|industries|laborator\w*|contract\w*|architect\w*"
+    r"|rentals?|brands|holdings|schools?|hospital|clinic|church|program|alliance|ministries|development|protection)\b|&|\d|\.com|/", re.I)
+GIVEN = frozenset("""aaron adam alan albert alex alexander alice allen amanda amy andrea andrew angela ann anna anne
+anthony arthur ashley barbara becki becky benjamin betty beverly bill bob bonnie bradley brandon brenda brian bruce carl
+carol carolyn catherine charles cheryl chris christina christine christopher cindy craig cynthia dale daniel darrell
+david dawn dean deborah debra denise dennis derek diana diane donald donna dorothy douglas earl edward elizabeth
+ellen emily eric ernest eugene evelyn frank fred gary george gerald gloria greg gregory harold heather helen henry
+ivan jack jacob james jane janet janice jason jean jeff jeffery jeffrey jennifer jenna jeremy jerry jessica jesus jill
+jim joan joe john jonathan jordan jose joseph joshua joyce juan judith judy julia julie justin karen katherine
+kathleen kathy keith kelly kenneth kevin kim kimberly kirk kyle larry laura lauren lawrence lena leonard linda lisa
+lori louis margaret maria marie marilyn mark martha martin mary matthew melissa michael michelle mike nancy
+nathan nicholas nicole pamela patricia patrick paul paula pedro peter philip phillip rachel ralph randy raymond
+rebecca richard rita robert robin rodney roger ronald rose roy russell ruth ryan sally samuel sandra sara sarah
+scott sean sharon shawn sheila shirley stephanie stephen steve steven susan tammy teresa terry theodora theresa
+thomas timothy tina todd tom tony tyler victoria virginia walter wayne wendy william""".split())
+
+
+def is_person(vendor):
+    words = re.sub(r"[.,]", " ", vendor or "").split()
+    return (2 <= len(words) <= 4 and not ORGANISATION.search(vendor) and words[0].lower() in GIVEN
+            and all(re.fullmatch(r"[A-Za-z'’-]+", w) for w in words))
+
+MAX_WINDOWS = 20
+
+
+def api(url, path, key, body=None):
+    """The JSON the report's service answers with, from the cache or fetched into it."""
+    if not os.path.exists(path):
+        args = ["curl", "--globoff", "-sS", "--proto", "=https", "--max-redirs", "0", "-m", "120", "-A", UA,
+                "-H", f"X-PowerBI-ResourceKey: {key}", "-H", "Accept: application/json", "-w", "%{http_code}", "-o", path]
+        if body is not None:
+            args += ["-H", "Content-Type: application/json", "--data-binary", json.dumps(body)]
+        r = subprocess.run(args + ["--", url], capture_output=True, timeout=CURL_SECONDS)
+        code = r.stdout.decode().strip()
+        if r.returncode or code != "200":
+            if os.path.exists(path):
+                os.remove(path)
+            sys.exit(f"{url}: the service answered {code or 'curl ' + str(r.returncode)}; stopped")
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def _files(node, out):
+    if isinstance(node, dict):
+        if "filePath" in node and "content" in node:
+            out.append(node)
+        for v in node.values():
+            _files(v, out)
+    elif isinstance(node, list):
+        for v in node:
+            _files(v, out)
+    return out
+
+
+def _realias(node, names):
+    """A filter's condition with its own table names replaced by the query's."""
+    if isinstance(node, dict):
+        return {k: (names[v] if k == "Source" and v in names else _realias(v, names)) for k, v in node.items()}
+    if isinstance(node, list):
+        return [_realias(v, names) for v in node]
+    return node
+
+
+def report_query(definition):
+    """(model id, the report's name, the query's Where, the filters in words) from a report's
+    definition. Stops if the report has no single page with one table showing every column asked
+    for, or if a page filter is on a table the query does not use."""
+    model = definition["models"][0]["id"]
+    ex = definition["exploration"]
+    files = _files(json.loads(ex["explorationContent"]["explorationDocument"]), [])
+    tables = [f["content"] for f in files if isinstance(f["content"], dict)
+              and (f["content"].get("visual") or {}).get("visualType") == "tableEx"]
+    pages = [f["content"] for f in files if f["filePath"].endswith("page.json")]
+    if len(tables) != 1 or len(pages) != 1:
+        sys.exit(f"the report has {len(pages)} pages and {len(tables)} tables, not one of each; stopped")
+    shown = {p.get("queryRef") for role in tables[0]["visual"]["query"]["queryState"].values()
+             for p in role.get("projections", [])}
+    missing = [f"{e}.{c}" for e, c, _ in COLUMNS if f"{e}.{c}" not in shown]
+    if missing:
+        sys.exit(f"the report's table no longer shows {missing}; stopped")
+    where, words = [], []
+    for f in (pages[0].get("filterConfig") or {}).get("filters", []):
+        flt = f.get("filter")
+        if not flt:
+            continue
+        names = {}
+        for src in flt["From"]:
+            if src["Entity"] not in ALIAS:
+                sys.exit(f"a page filter is on {src['Entity']}, which the query does not use; stopped")
+            names[src["Name"]] = ALIAS[src["Entity"]]
+        where += _realias(flt["Where"], names)
+        words.append(f"{f['field']['Column']['Property']}: {json.dumps(flt['Where'], sort_keys=True)}")
+    return model, (ex.get("report") or {}).get("displayName"), where, words
+
+
+def query_body(model, where, restart=None):
+    def col(entity, prop):
+        return {"Column": {"Expression": {"SourceRef": {"Source": ALIAS[entity]}}, "Property": prop}}
+    window = {"Count": WINDOW}
+    if restart:
+        window["RestartTokens"] = restart
+    query = {"Version": 2,
+             "From": [{"Name": a, "Entity": e, "Type": 0} for e, a in ALIAS.items()],
+             "Select": [dict(col(e, c), Name=f"{e}.{c}") for e, c, _ in COLUMNS],
+             "Where": where,
+             "OrderBy": [{"Direction": 1, "Expression": col(TABLE, "FullContractNum")}]}
+    binding = {"Primary": {"Groupings": [{"Projections": list(range(len(COLUMNS)))}]},
+               "DataReduction": {"DataVolume": 3, "Primary": {"Window": window}}, "Version": 1}
+    return {"version": "1.0.0", "cancelQueries": [], "modelId": model,
+            "queries": [{"QueryId": "", "Query": {"Commands": [
+                {"SemanticQueryDataShapeCommand": {"Query": query, "Binding": binding}}]}}]}
+
+
+def decode(dsr):
+    """(rows, restart tokens or None) of one answer. A row gives only the values that differ from
+    the row before: bit i of R says column i repeats it, bit i of Ø says it is empty, and a column
+    with a dictionary gives an index into it."""
+    ds = dsr["DS"][0]
+    dicts, schema, prev, rows = ds.get("ValueDicts", {}), None, None, []
+    for r in ds["PH"][0]["DM0"]:
+        schema = r.get("S", schema)
+        repeat, empty, given, row = r.get("R", 0), r.get("Ø", 0), iter(r.get("C", [])), []
+        for i, s in enumerate(schema):
+            if repeat >> i & 1:
+                row.append(prev[i])
+            elif empty >> i & 1:
+                row.append(None)
+            else:
+                v = next(given)
+                row.append(dicts[s["DN"]][v] if "DN" in s and isinstance(v, int) else v)
+        rows.append(row)
+        prev = row
+    return rows, ds.get("RT")
+
+
+def _date(ms):
+    if not isinstance(ms, (int, float)):
+        return ""
+    return (datetime.datetime(1970, 1, 1) + datetime.timedelta(milliseconds=ms)).date().isoformat()
+
+
+def contract_list(cache):
+    os.makedirs(cache, exist_ok=True)
+    page, err = cached(cache, LIST_PAGE, 0)
+    frame = FRAME.search(page or "")
+    if err or not frame:
+        sys.exit(f"the Contract List page gave no report frame ({err or 'no frame'}); stopped")
+    key = json.loads(base64.b64decode(frame.group(2) + "=" * (-len(frame.group(2)) % 4)))["k"]
+    view, err = cached(cache, frame.group(1), 0)
+    cluster = CLUSTER.search(view or "")
+    if err or not cluster:
+        sys.exit(f"the report's page named no service ({err or 'no cluster address'}); stopped")
+    service = f"{cluster.group(1)}-api{cluster.group(2)}"
+    definition = api(f"{service}/public/reports/{key}/modelsAndExploration?preferReadOnlySession=true",
+                     os.path.join(cache, "report-definition.json"), key)
+    model, name, where, words = report_query(definition)
+    rows, restart, windows = [], None, 0
+    while True:
+        windows += 1
+        ans = api(f"{service}/public/reports/querydata?synchronous=true",
+                  os.path.join(cache, f"report-rows-{windows:02d}.json"), key, query_body(model, where, restart))
+        got, restart = decode(ans["results"][0]["result"]["data"]["dsr"])
+        rows += got
+        if not restart:
+            break
+        if windows >= MAX_WINDOWS:
+            sys.exit(f"more than {MAX_WINDOWS} windows of {WINDOW} rows; stopped")
+    out, seen, people = [], set(), 0
+    for r in rows:
+        d = dict(zip([k for _, _, k in COLUMNS], r))
+        d = {k: re.sub(r"\s+", " ", v).strip() if isinstance(v, str) else v for k, v in d.items()}
+        d["expires"] = _date(d["expires"])
+        d["document"] = (d["document"] or "").split("?")[0]
+        d = {k: (v or "") for k, v in d.items()}
+        if is_person(d["vendor"]):
+            people += 1
+            continue
+        if d["contract"] in seen:
+            sys.exit(f"contract {d['contract']} is listed twice; stopped")
+        seen.add(d["contract"])
+        out.append(d)
+    out.sort(key=lambda d: d["contract"])
+    linked = [d for d in out if d["document"]]
+    agencies = {}
+    for d in out:
+        agencies[d["agency"]] = agencies.get(d["agency"], 0) + 1
+    doc = {
+        "what": "every contract the State of Michigan's Contract List report shows, with the vendor, contracting "
+                "agency, description, expiry date and document address the report gives: a frame for a reading, "
+                "listed mechanically. No document is fetched, no term is called and no figure moves",
+        "source": LIST_PAGE,
+        "report": name,
+        "listed": datetime.date.today().isoformat(),
+        "filters_the_report_applies": words,
+        "contracts_the_report_shows": len(out) + people,
+        "contracts_of_individuals_not_listed": people,
+        "contracts": len(out),
+        "vendors": len({d["vendor"] for d in out if d["vendor"]}),
+        "with_a_document": len(linked),
+        "documents": len({d["document"].lower() for d in linked}),
+        "by_agency": dict(sorted(agencies.items(), key=lambda kv: (-kv[1], kv[0]))),
+        "note": "the report is published to the web by the State with no sign-in, and is read through the "
+                "interface its own page uses, which is not a documented one. The rows are the report's table "
+                "under the report's own page filters; the buyer's name and e-mail address, which the table "
+                "also shows, are not asked for. A vendor is the name the State's system holds; two spellings "
+                "are two vendors. A contract whose contractor reads as a person under their own name (a pattern "
+                "check on the name) is counted and not listed. A contract the report gives no document for is listed with none",
+        "licence": "public procurement record (State of Michigan); the contract documents remain the parties' own",
+        "rows": out,
+    }
+    with open(CONTRACT_LIST, "w", encoding="utf-8") as fh:
+        yaml.safe_dump(doc, fh, sort_keys=False, width=118, allow_unicode=True)
+    print(f"{CONTRACT_LIST}: {len(out)} contracts listed, {people} of individuals not listed, {doc['vendors']} vendors, "
+          f"{len(linked)} with a document ({doc['documents']} distinct)")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("list")
     p.add_argument("--cache", required=True)
     p.add_argument("--pause", type=float, default=1.0)
+    c = sub.add_parser("contract-list")
+    c.add_argument("--cache", required=True)
     a = ap.parse_args()
-    catalogue(a.cache, a.pause)
+    if a.cmd == "contract-list":
+        contract_list(a.cache)
+    else:
+        catalogue(a.cache, a.pause)
 
 
 if __name__ == "__main__":

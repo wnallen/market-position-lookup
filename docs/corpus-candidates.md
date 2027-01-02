@@ -233,10 +233,20 @@ suppliers of the lot, the rubric's numbers, and Lots 1a (hosting, 2,122 services
 
 ## State of Michigan contracts (DTMB Contract Connect, MiDEAL)
 
-**State:** Listed 2027-01-02 (`data/michigan-mideal-catalogue.yaml`); nothing read, no figure moved
+**State:** Listed 2027-01-02, twice over (`data/michigan-contract-list.yaml`,
+`data/michigan-mideal-catalogue.yaml`); nothing read, no figure moved
 
 The State's Contract List is a Power BI report in a frame (`app.powerbigov.us`), so a plain client
-finds no contract in the page. The MiDEAL contract search beside it is ordinary HTML, one page a
+finds no contract in the page. The State publishes the report to the web with no sign-in, and
+`scripts/michigan_catalogue.py contract-list` asks the report's service for the table the report
+shows, under the report's own three page filters: 3,342 active contracts. 3,266 are listed, from
+1,529 vendors, and 1,479 carry a document's address (1,478 distinct); 76 whose contractor reads as
+a person under their own name are counted and not listed, and the buyer's name and e-mail address,
+which the table shows, are not asked for. About 350 descriptions name software, cloud, data or
+systems work, 302 of them with a document. This is the interface the report's own page uses, not a
+documented one; the command stops if the report's table, filters or model change.
+
+The MiDEAL contract search beside it is ordinary HTML, one page a
 category, and was listed whole (`scripts/michigan_catalogue.py`): 232 pages, none refused, 497
 rows, 493 contract documents, 441 vendors; 31 linked documents that are price schedules, guides
 or forms are counted and not listed. About 110 documents sit under software, cloud, data or
@@ -251,8 +261,13 @@ Agreement), Google (230000000200, the Google Cloud Master Agreement) and Oracle 
 
 Still open or not usable:
 
-- MiDEAL is the part of the State's contracts open to local governments. The whole Contract List
-  was not listed, and how much of it MiDEAL holds is not known.
+- The two lists overlap and neither holds the other: 391 of MiDEAL's 493 documents are at an
+  address the Contract List also gives, and 102 are not (expired or differently filed contracts,
+  not looked into). Together they name about 1,580 documents.
+- 1,787 listed contracts carry no document's address in the report.
+- The person check is a pattern on the name (a common given name first, no mark of an
+  organisation); the unmarked names of this listing were also read by eye. A later listing needs
+  the same look.
 - The pages are written by hand: two spellings of a vendor are two vendors, and 29 rows state no
   expiry date.
 - No rubric, frame or sample is set. A reading for a rate would need one fixed before any

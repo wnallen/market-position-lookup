@@ -12,6 +12,7 @@ import yaml
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import personal_data  # noqa: E402
+import state_contract_values as scv  # noqa: E402
 import state_contracts as sc  # noqa: E402
 
 TEXT = ("MASTER AGREEMENT\n\nContractor's aggregate liability shall not exceed. in aggregate, twice the\n"
@@ -75,6 +76,9 @@ class Check(unittest.TestCase):
             "status": "present", "quote": "liability shall not exceed, in aggregate, twice the value of the Contract"}))
         self.assertEqual(rc, 0, said)
         self.assertIn("1 by letters and digits only", said)
+        # a letter o read as a nought is the same letter; a different number is never the same number
+        self.assertEqual(sc.loose("access t0 the Service 0r"), sc.loose("access to the Service or"))
+        self.assertNotEqual(sc.loose("within 15 days"), sc.loose("within 75 days"))
         # too short to be told from chance once the marks are gone
         self.assertEqual(self.run_check(record(liability_cap={"status": "present", "quote": "twice, the value"}))[0], 1)
 
@@ -105,6 +109,34 @@ class Check(unittest.TestCase):
         path = sc.file_of("/cache", rec, rec["documents"][0])
         self.assertEqual(os.path.dirname(path), "/cache")
         self.assertRegex(os.path.basename(path), r"^[a-z0-9-]+$")
+
+
+class Values(unittest.TestCase):
+    """The value that chooses a contract is taken from its own papers, never guessed."""
+
+    def test_michigan_takes_the_newest_cover_sheet(self):
+        text = ("   CURRENT VALUE   VALUE OF CHANGE NOTICE   ESTIMATED AGGREGATE CONTRACT VALUE\n"
+                "   $7,000,000.00   $500,000.00              $7,500,000.00\n DESCRIPTION\n"
+                "   CURRENT VALUE   VALUE OF CHANGE NOTICE   ESTIMATED AGGREGATE CONTRACT VALUE\n"
+                "   $1.00           $6,999,999.00            $7,000,000.00\n"
+                "ESTIMATED CONTRACT VALUE AT TIME OF EXECUTION:    $1.00\n")
+        self.assertEqual(scv.michigan_value(text), (7_500_000.0, "newest change notice"))
+        self.assertEqual(scv.michigan_value("ESTIMATED CONTRACT VALUE AT TIME OF EXECUTION:   $12,345,678.90\n"),
+                         (12_345_678.90, "notice of contract"))
+        self.assertEqual(scv.michigan_value("the fee is $9,000,000.00"), (None, None))
+
+    def test_indiana_takes_the_latest_action_that_states_a_ceiling(self):
+        texts = [("original", "Total remuneration under this Contract shall not exceed $400,000.00."),
+                 ("amendment 1", "Total remuneration under the Contract is not to exceed\n$863,740.46."),
+                 ("amendment 2", "The parties extend the term.")]
+        self.assertEqual(scv.indiana_value(texts), (863_740.46, "amendment 1"))
+        # a scanned figure with its dollar sign misread is no figure
+        self.assertEqual(scv.indiana_value([("original", "Total remuneration is not to exceed 3192,327.00.")]), (None, None))
+
+    def test_a_value_of_a_dollar_is_no_value(self):
+        r = scv.row("Michigan", {"contract": "X", "vendor": "V"}, 1.0, "notice of contract", False)
+        self.assertIsNone(r["value"])
+        self.assertEqual(scv.select([r, {"state": "Michigan", "value": 5}], 5), [{"state": "Michigan", "value": 5}])
 
 
 class ShippedRecords(unittest.TestCase):

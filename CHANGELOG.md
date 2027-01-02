@@ -20,9 +20,10 @@ that were not published; `docs/corpus-candidates.md` carries their conclusions.
     on 18 vendor positions and in the workbench. Michigan × Oracle was selected and is not
     recorded: the published file lacks the master agreement (`docs/corpus-candidates.md`).
   - Check. `scripts/state_contracts.py fetch|check` is the first mechanical check the procurement
-    records have had. Of 146 quotes in the six older Texas, New York and Virginia records, 141
-    are found; five are not (one in New York OGS Appendix A, four in the scanned Virginia ×
-    Everlaw contract) and are left as recorded, for a person to settle against the file.
+    records have had. Every quote in the six older Texas, New York and Virginia records is in its
+    file. Five were first reported missing and were not: the check now also reads a PDF in reading
+    order (New York's Appendix A is set in two columns) and takes a scanned nought for the letter
+    o; two Virginia × Everlaw quotes were shortened by a word or two the scan misreads.
   - Tests: `tests/test_state_contracts.py`; the vendor fragment test now compares the corpus entry
     (which lists the signed agreements) as well as the positions.
 

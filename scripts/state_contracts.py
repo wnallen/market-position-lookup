@@ -58,8 +58,10 @@ def norm(text):
 
 def loose(text):
     """Letters and digits only: what is left of a scanned page's text layer once the marks an
-    optical reading gets wrong (a comma read as a full stop, a ligature, a hyphen) are set aside."""
-    return re.sub(r"[^a-z0-9]+", "", unicodedata.normalize("NFKD", text).lower())
+    optical reading gets wrong (a comma read as a full stop, a ligature, a hyphen) are set aside,
+    and the letter o read as a nought ("0r", "t0") is one character with it. No two digits are
+    made alike: a number that differs still differs."""
+    return re.sub(r"[^a-z0-9]+", "", unicodedata.normalize("NFKD", text).lower()).replace("0", "o")
 
 
 def original_of(body, url):
@@ -109,13 +111,14 @@ def quotes_of(rec):
                 yield f"{key}: {item.get('topic', '')}", str(item["quote"]), src(item, "quote_source")
 
 
-def text_of(path):
+def text_of(path, flow=False):
     """The text of one stored document: a PDF through pdftotext, a .docx through the reviewer's
-    reader, anything else as the page it is."""
+    reader, anything else as the page it is. `flow` takes a PDF in reading order instead of as
+    laid out: on a page set in two columns the laid-out text runs one column into the other."""
     with open(path, "rb") as fh:
         head = fh.read(8)
     if head[:5] == b"%PDF-":
-        r = subprocess.run(["pdftotext", "-layout", "--", path, "-"], capture_output=True, timeout=TOOL_SECONDS)
+        r = subprocess.run(["pdftotext", *([] if flow else ["-layout"]), "--", path, "-"], capture_output=True, timeout=TOOL_SECONDS)
         return r.stdout.decode("utf-8", "replace")
     if head[:2] == b"PK":
         import review_contract
@@ -191,7 +194,11 @@ def check(recs, cache, require_pins=False, out=print):
                     fh.write(text_of(path))
             with open(path + ".txt", encoding="utf-8") as fh:
                 raw = fh.read()
-            texts[doc["name"]] = (norm(raw), loose(raw))
+            texts[doc["name"]] = [(norm(raw), loose(raw))]
+            with open(path, "rb") as fh:
+                if fh.read(5) == b"%PDF-":
+                    raw = text_of(path, flow=True)
+                    texts[doc["name"]].append((norm(raw), loose(raw)))
         if not texts:
             unread += 1
             out(f"skip {rec['agreement']}: no document in the cache")
@@ -199,7 +206,7 @@ def check(recs, cache, require_pins=False, out=print):
         quotes = list(quotes_of(rec))
         lost, by_letters = [], 0
         for where, q, named in quotes:
-            inside = [texts[named]] if named in texts else list(texts.values())
+            inside = texts[named] if named in texts else [t for both in texts.values() for t in both]
             # an elided quote is its literal segments, each found in the one document
             parts = [p for p in re.split(r"\s*(?:\.\.\.|…)\s*", q) if norm(p)]
             if any(all(norm(p) in t for p in parts) for t, _ in inside):

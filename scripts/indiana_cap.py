@@ -41,6 +41,7 @@ BASES = ("fees-period", "fees-whole", "fixed-sum", "greater-of", "lesser-of", "r
 HEADS = ("ip", "indemnity", "injury-property", "data", "misconduct", "other")
 QUOTED = ("capped", "capped-in-part", "uncapped-stated")
 HEAD_OF_FILE, BEFORE, AFTER = 700, 400, 2400
+THIN = 40        # a page with fewer words than this has no text to speak of: a scan bound into the file
 
 GOVERNMENT = re.compile(r"\b(county|city of|town of|state of|univ|university|college|board|commission|auditor"
                         r"|treasurer|township|school)\b", re.I)
@@ -158,6 +159,19 @@ def found(cache, row):
     return {f["amendment"]: passages(pilot.text_of(cache, f["url"])) for f in row["files"] if f["outcome"] == "read"}
 
 
+def pages(cache, row):
+    """(pages, pages without text) over the files of a contract that were read. A file passes as
+    read on its average, so a scanned form contract bound behind a typed addendum passes with it."""
+    total = thin = 0
+    for f in row["files"]:
+        if f["outcome"] == "read":
+            with open(os.path.join(cache, pilot.name(f["url"]) + ".txt"), encoding="utf-8", errors="replace") as fh:
+                each = [len(page.split()) for page in fh.read().split("\f")][:-1] or [0]
+            total += len(each)
+            thin += sum(n < THIN for n in each)
+    return total, thin
+
+
 def mechanical(row, by_file):
     """`uncapped-silent` where the original was read and no file prints a passage; `not-read` where
     the original was not read and no file prints one; otherwise None, and a reader classes it."""
@@ -212,6 +226,8 @@ def check(cache):
             bad.append((x["contract"], "read_by and the mechanical class disagree"))
         if (x["class"] in QUOTED) != bool(x.get("quote")):
             bad.append((x["contract"], "a quotation is wanting, or stands where none belongs"))
+        if [x.get("pages"), x.get("pages_without_text")] != list(pages(cache, r)):
+            bad.append((x["contract"], "the pages and the files disagree"))
         if x.get("quote"):
             quotes += 1
             text = text_of_action(cache, r, x["action"])
@@ -237,8 +253,10 @@ def counts(rows):
     capped = [x for x in inside if x["class"] == "capped"]
     out = {"contracts": len(rows), "in_scope": table(inside), "out_of_scope": table([x for x in rows if x["scope"] == "out"]),
            "capped_by_basis": {b: n for b in BASES if (n := sum(x["basis"] == b for x in capped))},
-           "capped_by_paper": {p: n for p in ("vendor", "state") if (n := sum(x["paper"] == p for x in capped))},
+           "capped_by_paper": {p: n for p in ("vendor", "state", "cooperative") if (n := sum(x["paper"] == p for x in capped))},
            "capped_mutual": sum(bool(x.get("mutual")) for x in capped),
+           "silent_in_scope_with_a_third_of_pages_without_text": sum(
+               x["class"] == "uncapped-silent" and 3 * x["pages_without_text"] >= x["pages"] for x in inside),
            "exceptions": {a: n for a in ("yes", "no", "not-found") if (n := sum(x["exceptions"] == a for x in capped))},
            "read_by_pattern": sum(x["read_by"] == "pattern" for x in rows),
            "read_by_reader": sum(x["read_by"] == "reader" for x in rows)}

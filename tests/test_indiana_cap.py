@@ -88,12 +88,13 @@ class TheFiles(unittest.TestCase):
         for x in self.rows:
             self.assertIn(x["class"], m.CLASSES, x["contract"])
             self.assertIn(x["read_by"], ("pattern", "reader"))
+            self.assertLessEqual(x["pages_without_text"], x["pages"])
             self.assertEqual(x["class"] in m.QUOTED, bool(x.get("quote")), x["contract"])
             if x["read_by"] == "pattern":
                 self.assertIn(x["class"], ("uncapped-silent", "not-read"), x["contract"])
             if x["class"] == "capped":
                 self.assertIn(x["basis"], m.BASES, x["contract"])
-                self.assertIn(x["paper"], ("vendor", "state"))
+                self.assertIn(x["paper"], ("vendor", "state", "cooperative"))
                 self.assertIn(x["exceptions"], ("yes", "no", "not-found"))
                 self.assertEqual(x["exceptions"] == "yes", bool(x.get("heads")) and bool(x.get("exception_quote")))
                 for head, state in x.get("heads", {}).items():

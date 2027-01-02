@@ -1,0 +1,1322 @@
+what: 'the contractor''s cap on liability, and what stands outside it, in the contracts of Indiana''s Office of Technology
+  active on the day of listing, read under the fixed rubric: the counted reading of one buying office at one date. Not a
+  rate for the market, and no figure in the index moves'
+rubric: references/indiana-cap-rubric.md
+frame: data/indiana-cap-frame.yaml
+read: '2027-01-02'
+readers: 'one reading: patterns for the contracts in which no file prints a passage, a model reader for the rest; no second
+  reader'
+departures_from_the_rubric:
+- '`paper` has a third value, `cooperative`, for a cap that stands in another public body''s cooperative master agreement
+  (NASPO ValuePoint, a county''s contract): the rubric foresaw the vendor''s paper and the State''s only'
+- 'one contract (85247) is `not-read` although its files have a text layer: they refer to a cap in an agreement the file
+  does not hold'
+counts:
+  contracts: 137
+  in_scope:
+    capped: 20
+    capped-in-part: 2
+    uncapped-silent: 15
+    not-read: 17
+  out_of_scope:
+    capped: 1
+    uncapped-silent: 80
+    not-read: 2
+  capped_by_basis:
+    fees-period: 8
+    fees-whole: 5
+    fixed-sum: 2
+    greater-of: 3
+    remedy-only: 2
+  capped_by_paper:
+    vendor: 13
+    state: 3
+    cooperative: 4
+  capped_mutual: 5
+  silent_in_scope_with_a_third_of_pages_without_text: 4
+  exceptions:
+    'yes': 11
+    'no': 7
+    not-found: 2
+  read_by_pattern: 109
+  read_by_reader: 28
+  heads_out:
+    ip: 4
+    indemnity: 6
+    injury-property: 5
+    data: 2
+    misconduct: 3
+    other: 2
+  heads_own_cap:
+    ip: 0
+    indemnity: 0
+    injury-property: 0
+    data: 0
+    misconduct: 0
+    other: 0
+contracts:
+- contract: '9795'
+  vendor: FRONTIER NORTH INC
+  scope: in
+  class: not-read
+  read_by: pattern
+  note: the original is not listed and no listed action speaks to the contractor's liability
+  pages: 24
+  pages_without_text: 0
+- contract: '12639'
+  vendor: COMCAST CABLE COMMUNICATIONS
+  scope: in
+  class: not-read
+  read_by: pattern
+  note: the original is not listed and no listed action speaks to the contractor's liability
+  pages: 5
+  pages_without_text: 1
+- contract: '12884'
+  vendor: AT&T MOBILITY II LLC
+  scope: in
+  class: not-read
+  read_by: pattern
+  note: the original is not listed and no listed action speaks to the contractor's liability
+  pages: 32
+  pages_without_text: 0
+- contract: '12921'
+  vendor: CISCO SYSTEMS
+  scope: in
+  class: not-read
+  read_by: pattern
+  note: the original is not listed and no listed action speaks to the contractor's liability
+  pages: 29
+  pages_without_text: 1
+- contract: '13097'
+  vendor: ENVIRONMENTAL SYSTEMS RESEARCH INSTITUTE
+  scope: in
+  class: capped
+  read_by: reader
+  action: 5
+  quote: will be liable for any direct damages exceeding the applicable license fees, or current subscription fees, or Services
+    fees paid or owed to Esri during the twelve (12) month period prior to the date upon which the related claim arose
+  basis: fees-period
+  multiple: 1
+  mutual: true
+  paper: vendor
+  exceptions: 'yes'
+  months: 12
+  heads:
+    indemnity: out
+    misconduct: out
+    other: out
+  exception_quote: either party's indemnification obligations, gross negligence, willful misconduct, or violations of the
+    Export Compliance clause of this Agreement
+  note: 'the original is not listed; the cap stands in amendment 5. other: violations of the export compliance clause'
+  pages: 101
+  pages_without_text: 1
+- contract: '13219'
+  vendor: ETI PERFORMANCE IMPROVEMENT
+  scope: out
+  class: not-read
+  read_by: pattern
+  note: the original is not listed and no listed action speaks to the contractor's liability
+  pages: 36
+  pages_without_text: 4
+- contract: '13402'
+  vendor: CHICAGO SOFT
+  scope: in
+  class: not-read
+  read_by: pattern
+  note: the original is not listed and no listed action speaks to the contractor's liability
+  pages: 30
+  pages_without_text: 2
+- contract: '13835'
+  vendor: INDIANA UNIV
+  scope: out
+  class: not-read
+  read_by: pattern
+  note: the original is not listed and no listed action speaks to the contractor's liability
+  pages: 14
+  pages_without_text: 1
+- contract: '14353'
+  vendor: CINCINNATI BELL TECHNOLOGY SOLUTIONS INC
+  scope: in
+  class: capped
+  read_by: reader
+  action: 0
+  quote: CBTS’ MAXIMUM EXPOSURE SHALL NOT EXCEED, (i) IF CUSTOMER IS RECEIVING SERVICES (EVEN IF CUSTOMER IS ALSO RECEIVING
+    PRODUCTS OR SOFTWARE), AN AMOUNT EQUAL TO TWELVE (12) MONTHS OF MONTHLY RECURRING CHARGES PAID BY CUSTOMER
+  basis: fees-period
+  multiple: 1
+  mutual: false
+  paper: vendor
+  exceptions: 'no'
+  months: 12
+  note: the clause says it reaches indemnification. Amendment 8 holds a line on the price of a unit, read as a product term
+    and not as the contract's cap
+  pages: 107
+  pages_without_text: 2
+- contract: '14865'
+  vendor: METRO FIBERNET LLC
+  scope: in
+  class: capped
+  read_by: reader
+  action: 0
+  quote: EXCEPT FOR SUPPLIER’S OBLIGATION TO ISSUE SERVICE OUTAGE CREDITS UNDER EXHIBIT C OF THIS AGREEMENT, SUPPLIER SHALL
+    NOT HAVE ANY RESPONSIBILITY, LIABILITY OR OBLIGATION TO CUSTOMER
+  basis: remedy-only
+  multiple: 1
+  mutual: false
+  paper: vendor
+  exceptions: 'no'
+  note: the addendum makes its sentence on negligent performance subject to this section of the form contract
+  pages: 46
+  pages_without_text: 1
+- contract: '15441'
+  vendor: SMITHVILLE TELECOM LLC
+  scope: in
+  class: not-read
+  read_by: pattern
+  note: the original is not listed and no listed action speaks to the contractor's liability
+  pages: 7
+  pages_without_text: 0
+- contract: '15488'
+  vendor: SBC GLOBAL SERVICES, INC.
+  scope: in
+  class: not-read
+  read_by: pattern
+  note: the original is no-text-layer
+  pages: 17
+  pages_without_text: 1
+- contract: '17912'
+  vendor: BRIGHT HOUSE NETWORK
+  scope: in
+  class: not-read
+  read_by: pattern
+  note: the original is not listed and no listed action speaks to the contractor's liability
+  pages: 0
+  pages_without_text: 0
+- contract: '18552'
+  vendor: MEDIACOM COMMUNICATION CORP
+  scope: in
+  class: uncapped-silent
+  read_by: reader
+  note: the form contract's clause excludes consequential damages and sets no cap on direct loss
+  pages: 46
+  pages_without_text: 6
+- contract: '22097'
+  vendor: ENVIRONMENTAL SYSTEMS RESEARCH INSTITUTE
+  scope: in
+  class: capped
+  read_by: reader
+  action: 2
+  quote: or damages exceeding the applicable license or current subscription fees paid or owed to Esri for the Esri Offerings
+    giving rise to the cause of action
+  basis: fees-whole
+  multiple: 1
+  mutual: true
+  paper: vendor
+  exceptions: 'yes'
+  heads:
+    indemnity: out
+    misconduct: out
+    other: out
+  exception_quote: either party's indemnification obligations, gross negligence, willful misconduct, or violations of the
+    Export Compliance clause of this Agreement
+  note: 'the original is not listed; the cap stands in amendment 2. other: violations of the export compliance clause or
+    of law'
+  pages: 44
+  pages_without_text: 3
+- contract: '25631'
+  vendor: CALERO SOFTWARE LLC
+  scope: in
+  class: capped
+  read_by: reader
+  action: 0
+  quote: Calero's liability, regardless of the form of action, will not exceed the amount paid by Customer for the particular
+    services involved in any claim made by Customer
+  basis: fees-whole
+  multiple: 1
+  mutual: false
+  paper: vendor
+  exceptions: 'no'
+  note: the addendum's sentence on negligent performance stands beside this cap and does not name it
+  pages: 69
+  pages_without_text: 0
+- contract: '27528'
+  vendor: LIGHTBOUND
+  scope: in
+  class: not-read
+  read_by: pattern
+  note: the original is not listed and no listed action speaks to the contractor's liability
+  pages: 8
+  pages_without_text: 0
+- contract: '31262'
+  vendor: AGATE SOFTWARE INC
+  scope: in
+  class: not-read
+  read_by: pattern
+  note: the original is not listed and no listed action speaks to the contractor's liability
+  pages: 5
+  pages_without_text: 1
+- contract: '34195'
+  vendor: EMC CORP
+  scope: in
+  class: capped
+  read_by: reader
+  action: 0
+  quote: Contractor’s total liability and the State’s sole and exclusive remedy for any claim of any type whatsoever, arising
+    out of product or service provided hereunder, including indemnity for tangible property claims shall be limited to proven
+    direct damages caused by Contractor’s negligence in an amount, not to exceed $10,000,000
+  basis: fixed-sum
+  multiple: 1
+  mutual: false
+  paper: state
+  exceptions: 'yes'
+  sum: 10000000
+  heads:
+    ip: out
+    injury-property: out
+  exception_quote: Except with respect to claims for infringement of intellectual property specified below in subparagraph
+    C
+  note: 'the cap stands in the State''s addendum, which deletes the form contract''s own clause. injury-property: the indemnity
+    for death or injury is outside the cap; damage to tangible property is inside it'
+  pages: 79
+  pages_without_text: 10
+- contract: '36666'
+  vendor: ZAYO GROUP HOLDINGS INC
+  scope: in
+  class: capped
+  read_by: reader
+  action: 0
+  quote: Zayo’s total liability for any and all causes and claims whether based in contract, warranty, negligence or otherwise
+    shall be limited to the lesser of (i) the actual direct damages sustained by Customer; or (ii) an amount equivalent
+    to the total MRC received by Zayo from Customer over the preceding three (3) months for the Service affected
+  basis: fees-period
+  multiple: 1
+  mutual: false
+  paper: vendor
+  exceptions: 'no'
+  months: 3
+  note: the lesser of actual damages and three months' charges, recorded by the measure. The exceptions in the next paragraph
+    are to the exclusion of consequential damages only
+  pages: 29
+  pages_without_text: 1
+- contract: '39693'
+  vendor: MYTHICS LLC
+  scope: in
+  class: capped
+  read_by: reader
+  action: 3
+  quote: MYTHICS’ TOTAL LIABILITY UNDER THIS AGREEMENT, FOR ANY CAUSE OF ACTION WHATSOEVER, SHALL BE LIMITED TO THE AMOUNT
+    OF FEES PAID BY CLIENT UNDER THE APPLICABLE STATEMENT OF WORK FROM WHICH SUCH LIABILITY ARISES
+  basis: fees-whole
+  multiple: 1
+  mutual: false
+  paper: cooperative
+  exceptions: 'yes'
+  heads:
+    data: out
+  exception_quote: EXCEPT FOR A VIOLATION OF THE CONFIDENTIAL INFORMATION SECTION BELOW
+  note: the original is not listed; amendment 3 is the latest action that speaks. The terms are a county's cooperative contract
+  pages: 324
+  pages_without_text: 216
+- contract: '42651'
+  vendor: INDIANA UNIV
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 43
+  pages_without_text: 3
+- contract: '46383'
+  vendor: SHI INTERNATIONAL CORP
+  scope: in
+  class: uncapped-silent
+  read_by: pattern
+  pages: 42
+  pages_without_text: 0
+- contract: '54976'
+  vendor: SHI INTERNATIONAL CORP
+  scope: in
+  class: uncapped-silent
+  read_by: pattern
+  pages: 66
+  pages_without_text: 0
+- contract: '58624'
+  vendor: COMCAST CABLE COMMUNICATIONS INC
+  scope: in
+  class: capped
+  read_by: reader
+  action: 0
+  quote: EXCEED DIRECT DAMAGES EQUAL TO THE SUM
+  basis: fees-period
+  multiple: 1
+  mutual: false
+  paper: vendor
+  exceptions: 'yes'
+  months: 3
+  heads:
+    indemnity: out
+  exception_quote: LIMITATION SHALL NOT APPLY TO
+  note: 'the page is set in two columns and the text layer runs them together, so the quotations are the fragments that
+    stand whole: payments of the three months before the event; the limitation does not apply to indemnification obligations'
+  pages: 67
+  pages_without_text: 2
+- contract: '59233'
+  vendor: CROWN CASTLE FIBER LLC
+  scope: in
+  class: uncapped-silent
+  read_by: pattern
+  pages: 43
+  pages_without_text: 24
+- contract: '59725'
+  vendor: INDIANA INTERACTIVE LLC
+  scope: in
+  class: uncapped-silent
+  read_by: pattern
+  pages: 86
+  pages_without_text: 67
+- contract: '59726'
+  vendor: CATALIS PAYMENTS LLC
+  scope: in
+  class: not-read
+  read_by: pattern
+  note: the original is not listed and no listed action speaks to the contractor's liability
+  pages: 5
+  pages_without_text: 0
+- contract: '61372'
+  vendor: INDIANA UNIV
+  scope: out
+  class: capped
+  read_by: reader
+  action: 0
+  quote: the upper limit of each party’s liability shall be calculated as the amount Customer was required to pay for the
+    Services giving rise to that liability during the prior twelve (12) months
+  basis: fees-period
+  multiple: 1
+  mutual: true
+  paper: vendor
+  exceptions: 'no'
+  months: 12
+  note: the counterparty is a state university and its agreement is the form contract; the exceptions are of the State's
+    payment obligations only
+  pages: 72
+  pages_without_text: 19
+- contract: '64275'
+  vendor: ILLINOIS RACING BOARD
+  scope: out
+  class: uncapped-silent
+  read_by: reader
+  note: the State is the licensor here and the clause caps the State's liability, not the counterparty's
+  pages: 29
+  pages_without_text: 0
+- contract: '64560'
+  vendor: AVTEX SOLUTIONS, LLC
+  scope: in
+  class: uncapped-silent
+  read_by: pattern
+  pages: 78
+  pages_without_text: 58
+- contract: '68154'
+  vendor: TRUSTEES OF PURDUE UNIVERSITY
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 39
+  pages_without_text: 22
+- contract: '70026'
+  vendor: SHI INTERNATIONAL CORP
+  scope: in
+  class: capped
+  read_by: reader
+  action: 0
+  quote: EITHER PARTY’S TOTAL CUMULATIVE LIABILITY TO THE OTHER IN CONNECTION WITH THIS AGREEMENT, WHETHER IN CONTRACT,
+    NEGLIGENCE OR OTHER THEORY, WILL NOT EXCEED THE TOTAL AMOUNT OF FEES ACTUALLY PAID OR PAYABLE BY THE STATE OF INDIANA
+    TO CONTRACTOR UNDER THIS AGREEMENT FOR THE YEAR PREVIOUS TO THE INCIDENT WHICH GAVE CAUSE FOR SUCH LIABILITY
+  basis: fees-period
+  multiple: 1
+  mutual: true
+  paper: state
+  exceptions: 'yes'
+  months: 12
+  heads:
+    misconduct: out
+    injury-property: out
+  exception_quote: EXCEPT IN THE CASE OF INTENTIONAL TORTS OR BREACH OF EACH PARTY’S LIABILITY FOR PERSONAL INJURY/PROPERTY
+    DAMAGE, EITHER PARTY’S
+  note: a clause added to the State's own contract. Amendment 1 binds a software publisher's terms with that publisher's
+    cap, which is not the contractor's
+  pages: 198
+  pages_without_text: 2
+- contract: '70090'
+  vendor: MAINLINE INFORMATION SYSTEMS
+  scope: in
+  class: capped
+  read_by: reader
+  action: 0
+  quote: SHALL BE LIMITED TO THE LESSER OF (1) THE ACTUAL DAMAGES SUS TA INED, OR (2) TWO HUNDRED FIFTY THOUSAND DOLLARS
+    ($250,000)
+  basis: fixed-sum
+  multiple: 1
+  mutual: true
+  paper: state
+  exceptions: 'no'
+  sum: 250000
+  note: a clause added to the State's own contract, party-neutral; the text layer breaks words apart. The lesser of actual
+    damages and the sum, recorded by the sum
+  pages: 61
+  pages_without_text: 2
+- contract: '71748'
+  vendor: VERIZON WIRELESS
+  scope: in
+  class: capped-in-part
+  read_by: reader
+  action: 0
+  quote: THE MAXIMUM IN DAMAGES RECOVERABLE SHALL BE TEN ($10) U.S. DOLLARS
+  note: limits stand in the terms of named services only (call filtering here; messaging at three months' charges in amendment
+    2). One of them refers to a limit in the customer agreement, which the file does not hold
+  pages: 121
+  pages_without_text: 1
+- contract: '71967'
+  vendor: CABLE ONE INC
+  scope: in
+  class: uncapped-silent
+  read_by: pattern
+  pages: 33
+  pages_without_text: 1
+- contract: '72977'
+  vendor: READY.NET INC
+  scope: in
+  class: not-read
+  read_by: pattern
+  note: the original is not listed and no listed action speaks to the contractor's liability
+  pages: 50
+  pages_without_text: 14
+- contract: '73283'
+  vendor: T-MOBILE USA, INC.
+  scope: in
+  class: not-read
+  read_by: reader
+  note: the original is not listed and amendments 12 to 14 do not speak to the contractor's liability
+  pages: 233
+  pages_without_text: 4
+- contract: '74072'
+  vendor: INDIANA INTERACTIVE LLC
+  scope: in
+  class: uncapped-silent
+  read_by: pattern
+  pages: 46
+  pages_without_text: 5
+- contract: '74365'
+  vendor: TTEC DIGITAL LLC
+  scope: in
+  class: not-read
+  read_by: pattern
+  note: the original is not listed and no listed action speaks to the contractor's liability
+  pages: 14
+  pages_without_text: 1
+- contract: '74482'
+  vendor: TCT TECHNOLOGIES LLC
+  scope: in
+  class: not-read
+  read_by: pattern
+  note: the original is not listed and no listed action speaks to the contractor's liability
+  pages: 55
+  pages_without_text: 6
+- contract: '74824'
+  vendor: PURE STORAGE INC
+  scope: in
+  class: capped
+  read_by: reader
+  action: 1
+  quote: Contractor’s liability is limited to the greater of (i) the aggregate annual value amount of all fees paid to the
+    Contractor by the Purchasing Entity under this Master Agreement; and (ii) $5,000,000
+  basis: greater-of
+  multiple: 1
+  mutual: false
+  paper: cooperative
+  exceptions: 'yes'
+  months: 12
+  sum: 5000000
+  heads:
+    injury-property: out
+    ip: out
+  exception_quote: This limit on liability does not apply to claims for bodily injury or death or for intellectual property
+    infringement
+  note: a NASPO ValuePoint master agreement led by Minnesota. Amendment 1 restates the cap; the original had twice the fees
+    of twelve months or $5,000,000
+  pages: 135
+  pages_without_text: 6
+- contract: '79474'
+  vendor: GARTNER GROUP INC
+  scope: in
+  class: uncapped-silent
+  read_by: pattern
+  pages: 60
+  pages_without_text: 0
+- contract: '79743'
+  vendor: INDIANA INTERACTIVE LLC
+  scope: in
+  class: uncapped-silent
+  read_by: reader
+  note: the only passages relieve the contractor of liability for content the State submits
+  pages: 207
+  pages_without_text: 103
+- contract: '80326'
+  vendor: STATE OF INDIANA
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 5
+  pages_without_text: 0
+- contract: '81117'
+  vendor: MICHAEL BAKER INTERNATIONAL INC
+  scope: in
+  class: uncapped-silent
+  read_by: pattern
+  pages: 69
+  pages_without_text: 0
+- contract: '82961'
+  vendor: STATE OF INDIANA
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 14
+  pages_without_text: 2
+- contract: '83121'
+  vendor: CONNECT PARENT CORPORATION
+  scope: in
+  class: capped-in-part
+  read_by: reader
+  action: 1
+  quote: WILL NOT HAVE ANY LIABILITY WHATSOEVER FOR ANY PERSONAL INJURY TO OR DEATH OF ANY PERSON, FOR ANY LOSS, DAMAGE
+    OR DESTRUCTION OF ANY PROPERTY RELATING TO EMERGENCY CALLING
+  note: liability is excluded for emergency calling only; no general cap stands in either file
+  pages: 58
+  pages_without_text: 1
+- contract: '83590'
+  vendor: WOOLPERT, INC
+  scope: in
+  class: uncapped-silent
+  read_by: pattern
+  pages: 67
+  pages_without_text: 2
+- contract: '83702'
+  vendor: GREAT PLAINS COMMUNICATIONS HOLDINGS LLC
+  scope: in
+  class: uncapped-silent
+  read_by: pattern
+  pages: 19
+  pages_without_text: 1
+- contract: '84717'
+  vendor: REDWOOD SOFTWARE INC
+  scope: in
+  class: capped
+  read_by: reader
+  action: 0
+  quote: SHALL IN NO EVENT EXCEED THE TOTAL AMOUNT OF THE FEES PAID OR PAYABLE BY CLIENT FOR REDWOOD PRODUCTS HEREUNDER
+    DURING THE TWELVE MONTH PERIOD IMMEDIATELY PRECEDING THE DATE OF THE EVENT GIVING RISE TO LIABILITY
+  basis: fees-period
+  multiple: 1
+  mutual: false
+  paper: vendor
+  exceptions: 'yes'
+  months: 12
+  heads:
+    indemnity: out
+    injury-property: out
+  exception_quote: Nothing in this Agreement (including any Order Form) shall limit or exclude either Party's or its Affiliates’
+    liability for (a) death or personal injury caused by its willful misconduct or gross negligence
+  note: 'injury-property: death or personal injury only where caused by wilful misconduct or gross negligence'
+  pages: 54
+  pages_without_text: 1
+- contract: '84782'
+  vendor: STATE OF INDIANA
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 13
+  pages_without_text: 2
+- contract: '84867'
+  vendor: STATERAMP INC
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 3
+  pages_without_text: 0
+- contract: '85247'
+  vendor: CARAHSOFT TECHNOLOGY CORPORATION
+  scope: in
+  class: not-read
+  read_by: reader
+  note: 'the files bind a data processing addendum that makes liability subject to the limitation in the publisher''s agreement,
+    and that agreement is not in the file: a cap is referred to and cannot be read. A departure from the rubric, which has
+    no class for it'
+  pages: 69
+  pages_without_text: 1
+- contract: '85340'
+  vendor: KNOWBE4 INC
+  scope: in
+  class: capped
+  read_by: reader
+  action: 0
+  quote: WILL NOT EXCEED THE TOTAL FEES PAID OR PAYABLE HEREUNDER BY CUSTOMER FOR THE SUBSCRIPTION SERVICES, ANY PROFESSIONAL
+    SERVICES, AND ANY SUPPORT SERVICES AS TO WHICH THE LIABILITY RELATES, IN THE TWELVE (12) MONTHS PRIOR TO THE FIRST EVENT
+    GIVING RISE TO LIABILITY
+  basis: fees-period
+  multiple: 1
+  mutual: false
+  paper: vendor
+  exceptions: 'no'
+  months: 12
+  pages: 65
+  pages_without_text: 1
+- contract: '86404'
+  vendor: ENSONO INC
+  scope: in
+  class: capped
+  read_by: reader
+  action: 0
+  quote: CONTRACTOR’S TOTAL AGGREGATE LIABILITY ARISING FROM OR RELATED TO THIS MASTER AGREEMENT SHALL IN NO EVENT EXCEED
+    DIRECT DAMAGES IN AN AMOUNT EQUAL TO THE GREATER OF (i) TWELVE (12) TIMES THE MONTHLY RECURRING CHARGES PAID OR PAYABLE
+    UNDER THE APPLICABLE PARTICIPATING ADDENDUM IN THE MONTH IMMEDIATELY PRECEDING THE DATE OF THE CLAIM OR (ii) THREE MILLION
+    DOLLARS ($3,000,000)
+  basis: greater-of
+  multiple: 1
+  mutual: false
+  paper: cooperative
+  exceptions: 'yes'
+  months: 12
+  sum: 3000000
+  heads:
+    indemnity: out
+  exception_quote: EXCEPT FOR LIABILITY ARISING FROM CONTRACTOR’S INDEMNIFICATION OBLIGATIONS IN SECTION 13(b) ABOVE
+  note: a NASPO ValuePoint master agreement led by Utah, which the State's contract says controls
+  pages: 175
+  pages_without_text: 53
+- contract: '86437'
+  vendor: STATE OF INDIANA
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 7
+  pages_without_text: 0
+- contract: '87795'
+  vendor: DELL MARKETING L.P.
+  scope: in
+  class: capped
+  read_by: reader
+  action: 0
+  quote: Contractor’s liability is limited to 2 times the amount paid by Purchasing Entity to Contractor during the 12 months
+    preceding the date of the dispute concerning any products and services, or $5,000,000, whichever is greater
+  basis: greater-of
+  multiple: 2
+  mutual: false
+  paper: cooperative
+  exceptions: 'yes'
+  months: 12
+  sum: 5000000
+  heads:
+    injury-property: out
+    ip: out
+  exception_quote: This limit on liability does not apply to claims for bodily injury or death or for intellectual property
+    infringement
+  note: a NASPO ValuePoint master agreement led by Minnesota; the State's contract makes the cost of a breach notice subject
+    to this limit
+  pages: 76
+  pages_without_text: 1
+- contract: '90928'
+  vendor: STATE OF INDIANA
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 4
+  pages_without_text: 0
+- contract: '90938'
+  vendor: TANIUM INC
+  scope: in
+  class: capped
+  read_by: reader
+  action: 0
+  quote: THE MAXIMUM AGGREGATE LIABILITY OF TANIUM AND ITS SUPPLIERS UNDER THIS AGREEMENT FOR ALL DAMAGES, LOSSES, AND CAUSES
+    OF ACTION (WHETHER IN CONTRACT, TORT, OR OTHERWISE) IS LIMITED TO THE FEES PAID BY CUSTOMER FOR THE SERVICE OR SUPPORT
+    GIVING RISE TO SUCH CLAIM DURING THE TWELVE (12) MONTHS IMMEDIATELY PRECEDING THE FIRST EVENT GIVING RISE TO SUCH CLAIM
+  basis: fees-period
+  multiple: 1
+  mutual: false
+  paper: vendor
+  exceptions: 'no'
+  months: 12
+  pages: 65
+  pages_without_text: 1
+- contract: '91247'
+  vendor: MICROSOFT CORPORATION
+  scope: in
+  class: capped
+  read_by: reader
+  action: 0
+  quote: is limited to direct damages finally awarded in an amount not to exceed the amounts Enrolled Affiliate paid for
+    the applicable Products during the term of this Agreement
+  basis: fees-whole
+  multiple: 1
+  mutual: true
+  paper: vendor
+  exceptions: 'yes'
+  heads:
+    data: out
+    indemnity: out
+    ip: out
+  exception_quote: No limitation or exclusions will apply to liability arising out of either (1) confidentiality obligations
+    (except for all liability related to Customer Data, which will remain subject to the limitations and exclusions above);
+    (2) defense obligations; or (3) violation of the other
+  note: 'for online services the measure is the fees of twelve months. data: confidentiality obligations are outside the
+    cap, but liability related to Customer Data stays inside it. indemnity: the defence obligations'
+  pages: 105
+  pages_without_text: 35
+- contract: '91368'
+  vendor: STATE OF INDIANA
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 4
+  pages_without_text: 0
+- contract: '91393'
+  vendor: EIMAGINE TECHNOLOGY GROUP
+  scope: in
+  class: uncapped-silent
+  read_by: pattern
+  pages: 25
+  pages_without_text: 0
+- contract: '95831'
+  vendor: PARKE COUNTY
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 49
+  pages_without_text: 2
+- contract: '95834'
+  vendor: STARKE COUNTY
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 47
+  pages_without_text: 2
+- contract: '95838'
+  vendor: JAY COUNTY
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 49
+  pages_without_text: 2
+- contract: '96018'
+  vendor: WHITE COUNTY
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 49
+  pages_without_text: 2
+- contract: '96026'
+  vendor: BOONE COUNTY
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 49
+  pages_without_text: 2
+- contract: '96314'
+  vendor: STATE OF INDIANA
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 6
+  pages_without_text: 0
+- contract: '96851'
+  vendor: DEARBORN COUNTY
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 49
+  pages_without_text: 2
+- contract: '96864'
+  vendor: LAWRENCE COUNTY AUDITOR/TREASURER
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 49
+  pages_without_text: 2
+- contract: '96867'
+  vendor: DECATUR COUNTY
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 49
+  pages_without_text: 2
+- contract: '96952'
+  vendor: MONROE COUNTY
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 50
+  pages_without_text: 3
+- contract: '97280'
+  vendor: NOBLE COUNTY
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 49
+  pages_without_text: 2
+- contract: '97564'
+  vendor: WHITLEY COUNTY
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 47
+  pages_without_text: 2
+- contract: '97568'
+  vendor: MONTGOMERY COUNTY
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 47
+  pages_without_text: 2
+- contract: '97571'
+  vendor: BROWN COUNTY
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 49
+  pages_without_text: 2
+- contract: '97573'
+  vendor: HENDRICKS COUNTY
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 49
+  pages_without_text: 2
+- contract: '97574'
+  vendor: VIGO COUNTY
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 49
+  pages_without_text: 2
+- contract: '97635'
+  vendor: INDIANA UNIV
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 30
+  pages_without_text: 1
+- contract: '97636'
+  vendor: TRUSTEES OF PURDUE UNIVERSITY
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 28
+  pages_without_text: 1
+- contract: '97659'
+  vendor: INDIANA UNIV
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 31
+  pages_without_text: 1
+- contract: '97660'
+  vendor: FLAT ROCK- HAWCREEK SCHOOL CORPORATION
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 30
+  pages_without_text: 1
+- contract: '99075'
+  vendor: CLINTON COUNTY
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 49
+  pages_without_text: 2
+- contract: '99080'
+  vendor: WAYNE COUNTY
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 49
+  pages_without_text: 2
+- contract: '99085'
+  vendor: MORGAN COUNTY
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 47
+  pages_without_text: 2
+- contract: '99158'
+  vendor: MADISON COUNTY AUDITOR
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 50
+  pages_without_text: 2
+- contract: '99243'
+  vendor: FLOYD COUNTY
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 49
+  pages_without_text: 2
+- contract: '99277'
+  vendor: NEWTON COUNTY
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 49
+  pages_without_text: 2
+- contract: '99874'
+  vendor: CASS COUNTY
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 48
+  pages_without_text: 2
+- contract: '99875'
+  vendor: WELLS COUNTY
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 48
+  pages_without_text: 2
+- contract: '99876'
+  vendor: LAGRANGE COUNTY
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 45
+  pages_without_text: 2
+- contract: '99877'
+  vendor: MARSHALL COUNTY
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 48
+  pages_without_text: 2
+- contract: '99880'
+  vendor: RUSH COUNTY
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 46
+  pages_without_text: 2
+- contract: '99881'
+  vendor: MARION COUNTY
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 47
+  pages_without_text: 2
+- contract: '99887'
+  vendor: GEOGRAPHY EDUCATOR'S NETWORK
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 28
+  pages_without_text: 1
+- contract: '99939'
+  vendor: SURDEX CORPORATION
+  scope: in
+  class: capped
+  read_by: reader
+  action: 0
+  quote: limited to the Total Price paid to Bowman for this contract
+  basis: fees-whole
+  multiple: 1
+  mutual: false
+  paper: vendor
+  exceptions: not-found
+  note: the form contract is set in two columns and the text layer runs them together; the clause cannot be read through
+    for exceptions
+  pages: 22
+  pages_without_text: 0
+- contract: '100674'
+  vendor: JOHNSON COUNTY REMC
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 12
+  pages_without_text: 0
+- contract: '100676'
+  vendor: CITY OF AUBURN
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 12
+  pages_without_text: 0
+- contract: '100678'
+  vendor: GEETINGSVILLE TELEPHONE CO INC
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 12
+  pages_without_text: 0
+- contract: '100679'
+  vendor: JACKSON COUNTY RURAL ELECTRIC
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 12
+  pages_without_text: 0
+- contract: '100685'
+  vendor: MAINSTREAM FIBER NETWORKS LLC
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 13
+  pages_without_text: 0
+- contract: '100686'
+  vendor: JOINK, LLC
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 13
+  pages_without_text: 1
+- contract: '100688'
+  vendor: MULBERRY COOPERATIVE TELEPHONE COMPANY
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 14
+  pages_without_text: 1
+- contract: '100689'
+  vendor: SURF AIR WIRELESS LLC
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 12
+  pages_without_text: 0
+- contract: '100692'
+  vendor: PERRY SPENCER RURAL TEL COOP INC
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 13
+  pages_without_text: 0
+- contract: '100693'
+  vendor: SEI DATA INC
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 12
+  pages_without_text: 0
+- contract: '101777'
+  vendor: DECATUR COUNTY RURAL ELECTRIC
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 110
+  pages_without_text: 10
+- contract: '101781'
+  vendor: SPACE EXPLORATION TECHNOLOGIES CORP
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 72
+  pages_without_text: 7
+- contract: '101796'
+  vendor: WISPAN INTERNET LLC
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 76
+  pages_without_text: 5
+- contract: '101849'
+  vendor: CENTRAL INDIANA COMMUNICATIONS INC
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 149
+  pages_without_text: 8
+- contract: '101869'
+  vendor: DAVIESS-MARTIN CO RURAL TELEPHONE CORP
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 175
+  pages_without_text: 18
+- contract: '101870'
+  vendor: CITY OF AUBURN
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 73
+  pages_without_text: 7
+- contract: '102112'
+  vendor: CHARTER COMMUNICATIONS HOLDINGS LLC
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 77
+  pages_without_text: 8
+- contract: '102145'
+  vendor: METALINK TECHNOLOGIES INC
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 83
+  pages_without_text: 8
+- contract: '102147'
+  vendor: LIGTEL COMMUNCATIONS INC
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 158
+  pages_without_text: 15
+- contract: '102192'
+  vendor: MULBERRY COOPERATIVE TELEPHONE COMPANY
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 75
+  pages_without_text: 4
+- contract: '102225'
+  vendor: GEETINGSVILLE TELEPHONE CO INC
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 13
+  pages_without_text: 0
+- contract: '102227'
+  vendor: WABASH MUTUAL TELEPHONE COMPANY INC
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 74
+  pages_without_text: 7
+- contract: '102241'
+  vendor: JOHNSON COUNTY REMC
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 13
+  pages_without_text: 0
+- contract: '102256'
+  vendor: CONNECT PARENT CORPORATION
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 1516
+  pages_without_text: 230
+- contract: '102257'
+  vendor: CITY OF AUBURN
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 12
+  pages_without_text: 0
+- contract: '102258'
+  vendor: DECATUR COUNTY RURAL ELECTRIC
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 13
+  pages_without_text: 0
+- contract: '102260'
+  vendor: MULBERRY COOPERATIVE TELEPHONE COMPANY
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 13
+  pages_without_text: 0
+- contract: '102261'
+  vendor: SURF AIR WIRELESS LLC
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 13
+  pages_without_text: 0
+- contract: '102262'
+  vendor: EIMAGINE TECHNOLOGY GROUP
+  scope: in
+  class: uncapped-silent
+  read_by: pattern
+  pages: 33
+  pages_without_text: 0
+- contract: '102267'
+  vendor: JOINK, LLC
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 13
+  pages_without_text: 0
+- contract: '102269'
+  vendor: MAINSTREAM FIBER NETWORKS LLC
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 12
+  pages_without_text: 0
+- contract: '102273'
+  vendor: PERRY SPENCER RURAL TEL COOP INC
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 12
+  pages_without_text: 0
+- contract: '102299'
+  vendor: RTC COMMUNICATIONS CORP
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 150
+  pages_without_text: 27
+- contract: '102437'
+  vendor: AMG TECHNOLOGY HOLDINGS LLC
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 1012
+  pages_without_text: 181
+- contract: '102556'
+  vendor: STRATEGIC MANAGEMENT LLC
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 1703
+  pages_without_text: 202
+- contract: '102833'
+  vendor: PAULDING PUTNAM ELECTRIC
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 129
+  pages_without_text: 12
+- contract: '102888'
+  vendor: AT&T DW HOLDINGS INC
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 387
+  pages_without_text: 45
+- contract: '102944'
+  vendor: FRONTIER NORTH INC
+  scope: out
+  class: uncapped-silent
+  read_by: pattern
+  pages: 150
+  pages_without_text: 17
+- contract: D20-1-6786
+  vendor: COMCAST CABLE COMMUNICATIONS INC
+  scope: in
+  class: capped
+  read_by: reader
+  action: 0
+  quote: SUM EQUIVALENT TO THE APPLICABLE OUT-OF-
+  basis: remedy-only
+  multiple: 1
+  mutual: false
+  paper: vendor
+  exceptions: not-found
+  note: 'two columns run together in the text layer: Comcast''s entire liability is limited to a sum equivalent to the applicable
+    out-of-service credit'
+  pages: 28
+  pages_without_text: 0
+- contract: D20-2-243
+  vendor: PITNEY BOWES SOFTWARE INC
+  scope: in
+  class: not-read
+  read_by: pattern
+  note: the original is not listed and no listed action speaks to the contractor's liability
+  pages: 36
+  pages_without_text: 0

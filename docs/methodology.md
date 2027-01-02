@@ -369,8 +369,8 @@ default to compare the market against, never a record and never in a denominator
 A public buyer's contracts enter one way, whichever state they come from
 (`references/state-contracts-protocol.md`): listed from the buyer's catalogue, chosen by a rule
 written before reading, read whole under the fields below, each file pinned by SHA-256 and every
-quote found in it by `scripts/state_contracts.py check`. Michigan (three contracts) and Indiana
-(one) were added this way in v0.50.0; their earlier one-question surveys of the liability cap
+quote found in it by `scripts/state_contracts.py check`. Michigan (29 contracts) and Indiana
+(two) were added this way in v0.50.0 and v0.51.0; their earlier one-question surveys of the liability cap
 stay in `docs/corpus-candidates.md` as background and are not shown in the product.
 
 `data/signed-agreements.yaml` holds executed agreements from two sources: public procurement

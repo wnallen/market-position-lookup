@@ -5,6 +5,20 @@ figures that moved. The canonical current version is the one named in `SKILL.md`
 name two working files, `references/corpus-roadmap.md` and `references/corpus-candidates.md`,
 that were not published; `docs/corpus-candidates.md` carries their conclusions.
 
+- **v0.51.0** (2027-01-02) — Michigan's and Indiana's largest software and systems contracts. 426
+  positions, unchanged; no count or interval moved; signed-agreement cases 49 -> 76.
+
+  - Rule, fixed before any was opened for its terms: every in-scope contract that states its own
+    value as $25M or more. `scripts/state_contract_values.py` takes the values mechanically
+    (`data/state-contract-values.yaml`; 250 of 312 contracts state one).
+  - Records. 27 of the 30 chosen: 26 Michigan, one Indiana, all on the State's paper. 21 cap the
+    contractor and 6 do not. Oracle, EMC and Accenture are not recorded: their published files
+    hold no text of the governing terms (`docs/corpus-candidates.md`).
+  - Scoring. Calls on which readers differed were settled one way and written into
+    `references/state-contracts-protocol.md`. Two calls on Michigan × LexisNexis Coplogic change
+    with them: `dpa_available` to present, `customer_data_training` to not-addressed.
+  - Check. All 844 quotes in the state procurement records are in their files.
+
 - **v0.50.0** (2027-01-02) — one way in for a public buyer's contracts. 426 positions, unchanged;
   no count or interval moved; signed-agreement cases 45 -> 49.
 

@@ -252,6 +252,15 @@ value as $25,000,000 or more (`data/state-contract-values.yaml`, taken mechanica
 312 contracts state no value and the rule cannot reach them; 34 of those are Indiana's, many of
 them quantity-purchase agreements that set no ceiling.
 
+**Read.** 27 of the 30 are recorded in `data/signed-agreements.yaml`, 26 in Michigan and one in
+Indiana (Indiana Interactive, 59725), all on the State's own paper, 613 quotes found in the pinned
+files. Whether the contractor is capped was compared with the earlier cap survey, a separate
+reading: 26 agreed, and the other (Advanced Technologies Group, a limit in a low-ranking licence
+schedule only) was settled as the survey has it. Three are not recorded, because the published
+file holds no text of the governing terms: Oracle America (071B4300149; earlier notices deleted by
+the State), EMC (071B7700099; the base contract, pages 46-109, is a scan) and Accenture
+(071B7700075; pages 91-236 are a scan).
+
 **State:** Listed 2027-01-02, twice over (`data/michigan-contract-list.yaml`,
 `data/michigan-mideal-catalogue.yaml`); thirty contracts read in a pilot
 (`data/michigan-pilot-readings.yaml`), then the contractor's cap on liability read across the

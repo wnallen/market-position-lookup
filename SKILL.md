@@ -566,10 +566,11 @@ installed, skip its note and say plainly that the neighbouring job is outside th
 
 ## Version
 
-Canonical version for this skill: **v0.50.0**. `CHANGELOG.md` is the record of every
+Canonical version for this skill: **v0.51.0**. `CHANGELOG.md` is the record of every
 release (what changed, and the figures that moved) and must not contradict this line; read it
 there when the history matters, not here.
 
+- **v0.51.0** — 426 positions, unchanged, and no figure moved; signed-agreement cases 49 -> 76: every Michigan and Indiana software and systems contract that states a value of $25M or more and whose published file holds its terms (26 and 1), named cases and never a rate.
 - **v0.50.0** — 426 positions, unchanged, and no figure moved; signed-agreement cases 45 -> 49 (Michigan DTMB × LexisNexis VitalChek, × LexisNexis Coplogic and × SurveyMonkey; Indiana Office of Technology × Microsoft), named cases and never a rate. One protocol for every public buyer's contracts (`references/state-contracts-protocol.md`), with `scripts/state_contracts.py` to fetch each record's documents and find every quote in them.
 - **v0.49.3** — no figure moved and no position added: a reader that fell short of its expert benchmark no longer prints HIGH (one position, `edgar-ex10-transition-assistance`, now MODERATE); every wording of a provision named outright reaches all of its lenses; `ALSO MEASURED` points to the federal and UK public-sector lenses a question did not name; the vendor fetch checks each redirect against the public-host rule.
 - **v0.49.2** — no figure moved and no position added: the State of Indiana's Office of Technology contracts are listed (137 active) and read for the contractor's cap on liability and what stands outside it (of 37 read in scope: 20 capped, 2 capped for a named service, 15 uncapped by silence). Named cases for one buying office at one date in `docs/corpus-candidates.md`, not in the index: do not cite them as a market figure.

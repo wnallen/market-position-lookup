@@ -19,8 +19,9 @@ from v0.50.0 they follow this protocol, and so does every state after them.
    prints beside that vendor's published opening paper), or when it is a cooperative or
    umbrella master that many suppliers sign. A selected contract whose published file does not
    hold the governing terms (Michigan × Oracle: the later change notices only) is not recorded;
-   it is named, with the reason, in the state's section of `docs/corpus-candidates.md`. A state may add contracts by a second rule (for
-   example every software contract above a value), but the rule is written into the state's
+   it is named, with the reason, in the state's section of `docs/corpus-candidates.md`. A state may add contracts by a second rule
+   (Michigan and Indiana: every in-scope contract that states its own value as $25M or more,
+   `scripts/state_contract_values.py`), but the rule is written into the state's
    section of `docs/corpus-candidates.md` first, and the contracts it selects are all read or
    listed as not read with the reason. A vendor match is by name and is confirmed by a person
    or a reader: "Coherentrx" is not Cohere.
@@ -42,6 +43,25 @@ from v0.50.0 they follow this protocol, and so does every state after them.
 5. **Record and rebuild.** Append the record to `data/signed-agreements.yaml`, set
    `corpus_vendor` where the vendor corpus holds the vendor, rebuild the index and the
    workbench (`references/rebuild-recipe.md`), and run the tests.
+
+## Calls settled across records (2027-01-02)
+
+Made after 27 readings by ten readers were laid side by side, and applied to every Michigan and
+Indiana record:
+
+- **`dpa_available`** is present on an attached data security schedule, as the New York, NASPO and
+  Washington records score one. `notes` says when nothing is called a data processing agreement.
+- **`renewal_price_increase_cap`** needs a limit that reaches the renewal: a percentage, an index,
+  or prices firm for the whole term with its options. Prices firm for the base years or for one
+  order only are `absent`, and so is "CPI or 4%, whichever is higher", which is a floor.
+- **`suspension_right`, `unilateral_amendment`** are present when the contractor has the right for
+  any part of what it sells, and `notes` names the part. A right that belongs only to a third
+  party whose terms are attached is not the contractor's.
+- **`liability_cap`** follows the document that ranks first. A limit in a lower-ranking schedule,
+  for claims under that schedule only, is `absent`, with the limit quoted in `notable_terms`.
+- **`customer_data_training`** is `not-addressed` where a clause bars the contractor's own use of
+  the State's data and never mentions training.
+- **Third-party licences** attached for resold products are not scored.
 
 ## What a state's contracts are, and are not
 

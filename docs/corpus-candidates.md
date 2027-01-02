@@ -236,7 +236,8 @@ suppliers of the lot, the rubric's numbers, and Lots 1a (hosting, 2,122 services
 **State:** Listed 2027-01-02, twice over (`data/michigan-contract-list.yaml`,
 `data/michigan-mideal-catalogue.yaml`); thirty contracts read in a pilot
 (`data/michigan-pilot-readings.yaml`), then the contractor's cap on liability read across the
-302 software and systems contracts (`data/michigan-cap-readings.yaml`); no figure moved
+302 software and systems contracts (`data/michigan-cap-readings.yaml`) and the exceptions to it
+in the 129 capped ones (`data/michigan-carveout-readings.yaml`); no figure moved
 
 The State's Contract List is a Power BI report in a frame (`app.powerbigov.us`), so a plain client
 finds no contract in the page. The State publishes the report to the web with no sign-in, and
@@ -322,14 +323,50 @@ obtained. The wording that stands first in a file governs, a file being bound la
   `scripts/michigan_cap.py check` holds all 272 to their files. On the pilot's thirty the two
   readings agree. One reading; no second reader.
 - **What it cannot say.** One buyer, one date: named cases and a count, not a rate for the
-  market. Carve-outs from a cap were not read, so a "capped" contractor may still be uncapped for
-  data loss or indemnities. Three contracts classed `uncapped` on the State's form bind a
+  market. Carve-outs from a cap were not read in this pass; the block below reads them. Three contracts classed `uncapped` on the State's form bind a
   licence later in the file that caps the licensor (Advanced Technologies Group, AASHTO, and
   third parties' licences in JEM Computers'); the rubric's rule was kept and each is noted. In
   two older contracts the clause excludes consequential damages and caps neither party, and in
   a third the section is marked Reserved; the rubric counts them `no-clause`, though the
   contractor is in effect uncapped. The year in a
   contract number is read from the number, not from the document.
+
+**What stands outside the cap, 2027-01-02.** Rubric `references/michigan-carveout-rubric.md`
+was fixed and committed before any clause was read for its exceptions; readings
+`data/michigan-carveout-readings.yaml`. The frame is the 129 capped contracts, 121 in scope.
+The exceptions are read in the clause that holds the quoted cap and nowhere else.
+
+- **A cap that reaches everything is rare: 16 of the 121.** 104 take at least one liability
+  out; in 1 the clause is not legible.
+- **Liabilities the 121 take out of the cap** (no cap at all / a separate cap of their own):
+
+  | Head | No cap | Own cap | Not named |
+  |---|---|---|---|
+  | Indemnities generally | 59 | 11 | 51 |
+  | Gross negligence, wilful misconduct, fraud | 55 | 1 | 65 |
+  | Infringement of intellectual property | 47 | 4 | 70 |
+  | State data, confidentiality, security | 31 | 28 | 62 |
+  | Injury and property damage | 31 | 0 | 90 |
+  | Anything else (liquidated damages, insured losses, costs) | 40 | 0 | 81 |
+
+- **Data is where the bargaining shows.** On the current form (75 capped contracts) data has
+  no cap in 24, its own cap in 24 and is not named in 27. The own caps run from $2 million to
+  $150 million, or a multiple of the general cap or of fees (two, three, six times). The older
+  form (14) never names data: it takes out infringement, and injury or property damage caused
+  by gross negligence, and nothing more.
+- **In 64 of the 121, data or the indemnities have no cap at all**, so the cap governs what is
+  left, chiefly the contractor's own failure to perform. In 40 neither is outside the cap: the
+  16 with no exception and 24 whose exceptions name other heads only.
+- Out of scope, for comparison: 7 of 8 take something out.
+- **How it was read.** The script prints each clause and proposes heads; a model reader read
+  all 129 and decided each. `scripts/michigan_carveout.py check` holds the 111 quotations to
+  their clauses. One reading; no second reader.
+- **What it cannot say.** One buyer, one date: named cases and a count, not a rate. An
+  exception that stands outside the cap's clause (in a data schedule, say) is not found, so
+  "not named" is a floor for what is outside the cap, not a finding that the cap covers it.
+  Where the indemnities are out, third-party claims over a data breach are out with them even
+  if data is not named. A head is counted whole where the clause takes out one limb of it (one
+  indemnity of several; injury only where grossly negligent); the notes say which.
 
 ## SRS Acquiom deal terms study; Common Paper benchmark report
 

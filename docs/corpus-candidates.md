@@ -231,6 +231,33 @@ suppliers' terms read and counted under rules committed beforehand
 suppliers of the lot, the rubric's numbers, and Lots 1a (hosting, 2,122 services), 2a
 (infrastructure software, 3,003) and 3 (support, 30,325), which were counted and not listed
 
+## State of Michigan contracts (DTMB Contract Connect, MiDEAL)
+
+**State:** Listed 2027-01-02 (`data/michigan-mideal-catalogue.yaml`); nothing read, no figure moved
+
+The State's Contract List is a Power BI report in a frame (`app.powerbigov.us`), so a plain client
+finds no contract in the page. The MiDEAL contract search beside it is ordinary HTML, one page a
+category, and was listed whole (`scripts/michigan_catalogue.py`): 232 pages, none refused, 497
+rows, 493 contract documents, 441 vendors; 31 linked documents that are price schedules, guides
+or forms are counted and not listed. About 110 documents sit under software, cloud, data or
+telecommunications categories. The site's `robots.txt` disallowed none of these paths.
+
+Twelve documents were opened to see what the source holds, none read for terms. Six contracts
+found by a web search are on the State's own software, hosted-software and SaaS forms (service
+levels, change control and disaster recovery in each). Three from the catalogue are vendors'
+paper under a State cover: Amazon Web Services (230000000198, an amended AWS Enterprise
+Agreement), Google (230000000200, the Google Cloud Master Agreement) and Oracle America
+(071B4300149). All twelve have a text layer.
+
+Still open or not usable:
+
+- MiDEAL is the part of the State's contracts open to local governments. The whole Contract List
+  was not listed, and how much of it MiDEAL holds is not known.
+- The pages are written by hand: two spellings of a vendor are two vendors, and 29 rows state no
+  expiry date.
+- No rubric, frame or sample is set. A reading for a rate would need one fixed before any
+  document is opened; as named cases these would be `buyer-paper` or `vendor-negotiated`.
+
 ## SRS Acquiom deal terms study; Common Paper benchmark report
 
 **State:** Open, as citable context only

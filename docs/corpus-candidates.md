@@ -376,6 +376,82 @@ The exceptions are read in the clause that holds the quoted cap and nowhere else
   if data is not named. A head is counted whole where the clause takes out one limb of it (one
   indemnity of several; injury only where grossly negligent); the notes say which.
 
+## State of Indiana contracts (Office of Technology, Public Contract Search)
+
+**State:** Listed 2027-01-02 (`data/indiana-iot-contracts.yaml`); twenty originals read in a pilot
+(`data/indiana-pilot-sample.yaml`); then the contractor's cap on liability and what stands outside
+it read across the 137 active contracts (`data/indiana-cap-readings.yaml`); no figure moved
+
+The State's Public Contract Search (`secure.in.gov/apps/idoa/contractsearch`) runs in the browser
+and asks its own service for rows; `scripts/indiana_catalogue.py list` asks it the same way. It
+shows 207,542 actions across all agencies. An action is a new contract, an amendment or a
+renewal, each with its own PDF on `contracts.idoa.in.gov`. **The search gives no description of
+what a contract buys**, so the frame cannot be a word list as Michigan's was: it is one buying
+office, the Office of Technology. Its 2,414 actions group into 1,132 contracts; 137 are active
+and listed (106 vendors, 320 documents, 117 with the original), 994 expired are counted, and 1
+whose vendor reads as a person is counted and not listed. The zip code the search shows is not
+kept. This is the interface the page uses, not a documented one. The table of 124 current
+Quantity Purchase Agreements on `www.in.gov` links no documents and was not used.
+
+**Pilot, 2027-01-02.** Twenty originals in a seeded walk, one a vendor, all with a text layer.
+
+- **Indiana's own form has no limitation of liability.** The Professional Services Contract
+  says only that the contractor "shall be and remain liable … for all damages to the State caused
+  by the Contractor's negligent performance". Michigan's form caps the State and is silent on
+  the contractor; Indiana's is silent on both.
+- **A cap arrives on the contractor's paper.** Where the State signs a contractor's form
+  contract it puts an addendum before it. The addendum's standing list of deleted provisions
+  (indemnity by the State, foreign law, automatic renewal and the like) does not name limits of
+  liability, so the form contract's cap stands.
+- **Much of the office's list is not procurement.** Fourteen of the twenty are broadband grants
+  or agreements with counties and a university.
+
+**The cap and its exceptions, read across the frame, 2027-01-02.** Rubric
+`references/indiana-cap-rubric.md` fixed both questions together, after the pilot and before any
+other document was opened. Scope is judged mechanically from the vendor's name and the first
+700 characters of the earliest file: 54 contracts in scope (47 vendors), 83 out (grants,
+memoranda, governmental bodies). 300 of the 320 files had a text layer.
+
+- **In scope, 37 contracts could be read: the contractor is capped in 20, capped for a named
+  service only in 2, and uncapped by silence in 15.** 17 could not be read: in 15 the original
+  is not in the search and no later action speaks to liability, 1 original is a scan, and 1
+  refers to a cap in an agreement the file does not hold (Carahsoft, for Salesforce).
+- **Whose paper the cap is on** (20): the contractor's form contract, 13; another public body's
+  cooperative master agreement (NASPO ValuePoint, a county's contract), 4; a clause the State
+  added to its own contract, 3 (EMC at $10,000,000, Mainline at $250,000, SHI at a year's fees).
+- **What a cap rests on** (20): the fees of a period, 8 (twelve months in 6, three months in 2);
+  the fees of the whole contract or order, 5; the greater of two measures, 3 (each with a floor
+  of $3,000,000 or $5,000,000); a fixed sum, 2; service credits or nothing, 2. The same wording
+  caps both parties in 5.
+- **What stands outside the cap** (20): 11 take at least one liability out, 7 take nothing out,
+  and in 2 the clause cannot be read through. Out of the cap, by head: indemnities 6, injury and
+  property damage 5, infringement 4, misconduct 3, data or confidentiality 2, anything else 2.
+  None gives a head its own separate cap. Michigan's capped contracts took data out or capped it
+  apart in 59 of 121; here data is named in 2 of 20.
+- **Silence needs care.** Of the 15 classed uncapped by silence, 13 were classed by pattern
+  (no file prints a passage) and 2 by a reader (the clause excludes consequential damages only;
+  the passages relieve the contractor for the State's own content). In 4 of the 15 a third or
+  more of the pages have no text (Crown Castle, Avtex and two Indiana Interactive contracts): a
+  scanned form contract or exhibit sits behind a typed addendum, and silence there is the text
+  layer's. Cable One's attachment has a text layer that does not decode. The safe count of
+  contracts read whole and silent is 10.
+- Out of scope, for comparison: 81 read, 1 capped (a university's own agreement).
+- **How it was read.** Patterns classed 109 contracts, as `uncapped-silent` or `not-read`, the
+  only classes the rubric lets them give; a model reader classed the other 28 from the passages
+  the script prints and from the file where those did not settle it. `scripts/indiana_cap.py
+  check` holds all 34 quotations to their files. One reading; no second reader.
+- **Where the reading left the rubric.** Two places, both recorded in the readings file. The
+  rubric foresaw a cap on the vendor's paper or the State's; four stand in a cooperative master
+  agreement, and `paper` has a third value for them. And the Carahsoft contract is `not-read`
+  though its files have text, since the cap it refers to is elsewhere.
+- **What it cannot say.** One buying office, one date: named cases and a count, not a rate.
+  The frame is not Michigan's (a buyer, not a word list over all agencies), so the two counts
+  stand side by side and are not added. An exception outside the cap's clause is not found.
+  Two clauses are set in two columns that the text layer runs together; their quotations are
+  the fragments that stand whole (Comcast, twice). The addendum's sentence on negligent
+  performance is not read as lifting a form contract's cap; one addendum (Metro Fibernet) says
+  so itself, and a court might read the others differently.
+
 ## SRS Acquiom deal terms study; Common Paper benchmark report
 
 **State:** Open, as citable context only

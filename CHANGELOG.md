@@ -23,7 +23,8 @@ that were not published; `docs/corpus-candidates.md` carries their conclusions.
     records have had. Of 146 quotes in the six older Texas, New York and Virginia records, 141
     are found; five are not (one in New York OGS Appendix A, four in the scanned Virginia ×
     Everlaw contract) and are left as recorded, for a person to settle against the file.
-  - Tests: `tests/test_state_contracts.py`.
+  - Tests: `tests/test_state_contracts.py`; the vendor fragment test now compares the corpus entry
+    (which lists the signed agreements) as well as the positions.
 
 - **v0.49.3** (2027-01-02) — three fixes from an audit. No position is added and no count or
   interval moved; one confidence tier changed.

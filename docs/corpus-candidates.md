@@ -307,10 +307,17 @@ obtained. The wording that stands first in a file governs, a file being bound la
   uncapped in 110**, and capped for one head of loss only in 1. Nine more have no wording on a
   cap and 17 were not read. By vendor: 106 capped in every contract read, 94 uncapped in every
   one, 3 both ways.
-- **The form decides most of it.** Of the 47 on the old contract numbering (071B…), 42 are
-  capped: the older form capped the contractor itself, commonly at twice the contract value or
-  $500,000. Of the 184 numbered from 2018 on, where the form caps only the State, 79 are capped
-  and 105 are not. That second count is the one that shows what contractors obtain.
+- **The contract's number goes with the cap; the number is not the form.** Of the 47 on the old
+  contract numbering (071B…), 42 are capped and 5 are not. Of the 184 numbered from 2018 on, 79
+  are capped and 105 are not. But only 11 of the 42 stand in the older form's own sentence, which
+  capped the contractor itself (commonly at twice the contract value or $500,000): 16 stand in
+  the current form's sentence and 15 in other wording. Of the 79, 59 stand in the current form's
+  sentence, 3 in the older form's and 17 in other wording.
+- **What contractors obtained against the current form** is therefore not the 79 alone. That
+  form caps only the State: 110 contracts leave its sentence as it is and are uncapped, and 75
+  (the 59 and the 16) carry a cap on the contractor written into it. `form` is read from the
+  exact words, so a variant of the older sentence is `other` (Agile Fleet's "shall be limited
+  to"): the 14 on the older form, in scope, are a floor.
 - **What a cap rests on** (121): the fees or value of the whole contract or a statement of
   work, 49; the greater of two measures, 25; the fees of a period, 24 (twelve months in 23); a
   fixed sum, 17 (from $50,000 to $10,000,000, median $2,000,000); something else, 6. The
